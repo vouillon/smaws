@@ -60,6 +60,7 @@
   Smaws_Client_DocDB
   Smaws_Client_DynamoDB
   Smaws_Client_DynamoDBStreams
+  Smaws_Client_EC2
   Smaws_Client_EC2InstanceConnect
   Smaws_Client_ECR
   Smaws_Client_ECRPUBLIC

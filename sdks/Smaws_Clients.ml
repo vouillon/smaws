@@ -54,6 +54,7 @@ module DirectoryService = Smaws_Client_DirectoryService
 module DocDB = Smaws_Client_DocDB
 module DynamoDB = Smaws_Client_DynamoDB
 module DynamoDBStreams = Smaws_Client_DynamoDBStreams
+module EC2 = Smaws_Client_EC2
 module EC2InstanceConnect = Smaws_Client_EC2InstanceConnect
 module ECR = Smaws_Client_ECR
 module ECRPUBLIC = Smaws_Client_ECRPUBLIC

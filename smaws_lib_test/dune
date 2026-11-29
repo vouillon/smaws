@@ -122,3 +122,8 @@
  (name retry_test)
  (modules retry_test)
  (libraries Smaws_Lib alcotest fmt uri))
+
+(test
+ (name ec2_query_test)
+ (modules ec2_query_test)
+ (libraries Smaws_Lib smaws-clients.ec2 alcotest))

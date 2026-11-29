@@ -62,6 +62,7 @@
   ../api-models-aws/models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json
   ../api-models-aws/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json
   ../api-models-aws/models/ec2-instance-connect/service/2018-04-02/ec2-instance-connect-2018-04-02.json
+  ../api-models-aws/models/ec2/service/2016-11-15/ec2-2016-11-15.json
   ../api-models-aws/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
   ../api-models-aws/models/ecr/service/2015-09-21/ecr-2015-09-21.json
   ../api-models-aws/models/ecs/service/2014-11-13/ecs-2014-11-13.json
