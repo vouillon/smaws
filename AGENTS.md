@@ -117,7 +117,7 @@ from `Config.t` (region, `use_fips`, `use_dual_stack`, custom `endpoint`,
 `AWS::Auth::AccountId`), plus the operation's parameters (`codegen/Endpoint_params.ml`):
 `staticContextParams`, `contextParam` members and `operationContextParams`, whose JMESPath subset
 (identifiers, sub-expressions, `[*]`, multi-select lists, `[]`, `keys`) is compiled to code over
-the input records. `Sign.sign_request` then signs with the first auth scheme of the endpoint's
+the input records (string enums are bound as their value, `Unknown_value s` as `s`). `Sign.sign_request` then signs with the first auth scheme of the endpoint's
 `authSchemes` that smaws supports: SigV4 (`signingName`/`signingRegion`) or SigV4a
 (`signingName`/`signingRegionSet`); an endpoint listing only unsupported schemes is an error.
 Services without a rule set (the protocol-test models) keep the
@@ -150,10 +150,14 @@ missing values").
   - This matches the AWS SDK for Rust: smithy-rs `ErrorCorrection.kt`, applied to every client
     response in `ClientBuilderInstantiator.kt`; the AWS SDK there uses nullability mode
     `CLIENT_CAREFUL`.
-- **Known gap:** enums and unions have no unknown variant, unlike smithy-rs. Required ones can't
-  be error-corrected, and an unrecognised enum value fails deserialisation. Adding an unknown
-  variant was considered and deferred, because it changes every exhaustive match over these
-  types.
+- **Open enums and unions:** every generated enum, intEnum and union ends with
+  `Unknown_value` (`of string`, `of int` for intEnums; a union's carries the member name, its
+  value is skipped), as Smithy requires and smithy-rs does. Deserialisers map unrecognised values
+  and members to it, serialisers send an enum's `Unknown_value` as is and raise
+  `Invalid_argument` for a union's. Error correction fills a missing required enum, intEnum or
+  union with `Unknown_value ""` / `Unknown_value 0` / `Unknown_value ""` (the spec's "unknown
+  variant"). Helpers are in `codegen/Types.ml` (`unknown_constructor` and friends); generation
+  fails if a member's constructor would be `Unknown_value`.
 - **Trade-off accepted:** corrected responses look valid (zero values), and nothing records which
   members were filled.
 - **Compared with the AWS SDK for Rust (smithy-rs):**

@@ -105,8 +105,10 @@ What the generated SDKs already have:
 
 - **Packaging:** per-service packages or libraries; 425 services can't ship as one package, and
   CI must only rebuild what changed.
-- **Forward compatibility:** unknown variants for enums and unions. This is API-breaking, so it
-  must land before 1.0.
+- **Forward compatibility** (done, prototype branch): every enum, intEnum and union has an
+  `Unknown_value` constructor, so responses with values added after generation still
+  deserialise, and unknown enum values can be sent. API-breaking (exhaustive matches need the new
+  case), hence before 1.0.
 - **Testing:** an opt-in live suite generated from the models' `smithy.test#smokeTests` (done:
   108 cases in 70 services, runnable with Eio or Lwt via `smoke_tests/run_smoke.exe`), and every
   conformance suite green with justified skips only.

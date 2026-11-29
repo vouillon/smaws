@@ -221,12 +221,9 @@ Two awsJson 1.0 protocol conformance tests expect the opposite and are skipped f
   ({{:https://smithy.io/2.0/spec/aggregate-types.html#client-error-correction}client error
   correction}). It is filled with its default if the model has one, otherwise with a zero
   value: [false], [0], [""], empty bytes, the Unix epoch for timestamps, [[]] for lists and
-  maps, [`Null] for documents. A required structure is filled the same way, field by field,
-  when that is possible.
-- Required enum and union members cannot be corrected, because the generated variants have no
-  "unknown" case, so their absence is still a deserialisation error. For the same reason, an
-  enum value the SDK does not know about (for instance one AWS added after the SDK was
-  generated) makes the response fail to deserialise.
+  maps, [`Null] for documents, [Unknown_value ""] for enums and unions, [Unknown_value 0] for
+  integer enums. A required structure is filled the same way, field by field, when that is
+  possible.
 
 {b Consequence:} a corrected response looks valid. A misbehaving service that omits a required
 member produces zero values rather than an error: for example, credentials with an empty secret
@@ -234,8 +231,37 @@ and a 1970 expiry. Nothing in the response records that a value was filled in, s
 zero values in fields that should never be empty.
 
 This matches the AWS SDK for Rust, which applies the same error correction to every response.
-Unlike smaws, that SDK gives enums and unions an unknown variant, so it can correct those as
-well.
+
+{3 Enums and unions are open}
+
+AWS adds values to enums, and members to unions, after an SDK is generated. Every generated
+enum, integer enum and union therefore has a last constructor, [Unknown_value], so that a
+response carrying a value this version of the SDK doesn't know still deserialises:
+{ul
+{- an enum value that matches no constructor is [Unknown_value s], [s] being the string
+   received ([Unknown_value i], an [int], for integer enums);}
+{- a union whose member is unknown is [Unknown_value name], [name] being the member's name;
+   its value is skipped.}}
+
+Matches over these types need a case for [Unknown_value]:
+
+{@ocaml[
+let describe (status : Smaws_Clients.DynamoDB.Types.table_status) =
+  match status with
+  | ACTIVE -> "ready"
+  | CREATING | UPDATING -> "busy"
+  | Unknown_value other -> "unknown status " ^ other
+  | _ -> "unavailable"
+]}
+
+You can also send a value the SDK doesn't know: [Unknown_value "NEW_VALUE"] is sent as
+[NEW_VALUE]. A union's [Unknown_value] carries no value, so serialising it raises
+[Invalid_argument].
+
+As every enum and union of a service shares the constructor name, OCaml picks the right type
+from context (a builder argument, a record field, a type annotation); without one, annotate:
+[(Unknown_value "NEW_VALUE" : Types.table_status)]. Once an SDK generated from a newer model
+knows a value, it is deserialised as its own constructor rather than as [Unknown_value].
 
 {2 Retries and timeouts}
 

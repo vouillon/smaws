@@ -98,6 +98,7 @@ end
 type ty =
   | Struct of string
   | Str
+  | Enum of string  (** a string enum, bound as its string value *)
   | Bool
   | List of ty
   | Nullable_list of ty  (** [_ option list]: a sparse list, or the result of a multi-select *)
@@ -127,6 +128,7 @@ let rec ty_of_shape ~shape_resolver name =
   match Shape_resolver.find_shape_by_name ~name shape_resolver with
   | Some (StructureShape _) -> Struct name
   | Some (StringShape _) -> Str
+  | Some (EnumShape enum) when not (Types.is_int_enum enum) -> Enum name
   | Some (BooleanShape _) -> Bool
   | Some (ListShape { target; traits; _ }) ->
       if Ast.Trait.(hasTrait traits isSparseTrait) then Nullable_list (ty_of target)
@@ -167,6 +169,40 @@ let map_value ~namespace_resolver (v : value) ~(f : value -> value) =
       else [%expr Option.map [%e fn] [%e v.expr]]
     in
     { result with expr; optional = true })
+
+(** The string a rule set sees for a value of enum [name]: [Unknown_value s] is [s]. *)
+let enum_to_string ~shape_resolver ~namespace_resolver name =
+  let members =
+    match Shape_resolver.find_shape_by_name ~name shape_resolver with
+    | Some (EnumShape { members; _ }) -> members
+    | _ -> []
+  in
+  let cases =
+    List.filter_map members ~f:(fun m ->
+        match Types.enum_value m with
+        | Some (`String value) ->
+            Some
+              (B.case
+                 ~lhs:(B.ppat_construct (lident_noloc (SafeNames.safeConstructorName m.name)) None)
+                 ~guard:None ~rhs:(const_str value))
+        | Some (`Int _) | None -> None)
+  in
+  let unknown = B.case ~lhs:(Types.unknown_pattern ~var:"s" ()) ~guard:None ~rhs:[%expr s] in
+  B.pexp_fun Nolabel None
+    (B.ppat_constraint [%pat? v] (type_of_struct ~namespace_resolver name))
+    (B.pexp_match [%expr v] (cases @ [ unknown ]))
+
+(** [v] with string enums, alone or in a list, replaced by their string values. *)
+let strings_of_enums ~shape_resolver ~namespace_resolver (v : value) =
+  let to_string = enum_to_string ~shape_resolver ~namespace_resolver in
+  match v.ty with
+  | Enum name ->
+      map_value ~namespace_resolver v ~f:(fun v ->
+          { v with expr = [%expr [%e to_string name] [%e v.expr]]; ty = Str })
+  | List (Enum name) ->
+      map_value ~namespace_resolver v ~f:(fun v ->
+          { v with expr = [%expr List.map [%e to_string name] [%e v.expr]]; ty = List Str })
+  | _ -> v
 
 (** Projections drop the elements for which [inner] is null, as in JMESPath. *)
 let rec to_value ~namespace_resolver = function
@@ -239,11 +275,12 @@ let rec apply ~shape_resolver ~namespace_resolver ~path state (segment : Path.se
                List.find members ~f:(fun (m : Ast.Shape.member) -> String.equal m.name name)
                |> Option.value_or_thunk ~default:(fun () -> fail ("unknown member " ^ name))
              in
-             {
-               expr = B.pexp_field v.expr (lident_noloc (SafeNames.safeMemberName member.name));
-               ty = ty_of_shape ~shape_resolver member.target;
-               optional = not (Ast.Trait.hasTrait member.traits Ast.Trait.isRequiredTrait);
-             }))
+             strings_of_enums ~shape_resolver ~namespace_resolver
+               {
+                 expr = B.pexp_field v.expr (lident_noloc (SafeNames.safeMemberName member.name));
+                 ty = ty_of_shape ~shape_resolver member.target;
+                 optional = not (Ast.Trait.hasTrait member.traits Ast.Trait.isRequiredTrait);
+               }))
   | Value v, Multi_select paths ->
       Value
         (map_value v ~f:(fun v ->
@@ -313,12 +350,6 @@ let static_value : Ast.Trait.staticContextParamValue -> Ppxlib.expression = func
   | StaticContextStringListValue l ->
       value_constructor "String_array" (B.elist (List.map l ~f:const_str))
 
-let member_constructor ~shape_resolver target =
-  match Shape_resolver.find_shape_by_name ~name:target shape_resolver with
-  | Some (StringShape _) -> "String"
-  | Some (BooleanShape _) -> "Bool"
-  | _ -> failwith ("unsupported type for a smithy.rules#contextParam member: " ^ target)
-
 (** An expression of type [Smaws_Lib.Endpoints.params]; it refers to the operation input as
     [request]. Parameters are listed by precedence (static, member, then operation context
     parameters), as the first binding of a name wins. *)
@@ -342,13 +373,21 @@ let generate ~shape_resolver ~namespace_resolver
     Option.value traits ~default:[]
     |> List.find_map ~f:(function Ast.Trait.RulesContextParam p -> Some p | _ -> None)
     |> Option.map ~f:(fun param ->
-        optional_entry param
-          (member_constructor ~shape_resolver target)
-          {
-            expr = B.pexp_field [%expr request] (lident_noloc (SafeNames.safeMemberName name));
-            ty = Other;
-            optional = not (Ast.Trait.hasTrait traits Ast.Trait.isRequiredTrait);
-          })
+        let value =
+          strings_of_enums ~shape_resolver ~namespace_resolver
+            {
+              expr = B.pexp_field [%expr request] (lident_noloc (SafeNames.safeMemberName name));
+              ty = ty_of_shape ~shape_resolver target;
+              optional = not (Ast.Trait.hasTrait traits Ast.Trait.isRequiredTrait);
+            }
+        in
+        let constructor =
+          match value.ty with
+          | Str -> "String"
+          | Bool -> "Bool"
+          | _ -> failwith ("unsupported type for a smithy.rules#contextParam member: " ^ target)
+        in
+        optional_entry param constructor value)
   in
   let operation_context_params =
     Option.value_map operation_shape.input ~default:[] ~f:(fun input ->

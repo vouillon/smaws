@@ -127,3 +127,15 @@
  (name ec2_query_test)
  (modules ec2_query_test)
  (libraries Smaws_Lib smaws-clients.ec2 alcotest))
+
+(test
+ (name open_variants_test)
+ (modules open_variants_test)
+ (libraries
+  Smaws_Lib
+  model_tests_protocols
+  smaws-clients.dynamodb
+  smaws-clients.iam
+  smaws-clients.cloudwatch
+  smaws-clients.ec2
+  alcotest))

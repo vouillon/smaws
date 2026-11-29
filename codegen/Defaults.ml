@@ -142,7 +142,12 @@ let rec zero_value ~shape_resolver ~namespace_resolver ~visiting target =
       | StructureShape structure when not (Set.mem visiting target) ->
           structure_value ~shape_resolver ~namespace_resolver ~visiting:(Set.add visiting target)
             target structure
-      (* Generated enums and unions have no unknown variant to fall back on. *)
+      (* The spec's "unknown variant" for enums and unions. *)
+      | EnumShape enum ->
+          let value = if Types.is_int_enum enum then int_const 0 else const_str "" in
+          Some (Types.unknown_expr value |> type_constraint ~namespace_resolver target)
+      | UnionShape _ ->
+          Some (Types.unknown_expr (const_str "") |> type_constraint ~namespace_resolver target)
       | _ -> None)
 
 (** The value [member] takes when absent from a response: its effective default, or for a required

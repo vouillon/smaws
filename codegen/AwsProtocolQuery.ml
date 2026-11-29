@@ -249,24 +249,27 @@ module Make_serialiser (F : Flavour) = struct
     end
 
   let enum_func_body name (s : Shape.enumShapeDetails) =
-    let match_exp =
-      B.pexp_match (exp_ident "x")
-        (s.members
-        |> List.map ~f:(fun (m : Shape.member) ->
-            let value =
-              List.find_map_exn
-                ~f:(fun (t : Ast.Trait.t) -> match t with EnumValueTrait e -> Some e | _ -> None)
-                Shape.(m.traits |> Option.value ~default:[])
-            in
-            let constructor_name = SafeNames.safeConstructorName m.name in
-            B.case
-              ~lhs:(B.ppat_construct (lident_noloc constructor_name) None)
-              ~guard:None
-              ~rhs:
-                (match value with
-                | `String sv -> const_str sv
-                | `Int iv -> B.pexp_apply (exp_ident "string_of_int") [ (Nolabel, exp_int iv) ])))
+    let cases =
+      List.map s.members ~f:(fun (m : Shape.member) ->
+          let constructor_name = SafeNames.safeConstructorName m.name in
+          B.case
+            ~lhs:(B.ppat_construct (lident_noloc constructor_name) None)
+            ~guard:None
+            ~rhs:
+              (match Option.value_exn (Types.enum_value m) with
+              | `String sv -> const_str sv
+              | `Int iv -> B.pexp_apply (exp_ident "string_of_int") [ (Nolabel, exp_int iv) ]))
     in
+    let unknown_case =
+      B.case
+        ~lhs:(Types.unknown_pattern ~var:"v" ())
+        ~guard:None
+        ~rhs:
+          (if Types.is_int_enum s then
+             B.pexp_apply (exp_ident "string_of_int") [ (Nolabel, exp_ident "v") ]
+           else exp_ident "v")
+    in
+    let match_exp = B.pexp_match (exp_ident "x") (cases @ [ unknown_case ]) in
     let type_name = SafeNames.safeTypeName name in
     exp_fun_untyped "path"
       (B.pexp_fun Nolabel None
@@ -353,7 +356,11 @@ module Make_serialiser (F : Flavour) = struct
           in
           B.case ~lhs:pattern ~guard:None ~rhs)
     in
-    let match_exp = B.pexp_match (exp_ident "x") cases in
+    let unknown_case =
+      B.case ~lhs:(Types.unknown_pattern ()) ~guard:None
+        ~rhs:(Types.unknown_union_member_error name)
+    in
+    let match_exp = B.pexp_match (exp_ident "x") (cases @ [ unknown_case ]) in
     exp_fun_untyped "path"
       (B.pexp_fun Nolabel None
          (B.ppat_constraint
@@ -734,11 +741,17 @@ module Deserialiser = struct
         in
         B.case ~lhs:(pat_const_str xml_tag) ~guard:None ~rhs:reader)
 
-  (* i |> Xml.Parse.Structure.scanSequence [tags] (fun i tag -> match tag with ... | _ -> skip) *)
-  let structure_scan_call ~namespace_resolver ~shape_resolver (members : Shape.member list) =
+  (* i |> Xml.Parse.Structure.scanSequence [tags] (fun i tag -> match tag with ... | _ -> skip).
+     [on_unknown] runs before an unknown element is skipped, with its tag bound to [tag]. *)
+  let structure_scan_call ?on_unknown ~namespace_resolver ~shape_resolver
+      (members : Shape.member list) =
     let xml_tags = List.map members ~f:(fun (mem : Shape.member) -> xml_name mem.traits mem.name) in
     let cases = structure_scan_cases ~namespace_resolver ~shape_resolver members in
-    let wildcard_case = B.case ~lhs:B.ppat_any ~guard:None ~rhs:skip_element_expr in
+    let skip =
+      Option.value_map on_unknown ~default:skip_element_expr ~f:(fun on_unknown ->
+          B.pexp_sequence on_unknown skip_element_expr)
+    in
+    let wildcard_case = B.case ~lhs:B.ppat_any ~guard:None ~rhs:skip in
     xml_call xml_struct_mod "scanSequence"
       [
         (Nolabel, exp_ident "i");
@@ -801,16 +814,30 @@ module Deserialiser = struct
 
   (* A union deserializes like a structure (scan for each known member tag, skip
      the rest), but exactly one member's ref ends up set. Build the variant by
-     checking each ref in member order and wrapping the first that is [Some]. *)
+     checking each ref in member order and wrapping the first that is [Some]; with
+     none set, the first unknown tag seen is an unknown member. Its ref's name can't
+     clash with the members' "r_<name>" refs. *)
   let union_func_body name (descriptor : Shape.structureShapeDetails) ~namespace_resolver
       ~shape_resolver () =
     let type_name_str = SafeNames.safeTypeName name in
     let type_name = B.ptyp_constr (lident_noloc type_name_str) [] in
     let members = descriptor.members in
-    let ref_bindings = structure_ref_bindings members in
-    let scan_call = structure_scan_call ~namespace_resolver ~shape_resolver members in
+    let ref_bindings =
+      B.value_binding ~pat:(B.ppat_var (Location.mknoloc "unknown__")) ~expr:[%expr ref None]
+      :: structure_ref_bindings members
+    in
+    let scan_call =
+      structure_scan_call
+        ~on_unknown:[%expr if !unknown__ = None then unknown__ := Some tag]
+        ~namespace_resolver ~shape_resolver members
+    in
     let select_expr =
-      List.fold_right members ~init:[%expr failwith "no union member present in xml response"]
+      List.fold_right members
+        ~init:
+          [%expr
+            match !unknown__ with
+            | Some tag -> [%e Types.unknown_expr [%expr tag]]
+            | None -> failwith "no union member present in xml response"]
         ~f:(fun mem acc ->
           let constructor = SafeNames.safeConstructorName mem.name in
           let deref =
@@ -849,26 +876,23 @@ module Deserialiser = struct
     let type_name_str = SafeNames.safeTypeName name in
     let type_name = B.ptyp_constr (lident_noloc type_name_str) [] in
     let cases =
-      s.members
-      |> List.map ~f:(fun (m : Shape.member) ->
-          let value =
-            List.find_map_exn
-              ~f:(fun (t : Ast.Trait.t) -> match t with EnumValueTrait e -> Some e | _ -> None)
-              Shape.(m.traits |> Option.value ~default:[])
-          in
+      List.map s.members ~f:(fun (m : Shape.member) ->
           let pattern =
-            match value with
+            match Option.value_exn (Types.enum_value m) with
             | `String sv -> pat_const_str sv
             | `Int iv -> pat_const_str (Int.to_string iv)
           in
           B.case ~lhs:pattern ~guard:None
             ~rhs:(B.pexp_construct (lident_noloc (SafeNames.safeConstructorName m.name)) None))
     in
-    let failure_case =
-      B.case ~lhs:B.ppat_any ~guard:None ~rhs:[%expr failwith "unknown enum value"]
+    let unknown_case =
+      B.case ~lhs:B.ppat_any ~guard:None
+        ~rhs:
+          (Types.unknown_expr
+             (if Types.is_int_enum s then [%expr int_of_string s] else exp_ident "s"))
     in
     (* Read data directly from the current position (caller already opened the element) *)
-    let match_exp = B.pexp_match (exp_ident "s") (cases @ [ failure_case ]) in
+    let match_exp = B.pexp_match (exp_ident "s") (cases @ [ unknown_case ]) in
     exp_fun_untyped "i"
       (B.pexp_let Nonrecursive
          [

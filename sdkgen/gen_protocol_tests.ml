@@ -230,7 +230,7 @@ and value_mapper ~shape_resolver ~target ~value =
       | Some member ->
           let constructor_name = Codegen.SafeNames.safeConstructorName member.name in
           B.pexp_construct (Location.mknoloc (Ppxlib.Lident constructor_name)) None
-      | None -> failwith ("Unknown enum value in " ^ target ^ ": " ^ enum_value))
+      | None -> Codegen.Types.unknown_expr (B.estring enum_value))
   | EnumShape es, `Int enum_value -> (
       let enum_member =
         List.find es.members ~f:(fun m ->
@@ -247,7 +247,7 @@ and value_mapper ~shape_resolver ~target ~value =
       | Some member ->
           let constructor_name = Codegen.SafeNames.safeConstructorName member.name in
           B.pexp_construct (Location.mknoloc (Ppxlib.Lident constructor_name)) None
-      | None -> failwith ("Unknown enum value in " ^ target ^ ": " ^ Int.to_string enum_value))
+      | None -> Codegen.Types.unknown_expr (B.eint enum_value))
   | BlobShape x, `String blob_value ->
       B.pexp_apply
         (builtin_type_expr [ "Blob"; "of_string" ])

@@ -4,4 +4,5 @@ let () =
       ("SafeNames", SafeNames_test.test_suite);
       ("Docs", Docs_test.test_suite);
       ("Printing", Printing_test.test_suite);
+      ("Types", Types_test.test_suite);
     ]

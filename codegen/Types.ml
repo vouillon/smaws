@@ -150,6 +150,50 @@ let empty_type_constructor ?docs ~name ~traits () =
     ~name:(Location.mknoloc (SafeNames.safeConstructorName name))
     ~args:(Pcstr_tuple []) ~doc_string ()
 
+(** The catch-all constructor of every generated enum, intEnum and union, which keeps them open as
+    Smithy requires: clients must accept, and be able to send, values added to the model after they
+    were generated. *)
+let unknown_constructor = "Unknown_value"
+
+let enum_value (m : Ast.Shape.member) =
+  Option.value m.traits ~default:[]
+  |> List.find_map ~f:(function Ast.Trait.EnumValueTrait v -> Some v | _ -> None)
+
+(* The parser folds intEnum shapes into EnumShape; their members carry integer values. *)
+let is_int_enum (s : Ast.Shape.enumShapeDetails) =
+  List.exists s.members ~f:(fun m ->
+      match enum_value m with Some (`Int _) -> true | Some (`String _) | None -> false)
+
+let check_no_unknown_collision ~shape (members : Ast.Shape.member list) =
+  List.find members ~f:(fun m ->
+      String.equal (SafeNames.safeConstructorName m.name) unknown_constructor)
+  |> Option.iter ~f:(fun (m : Ast.Shape.member) ->
+      failwith
+        (Fmt.str "%s: member %s would generate constructor %s, which is reserved for unknown values"
+           shape m.name unknown_constructor))
+
+let unknown_type_constructor ~arg ~doc_string () =
+  type_constructor
+    ~name:(Location.mknoloc unknown_constructor)
+    ~args:(Pcstr_tuple [ arg ]) ~doc_string ()
+
+(* Patterns and expressions are unqualified: generated code that matches on these types opens the
+   module that defines them or constrains the matched value's type. *)
+let unknown_pattern ?var () =
+  B.ppat_construct
+    (Location.mknoloc (Longident.Lident unknown_constructor))
+    (Some (Option.value_map var ~default:B.ppat_any ~f:(fun v -> B.ppat_var (Location.mknoloc v))))
+
+let unknown_expr arg =
+  B.pexp_construct (Location.mknoloc (Longident.Lident unknown_constructor)) (Some arg)
+
+(** Raised when serialising an unknown union member, whose value was not kept. *)
+let unknown_union_member_error name =
+  let message =
+    Fmt.str "%s: %s has no value to serialise" (SafeNames.safeTypeName name) unknown_constructor
+  in
+  [%expr Stdlib.invalid_arg [%e B.estring message]]
+
 let make_basic_type_declaration ctx ~name ~descriptor ~namespace_resolver =
   let basic_type = make_basic_type_manifest ctx descriptor ~namespace_resolver () in
   type_declaration ~name ~is_exception_type:false ~kind:Ptype_abstract ~manifest:(Some basic_type)
@@ -180,11 +224,16 @@ let make_complex_type_declaration ?docs ctx ~name ~(descriptor : Ast.Shape.shape
 
       type_declaration ~name ~is_exception_type ~kind:(Ptype_record structure_members) ~doc_string
         ()
-  | EnumShape { traits; members } ->
+  | EnumShape ({ traits; members } as enum) ->
+      check_no_unknown_collision ~shape:name members;
       let enum_members =
-        members
-        |> List.map ~f:(fun ({ name; traits; _ } : member) ->
+        List.map members ~f:(fun ({ name; traits; _ } : member) ->
             empty_type_constructor ?docs ~name ~traits ())
+        @ [
+            unknown_type_constructor
+              ~arg:(if is_int_enum enum then [%type: int] else [%type: string])
+              ~doc_string:"A value this version of the SDK doesn't know." ();
+          ]
       in
 
       let doc_string = Docs.convert_docs ?env:docs traits in
@@ -204,14 +253,20 @@ let make_complex_type_declaration ?docs ctx ~name ~(descriptor : Ast.Shape.shape
       type_declaration ~name ~is_exception_type ~kind:Ptype_abstract ~manifest:(Some list_type)
         ~doc_string ()
   | UnionShape { traits; members } ->
+      check_no_unknown_collision ~shape:name members;
       let union_members =
-        members
-        |> List.map ~f:(fun ({ name; target; traits } : member) ->
+        List.map members ~f:(fun ({ name; target; traits } : member) ->
             let doc_string = Docs.convert_docs ?env:docs traits in
             type_constructor
               ~name:(Location.mknoloc (SafeNames.safeConstructorName name))
               ~args:(Pcstr_tuple [ resolve ctx ~name:target ~namespace_resolver () ])
               ~doc_string ())
+        @ [
+            unknown_type_constructor ~arg:[%type: string]
+              ~doc_string:
+                "A member this version of the SDK doesn't know: its name (the value is skipped)."
+              ();
+          ]
       in
 
       let doc_string = Docs.convert_docs ?env:docs traits in

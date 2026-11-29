@@ -137,10 +137,69 @@ let path_tests =
     rejects "Items | [0]";
   ]
 
+(* Enum-typed parameters are bound to the enum's string value, an unknown one included. *)
+let enum_param_tests =
+  let open Smithy_ast in
+  let shape name descriptor = { Dependencies.name; descriptor; targets = []; recursWith = None } in
+  let member ?(traits = []) name target = { Shape.name; target; traits = Some traits } in
+  let shape_resolver =
+    Codegen.Shape_resolver.make
+      [
+        shape "test#Mode"
+          (EnumShape
+             {
+               members =
+                 [ member ~traits:[ EnumValueTrait (`String "fast") ] "FAST" "smithy.api#Unit" ];
+               traits = None;
+             });
+        shape "test#Modes" (ListShape { target = "test#Mode"; traits = None; memberTraits = None });
+        shape "test#Input"
+          (StructureShape
+             {
+               members =
+                 [
+                   member ~traits:[ RulesContextParam "Mode" ] "Mode" "test#Mode";
+                   member "Modes" "test#Modes";
+                 ];
+               traits = None;
+             });
+      ]
+  in
+  let namespace_resolver =
+    Codegen.Namespace_resolver.Namespace_resolver.create ~current_namespace:"test"
+      ~namespace_module_mapping:(Base.Map.Poly.of_alist_exn [ ("test", "Test") ])
+  in
+  let generated traits =
+    Codegen.Endpoint_params.generate ~shape_resolver ~namespace_resolver
+      ~operation_shape:
+        {
+          input = Some "test#Input";
+          output = None;
+          errors = None;
+          documentation = None;
+          traits = Some traits;
+        }
+    |> Ppxlib.Pprintast.string_of_expression
+    |> Str.global_replace (Str.regexp "[ \n]+") " "
+    |> Str.global_replace (Str.regexp "p__[0-9]+") "p"
+  in
+  let binds name traits expected =
+    Alcotest.test_case name `Quick (fun () ->
+        Alcotest.(check string) "generated" expected (generated traits))
+  in
+  [
+    binds "contextParam" []
+      {|List.filter_map Fun.id [Option.map (fun v -> ("Mode", (Smaws_Lib.Endpoints.String v))) (Option.map (fun p -> (fun (v : mode) -> match v with | FAST -> "fast" | Unknown_value s -> s) p) request.mode)]|};
+    binds "operationContextParams"
+      [ RulesOperationContextParams [ ("Modes", { path = "Modes" }) ] ]
+      {|List.filter_map Fun.id [Option.map (fun v -> ("Mode", (Smaws_Lib.Endpoints.String v))) (Option.map (fun p -> (fun (v : mode) -> match v with | FAST -> "fast" | Unknown_value s -> s) p) request.mode); Option.map (fun v -> ("Modes", (Smaws_Lib.Endpoints.String_array v))) (Option.map (fun p -> List.map (fun (v : mode) -> match v with | FAST -> "fast" | Unknown_value s -> s) p) request.modes)]|};
+  ]
+
 let () =
   Alcotest.run "Endpoint rules"
     [
       ("templates", template_tests);
       ("expressions", expr_tests);
       ("operationContextParams paths", path_tests);
+      ("enum parameters", enum_param_tests);
     ]

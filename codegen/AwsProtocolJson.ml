@@ -90,59 +90,64 @@ module Serialiser = struct
     Longident.unflatten resolved_name |> Option.value_exn
 
   let enum_func_body name (s : Shape.enumShapeDetails) =
-    let match_exp =
-      B.pexp_match (exp_ident "x")
-        (s.members
-        |> List.map ~f:(fun (m : Shape.member) ->
-            let value =
-              List.find_map_exn
-                ~f:(fun (t : Ast.Trait.t) -> match t with EnumValueTrait e -> Some e | _ -> None)
-                Shape.(m.traits |> Option.value ~default:[])
-            in
-            let name = SafeNames.safeConstructorName m.name in
-            B.case
-              ~lhs:(B.ppat_construct (lident_noloc name) None)
-              ~guard:None
-              ~rhs:
-                (match value with
-                | `String value -> B.pexp_variant "String" (Some (exp_str value))
-                | `Int value -> B.pexp_variant "Int" (Some (exp_int value)))))
+    let cases =
+      List.map s.members ~f:(fun (m : Shape.member) ->
+          let name = SafeNames.safeConstructorName m.name in
+          B.case
+            ~lhs:(B.ppat_construct (lident_noloc name) None)
+            ~guard:None
+            ~rhs:
+              (match Option.value_exn (Types.enum_value m) with
+              | `String value -> B.pexp_variant "String" (Some (exp_str value))
+              | `Int value -> B.pexp_variant "Int" (Some (exp_int value))))
     in
-
-    exp_fun "x" (SafeNames.safeTypeName name) match_exp
+    let unknown_case =
+      B.case
+        ~lhs:(Types.unknown_pattern ~var:"v" ())
+        ~guard:None
+        ~rhs:
+          (B.pexp_variant (if Types.is_int_enum s then "Int" else "String") (Some (exp_ident "v")))
+    in
+    exp_fun "x" (SafeNames.safeTypeName name)
+      (B.pexp_match (exp_ident "x") (cases @ [ unknown_case ]))
 
   let union_func_body name (s : Shape.structureShapeDetails)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+    let unknown_case =
+      B.case ~lhs:(Types.unknown_pattern ()) ~guard:None
+        ~rhs:(Types.unknown_union_member_error name)
+    in
     let match_exp =
       B.pexp_match (exp_ident "x")
-        (s.members
-        |> List.map ~f:(fun (m : Shape.member) ->
-            let constructor = lident_noloc (SafeNames.safeConstructorName m.name) in
-            let pattern =
-              B.ppat_construct constructor (Some (B.ppat_var (Location.mknoloc "arg")))
-            in
-            let expression =
-              B.pexp_apply (exp_ident "assoc_to_yojson")
-                [
-                  ( Nolabel,
-                    B.elist
-                      [
-                        B.pexp_tuple
-                          [
-                            const_str m.name;
-                            B.pexp_construct (lident_noloc "Some")
-                              (Some
-                                 (B.pexp_apply
-                                    (B.pexp_ident
-                                       (Location.mknoloc
-                                          (func_name ~member_traits:m.traits ~shape_traits:s.traits
-                                             ~namespace_resolver m.target)))
-                                    [ (Nolabel, exp_ident "arg") ]));
-                          ];
-                      ] );
-                ]
-            in
-            B.case ~lhs:pattern ~guard:None ~rhs:expression))
+        ((s.members
+         |> List.map ~f:(fun (m : Shape.member) ->
+             let constructor = lident_noloc (SafeNames.safeConstructorName m.name) in
+             let pattern =
+               B.ppat_construct constructor (Some (B.ppat_var (Location.mknoloc "arg")))
+             in
+             let expression =
+               B.pexp_apply (exp_ident "assoc_to_yojson")
+                 [
+                   ( Nolabel,
+                     B.elist
+                       [
+                         B.pexp_tuple
+                           [
+                             const_str m.name;
+                             B.pexp_construct (lident_noloc "Some")
+                               (Some
+                                  (B.pexp_apply
+                                     (B.pexp_ident
+                                        (Location.mknoloc
+                                           (func_name ~member_traits:m.traits ~shape_traits:s.traits
+                                              ~namespace_resolver m.target)))
+                                     [ (Nolabel, exp_ident "arg") ]));
+                           ];
+                       ] );
+                 ]
+             in
+             B.case ~lhs:pattern ~guard:None ~rhs:expression))
+        @ [ unknown_case ])
     in
 
     exp_fun "x" (SafeNames.safeTypeName name) match_exp
@@ -417,20 +422,13 @@ module Deserialiser = struct
           in
           B.case ~lhs:pattern ~guard:None ~rhs:expression)
     in
-    let failure_cases =
-      [
-        B.case
-          ~lhs:(B.ppat_alias B.ppat_any (Location.mknoloc "unknown"))
-          ~guard:None
-          ~rhs:
-            [%expr
-              raise
-                (deserialize_unknown_enum_value_error path
-                   [%e B.pexp_constant (Pconst_string (name |> Util.symbolName, loc, None))]
-                   unknown)];
-      ]
+    let unknown_case =
+      B.case
+        ~lhs:(B.ppat_var (Location.mknoloc "unknown"))
+        ~guard:None
+        ~rhs:(Types.unknown_expr (exp_ident "unknown"))
     in
-    let match_exp = B.pexp_match (exp_ident "key") (cases @ failure_cases) in
+    let match_exp = B.pexp_match (exp_ident "key") (cases @ [ unknown_case ]) in
     let type_name_s = SafeNames.safeTypeName name in
 
     let type_name = B.ptyp_constr (lident_noloc type_name_s) [] in
@@ -445,13 +443,8 @@ module Deserialiser = struct
     let cases =
       s.members
       |> List.map ~f:(fun (m : Ast.Shape.member) ->
-          let value =
-            List.find_map_exn
-              ~f:(fun (t : Ast.Trait.t) -> match t with EnumValueTrait e -> Some e | _ -> None)
-              Shape.(m.traits |> Option.value ~default:[])
-          in
           let pattern =
-            match value with
+            match Option.value_exn (Types.enum_value m) with
             | `String value ->
                 B.ppat_variant "String" (Some (B.ppat_constant (Pconst_string (value, loc, None))))
             | `Int value ->
@@ -464,18 +457,20 @@ module Deserialiser = struct
           B.case ~lhs:pattern ~guard:None ~rhs:constructor_exp)
     in
     let name_const = B.pexp_constant (Pconst_string (name |> Util.symbolName, loc, None)) in
-    let failure_cases =
-      (* TODO: this is incorrect, it could be a string or int *)
+    let fallback_cases =
       [
         B.case
-          ~lhs:(B.ppat_variant "String" (Some (B.ppat_var (Location.mknoloc "value"))))
+          ~lhs:
+            (B.ppat_variant
+               (if Types.is_int_enum s then "Int" else "String")
+               (Some (B.ppat_var (Location.mknoloc "value"))))
           ~guard:None
-          ~rhs:[%expr raise (deserialize_unknown_enum_value_error path [%e name_const] value)];
+          ~rhs:(Types.unknown_expr (exp_ident "value"));
         B.case ~lhs:B.ppat_any ~guard:None
           ~rhs:[%expr raise (deserialize_wrong_type_error path [%e name_const])];
       ]
     in
-    let match_exp = B.pexp_match (exp_ident "tree") (cases @ failure_cases) in
+    let match_exp = B.pexp_match (exp_ident "tree") (cases @ fallback_cases) in
     let type_name_s = SafeNames.safeTypeName name in
 
     let type_name = B.ptyp_constr (lident_noloc type_name_s) [] in
