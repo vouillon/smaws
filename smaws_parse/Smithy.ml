@@ -263,6 +263,72 @@ let parseSmokeTests (json : Yojson.Safe.t) =
              })))
   with Type_error (message, _) -> Error (CustomError ("smokeTests: " ^ message))
 
+let parsePaginated (json : Yojson.Safe.t) =
+  let open Yojson.Safe.Util in
+  try
+    let field name = json |> member name |> to_string_option in
+    Ok
+      (Trait.PaginatedTrait
+         {
+           inputToken = field "inputToken";
+           outputToken = field "outputToken";
+           items = field "items";
+           pageSize = field "pageSize";
+         })
+  with Type_error (message, _) -> Error (CustomError ("paginated: " ^ message))
+
+(* smithy.waiters#waitable: a map from waiter names to waiters. *)
+let parseWaitable (json : Yojson.Safe.t) =
+  let open Yojson.Safe.Util in
+  let fail message = raise (Type_error ("waitable: " ^ message, json)) in
+  let path_matcher matcher =
+    {
+      Trait.path = matcher |> member "path" |> to_string;
+      expected = matcher |> member "expected" |> to_string;
+      comparator =
+        (match matcher |> member "comparator" |> to_string with
+        | "stringEquals" -> StringEquals
+        | "booleanEquals" -> BooleanEquals
+        | "allStringEquals" -> AllStringEquals
+        | "anyStringEquals" -> AnyStringEquals
+        | other -> fail ("unknown comparator " ^ other));
+    }
+  in
+  let acceptor json =
+    {
+      Trait.state =
+        (match json |> member "state" |> to_string with
+        | "success" -> WaiterSuccess
+        | "failure" -> WaiterFailure
+        | "retry" -> WaiterRetry
+        | other -> fail ("unknown state " ^ other));
+      matcher =
+        (match json |> member "matcher" with
+        | `Assoc [ ("output", m) ] -> MatchOutput (path_matcher m)
+        | `Assoc [ ("inputOutput", m) ] -> MatchInputOutput (path_matcher m)
+        | `Assoc [ ("success", `Bool b) ] -> MatchSuccess b
+        | `Assoc [ ("errorType", `String e) ] -> MatchErrorType e
+        | m -> fail ("unknown matcher " ^ Yojson.Safe.to_string m));
+    }
+  in
+  try
+    Ok
+      (Trait.WaitableTrait
+         (json |> to_assoc
+         |> List.map ~f:(fun (name, waiter) ->
+             let int name default =
+               match waiter |> member name with `Null -> default | v -> to_int v
+             in
+             {
+               Trait.waiterName = name;
+               waiterDocumentation = waiter |> member "documentation" |> to_string_option;
+               acceptors = waiter |> member "acceptors" |> to_list |> List.map ~f:acceptor;
+               minDelay = int "minDelay" 2;
+               maxDelay = int "maxDelay" 120;
+               deprecated = (match waiter |> member "deprecated" with `Bool b -> b | _ -> false);
+             })))
+  with Type_error (message, _) -> Error (CustomError message)
+
 let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
   let open Result in
   let traitValue =
@@ -288,7 +354,7 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
         value |> parseObject |> field "name" |> parseString >>| fun name ->
         Trait.AwsAuthSigV4Trait name
     | "aws.protocols#awsQuery" -> Ok Trait.AwsProtocolAwsQueryTrait
-    | "smithy.api#paginated" -> Ok Trait.PaginatedTrait
+    | "smithy.api#paginated" -> value |> raw >>= parsePaginated
     | "smithy.api#pattern" -> value |> parseString >>| fun pattern -> Trait.PatternTrait pattern
     | "smithy.api#cors" -> Ok CorsTrait
     | "aws.protocols#restJson1" -> Ok Trait.AwsProtocolRestJson1Trait
@@ -367,7 +433,7 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
     | "smithy.api#http" -> Ok Trait.HttpTrait
     | "smithy.api#idempotent" -> Ok Trait.IdempotentTrait
     | "smithy.api#readonly" -> Ok Trait.ReadonlyTrait
-    | "smithy.waiters#waitable" -> Ok Trait.WaitableTrait
+    | "smithy.waiters#waitable" -> value |> raw >>= parseWaitable
     | "smithy.api#endpoint" -> Ok Trait.EndpointTrait
     | "smithy.api#auth" -> Ok Trait.AuthTrait
     | "smithy.api#optionalAuth" -> Ok Trait.OptionalAuthTrait

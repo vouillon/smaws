@@ -198,6 +198,60 @@ These return a result type. We recommend binding the [let+] operator to [Result.
 let (let+) r b = Result.bind r b
 ]}
 
+{2:pagination Paginated operations}
+
+Operations whose results come in pages (3,500 of them, those the models mark [paginated]) have
+three more values in their module:
+{ul
+{- [paginator]: how the next page's input follows from a page's output, for any backend;}
+{- [pages ctx input]: the pages as a [Seq.t] of results, each page fetched as the sequence is
+   read (so [Seq.take] stops early);}
+{- [items output]: the items of a page, when the model names them ([[]] when a page has none).}}
+
+{@ocaml[
+let all_tables ctx =
+  let open Smaws_Clients.DynamoDB in
+  ListTables.pages ctx (make_list_tables_input ())
+  |> Seq.map (Result.map ListTables.items)
+  |> List.of_seq
+]}
+
+A failed page is the last element of the sequence. As in the other AWS SDKs, pagination also
+stops when a page has no next token, an empty one, or the token just sent. With Lwt,
+[Smaws_lwt.pages ctx ListTables.paginator input] gives an [Lwt_seq.t]. Pages share the context's
+retry state, and each page's request is retried like any other.
+
+{2:waiters Waiters}
+
+Services whose models define waiters (69 of them) have a [Waiters] module: each waiter polls an
+operation until a resource reaches a state, as the AWS SDKs do. A waiter needs the maximum time to
+wait, in seconds:
+
+{@ocaml[
+let create_and_wait ctx input =
+  let open Smaws_Clients.DynamoDB in
+  match CreateTable.request ctx input with
+  | Error _ as e -> e
+  | Ok _ -> (
+      match
+        Waiters.wait_until_table_exists ctx ~max_wait:300.
+          (make_describe_table_input ~table_name:input.table_name ())
+      with
+      | Ok _ -> Ok ()
+      | Error (Smaws_Lib.Waiter.Failure_state _) -> ...  (* it will never be ACTIVE *)
+      | Error (Operation_failed (e, _)) -> ...  (* an error the waiter doesn't expect *)
+      | Error (Max_wait_exceeded _) -> ...)
+]}
+
+Each poll's result is matched against the waiter's acceptors from the model, in order: the first
+that matches says whether the wait succeeded, failed or goes on. An error that no acceptor expects
+ends the wait. Between polls the waiter backs off exponentially, with jitter, within the delays the
+model sets (2 to 120 s by default), and it polls one last time when [max_wait] runs out. [Ok]
+carries the last result; it is an error when that is what the waiter waits for (e.g.
+[wait_until_table_not_exists] ends with [ResourceNotFoundException]). The acceptors match outputs
+with JMESPath expressions, which {!Smaws_Lib.Jmespath} evaluates. With Lwt,
+[Smaws_lwt.wait ctx ~max_wait Waiters.table_exists input] does the same.
+
 {2:missing-values Optional fields, defaults and missing values}
 
 Smithy models mark structure members as required or optional, and may give them a default

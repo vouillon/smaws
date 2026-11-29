@@ -19,8 +19,6 @@ Coverage of the models in `api-models-aws` (425 services, 18,755 operations):
 That is 169 services and about 47% of operations. The models also use runtime features smaws
 lacks:
 
-- 3,594 paginated operations;
-- waiters in 69 services;
 - 61 streaming shapes;
 - 33 operations with flexible checksums.
 
@@ -30,6 +28,8 @@ What the generated SDKs already have:
 - endpoint resolution compiled from the models' rule sets (all 6,303 endpoint tests pass);
 - the awsJson 1.0, awsJson 1.1, awsQuery and ec2Query conformance suites;
 - `@default` handling and client error correction (see AGENTS.md);
+- paginators (1,657 operations in 147 services; 3,594 in all the models) and waiters (198 in 37
+  services; 374 in 69 services in all the models), see Phase 2;
 - odoc documentation with cross-references.
 
 ## Phase 0: architecture
@@ -100,7 +100,15 @@ What the generated SDKs already have:
     over the transport-agnostic runner, so every backend gets them. That is why they come after
     Phase 0.
 - **Streaming:** request and response bodies that aren't fully held in memory, and event streams.
-- **Paginators and waiters**, generated from the `paginated` and `waitable` traits.
+- **Paginators and waiters** (done, prototype branch), generated from the `paginated` and
+  `waitable` traits for every generated service. Paginators: a `paginator` value per operation
+  (how a page's output gives the next input), `pages` as a `Seq.t` (`Lwt_seq.t` with Lwt) and
+  `items`; pagination stops on an error or a missing, empty or repeated token, as in smithy-rs.
+  Waiters: a `Waiters` module per service, run by the runner with the Smithy spec's acceptor
+  order and backoff; their JMESPath expressions are evaluated by an interpreter in `smaws-lib`
+  (`Jmespath`, no new dependency) over generated converters, and checked at generation time.
+  *Remaining:* S3's `isTruncated` paginators with restXml; `inputOutput` matchers (unused by the
+  AWS models today).
 - **Payload features:** flexible checksums, request compression, presigned URLs.
 
 ## Phase 3: scale and API stability (towards 1.0)

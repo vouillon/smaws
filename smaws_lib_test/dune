@@ -139,3 +139,18 @@
   smaws-clients.cloudwatch
   smaws-clients.ec2
   alcotest))
+
+(test
+ (name paginator_test)
+ (modules paginator_test)
+ (libraries Smaws_Lib smaws-clients.dynamodb alcotest yojson))
+
+(test
+ (name jmespath_test)
+ (modules jmespath_test)
+ (libraries Smaws_Lib alcotest fmt yojson))
+
+(test
+ (name waiter_test)
+ (modules waiter_test)
+ (libraries Smaws_Lib smaws-clients.dynamodb alcotest))

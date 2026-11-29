@@ -250,7 +250,7 @@ let write_operations ~output_dir t =
   and r2 =
     write_output ~output_dir ~filename:(filename ^ ".mli") (fun output_fmt ->
         Gen_operations.generate_mli ~name ~service ~operation_shapes ~structure_shapes
-          ~alias_context ~namespace_resolver output_fmt)
+          ~alias_context ~namespace_resolver ~shape_resolver output_fmt)
   in
   Result.all_unit [ r1; r2 ]
 
@@ -373,6 +373,7 @@ let smoke_cases ~service_name { shape_resolver; operation_shapes; _ } =
 let write_module ~output_dir ~filename t =
   let {
     namespace;
+    shape_resolver;
     service_details;
     operation_shapes;
     structure_shapes;
@@ -395,7 +396,7 @@ let write_module ~output_dir ~filename t =
   let r2 =
     write_output ~output_dir ~filename:(filename ^ ".mli") (fun output_fmt ->
         Gen_module.generate_mli ~service_details ~namespace_resolver ~operation_shapes
-          ~structure_shapes ~alias_context ~protocol output_fmt)
+          ~structure_shapes ~alias_context ~shape_resolver ~protocol output_fmt)
   in
   Result.all_unit [ r1; r2 ]
 

@@ -1,3 +1,8 @@
+; The JMESPath parser of the runtime, to check the waiters' expressions at generation time.
+
+(copy_files#
+ (files ../smaws_lib/Jmespath.ml))
+
 (library
  (name codegen)
  (libraries

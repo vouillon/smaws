@@ -91,4 +91,20 @@ let request t operation input =
       |> Result.map_error fst)
     (call t operation input)
 
+let without_metadata result =
+  result |> Result.map (fun (response : _ Response.t) -> response.response) |> Result.map_error fst
+
+let pages_with_metadata t paginator input =
+  let next =
+    Runner_lwt.pages ~retry:t.retry t.transport ~config:t.config ~credentials:t.credentials
+      ~now:Unix.gettimeofday paginator input
+  in
+  Lwt_seq.unfold_lwt (fun () -> Lwt.map (Option.map (fun page -> (page, ()))) (next ())) ()
+
+let pages t paginator input = Lwt_seq.map without_metadata (pages_with_metadata t paginator input)
+
+let wait t ~max_wait waiter input =
+  Runner_lwt.wait ~retry:t.retry t.transport ~config:t.config ~credentials:t.credentials
+    ~now:Unix.gettimeofday ~max_wait waiter input
+
 let send t request = Transport.send t.transport request

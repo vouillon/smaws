@@ -101,6 +101,42 @@ type smokeTest = {
 }
 [@@deriving show, equal]
 
+type paginated = {
+  inputToken : string option;
+  outputToken : string option;  (** a path: members separated by dots *)
+  items : string option;  (** a path *)
+  pageSize : string option;
+}
+[@@deriving show, equal]
+(** [smithy.api#paginated]. On a service, the defaults of its operations' traits. *)
+
+type waiterComparator = StringEquals | BooleanEquals | AllStringEquals | AnyStringEquals
+[@@deriving show, equal]
+
+type waiterPathMatcher = { path : string; expected : string; comparator : waiterComparator }
+[@@deriving show, equal]
+
+type waiterMatcher =
+  | MatchOutput of waiterPathMatcher
+  | MatchInputOutput of waiterPathMatcher
+  | MatchSuccess of bool
+  | MatchErrorType of string  (** an error shape id or name *)
+[@@deriving show, equal]
+
+type waiterState = WaiterSuccess | WaiterFailure | WaiterRetry [@@deriving show, equal]
+type waiterAcceptor = { state : waiterState; matcher : waiterMatcher } [@@deriving show, equal]
+
+type waiter = {
+  waiterName : string;
+  waiterDocumentation : string option;
+  acceptors : waiterAcceptor list;
+  minDelay : int;  (** seconds, 2 by default *)
+  maxDelay : int;  (** seconds, 120 by default *)
+  deprecated : bool;
+}
+[@@deriving show, equal]
+(** A waiter of [smithy.waiters#waitable]. *)
+
 type t =
   | ApiTitleTrait of string
   | ApiXmlNamespaceTrait of string
@@ -162,7 +198,7 @@ type t =
   | MediaTypeTrait of string
   | OptionalAuthTrait
   | OutputTrait
-  | PaginatedTrait
+  | PaginatedTrait of paginated
   | PatternTrait of string
   | RangeTrait of float option * float option
   | ReadonlyTrait
@@ -186,7 +222,7 @@ type t =
   | TimestampFormatTrait of timestampFormat
   | TestSmokeTests of smokeTest list
   | TestHttpResponseTests of httpResponseTest list
-  | WaitableTrait
+  | WaitableTrait of waiter list
   | XmlAttributeTrait
   | XmlFlattenedTrait
   | XmlNameTrait of string

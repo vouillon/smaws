@@ -1,6 +1,124 @@
 open Smithy_ast
 open Exceptions
 
+(* The paginator items of each paginated operation, by operation module name. *)
+let paginators ~(service : Shape.serviceShapeDetails) ~operation_shapes ~shape_resolver =
+  Base.List.filter_map operation_shapes ~f:(fun (operation_name, operation_shape, _) ->
+      Codegen.Paginators.info ~shape_resolver ~service_traits:service.traits ~operation_name
+        operation_shape
+      |> Option.map (fun info -> (Codegen.SafeNames.safeConstructorName operation_name, info)))
+
+let module_name = function Some name -> name | None -> ""
+
+(* Append [extra name] to the structure of each operation module [name]. *)
+let extend_modules ~extra (structure : Ppxlib.structure) =
+  List.map
+    (fun (item : Ppxlib.structure_item) ->
+      match item.pstr_desc with
+      | Pstr_module
+          ({ pmb_name; pmb_expr = { pmod_desc = Pmod_structure items; _ } as expr; _ } as binding)
+        -> (
+          match extra (module_name pmb_name.txt) with
+          | [] -> item
+          | more ->
+              {
+                item with
+                pstr_desc =
+                  Pstr_module
+                    {
+                      binding with
+                      pmb_expr = { expr with pmod_desc = Pmod_structure (items @ more) };
+                    };
+              })
+      | _ -> item)
+    structure
+
+(* The same for signatures; [extra] also gets the module's [operation] type. *)
+let extend_module_sigs ~extra (signature : Ppxlib.signature) =
+  List.map
+    (fun (item : Ppxlib.signature_item) ->
+      match item.psig_desc with
+      | Psig_module
+          ({ pmd_name; pmd_type = { pmty_desc = Pmty_signature items; _ } as type_; _ } as
+           declaration) -> (
+          let operation_type =
+            List.find_map
+              (fun (item : Ppxlib.signature_item) ->
+                match item.psig_desc with
+                | Psig_value { pval_name = { txt = "operation"; _ }; pval_type; _ } ->
+                    Some pval_type
+                | _ -> None)
+              items
+          in
+          match Option.map (extra (module_name pmd_name.txt)) operation_type with
+          | None | Some [] -> item
+          | Some more ->
+              {
+                item with
+                psig_desc =
+                  Psig_module
+                    {
+                      declaration with
+                      pmd_type = { type_ with pmty_desc = Pmty_signature (items @ more) };
+                    };
+              })
+      | _ -> item)
+    signature
+
+let with_paginators ~service ~operation_shapes ~shape_resolver ~alias_context ~namespace_resolver
+    structure =
+  let paginators = paginators ~service ~operation_shapes ~shape_resolver in
+  extend_modules structure ~extra:(fun name ->
+      match List.assoc_opt name paginators with
+      | Some info ->
+          Codegen.Paginators.structure_items ~shape_resolver ~alias_context ~namespace_resolver info
+      | None -> [])
+
+let with_paginator_sigs ~service ~operation_shapes ~shape_resolver ~alias_context
+    ~namespace_resolver signature =
+  let paginators = paginators ~service ~operation_shapes ~shape_resolver in
+  extend_module_sigs signature ~extra:(fun name (operation_type : Ppxlib.core_type) ->
+      match (List.assoc_opt name paginators, operation_type.ptyp_desc) with
+      | Some info, Ptyp_constr (_, [ _; _; error_type ]) ->
+          Codegen.Paginators.signature_items ~alias_context ~namespace_resolver ~error_type info
+      | Some _, _ -> failwith ("paginated: unexpected operation type in " ^ name)
+      | None, _ -> [])
+
+(* The error type of each operation module, from its [val operation]. *)
+let error_types (signature : Ppxlib.signature) name =
+  List.find_map
+    (fun (item : Ppxlib.signature_item) ->
+      match item.psig_desc with
+      | Psig_module
+          { pmd_name = { txt = Some n; _ }; pmd_type = { pmty_desc = Pmty_signature items; _ }; _ }
+        when String.equal n name ->
+          List.find_map
+            (fun (item : Ppxlib.signature_item) ->
+              match item.psig_desc with
+              | Psig_value
+                  {
+                    pval_name = { txt = "operation"; _ };
+                    pval_type = { ptyp_desc = Ptyp_constr (_, [ _; _; error ]); _ };
+                    _;
+                  } ->
+                  Some error
+              | _ -> None)
+            items
+      | _ -> None)
+    signature
+  |> function
+  | Some error -> error
+  | None -> failwith ("waitable: no operation module " ^ name)
+
+let with_waiters ~operation_shapes ~shape_resolver ~alias_context ~namespace_resolver structure =
+  structure
+  @ Codegen.Waiters.structure ~shape_resolver ~alias_context ~namespace_resolver operation_shapes
+
+let with_waiter_sigs ~operation_shapes ~alias_context ~namespace_resolver signature =
+  signature
+  @ Codegen.Waiters.signature ~alias_context ~namespace_resolver ~error_type:(error_types signature)
+      operation_shapes
+
 let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~structure_shapes
     ~alias_context ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t)
     ~(shape_resolver : Codegen.Shape_resolver.t) oc =
@@ -23,6 +141,9 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
         let structure =
           generate ~name ~service ~operation_shapes ~alias_context ~namespace_resolver
             ~shape_resolver ()
+          |> with_paginators ~service ~operation_shapes ~shape_resolver ~alias_context
+               ~namespace_resolver
+          |> with_waiters ~operation_shapes ~shape_resolver ~alias_context ~namespace_resolver
         in
         Codegen.Ppx_util.print_structure oc (opens @ structure)
       with _ as a ->
@@ -38,6 +159,9 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
         let structure =
           Codegen.AwsProtocolJson.Operations.generate ~name ~operation_shapes ~alias_context
             ~namespace_resolver ~shape_resolver ()
+          |> with_paginators ~service ~operation_shapes ~shape_resolver ~alias_context
+               ~namespace_resolver
+          |> with_waiters ~operation_shapes ~shape_resolver ~alias_context ~namespace_resolver
         in
         Codegen.Ppx_util.print_structure oc (opens @ structure)
       with _ as a ->
@@ -104,7 +228,7 @@ let group_by_resource ~(service : Shape.serviceShapeDetails) ~structure_shapes
         | items -> heading resource_name :: items)
 
 let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~structure_shapes
-    ~alias_context ?(no_open = false)
+    ~alias_context ?(no_open = false) ~shape_resolver
     ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t) oc =
   let docs =
     Codegen.Docs.make_env ~scope:In_operations
@@ -122,9 +246,13 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes 
       try
         let sign =
           generate_mli ~docs ~name ~service ~operation_shapes ~alias_context ~namespace_resolver ()
+          |> with_paginator_sigs ~service ~operation_shapes ~shape_resolver ~alias_context
+               ~namespace_resolver
         in
         Codegen.Ppx_util.print_signature oc
-          (opens @ group_by_resource ~service ~structure_shapes sign)
+          (opens
+          @ (group_by_resource ~service ~structure_shapes sign
+            |> with_waiter_sigs ~operation_shapes ~alias_context ~namespace_resolver))
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
         raise (Generate_failure (name, a)))
@@ -134,9 +262,13 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes 
         let sign =
           Codegen.AwsProtocolJson.Operations.generate_mli ~docs ~name ~operation_shapes
             ~alias_context ~namespace_resolver ()
+          |> with_paginator_sigs ~service ~operation_shapes ~shape_resolver ~alias_context
+               ~namespace_resolver
         in
         Codegen.Ppx_util.print_signature oc
-          (opens @ group_by_resource ~service ~structure_shapes sign)
+          (opens
+          @ (group_by_resource ~service ~structure_shapes sign
+            |> with_waiter_sigs ~operation_shapes ~alias_context ~namespace_resolver))
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
         raise (Generate_failure (name, a)))

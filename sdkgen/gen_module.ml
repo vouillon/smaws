@@ -31,7 +31,7 @@ let generate ~service_details ~(protocol : SmithyHelpers.protocol) output_fmt =
 
 let generate_mli
     ~(service_details : (string * Ast.Shape.serviceShapeDetails * Ast.Trait.serviceDetails) option)
-    ~namespace_resolver ~operation_shapes ~structure_shapes ~alias_context
+    ~namespace_resolver ~operation_shapes ~structure_shapes ~alias_context ~shape_resolver
     ~(protocol : SmithyHelpers.protocol) output_fmt =
   service_details
   |> Option.iter ~f:(fun (name, service, _) ->
@@ -50,7 +50,7 @@ let generate_mli
   |> Option.iter ~f:(fun (name, service, _) ->
       Fmt.pf output_fmt "(** {1:operations Operations} *)@\n@\n";
       Gen_operations.generate_mli ~name ~service ~namespace_resolver ~operation_shapes
-        ~structure_shapes ~alias_context ~no_open:true output_fmt);
+        ~structure_shapes ~alias_context ~shape_resolver ~no_open:true output_fmt);
   service_details
   |> Option.iter ~f:(fun _ ->
       Fmt.pf output_fmt "(** {1:service Service metadata and endpoint resolution} *)@\n@\n";

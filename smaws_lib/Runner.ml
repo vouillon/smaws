@@ -98,6 +98,56 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
     in
     attempt 1 ~retry_cost:None
 
+  (** The pages of [paginator] from [input], one {!call} per page, as a dispenser: each application
+      fetches the next page, and [None] means there are no more. A failed page is returned and ends
+      the pagination. The pages share one retry state (as calls on a context do). *)
+  let pages ?retry transport ~config ~credentials ~now (paginator : _ Paginator.t) input =
+    let retry =
+      match retry with
+      | Some retry -> retry
+      | None -> Retry.create ~mode:config.Config.retry_mode ~max_attempts:config.max_attempts ()
+    in
+    let next = ref (Some input) in
+    fun () ->
+      match !next with
+      | None -> IO.return None
+      | Some input ->
+          next := None;
+          let* result = call ~retry transport ~config ~credentials ~now paginator.operation input in
+          (match result with
+          | Ok response -> next := paginator.next input response.Response.response
+          | Error _ -> ());
+          IO.return (Some result)
+
+  (** Poll [waiter]'s operation with [input] until an acceptor says the wait succeeded or failed,
+      for at most [max_wait] seconds (see {!Waiter}). [Ok] carries the last result, which can be an
+      error when that is what the waiter expects (e.g. a resource that no longer exists). [random]
+      (uniform in \[0, 1\]) jitters the delays. *)
+  let wait ?retry ?(random = Retry.default_random) transport ~config ~credentials ~now ~max_wait
+      (waiter : _ Waiter.t) input =
+    let retry =
+      match retry with
+      | Some retry -> retry
+      | None -> Retry.create ~mode:config.Config.retry_mode ~max_attempts:config.max_attempts ()
+    in
+    let start = now () in
+    let rec poll attempt ~last =
+      let* result = call ~retry transport ~config ~credentials ~now waiter.operation input in
+      match (Waiter.state waiter result, result) with
+      | Some Success, _ -> IO.return (Ok result)
+      | Some Failure, _ -> IO.return (Error (Waiter.Failure_state result))
+      | None, Error (error, metadata) ->
+          IO.return (Error (Waiter.Operation_failed (error, metadata)))
+      | (Some Retry | None), _ ->
+          let remaining = max_wait -. (now () -. start) in
+          if last || remaining <= 0. then IO.return (Error (Waiter.Max_wait_exceeded result))
+          else (
+            let delay = Waiter.delay waiter ~random ~attempt ~remaining in
+            let* () = T.sleep transport delay in
+            poll (attempt + 1) ~last:(delay >= remaining))
+    in
+    poll 1 ~last:false
+
   let of_result (resolve : unit -> (Auth.t, string) result) : provider =
    fun () -> IO.return (resolve ())
 

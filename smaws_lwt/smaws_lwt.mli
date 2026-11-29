@@ -51,5 +51,30 @@ val request :
   ('output, 'error) result Lwt.t
 (** {!call} without the response metadata *)
 
+val pages :
+  t ->
+  ('input, 'output, ([> `HttpError of Http.http_failure ] as 'error)) Paginator.t ->
+  'input ->
+  ('output, 'error) result Lwt_seq.t
+(** The pages of a paginated operation (e.g. [Smaws_Client_DynamoDB.ListTables.paginator]), fetched
+    as the sequence is read; a failed page is the last element. See {!Smaws_Lib.Paginator}. *)
+
+val pages_with_metadata :
+  t ->
+  ('input, 'output, ([> `HttpError of Http.http_failure ] as 'error)) Paginator.t ->
+  'input ->
+  ('output Response.t, 'error * Response.metadata) result Lwt_seq.t
+(** {!pages} with the response metadata *)
+
+val wait :
+  t ->
+  max_wait:float ->
+  ('input, 'output, ([> `HttpError of Http.http_failure ] as 'error)) Waiter.t ->
+  'input ->
+  (('output Response.t, 'error * Response.metadata) result, ('output, 'error) Waiter.failure) result
+  Lwt.t
+(** Wait with a waiter (e.g. [Smaws_Client_DynamoDB.Waiters.table_exists]) for at most [max_wait]
+    seconds; [Ok] carries the last result. See {!Smaws_Lib.Waiter}. *)
+
 val send : t -> Operation.request -> (Operation.response, Http.http_failure) result Lwt.t
 (** The transport alone: send a prepared request *)
