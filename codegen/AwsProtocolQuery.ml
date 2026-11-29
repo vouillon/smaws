@@ -1059,31 +1059,45 @@ module Make_operations (F : Flavour) = struct
     B.pstr_value Nonrecursive
       [ B.value_binding ~pat:(B.ppat_var (Location.mknoloc "error_to_string")) ~expr:handler_body ]
 
-  let generate_error_handler ~(operation_shape : Ast.Shape.operationShapeDetails)
+  (* The wire <Code> of an error: @awsQueryError.code, else the shape name. *)
+  let wire_code_of_error ~shape_resolver error =
+    let trait_code =
+      (if F.query_error_codes then Shape_resolver.find_shape_by_name ~name:error shape_resolver
+       else None)
+      |> Option.bind ~f:(function
+        | Shape.StructureShape { traits; _ } ->
+            Option.bind traits ~f:(fun ts ->
+                List.find_map ts ~f:(function
+                  | Trait.AwsProtocolAwsQueryErrorTrait d -> Some d.code
+                  | _ -> None))
+        | _ -> None)
+    in
+    Option.value trait_code ~default:(Util.symbolName error)
+
+  (* The service's errors whose wire code an earlier error already has (e.g. CloudWatch's
+     DashboardNotFoundError and ResourceNotFound): the shared parser can't produce them, so the
+     operations that declare them parse that code themselves. *)
+  let shadowed_errors ~shape_resolver errors =
+    let seen = Hash_set.create (module String) in
+    List.filter errors ~f:(fun error ->
+        let code = wire_code_of_error ~shape_resolver error in
+        if Hash_set.mem seen code then true
+        else (
+          Hash_set.add seen code;
+          false))
+
+  let generate_error_handler ?default ~(operation_shape : Ast.Shape.operationShapeDetails)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
       ~(shape_resolver : Shape_resolver.t) () =
     (* For each declared error, match the wire <Code> (overridden by
        @awsQueryError.code, else the shape name) and construct the typed variant
        by deserialising the error-shape members that <Error> carries alongside
-       Type/Code/Message. Unknown codes fall back to the generic
+       Type/Code/Message. Unknown codes fall back to [default], by default the generic
        `AWSServiceError. *)
     let errors = operation_shape.errors |> Option.value ~default:[] in
     let default_handler = protocol_ident [ "Errors"; "default_handler" ] in
     let parse_error_struct = protocol_ident [ "Response"; "parse_error_struct" ] in
-    let wire_code_of_error error =
-      let trait_code =
-        (if F.query_error_codes then Shape_resolver.find_shape_by_name ~name:error shape_resolver
-         else None)
-        |> Option.bind ~f:(function
-          | Shape.StructureShape { traits; _ } ->
-              Option.bind traits ~f:(fun ts ->
-                  List.find_map ts ~f:(function
-                    | Trait.AwsProtocolAwsQueryErrorTrait d -> Some d.code
-                    | _ -> None))
-          | _ -> None)
-      in
-      Option.value trait_code ~default:(Util.symbolName error)
-    in
+    let wire_code_of_error = wire_code_of_error ~shape_resolver in
     let body =
       if List.is_empty errors then
         [%expr
@@ -1131,7 +1145,10 @@ module Make_operations (F : Flavour) = struct
         in
         let default_case =
           B.case ~lhs:B.ppat_any ~guard:None
-            ~rhs:(B.pexp_apply default_handler [ (Nolabel, exp_ident "error") ])
+            ~rhs:
+              (match default with
+              | Some default -> default
+              | None -> B.pexp_apply default_handler [ (Nolabel, exp_ident "error") ])
         in
         let match_body =
           B.pexp_match
@@ -1219,22 +1236,6 @@ module Make_operations (F : Flavour) = struct
           Smaws_Lib.Direct.call context operation request];
     ]
 
-  let generate_operation_module ~name ~operation_name ~operation_shape ~dependencies ~alias_context
-      ~xml_namespace ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
-      ~(shape_resolver : Shape_resolver.t) () =
-    let module_name = SafeNames.safeConstructorName operation_name in
-    let request_handlers =
-      generate_request_handler ~name ~operation_name ~operation_shape ~alias_context ~xml_namespace
-        ~namespace_resolver ~shape_resolver ()
-    in
-    let error_handler =
-      generate_error_handler ~operation_shape ~namespace_resolver ~shape_resolver ()
-    in
-    let error_to_string = generate_error_to_string ~operation_shape ~namespace_resolver () in
-    let module_items = error_to_string :: error_handler :: request_handlers in
-    let module_expr = B.pmod_structure module_items in
-    B.pstr_module (B.module_binding ~name:(Location.mknoloc (Some module_name)) ~expr:module_expr)
-
   let generate_error_constructor_list alias_ctx errors ~namespace_resolver () =
     let smaws_lib_constructor = [ B.rinherit (protocol_type [ "error" ]) ] in
     smaws_lib_constructor
@@ -1252,6 +1253,54 @@ module Make_operations (F : Flavour) = struct
     generate_error_constructor_list alias_ctx errors ~namespace_resolver () |> fun cs ->
     B.ptyp_variant cs Closed None
 
+  let generate_operation_module ~operation_shapes ~shadowed ~name ~operation_name ~operation_shape
+      ~dependencies ~alias_context ~xml_namespace
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
+      ~(shape_resolver : Shape_resolver.t) () =
+    let module_name = SafeNames.safeConstructorName operation_name in
+    let request_handlers =
+      generate_request_handler ~name ~operation_name ~operation_shape ~alias_context ~xml_namespace
+        ~namespace_resolver ~shape_resolver ()
+    in
+    let shadowed =
+      Option.value operation_shape.errors ~default:[]
+      |> List.filter ~f:(List.mem shadowed ~equal:String.equal)
+    in
+    let generic =
+      B.pexp_apply (protocol_ident [ "Errors"; "default_handler" ]) [ (Nolabel, exp_ident "error") ]
+    in
+    let params body =
+      [%expr fun (error : [%t protocol_type [ "Error"; "t" ]]) ~body -> [%e body]]
+    in
+    let error_items =
+      Service_errors.operation_items
+        ~closed_type:
+          (generate_error_to_string_type alias_context operation_shape.errors ~namespace_resolver ())
+        ~operation_shapes ~operation:operation_shape ~params
+        ~shared:[%expr Errors.error_deserializer error ~body]
+        ~generic
+    in
+    (* Errors whose wire code an earlier one has: parsed here, before the shared parser. *)
+    let error_items =
+      match shadowed with
+      | [] -> error_items
+      | errors ->
+          List.drop_last_exn error_items
+          @ [
+              generate_error_handler
+                ~default:
+                  [%expr
+                    match (Errors.error_deserializer error ~body : Errors.t) with
+                    | #errors as e -> (e :> [> errors ])
+                    | _ -> [%e generic]]
+                ~operation_shape:{ operation_shape with errors = Some errors }
+                ~namespace_resolver ~shape_resolver ();
+            ]
+    in
+    let module_items = error_items @ request_handlers in
+    let module_expr = B.pmod_structure module_items in
+    B.pstr_module (B.module_binding ~name:(Location.mknoloc (Some module_name)) ~expr:module_expr)
+
   let generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
       ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Ast.Shape in
@@ -1268,9 +1317,7 @@ module Make_operations (F : Flavour) = struct
            ~f:(fun output -> Types.resolve alias_context ~name:output ~namespace_resolver ())
            ~default:(B.ptyp_constr (lident_noloc "unit") [])
     in
-    let exception_type =
-      generate_error_type alias_context operation_shape.errors ~namespace_resolver ()
-    in
+    let exception_type = Service_errors.open_type in
     let doc_string =
       Docs.convert_docs ?env:docs
         ~members_of:(List.filter_opt [ operation_shape.input; operation_shape.output ])
@@ -1281,28 +1328,28 @@ module Make_operations (F : Flavour) = struct
          ~name:(Location.mknoloc (Some module_name))
          ~type_:
            (B.pmty_signature
-              [%sig:
-                val error_to_string :
-                  [%t
-                    generate_error_to_string_type alias_context operation_shape.errors
-                      ~namespace_resolver ()] ->
-                  string
+              (Service_errors.operation_sig
+                 ~closed_type:
+                   (generate_error_to_string_type alias_context operation_shape.errors
+                      ~namespace_resolver ())
+              @ [%sig:
+                  val error_to_string : errors -> string
 
-                val operation :
-                  ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
-                (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
+                  val operation :
+                    ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
+                  (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
 
-                val request :
-                  'http_type Smaws_Lib.Context.t ->
-                  [%t input_type] ->
-                  ([%t output_type], [%t exception_type]) result
+                  val request :
+                    'http_type Smaws_Lib.Context.t ->
+                    [%t input_type] ->
+                    ([%t output_type], [%t exception_type]) result
 
-                val request_with_metadata :
-                  'http_type Smaws_Lib.Context.t ->
-                  [%t input_type] ->
-                  ( [%t output_type] Smaws_Lib.Response.t,
-                    [%t exception_type] * Smaws_Lib.Response.metadata )
-                  result]))
+                  val request_with_metadata :
+                    'http_type Smaws_Lib.Context.t ->
+                    [%t input_type] ->
+                    ( [%t output_type] Smaws_Lib.Response.t,
+                      [%t exception_type] * Smaws_Lib.Response.metadata )
+                    result])))
     |> Docs.attach_doc_to_signature_item ~loc ~doc_string
 
   let extract_xml_namespace (service : Shape.serviceShapeDetails) =
@@ -1314,17 +1361,33 @@ module Make_operations (F : Flavour) = struct
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
       ~(shape_resolver : Shape_resolver.t) () =
     let xml_namespace = extract_xml_namespace service in
-    operation_shapes
-    |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module ~name ~operation_name ~operation_shape ~dependencies
-          ~alias_context ~xml_namespace ~namespace_resolver ~shape_resolver ())
+    let all = Service_errors.pseudo_operation operation_shapes in
+    let shadowed = shadowed_errors ~shape_resolver (Option.value all.errors ~default:[]) in
+    let parsed =
+      List.filter (Option.value all.errors ~default:[]) ~f:(fun e ->
+          not (List.mem shadowed e ~equal:String.equal))
+    in
+    Service_errors.structure
+      ~closed_type:(generate_error_to_string_type alias_context all.errors ~namespace_resolver ())
+      ~error_to_string:(generate_error_to_string ~operation_shape:all ~namespace_resolver ())
+      ~error_deserializer:
+        (generate_error_handler ~operation_shape:{ all with errors = Some parsed }
+           ~namespace_resolver ~shape_resolver ())
+    :: (operation_shapes
+       |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
+           generate_operation_module ~operation_shapes ~shadowed ~name ~operation_name
+             ~operation_shape ~dependencies ~alias_context ~xml_namespace ~namespace_resolver
+             ~shape_resolver ()))
 
   let generate_mli ?docs ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes
       ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
-    operation_shapes
-    |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
-          ~alias_context ~namespace_resolver ())
+    let all = Service_errors.pseudo_operation operation_shapes in
+    Service_errors.signature
+      ~closed_type:(generate_error_to_string_type alias_context all.errors ~namespace_resolver ())
+    :: (operation_shapes
+       |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
+           generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
+             ~alias_context ~namespace_resolver ()))
 end
 
 module Operations = Make_operations (Aws_query)

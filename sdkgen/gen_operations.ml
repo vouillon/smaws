@@ -107,6 +107,34 @@ let error_types (signature : Ppxlib.signature) name =
       | _ -> None)
     signature
   |> function
+  | Some
+      ({
+         ptyp_desc =
+           Ptyp_variant
+             ( [
+                 {
+                   prf_desc =
+                     Rinherit { ptyp_desc = Ptyp_constr ({ txt = Lident "errors"; _ }, []); _ };
+                   _;
+                 };
+               ],
+               Open,
+               None );
+         _;
+       } as error) ->
+      (* [[> errors]], the operation module's own type: qualified, as waiters are outside it *)
+      let open Codegen.Ppx_util in
+      {
+        error with
+        ptyp_desc =
+          Ptyp_variant
+            ( [
+                B.rinherit
+                  (B.ptyp_constr (Location.mknoloc (make_lident ~names:[ name; "errors" ])) []);
+              ],
+              Open,
+              None );
+      }
   | Some error -> error
   | None -> failwith ("waitable: no operation module " ^ name)
 

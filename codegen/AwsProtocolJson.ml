@@ -836,19 +836,6 @@ module Operations = struct
           Smaws_Lib.Direct.call context operation request];
     ]
 
-  let generate_operation_module ~name ~operation_name ~operation_shape ~dependencies ~alias_context
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
-    let module_name = SafeNames.safeConstructorName operation_name in
-    let request_handlers =
-      generate_request_handler ~name ~operation_name ~operation_shape ~alias_context
-        ~namespace_resolver ~shape_resolver ()
-    in
-    let error_handler = generate_error_handler ~operation_shape ~namespace_resolver () in
-    let error_to_string = generate_error_to_string ~operation_shape ~namespace_resolver () in
-    let module_items = error_to_string :: error_handler :: request_handlers in
-    let module_expr = B.pmod_structure module_items in
-    B.pstr_module (B.module_binding ~name:(Location.mknoloc (Some module_name)) ~expr:module_expr)
-
   let generate_error_constructor_list alias_ctx errors ~namespace_resolver () =
     let smaws_lib_constructor =
       [
@@ -876,6 +863,28 @@ module Operations = struct
     generate_error_constructor_list alias_ctx errors ~namespace_resolver () |> fun constructors ->
     B.ptyp_variant constructors Closed None
 
+  let generate_operation_module ~operation_shapes ~name ~operation_name ~operation_shape
+      ~dependencies ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
+      ~shape_resolver () =
+    let module_name = SafeNames.safeConstructorName operation_name in
+    let request_handlers =
+      generate_request_handler ~name ~operation_name ~operation_shape ~alias_context
+        ~namespace_resolver ~shape_resolver ()
+    in
+    let error_items =
+      Service_errors.operation_items
+        ~closed_type:
+          (generate_error_to_string_type alias_context operation_shape.errors ~namespace_resolver ())
+        ~operation_shapes ~operation:operation_shape
+        ~params:(fun body -> [%expr fun tree path -> [%e body]])
+        ~shared:[%expr Errors.error_deserializer tree path]
+        ~generic:
+          [%expr Smaws_Lib.Protocols.AwsJson.(error_deserializer Errors.default_handler tree path)]
+    in
+    let module_items = error_items @ request_handlers in
+    let module_expr = B.pmod_structure module_items in
+    B.pstr_module (B.module_binding ~name:(Location.mknoloc (Some module_name)) ~expr:module_expr)
+
   let generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
       ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Ast.Shape in
@@ -893,9 +902,7 @@ module Operations = struct
            ~default:(B.ptyp_constr (lident_noloc "unit") [])
     in
 
-    let exception_type =
-      generate_error_type alias_context operation_shape.errors ~namespace_resolver ()
-    in
+    let exception_type = Service_errors.open_type in
 
     let doc_string =
       Docs.convert_docs ?env:docs
@@ -907,41 +914,49 @@ module Operations = struct
          ~name:(Location.mknoloc (Some module_name))
          ~type_:
            (B.pmty_signature
-              [%sig:
-                val error_to_string :
-                  [%t
-                    generate_error_to_string_type alias_context operation_shape.errors
-                      ~namespace_resolver ()] ->
-                  string
+              (Service_errors.operation_sig
+                 ~closed_type:
+                   (generate_error_to_string_type alias_context operation_shape.errors
+                      ~namespace_resolver ())
+              @ [%sig:
+                  val error_to_string : errors -> string
 
-                val operation :
-                  ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
-                (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
+                  val operation :
+                    ([%t input_type], [%t output_type], [%t exception_type]) Smaws_Lib.Operation.t
+                  (** The operation as data, runnable by any [Smaws_Lib.Runner] backend *)
 
-                val request :
-                  'http_type Smaws_Lib.Context.t ->
-                  [%t input_type] ->
-                  ([%t output_type], [%t exception_type]) result
+                  val request :
+                    'http_type Smaws_Lib.Context.t ->
+                    [%t input_type] ->
+                    ([%t output_type], [%t exception_type]) result
 
-                val request_with_metadata :
-                  'http_type Smaws_Lib.Context.t ->
-                  [%t input_type] ->
-                  ( [%t output_type] Smaws_Lib.Response.t,
-                    [%t exception_type] * Smaws_Lib.Response.metadata )
-                  result]))
+                  val request_with_metadata :
+                    'http_type Smaws_Lib.Context.t ->
+                    [%t input_type] ->
+                    ( [%t output_type] Smaws_Lib.Response.t,
+                      [%t exception_type] * Smaws_Lib.Response.metadata )
+                    result])))
     |> Docs.attach_doc_to_signature_item ~loc ~doc_string
 
   let generate ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
-    operation_shapes
-    |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module ~name ~operation_name ~operation_shape ~dependencies
-          ~alias_context ~namespace_resolver ~shape_resolver ())
+    let all = Service_errors.pseudo_operation operation_shapes in
+    Service_errors.structure
+      ~closed_type:(generate_error_to_string_type alias_context all.errors ~namespace_resolver ())
+      ~error_to_string:(generate_error_to_string ~operation_shape:all ~namespace_resolver ())
+      ~error_deserializer:(generate_error_handler ~operation_shape:all ~namespace_resolver ())
+    :: (operation_shapes
+       |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
+           generate_operation_module ~operation_shapes ~name ~operation_name ~operation_shape
+             ~dependencies ~alias_context ~namespace_resolver ~shape_resolver ()))
 
   let generate_mli ?docs ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
-    operation_shapes
-    |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
-          ~alias_context ~namespace_resolver ())
+    let all = Service_errors.pseudo_operation operation_shapes in
+    Service_errors.signature
+      ~closed_type:(generate_error_to_string_type alias_context all.errors ~namespace_resolver ())
+    :: (operation_shapes
+       |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
+           generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
+             ~alias_context ~namespace_resolver ()))
 end

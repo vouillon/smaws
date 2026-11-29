@@ -44,6 +44,6 @@ let run env =
       Alcotest.check method_testable "expected request method" `POST request.method_;
       Alcotest.check uri_testable "expected request uri" (Uri.make ~path:"/" ()) request.uri;
       print_endline "Success!"
-  | Error error -> Eio.Std.traceln "Error: %s\n" (Protocols.AwsJson.error_to_string error)
+  | Error error -> Eio.Std.traceln "Error: %s\n" (ContentTypeParameters.error_to_string error)
 
 let () = Eio_main.run run
