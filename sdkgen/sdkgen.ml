@@ -283,21 +283,28 @@ let write_serialisers ~output_dir t =
   let filename =
     match SmithyHelpers.protocol_of_traits service.traits with
     | Query -> "query_serializers"
+    | Ec2Query -> "ec2_query_serializers"
     | Json -> "json_serializers"
   in
   write_output ~output_dir ~filename:(filename ^ ".ml") (fun output_fmt ->
       Gen_serialisers.generate ~service ~operation_shapes ~structure_shapes ~shape_resolver
         ~namespace_resolver output_fmt)
 
-let write_query_serialisers ~output_dir t =
+let write_serialisers_for ~protocol ~filename ~output_dir t =
   let { namespace; structure_shapes; namespace_module_mapping; shape_resolver; _ } = t in
   let namespace_resolver =
     Codegen.Namespace_resolver.Namespace_resolver.create ~current_namespace:namespace
       ~namespace_module_mapping
   in
-  write_output ~output_dir ~filename:"query_serializers.ml" (fun output_fmt ->
-      Gen_serialisers.generate ~protocol_override:SmithyHelpers.Query ~service:empty_service
+  write_output ~output_dir ~filename (fun output_fmt ->
+      Gen_serialisers.generate ~protocol_override:protocol ~service:empty_service
         ~operation_shapes:[] ~structure_shapes ~shape_resolver ~namespace_resolver output_fmt)
+
+let write_query_serialisers =
+  write_serialisers_for ~protocol:SmithyHelpers.Query ~filename:"query_serializers.ml"
+
+let write_ec2_query_serialisers =
+  write_serialisers_for ~protocol:SmithyHelpers.Ec2Query ~filename:"ec2_query_serializers.ml"
 
 let write_query_deserialisers ~output_dir t =
   let { namespace; structure_shapes; namespace_module_mapping; shape_resolver; _ } = t in
@@ -328,7 +335,7 @@ let write_deserialisers ~output_dir t =
   let service = Option.value_map service_details ~default:empty_service ~f:(fun (_n, s, _t) -> s) in
   let filename =
     match SmithyHelpers.protocol_of_traits service.traits with
-    | Query -> "query_deserializers"
+    | Query | Ec2Query -> "query_deserializers"
     | Json -> "json_deserializers"
   in
   write_output ~output_dir ~filename:(filename ^ ".ml") (fun output_fmt ->

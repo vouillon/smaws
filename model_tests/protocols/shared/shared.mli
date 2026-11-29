@@ -10,6 +10,7 @@ val make_greeting_struct : ?hi:Smaws_Lib.Smithy_api.Types.string_ -> unit -> gre
 (** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
+module Ec2_query_serializers = Ec2_query_serializers
 module Query_deserializers = Query_deserializers
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

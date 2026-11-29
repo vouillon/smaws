@@ -310,26 +310,28 @@ end
 
 let error_deserializer handler (error : Error.t) ~body:_ = handler error
 
+(** The form-encoded POST request carrying [action] and its serialised input [fields]; shared with
+    ec2Query. *)
+let form_request ~action ~(service : Service.descriptor) fields : Operation.unsigned_request =
+  let body =
+    Uri.encoded_of_query (("Action", [ action ]) :: ("Version", [ service.version ]) :: fields)
+  in
+  Logs.debug (fun m -> m "Action %s, body %s" action body);
+  {
+    method_ = `POST;
+    path = "";
+    query = [];
+    headers = [ ("Content-Type", "application/x-www-form-urlencoded") ];
+    body = `String body;
+  }
+
 (** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
 let operation ~(endpoint_params : 'input -> Endpoints.params)
     ~(input_serializer : 'input -> (string * string list) list) ~(action : string)
     ~(xmlNamespace : string) ~(service : Service.descriptor)
     ~(output_deserializer : Xmlm.input -> 'out)
     ~(error_deserializer : Error.t -> body:string -> 'err) =
-  let serialize input : Operation.unsigned_request =
-    let fields = input_serializer input in
-    let body =
-      Uri.encoded_of_query (("Action", [ action ]) :: ("Version", [ service.version ]) :: fields)
-    in
-    Logs.debug (fun m -> m "Action %s, body %s" action body);
-    {
-      method_ = `POST;
-      path = "";
-      query = [];
-      headers = [ ("Content-Type", "application/x-www-form-urlencoded") ];
-      body = `String body;
-    }
-  in
+  let serialize input = form_request ~action ~service (input_serializer input) in
   let parse ({ status; body; _ } : Operation.response) =
     if status >= 200 && status < 300 then
       Response.parse_xml_ok_response ~action ~xmlNamespace ~body ~resultParser:output_deserializer

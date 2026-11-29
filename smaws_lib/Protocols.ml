@@ -9,3 +9,6 @@ module AwsJson = Protocols_impl.AwsJson
 
 module AwsQuery = Protocols_impl.AwsQuery
 (** AwsQuery protocol support (over eio-based httpun client) *)
+
+module Ec2Query = Protocols_impl.Ec2Query
+(** ec2Query protocol support *)

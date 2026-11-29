@@ -39,12 +39,66 @@ let resolve_timestamp_format ?(member_traits : Trait.t list option = None)
 let unit_expr = B.pexp_construct (lident_noloc "()") None
 
 (* ============================================================ *)
+(* Flavours: awsQuery and ec2Query *)
+(* ============================================================ *)
+
+(** What sets ec2Query apart from awsQuery in generated code. Responses are read with the same
+    deserialisers; requests differ in their keys and lists, and operations in their runtime module
+    and error codes. *)
+module type Flavour = sig
+  val protocol_module : string list
+  (** The runtime module, under [Smaws_Lib.Protocols] *)
+
+  val serializers_module : string
+  (** The generated module holding a namespace's serialisers *)
+
+  val query_key : Shape.member -> string
+  (** The request key of a structure or union member *)
+
+  val flattened_lists : bool
+  (** Lists are always serialised as [Key.N], without a [member] segment, and empty ones are omitted
+  *)
+
+  val query_error_codes : bool
+  (** Error codes come from [@awsQueryError] when present, else from the error's shape name *)
+
+  val xml_namespace_arg : string -> (Ppxlib.arg_label * Ppxlib.expression) list
+  (** Extra arguments of the runtime's [operation], given the service's XML namespace *)
+end
+
+module Aws_query : Flavour = struct
+  let protocol_module = [ "Smaws_Lib"; "Protocols"; "AwsQuery" ]
+  let serializers_module = "Query_serializers"
+  let query_key (mem : Shape.member) = xml_name mem.traits mem.name
+  let flattened_lists = false
+  let query_error_codes = true
+  let xml_namespace_arg ns = [ (Ppxlib.Labelled "xmlNamespace", const_str ns) ]
+end
+
+module Ec2_query : Flavour = struct
+  let protocol_module = [ "Smaws_Lib"; "Protocols"; "Ec2Query" ]
+  let serializers_module = "Ec2_query_serializers"
+
+  let query_key (mem : Shape.member) =
+    Option.bind mem.traits
+      ~f:
+        (List.find_map ~f:(function
+          | Trait.AwsProtocolEc2QueryNameTrait name -> Some name
+          | _ -> None))
+    |> Option.value_or_thunk ~default:(fun () -> String.capitalize (xml_name mem.traits mem.name))
+
+  let flattened_lists = true
+  let query_error_codes = false
+  let xml_namespace_arg _ = []
+end
+
+(* ============================================================ *)
 (* Serialiser *)
 (* ============================================================ *)
 
-module Serialiser = struct
+module Make_serialiser (F : Flavour) = struct
   let serialiser_func_str name = (name |> SafeNames.safeFunctionName) ^ "_to_query"
-  let serialize_mod = [ "Smaws_Lib"; "Protocols"; "AwsQuery"; "Serialize" ]
+  let serialize_mod = F.protocol_module @ [ "Serialize" ]
 
   let serialize_call func args =
     B.pexp_apply
@@ -89,7 +143,7 @@ module Serialiser = struct
   (* Generate the function name (as Longident) for a target shape's serializer *)
   let func_longident ~namespace_resolver target_name =
     let symbol_transformer ~local x =
-      if local then [ serialiser_func_str x ] else [ "Query_serializers"; serialiser_func_str x ]
+      if local then [ serialiser_func_str x ] else [ F.serializers_module; serialiser_func_str x ]
     in
     Namespace_resolver.Namespace_resolver.resolve_reference ~symbol_transformer namespace_resolver
       target_name
@@ -160,7 +214,7 @@ module Serialiser = struct
     let open Trait in
     let is_required = hasTrait mem.traits isRequiredTrait in
     let is_idempotency_token = hasTrait mem.traits isIdempotencyTokenTrait in
-    let xml_key = xml_name mem.traits mem.name in
+    let xml_key = F.query_key mem in
     let path_expr = path_append path_ident xml_key in
     let field_access =
       B.pexp_field (exp_ident "x") (lident_noloc (SafeNames.safeMemberName mem.name))
@@ -221,30 +275,28 @@ module Serialiser = struct
             (B.ptyp_constr (lident_noloc type_name) []))
          (serialize_call "string_field" [ (Nolabel, path_ident); (Nolabel, match_exp) ]))
 
+  let items_func_body ~member_tag ~namespace_resolver target =
+    let elem_f = item_serializer_expr ~namespace_resolver target in
+    let call =
+      if F.flattened_lists then
+        serialize_call "flattened_list_to_query"
+          [ (Nolabel, elem_f); (Nolabel, path_ident); (Nolabel, exp_ident "xs") ]
+      else
+        serialize_call "list_to_query"
+          [
+            (Nolabel, const_str member_tag);
+            (Nolabel, elem_f);
+            (Nolabel, path_ident);
+            (Nolabel, exp_ident "xs");
+          ]
+    in
+    exp_fun_untyped "path" (exp_fun_untyped "xs" call)
+
   let list_func_body (x : Shape.listShapeDetails) ~namespace_resolver () =
-    let member_tag = xml_name x.memberTraits "member" in
-    let elem_f = item_serializer_expr ~namespace_resolver x.target in
-    exp_fun_untyped "path"
-      (exp_fun_untyped "xs"
-         (serialize_call "list_to_query"
-            [
-              (Nolabel, const_str member_tag);
-              (Nolabel, elem_f);
-              (Nolabel, path_ident);
-              (Nolabel, exp_ident "xs");
-            ]))
+    items_func_body ~member_tag:(xml_name x.memberTraits "member") ~namespace_resolver x.target
 
   let set_func_body (x : Shape.setShapeDetails) ~namespace_resolver () =
-    let elem_f = item_serializer_expr ~namespace_resolver x.target in
-    exp_fun_untyped "path"
-      (exp_fun_untyped "xs"
-         (serialize_call "list_to_query"
-            [
-              (Nolabel, const_str "member");
-              (Nolabel, elem_f);
-              (Nolabel, path_ident);
-              (Nolabel, exp_ident "xs");
-            ]))
+    items_func_body ~member_tag:"member" ~namespace_resolver x.target
 
   let map_func_body (x : Shape.mapShapeDetails) ~namespace_resolver () =
     let key_tag = xml_name x.mapKey.traits "key" in
@@ -292,7 +344,7 @@ module Serialiser = struct
       |> List.map ~f:(fun (mem : Shape.member) ->
           let constructor = lident_noloc (SafeNames.safeConstructorName mem.name) in
           let pattern = B.ppat_construct constructor (Some (B.ppat_var (Location.mknoloc "v"))) in
-          let xml_key = xml_name mem.traits mem.name in
+          let xml_key = F.query_key mem in
           let path_expr = path_append path_ident xml_key in
           let member_traits = Option.value ~default:[] mem.traits in
           let rhs =
@@ -405,6 +457,9 @@ module Serialiser = struct
                 else Nonrecursive)
                all_shapes))
 end
+
+module Serialiser = Make_serialiser (Aws_query)
+module Ec2_serialiser = Make_serialiser (Ec2_query)
 
 (* ============================================================ *)
 (* Deserialiser *)
@@ -940,16 +995,20 @@ end
 (* Operations *)
 (* ============================================================ *)
 
-module Operations = struct
-  let awsquery_mod = [ "Smaws_Lib"; "Protocols"; "AwsQuery" ]
+module Make_operations (F : Flavour) = struct
+  module Serialiser = Make_serialiser (F)
+
+  let protocol_ident names =
+    B.pexp_ident (Location.mknoloc (make_lident ~names:(F.protocol_module @ names)))
+
+  let protocol_type names =
+    B.ptyp_constr (Location.mknoloc (make_lident ~names:(F.protocol_module @ names))) []
 
   let generate_error_to_string ~(operation_shape : Ast.Shape.operationShapeDetails)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let errors = operation_shape.errors |> Option.value ~default:[] in
     let handler_body =
-      let default_handler =
-        B.pexp_ident (Location.mknoloc (make_lident ~names:(awsquery_mod @ [ "error_to_string" ])))
-      in
+      let default_handler = protocol_ident [ "error_to_string" ] in
       match errors with
       | [] -> default_handler
       | errors ->
@@ -966,7 +1025,7 @@ module Operations = struct
               ~lhs:
                 (B.ppat_alias
                    (B.ppat_type
-                      (Location.mknoloc (make_lident ~names:(awsquery_mod @ [ "error" ]))))
+                      (Location.mknoloc (make_lident ~names:(F.protocol_module @ [ "error" ]))))
                    (Location.mknoloc "e"))
               ~guard:None
               ~rhs:(B.pexp_apply default_handler [ (Nolabel, exp_ident "e") ])
@@ -985,18 +1044,12 @@ module Operations = struct
        Type/Code/Message. Unknown codes fall back to the generic
        `AWSServiceError. *)
     let errors = operation_shape.errors |> Option.value ~default:[] in
-    let default_handler =
-      B.pexp_ident
-        (Location.mknoloc (make_lident ~names:(awsquery_mod @ [ "Errors"; "default_handler" ])))
-    in
-    let parse_error_struct =
-      B.pexp_ident
-        (Location.mknoloc
-           (make_lident ~names:(awsquery_mod @ [ "Response"; "parse_error_struct" ])))
-    in
+    let default_handler = protocol_ident [ "Errors"; "default_handler" ] in
+    let parse_error_struct = protocol_ident [ "Response"; "parse_error_struct" ] in
     let wire_code_of_error error =
       let trait_code =
-        Shape_resolver.find_shape_by_name ~name:error shape_resolver
+        (if F.query_error_codes then Shape_resolver.find_shape_by_name ~name:error shape_resolver
+         else None)
         |> Option.bind ~f:(function
           | Shape.StructureShape { traits; _ } ->
               Option.bind traits ~f:(fun ts ->
@@ -1010,8 +1063,7 @@ module Operations = struct
     let body =
       if List.is_empty errors then
         [%expr
-          fun (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body:_ ->
-            Smaws_Lib.Protocols.AwsQuery.Errors.default_handler error]
+          fun (error : [%t protocol_type [ "Error"; "t" ]]) ~body:_ -> [%e default_handler] error]
       else begin
         let cases =
           errors
@@ -1058,10 +1110,12 @@ module Operations = struct
             ~rhs:(B.pexp_apply default_handler [ (Nolabel, exp_ident "error") ])
         in
         let match_body =
-          B.pexp_match [%expr error.Smaws_Lib.Protocols.AwsQuery.Error.code]
+          B.pexp_match
+            (B.pexp_field (exp_ident "error")
+               (Location.mknoloc (make_lident ~names:(F.protocol_module @ [ "Error"; "code" ]))))
             (cases @ [ default_case ])
         in
-        [%expr fun (error : Smaws_Lib.Protocols.AwsQuery.Error.t) ~body -> [%e match_body]]
+        [%expr fun (error : [%t protocol_type [ "Error"; "t" ]]) ~body -> [%e match_body]]
       end
     in
     B.pstr_value Nonrecursive
@@ -1079,7 +1133,7 @@ module Operations = struct
       |> Option.value_map ~default:[%expr []] ~f:(fun input_name ->
           let sym_transformer ~local x =
             if local then [ Serialiser.serialiser_func_str x ]
-            else [ "Query_serializers"; Serialiser.serialiser_func_str x ]
+            else [ F.serializers_module; Serialiser.serialiser_func_str x ]
           in
           let func_ident =
             Namespace_resolver.Namespace_resolver.resolve_reference
@@ -1117,13 +1171,22 @@ module Operations = struct
         let operation =
           [%e
             Retryable_errors.wrap ~loc
-              (Retryable_errors.of_operation ~query_codes:true ~shape_resolver operation_shape)
-              [%expr
-                Smaws_Lib.Protocols.AwsQuery.operation
-                  ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
-                  ~input_serializer:[%e Ppx_util.request_fun ~input_type input_serializer]
-                  ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace]
-                  ~service ~output_deserializer:[%e output_deserializer] ~error_deserializer]]];
+              (Retryable_errors.of_operation ~query_codes:F.query_error_codes ~shape_resolver
+                 operation_shape)
+              (B.pexp_apply (protocol_ident [ "operation" ])
+                 ([
+                    ( Ppxlib.Labelled "endpoint_params",
+                      Ppx_util.request_fun ~input_type endpoint_params );
+                    ( Ppxlib.Labelled "input_serializer",
+                      Ppx_util.request_fun ~input_type input_serializer );
+                    (Ppxlib.Labelled "action", const_str action_name);
+                  ]
+                 @ F.xml_namespace_arg xml_namespace
+                 @ [
+                     (Ppxlib.Labelled "service", exp_ident "service");
+                     (Ppxlib.Labelled "output_deserializer", output_deserializer);
+                     (Ppxlib.Labelled "error_deserializer", exp_ident "error_deserializer");
+                   ]))]];
       [%stri
         let request context (request : [%t input_type]) =
           Smaws_Lib.Direct.request context operation request];
@@ -1149,12 +1212,7 @@ module Operations = struct
     B.pstr_module (B.module_binding ~name:(Location.mknoloc (Some module_name)) ~expr:module_expr)
 
   let generate_error_constructor_list alias_ctx errors ~namespace_resolver () =
-    let smaws_lib_constructor =
-      [
-        B.rinherit
-          (B.ptyp_constr (Location.mknoloc (make_lident ~names:(awsquery_mod @ [ "error" ]))) []);
-      ]
-    in
+    let smaws_lib_constructor = [ B.rinherit (protocol_type [ "error" ]) ] in
     smaws_lib_constructor
     @ (errors |> Option.value ~default:[]
       |> List.map ~f:(fun error ->
@@ -1244,3 +1302,6 @@ module Operations = struct
         generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
           ~alias_context ~namespace_resolver ())
 end
+
+module Operations = Make_operations (Aws_query)
+module Ec2_operations = Make_operations (Ec2_query)

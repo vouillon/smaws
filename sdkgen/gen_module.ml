@@ -1,6 +1,25 @@
 open Base
 module Ast = Smithy_ast
 
+let print_serialisation_modules ~service_details ~(protocol : SmithyHelpers.protocol) output_fmt =
+  match protocol with
+  | Query ->
+      Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
+      Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
+  | Ec2Query ->
+      Fmt.pf output_fmt "module Ec2_query_serializers = Ec2_query_serializers\n";
+      Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
+  | Json ->
+      (* Non-service namespaces (e.g. shared) always get the query (de)serialisers generated *)
+      (match service_details with
+      | None ->
+          Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
+          Fmt.pf output_fmt "module Ec2_query_serializers = Ec2_query_serializers\n";
+          Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
+      | Some _ -> ());
+      Fmt.pf output_fmt "module Json_serializers = Json_serializers\n";
+      Fmt.pf output_fmt "module Json_deserializers = Json_deserializers\n"
+
 let generate ~service_details ~(protocol : SmithyHelpers.protocol) output_fmt =
   Fmt.pf output_fmt "module Types = Types@\n";
   Fmt.pf output_fmt "include Builders@\n";
@@ -8,19 +27,7 @@ let generate ~service_details ~(protocol : SmithyHelpers.protocol) output_fmt =
   |> Option.iter ~f:(fun _ ->
       Fmt.pf output_fmt "module Service_metadata = Service_metadata@\n";
       Fmt.pf output_fmt "include Operations@\n");
-  match protocol with
-  | Query ->
-      Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
-      Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
-  | Json ->
-      (* Non-service namespaces (e.g. shared) always get query_serializers/deserializers.ml generated *)
-      (match service_details with
-      | None ->
-          Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
-          Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
-      | Some _ -> ());
-      Fmt.pf output_fmt "module Json_serializers = Json_serializers\n";
-      Fmt.pf output_fmt "module Json_deserializers = Json_deserializers\n"
+  print_serialisation_modules ~service_details ~protocol output_fmt
 
 let generate_mli
     ~(service_details : (string * Ast.Shape.serviceShapeDetails * Ast.Trait.serviceDetails) option)
@@ -49,15 +56,4 @@ let generate_mli
       Fmt.pf output_fmt "(** {1:service Service metadata and endpoint resolution} *)@\n@\n";
       Fmt.pf output_fmt "module Service_metadata = Service_metadata@\n@\n");
   Fmt.pf output_fmt "(** {1:serialization Serialization and Deserialization} *)@\n@\n";
-  match protocol with
-  | Query ->
-      Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
-      Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
-  | Json ->
-      (match service_details with
-      | None ->
-          Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
-          Fmt.pf output_fmt "module Query_deserializers = Query_deserializers\n"
-      | Some _ -> ());
-      Fmt.pf output_fmt "module Json_serializers = Json_serializers\n";
-      Fmt.pf output_fmt "module Json_deserializers = Json_deserializers\n"
+  print_serialisation_modules ~service_details ~protocol output_fmt

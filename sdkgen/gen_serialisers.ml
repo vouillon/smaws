@@ -10,13 +10,15 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
     | None -> SmithyHelpers.protocol_of_traits service.traits
   in
   match protocol with
-  | Query -> (
+  | Query | Ec2Query -> (
       let opens = [ Codegen.Ppx_util.stri_open [ "Types" ] ] in
+      let generate =
+        match protocol with
+        | Ec2Query -> Codegen.AwsProtocolQuery.Ec2_serialiser.generate
+        | _ -> Codegen.AwsProtocolQuery.Serialiser.generate
+      in
       try
-        let serialisers =
-          Codegen.AwsProtocolQuery.Serialiser.generate ~structure_shapes ~namespace_resolver
-            ~shape_resolver ()
-        in
+        let serialisers = generate ~structure_shapes ~namespace_resolver ~shape_resolver () in
         Codegen.Ppx_util.print_structure oc (opens @ serialisers)
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate serialisers: %s" (Printexc.to_string a);

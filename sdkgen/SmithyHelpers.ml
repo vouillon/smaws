@@ -1,10 +1,10 @@
 open Base
 open Smithy_ast
 
-(** The wire protocols the code generator knows how to emit code for. restJson1, restXml and
-    ec2Query are recognised traits but generation for them is not implemented yet, so
-    [protocol_of_traits] fails loudly on them rather than silently falling back to JSON. *)
-type protocol = Query | Json
+(** The wire protocols the code generator knows how to emit code for. restJson1 and restXml are
+    recognised traits but generation for them is not implemented yet, so [protocol_of_traits] fails
+    loudly on them rather than silently falling back to JSON. *)
+type protocol = Query | Ec2Query | Json
 
 let protocol_of_traits (traits : Trait.t list option) : protocol =
   traits |> Option.value ~default:[]
@@ -15,8 +15,7 @@ let protocol_of_traits (traits : Trait.t list option) : protocol =
         failwith "code generation for the restJson1 protocol is not yet supported"
     | Trait.AwsProtocolRestXmlTrait ->
         failwith "code generation for the restXml protocol is not yet supported"
-    | Trait.AwsProtocolEc2QueryTrait ->
-        failwith "code generation for the ec2Query protocol is not yet supported"
+    | Trait.AwsProtocolEc2QueryTrait -> Some Ec2Query
     | _ -> None)
   |> Option.value ~default:Json
 

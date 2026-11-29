@@ -729,19 +729,30 @@ let bannedTests =
     "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_1";
     "SDKAppliedContentEncoding_awsQuery";
     "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsQuery";
+    "SDKAppliedContentEncoding_ec2Query";
+    "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_ec2Query";
   ]
 
-let is_query_service (service : Shape.serviceShapeDetails option) =
-  match service with
-  | None -> false
-  | Some s ->
-      Trait.hasTrait s.traits (function Trait.AwsProtocolAwsQueryTrait -> true | _ -> false)
+let aws_query_protocol_id = "aws.protocols#awsQuery"
+
+(* The test protocol of a query-style service (form-encoded requests), [None] for the others. *)
+let query_protocol_id (service : Shape.serviceShapeDetails option) =
+  Option.bind service ~f:(fun (s : Shape.serviceShapeDetails) ->
+      match SmithyHelpers.protocol_of_traits s.traits with
+      | Query -> Some aws_query_protocol_id
+      | Ec2Query -> Some "aws.protocols#ec2Query"
+      | Json -> None)
+
+(* A query-style service runs its own protocol's tests; other services run any but awsQuery's. *)
+let applies_to_protocol query_protocol_id protocol =
+  match query_protocol_id with
+  | Some id -> String.equal protocol id
+  | None -> not (String.equal protocol aws_query_protocol_id)
 
 (* httpResponseTests attached to an operation's error shapes (rather than to the
    operation itself). Returns (error_shape_name, httpResponseTest) pairs, after
    the same banned/appliesTo/protocol filters as the operation-level tests. *)
-let error_shape_response_tests ~query_protocol ~query_protocol_id
-    ~(shape_resolver : Codegen.Shape_resolver.t)
+let error_shape_response_tests ~query_protocol_id ~(shape_resolver : Codegen.Shape_resolver.t)
     (operationShapeDetails : Shape.operationShapeDetails) =
   operationShapeDetails.errors |> Option.value ~default:[]
   |> List.concat_map ~f:(fun error_name ->
@@ -762,16 +773,14 @@ let error_shape_response_tests ~query_protocol ~query_protocol_id
       |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
           match t.appliesTo with Some `Server -> false | Some `Client | None -> true)
       |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
-          if query_protocol then String.equal t.protocol query_protocol_id
-          else not (String.equal t.protocol query_protocol_id))
+          applies_to_protocol query_protocol_id t.protocol)
       |> List.map ~f:(fun t -> (error_name, t)))
 
 let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_context
     ?(with_derivings = false) ?(no_open = false)
     ?(service : Shape.serviceShapeDetails option = None)
     ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t) fmt =
-  let query_protocol = is_query_service service in
-  let query_protocol_id = "aws.protocols#awsQuery" in
+  let query_protocol_id = query_protocol_id service in
   let all_test_structures =
     operation_shapes
     |> List.map
@@ -788,8 +797,7 @@ let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_conte
              |> List.filter ~f:(fun (t : Trait.httpRequestTest) ->
                  match t.appliesTo with Some `Client | None -> true | Some `Server -> false)
              |> List.filter ~f:(fun (t : Trait.httpRequestTest) ->
-                 if query_protocol then String.equal t.protocol query_protocol_id
-                 else not (String.equal t.protocol query_protocol_id))
+                 applies_to_protocol query_protocol_id t.protocol)
            in
            let http_response_protocols =
              traits |> Option.value ~default:[]
@@ -800,17 +808,15 @@ let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_conte
              |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
                  match t.appliesTo with Some `Client | None -> true | Some `Server -> false)
              |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
-                 if query_protocol then String.equal t.protocol query_protocol_id
-                 else not (String.equal t.protocol query_protocol_id))
+                 applies_to_protocol query_protocol_id t.protocol)
            in
            let input_shape = input in
            let output_shape = output in
            let error_response_tests =
-             error_shape_response_tests ~query_protocol ~query_protocol_id ~shape_resolver
-               operationShapeDetails
+             error_shape_response_tests ~query_protocol_id ~shape_resolver operationShapeDetails
            in
            let request_test_functions =
-             if query_protocol then
+             if Option.is_some query_protocol_id then
                make_query_test_str ~namespace_resolver ~shape_resolver ~input_shape ~output_shape
                  ~operation_name:name http_protocols
              else

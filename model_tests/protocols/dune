@@ -1,3 +1,3 @@
 (library
  (name model_tests_protocols)
- (libraries Smaws_Lib json json10 json10_query_compatible query))
+ (libraries Smaws_Lib ec2 json json10 json10_query_compatible query))

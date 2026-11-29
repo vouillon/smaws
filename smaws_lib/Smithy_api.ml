@@ -64,6 +64,9 @@ module Query_serializers = struct
   let timestamp_http_date_to_query = Protocols_impl.AwsQuery.Serialize.timestamp_httpdate_field
 end
 
+(* ec2Query serialises these primitives like awsQuery *)
+module Ec2_query_serializers = Query_serializers
+
 module Query_deserializers = struct
   let unit__of_xml _ = ()
   let string__of_xml i = Xml.Parse.Read.data i

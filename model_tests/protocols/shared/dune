@@ -11,6 +11,7 @@
   json_serializers.ml
   json_deserializers.ml
   query_serializers.ml
+  ec2_query_serializers.ml
   query_deserializers.ml)
  (deps
   (:gen ../../gen.exe)
@@ -32,6 +33,7 @@
     json_serializers.ml
     json_deserializers.ml
     query_serializers.ml
+    ec2_query_serializers.ml
     query_deserializers.ml))))
 
 (library
@@ -43,6 +45,7 @@
   json_serializers
   json_deserializers
   query_serializers
+  ec2_query_serializers
   query_deserializers)
  (preprocess
   (pps ppx_deriving.show ppx_deriving.eq))

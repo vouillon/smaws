@@ -10,7 +10,7 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
     | None -> SmithyHelpers.protocol_of_traits service.traits
   in
   match protocol with
-  | Query -> (
+  | Query | Ec2Query -> (
       let opens = [ Codegen.Ppx_util.stri_open [ "Types" ] ] in
       let unit_of_xml_stri =
         let module B = Ppxlib.Ast_builder.Make (struct

@@ -2,8 +2,9 @@
 
 # Generate a `dune` file for every service directory that lacks one (or all, when
 # FORCE=1). The serializer/deserializer module names depend on the service's
-# wire protocol: AwsQuery services use `query_serializers`/`query_deserializers`
-# while AwsJson services use `json_serializers`/`json_deserializers`, so the
+# wire protocol: AwsQuery services use `query_serializers`/`query_deserializers`,
+# Ec2Query services `ec2_query_serializers`/`query_deserializers` and AwsJson
+# services `json_serializers`/`json_deserializers`, so the
 # service shape's protocol trait is inspected rather than grepping the whole
 # file (which would be fooled by test shapes and the `awsQueryCompatible` trait).
 
@@ -30,10 +31,11 @@ for sid, shape in m.get("shapes", {}).items():
         for p in reversed(protos):
             if p == "aws.protocols#awsQuery":
                 proto = "Query"; break
+            if p == "aws.protocols#ec2Query":
+                proto = "Ec2Query"; break
             if p in ("aws.protocols#awsJson1_0", "aws.protocols#awsJson1_1"):
                 proto = "Json"; break
-            if p in ("aws.protocols#restJson1", "aws.protocols#restXml",
-                     "aws.protocols#ec2Query"):
+            if p in ("aws.protocols#restJson1", "aws.protocols#restXml"):
                 raise SystemExit(f"unsupported protocol {p}")
         if proto is None:
             proto = "Json"
@@ -51,6 +53,9 @@ PY
 		fi
 		if [ "${protocol}" = "Query" ]; then
 			ser=query_serializers
+			deser=query_deserializers
+		elif [ "${protocol}" = "Ec2Query" ]; then
+			ser=ec2_query_serializers
 			deser=query_deserializers
 		else
 			ser=json_serializers

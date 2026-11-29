@@ -178,6 +178,7 @@ let main () =
         ("com.amazonaws.devicefarm", "DeviceFarm");
         ("com.amazonaws.directconnect", "DirectConnect");
         ("com.amazonaws.docdb", "DocDB");
+        ("com.amazonaws.ec2", "EC2");
         ("com.amazonaws.ec2instanceconnect", "EC2InstanceConnect");
         ("com.amazonaws.ecr", "ECR");
         ("com.amazonaws.ecrpublic", "ECRPUBLIC");

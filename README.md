@@ -47,17 +47,17 @@ Internally, AWS uses a number of serialisation protocols, which differ between s
 | AwsJson_1.1     | :white_check_mark:    | :x:             |   |
 | AwsQuery        | :white_check_mark:    | :x:             | STS (CloudFormation, IAM, SNS pending) |
 | restJson        | :x:                   | :x:             | about 2/3 of services |
-| EC2 Query       | :x:                   | :x:             | EC2?          |
+| EC2 Query       | :white_check_mark:    | :x:             | EC2           |
 
 ### Services
-At the moment, we can generate bindings for the AwsJson_1.0/1.1 and AwsQuery
-protocols, which together cover a significant number of SDKs but have not
+At the moment, we can generate bindings for the AwsJson_1.0/1.1, AwsQuery and
+EC2 Query protocols, which together cover a significant number of SDKs but have not
 been thoroughly tested for completeness or compliance. (If you know of good
 compliance suites for AWS service implementations, please reach out!)
 
-The AwsQuery, AwsJson 1.0 and AwsJson 1.1 protocols are checked against the
-smithy conformance suites (`aws.protocoltests.query`, `aws.protocoltests.json10`,
-`aws.protocoltests.json`): request serialisation, response deserialisation and
+The AwsQuery, EC2 Query, AwsJson 1.0 and AwsJson 1.1 protocols are checked against the
+smithy conformance suites (`aws.protocoltests.query`, `aws.protocoltests.ec2`,
+`aws.protocoltests.json10`, `aws.protocoltests.json`): request serialisation, response deserialisation and
 typed error responses. A few tests for unimplemented features (`@default`
 value population, error correction of missing required members,
 `awsQueryCompatible`, gzip request compression) are skipped.

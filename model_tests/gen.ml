@@ -67,7 +67,11 @@ let main () =
             let _ = Sdkgen.write_operations ~output_dir model in
 
             ()
-        | None -> ()
+        | None ->
+            (* Shapes outside a service's namespace (shared) are also reached by ec2Query
+               services, which serialise them with their own rules. *)
+            let _ = Sdkgen.write_ec2_query_serialisers ~output_dir model in
+            ()
       in
       Ok ()
   | None -> Ok ()
