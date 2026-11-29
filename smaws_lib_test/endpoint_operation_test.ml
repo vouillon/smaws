@@ -52,7 +52,7 @@ let endpoint_error = function
 type operation = Mock.t Smaws_Lib.Context.t -> Yojson.Basic.t -> string option
 
 let json_operation of_yojson request : operation =
- fun context input -> endpoint_error (request context (of_yojson input [ "$" ]))
+ fun context input -> endpoint_error (request context (of_yojson (input :> Yojson.Safe.t) [ "$" ]))
 
 module DynamoDB = struct
   module D = Smaws_Client_DynamoDB

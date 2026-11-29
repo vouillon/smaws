@@ -1,48 +1,10 @@
 module Log =
   (val Logs.src_log (Logs.Src.create "Smaws_Lib.AwsJson" ~doc:"AWS JSON Protocol") : Logs.LOG)
 
-(* module type S = sig *)
-(*   type http *)
-(*   type json_type = Yojson.Basic.t *)
-(**)
-(*   type error = *)
-(*     [ AwsErrors.t *)
-(*     | `HttpError of Http.http_failure *)
-(*     | `JsonParseError of Json.DeserializeHelpers.jsonParseError ] *)
-(**)
-(*   val request : *)
-(*     shape_name:string -> *)
-(*     service:Service.descriptor -> *)
-(*     config:Config.t -> *)
-(*     http:http -> *)
-(*     input:json_type -> *)
-(*     output_deserializer:(json_type -> string list -> 'res) -> *)
-(*     error_deserializer: *)
-(*       (json_type -> *)
-(*       string list -> *)
-(*       ([> `HttpError of Http.http_failure *)
-(*        | `JsonParseError of Json.DeserializeHelpers.jsonParseError ] *)
-(*        as *)
-(*        'error)) -> *)
-(*     ('res, 'error) result *)
-(**)
-(*   val error_deserializer : *)
-(*     (json_type -> string list -> string * string -> 'a) -> json_type -> string list -> 'a *)
-(**)
-(*   module Errors : sig *)
-(*     type 'a handler = json_type -> string list -> string * string -> 'a *)
-(**)
-(*     val default_deserializer : *)
-(*       json_type -> string list -> string * string -> AwsErrors.aws_service_error *)
-(**)
-(*     val default_handler : json_type -> string list -> string * string -> [> AwsErrors.t ] *)
-(*   end *)
-(* end *)
+type json_type = Yojson.Safe.t
 
-type json_type = Yojson.Basic.t
-
-let json_to_string = Yojson.Basic.to_string
-let json_of_string = Yojson.Basic.from_string
+let json_to_string = Yojson.Safe.to_string
+let json_of_string = Yojson.Safe.from_string
 
 let normalize_error_name s =
   let without_uri = match String.index_opt s ':' with Some i -> String.sub s 0 i | None -> s in
@@ -163,23 +125,37 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
   let parse (response : Operation.response) =
     let request_id = request_id_of_headers response.headers in
     let body_res =
-      if String.equal (String.trim response.body) "" then `Assoc []
+      if String.equal (String.trim response.body) "" then Ok (`Assoc [])
       else (
-        Log.debug (fun m -> m "Response body: %s" response.body);
-        json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name) response.body)
+        Log.debug (fun m -> m "Response body (%d bytes)" (String.length response.body));
+        try
+          Ok
+            (json_of_string
+               ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
+               response.body)
+        with Yojson.Json_error msg -> Error (SyntaxError msg))
     in
-    if response.status >= 200 && response.status < 300 then
-      (deserialize_res output_deserializer) body_res
-      |> Result.map (fun result ->
-          { Response.response = result; metadata = Response.make_metadata request_id })
-      |> Result.map_error (fun e -> (`JsonParseError e, Response.make_metadata request_id))
-    else (
-      let error_name = error_name ~headers:response.headers body_res in
-      let error_body = with_error_type error_name body_res in
-      let metadata = error_metadata ~service ~headers:response.headers ~error_name request_id in
-      match (deserialize_res error_deserializer) error_body with
-      | Ok error -> Error (error, metadata)
-      | Error error -> Error (`JsonParseError error, metadata))
+    match body_res with
+    | Error syntax_error ->
+        let error_name = error_name_from_headers response.headers in
+        let metadata =
+          if response.status >= 200 && response.status < 300 then Response.make_metadata request_id
+          else error_metadata ~service ~headers:response.headers ~error_name request_id
+        in
+        Error (`JsonParseError syntax_error, metadata)
+    | Ok body_res ->
+        if response.status >= 200 && response.status < 300 then
+          (deserialize_res output_deserializer) body_res
+          |> Result.map (fun result ->
+              { Response.response = result; metadata = Response.make_metadata request_id })
+          |> Result.map_error (fun e -> (`JsonParseError e, Response.make_metadata request_id))
+        else (
+          let error_name = error_name ~headers:response.headers body_res in
+          let error_body = with_error_type error_name body_res in
+          let metadata = error_metadata ~service ~headers:response.headers ~error_name request_id in
+          match (deserialize_res error_deserializer) error_body with
+          | Ok error -> Error (error, metadata)
+          | Error error -> Error (`JsonParseError error, metadata))
   in
   Operation.{ service; signed = true; retryable_errors = []; endpoint_params; serialize; parse }
 

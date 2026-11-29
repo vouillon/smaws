@@ -173,7 +173,8 @@ module Deserialize = struct
           | "Sep" -> 9
           | "Oct" -> 10
           | "Nov" -> 11
-          | _ -> 12
+          | "Dec" -> 12
+          | _ -> failwith ("invalid http-date month: " ^ month_str)
         in
         match Ptime.of_date_time ((year, month, day), ((hour, minute, second), 0)) with
         | Some t -> t
@@ -316,7 +317,7 @@ let form_request ~action ~(service : Service.descriptor) fields : Operation.unsi
   let body =
     Uri.encoded_of_query (("Action", [ action ]) :: ("Version", [ service.version ]) :: fields)
   in
-  Logs.debug (fun m -> m "Action %s, body %s" action body);
+  Log.debug (fun m -> m "Action %s (%d bytes)" action (String.length body));
   {
     method_ = `POST;
     path = "";
