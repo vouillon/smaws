@@ -43,10 +43,10 @@ module M : S = struct
 
   let make_connection_info uri =
     let host = Uri.host uri |> Option.map String.lowercase_ascii in
-    let port = Uri.port uri |> Option.value ~default:443 in
-    let path = Uri.path uri in
-    let path = if String.length path = 0 then "/" else path in
     let scheme = Uri.scheme uri |> Option.value ~default:"https" in
+    let port =
+      Uri.port uri |> Option.value ~default:(if String.equal scheme "http" then 80 else 443)
+    in
     match host with
     | Some host -> { host; port; scheme }
     | None -> raise (ConnectionFailure (Http_types.InvalidUri uri))
@@ -89,31 +89,39 @@ module M : S = struct
     let mono_clock = Eio.Stdenv.mono_clock env in
     let hostname = (host |> String.lowercase_ascii) ^ ":" ^ (port |> Int.to_string) in
     Logs.debug (fun m -> m "Creating new connection to hostname %s" hostname);
-    let ctx = Ssl_helpers.create_ssl_context () in
-    Log.debug (fun m -> m "Establishing SSL Connection to %s:%d" host port);
     let socket =
       connect_within_timeout
         ~timeout:(Eio.Time.Timeout.seconds mono_clock default_timeout)
-        ~host ~service:"https" sw network
+        ~host ~service:(Int.to_string port) sw network
     in
-    let ssl_context = Eio_ssl.Context.create ~ctx socket in
+    (* Plain HTTP is only used for local metadata endpoints (container credentials, EC2 IMDS). *)
+    if String.equal scheme "http" then (
+      Log.debug (fun m -> m "Established plain HTTP connection to %s:%d" host port);
+      {
+        http_client = Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme socket;
+        last_error = ref None;
+      })
+    else (
+      let ctx = Ssl_helpers.create_ssl_context () in
+      Log.debug (fun m -> m "Establishing SSL Connection to %s:%d" host port);
+      let ssl_context = Eio_ssl.Context.create ~ctx socket in
 
-    let ssl_socket = Eio_ssl.Context.ssl_socket ssl_context in
-    Ssl.set_client_SNI_hostname ssl_socket host;
-    Ssl.set_hostflags ssl_socket [ Ssl.No_partial_wildcards ];
-    Ssl.set_host ssl_socket host;
-    let ssl_socket = Eio_ssl.connect ssl_context in
-    let alpn = ssl_context |> Eio_ssl.Context.ssl_socket |> Ssl.get_negotiated_alpn_protocol in
-    Log.debug (fun m ->
-        m "Established SSL Connection with protocol %s" (alpn |> Option.value ~default:"<none>"));
-    let client =
-      match alpn with
-      | Some "http/1.1" ->
-          Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme ssl_socket
-      | _ -> raise (ConnectionFailure NoSupportedProtocol)
-    in
+      let ssl_socket = Eio_ssl.Context.ssl_socket ssl_context in
+      Ssl.set_client_SNI_hostname ssl_socket host;
+      Ssl.set_hostflags ssl_socket [ Ssl.No_partial_wildcards ];
+      Ssl.set_host ssl_socket host;
+      let ssl_socket = Eio_ssl.connect ssl_context in
+      let alpn = ssl_context |> Eio_ssl.Context.ssl_socket |> Ssl.get_negotiated_alpn_protocol in
+      Log.debug (fun m ->
+          m "Established SSL Connection with protocol %s" (alpn |> Option.value ~default:"<none>"));
+      let client =
+        match alpn with
+        | Some "http/1.1" ->
+            Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme ssl_socket
+        | _ -> raise (ConnectionFailure NoSupportedProtocol)
+      in
 
-    { http_client = client; last_error = ref None }
+      { http_client = client; last_error = ref None })
 
   let request ~connection ~body ~method_ ~headers ~sw ~on_ready host path =
     let body_reader_promise, body_reader_resolver =

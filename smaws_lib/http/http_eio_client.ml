@@ -60,9 +60,19 @@ module Make (Connection : Http_eio_connection.S) : S = struct
     let response_promise, response_resolver = Eio.Promise.create ~label:"HTTP Response" () in
     let host, path =
       ( Uri.host uri |> Option.value_exn ~exn:(Connection.ConnectionFailure (InvalidUri uri)),
-        Uri.path uri )
+        Uri.path_and_query uri )
     in
     let info = Connection.make_connection_info uri in
+    (* Signed requests already carry Host; unsigned ones (metadata endpoints) need it too. *)
+    let headers =
+      if List.exists (fun (name, _) -> String.lowercase_ascii name = "host") headers then headers
+      else (
+        let port = Connection.connection_info_port info in
+        let default_port =
+          if String.equal (Connection.connection_info_scheme info) "http" then 80 else 443
+        in
+        ("Host", if port = default_port then host else host ^ ":" ^ Int.to_string port) :: headers)
+    in
     let ( let* ) res map = Result.bind res map in
     Eio.Fiber.fork ~sw (fun () ->
         try
