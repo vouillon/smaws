@@ -78,18 +78,26 @@ let name_part id =
   let id = after '#' id in
   match String.index_opt id ':' with Some i -> String.sub id 0 i | None -> id
 
-(* Parsed once per expression and kept. *)
-let parsed = Hashtbl.create 16
+module String_map = Map.Make (String)
+
+(* Parsed once per expression and kept in an atomic immutable map (OCaml 5 domain-safe). *)
+let parsed : Jmespath.t String_map.t Atomic.t = Atomic.make String_map.empty
+
+let rec cache_parsed path expr =
+  let prev = Atomic.get parsed in
+  if not (String_map.mem path prev) then
+    if not (Atomic.compare_and_set parsed prev (String_map.add path expr prev)) then
+      cache_parsed path expr
 
 let search path data =
   let expression =
-    match Hashtbl.find_opt parsed path with
+    match String_map.find_opt path (Atomic.get parsed) with
     | Some e -> e
     | None ->
         let e =
           try Jmespath.parse path with Jmespath.Error message -> invalid_arg ("Waiter: " ^ message)
         in
-        Hashtbl.replace parsed path e;
+        cache_parsed path e;
         e
   in
   Jmespath.search expression data
@@ -127,13 +135,15 @@ let state waiter result =
 (** The delay before poll [attempt] + 1 ([attempt] >= 1), [random] being uniform in \[0, 1\]: the
     specification's exponential backoff, up to the time [remaining]. *)
 let delay waiter ~random ~attempt ~remaining =
-  let ceiling =
-    Float.to_int ((Float.log (waiter.max_delay /. waiter.min_delay) /. Float.log 2.) +. 1.)
-  in
+  let min_delay = Float.max 0. waiter.min_delay in
+  let max_delay = Float.max min_delay waiter.max_delay in
   let delay =
-    if attempt > ceiling then waiter.max_delay
-    else waiter.min_delay *. Float.pow 2. (Float.of_int (attempt - 1))
+    if min_delay <= 0. || max_delay <= min_delay then max_delay
+    else (
+      let ceiling = Float.to_int ((Float.log (max_delay /. min_delay) /. Float.log 2.) +. 1.) in
+      if attempt > ceiling then max_delay
+      else min_delay *. Float.pow 2. (Float.of_int (attempt - 1)))
   in
-  let delay = waiter.min_delay +. (random () *. (delay -. waiter.min_delay)) in
+  let delay = min_delay +. (random () *. (delay -. min_delay)) in
   (* Rather than stopping short of the deadline, wait for it and poll a last time. *)
-  if remaining -. delay <= waiter.min_delay then remaining else delay
+  if remaining -. delay <= min_delay then remaining else delay

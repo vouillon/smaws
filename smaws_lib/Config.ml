@@ -91,8 +91,10 @@ let default_max_attempts () =
 (** The default configuration: settings from the environment and the [AWS_PROFILE] profile.
     Credentials are not part of the configuration: contexts resolve them (see {!Context.make}). *)
 let defaultConfig () =
-  (* AWS_REGION, AWS_DEFAULT_REGION, then the profile's region setting; us-east-1 otherwise. *)
-  let resolveRegion () = Credentials.region () |> Option.value ~default:"us-east-1" in
+  (* AWS_REGION, AWS_DEFAULT_REGION, then the profile's region setting; us-east-1 otherwise.
+     Resolved once so requests do not re-read ~/.aws/{config,credentials} on every call. *)
+  let region = Credentials.region () |> Option.value ~default:"us-east-1" in
+  let resolveRegion () = region in
   {
     resolveRegion;
     endpoint = None;

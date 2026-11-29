@@ -31,7 +31,7 @@ let throttling_codes =
     "EC2ThrottledException";
   ]
 
-let transient_codes = [ "RequestTimeout"; "RequestTimeoutException"; "PriorRequestNotComplete" ]
+let transient_codes = [ "RequestTimeout"; "RequestTimeoutException" ]
 let transient_statuses = [ 500; 502; 503; 504 ]
 
 (** Classify a failed attempt. [modelled] lists the operation's errors marked [@retryable] (code,
@@ -180,8 +180,8 @@ type t = {
 }
 
 let default_random =
-  let state = lazy (Random.State.make_self_init ()) in
-  fun () -> Random.State.float (Lazy.force state) 1.
+  let dls = Domain.DLS.new_key Random.State.make_self_init in
+  fun () -> Random.State.float (Domain.DLS.get dls) 1.
 
 (** Retry state for one client. [max_attempts] counts the first attempt (1 disables retries). *)
 let create ?(random = default_random) ?(max_backoff = 20.) ?(now = Unix.gettimeofday) ~mode

@@ -50,7 +50,20 @@ let canonical_query uri =
   |> String.concat "&"
 
 let collapse_spaces value =
-  String.split_on_char ' ' value |> List.filter (fun s -> s <> "") |> String.concat " "
+  let buf = Buffer.create (String.length value) in
+  let in_space = ref false in
+  let started = ref false in
+  String.iter
+    (function
+      | ' ' | '\t' -> if !started then in_space := true
+      | c ->
+          if !in_space then (
+            Buffer.add_char buf ' ';
+            in_space := false);
+          started := true;
+          Buffer.add_char buf c)
+    value;
+  Buffer.contents buf
 
 (* Header names are case-insensitive: repeated headers are merged into a comma-separated list,
    in the order they were given. *)
@@ -66,12 +79,24 @@ let canonical_headers headers =
     names
 
 let host_header uri =
-  let host = Option.get (Uri.host uri) in
+  let host =
+    match Uri.host uri with
+    | Some host -> host
+    | None -> invalid_arg ("Sign.host_header: URI has no host: " ^ Uri.to_string uri)
+  in
   match (Uri.scheme uri, Uri.port uri) with
   | Some "https", Some 443 | Some "http", Some 80 | _, None -> host
   | _, Some port -> host ^ ":" ^ string_of_int port
 
 let hex_sha256 s = SHA256.digest_string s |> SHA256.to_hex |> String.lowercase_ascii
+
+let redact_canonical_request s =
+  String.split_on_char '\n' s
+  |> List.map (fun line ->
+      if String.starts_with ~prefix:"x-amz-security-token:" line then
+        "x-amz-security-token:<suppressed>"
+      else line)
+  |> String.concat "\n"
 
 (** The canonical request of a request with [headers], which must include the [Host] and signing
     headers, together with its signed headers list. *)
@@ -89,29 +114,34 @@ let canonical_request ~(method_ : Http.method_) ~uri ~headers ~body =
         hex_sha256 body;
       ]
   in
-  Log.debug (fun m -> m "signed_request: canonical request {{{%s}}}" canonicalRequest);
+  Log.debug (fun m ->
+      m "signed_request: canonical request {{{%s}}}" (redact_canonical_request canonicalRequest));
   (canonicalRequest, signedHeaders)
 
 let string_to_sign ~algorithm ~amz_date ~scope canonical_request =
   String.concat "\n" [ algorithm; amz_date; scope; hex_sha256 canonical_request ]
 
-(* [headers] extended with the headers both signature versions sign, plus [extra]. *)
+(* [headers] extended with the headers both signature versions sign, plus [extra]. Replaces any
+   pre-existing copies of the signing-managed headers so they are never duplicated on the wire. *)
 let signing_headers ~amz_date ~uri ~(credentials : Auth.t) ~extra headers =
-  List.concat
-    [
-      [ ("X-Amz-Date", amz_date); ("Host", host_header uri) ];
-      extra;
-      credentials.session_token
+  let added =
+    [ ("X-Amz-Date", amz_date); ("Host", host_header uri) ]
+    @ extra
+    @ (credentials.session_token
       |> Option.map (fun token -> [ ("X-Amz-Security-Token", token) ])
-      |> Option.value ~default:[];
-      headers;
-    ]
+      |> Option.value ~default:[])
+  in
+  let managed = List.map (fun (k, _) -> String.lowercase_ascii k) added in
+  let remaining =
+    List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) managed)) headers
+  in
+  added @ remaining
 
 let authorization ~algorithm ~(credentials : Auth.t) ~scope ~signed_headers ~signature =
   Log.debug (fun s ->
       s "signed_request: access_key_id='%s' secret_access_key='<suppressed>' session_token='%s'"
         credentials.access_key_id
-        (Option.value ~default:"<none>" credentials.session_token));
+        (match credentials.session_token with Some _ -> "<suppressed>" | None -> "<none>"));
   ( "Authorization",
     Printf.sprintf "%s Credential=%s/%s, SignedHeaders=%s, Signature=%s" algorithm
       credentials.access_key_id scope signed_headers signature )

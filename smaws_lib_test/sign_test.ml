@@ -113,10 +113,51 @@ let canonical_queries =
     canonical_query [ ("sp ace", [ "a+b=c/d" ]) ] "sp%20ace=a%2Bb%3Dc%2Fd";
   ]
 
+let deduplicates_signing_headers () =
+  let uri = Uri.make ~scheme:"https" ~host:"example.amazonaws.com" ~path:"/" () in
+  let signed =
+    Sign.sign_request_v4 ~now ~config:(config ()) ~credentials:(credentials ()) ~service ~uri
+      ~method_:`GET
+      ~headers:[ ("host", "stale.example.com"); ("X-Amz-Date", "19990101T000000Z") ]
+      ~body:"" ()
+  in
+  let count name =
+    List.filter (fun (k, _) -> String.lowercase_ascii k = name) signed |> List.length
+  in
+  Alcotest.(check int) "single Host header" 1 (count "host");
+  Alcotest.(check int) "single X-Amz-Date header" 1 (count "x-amz-date");
+  Alcotest.(check string)
+    "matches vanilla vector" "5fa00fa31553b73ebf1942676e86291e8372ff2a2260956d9b8aae1d763fbf31"
+    (signature signed)
+
+let custom_endpoint_headers () =
+  let config =
+    Config.make
+      ~resolveRegion:(fun () -> "us-east-1")
+      ~endpoint:
+        {
+          uri = Some (Uri.of_string "https://custom.example.com/");
+          headers = Some [ ("X-Custom", "v1") ];
+        }
+      ()
+  in
+  match Service.request_endpoint ~params:[] ~config ~service () with
+  | Ok endpoint ->
+      Alcotest.(check (list (pair string string)))
+        "custom headers preserved"
+        [ ("X-Custom", "v1") ]
+        endpoint.headers
+  | Error e -> Alcotest.fail e
+
 let () =
   Alcotest.run "SigV4"
     [
       ("test suite vectors", vectors);
       ("canonical uri", canonical_uris);
       ("canonical query", canonical_queries);
+      ( "signing hygiene",
+        [
+          Alcotest.test_case "deduplicates signing headers" `Quick deduplicates_signing_headers;
+          Alcotest.test_case "custom endpoint headers" `Quick custom_endpoint_headers;
+        ] );
     ]

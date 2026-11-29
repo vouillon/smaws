@@ -14,7 +14,7 @@ let call context operation input =
   let resolve = Context.credentials context in
   Run.call ~retry:(Context.retry context) (transport context) ~config:(Context.config context)
     ~credentials:(fun () -> try Ok (resolve ()) with Auth.AuthError message -> Error message)
-    ~now:Unix.time operation input
+    ~now:Unix.gettimeofday operation input
 
 let without_metadata result =
   result |> Result.map (fun (response : _ Response.t) -> response.response) |> Result.map_error fst
@@ -31,7 +31,7 @@ let credentials_of context =
 let pages_with_metadata context paginator input =
   Seq.of_dispenser
     (Run.pages ~retry:(Context.retry context) (transport context) ~config:(Context.config context)
-       ~credentials:(credentials_of context) ~now:Unix.time paginator input)
+       ~credentials:(credentials_of context) ~now:Unix.gettimeofday paginator input)
 
 (** Wait with a waiter (e.g. [Smaws_Client_DynamoDB.Waiters.table_exists]) for at most [max_wait]
     seconds. See {!Waiter} and {!Runner.Make.wait}. *)

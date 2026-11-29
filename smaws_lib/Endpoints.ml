@@ -77,31 +77,137 @@ module Partition = struct
     implicit_global_region : string;
   }
 
-  type entry = { id : string; region_regex : Str.regexp; regions : string list; outputs : t }
+  (* Pure, OCaml-5-domain-safe matcher for the ECMAScript [regionRegex] patterns of partitions.json
+     (supports ^, $, literals, \w, \d, escaped chars, character classes, (a|b), +, *, ?). *)
+  module Region_regex = struct
+    type atom = Char_pred of (char -> bool) | Group of seq list
+    and quant = One | Plus | Star | Opt
+    and term = atom * quant
+    and seq = term list
 
-  (* Translate the ECMAScript-style [regionRegex] patterns of partitions.json into Str syntax. *)
-  let str_regexp_of_pattern pattern =
-    let buffer = Buffer.create (String.length pattern * 2) in
-    let len = String.length pattern in
-    let rec loop i =
-      if i < len then (
-        match pattern.[i] with
-        | '\\' when i + 1 < len ->
-            (match pattern.[i + 1] with
-            | 'w' -> Buffer.add_string buffer "[a-zA-Z0-9_]"
-            | 'd' -> Buffer.add_string buffer "[0-9]"
-            | c -> Buffer.add_string buffer (Str.quote (String.make 1 c)));
-            loop (i + 2)
-        | ('(' | ')' | '|') as c ->
-            Buffer.add_char buffer '\\';
-            Buffer.add_char buffer c;
-            loop (i + 1)
+    type t = { anchor_start : bool; anchor_end : bool; branches : seq list }
+
+    let is_word = function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false
+    let is_digit = function '0' .. '9' -> true | _ -> false
+
+    let compile pattern =
+      let n = String.length pattern in
+      let i = ref 0 in
+      let anchor_start =
+        if !i < n && pattern.[!i] = '^' then (
+          incr i;
+          true)
+        else false
+      in
+      let limit = if n > !i && pattern.[n - 1] = '$' then n - 1 else n in
+      let anchor_end = limit < n in
+      let rec parse_branches () =
+        let first = parse_seq () in
+        let rec more acc =
+          if !i < limit && pattern.[!i] = '|' then (
+            incr i;
+            more (parse_seq () :: acc))
+          else List.rev acc
+        in
+        more [ first ]
+      and parse_seq () =
+        let rec loop acc =
+          if !i >= limit || pattern.[!i] = '|' || pattern.[!i] = ')' then List.rev acc
+          else (
+            let atom = parse_atom () in
+            let quant =
+              if !i < limit then (
+                match pattern.[!i] with
+                | '+' ->
+                    incr i;
+                    Plus
+                | '*' ->
+                    incr i;
+                    Star
+                | '?' ->
+                    incr i;
+                    Opt
+                | _ -> One)
+              else One
+            in
+            loop ((atom, quant) :: acc))
+        in
+        loop []
+      and parse_atom () =
+        match pattern.[!i] with
+        | '(' ->
+            incr i;
+            let bs = parse_branches () in
+            if !i < limit && pattern.[!i] = ')' then incr i;
+            Group bs
+        | '[' ->
+            incr i;
+            let negate =
+              if !i < limit && pattern.[!i] = '^' then (
+                incr i;
+                true)
+              else false
+            in
+            let preds = ref [] in
+            while !i < limit && pattern.[!i] <> ']' do
+              let c = pattern.[!i] in
+              incr i;
+              if !i + 1 < limit && pattern.[!i] = '-' && pattern.[!i + 1] <> ']' then (
+                incr i;
+                let hi = pattern.[!i] in
+                incr i;
+                preds := (fun ch -> ch >= c && ch <= hi) :: !preds)
+              else preds := (fun ch -> ch = c) :: !preds
+            done;
+            if !i < limit && pattern.[!i] = ']' then incr i;
+            let ps = !preds in
+            Char_pred
+              (fun ch ->
+                let matched = List.exists (fun p -> p ch) ps in
+                if negate then not matched else matched)
+        | '\\' when !i + 1 < limit ->
+            let c = pattern.[!i + 1] in
+            i := !i + 2;
+            Char_pred (match c with 'w' -> is_word | 'd' -> is_digit | c -> fun ch -> ch = c)
+        | '.' ->
+            incr i;
+            Char_pred (fun ch -> ch <> '\n')
         | c ->
-            Buffer.add_char buffer c;
-            loop (i + 1))
-    in
-    loop 0;
-    Str.regexp (Buffer.contents buffer)
+            incr i;
+            Char_pred (fun ch -> ch = c)
+      in
+      let branches = parse_branches () in
+      { anchor_start; anchor_end; branches }
+
+    let matches { anchor_start; anchor_end; branches } s =
+      let n = String.length s in
+      let rec match_branches branches pos cont =
+        List.exists (fun seq -> match_seq seq pos cont) branches
+      and match_atom atom pos cont =
+        match atom with
+        | Char_pred p -> pos < n && p s.[pos] && cont (pos + 1)
+        | Group bs -> match_branches bs pos cont
+      and match_seq seq pos cont =
+        match seq with
+        | [] -> cont pos
+        | (atom, One) :: rest -> match_atom atom pos (fun p -> match_seq rest p cont)
+        | (atom, Opt) :: rest ->
+            match_atom atom pos (fun p -> match_seq rest p cont) || match_seq rest pos cont
+        | (atom, Plus) :: rest ->
+            match_atom atom pos (fun p -> match_seq ((atom, Star) :: rest) p cont)
+        | (atom, Star) :: rest ->
+            match_atom atom pos (fun p ->
+                (p > pos && match_seq ((atom, Star) :: rest) p cont) || match_seq rest p cont)
+            || match_seq rest pos cont
+      in
+      let finish pos = if anchor_end then pos = n else true in
+      if anchor_start then match_branches branches 0 finish
+      else (
+        let rec from i = i <= n && (match_branches branches i finish || from (i + 1)) in
+        from 0)
+  end
+
+  type entry = { id : string; region_regex : Region_regex.t; regions : string list; outputs : t }
 
   let of_json json =
     let open Yojson.Safe.Util in
@@ -119,19 +225,18 @@ module Partition = struct
     |> List.map (fun partition ->
         {
           id = partition |> member "id" |> to_string;
-          region_regex = partition |> member "regionRegex" |> to_string |> str_regexp_of_pattern;
+          region_regex = partition |> member "regionRegex" |> to_string |> Region_regex.compile;
           regions = partition |> member "regions" |> keys;
           outputs = partition |> member "outputs" |> outputs;
         })
 
-  let partitions = lazy (of_json (Yojson.Safe.from_string Partitions_json.contents))
+  let partitions = of_json (Yojson.Safe.from_string Partitions_json.contents)
 
   (** Explicitly listed regions first, then the region patterns, then the [aws] partition. *)
   let of_region region =
-    let partitions = Lazy.force partitions in
     let listed = List.find_opt (fun p -> List.mem region p.regions) partitions in
     let matching () =
-      List.find_opt (fun p -> Str.string_match p.region_regex region 0) partitions
+      List.find_opt (fun p -> Region_regex.matches p.region_regex region) partitions
     in
     let default () = List.find_opt (fun p -> p.id = "aws") partitions in
     match listed with

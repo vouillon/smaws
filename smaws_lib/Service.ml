@@ -60,17 +60,21 @@ let endpoint_built_ins (config : Config.t) (credentials : Auth.t) : Endpoints.pa
 
 let default_auth_scheme = Endpoints.Sigv4 { signing_name = None; signing_region = None }
 
+let custom_endpoint_headers (config : Config.t) =
+  Option.bind config.endpoint (fun endpoint -> endpoint.headers) |> Option.value ~default:[]
+
 (** Resolve the endpoint of a request, given already resolved [credentials] (pure). [params] are the
     operation's context parameters; they take precedence over the built-ins derived from [config].
 *)
 let resolve_with_credentials ~(credentials : Auth.t) ~(params : Endpoints.params)
     ~(config : Config.t) ~(service : descriptor) () =
+  let custom_headers = custom_endpoint_headers config in
   match service.endpoint_resolver with
   | None ->
       Ok
         {
           uri = makeUri ~config ~service;
-          headers = [];
+          headers = custom_headers;
           auth_scheme = default_auth_scheme;
           credentials;
         }
@@ -84,9 +88,10 @@ let resolve_with_credentials ~(credentials : Auth.t) ~(params : Endpoints.params
         {
           uri;
           headers =
-            List.concat_map
-              (fun (name, values) -> List.map (fun value -> (name, value)) values)
-              endpoint.headers;
+            custom_headers
+            @ List.concat_map
+                (fun (name, values) -> List.map (fun value -> (name, value)) values)
+                endpoint.headers;
           auth_scheme = Option.value auth_scheme ~default:default_auth_scheme;
           credentials;
         }
