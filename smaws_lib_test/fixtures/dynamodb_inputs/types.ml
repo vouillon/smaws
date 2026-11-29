@@ -1,0 +1,1 @@
+include Smaws_Client_DynamoDB.Types

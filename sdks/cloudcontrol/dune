@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CloudControl)
  (public_name smaws-clients.cloudcontrol)
+ (no_dynlink)
  (modules
   Smaws_Client_CloudControl
   types

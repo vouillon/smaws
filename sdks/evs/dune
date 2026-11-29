@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Evs)
  (public_name smaws-clients.evs)
+ (no_dynlink)
  (modules
   Smaws_Client_Evs
   types

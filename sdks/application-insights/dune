@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ApplicationInsights)
  (public_name smaws-clients.application-insights)
+ (no_dynlink)
  (modules
   Smaws_Client_ApplicationInsights
   types

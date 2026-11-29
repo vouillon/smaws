@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_FSx)
  (public_name smaws-clients.fsx)
+ (no_dynlink)
  (modules
   Smaws_Client_FSx
   types

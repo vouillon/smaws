@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Support)
  (public_name smaws-clients.support)
+ (no_dynlink)
  (modules
   Smaws_Client_Support
   types

@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_MTurk)
  (public_name smaws-clients.mturk)
+ (no_dynlink)
  (modules
   Smaws_Client_MTurk
   types

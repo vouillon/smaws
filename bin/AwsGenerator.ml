@@ -28,6 +28,9 @@ let readCommandLine () =
         ("-output", Stdlib.Arg.String (fun s -> output_dir := Some s), "Output directory");
         ("-targets", Stdlib.Arg.Rest_all (fun args -> targets := Some args), "Targets");
         ("-namespace", Stdlib.Arg.String (fun s -> current_namespace := Some s), "Current namespace");
+        ( "-all-shapes",
+          Stdlib.Arg.Set Sdkgen.all_shapes,
+          "Serialisers and deserialisers for every shape, not only those the operations use" );
       ]
     in
     Stdlib.Arg.parse argumentTypes (fun _ -> ()) usage;

@@ -56,7 +56,7 @@ let json_operation of_yojson request : operation =
 
 module DynamoDB = struct
   module D = Smaws_Client_DynamoDB
-  module J = D.Json_deserializers
+  module J = Dynamodb_inputs.Json_deserializers
 
   let operations =
     [
@@ -86,7 +86,8 @@ module EventBridge = struct
   let operations =
     [
       ( "PutEvents",
-        json_operation E.Json_deserializers.put_events_request_of_yojson E.PutEvents.request );
+        json_operation Eventbridge_inputs.Json_deserializers.put_events_request_of_yojson
+          E.PutEvents.request );
     ]
 end
 

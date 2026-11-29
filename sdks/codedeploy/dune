@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CodeDeploy)
  (public_name smaws-clients.codedeploy)
+ (no_dynlink)
  (modules
   Smaws_Client_CodeDeploy
   types

@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_FraudDetector)
  (public_name smaws-clients.frauddetector)
+ (no_dynlink)
  (modules
   Smaws_Client_FraudDetector
   types

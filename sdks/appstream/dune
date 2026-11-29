@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_AppStream)
  (public_name smaws-clients.appstream)
+ (no_dynlink)
  (modules
   Smaws_Client_AppStream
   types

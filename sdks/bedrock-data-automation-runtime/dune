@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_BedrockDataAutomationRuntime)
  (public_name smaws-clients.bedrock-data-automation-runtime)
+ (no_dynlink)
  (modules
   Smaws_Client_BedrockDataAutomationRuntime
   types

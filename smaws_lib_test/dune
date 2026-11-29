@@ -85,6 +85,8 @@
   smaws-clients.dynamodb
   smaws-clients.sts
   smaws-clients.eventbridge
+  dynamodb_inputs
+  eventbridge_inputs
   yojson
   str
   unix

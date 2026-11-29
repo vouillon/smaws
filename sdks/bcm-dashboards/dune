@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_BCMDashboards)
  (public_name smaws-clients.bcm-dashboards)
+ (no_dynlink)
  (modules
   Smaws_Client_BCMDashboards
   types

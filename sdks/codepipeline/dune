@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CodePipeline)
  (public_name smaws-clients.codepipeline)
+ (no_dynlink)
  (modules
   Smaws_Client_CodePipeline
   types

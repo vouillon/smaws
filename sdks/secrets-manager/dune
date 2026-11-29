@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_SecretsManager)
  (public_name smaws-clients.secrets-manager)
+ (no_dynlink)
  (modules
   Smaws_Client_SecretsManager
   types

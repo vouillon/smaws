@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_RedshiftServerless)
  (public_name smaws-clients.redshift-serverless)
+ (no_dynlink)
  (modules
   Smaws_Client_RedshiftServerless
   types

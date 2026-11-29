@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_WAFV2)
  (public_name smaws-clients.wafv2)
+ (no_dynlink)
  (modules
   Smaws_Client_WAFV2
   types

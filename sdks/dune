@@ -1,6 +1,7 @@
 (library
  (name Smaws_Clients)
  (public_name smaws-clients)
+ (no_dynlink)
  (modules Smaws_Clients)
  (libraries
   smaws-lib

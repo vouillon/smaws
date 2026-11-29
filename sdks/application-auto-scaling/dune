@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ApplicationAutoScaling)
  (public_name smaws-clients.application-auto-scaling)
+ (no_dynlink)
  (modules
   Smaws_Client_ApplicationAutoScaling
   types

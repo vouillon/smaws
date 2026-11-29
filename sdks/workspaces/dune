@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_WorkSpaces)
  (public_name smaws-clients.workspaces)
+ (no_dynlink)
  (modules
   Smaws_Client_WorkSpaces
   types

@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_MarketplaceCommerceAnalytics)
  (public_name smaws-clients.marketplace-commerce-analytics)
+ (no_dynlink)
  (modules
   Smaws_Client_MarketplaceCommerceAnalytics
   types

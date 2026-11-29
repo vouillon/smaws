@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_StorageGateway)
  (public_name smaws-clients.storage-gateway)
+ (no_dynlink)
  (modules
   Smaws_Client_StorageGateway
   types

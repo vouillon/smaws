@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Textract)
  (public_name smaws-clients.textract)
+ (no_dynlink)
  (modules
   Smaws_Client_Textract
   types

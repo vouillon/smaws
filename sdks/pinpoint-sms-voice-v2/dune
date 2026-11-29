@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_PinpointSMSVoiceV2)
  (public_name smaws-clients.pinpoint-sms-voice-v2)
+ (no_dynlink)
  (modules
   Smaws_Client_PinpointSMSVoiceV2
   types

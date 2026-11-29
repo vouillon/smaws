@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_IoTFleetWise)
  (public_name smaws-clients.iotfleetwise)
+ (no_dynlink)
  (modules
   Smaws_Client_IoTFleetWise
   types

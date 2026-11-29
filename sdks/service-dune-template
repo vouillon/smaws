@@ -52,6 +52,7 @@
 (library
  (name Smaws_Client_%%service-full-name%%)
  (public_name smaws-clients.%%service-short-name%%)
+ (no_dynlink)
  (modules
   Smaws_Client_%%service-full-name%%
   types

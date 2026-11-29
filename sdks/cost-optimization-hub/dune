@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CostOptimizationHub)
  (public_name smaws-clients.cost-optimization-hub)
+ (no_dynlink)
  (modules
   Smaws_Client_CostOptimizationHub
   types

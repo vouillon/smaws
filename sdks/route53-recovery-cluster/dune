@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Route53RecoveryCluster)
  (public_name smaws-clients.route53-recovery-cluster)
+ (no_dynlink)
  (modules
   Smaws_Client_Route53RecoveryCluster
   types

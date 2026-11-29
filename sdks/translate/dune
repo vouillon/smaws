@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Translate)
  (public_name smaws-clients.translate)
+ (no_dynlink)
  (modules
   Smaws_Client_Translate
   types

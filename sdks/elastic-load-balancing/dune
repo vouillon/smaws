@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ElasticLoadBalancing)
  (public_name smaws-clients.elastic-load-balancing)
+ (no_dynlink)
  (modules
   Smaws_Client_ElasticLoadBalancing
   types

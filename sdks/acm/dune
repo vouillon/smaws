@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ACM)
  (public_name smaws-clients.acm)
+ (no_dynlink)
  (modules
   Smaws_Client_ACM
   types

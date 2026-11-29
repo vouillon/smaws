@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_BCMDataExports)
  (public_name smaws-clients.bcm-data-exports)
+ (no_dynlink)
  (modules
   Smaws_Client_BCMDataExports
   types

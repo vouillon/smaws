@@ -1,0 +1,17 @@
+; Deserialisers for every shape of the EventBridge model, inputs included (the SDK only has those of
+; outputs and errors): endpoint_operation_test parses the models' test inputs with them.
+
+(rule
+ (targets json_deserializers.ml)
+ (deps
+  (:gen ../../../bin/AwsGenerator.exe)
+  (:input
+   ../../../api-models-aws/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json))
+ (action
+  (run %{gen} -all-shapes -input %{input} -output . -targets deserializers)))
+
+(library
+ (name eventbridge_inputs)
+ (flags
+  (:standard -w -32))
+ (libraries smaws-lib smaws-clients.eventbridge))

@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_KendraRanking)
  (public_name smaws-clients.kendra-ranking)
+ (no_dynlink)
  (modules
   Smaws_Client_KendraRanking
   types

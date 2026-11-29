@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_DirectConnect)
  (public_name smaws-clients.direct-connect)
+ (no_dynlink)
  (modules
   Smaws_Client_DirectConnect
   types

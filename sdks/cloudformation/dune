@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CloudFormation)
  (public_name smaws-clients.cloudformation)
+ (no_dynlink)
  (modules
   Smaws_Client_CloudFormation
   types

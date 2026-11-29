@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ARCRegionswitch)
  (public_name smaws-clients.arc-region-switch)
+ (no_dynlink)
  (modules
   Smaws_Client_ARCRegionswitch
   types

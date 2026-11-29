@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_Lightsail)
  (public_name smaws-clients.lightsail)
+ (no_dynlink)
  (modules
   Smaws_Client_Lightsail
   types

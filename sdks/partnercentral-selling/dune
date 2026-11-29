@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_PartnerCentralSelling)
  (public_name smaws-clients.partnercentral-selling)
+ (no_dynlink)
  (modules
   Smaws_Client_PartnerCentralSelling
   types

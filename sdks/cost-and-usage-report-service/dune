@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CostandUsageReportService)
  (public_name smaws-clients.cost-and-usage-report-service)
+ (no_dynlink)
  (modules
   Smaws_Client_CostandUsageReportService
   types

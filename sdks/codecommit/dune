@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_CodeCommit)
  (public_name smaws-clients.codecommit)
+ (no_dynlink)
  (modules
   Smaws_Client_CodeCommit
   types

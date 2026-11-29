@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ECRPUBLIC)
  (public_name smaws-clients.ecr-public)
+ (no_dynlink)
  (modules
   Smaws_Client_ECRPUBLIC
   types

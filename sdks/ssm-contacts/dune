@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_SSMContacts)
  (public_name smaws-clients.ssm-contacts)
+ (no_dynlink)
  (modules
   Smaws_Client_SSMContacts
   types

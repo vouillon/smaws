@@ -53,6 +53,7 @@
 (library
  (name Smaws_Client_ApplicationDiscoveryService)
  (public_name smaws-clients.application-discovery-service)
+ (no_dynlink)
  (modules
   Smaws_Client_ApplicationDiscoveryService
   types

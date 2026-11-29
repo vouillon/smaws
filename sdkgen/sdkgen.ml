@@ -279,6 +279,46 @@ let write_service ~output_dir t =
 let empty_service : Ast.Shape.serviceShapeDetails =
   { version = ""; operations = None; resources = None; traits = None }
 
+(** Generate serialisers and deserialisers for every shape, not only those the operations use (set
+    by the generator's [-all-shapes], for tests that parse operation inputs). *)
+let all_shapes = ref false
+
+(* The shapes reachable from [roots]. *)
+let reachable ~shape_resolver roots =
+  let seen = Hash_set.create (module String) in
+  let rec visit name =
+    if not (Hash_set.mem seen name) then (
+      Hash_set.add seen name;
+      match Codegen.Shape_resolver.find_shape_by_name ~name shape_resolver with
+      | Some (Ast.Shape.StructureShape { members; _ } | UnionShape { members; _ }) ->
+          List.iter members ~f:(fun (m : Ast.Shape.member) -> visit m.target)
+      | Some (ListShape { target; _ } | SetShape { target; _ }) -> visit target
+      | Some (MapShape { mapKey; mapValue; _ }) ->
+          visit mapKey.target;
+          visit mapValue.target
+      | _ -> ())
+  in
+  List.iter roots ~f:visit;
+  seen
+
+(* [structure_shapes] restricted to those reachable from [roots] (recursive groups kept whole):
+   serialisers are only needed for operation inputs, deserialisers for outputs and errors. *)
+let restrict ~shape_resolver ~roots (structure_shapes : Ast.Dependencies.shapeWithTarget list) =
+  if !all_shapes then structure_shapes
+  else (
+    let seen = reachable ~shape_resolver roots in
+    List.filter structure_shapes ~f:(fun (s : Ast.Dependencies.shapeWithTarget) ->
+        Hash_set.mem seen s.name
+        || List.exists (Option.value s.recursWith ~default:[]) ~f:(fun r ->
+            Hash_set.mem seen r.name)))
+
+let input_roots operation_shapes =
+  List.filter_map operation_shapes ~f:(fun (_, (o : Ast.Shape.operationShapeDetails), _) -> o.input)
+
+let output_roots operation_shapes =
+  List.concat_map operation_shapes ~f:(fun (_, (o : Ast.Shape.operationShapeDetails), _) ->
+      Option.to_list o.output @ Option.value o.errors ~default:[])
+
 let write_serialisers ~output_dir t =
   let {
     namespace;
@@ -301,6 +341,11 @@ let write_serialisers ~output_dir t =
     | Query -> "query_serializers"
     | Ec2Query -> "ec2_query_serializers"
     | Json -> "json_serializers"
+  in
+  let structure_shapes =
+    (* Namespaces without operations (shared shapes) keep all their shapes. *)
+    if Option.is_none service_details || List.is_empty operation_shapes then structure_shapes
+    else restrict ~shape_resolver ~roots:(input_roots operation_shapes) structure_shapes
   in
   write_output ~output_dir ~filename:(filename ^ ".ml") (fun output_fmt ->
       Gen_serialisers.generate ~service ~operation_shapes ~structure_shapes ~shape_resolver
@@ -353,6 +398,11 @@ let write_deserialisers ~output_dir t =
     match SmithyHelpers.protocol_of_traits service.traits with
     | Query | Ec2Query -> "query_deserializers"
     | Json -> "json_deserializers"
+  in
+  let structure_shapes =
+    (* Namespaces without operations (shared shapes) keep all their shapes. *)
+    if Option.is_none service_details || List.is_empty operation_shapes then structure_shapes
+    else restrict ~shape_resolver ~roots:(output_roots operation_shapes) structure_shapes
   in
   write_output ~output_dir ~filename:(filename ^ ".ml") (fun output_fmt ->
       Gen_deserialisers.generate ~service ~operation_shapes ~structure_shapes ~shape_resolver
