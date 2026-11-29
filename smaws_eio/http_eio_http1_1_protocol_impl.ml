@@ -5,33 +5,46 @@ module Log =
          (Logs.Src.create "Smaws_Lib.http.http_1_1_impl" ~doc:"Smaws_Lib Http implementation")
       : Logs.LOG)
 
-let make_http_1_1_body_reader reader =
+let make_http_1_1_body_reader ~error reader =
   let module Http11Reader = struct
     let schedule_read = Httpun.Body.Reader.schedule_read reader
     let close () = Httpun.Body.Reader.close reader
+    let error = error
   end in
   (module Http11Reader : BodyImpl)
 
-let make_http_1_1_response_handler resolver response body_reader =
-  Logs.debug (fun m -> m "HTTP 1.1 response started");
+let http_failure_of_error : Httpun.Client_connection.error -> Http_types.http_failure = function
+  | `Malformed_response x -> Http_types.MalformedResponse x
+  | `Invalid_response_body_length _ -> Http_types.InvalidResponseBodyLength
+  | `Exn e -> Http_types.HttpException e
+
+let make_http_1_1_response_handler ~body_error resolver response body_reader =
+  Log.debug (fun m -> m "HTTP 1.1 response started");
   let new_status = Httpun.Status.to_code Httpun.Response.(response.status) in
   let new_headers = Httpun.(Headers.to_list Response.(response.headers)) in
-  Eio.Promise.resolve_ok resolver
-    (Response.{ status = new_status; headers = new_headers }, make_http_1_1_body_reader body_reader)
+  ignore
+    (Eio.Promise.try_resolve resolver
+       (Ok
+          ( Response.{ status = new_status; headers = new_headers },
+            make_http_1_1_body_reader ~error:body_error body_reader )))
 
-let make_http_1_1_error_handler resolver (connection_error : Httpun.Client_connection.error) =
-  Eio.Promise.resolve_error resolver connection_error
+let make_http_1_1_error_handler ~body_error_resolver resolver
+    (connection_error : Httpun.Client_connection.error) =
+  let failure = http_failure_of_error connection_error in
+  if not (Eio.Promise.try_resolve resolver (Error failure)) then
+    ignore (Eio.Promise.try_resolve body_error_resolver failure)
 
-let make_http_1_1_client ~sw ~scheme ssl_socket =
+let make_http_1_1_client ~sw ~scheme:_ ssl_socket =
   let config = Httpun.Config.default in
   let client = Httpun_eio.Client.create_connection ~config ~sw ssl_socket in
   let module Http1_1_Client = struct
     let shutdown () = Httpun_eio.Client.shutdown client
 
-    let request ~body ~method_ ~headers host path =
+    let request ~body ~method_ ~headers _host path =
       let response_promise, response_resolver = Eio.Promise.create () in
-      let response_handler = make_http_1_1_response_handler response_resolver in
-      let error_handler = make_http_1_1_error_handler response_resolver in
+      let body_error, body_error_resolver = Eio.Promise.create () in
+      let response_handler = make_http_1_1_response_handler ~body_error response_resolver in
+      let error_handler = make_http_1_1_error_handler ~body_error_resolver response_resolver in
       let body_string, content_encoding =
         match body with
         | `None -> (None, None)
@@ -40,16 +53,17 @@ let make_http_1_1_client ~sw ~scheme ssl_socket =
         | `Form assoc_list -> (Some (Uri.encoded_of_query assoc_list), None)
       in
       let path = match path with "" -> "/" | _ -> path in
-      let body_length = body_string |> Option.value ~default:"" |> String.length |> Int.to_string in
-      Logs.debug (fun m -> m "URI: %s %s" (Httpun.Method.to_string method_) path);
-      Logs.debug (fun m ->
-          m "Writing body [%s]: %s@." body_length (Option.value ~default:"" body_string));
+      let body_length = body_string |> Option.value ~default:"" |> String.length in
+      Log.debug (fun m ->
+          m "URI: %s %s (body %d bytes)" (Httpun.Method.to_string method_) path body_length);
+      let content_length_header =
+        match (body_string, method_) with
+        | Some _, _ | None, (`POST | `PUT) -> [ ("Content-Length", Int.to_string body_length) ]
+        | None, _ -> []
+      in
       let base_headers =
-        [
-          ("connection", "keep-alive");
-          ("user-agent", "ocaml/1.0.0-experimental");
-          ("Content-Length", body_length);
-        ]
+        [ ("connection", "keep-alive"); ("user-agent", "ocaml/1.0.0-experimental") ]
+        @ content_length_header
       in
       let compression_headers =
         match content_encoding with
@@ -73,20 +87,11 @@ let make_http_1_1_client ~sw ~scheme ssl_socket =
 
       match Eio.Promise.await response_promise with
       | Ok (response, body) ->
-          Logs.debug (fun m ->
-              m "Response headers: %a"
-                (Fmt.list (Fmt.pair ~sep:(Fmt.any "=") Fmt.string Fmt.string) ~sep:(Fmt.any ";@;"))
-                (Response.headers response));
+          Log.debug (fun m ->
+              m "Response status=%d headers=%d" (Response.status response)
+                (List.length (Response.headers response)));
           Ok (response, body)
-      | Error error ->
-          let open Http_types in
-          let response_error_string =
-            match error with
-            | `Malformed_response x -> MalformedResponse x
-            | `Invalid_response_body_length response -> InvalidResponseBodyLength
-            | `Exn e -> HttpException e
-          in
-          Error response_error_string
+      | Error failure -> Error failure
 
     let max_concurrency = 1
   end in

@@ -9,6 +9,10 @@ type http_failure =
   | Timeout  (** No response within the transport's time limit *)
   | HttpException of exn
 
+exception Body_failure of http_failure
+(** Raised by [Body.to_string] when reading the response body fails (e.g. mid-body reset or
+    timeout); {!Smaws_Lib.Direct_run} turns it into an [Error] result. *)
+
 val pp_http_failure : Format.formatter -> http_failure -> unit
 val equal_http_failure : http_failure -> http_failure -> bool
 

@@ -21,6 +21,7 @@ module type S = sig
     method_:Http_types.method_ ->
     headers:Http_types.headers ->
     sw:Eio.Switch.t ->
+    timeout:(unit -> Eio.Time.Timeout.t) ->
     on_ready:(unit -> unit) ->
     string ->
     string ->
@@ -51,9 +52,8 @@ module M : S = struct
     | Some host -> { host; port; scheme }
     | None -> raise (ConnectionFailure (Http_types.InvalidUri uri))
 
-  let connection_info_to_string { host; port; _ } =
-    let hostname = (host |> String.lowercase_ascii) ^ ":" ^ (port |> Int.to_string) in
-    hostname
+  let connection_info_to_string { host; port; scheme } =
+    Printf.sprintf "%s://%s:%d" (String.lowercase_ascii scheme) (String.lowercase_ascii host) port
 
   let connection_info_host ci = ci.host
   let connection_info_port ci = ci.port
@@ -88,7 +88,7 @@ module M : S = struct
     let network = Eio.Stdenv.net env in
     let mono_clock = Eio.Stdenv.mono_clock env in
     let hostname = (host |> String.lowercase_ascii) ^ ":" ^ (port |> Int.to_string) in
-    Logs.debug (fun m -> m "Creating new connection to hostname %s" hostname);
+    Log.debug (fun m -> m "Creating new connection to hostname %s" hostname);
     let socket =
       connect_within_timeout
         ~timeout:(Eio.Time.Timeout.seconds mono_clock default_timeout)
@@ -102,7 +102,7 @@ module M : S = struct
         last_error = ref None;
       })
     else (
-      let ctx = Ssl_helpers.create_ssl_context () in
+      let ctx = Ssl_helpers.default_ssl_context () in
       Log.debug (fun m -> m "Establishing SSL Connection to %s:%d" host port);
       let ssl_context = Eio_ssl.Context.create ~ctx socket in
 
@@ -116,28 +116,32 @@ module M : S = struct
           m "Established SSL Connection with protocol %s" (alpn |> Option.value ~default:"<none>"));
       let client =
         match alpn with
-        | Some "http/1.1" ->
+        | Some "http/1.1" | None ->
             Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme ssl_socket
         | _ -> raise (ConnectionFailure NoSupportedProtocol)
       in
 
       { http_client = client; last_error = ref None })
 
-  let request ~connection ~body ~method_ ~headers ~sw ~on_ready host path =
-    let body_reader_promise, body_reader_resolver =
-      Eio.Promise.create ~label:"HTTP Response Body Read" ()
-    in
+  let request ~connection ~body ~method_ ~headers ~sw:_ ~timeout ~on_ready host path =
     let module ProtocolImpl = (val connection.http_client : Protocol_intf.HttpClientImpl) in
     match ProtocolImpl.request ~body ~method_ ~headers host path with
     | Ok (response, body_reader) ->
-        let body = Body.{ reader = body_reader; resolver = body_reader_resolver } in
-        (* Return connection to the pool once the body is read *)
-        Eio.Fiber.fork ~sw (fun () ->
-            Eio.Promise.await body_reader_promise;
-            Logs.debug (fun m -> m "[%d] Response body consumed" response.status);
-            on_ready ());
+        let body =
+          Body.
+            {
+              reader = body_reader;
+              on_finish =
+                (fun () ->
+                  Log.debug (fun m -> m "[%d] Response body finished" response.status);
+                  on_ready ());
+              on_error = (fun err -> connection.last_error := Some err);
+              timeout;
+            }
+        in
         Ok (response, body)
     | Error http_failure ->
         connection.last_error := Some http_failure;
+        on_ready ();
         Error http_failure
 end

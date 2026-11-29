@@ -16,16 +16,23 @@ module Http_transport = struct
 
   let sleep (Client (_, _, sleep)) seconds = sleep seconds
 
-  let send (Client ((module Http), http, _)) (request : Operation.request) =
-    Http.request ~method_:request.method_ ~uri:request.uri ~headers:request.headers
-      ~body:request.body http
-    |> Result.map (fun (response, body) ->
-        Operation.
-          {
-            status = Http.Response.status response;
-            headers = Http.Response.headers response;
-            body = Option.value (Http.Body.to_string body) ~default:"";
-          })
+  let send (Client ((module Client), http, _)) (request : Operation.request) =
+    match
+      Client.request ~method_:request.method_ ~uri:request.uri ~headers:request.headers
+        ~body:request.body http
+    with
+    | Error _ as error -> error
+    | Ok (response, body) -> (
+        match Client.Body.to_string body with
+        | body ->
+            Ok
+              Operation.
+                {
+                  status = Client.Response.status response;
+                  headers = Client.Response.headers response;
+                  body = Option.value body ~default:"";
+                }
+        | exception Http.Body_failure failure -> Error failure)
 end
 
 module Run = Runner.Make (Identity) (Http_transport)
@@ -34,7 +41,9 @@ module Run = Runner.Make (Identity) (Http_transport)
     instance metadata endpoints), cached and renewed before expiry, as a direct-style resolver: it
     raises {!Auth.AuthError} when no source yields credentials. *)
 let default_credentials ?getenv ?mfa_token ?metadata ~config transport : unit -> Auth.t =
-  let provider = Run.default ?getenv ?mfa_token ?metadata ~config ~now:Unix.time transport in
+  let provider =
+    Run.default ?getenv ?mfa_token ?metadata ~config ~now:Unix.gettimeofday transport
+  in
   fun () ->
     match provider () with
     | Ok credentials -> credentials

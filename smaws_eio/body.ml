@@ -1,32 +1,58 @@
 open Protocol_intf
 
-type t = { reader : (module BodyImpl); resolver : unit Eio.Promise.u }
+module Log =
+  (val Logs.src_log (Logs.Src.create "Smaws_Lib.http.body" ~doc:"Smaws_Lib HTTP response body")
+      : Logs.LOG)
+
+type t = {
+  reader : (module BodyImpl);
+  on_finish : unit -> unit;
+  on_error : Http_types.http_failure -> unit;
+  timeout : unit -> Eio.Time.Timeout.t;
+}
 
 let drain body =
-  Logs.debug (fun m -> m "BodyImpl.drain");
+  Log.debug (fun m -> m "BodyImpl.drain");
   let module BodyReader = (val body.reader : BodyImpl) in
-  BodyReader.close ()
+  BodyReader.close ();
+  body.on_finish ()
 
 let to_string body =
-  Logs.debug (fun m -> m "BodyImpl.to_string");
+  Log.debug (fun m -> m "BodyImpl.to_string");
   let module BodyReader = (val body.reader : BodyImpl) in
   let promise, resolver = Eio.Promise.create () in
-  let body_string : string option ref = ref None in
+  let buf = Buffer.create 1024 in
+  let has_data = ref false in
   let rec read () =
     BodyReader.schedule_read
       ~on_read:(fun s ~off ~len ->
-        Logs.debug (fun m -> m "on_read offset=%d len=%d" off len);
-        let new_body_string = !body_string |> Option.value ~default:"" in
-
-        body_string := Some (String.cat new_body_string (Bigstringaf.substring s ~off ~len));
+        Log.debug (fun m -> m "on_read offset=%d len=%d" off len);
+        has_data := true;
+        Buffer.add_string buf (Bigstringaf.substring s ~off ~len);
         read ())
       ~on_eof:(fun () ->
-        Logs.debug (fun m ->
-            m "on_eof len=%d %a"
-              (!body_string |> Option.value ~default:"" |> String.length)
-              (Fmt.option Fmt.string) !body_string);
-        Eio.Promise.resolve resolver !body_string;
-        Eio.Promise.resolve body.resolver ())
+        Log.debug (fun m -> m "on_eof len=%d" (Buffer.length buf));
+        ignore
+          (Eio.Promise.try_resolve resolver
+             (Ok (if !has_data then Some (Buffer.contents buf) else None))))
   in
   read ();
-  Eio.Promise.await promise
+  let result =
+    match
+      Eio.Time.Timeout.run_exn (body.timeout ()) (fun () ->
+          Eio.Fiber.first
+            (fun () -> Eio.Promise.await promise)
+            (fun () -> Error (Eio.Promise.await BodyReader.error)))
+    with
+    | result -> result
+    | exception Eio.Time.Timeout -> Error Http_types.Timeout
+  in
+  match result with
+  | Ok data ->
+      body.on_finish ();
+      data
+  | Error failure ->
+      BodyReader.close ();
+      body.on_error failure;
+      body.on_finish ();
+      raise (Http_types.Body_failure failure)

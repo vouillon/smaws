@@ -3,6 +3,9 @@ module type BodyImpl = sig
     on_eof:(unit -> unit) -> on_read:(Bigstringaf.t -> off:int -> len:int -> unit) -> unit
 
   val close : unit -> unit
+
+  val error : Http_types.http_failure Eio.Promise.t
+  (** Resolves if the connection fails after response headers have already arrived. *)
 end
 
 module type HttpClientImpl = sig

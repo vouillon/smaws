@@ -65,61 +65,74 @@ module Make (Connection : Http_eio_connection.S) : S = struct
 
   let request ~method_ ~uri ?(headers : headers option) ?(body : input_body option) http =
     let { pool; sw; env; timeout } = http in
-    let network = Eio.Stdenv.net env in
     let mono_clock = Eio.Stdenv.mono_clock env in
     let headers = headers |> Option.value ~default:[] in
     let body = body |> Option.value ~default:`None in
-
-    let response_promise, response_resolver = Eio.Promise.create ~label:"HTTP Response" () in
-    let host, path =
-      ( Uri.host uri |> Option.value_exn ~exn:(Connection.ConnectionFailure (InvalidUri uri)),
-        Uri.path_and_query uri )
-    in
-    let info = Connection.make_connection_info uri in
-    (* Signed requests already carry Host; unsigned ones (metadata endpoints) need it too. *)
-    let headers =
-      if List.exists (fun (name, _) -> String.lowercase_ascii name = "host") headers then headers
-      else (
-        let port = Connection.connection_info_port info in
-        let default_port =
-          if String.equal (Connection.connection_info_scheme info) "http" then 80 else 443
-        in
-        ("Host", if port = default_port then host else host ^ ":" ^ Int.to_string port) :: headers)
-    in
-    let ( let* ) res map = Result.bind res map in
-    Eio.Fiber.fork ~sw (fun () ->
-        try
-          Connection_pool.run_in_connection ~pool ~info env (fun connection ->
-              let ready_promise, ready_resolver =
-                Eio.Promise.create ~label:"Connection finished" ()
-              in
-              let result =
-                Connection.request ~sw
-                  ~connection:(Connection_pool.client connection)
-                  ~method_ ~headers ~body
-                  ~on_ready:(fun () -> Eio.Promise.resolve ready_resolver ())
-                  (Connection.connection_info_host info)
-                  path
-              in
-              Eio.Promise.resolve response_resolver result;
-              Eio.Promise.await ready_promise)
-        with
-        | Eio.Cancel.Cancelled _ as cancelled -> raise cancelled
-        | failure ->
-            (* Hand any failure (TLS, DNS, connect) to the waiting request as an error. Letting it
-               escape would cancel [sw] and break every later request on this client. *)
-            let error =
-              match failure with
-              | Connection.ConnectionFailure http_failure -> http_failure
-              | failure -> HttpException failure
+    match Uri.host uri with
+    | None -> Error (InvalidUri uri)
+    | Some host -> (
+        let path = Uri.path_and_query uri in
+        let info = Connection.make_connection_info uri in
+        (* Signed requests already carry Host; unsigned ones (metadata endpoints) need it too. *)
+        let headers =
+          if List.exists (fun (name, _) -> String.lowercase_ascii name = "host") headers then
+            headers
+          else (
+            let port = Connection.connection_info_port info in
+            let default_port =
+              if String.equal (Connection.connection_info_scheme info) "http" then 80 else 443
             in
-            ignore (Eio.Promise.try_resolve response_resolver (Error error)));
-    (* Bounds the whole exchange; the request fiber, on the client's own switch, is left to fail on
-       its own. *)
-    match
-      Eio.Time.Timeout.run_exn (Eio.Time.Timeout.seconds mono_clock timeout) (fun () ->
-          Eio.Promise.await response_promise)
-    with
-    | result -> result
-    | exception Eio.Time.Timeout -> Error Timeout
+            ("Host", if port = default_port then host else host ^ ":" ^ Int.to_string port)
+            :: headers)
+        in
+        let started = Eio.Time.Mono.now mono_clock in
+        let remaining_timeout () =
+          let elapsed =
+            Mtime.Span.to_float_ns (Mtime.span started (Eio.Time.Mono.now mono_clock)) /. 1e9
+          in
+          Eio.Time.Timeout.seconds mono_clock (Float.max 0. (timeout -. elapsed))
+        in
+        let response_promise, response_resolver = Eio.Promise.create ~label:"HTTP Response" () in
+        Eio.Fiber.fork ~sw (fun () ->
+            try
+              Connection_pool.run_in_connection ~pool ~info env (fun connection ->
+                  let ready_promise, ready_resolver =
+                    Eio.Promise.create ~label:"Connection finished" ()
+                  in
+                  let on_ready () = ignore (Eio.Promise.try_resolve ready_resolver ()) in
+                  let result =
+                    Connection.request ~sw
+                      ~connection:(Connection_pool.client connection)
+                      ~method_ ~headers ~body ~timeout:remaining_timeout ~on_ready
+                      (Connection.connection_info_host info)
+                      path
+                  in
+                  if not (Eio.Promise.try_resolve response_resolver result) then (
+                    (* Caller already timed out before headers arrived: abort and release the slot. *)
+                    match result with
+                    | Ok (_, body) ->
+                        body.on_error Timeout;
+                        Body.drain body
+                    | Error _ -> on_ready ());
+                  Eio.Promise.await ready_promise)
+            with
+            | Eio.Cancel.Cancelled _ as cancelled -> raise cancelled
+            | failure ->
+                (* Hand any failure (TLS, DNS, connect) to the waiting request as an error. Letting it
+                   escape would cancel [sw] and break every later request on this client. *)
+                let error =
+                  match failure with
+                  | Connection.ConnectionFailure http_failure -> http_failure
+                  | failure -> HttpException failure
+                in
+                ignore (Eio.Promise.try_resolve response_resolver (Error error)));
+        (* Bounds waiting for response headers; [Body.to_string] enforces the remaining budget. *)
+        match
+          Eio.Time.Timeout.run_exn (remaining_timeout ()) (fun () ->
+              Eio.Promise.await response_promise)
+        with
+        | result -> result
+        | exception Eio.Time.Timeout ->
+            ignore (Eio.Promise.try_resolve response_resolver (Error Timeout));
+            Error Timeout)
 end

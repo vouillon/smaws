@@ -33,11 +33,13 @@ type http_failure =
   | Timeout  (** No response within the transport's time limit *)
   | HttpException of exn
 
+exception Body_failure of http_failure
+
 let pp_http_failure fmt = function
   | NameLookupFailure -> Fmt.pf fmt "Unable to resolve host"
-  | NoSupportedProtocol -> Fmt.pf fmt "No supported protocol during TLS negotation"
+  | NoSupportedProtocol -> Fmt.pf fmt "No supported protocol during TLS negotiation"
   | InvalidUri u -> Fmt.pf fmt "Invalid URI: %a" Uri.pp u
-  | MalformedResponse r -> Fmt.pf fmt "Malformed response"
+  | MalformedResponse r -> Fmt.pf fmt "Malformed response: %s" r
   | InvalidResponseBodyLength -> Fmt.pf fmt "Invalid response body length"
   | ProtocolError e -> Fmt.pf fmt "Protocol error: %s" e
   | Timeout -> Fmt.pf fmt "Timed out"

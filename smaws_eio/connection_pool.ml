@@ -63,9 +63,12 @@ struct
   let run_in_connection ~pool ~info env executor =
     let info_id = Connection.connection_info_to_string info in
     let connections =
-      StringHash.find_opt pool.connections info_id
-      |> Option.value ~default:(create_pool ~sw:pool.sw ~info env)
+      match StringHash.find_opt pool.connections info_id with
+      | Some connections -> connections
+      | None ->
+          let connections = create_pool ~sw:pool.sw ~info env in
+          StringHash.replace pool.connections info_id connections;
+          connections
     in
-    StringHash.replace pool.connections info_id connections;
     Eio.Pool.use connections executor
 end
