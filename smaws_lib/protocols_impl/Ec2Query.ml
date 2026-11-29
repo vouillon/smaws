@@ -43,7 +43,7 @@ module Response = struct
   (* The output members are the children of <ActionResponse>, next to <requestId>. EC2 sends
      <requestId> first, where it is read before the output; a later one is skipped by structure
      readers, so it is only recovered for outputs that read nothing. The root's namespace is not
-     checked: EC2 answers with a trailing slash the model's xmlNamespace lacks. *)
+     checked: EC2's documented responses use a trailing slash the model's xmlNamespace lacks. *)
   let parse_xml_ok_response ~(action : string) ~(body : string) ~resultParser =
     let body = if String.length body = 0 then Printf.sprintf "<%sResponse/>" action else body in
     run (fun () ->

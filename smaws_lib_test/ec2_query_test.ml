@@ -54,7 +54,7 @@ let describe_regions_response () =
 
 let request_id_from_header () =
   let body =
-    {|<DescribeRegionsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/"><regionInfo/><requestId>in-body</requestId></DescribeRegionsResponse>|}
+    {|<DescribeRegionsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/"><regionInfo/></DescribeRegionsResponse>|}
   in
   match
     EC2.DescribeRegions.operation.parse
