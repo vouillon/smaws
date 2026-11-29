@@ -12,7 +12,6 @@
   service_metadata.ml
   service_metadata.mli
   types.ml
-  types.mli
   operations.ml
   operations.mli
   Smaws_Client_ApplicationDiscoveryService.ml
@@ -44,7 +43,6 @@
     service_metadata.ml
     service_metadata.mli
     types.ml
-    types.mli
     operations.ml
     operations.mli
     Smaws_Client_ApplicationDiscoveryService.ml

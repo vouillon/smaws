@@ -179,17 +179,11 @@ let write_types ~output_dir ?(with_derivings = false) t =
     Codegen.Namespace_resolver.Namespace_resolver.create ~current_namespace:namespace
       ~namespace_module_mapping
   in
-  let filename = "types" in
-  let r1 =
-    write_output ~output_dir ~filename:(filename ^ ".ml") (fun output_fmt ->
-        Gen_types.generate_ml ~structure_shapes ~alias_context ~with_derivings ~namespace_resolver
-          output_fmt)
-  and r2 =
-    write_output ~output_dir ~filename:(filename ^ ".mli") (fun output_fmt ->
-        Gen_types.generate_mli ~structure_shapes ~alias_context ~with_derivings ~namespace_resolver
-          output_fmt)
-  in
-  Result.all_unit [ r1; r2 ]
+  (* No types.mli: a module of type declarations needs no separate interface, and the docs are in
+     types.ml. *)
+  write_output ~output_dir ~filename:"types.ml" (fun output_fmt ->
+      Gen_types.generate_ml ~structure_shapes ~alias_context ~with_derivings ~namespace_resolver
+        output_fmt)
 
 let write_service_metadata ~output_dir t =
   let { service_details; structure_shapes; alias_context; _ } = t in

@@ -4,7 +4,6 @@
   builders.ml
   builders.mli
   types.ml
-  types.mli
   shared.ml
   shared.mli
   protocol_tests.ml
@@ -26,7 +25,6 @@
     builders.ml
     builders.mli
     types.ml
-    types.mli
     shared.ml
     shared.mli
     protocol_tests.ml
