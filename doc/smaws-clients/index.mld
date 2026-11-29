@@ -46,7 +46,6 @@ Calling a service operation consists of:
 - {b Authentication}: environment variables (including on AWS Lambda), static keys in the shared files, the container credentials endpoint (ECS, Fargate, EKS Pod Identity) and EC2 instance metadata, with renewal. Assume-role, web identity, [credential_process] and SSO are not supported yet.
 - {b Middleware}: no middleware support (e.g. to link in tracers, loggers)
 - {b Helpers}: additional SDK helpers, such as DynamoDB DocumentClient, are not available
-- {b Retry and Timeout Handling}: there is no retry mechanism or timeouts implemented
 
 {2:configuration Configuration Objects}
 
@@ -237,6 +236,30 @@ zero values in fields that should never be empty.
 This matches the AWS SDK for Rust, which applies the same error correction to every response.
 Unlike smaws, that SDK gives enums and unions an unknown variant, so it can correct those as
 well.
+
+{2 Retries and timeouts}
+
+Failed calls are retried as the AWS SDKs do. Retried failures are:
+{ul
+{- server errors (500, 502, 503, 504), connection failures and timeouts;}
+{- throttling (429 and the usual throttling error codes);}
+{- errors the service model marks retryable.}}
+
+Each retry waits a random delay of up to 2{^ n} seconds (n being the retry number), capped at
+20 s. A client-wide retry quota stops retry storms when a service struggles: each retry spends
+from it (more after a timeout), and successes refill it. The request is serialised once, so
+idempotency tokens stay the same across attempts, and signed again for each attempt.
+
+{ul
+{- [max_attempts] (first attempt included, 3 by default; 1 disables retries) comes from
+   [AWS_MAX_ATTEMPTS] or the profile's [max_attempts];}
+{- [retry_mode] comes from [AWS_RETRY_MODE] or the profile's [retry_mode]: [standard] (the
+   default) or [adaptive], which also rate-limits requests on the client after throttling
+   responses, slowing down until the service stops throttling;}
+{- both can be set with [Config.make ~max_attempts ~retry_mode].}}
+
+Each HTTP exchange is bounded by a timeout of 30 s by default ([Smaws_eio.context ~timeout],
+[Smaws_lwt.make ~timeout]); a timeout surfaces as [`HttpError Http.Timeout].
 
 {2 Error Handling}
 

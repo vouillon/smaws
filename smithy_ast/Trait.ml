@@ -170,7 +170,7 @@ type t =
   | RequiredTrait
   | RequiresLengthTrait
   | RequestCompressionTrait of string list
-  | RetryableTrait
+  | RetryableTrait of bool  (** [throttling] *)
   | RulesEndpointRuleSetTrait of Endpoint_rules.rule_set
   | RulesEndpointTests of Endpoint_rules.test_case list
   | RulesClientContextParams of Endpoint_rules.client_context_param list

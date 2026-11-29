@@ -132,15 +132,19 @@ module BatchWriteItem = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : batch_write_item_input) ->
-        [
-          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
-        ])
-      ~input_serializer:(fun (request : batch_write_item_input) ->
-        Json_serializers.batch_write_item_input_to_yojson request)
-      ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service
-      ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ReplicatedWriteConflictException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : batch_write_item_input) ->
+           [
+             ( "ResourceArnList",
+               Smaws_Lib.Endpoints.String_array (List.map fst request.request_items) );
+           ])
+         ~input_serializer:(fun (request : batch_write_item_input) ->
+           Json_serializers.batch_write_item_input_to_yojson request)
+         ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service
+         ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : batch_write_item_input) =
     Smaws_Lib.Direct.request context operation request
@@ -382,13 +386,15 @@ module DeleteItem = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : delete_item_input) ->
-        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
-      ~input_serializer:(fun (request : delete_item_input) ->
-        Json_serializers.delete_item_input_to_yojson request)
-      ~shape_name:"DynamoDB_20120810.DeleteItem" ~service
-      ~output_deserializer:Json_deserializers.delete_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ReplicatedWriteConflictException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : delete_item_input) ->
+           [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+         ~input_serializer:(fun (request : delete_item_input) ->
+           Json_serializers.delete_item_input_to_yojson request)
+         ~shape_name:"DynamoDB_20120810.DeleteItem" ~service
+         ~output_deserializer:Json_deserializers.delete_item_output_of_yojson ~error_deserializer)
 
   let request context (request : delete_item_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1637,13 +1643,15 @@ module PutItem = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : put_item_input) ->
-        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
-      ~input_serializer:(fun (request : put_item_input) ->
-        Json_serializers.put_item_input_to_yojson request)
-      ~shape_name:"DynamoDB_20120810.PutItem" ~service
-      ~output_deserializer:Json_deserializers.put_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ReplicatedWriteConflictException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : put_item_input) ->
+           [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+         ~input_serializer:(fun (request : put_item_input) ->
+           Json_serializers.put_item_input_to_yojson request)
+         ~shape_name:"DynamoDB_20120810.PutItem" ~service
+         ~output_deserializer:Json_deserializers.put_item_output_of_yojson ~error_deserializer)
 
   let request context (request : put_item_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2366,13 +2374,15 @@ module UpdateItem = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : update_item_input) ->
-        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
-      ~input_serializer:(fun (request : update_item_input) ->
-        Json_serializers.update_item_input_to_yojson request)
-      ~shape_name:"DynamoDB_20120810.UpdateItem" ~service
-      ~output_deserializer:Json_deserializers.update_item_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ReplicatedWriteConflictException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : update_item_input) ->
+           [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_name) ])
+         ~input_serializer:(fun (request : update_item_input) ->
+           Json_serializers.update_item_input_to_yojson request)
+         ~shape_name:"DynamoDB_20120810.UpdateItem" ~service
+         ~output_deserializer:Json_deserializers.update_item_output_of_yojson ~error_deserializer)
 
   let request context (request : update_item_input) =
     Smaws_Lib.Direct.request context operation request

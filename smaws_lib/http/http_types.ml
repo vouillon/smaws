@@ -30,6 +30,7 @@ type http_failure =
   | MalformedResponse of string
   | InvalidResponseBodyLength
   | ProtocolError of string
+  | Timeout  (** No response within the transport's time limit *)
   | HttpException of exn
 
 let pp_http_failure fmt = function
@@ -39,6 +40,7 @@ let pp_http_failure fmt = function
   | MalformedResponse r -> Fmt.pf fmt "Malformed response"
   | InvalidResponseBodyLength -> Fmt.pf fmt "Invalid response body length"
   | ProtocolError e -> Fmt.pf fmt "Protocol error: %s" e
+  | Timeout -> Fmt.pf fmt "Timed out"
   | HttpException e -> Fmt.pf fmt "Unknown HTTP exception: %s" (Printexc.to_string e)
 
 let equal_http_failure lhs rhs =
@@ -49,5 +51,6 @@ let equal_http_failure lhs rhs =
   | MalformedResponse l, MalformedResponse r -> String.equal l r
   | InvalidResponseBodyLength, InvalidResponseBodyLength -> true
   | ProtocolError l, ProtocolError r -> String.equal l r
+  | Timeout, Timeout -> true
   | HttpException l, HttpException r -> l = r
   | _, _ -> false

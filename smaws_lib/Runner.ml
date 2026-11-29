@@ -14,6 +14,9 @@ module type Transport = sig
   type t
 
   val send : t -> Operation.request -> (Operation.response, Http.http_failure) result io
+
+  val sleep : t -> float -> unit io
+  (** Wait, without blocking other requests of the same backend (used between retries) *)
 end
 
 module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
@@ -26,28 +29,74 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
   let failure message =
     (`HttpError (Http.HttpException (Auth.AuthError message)), Response.make_metadata None)
 
-  let call (transport : T.t) ~(config : Config.t) ~(credentials : provider) ~(now : unit -> float)
-      (operation : ('input, 'output, 'error) Operation.t) (input : 'input) =
-    let unsigned = operation.serialize input in
-    let* credentials =
-      if operation.signed then
-        IO.bind (credentials ()) (fun c -> IO.return (Result.map Option.some c))
-      else IO.return (Ok None)
+  (** Send [operation] with [input], retrying per [retry] (see {!Retry}): serialised once (so
+      idempotency tokens are stable), then credentials, endpoint and signature per attempt. Without
+      [retry], a fresh state from [config]'s settings is used, so the retry quota and the adaptive
+      rate limiter only span this call; contexts keep one state per client. *)
+  let call ?retry (transport : T.t) ~(config : Config.t) ~(credentials : provider)
+      ~(now : unit -> float) (operation : ('input, 'output, 'error) Operation.t) (input : 'input) =
+    let retry =
+      match retry with
+      | Some retry -> retry
+      | None -> Retry.create ~mode:config.retry_mode ~max_attempts:config.max_attempts ()
     in
-    match credentials with
-    | Error message -> IO.return (Error (failure message))
-    | Ok credentials -> (
-        match Operation.prepare ~config ~credentials ~now:(now ()) operation input unsigned with
-        | Error message ->
-            IO.return
-              (Error
-                 ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
-                   Response.make_metadata None ))
-        | Ok request -> (
-            let* response = T.send transport request in
-            match response with
-            | Ok response -> IO.return (operation.parse response)
-            | Error failure -> IO.return (Error (`HttpError failure, Response.make_metadata None))))
+    let unsigned = operation.serialize input in
+    let wait seconds = if seconds > 0. then T.sleep transport seconds else IO.return () in
+    let rec attempt number ~retry_cost =
+      let* () =
+        wait
+          (Option.fold retry.limiter ~none:0. ~some:(fun l ->
+               Retry.Rate_limiter.acquire l ~now:(now ())))
+      in
+      let* credentials =
+        if operation.signed then
+          IO.bind (credentials ()) (fun c -> IO.return (Result.map Option.some c))
+        else IO.return (Ok None)
+      in
+      match credentials with
+      | Error message -> IO.return (Error (failure message))
+      | Ok credentials -> (
+          match Operation.prepare ~config ~credentials ~now:(now ()) operation input unsigned with
+          | Error message ->
+              IO.return
+                (Error
+                   ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
+                     Response.make_metadata None ))
+          | Ok request -> (
+              let* response = T.send transport request in
+              let outcome, kind =
+                match response with
+                | Error failure ->
+                    ( Error (`HttpError failure, Response.make_metadata None),
+                      Retry.classify_transport ~timeout:(failure = Http.Timeout) )
+                | Ok response -> (
+                    let parsed = operation.parse response in
+                    match parsed with
+                    | Ok _ -> (parsed, Retry.Not_retryable)
+                    | Error (_, metadata) ->
+                        ( parsed,
+                          Retry.classify ~modelled:operation.retryable_errors
+                            ~status:(Some response.status) ~error_code:metadata.error_code () ))
+              in
+              Option.iter
+                (fun limiter ->
+                  Retry.Rate_limiter.update limiter ~now:(now ())
+                    ~throttled:(kind = Retry.Throttling))
+                retry.limiter;
+              match (outcome, kind) with
+              | Ok _, _ ->
+                  Retry.Quota.release retry.quota ~cost:retry_cost;
+                  IO.return outcome
+              | Error _, Retry.Not_retryable -> IO.return outcome
+              | Error _, kind when number < retry.max_attempts -> (
+                  match Retry.Quota.acquire retry.quota kind with
+                  | Some cost ->
+                      let* () = wait (Retry.backoff retry ~retry:number) in
+                      attempt (number + 1) ~retry_cost:(Some cost)
+                  | None -> IO.return outcome)
+              | Error _, _ -> IO.return outcome))
+    in
+    attempt 1 ~retry_cost:None
 
   let of_result (resolve : unit -> (Auth.t, string) result) : provider =
    fun () -> IO.return (resolve ())

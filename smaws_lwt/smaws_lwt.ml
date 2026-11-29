@@ -44,7 +44,11 @@ module Transport = struct
     in
     Lwt.catch
       (fun () -> Lwt_unix.with_timeout timeout call)
-      (fun exn -> Lwt.return (Error (Http.HttpException exn)))
+      (function
+        | Lwt_unix.Timeout -> Lwt.return (Error Http.Timeout)
+        | exn -> Lwt.return (Error (Http.HttpException exn)))
+
+  let sleep _ seconds = Lwt_unix.sleep seconds
 end
 
 module Runner_lwt = Runner.Make (IO) (Transport)
@@ -56,15 +60,25 @@ module Run = struct
     Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday { Transport.timeout = 1.0 }
 end
 
-type t = { config : Config.t; transport : Transport.t; credentials : Run.provider }
+type t = {
+  config : Config.t;
+  transport : Transport.t;
+  credentials : Run.provider;
+  retry : Retry.t;  (** per client: the retry quota and the adaptive rate limiter *)
+}
 
 let make ?(config = Config.defaultConfig ()) ?credentials ?(timeout = 30.) () =
   let credentials = match credentials with Some c -> c | None -> Run.default ~config () in
-  { config; transport = { timeout }; credentials }
+  {
+    config;
+    transport = { timeout };
+    credentials;
+    retry = Retry.create ~mode:config.retry_mode ~max_attempts:config.max_attempts ();
+  }
 
 let call t operation input =
-  Runner_lwt.call t.transport ~config:t.config ~credentials:t.credentials ~now:Unix.gettimeofday
-    operation input
+  Runner_lwt.call ~retry:t.retry t.transport ~config:t.config ~credentials:t.credentials
+    ~now:Unix.gettimeofday operation input
 
 let request t operation input =
   Lwt.map

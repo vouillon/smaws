@@ -57,7 +57,7 @@ let config port =
       { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
     ~resolveRegion:(fun () -> "eu-west-1")
     ~resolveAuth:(fun () -> failwith "the Lwt backend must not use config.resolveAuth")
-    ()
+    ~max_attempts:1 ()
 
 let credentials () =
   Lwt.return (Ok (Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ()))
@@ -126,7 +126,7 @@ let timeout () =
   in
   let elapsed = Unix.gettimeofday () -. started in
   (match result with
-  | Error (`HttpError (Http.HttpException Lwt_unix.Timeout)) -> ()
+  | Error (`HttpError Http.Timeout) -> ()
   | Error _ -> Alcotest.fail "expected a timeout error"
   | Ok _ -> Alcotest.fail "expected an error");
   Alcotest.(check bool) "bounded by the timeout" true (elapsed < 2.);
@@ -159,6 +159,7 @@ module Unused_transport = struct
   type t = unit
 
   let send () _ = Lwt.return (Error (Http.ProtocolError "unused"))
+  let sleep () _ = Lwt.return_unit
 end
 
 module R = Runner.Make (Lwt_io_instance) (Unused_transport)
@@ -191,6 +192,54 @@ let shared_refresh () =
   | Error m -> Alcotest.fail m);
   Lwt.return_unit
 
+(* A server answering each connection with the next of [replies], counting requests. *)
+let serve_replies replies =
+  let socket = Lwt_unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Lwt_unix.setsockopt socket Unix.SO_REUSEADDR true;
+  let* () = Lwt_unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0)) in
+  Lwt_unix.listen socket 4;
+  let port = match Lwt_unix.getsockname socket with Unix.ADDR_INET (_, p) -> p | _ -> 0 in
+  let count = ref 0 in
+  let rec loop = function
+    | [] -> Lwt.return_unit
+    | reply :: rest ->
+        let* client, _ = Lwt_unix.accept socket in
+        let buffer = Bytes.create 4096 in
+        let* _ = Lwt_unix.read client buffer 0 4096 in
+        incr count;
+        let* _ = Lwt_unix.write_string client reply 0 (String.length reply) in
+        let* () = Lwt_unix.close client in
+        loop rest
+  in
+  Lwt.async (fun () -> loop replies);
+  Lwt.return (port, count)
+
+let unavailable =
+  "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+
+(* A 503 then a success, over the wire: the generated operation is retried after a real wait. *)
+let retried_over_the_wire () =
+  let* port, count = serve_replies [ unavailable; reply {|{"TableNames":["t"]}|} ] in
+  let config =
+    Config.make
+      ~endpoint:
+        { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
+      ~resolveRegion:(fun () -> "eu-west-1")
+      ~resolveAuth:(fun () -> failwith "unused")
+      ~max_attempts:3 ()
+  in
+  let ctx = Smaws_lwt.make ~config ~credentials ~timeout:5. () in
+  let* result =
+    Smaws_lwt.request ctx Smaws_Client_DynamoDB.ListTables.operation
+      (Smaws_Client_DynamoDB.make_list_tables_input ())
+  in
+  (match result with
+  | Ok output -> Alcotest.(check (option (list string))) "tables" (Some [ "t" ]) output.table_names
+  | Error e ->
+      Alcotest.failf "expected success: %s" (Smaws_Client_DynamoDB.ListTables.error_to_string e));
+  Alcotest.(check int) "two requests" 2 !count;
+  Lwt.return_unit
+
 let () =
   let lwt f () = Lwt_main.run (f ()) in
   Alcotest.run "smaws-lwt"
@@ -202,5 +251,6 @@ let () =
           Alcotest.test_case "timeout" `Quick (lwt timeout);
           Alcotest.test_case "connection refused" `Quick (lwt refused);
           Alcotest.test_case "concurrent refreshes are shared" `Quick (lwt shared_refresh);
+          Alcotest.test_case "retried over the wire" `Quick (lwt retried_over_the_wire);
         ] );
     ]

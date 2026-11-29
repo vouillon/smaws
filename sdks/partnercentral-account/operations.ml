@@ -39,13 +39,15 @@ module AcceptConnectionInvitation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : accept_connection_invitation_request) -> [])
-      ~input_serializer:(fun (request : accept_connection_invitation_request) ->
-        Json_serializers.accept_connection_invitation_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.AcceptConnectionInvitation" ~service
-      ~output_deserializer:Json_deserializers.accept_connection_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : accept_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : accept_connection_invitation_request) ->
+           Json_serializers.accept_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.AcceptConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.accept_connection_invitation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : accept_connection_invitation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -88,15 +90,19 @@ module AssociateAwsTrainingCertificationEmailDomain = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_aws_training_certification_email_domain_request) -> [])
-      ~input_serializer:(fun
-          (request : associate_aws_training_certification_email_domain_request) ->
-        Json_serializers.associate_aws_training_certification_email_domain_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.AssociateAwsTrainingCertificationEmailDomain" ~service
-      ~output_deserializer:
-        Json_deserializers.associate_aws_training_certification_email_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : associate_aws_training_certification_email_domain_request) ->
+           [])
+         ~input_serializer:(fun
+             (request : associate_aws_training_certification_email_domain_request) ->
+           Json_serializers.associate_aws_training_certification_email_domain_request_to_yojson
+             request)
+         ~shape_name:"PartnerCentralAccount.AssociateAwsTrainingCertificationEmailDomain" ~service
+         ~output_deserializer:
+           Json_deserializers.associate_aws_training_certification_email_domain_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : associate_aws_training_certification_email_domain_request) =
     Smaws_Lib.Direct.request context operation request
@@ -139,13 +145,15 @@ module CancelConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_connection_request) -> [])
-      ~input_serializer:(fun (request : cancel_connection_request) ->
-        Json_serializers.cancel_connection_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.CancelConnection" ~service
-      ~output_deserializer:Json_deserializers.cancel_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_connection_request) -> [])
+         ~input_serializer:(fun (request : cancel_connection_request) ->
+           Json_serializers.cancel_connection_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CancelConnection" ~service
+         ~output_deserializer:Json_deserializers.cancel_connection_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_connection_request) =
     Smaws_Lib.Direct.request context operation request
@@ -187,13 +195,15 @@ module CancelConnectionInvitation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_connection_invitation_request) -> [])
-      ~input_serializer:(fun (request : cancel_connection_invitation_request) ->
-        Json_serializers.cancel_connection_invitation_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.CancelConnectionInvitation" ~service
-      ~output_deserializer:Json_deserializers.cancel_connection_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : cancel_connection_invitation_request) ->
+           Json_serializers.cancel_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CancelConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.cancel_connection_invitation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_connection_invitation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -235,13 +245,15 @@ module CancelProfileUpdateTask = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_profile_update_task_request) -> [])
-      ~input_serializer:(fun (request : cancel_profile_update_task_request) ->
-        Json_serializers.cancel_profile_update_task_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.CancelProfileUpdateTask" ~service
-      ~output_deserializer:Json_deserializers.cancel_profile_update_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_profile_update_task_request) -> [])
+         ~input_serializer:(fun (request : cancel_profile_update_task_request) ->
+           Json_serializers.cancel_profile_update_task_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CancelProfileUpdateTask" ~service
+         ~output_deserializer:Json_deserializers.cancel_profile_update_task_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_profile_update_task_request) =
     Smaws_Lib.Direct.request context operation request
@@ -288,13 +300,15 @@ module CreateConnectionInvitation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_connection_invitation_request) -> [])
-      ~input_serializer:(fun (request : create_connection_invitation_request) ->
-        Json_serializers.create_connection_invitation_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.CreateConnectionInvitation" ~service
-      ~output_deserializer:Json_deserializers.create_connection_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : create_connection_invitation_request) ->
+           Json_serializers.create_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CreateConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.create_connection_invitation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_connection_invitation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -331,12 +345,15 @@ module CreatePartner = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_partner_request) -> [])
-      ~input_serializer:(fun (request : create_partner_request) ->
-        Json_serializers.create_partner_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.CreatePartner" ~service
-      ~output_deserializer:Json_deserializers.create_partner_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_partner_request) -> [])
+         ~input_serializer:(fun (request : create_partner_request) ->
+           Json_serializers.create_partner_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CreatePartner" ~service
+         ~output_deserializer:Json_deserializers.create_partner_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_partner_request) =
     Smaws_Lib.Direct.request context operation request
@@ -374,17 +391,21 @@ module DisassociateAwsTrainingCertificationEmailDomain = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_aws_training_certification_email_domain_request) ->
-        [])
-      ~input_serializer:(fun
-          (request : disassociate_aws_training_certification_email_domain_request) ->
-        Json_serializers.disassociate_aws_training_certification_email_domain_request_to_yojson
-          request)
-      ~shape_name:"PartnerCentralAccount.DisassociateAwsTrainingCertificationEmailDomain" ~service
-      ~output_deserializer:
-        Json_deserializers.disassociate_aws_training_certification_email_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : disassociate_aws_training_certification_email_domain_request) ->
+           [])
+         ~input_serializer:(fun
+             (request : disassociate_aws_training_certification_email_domain_request) ->
+           Json_serializers.disassociate_aws_training_certification_email_domain_request_to_yojson
+             request)
+         ~shape_name:"PartnerCentralAccount.DisassociateAwsTrainingCertificationEmailDomain"
+         ~service
+         ~output_deserializer:
+           Json_deserializers
+           .disassociate_aws_training_certification_email_domain_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : disassociate_aws_training_certification_email_domain_request) =
     Smaws_Lib.Direct.request context operation request
@@ -424,13 +445,15 @@ module GetAllianceLeadContact = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_alliance_lead_contact_request) -> [])
-      ~input_serializer:(fun (request : get_alliance_lead_contact_request) ->
-        Json_serializers.get_alliance_lead_contact_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetAllianceLeadContact" ~service
-      ~output_deserializer:Json_deserializers.get_alliance_lead_contact_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_alliance_lead_contact_request) -> [])
+         ~input_serializer:(fun (request : get_alliance_lead_contact_request) ->
+           Json_serializers.get_alliance_lead_contact_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetAllianceLeadContact" ~service
+         ~output_deserializer:Json_deserializers.get_alliance_lead_contact_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_alliance_lead_contact_request) =
     Smaws_Lib.Direct.request context operation request
@@ -469,12 +492,15 @@ module GetConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_connection_request) -> [])
-      ~input_serializer:(fun (request : get_connection_request) ->
-        Json_serializers.get_connection_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetConnection" ~service
-      ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_request) -> [])
+         ~input_serializer:(fun (request : get_connection_request) ->
+           Json_serializers.get_connection_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnection" ~service
+         ~output_deserializer:Json_deserializers.get_connection_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_connection_request) =
     Smaws_Lib.Direct.request context operation request
@@ -513,13 +539,15 @@ module GetConnectionInvitation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_connection_invitation_request) -> [])
-      ~input_serializer:(fun (request : get_connection_invitation_request) ->
-        Json_serializers.get_connection_invitation_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetConnectionInvitation" ~service
-      ~output_deserializer:Json_deserializers.get_connection_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : get_connection_invitation_request) ->
+           Json_serializers.get_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.get_connection_invitation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_connection_invitation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -553,13 +581,15 @@ module GetConnectionPreferences = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_connection_preferences_request) -> [])
-      ~input_serializer:(fun (request : get_connection_preferences_request) ->
-        Json_serializers.get_connection_preferences_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetConnectionPreferences" ~service
-      ~output_deserializer:Json_deserializers.get_connection_preferences_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_preferences_request) -> [])
+         ~input_serializer:(fun (request : get_connection_preferences_request) ->
+           Json_serializers.get_connection_preferences_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnectionPreferences" ~service
+         ~output_deserializer:Json_deserializers.get_connection_preferences_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_connection_preferences_request) =
     Smaws_Lib.Direct.request context operation request
@@ -598,12 +628,14 @@ module GetPartner = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_partner_request) -> [])
-      ~input_serializer:(fun (request : get_partner_request) ->
-        Json_serializers.get_partner_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetPartner" ~service
-      ~output_deserializer:Json_deserializers.get_partner_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_partner_request) -> [])
+         ~input_serializer:(fun (request : get_partner_request) ->
+           Json_serializers.get_partner_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetPartner" ~service
+         ~output_deserializer:Json_deserializers.get_partner_response_of_yojson ~error_deserializer)
 
   let request context (request : get_partner_request) =
     Smaws_Lib.Direct.request context operation request
@@ -642,13 +674,15 @@ module GetProfileUpdateTask = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_profile_update_task_request) -> [])
-      ~input_serializer:(fun (request : get_profile_update_task_request) ->
-        Json_serializers.get_profile_update_task_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetProfileUpdateTask" ~service
-      ~output_deserializer:Json_deserializers.get_profile_update_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_profile_update_task_request) -> [])
+         ~input_serializer:(fun (request : get_profile_update_task_request) ->
+           Json_serializers.get_profile_update_task_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetProfileUpdateTask" ~service
+         ~output_deserializer:Json_deserializers.get_profile_update_task_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_profile_update_task_request) =
     Smaws_Lib.Direct.request context operation request
@@ -687,13 +721,15 @@ module GetProfileVisibility = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_profile_visibility_request) -> [])
-      ~input_serializer:(fun (request : get_profile_visibility_request) ->
-        Json_serializers.get_profile_visibility_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetProfileVisibility" ~service
-      ~output_deserializer:Json_deserializers.get_profile_visibility_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_profile_visibility_request) -> [])
+         ~input_serializer:(fun (request : get_profile_visibility_request) ->
+           Json_serializers.get_profile_visibility_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetProfileVisibility" ~service
+         ~output_deserializer:Json_deserializers.get_profile_visibility_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_profile_visibility_request) =
     Smaws_Lib.Direct.request context operation request
@@ -727,13 +763,15 @@ module ListConnectionInvitations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_connection_invitations_request) -> [])
-      ~input_serializer:(fun (request : list_connection_invitations_request) ->
-        Json_serializers.list_connection_invitations_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.ListConnectionInvitations" ~service
-      ~output_deserializer:Json_deserializers.list_connection_invitations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_connection_invitations_request) -> [])
+         ~input_serializer:(fun (request : list_connection_invitations_request) ->
+           Json_serializers.list_connection_invitations_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListConnectionInvitations" ~service
+         ~output_deserializer:Json_deserializers.list_connection_invitations_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_connection_invitations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -767,13 +805,15 @@ module ListConnections = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_connections_request) -> [])
-      ~input_serializer:(fun (request : list_connections_request) ->
-        Json_serializers.list_connections_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.ListConnections" ~service
-      ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_connections_request) -> [])
+         ~input_serializer:(fun (request : list_connections_request) ->
+           Json_serializers.list_connections_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListConnections" ~service
+         ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_connections_request) =
     Smaws_Lib.Direct.request context operation request
@@ -807,12 +847,15 @@ module ListPartners = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_partners_request) -> [])
-      ~input_serializer:(fun (request : list_partners_request) ->
-        Json_serializers.list_partners_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.ListPartners" ~service
-      ~output_deserializer:Json_deserializers.list_partners_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_partners_request) -> [])
+         ~input_serializer:(fun (request : list_partners_request) ->
+           Json_serializers.list_partners_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListPartners" ~service
+         ~output_deserializer:Json_deserializers.list_partners_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_partners_request) =
     Smaws_Lib.Direct.request context operation request
@@ -851,13 +894,15 @@ module GetVerification = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_verification_request) -> [])
-      ~input_serializer:(fun (request : get_verification_request) ->
-        Json_serializers.get_verification_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.GetVerification" ~service
-      ~output_deserializer:Json_deserializers.get_verification_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_verification_request) -> [])
+         ~input_serializer:(fun (request : get_verification_request) ->
+           Json_serializers.get_verification_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetVerification" ~service
+         ~output_deserializer:Json_deserializers.get_verification_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_verification_request) =
     Smaws_Lib.Direct.request context operation request
@@ -896,13 +941,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+           Json_serializers.list_tags_for_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -941,13 +988,15 @@ module PutAllianceLeadContact = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_alliance_lead_contact_request) -> [])
-      ~input_serializer:(fun (request : put_alliance_lead_contact_request) ->
-        Json_serializers.put_alliance_lead_contact_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.PutAllianceLeadContact" ~service
-      ~output_deserializer:Json_deserializers.put_alliance_lead_contact_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_alliance_lead_contact_request) -> [])
+         ~input_serializer:(fun (request : put_alliance_lead_contact_request) ->
+           Json_serializers.put_alliance_lead_contact_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.PutAllianceLeadContact" ~service
+         ~output_deserializer:Json_deserializers.put_alliance_lead_contact_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_alliance_lead_contact_request) =
     Smaws_Lib.Direct.request context operation request
@@ -991,13 +1040,15 @@ module PutProfileVisibility = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_profile_visibility_request) -> [])
-      ~input_serializer:(fun (request : put_profile_visibility_request) ->
-        Json_serializers.put_profile_visibility_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.PutProfileVisibility" ~service
-      ~output_deserializer:Json_deserializers.put_profile_visibility_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_profile_visibility_request) -> [])
+         ~input_serializer:(fun (request : put_profile_visibility_request) ->
+           Json_serializers.put_profile_visibility_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.PutProfileVisibility" ~service
+         ~output_deserializer:Json_deserializers.put_profile_visibility_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_profile_visibility_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1039,13 +1090,15 @@ module RejectConnectionInvitation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : reject_connection_invitation_request) -> [])
-      ~input_serializer:(fun (request : reject_connection_invitation_request) ->
-        Json_serializers.reject_connection_invitation_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.RejectConnectionInvitation" ~service
-      ~output_deserializer:Json_deserializers.reject_connection_invitation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : reject_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : reject_connection_invitation_request) ->
+           Json_serializers.reject_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.RejectConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.reject_connection_invitation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : reject_connection_invitation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1084,13 +1137,15 @@ module SendEmailVerificationCode = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_email_verification_code_request) -> [])
-      ~input_serializer:(fun (request : send_email_verification_code_request) ->
-        Json_serializers.send_email_verification_code_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.SendEmailVerificationCode" ~service
-      ~output_deserializer:Json_deserializers.send_email_verification_code_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_email_verification_code_request) -> [])
+         ~input_serializer:(fun (request : send_email_verification_code_request) ->
+           Json_serializers.send_email_verification_code_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.SendEmailVerificationCode" ~service
+         ~output_deserializer:Json_deserializers.send_email_verification_code_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_email_verification_code_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1137,13 +1192,15 @@ module StartProfileUpdateTask = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : start_profile_update_task_request) -> [])
-      ~input_serializer:(fun (request : start_profile_update_task_request) ->
-        Json_serializers.start_profile_update_task_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.StartProfileUpdateTask" ~service
-      ~output_deserializer:Json_deserializers.start_profile_update_task_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : start_profile_update_task_request) -> [])
+         ~input_serializer:(fun (request : start_profile_update_task_request) ->
+           Json_serializers.start_profile_update_task_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.StartProfileUpdateTask" ~service
+         ~output_deserializer:Json_deserializers.start_profile_update_task_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : start_profile_update_task_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1185,13 +1242,15 @@ module StartVerification = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : start_verification_request) -> [])
-      ~input_serializer:(fun (request : start_verification_request) ->
-        Json_serializers.start_verification_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.StartVerification" ~service
-      ~output_deserializer:Json_deserializers.start_verification_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : start_verification_request) -> [])
+         ~input_serializer:(fun (request : start_verification_request) ->
+           Json_serializers.start_verification_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.StartVerification" ~service
+         ~output_deserializer:Json_deserializers.start_verification_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : start_verification_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1233,12 +1292,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
-      ~input_serializer:(fun (request : tag_resource_request) ->
-        Json_serializers.tag_resource_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+         ~input_serializer:(fun (request : tag_resource_request) ->
+           Json_serializers.tag_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1280,12 +1341,15 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
-      ~input_serializer:(fun (request : untag_resource_request) ->
-        Json_serializers.untag_resource_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+         ~input_serializer:(fun (request : untag_resource_request) ->
+           Json_serializers.untag_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : untag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1322,13 +1386,15 @@ module UpdateConnectionPreferences = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_connection_preferences_request) -> [])
-      ~input_serializer:(fun (request : update_connection_preferences_request) ->
-        Json_serializers.update_connection_preferences_request_to_yojson request)
-      ~shape_name:"PartnerCentralAccount.UpdateConnectionPreferences" ~service
-      ~output_deserializer:Json_deserializers.update_connection_preferences_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_connection_preferences_request) -> [])
+         ~input_serializer:(fun (request : update_connection_preferences_request) ->
+           Json_serializers.update_connection_preferences_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.UpdateConnectionPreferences" ~service
+         ~output_deserializer:Json_deserializers.update_connection_preferences_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_connection_preferences_request) =
     Smaws_Lib.Direct.request context operation request

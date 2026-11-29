@@ -693,12 +693,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
-      ~input_serializer:(fun (request : tag_resource_request) ->
-        Json_serializers.tag_resource_request_to_yojson request)
-      ~shape_name:"PartnerCentralBenefitsService.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ServiceQuotaExceededException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+         ~input_serializer:(fun (request : tag_resource_request) ->
+           Json_serializers.tag_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralBenefitsService.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -745,12 +747,15 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
-      ~input_serializer:(fun (request : untag_resource_request) ->
-        Json_serializers.untag_resource_request_to_yojson request)
-      ~shape_name:"PartnerCentralBenefitsService.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ServiceQuotaExceededException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+         ~input_serializer:(fun (request : untag_resource_request) ->
+           Json_serializers.untag_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralBenefitsService.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : untag_resource_request) =
     Smaws_Lib.Direct.request context operation request

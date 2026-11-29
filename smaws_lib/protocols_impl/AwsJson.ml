@@ -181,7 +181,7 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
       | Ok error -> Error (error, metadata)
       | Error error -> Error (`JsonParseError error, metadata))
   in
-  Operation.{ service; signed = true; endpoint_params; serialize; parse }
+  Operation.{ service; signed = true; retryable_errors = []; endpoint_params; serialize; parse }
 
 let error_deserializer handler tree path =
   let _obj = Json.DeserializeHelpers.assoc_of_yojson tree path in

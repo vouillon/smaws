@@ -20,6 +20,8 @@ let respond : (Operation.request -> Operation.response) ref = ref (fun _ -> !nex
 module Recording_transport = struct
   type t = unit
 
+  let sleep () _ () = ()
+
   let send () request () =
     sent := request :: !sent;
     Ok (!respond request)

@@ -1115,11 +1115,15 @@ module Operations = struct
     [
       [%stri
         let operation =
-          Smaws_Lib.Protocols.AwsQuery.operation
-            ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
-            ~input_serializer:[%e Ppx_util.request_fun ~input_type input_serializer]
-            ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace] ~service
-            ~output_deserializer:[%e output_deserializer] ~error_deserializer];
+          [%e
+            Retryable_errors.wrap ~loc
+              (Retryable_errors.of_operation ~query_codes:true ~shape_resolver operation_shape)
+              [%expr
+                Smaws_Lib.Protocols.AwsQuery.operation
+                  ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
+                  ~input_serializer:[%e Ppx_util.request_fun ~input_type input_serializer]
+                  ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace]
+                  ~service ~output_deserializer:[%e output_deserializer] ~error_deserializer]]];
       [%stri
         let request context (request : [%t input_type]) =
           Smaws_Lib.Direct.request context operation request];

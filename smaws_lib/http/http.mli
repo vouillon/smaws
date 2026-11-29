@@ -6,6 +6,7 @@ type http_failure =
   | MalformedResponse of string
   | InvalidResponseBodyLength
   | ProtocolError of string
+  | Timeout  (** No response within the transport's time limit *)
   | HttpException of exn
 
 val pp_http_failure : Format.formatter -> http_failure -> unit

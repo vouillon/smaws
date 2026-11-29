@@ -15,6 +15,7 @@ module Client : sig
   include Http.Client_intf
 
   val make_eio_client :
+    ?timeout:float ->
     sw:Eio.Switch.t ->
     < mono_clock : [> `Clock of Mtime.t ] Eio.Resource.t
     ; net : [> `Network | `Platform of [> `Generic | `Unix ] ] Eio.Resource.t
@@ -24,12 +25,14 @@ end
 
 val context :
   ?config:Config.t ->
+  ?timeout:float ->
   sw:Eio.Switch.t ->
   < mono_clock : [> `Clock of Mtime.t ] Eio.Resource.t
   ; net : [> `Network | `Platform of [> `Generic | `Unix ] ] Eio.Resource.t
   ; .. > ->
   Client.t Context.t
-(** A context whose HTTP client lives on [sw] (formerly [Context.make_with_eio_http]) *)
+(** A context whose HTTP client lives on [sw] (formerly [Context.make_with_eio_http]). [timeout]
+    (seconds, default 30) bounds each HTTP exchange; retries wait on Eio's monotonic clock. *)
 
 module Profile = Profile
 (** Static credentials of a profile in the shared files, read through Eio (formerly [Auth.Profile]);

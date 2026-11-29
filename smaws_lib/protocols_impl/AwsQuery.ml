@@ -350,4 +350,4 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
       | Error (Xml.Parse.XmlParseError msg) ->
           Error (`XmlParseError msg, Response_record.make_metadata None))
   in
-  Operation.{ service; signed = true; endpoint_params; serialize; parse }
+  Operation.{ service; signed = true; retryable_errors = []; endpoint_params; serialize; parse }

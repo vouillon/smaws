@@ -1025,13 +1025,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
-        Json_serializers.list_tags_for_resource_input_to_yojson request)
-      ~shape_name:"VerifiedPermissions.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+           Json_serializers.list_tags_for_resource_input_to_yojson request)
+         ~shape_name:"VerifiedPermissions.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1069,12 +1071,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
-      ~input_serializer:(fun (request : tag_resource_input) ->
-        Json_serializers.tag_resource_input_to_yojson request)
-      ~shape_name:"VerifiedPermissions.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+         ~input_serializer:(fun (request : tag_resource_input) ->
+           Json_serializers.tag_resource_input_to_yojson request)
+         ~shape_name:"VerifiedPermissions.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1109,12 +1113,14 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
-      ~input_serializer:(fun (request : untag_resource_input) ->
-        Json_serializers.untag_resource_input_to_yojson request)
-      ~shape_name:"VerifiedPermissions.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+         ~input_serializer:(fun (request : untag_resource_input) ->
+           Json_serializers.untag_resource_input_to_yojson request)
+         ~shape_name:"VerifiedPermissions.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer)
 
   let request context (request : untag_resource_input) =
     Smaws_Lib.Direct.request context operation request

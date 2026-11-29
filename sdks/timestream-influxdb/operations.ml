@@ -38,12 +38,15 @@ module CreateDbCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_db_cluster_input) -> [])
-      ~input_serializer:(fun (request : create_db_cluster_input) ->
-        Json_serializers.create_db_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbCluster" ~service
-      ~output_deserializer:Json_deserializers.create_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_db_cluster_input) -> [])
+         ~input_serializer:(fun (request : create_db_cluster_input) ->
+           Json_serializers.create_db_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.CreateDbCluster" ~service
+         ~output_deserializer:Json_deserializers.create_db_cluster_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_db_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -89,13 +92,15 @@ module CreateDbInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_db_instance_input) -> [])
-      ~input_serializer:(fun (request : create_db_instance_input) ->
-        Json_serializers.create_db_instance_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbInstance" ~service
-      ~output_deserializer:Json_deserializers.create_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_db_instance_input) -> [])
+         ~input_serializer:(fun (request : create_db_instance_input) ->
+           Json_serializers.create_db_instance_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.CreateDbInstance" ~service
+         ~output_deserializer:Json_deserializers.create_db_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_db_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -141,13 +146,15 @@ module CreateDbParameterGroup = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_db_parameter_group_input) -> [])
-      ~input_serializer:(fun (request : create_db_parameter_group_input) ->
-        Json_serializers.create_db_parameter_group_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.CreateDbParameterGroup" ~service
-      ~output_deserializer:Json_deserializers.create_db_parameter_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_db_parameter_group_input) -> [])
+         ~input_serializer:(fun (request : create_db_parameter_group_input) ->
+           Json_serializers.create_db_parameter_group_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.CreateDbParameterGroup" ~service
+         ~output_deserializer:Json_deserializers.create_db_parameter_group_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_db_parameter_group_input) =
     Smaws_Lib.Direct.request context operation request
@@ -188,12 +195,15 @@ module DeleteDbCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_db_cluster_input) -> [])
-      ~input_serializer:(fun (request : delete_db_cluster_input) ->
-        Json_serializers.delete_db_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbCluster" ~service
-      ~output_deserializer:Json_deserializers.delete_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_db_cluster_input) -> [])
+         ~input_serializer:(fun (request : delete_db_cluster_input) ->
+           Json_serializers.delete_db_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbCluster" ~service
+         ~output_deserializer:Json_deserializers.delete_db_cluster_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_db_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -234,13 +244,15 @@ module DeleteDbInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_db_instance_input) -> [])
-      ~input_serializer:(fun (request : delete_db_instance_input) ->
-        Json_serializers.delete_db_instance_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbInstance" ~service
-      ~output_deserializer:Json_deserializers.delete_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_db_instance_input) -> [])
+         ~input_serializer:(fun (request : delete_db_instance_input) ->
+           Json_serializers.delete_db_instance_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.DeleteDbInstance" ~service
+         ~output_deserializer:Json_deserializers.delete_db_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_db_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -278,12 +290,14 @@ module GetDbCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_db_cluster_input) -> [])
-      ~input_serializer:(fun (request : get_db_cluster_input) ->
-        Json_serializers.get_db_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbCluster" ~service
-      ~output_deserializer:Json_deserializers.get_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_db_cluster_input) -> [])
+         ~input_serializer:(fun (request : get_db_cluster_input) ->
+           Json_serializers.get_db_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.GetDbCluster" ~service
+         ~output_deserializer:Json_deserializers.get_db_cluster_output_of_yojson ~error_deserializer)
 
   let request context (request : get_db_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -321,12 +335,15 @@ module GetDbInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_db_instance_input) -> [])
-      ~input_serializer:(fun (request : get_db_instance_input) ->
-        Json_serializers.get_db_instance_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbInstance" ~service
-      ~output_deserializer:Json_deserializers.get_db_instance_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_db_instance_input) -> [])
+         ~input_serializer:(fun (request : get_db_instance_input) ->
+           Json_serializers.get_db_instance_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.GetDbInstance" ~service
+         ~output_deserializer:Json_deserializers.get_db_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_db_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -364,13 +381,15 @@ module GetDbParameterGroup = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_db_parameter_group_input) -> [])
-      ~input_serializer:(fun (request : get_db_parameter_group_input) ->
-        Json_serializers.get_db_parameter_group_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.GetDbParameterGroup" ~service
-      ~output_deserializer:Json_deserializers.get_db_parameter_group_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_db_parameter_group_input) -> [])
+         ~input_serializer:(fun (request : get_db_parameter_group_input) ->
+           Json_serializers.get_db_parameter_group_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.GetDbParameterGroup" ~service
+         ~output_deserializer:Json_deserializers.get_db_parameter_group_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_db_parameter_group_input) =
     Smaws_Lib.Direct.request context operation request
@@ -408,12 +427,15 @@ module ListDbClusters = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_db_clusters_input) -> [])
-      ~input_serializer:(fun (request : list_db_clusters_input) ->
-        Json_serializers.list_db_clusters_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbClusters" ~service
-      ~output_deserializer:Json_deserializers.list_db_clusters_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_db_clusters_input) -> [])
+         ~input_serializer:(fun (request : list_db_clusters_input) ->
+           Json_serializers.list_db_clusters_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.ListDbClusters" ~service
+         ~output_deserializer:Json_deserializers.list_db_clusters_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_db_clusters_input) =
     Smaws_Lib.Direct.request context operation request
@@ -451,12 +473,15 @@ module ListDbInstances = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_db_instances_input) -> [])
-      ~input_serializer:(fun (request : list_db_instances_input) ->
-        Json_serializers.list_db_instances_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstances" ~service
-      ~output_deserializer:Json_deserializers.list_db_instances_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_db_instances_input) -> [])
+         ~input_serializer:(fun (request : list_db_instances_input) ->
+           Json_serializers.list_db_instances_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstances" ~service
+         ~output_deserializer:Json_deserializers.list_db_instances_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_db_instances_input) =
     Smaws_Lib.Direct.request context operation request
@@ -494,13 +519,15 @@ module ListDbInstancesForCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_db_instances_for_cluster_input) -> [])
-      ~input_serializer:(fun (request : list_db_instances_for_cluster_input) ->
-        Json_serializers.list_db_instances_for_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstancesForCluster" ~service
-      ~output_deserializer:Json_deserializers.list_db_instances_for_cluster_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_db_instances_for_cluster_input) -> [])
+         ~input_serializer:(fun (request : list_db_instances_for_cluster_input) ->
+           Json_serializers.list_db_instances_for_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.ListDbInstancesForCluster" ~service
+         ~output_deserializer:Json_deserializers.list_db_instances_for_cluster_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_db_instances_for_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -538,13 +565,15 @@ module ListDbParameterGroups = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_db_parameter_groups_input) -> [])
-      ~input_serializer:(fun (request : list_db_parameter_groups_input) ->
-        Json_serializers.list_db_parameter_groups_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.ListDbParameterGroups" ~service
-      ~output_deserializer:Json_deserializers.list_db_parameter_groups_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_db_parameter_groups_input) -> [])
+         ~input_serializer:(fun (request : list_db_parameter_groups_input) ->
+           Json_serializers.list_db_parameter_groups_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.ListDbParameterGroups" ~service
+         ~output_deserializer:Json_deserializers.list_db_parameter_groups_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_db_parameter_groups_input) =
     Smaws_Lib.Direct.request context operation request
@@ -616,12 +645,15 @@ module RebootDbCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : reboot_db_cluster_input) -> [])
-      ~input_serializer:(fun (request : reboot_db_cluster_input) ->
-        Json_serializers.reboot_db_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbCluster" ~service
-      ~output_deserializer:Json_deserializers.reboot_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : reboot_db_cluster_input) -> [])
+         ~input_serializer:(fun (request : reboot_db_cluster_input) ->
+           Json_serializers.reboot_db_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.RebootDbCluster" ~service
+         ~output_deserializer:Json_deserializers.reboot_db_cluster_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : reboot_db_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -662,13 +694,15 @@ module RebootDbInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : reboot_db_instance_input) -> [])
-      ~input_serializer:(fun (request : reboot_db_instance_input) ->
-        Json_serializers.reboot_db_instance_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.RebootDbInstance" ~service
-      ~output_deserializer:Json_deserializers.reboot_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : reboot_db_instance_input) -> [])
+         ~input_serializer:(fun (request : reboot_db_instance_input) ->
+           Json_serializers.reboot_db_instance_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.RebootDbInstance" ~service
+         ~output_deserializer:Json_deserializers.reboot_db_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : reboot_db_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -776,12 +810,15 @@ module UpdateDbCluster = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_db_cluster_input) -> [])
-      ~input_serializer:(fun (request : update_db_cluster_input) ->
-        Json_serializers.update_db_cluster_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbCluster" ~service
-      ~output_deserializer:Json_deserializers.update_db_cluster_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_db_cluster_input) -> [])
+         ~input_serializer:(fun (request : update_db_cluster_input) ->
+           Json_serializers.update_db_cluster_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbCluster" ~service
+         ~output_deserializer:Json_deserializers.update_db_cluster_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_db_cluster_input) =
     Smaws_Lib.Direct.request context operation request
@@ -822,13 +859,15 @@ module UpdateDbInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_db_instance_input) -> [])
-      ~input_serializer:(fun (request : update_db_instance_input) ->
-        Json_serializers.update_db_instance_input_to_yojson request)
-      ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbInstance" ~service
-      ~output_deserializer:Json_deserializers.update_db_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_db_instance_input) -> [])
+         ~input_serializer:(fun (request : update_db_instance_input) ->
+           Json_serializers.update_db_instance_input_to_yojson request)
+         ~shape_name:"AmazonTimestreamInfluxDB.UpdateDbInstance" ~service
+         ~output_deserializer:Json_deserializers.update_db_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_db_instance_input) =
     Smaws_Lib.Direct.request context operation request

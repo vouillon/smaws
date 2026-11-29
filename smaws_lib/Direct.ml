@@ -9,12 +9,15 @@ module Identity = struct
   let bind x f = f x
 end
 
-type transport = Client : (module Http.Client with type t = 'http) * 'http -> transport
+type transport =
+  | Client : (module Http.Client with type t = 'http) * 'http * (float -> unit) -> transport
 
 module Http_transport = struct
   type t = transport
 
-  let send (Client ((module Http), http)) (request : Operation.request) =
+  let sleep (Client (_, _, sleep)) seconds = sleep seconds
+
+  let send (Client ((module Http), http, _)) (request : Operation.request) =
     Http.request ~method_:request.method_ ~uri:request.uri ~headers:request.headers
       ~body:request.body http
     |> Result.map (fun (response, body) ->
@@ -28,11 +31,12 @@ end
 
 module Run = Runner.Make (Identity) (Http_transport)
 
-let transport context = Client (Context.http_type context, Context.http context)
+let transport context =
+  Client (Context.http_type context, Context.http context, Context.sleep context)
 
 let call context operation input =
   let config = Context.config context in
-  Run.call (transport context) ~config
+  Run.call ~retry:(Context.retry context) (transport context) ~config
     ~credentials:(fun () ->
       try Ok (config.resolveAuth ()) with Auth.AuthError message -> Error message)
     ~now:Unix.time operation input

@@ -296,7 +296,15 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
     | "smithy.api#httpLabel" -> Ok Trait.HttpLabelTrait
     | "smithy.api#httpQuery" -> Ok Trait.HttpQueryTrait
     | "smithy.api#httpHeader" -> Ok Trait.HttpHeaderTrait
-    | "smithy.api#retryable" -> Ok Trait.RetryableTrait
+    | "smithy.api#retryable" ->
+        value |> raw >>| fun json ->
+        Trait.RetryableTrait
+          (match json with
+          | `Assoc fields ->
+              Poly.equal
+                (List.Assoc.find fields ~equal:String.equal "throttling")
+                (Some (`Bool true))
+          | _ -> false)
     | "smithy.api#timestampFormat" -> (
         value |> parseString >>| function
         | "date-time" -> Trait.TimestampFormatTrait TimestampFormatDateTime

@@ -822,12 +822,17 @@ module Operations = struct
     [
       [%stri
         let operation =
-          Smaws_Lib.Protocols.AwsJson.operation
-            ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
-            ~input_serializer:[%e Ppx_util.request_fun ~input_type input]
-            ~shape_name:[%e const_str service_shape] ~service
-            ~output_deserializer:[%e B.pexp_ident (Location.mknoloc response_shape_deserializer)]
-            ~error_deserializer];
+          [%e
+            Retryable_errors.wrap ~loc
+              (Retryable_errors.of_operation ~shape_resolver operation_shape)
+              [%expr
+                Smaws_Lib.Protocols.AwsJson.operation
+                  ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
+                  ~input_serializer:[%e Ppx_util.request_fun ~input_type input]
+                  ~shape_name:[%e const_str service_shape] ~service
+                  ~output_deserializer:
+                    [%e B.pexp_ident (Location.mknoloc response_shape_deserializer)]
+                  ~error_deserializer]]];
       [%stri
         let request context (request : [%t input_type]) =
           Smaws_Lib.Direct.request context operation request];

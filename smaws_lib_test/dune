@@ -117,3 +117,8 @@
  (name credentials_sts_test)
  (modules credentials_sts_test)
  (libraries Smaws_Lib alcotest digestif yojson uri))
+
+(test
+ (name retry_test)
+ (modules retry_test)
+ (libraries Smaws_Lib alcotest fmt uri))

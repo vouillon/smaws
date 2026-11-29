@@ -95,6 +95,35 @@ let failure_is_contained () =
   | Error e ->
       Alcotest.failf "client broken by the earlier failure: %a" Smaws_Lib.Http.pp_http_failure e
 
+(* A server that accepts and never answers: the client's timeout gives an error. *)
+let timeout () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let listening =
+    Eio.Net.listen ~sw ~backlog:1 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  Eio.Fiber.fork_daemon ~sw (fun () ->
+      Eio.Net.accept_fork ~sw listening ~on_error:ignore (fun flow _ ->
+          ignore (read_request flow);
+          Eio.Fiber.await_cancel ());
+      `Stop_daemon);
+  let http = Smaws_Lib.Context.http (Smaws_eio.context ~timeout:0.5 ~sw env) in
+  let started = Unix.gettimeofday () in
+  (match
+     Smaws_eio.Client.request ~method_:`GET
+       ~uri:(Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port))
+       http
+   with
+  | Error Smaws_Lib.Http.Timeout -> ()
+  | Error e -> Alcotest.failf "expected a timeout, got %a" Smaws_Lib.Http.pp_http_failure e
+  | Ok _ -> Alcotest.fail "expected a timeout");
+  Alcotest.(check bool) "bounded by the timeout" true (Unix.gettimeofday () -. started < 2.);
+  Eio.Switch.fail sw Exit
+
 let () =
   Alcotest.run "Eio HTTP client"
     [
@@ -102,5 +131,6 @@ let () =
         [
           Alcotest.test_case "local endpoint" `Quick plain_http;
           Alcotest.test_case "failure is contained" `Quick failure_is_contained;
+          Alcotest.test_case "timeout" `Quick (fun () -> try timeout () with Exit -> ());
         ] );
     ]

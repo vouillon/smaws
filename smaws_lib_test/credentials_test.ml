@@ -7,6 +7,8 @@ let respond : (Operation.request -> Operation.response) ref = ref (fun _ -> asse
 module Scripted = struct
   type t = unit
 
+  let sleep () _ = ()
+
   let send () request =
     requests := request :: !requests;
     Ok (!respond request)

@@ -33,13 +33,15 @@ module AssociateVolume = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_volume_request) -> [])
-      ~input_serializer:(fun (request : associate_volume_request) ->
-        Json_serializers.associate_volume_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.AssociateVolume" ~service
-      ~output_deserializer:Json_deserializers.associate_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : associate_volume_request) -> [])
+         ~input_serializer:(fun (request : associate_volume_request) ->
+           Json_serializers.associate_volume_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.AssociateVolume" ~service
+         ~output_deserializer:Json_deserializers.associate_volume_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : associate_volume_request) =
     Smaws_Lib.Direct.request context operation request
@@ -81,12 +83,15 @@ module CreateVolume = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_volume_request) -> [])
-      ~input_serializer:(fun (request : create_volume_request) ->
-        Json_serializers.create_volume_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.CreateVolume" ~service
-      ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_volume_request) -> [])
+         ~input_serializer:(fun (request : create_volume_request) ->
+           Json_serializers.create_volume_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.CreateVolume" ~service
+         ~output_deserializer:Json_deserializers.create_volume_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_volume_request) =
     Smaws_Lib.Direct.request context operation request
@@ -128,13 +133,15 @@ module CreateWorkspaceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_workspace_instance_request) -> [])
-      ~input_serializer:(fun (request : create_workspace_instance_request) ->
-        Json_serializers.create_workspace_instance_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.CreateWorkspaceInstance" ~service
-      ~output_deserializer:Json_deserializers.create_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_workspace_instance_request) -> [])
+         ~input_serializer:(fun (request : create_workspace_instance_request) ->
+           Json_serializers.create_workspace_instance_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.CreateWorkspaceInstance" ~service
+         ~output_deserializer:Json_deserializers.create_workspace_instance_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_workspace_instance_request) =
     Smaws_Lib.Direct.request context operation request
@@ -175,12 +182,15 @@ module DeleteVolume = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_volume_request) -> [])
-      ~input_serializer:(fun (request : delete_volume_request) ->
-        Json_serializers.delete_volume_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.DeleteVolume" ~service
-      ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_volume_request) -> [])
+         ~input_serializer:(fun (request : delete_volume_request) ->
+           Json_serializers.delete_volume_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.DeleteVolume" ~service
+         ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_volume_request) =
     Smaws_Lib.Direct.request context operation request
@@ -221,13 +231,15 @@ module DeleteWorkspaceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_workspace_instance_request) -> [])
-      ~input_serializer:(fun (request : delete_workspace_instance_request) ->
-        Json_serializers.delete_workspace_instance_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.DeleteWorkspaceInstance" ~service
-      ~output_deserializer:Json_deserializers.delete_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_workspace_instance_request) -> [])
+         ~input_serializer:(fun (request : delete_workspace_instance_request) ->
+           Json_serializers.delete_workspace_instance_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.DeleteWorkspaceInstance" ~service
+         ~output_deserializer:Json_deserializers.delete_workspace_instance_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_workspace_instance_request) =
     Smaws_Lib.Direct.request context operation request
@@ -268,13 +280,15 @@ module DisassociateVolume = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_volume_request) -> [])
-      ~input_serializer:(fun (request : disassociate_volume_request) ->
-        Json_serializers.disassociate_volume_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.DisassociateVolume" ~service
-      ~output_deserializer:Json_deserializers.disassociate_volume_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : disassociate_volume_request) -> [])
+         ~input_serializer:(fun (request : disassociate_volume_request) ->
+           Json_serializers.disassociate_volume_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.DisassociateVolume" ~service
+         ~output_deserializer:Json_deserializers.disassociate_volume_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : disassociate_volume_request) =
     Smaws_Lib.Direct.request context operation request
@@ -312,13 +326,15 @@ module GetWorkspaceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_workspace_instance_request) -> [])
-      ~input_serializer:(fun (request : get_workspace_instance_request) ->
-        Json_serializers.get_workspace_instance_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.GetWorkspaceInstance" ~service
-      ~output_deserializer:Json_deserializers.get_workspace_instance_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_workspace_instance_request) -> [])
+         ~input_serializer:(fun (request : get_workspace_instance_request) ->
+           Json_serializers.get_workspace_instance_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.GetWorkspaceInstance" ~service
+         ~output_deserializer:Json_deserializers.get_workspace_instance_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_workspace_instance_request) =
     Smaws_Lib.Direct.request context operation request
@@ -352,13 +368,15 @@ module ListInstanceTypes = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_instance_types_request) -> [])
-      ~input_serializer:(fun (request : list_instance_types_request) ->
-        Json_serializers.list_instance_types_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.ListInstanceTypes" ~service
-      ~output_deserializer:Json_deserializers.list_instance_types_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_instance_types_request) -> [])
+         ~input_serializer:(fun (request : list_instance_types_request) ->
+           Json_serializers.list_instance_types_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.ListInstanceTypes" ~service
+         ~output_deserializer:Json_deserializers.list_instance_types_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_instance_types_request) =
     Smaws_Lib.Direct.request context operation request
@@ -392,12 +410,14 @@ module ListRegions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_regions_request) -> [])
-      ~input_serializer:(fun (request : list_regions_request) ->
-        Json_serializers.list_regions_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.ListRegions" ~service
-      ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_regions_request) -> [])
+         ~input_serializer:(fun (request : list_regions_request) ->
+           Json_serializers.list_regions_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.ListRegions" ~service
+         ~output_deserializer:Json_deserializers.list_regions_response_of_yojson ~error_deserializer)
 
   let request context (request : list_regions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -435,13 +455,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+           Json_serializers.list_tags_for_resource_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -475,13 +497,15 @@ module ListWorkspaceInstances = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_workspace_instances_request) -> [])
-      ~input_serializer:(fun (request : list_workspace_instances_request) ->
-        Json_serializers.list_workspace_instances_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.ListWorkspaceInstances" ~service
-      ~output_deserializer:Json_deserializers.list_workspace_instances_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_workspace_instances_request) -> [])
+         ~input_serializer:(fun (request : list_workspace_instances_request) ->
+           Json_serializers.list_workspace_instances_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.ListWorkspaceInstances" ~service
+         ~output_deserializer:Json_deserializers.list_workspace_instances_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_workspace_instances_request) =
     Smaws_Lib.Direct.request context operation request
@@ -519,12 +543,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
-      ~input_serializer:(fun (request : tag_resource_request) ->
-        Json_serializers.tag_resource_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+         ~input_serializer:(fun (request : tag_resource_request) ->
+           Json_serializers.tag_resource_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -562,12 +588,15 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
-      ~input_serializer:(fun (request : untag_resource_request) ->
-        Json_serializers.untag_resource_request_to_yojson request)
-      ~shape_name:"EUCMIFrontendAPIService.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+         ~input_serializer:(fun (request : untag_resource_request) ->
+           Json_serializers.untag_resource_request_to_yojson request)
+         ~shape_name:"EUCMIFrontendAPIService.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : untag_resource_request) =
     Smaws_Lib.Direct.request context operation request

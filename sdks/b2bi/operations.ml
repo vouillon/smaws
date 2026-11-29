@@ -37,13 +37,15 @@ module CreateCapability = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_capability_request) -> [])
-      ~input_serializer:(fun (request : create_capability_request) ->
-        Json_serializers.create_capability_request_to_yojson request)
-      ~shape_name:"B2BI.CreateCapability" ~service
-      ~output_deserializer:Json_deserializers.create_capability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_capability_request) -> [])
+         ~input_serializer:(fun (request : create_capability_request) ->
+           Json_serializers.create_capability_request_to_yojson request)
+         ~shape_name:"B2BI.CreateCapability" ~service
+         ~output_deserializer:Json_deserializers.create_capability_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_capability_request) =
     Smaws_Lib.Direct.request context operation request
@@ -88,13 +90,15 @@ module CreatePartnership = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_partnership_request) -> [])
-      ~input_serializer:(fun (request : create_partnership_request) ->
-        Json_serializers.create_partnership_request_to_yojson request)
-      ~shape_name:"B2BI.CreatePartnership" ~service
-      ~output_deserializer:Json_deserializers.create_partnership_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_partnership_request) -> [])
+         ~input_serializer:(fun (request : create_partnership_request) ->
+           Json_serializers.create_partnership_request_to_yojson request)
+         ~shape_name:"B2BI.CreatePartnership" ~service
+         ~output_deserializer:Json_deserializers.create_partnership_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_partnership_request) =
     Smaws_Lib.Direct.request context operation request
@@ -139,12 +143,15 @@ module CreateProfile = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_profile_request) -> [])
-      ~input_serializer:(fun (request : create_profile_request) ->
-        Json_serializers.create_profile_request_to_yojson request)
-      ~shape_name:"B2BI.CreateProfile" ~service
-      ~output_deserializer:Json_deserializers.create_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_profile_request) -> [])
+         ~input_serializer:(fun (request : create_profile_request) ->
+           Json_serializers.create_profile_request_to_yojson request)
+         ~shape_name:"B2BI.CreateProfile" ~service
+         ~output_deserializer:Json_deserializers.create_profile_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_profile_request) =
     Smaws_Lib.Direct.request context operation request
@@ -179,13 +186,15 @@ module CreateStarterMappingTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_starter_mapping_template_request) -> [])
-      ~input_serializer:(fun (request : create_starter_mapping_template_request) ->
-        Json_serializers.create_starter_mapping_template_request_to_yojson request)
-      ~shape_name:"B2BI.CreateStarterMappingTemplate" ~service
-      ~output_deserializer:Json_deserializers.create_starter_mapping_template_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_starter_mapping_template_request) -> [])
+         ~input_serializer:(fun (request : create_starter_mapping_template_request) ->
+           Json_serializers.create_starter_mapping_template_request_to_yojson request)
+         ~shape_name:"B2BI.CreateStarterMappingTemplate" ~service
+         ~output_deserializer:Json_deserializers.create_starter_mapping_template_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_starter_mapping_template_request) =
     Smaws_Lib.Direct.request context operation request
@@ -230,13 +239,15 @@ module CreateTransformer = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_transformer_request) -> [])
-      ~input_serializer:(fun (request : create_transformer_request) ->
-        Json_serializers.create_transformer_request_to_yojson request)
-      ~shape_name:"B2BI.CreateTransformer" ~service
-      ~output_deserializer:Json_deserializers.create_transformer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_transformer_request) -> [])
+         ~input_serializer:(fun (request : create_transformer_request) ->
+           Json_serializers.create_transformer_request_to_yojson request)
+         ~shape_name:"B2BI.CreateTransformer" ~service
+         ~output_deserializer:Json_deserializers.create_transformer_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_transformer_request) =
     Smaws_Lib.Direct.request context operation request
@@ -277,13 +288,15 @@ module DeleteCapability = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_capability_request) -> [])
-      ~input_serializer:(fun (request : delete_capability_request) ->
-        Json_serializers.delete_capability_request_to_yojson request)
-      ~shape_name:"B2BI.DeleteCapability" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_capability_request) -> [])
+         ~input_serializer:(fun (request : delete_capability_request) ->
+           Json_serializers.delete_capability_request_to_yojson request)
+         ~shape_name:"B2BI.DeleteCapability" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_capability_request) =
     Smaws_Lib.Direct.request context operation request
@@ -324,13 +337,15 @@ module DeletePartnership = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_partnership_request) -> [])
-      ~input_serializer:(fun (request : delete_partnership_request) ->
-        Json_serializers.delete_partnership_request_to_yojson request)
-      ~shape_name:"B2BI.DeletePartnership" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_partnership_request) -> [])
+         ~input_serializer:(fun (request : delete_partnership_request) ->
+           Json_serializers.delete_partnership_request_to_yojson request)
+         ~shape_name:"B2BI.DeletePartnership" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_partnership_request) =
     Smaws_Lib.Direct.request context operation request
@@ -371,13 +386,15 @@ module DeleteProfile = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_profile_request) -> [])
-      ~input_serializer:(fun (request : delete_profile_request) ->
-        Json_serializers.delete_profile_request_to_yojson request)
-      ~shape_name:"B2BI.DeleteProfile" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_profile_request) -> [])
+         ~input_serializer:(fun (request : delete_profile_request) ->
+           Json_serializers.delete_profile_request_to_yojson request)
+         ~shape_name:"B2BI.DeleteProfile" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_profile_request) =
     Smaws_Lib.Direct.request context operation request
@@ -418,13 +435,15 @@ module DeleteTransformer = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_transformer_request) -> [])
-      ~input_serializer:(fun (request : delete_transformer_request) ->
-        Json_serializers.delete_transformer_request_to_yojson request)
-      ~shape_name:"B2BI.DeleteTransformer" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_transformer_request) -> [])
+         ~input_serializer:(fun (request : delete_transformer_request) ->
+           Json_serializers.delete_transformer_request_to_yojson request)
+         ~shape_name:"B2BI.DeleteTransformer" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_transformer_request) =
     Smaws_Lib.Direct.request context operation request
@@ -458,13 +477,15 @@ module GenerateMapping = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : generate_mapping_request) -> [])
-      ~input_serializer:(fun (request : generate_mapping_request) ->
-        Json_serializers.generate_mapping_request_to_yojson request)
-      ~shape_name:"B2BI.GenerateMapping" ~service
-      ~output_deserializer:Json_deserializers.generate_mapping_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : generate_mapping_request) -> [])
+         ~input_serializer:(fun (request : generate_mapping_request) ->
+           Json_serializers.generate_mapping_request_to_yojson request)
+         ~shape_name:"B2BI.GenerateMapping" ~service
+         ~output_deserializer:Json_deserializers.generate_mapping_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : generate_mapping_request) =
     Smaws_Lib.Direct.request context operation request
@@ -502,12 +523,15 @@ module GetCapability = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_capability_request) -> [])
-      ~input_serializer:(fun (request : get_capability_request) ->
-        Json_serializers.get_capability_request_to_yojson request)
-      ~shape_name:"B2BI.GetCapability" ~service
-      ~output_deserializer:Json_deserializers.get_capability_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_capability_request) -> [])
+         ~input_serializer:(fun (request : get_capability_request) ->
+           Json_serializers.get_capability_request_to_yojson request)
+         ~shape_name:"B2BI.GetCapability" ~service
+         ~output_deserializer:Json_deserializers.get_capability_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_capability_request) =
     Smaws_Lib.Direct.request context operation request
@@ -545,12 +569,15 @@ module GetPartnership = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_partnership_request) -> [])
-      ~input_serializer:(fun (request : get_partnership_request) ->
-        Json_serializers.get_partnership_request_to_yojson request)
-      ~shape_name:"B2BI.GetPartnership" ~service
-      ~output_deserializer:Json_deserializers.get_partnership_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_partnership_request) -> [])
+         ~input_serializer:(fun (request : get_partnership_request) ->
+           Json_serializers.get_partnership_request_to_yojson request)
+         ~shape_name:"B2BI.GetPartnership" ~service
+         ~output_deserializer:Json_deserializers.get_partnership_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_partnership_request) =
     Smaws_Lib.Direct.request context operation request
@@ -588,12 +615,14 @@ module GetProfile = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_profile_request) -> [])
-      ~input_serializer:(fun (request : get_profile_request) ->
-        Json_serializers.get_profile_request_to_yojson request)
-      ~shape_name:"B2BI.GetProfile" ~service
-      ~output_deserializer:Json_deserializers.get_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_profile_request) -> [])
+         ~input_serializer:(fun (request : get_profile_request) ->
+           Json_serializers.get_profile_request_to_yojson request)
+         ~shape_name:"B2BI.GetProfile" ~service
+         ~output_deserializer:Json_deserializers.get_profile_response_of_yojson ~error_deserializer)
 
   let request context (request : get_profile_request) =
     Smaws_Lib.Direct.request context operation request
@@ -631,12 +660,15 @@ module GetTransformer = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_transformer_request) -> [])
-      ~input_serializer:(fun (request : get_transformer_request) ->
-        Json_serializers.get_transformer_request_to_yojson request)
-      ~shape_name:"B2BI.GetTransformer" ~service
-      ~output_deserializer:Json_deserializers.get_transformer_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_transformer_request) -> [])
+         ~input_serializer:(fun (request : get_transformer_request) ->
+           Json_serializers.get_transformer_request_to_yojson request)
+         ~shape_name:"B2BI.GetTransformer" ~service
+         ~output_deserializer:Json_deserializers.get_transformer_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_transformer_request) =
     Smaws_Lib.Direct.request context operation request
@@ -674,13 +706,15 @@ module GetTransformerJob = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_transformer_job_request) -> [])
-      ~input_serializer:(fun (request : get_transformer_job_request) ->
-        Json_serializers.get_transformer_job_request_to_yojson request)
-      ~shape_name:"B2BI.GetTransformerJob" ~service
-      ~output_deserializer:Json_deserializers.get_transformer_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_transformer_job_request) -> [])
+         ~input_serializer:(fun (request : get_transformer_job_request) ->
+           Json_serializers.get_transformer_job_request_to_yojson request)
+         ~shape_name:"B2BI.GetTransformerJob" ~service
+         ~output_deserializer:Json_deserializers.get_transformer_job_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_transformer_job_request) =
     Smaws_Lib.Direct.request context operation request
@@ -714,13 +748,15 @@ module ListCapabilities = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_capabilities_request) -> [])
-      ~input_serializer:(fun (request : list_capabilities_request) ->
-        Json_serializers.list_capabilities_request_to_yojson request)
-      ~shape_name:"B2BI.ListCapabilities" ~service
-      ~output_deserializer:Json_deserializers.list_capabilities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_capabilities_request) -> [])
+         ~input_serializer:(fun (request : list_capabilities_request) ->
+           Json_serializers.list_capabilities_request_to_yojson request)
+         ~shape_name:"B2BI.ListCapabilities" ~service
+         ~output_deserializer:Json_deserializers.list_capabilities_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_capabilities_request) =
     Smaws_Lib.Direct.request context operation request
@@ -758,13 +794,15 @@ module ListPartnerships = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_partnerships_request) -> [])
-      ~input_serializer:(fun (request : list_partnerships_request) ->
-        Json_serializers.list_partnerships_request_to_yojson request)
-      ~shape_name:"B2BI.ListPartnerships" ~service
-      ~output_deserializer:Json_deserializers.list_partnerships_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_partnerships_request) -> [])
+         ~input_serializer:(fun (request : list_partnerships_request) ->
+           Json_serializers.list_partnerships_request_to_yojson request)
+         ~shape_name:"B2BI.ListPartnerships" ~service
+         ~output_deserializer:Json_deserializers.list_partnerships_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_partnerships_request) =
     Smaws_Lib.Direct.request context operation request
@@ -798,12 +836,15 @@ module ListProfiles = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_profiles_request) -> [])
-      ~input_serializer:(fun (request : list_profiles_request) ->
-        Json_serializers.list_profiles_request_to_yojson request)
-      ~shape_name:"B2BI.ListProfiles" ~service
-      ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_profiles_request) -> [])
+         ~input_serializer:(fun (request : list_profiles_request) ->
+           Json_serializers.list_profiles_request_to_yojson request)
+         ~shape_name:"B2BI.ListProfiles" ~service
+         ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_profiles_request) =
     Smaws_Lib.Direct.request context operation request
@@ -835,13 +876,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"B2BI.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+           Json_serializers.list_tags_for_resource_request_to_yojson request)
+         ~shape_name:"B2BI.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -875,13 +918,15 @@ module ListTransformers = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_transformers_request) -> [])
-      ~input_serializer:(fun (request : list_transformers_request) ->
-        Json_serializers.list_transformers_request_to_yojson request)
-      ~shape_name:"B2BI.ListTransformers" ~service
-      ~output_deserializer:Json_deserializers.list_transformers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_transformers_request) -> [])
+         ~input_serializer:(fun (request : list_transformers_request) ->
+           Json_serializers.list_transformers_request_to_yojson request)
+         ~shape_name:"B2BI.ListTransformers" ~service
+         ~output_deserializer:Json_deserializers.list_transformers_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_transformers_request) =
     Smaws_Lib.Direct.request context operation request
@@ -922,13 +967,15 @@ module StartTransformerJob = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : start_transformer_job_request) -> [])
-      ~input_serializer:(fun (request : start_transformer_job_request) ->
-        Json_serializers.start_transformer_job_request_to_yojson request)
-      ~shape_name:"B2BI.StartTransformerJob" ~service
-      ~output_deserializer:Json_deserializers.start_transformer_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : start_transformer_job_request) -> [])
+         ~input_serializer:(fun (request : start_transformer_job_request) ->
+           Json_serializers.start_transformer_job_request_to_yojson request)
+         ~shape_name:"B2BI.StartTransformerJob" ~service
+         ~output_deserializer:Json_deserializers.start_transformer_job_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : start_transformer_job_request) =
     Smaws_Lib.Direct.request context operation request
@@ -963,13 +1010,15 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
-      ~input_serializer:(fun (request : tag_resource_request) ->
-        Json_serializers.tag_resource_request_to_yojson request)
-      ~shape_name:"B2BI.TagResource" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+         ~input_serializer:(fun (request : tag_resource_request) ->
+           Json_serializers.tag_resource_request_to_yojson request)
+         ~shape_name:"B2BI.TagResource" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : tag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1007,12 +1056,15 @@ module TestConversion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : test_conversion_request) -> [])
-      ~input_serializer:(fun (request : test_conversion_request) ->
-        Json_serializers.test_conversion_request_to_yojson request)
-      ~shape_name:"B2BI.TestConversion" ~service
-      ~output_deserializer:Json_deserializers.test_conversion_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : test_conversion_request) -> [])
+         ~input_serializer:(fun (request : test_conversion_request) ->
+           Json_serializers.test_conversion_request_to_yojson request)
+         ~shape_name:"B2BI.TestConversion" ~service
+         ~output_deserializer:Json_deserializers.test_conversion_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : test_conversion_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1050,12 +1102,14 @@ module TestMapping = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : test_mapping_request) -> [])
-      ~input_serializer:(fun (request : test_mapping_request) ->
-        Json_serializers.test_mapping_request_to_yojson request)
-      ~shape_name:"B2BI.TestMapping" ~service
-      ~output_deserializer:Json_deserializers.test_mapping_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : test_mapping_request) -> [])
+         ~input_serializer:(fun (request : test_mapping_request) ->
+           Json_serializers.test_mapping_request_to_yojson request)
+         ~shape_name:"B2BI.TestMapping" ~service
+         ~output_deserializer:Json_deserializers.test_mapping_response_of_yojson ~error_deserializer)
 
   let request context (request : test_mapping_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1093,12 +1147,14 @@ module TestParsing = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : test_parsing_request) -> [])
-      ~input_serializer:(fun (request : test_parsing_request) ->
-        Json_serializers.test_parsing_request_to_yojson request)
-      ~shape_name:"B2BI.TestParsing" ~service
-      ~output_deserializer:Json_deserializers.test_parsing_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : test_parsing_request) -> [])
+         ~input_serializer:(fun (request : test_parsing_request) ->
+           Json_serializers.test_parsing_request_to_yojson request)
+         ~shape_name:"B2BI.TestParsing" ~service
+         ~output_deserializer:Json_deserializers.test_parsing_response_of_yojson ~error_deserializer)
 
   let request context (request : test_parsing_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1130,13 +1186,15 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
-      ~input_serializer:(fun (request : untag_resource_request) ->
-        Json_serializers.untag_resource_request_to_yojson request)
-      ~shape_name:"B2BI.UntagResource" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+         ~input_serializer:(fun (request : untag_resource_request) ->
+           Json_serializers.untag_resource_request_to_yojson request)
+         ~shape_name:"B2BI.UntagResource" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : untag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1181,13 +1239,15 @@ module UpdateCapability = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_capability_request) -> [])
-      ~input_serializer:(fun (request : update_capability_request) ->
-        Json_serializers.update_capability_request_to_yojson request)
-      ~shape_name:"B2BI.UpdateCapability" ~service
-      ~output_deserializer:Json_deserializers.update_capability_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_capability_request) -> [])
+         ~input_serializer:(fun (request : update_capability_request) ->
+           Json_serializers.update_capability_request_to_yojson request)
+         ~shape_name:"B2BI.UpdateCapability" ~service
+         ~output_deserializer:Json_deserializers.update_capability_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_capability_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1232,13 +1292,15 @@ module UpdatePartnership = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_partnership_request) -> [])
-      ~input_serializer:(fun (request : update_partnership_request) ->
-        Json_serializers.update_partnership_request_to_yojson request)
-      ~shape_name:"B2BI.UpdatePartnership" ~service
-      ~output_deserializer:Json_deserializers.update_partnership_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_partnership_request) -> [])
+         ~input_serializer:(fun (request : update_partnership_request) ->
+           Json_serializers.update_partnership_request_to_yojson request)
+         ~shape_name:"B2BI.UpdatePartnership" ~service
+         ~output_deserializer:Json_deserializers.update_partnership_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_partnership_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1283,12 +1345,15 @@ module UpdateProfile = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_profile_request) -> [])
-      ~input_serializer:(fun (request : update_profile_request) ->
-        Json_serializers.update_profile_request_to_yojson request)
-      ~shape_name:"B2BI.UpdateProfile" ~service
-      ~output_deserializer:Json_deserializers.update_profile_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_profile_request) -> [])
+         ~input_serializer:(fun (request : update_profile_request) ->
+           Json_serializers.update_profile_request_to_yojson request)
+         ~shape_name:"B2BI.UpdateProfile" ~service
+         ~output_deserializer:Json_deserializers.update_profile_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_profile_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1333,13 +1398,15 @@ module UpdateTransformer = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_transformer_request) -> [])
-      ~input_serializer:(fun (request : update_transformer_request) ->
-        Json_serializers.update_transformer_request_to_yojson request)
-      ~shape_name:"B2BI.UpdateTransformer" ~service
-      ~output_deserializer:Json_deserializers.update_transformer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_transformer_request) -> [])
+         ~input_serializer:(fun (request : update_transformer_request) ->
+           Json_serializers.update_transformer_request_to_yojson request)
+         ~shape_name:"B2BI.UpdateTransformer" ~service
+         ~output_deserializer:Json_deserializers.update_transformer_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_transformer_request) =
     Smaws_Lib.Direct.request context operation request

@@ -18,6 +18,8 @@ let config : Smaws_Lib.Config.t =
     use_dual_stack = false;
     account_id_endpoint_mode = Preferred;
     sts_use_global_endpoint = false;
+    retry_mode = Standard;
+    max_attempts = 1;
   }
 
 let run env =

@@ -23,13 +23,15 @@ module AssociateEipToVlan = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_eip_to_vlan_request) -> [])
-      ~input_serializer:(fun (request : associate_eip_to_vlan_request) ->
-        Json_serializers.associate_eip_to_vlan_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.AssociateEipToVlan" ~service
-      ~output_deserializer:Json_deserializers.associate_eip_to_vlan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : associate_eip_to_vlan_request) -> [])
+         ~input_serializer:(fun (request : associate_eip_to_vlan_request) ->
+           Json_serializers.associate_eip_to_vlan_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.AssociateEipToVlan" ~service
+         ~output_deserializer:Json_deserializers.associate_eip_to_vlan_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : associate_eip_to_vlan_request) =
     Smaws_Lib.Direct.request context operation request
@@ -60,13 +62,15 @@ module CreateEntitlement = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_entitlement_request) -> [])
-      ~input_serializer:(fun (request : create_entitlement_request) ->
-        Json_serializers.create_entitlement_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.CreateEntitlement" ~service
-      ~output_deserializer:Json_deserializers.create_entitlement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_entitlement_request) -> [])
+         ~input_serializer:(fun (request : create_entitlement_request) ->
+           Json_serializers.create_entitlement_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.CreateEntitlement" ~service
+         ~output_deserializer:Json_deserializers.create_entitlement_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_entitlement_request) =
     Smaws_Lib.Direct.request context operation request
@@ -127,13 +131,15 @@ module CreateEnvironmentConnector = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_connector_request) -> [])
-      ~input_serializer:(fun (request : create_environment_connector_request) ->
-        Json_serializers.create_environment_connector_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentConnector" ~service
-      ~output_deserializer:Json_deserializers.create_environment_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_connector_request) -> [])
+         ~input_serializer:(fun (request : create_environment_connector_request) ->
+           Json_serializers.create_environment_connector_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentConnector" ~service
+         ~output_deserializer:Json_deserializers.create_environment_connector_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_connector_request) =
     Smaws_Lib.Direct.request context operation request
@@ -160,13 +166,15 @@ module CreateEnvironmentHost = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_host_request) -> [])
-      ~input_serializer:(fun (request : create_environment_host_request) ->
-        Json_serializers.create_environment_host_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentHost" ~service
-      ~output_deserializer:Json_deserializers.create_environment_host_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_host_request) -> [])
+         ~input_serializer:(fun (request : create_environment_host_request) ->
+           Json_serializers.create_environment_host_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentHost" ~service
+         ~output_deserializer:Json_deserializers.create_environment_host_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_host_request) =
     Smaws_Lib.Direct.request context operation request
@@ -197,13 +205,15 @@ module DeleteEntitlement = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_entitlement_request) -> [])
-      ~input_serializer:(fun (request : delete_entitlement_request) ->
-        Json_serializers.delete_entitlement_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.DeleteEntitlement" ~service
-      ~output_deserializer:Json_deserializers.delete_entitlement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_entitlement_request) -> [])
+         ~input_serializer:(fun (request : delete_entitlement_request) ->
+           Json_serializers.delete_entitlement_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.DeleteEntitlement" ~service
+         ~output_deserializer:Json_deserializers.delete_entitlement_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_entitlement_request) =
     Smaws_Lib.Direct.request context operation request
@@ -268,13 +278,15 @@ module DeleteEnvironmentConnector = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_connector_request) -> [])
-      ~input_serializer:(fun (request : delete_environment_connector_request) ->
-        Json_serializers.delete_environment_connector_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentConnector" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_environment_connector_request) -> [])
+         ~input_serializer:(fun (request : delete_environment_connector_request) ->
+           Json_serializers.delete_environment_connector_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentConnector" ~service
+         ~output_deserializer:Json_deserializers.delete_environment_connector_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_environment_connector_request) =
     Smaws_Lib.Direct.request context operation request
@@ -339,13 +351,15 @@ module DisassociateEipFromVlan = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_eip_from_vlan_request) -> [])
-      ~input_serializer:(fun (request : disassociate_eip_from_vlan_request) ->
-        Json_serializers.disassociate_eip_from_vlan_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.DisassociateEipFromVlan" ~service
-      ~output_deserializer:Json_deserializers.disassociate_eip_from_vlan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : disassociate_eip_from_vlan_request) -> [])
+         ~input_serializer:(fun (request : disassociate_eip_from_vlan_request) ->
+           Json_serializers.disassociate_eip_from_vlan_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.DisassociateEipFromVlan" ~service
+         ~output_deserializer:Json_deserializers.disassociate_eip_from_vlan_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : disassociate_eip_from_vlan_request) =
     Smaws_Lib.Direct.request context operation request
@@ -376,12 +390,15 @@ module GetDepotUrl = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_depot_url_request) -> [])
-      ~input_serializer:(fun (request : get_depot_url_request) ->
-        Json_serializers.get_depot_url_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.GetDepotUrl" ~service
-      ~output_deserializer:Json_deserializers.get_depot_url_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_depot_url_request) -> [])
+         ~input_serializer:(fun (request : get_depot_url_request) ->
+           Json_serializers.get_depot_url_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.GetDepotUrl" ~service
+         ~output_deserializer:Json_deserializers.get_depot_url_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_depot_url_request) =
     Smaws_Lib.Direct.request context operation request
@@ -442,12 +459,14 @@ module GetVersions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_versions_request) -> [])
-      ~input_serializer:(fun (request : get_versions_request) ->
-        Json_serializers.get_versions_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.GetVersions" ~service
-      ~output_deserializer:Json_deserializers.get_versions_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_versions_request) -> [])
+         ~input_serializer:(fun (request : get_versions_request) ->
+           Json_serializers.get_versions_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.GetVersions" ~service
+         ~output_deserializer:Json_deserializers.get_versions_response_of_yojson ~error_deserializer)
 
   let request context (request : get_versions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -748,13 +767,15 @@ module UpdateEnvironmentConnector = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_environment_connector_request) -> [])
-      ~input_serializer:(fun (request : update_environment_connector_request) ->
-        Json_serializers.update_environment_connector_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.UpdateEnvironmentConnector" ~service
-      ~output_deserializer:Json_deserializers.update_environment_connector_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_environment_connector_request) -> [])
+         ~input_serializer:(fun (request : update_environment_connector_request) ->
+           Json_serializers.update_environment_connector_request_to_yojson request)
+         ~shape_name:"AmazonElasticVMwareService.UpdateEnvironmentConnector" ~service
+         ~output_deserializer:Json_deserializers.update_environment_connector_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_environment_connector_request) =
     Smaws_Lib.Direct.request context operation request

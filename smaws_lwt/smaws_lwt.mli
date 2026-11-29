@@ -31,7 +31,9 @@ end
 
 val make : ?config:Config.t -> ?credentials:Run.provider -> ?timeout:float -> unit -> t
 (** [credentials] defaults to {!Run.default}; [timeout] (seconds, default 30) bounds each HTTP
-    request, connection included. [config]'s [resolveAuth] is not used. *)
+    request, connection included. [config]'s [resolveAuth] is not used. Calls are retried per
+    [config]'s [retry_mode] and [max_attempts]; the retry quota and the adaptive rate limiter are
+    shared by all calls on the returned context. *)
 
 val call :
   t ->

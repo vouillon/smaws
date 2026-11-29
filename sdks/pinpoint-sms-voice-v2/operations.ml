@@ -38,13 +38,15 @@ module AssociateOriginationIdentity = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_origination_identity_request) -> [])
-      ~input_serializer:(fun (request : associate_origination_identity_request) ->
-        Json_serializers.associate_origination_identity_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.AssociateOriginationIdentity" ~service
-      ~output_deserializer:Json_deserializers.associate_origination_identity_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : associate_origination_identity_request) -> [])
+         ~input_serializer:(fun (request : associate_origination_identity_request) ->
+           Json_serializers.associate_origination_identity_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.AssociateOriginationIdentity" ~service
+         ~output_deserializer:Json_deserializers.associate_origination_identity_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : associate_origination_identity_request) =
     Smaws_Lib.Direct.request context operation request
@@ -85,13 +87,15 @@ module AssociateProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : associate_protect_configuration_request) ->
-        Json_serializers.associate_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.AssociateProtectConfiguration" ~service
-      ~output_deserializer:Json_deserializers.associate_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : associate_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : associate_protect_configuration_request) ->
+           Json_serializers.associate_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.AssociateProtectConfiguration" ~service
+         ~output_deserializer:Json_deserializers.associate_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : associate_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -130,12 +134,14 @@ module CarrierLookup = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : carrier_lookup_request) -> [])
-      ~input_serializer:(fun (request : carrier_lookup_request) ->
-        Json_serializers.carrier_lookup_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CarrierLookup" ~service
-      ~output_deserializer:Json_deserializers.carrier_lookup_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : carrier_lookup_request) -> [])
+         ~input_serializer:(fun (request : carrier_lookup_request) ->
+           Json_serializers.carrier_lookup_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CarrierLookup" ~service
+         ~output_deserializer:Json_deserializers.carrier_lookup_result_of_yojson ~error_deserializer)
 
   let request context (request : carrier_lookup_request) =
     Smaws_Lib.Direct.request context operation request
@@ -177,13 +183,15 @@ module CreateConfigurationSet = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_configuration_set_request) -> [])
-      ~input_serializer:(fun (request : create_configuration_set_request) ->
-        Json_serializers.create_configuration_set_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateConfigurationSet" ~service
-      ~output_deserializer:Json_deserializers.create_configuration_set_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_configuration_set_request) -> [])
+         ~input_serializer:(fun (request : create_configuration_set_request) ->
+           Json_serializers.create_configuration_set_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateConfigurationSet" ~service
+         ~output_deserializer:Json_deserializers.create_configuration_set_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_configuration_set_request) =
     Smaws_Lib.Direct.request context operation request
@@ -229,13 +237,15 @@ module CreateEventDestination = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_event_destination_request) -> [])
-      ~input_serializer:(fun (request : create_event_destination_request) ->
-        Json_serializers.create_event_destination_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateEventDestination" ~service
-      ~output_deserializer:Json_deserializers.create_event_destination_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_event_destination_request) -> [])
+         ~input_serializer:(fun (request : create_event_destination_request) ->
+           Json_serializers.create_event_destination_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateEventDestination" ~service
+         ~output_deserializer:Json_deserializers.create_event_destination_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_event_destination_request) =
     Smaws_Lib.Direct.request context operation request
@@ -281,13 +291,15 @@ module CreateNotifyConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_notify_configuration_request) -> [])
-      ~input_serializer:(fun (request : create_notify_configuration_request) ->
-        Json_serializers.create_notify_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateNotifyConfiguration" ~service
-      ~output_deserializer:Json_deserializers.create_notify_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_notify_configuration_request) -> [])
+         ~input_serializer:(fun (request : create_notify_configuration_request) ->
+           Json_serializers.create_notify_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateNotifyConfiguration" ~service
+         ~output_deserializer:Json_deserializers.create_notify_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_notify_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -329,13 +341,15 @@ module CreateOptOutList = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_opt_out_list_request) -> [])
-      ~input_serializer:(fun (request : create_opt_out_list_request) ->
-        Json_serializers.create_opt_out_list_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateOptOutList" ~service
-      ~output_deserializer:Json_deserializers.create_opt_out_list_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_opt_out_list_request) -> [])
+         ~input_serializer:(fun (request : create_opt_out_list_request) ->
+           Json_serializers.create_opt_out_list_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateOptOutList" ~service
+         ~output_deserializer:Json_deserializers.create_opt_out_list_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_opt_out_list_request) =
     Smaws_Lib.Direct.request context operation request
@@ -381,12 +395,14 @@ module CreatePool = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_pool_request) -> [])
-      ~input_serializer:(fun (request : create_pool_request) ->
-        Json_serializers.create_pool_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreatePool" ~service
-      ~output_deserializer:Json_deserializers.create_pool_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_pool_request) -> [])
+         ~input_serializer:(fun (request : create_pool_request) ->
+           Json_serializers.create_pool_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreatePool" ~service
+         ~output_deserializer:Json_deserializers.create_pool_result_of_yojson ~error_deserializer)
 
   let request context (request : create_pool_request) =
     Smaws_Lib.Direct.request context operation request
@@ -428,13 +444,15 @@ module CreateProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : create_protect_configuration_request) ->
-        Json_serializers.create_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateProtectConfiguration" ~service
-      ~output_deserializer:Json_deserializers.create_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : create_protect_configuration_request) ->
+           Json_serializers.create_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateProtectConfiguration" ~service
+         ~output_deserializer:Json_deserializers.create_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -480,12 +498,15 @@ module CreateRcsAgent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_rcs_agent_request) -> [])
-      ~input_serializer:(fun (request : create_rcs_agent_request) ->
-        Json_serializers.create_rcs_agent_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateRcsAgent" ~service
-      ~output_deserializer:Json_deserializers.create_rcs_agent_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_rcs_agent_request) -> [])
+         ~input_serializer:(fun (request : create_rcs_agent_request) ->
+           Json_serializers.create_rcs_agent_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateRcsAgent" ~service
+         ~output_deserializer:Json_deserializers.create_rcs_agent_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_rcs_agent_request) =
     Smaws_Lib.Direct.request context operation request
@@ -527,13 +548,15 @@ module CreateRegistration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_registration_request) -> [])
-      ~input_serializer:(fun (request : create_registration_request) ->
-        Json_serializers.create_registration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateRegistration" ~service
-      ~output_deserializer:Json_deserializers.create_registration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_registration_request) -> [])
+         ~input_serializer:(fun (request : create_registration_request) ->
+           Json_serializers.create_registration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateRegistration" ~service
+         ~output_deserializer:Json_deserializers.create_registration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_registration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -579,13 +602,15 @@ module CreateRegistrationAssociation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_registration_association_request) -> [])
-      ~input_serializer:(fun (request : create_registration_association_request) ->
-        Json_serializers.create_registration_association_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAssociation" ~service
-      ~output_deserializer:Json_deserializers.create_registration_association_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_registration_association_request) -> [])
+         ~input_serializer:(fun (request : create_registration_association_request) ->
+           Json_serializers.create_registration_association_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAssociation" ~service
+         ~output_deserializer:Json_deserializers.create_registration_association_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_registration_association_request) =
     Smaws_Lib.Direct.request context operation request
@@ -627,13 +652,15 @@ module CreateRegistrationAttachment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_registration_attachment_request) -> [])
-      ~input_serializer:(fun (request : create_registration_attachment_request) ->
-        Json_serializers.create_registration_attachment_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAttachment" ~service
-      ~output_deserializer:Json_deserializers.create_registration_attachment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_registration_attachment_request) -> [])
+         ~input_serializer:(fun (request : create_registration_attachment_request) ->
+           Json_serializers.create_registration_attachment_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAttachment" ~service
+         ~output_deserializer:Json_deserializers.create_registration_attachment_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_registration_attachment_request) =
     Smaws_Lib.Direct.request context operation request
@@ -679,13 +706,15 @@ module CreateRegistrationVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_registration_version_request) -> [])
-      ~input_serializer:(fun (request : create_registration_version_request) ->
-        Json_serializers.create_registration_version_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationVersion" ~service
-      ~output_deserializer:Json_deserializers.create_registration_version_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_registration_version_request) -> [])
+         ~input_serializer:(fun (request : create_registration_version_request) ->
+           Json_serializers.create_registration_version_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationVersion" ~service
+         ~output_deserializer:Json_deserializers.create_registration_version_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_registration_version_request) =
     Smaws_Lib.Direct.request context operation request
@@ -731,13 +760,15 @@ module CreateVerifiedDestinationNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_verified_destination_number_request) -> [])
-      ~input_serializer:(fun (request : create_verified_destination_number_request) ->
-        Json_serializers.create_verified_destination_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.CreateVerifiedDestinationNumber" ~service
-      ~output_deserializer:Json_deserializers.create_verified_destination_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_verified_destination_number_request) -> [])
+         ~input_serializer:(fun (request : create_verified_destination_number_request) ->
+           Json_serializers.create_verified_destination_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.CreateVerifiedDestinationNumber" ~service
+         ~output_deserializer:Json_deserializers.create_verified_destination_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_verified_destination_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -775,14 +806,16 @@ module DeleteAccountDefaultProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_account_default_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : delete_account_default_protect_configuration_request) ->
-        Json_serializers.delete_account_default_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteAccountDefaultProtectConfiguration" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_account_default_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_account_default_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : delete_account_default_protect_configuration_request) ->
+           Json_serializers.delete_account_default_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteAccountDefaultProtectConfiguration" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_account_default_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_account_default_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -821,13 +854,15 @@ module DeleteConfigurationSet = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_configuration_set_request) -> [])
-      ~input_serializer:(fun (request : delete_configuration_set_request) ->
-        Json_serializers.delete_configuration_set_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteConfigurationSet" ~service
-      ~output_deserializer:Json_deserializers.delete_configuration_set_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_configuration_set_request) -> [])
+         ~input_serializer:(fun (request : delete_configuration_set_request) ->
+           Json_serializers.delete_configuration_set_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteConfigurationSet" ~service
+         ~output_deserializer:Json_deserializers.delete_configuration_set_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_configuration_set_request) =
     Smaws_Lib.Direct.request context operation request
@@ -865,13 +900,15 @@ module DeleteDefaultMessageType = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_default_message_type_request) -> [])
-      ~input_serializer:(fun (request : delete_default_message_type_request) ->
-        Json_serializers.delete_default_message_type_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultMessageType" ~service
-      ~output_deserializer:Json_deserializers.delete_default_message_type_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_default_message_type_request) -> [])
+         ~input_serializer:(fun (request : delete_default_message_type_request) ->
+           Json_serializers.delete_default_message_type_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultMessageType" ~service
+         ~output_deserializer:Json_deserializers.delete_default_message_type_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_default_message_type_request) =
     Smaws_Lib.Direct.request context operation request
@@ -909,13 +946,15 @@ module DeleteDefaultSenderId = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_default_sender_id_request) -> [])
-      ~input_serializer:(fun (request : delete_default_sender_id_request) ->
-        Json_serializers.delete_default_sender_id_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultSenderId" ~service
-      ~output_deserializer:Json_deserializers.delete_default_sender_id_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_default_sender_id_request) -> [])
+         ~input_serializer:(fun (request : delete_default_sender_id_request) ->
+           Json_serializers.delete_default_sender_id_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultSenderId" ~service
+         ~output_deserializer:Json_deserializers.delete_default_sender_id_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_default_sender_id_request) =
     Smaws_Lib.Direct.request context operation request
@@ -953,13 +992,15 @@ module DeleteEventDestination = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_event_destination_request) -> [])
-      ~input_serializer:(fun (request : delete_event_destination_request) ->
-        Json_serializers.delete_event_destination_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteEventDestination" ~service
-      ~output_deserializer:Json_deserializers.delete_event_destination_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_event_destination_request) -> [])
+         ~input_serializer:(fun (request : delete_event_destination_request) ->
+           Json_serializers.delete_event_destination_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteEventDestination" ~service
+         ~output_deserializer:Json_deserializers.delete_event_destination_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_event_destination_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1000,12 +1041,14 @@ module DeleteKeyword = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_keyword_request) -> [])
-      ~input_serializer:(fun (request : delete_keyword_request) ->
-        Json_serializers.delete_keyword_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword" ~service
-      ~output_deserializer:Json_deserializers.delete_keyword_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_keyword_request) -> [])
+         ~input_serializer:(fun (request : delete_keyword_request) ->
+           Json_serializers.delete_keyword_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword" ~service
+         ~output_deserializer:Json_deserializers.delete_keyword_result_of_yojson ~error_deserializer)
 
   let request context (request : delete_keyword_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1039,14 +1082,16 @@ module DeleteMediaMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_media_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : delete_media_message_spend_limit_override_request) ->
-        Json_serializers.delete_media_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteMediaMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_media_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_media_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : delete_media_message_spend_limit_override_request) ->
+           Json_serializers.delete_media_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteMediaMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_media_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_media_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1087,13 +1132,15 @@ module DeleteNotifyConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_notify_configuration_request) -> [])
-      ~input_serializer:(fun (request : delete_notify_configuration_request) ->
-        Json_serializers.delete_notify_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyConfiguration" ~service
-      ~output_deserializer:Json_deserializers.delete_notify_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_notify_configuration_request) -> [])
+         ~input_serializer:(fun (request : delete_notify_configuration_request) ->
+           Json_serializers.delete_notify_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyConfiguration" ~service
+         ~output_deserializer:Json_deserializers.delete_notify_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_notify_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1127,14 +1174,16 @@ module DeleteNotifyMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_notify_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : delete_notify_message_spend_limit_override_request) ->
-        Json_serializers.delete_notify_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_notify_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_notify_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : delete_notify_message_spend_limit_override_request) ->
+           Json_serializers.delete_notify_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_notify_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_notify_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1175,13 +1224,15 @@ module DeleteOptedOutNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_opted_out_number_request) -> [])
-      ~input_serializer:(fun (request : delete_opted_out_number_request) ->
-        Json_serializers.delete_opted_out_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteOptedOutNumber" ~service
-      ~output_deserializer:Json_deserializers.delete_opted_out_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_opted_out_number_request) -> [])
+         ~input_serializer:(fun (request : delete_opted_out_number_request) ->
+           Json_serializers.delete_opted_out_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteOptedOutNumber" ~service
+         ~output_deserializer:Json_deserializers.delete_opted_out_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_opted_out_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1222,13 +1273,15 @@ module DeleteOptOutList = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_opt_out_list_request) -> [])
-      ~input_serializer:(fun (request : delete_opt_out_list_request) ->
-        Json_serializers.delete_opt_out_list_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteOptOutList" ~service
-      ~output_deserializer:Json_deserializers.delete_opt_out_list_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_opt_out_list_request) -> [])
+         ~input_serializer:(fun (request : delete_opt_out_list_request) ->
+           Json_serializers.delete_opt_out_list_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteOptOutList" ~service
+         ~output_deserializer:Json_deserializers.delete_opt_out_list_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_opt_out_list_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1269,12 +1322,14 @@ module DeletePool = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_pool_request) -> [])
-      ~input_serializer:(fun (request : delete_pool_request) ->
-        Json_serializers.delete_pool_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeletePool" ~service
-      ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_pool_request) -> [])
+         ~input_serializer:(fun (request : delete_pool_request) ->
+           Json_serializers.delete_pool_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeletePool" ~service
+         ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson ~error_deserializer)
 
   let request context (request : delete_pool_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1315,13 +1370,15 @@ module DeleteProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : delete_protect_configuration_request) ->
-        Json_serializers.delete_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfiguration" ~service
-      ~output_deserializer:Json_deserializers.delete_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : delete_protect_configuration_request) ->
+           Json_serializers.delete_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfiguration" ~service
+         ~output_deserializer:Json_deserializers.delete_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1359,17 +1416,19 @@ module DeleteProtectConfigurationRuleSetNumberOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_protect_configuration_rule_set_number_override_request) ->
-        [])
-      ~input_serializer:(fun
-          (request : delete_protect_configuration_rule_set_number_override_request) ->
-        Json_serializers.delete_protect_configuration_rule_set_number_override_request_to_yojson
-          request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfigurationRuleSetNumberOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_protect_configuration_rule_set_number_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun
+             (_ : delete_protect_configuration_rule_set_number_override_request) -> [])
+         ~input_serializer:(fun
+             (request : delete_protect_configuration_rule_set_number_override_request) ->
+           Json_serializers.delete_protect_configuration_rule_set_number_override_request_to_yojson
+             request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfigurationRuleSetNumberOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_protect_configuration_rule_set_number_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_protect_configuration_rule_set_number_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1411,12 +1470,15 @@ module DeleteRcsAgent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_rcs_agent_request) -> [])
-      ~input_serializer:(fun (request : delete_rcs_agent_request) ->
-        Json_serializers.delete_rcs_agent_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteRcsAgent" ~service
-      ~output_deserializer:Json_deserializers.delete_rcs_agent_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_rcs_agent_request) -> [])
+         ~input_serializer:(fun (request : delete_rcs_agent_request) ->
+           Json_serializers.delete_rcs_agent_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteRcsAgent" ~service
+         ~output_deserializer:Json_deserializers.delete_rcs_agent_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_rcs_agent_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1450,14 +1512,16 @@ module DeleteRcsMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_rcs_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : delete_rcs_message_spend_limit_override_request) ->
-        Json_serializers.delete_rcs_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteRcsMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_rcs_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_rcs_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : delete_rcs_message_spend_limit_override_request) ->
+           Json_serializers.delete_rcs_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteRcsMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_rcs_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_rcs_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1498,13 +1562,15 @@ module DeleteRegistration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_registration_request) -> [])
-      ~input_serializer:(fun (request : delete_registration_request) ->
-        Json_serializers.delete_registration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteRegistration" ~service
-      ~output_deserializer:Json_deserializers.delete_registration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_registration_request) -> [])
+         ~input_serializer:(fun (request : delete_registration_request) ->
+           Json_serializers.delete_registration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteRegistration" ~service
+         ~output_deserializer:Json_deserializers.delete_registration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_registration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1545,13 +1611,15 @@ module DeleteRegistrationAttachment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_registration_attachment_request) -> [])
-      ~input_serializer:(fun (request : delete_registration_attachment_request) ->
-        Json_serializers.delete_registration_attachment_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationAttachment" ~service
-      ~output_deserializer:Json_deserializers.delete_registration_attachment_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_registration_attachment_request) -> [])
+         ~input_serializer:(fun (request : delete_registration_attachment_request) ->
+           Json_serializers.delete_registration_attachment_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationAttachment" ~service
+         ~output_deserializer:Json_deserializers.delete_registration_attachment_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_registration_attachment_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1592,13 +1660,15 @@ module DeleteRegistrationFieldValue = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_registration_field_value_request) -> [])
-      ~input_serializer:(fun (request : delete_registration_field_value_request) ->
-        Json_serializers.delete_registration_field_value_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationFieldValue" ~service
-      ~output_deserializer:Json_deserializers.delete_registration_field_value_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_registration_field_value_request) -> [])
+         ~input_serializer:(fun (request : delete_registration_field_value_request) ->
+           Json_serializers.delete_registration_field_value_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationFieldValue" ~service
+         ~output_deserializer:Json_deserializers.delete_registration_field_value_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_registration_field_value_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1636,13 +1706,15 @@ module DeleteResourcePolicy = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_resource_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_resource_policy_request) ->
-        Json_serializers.delete_resource_policy_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteResourcePolicy" ~service
-      ~output_deserializer:Json_deserializers.delete_resource_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_resource_policy_request) -> [])
+         ~input_serializer:(fun (request : delete_resource_policy_request) ->
+           Json_serializers.delete_resource_policy_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteResourcePolicy" ~service
+         ~output_deserializer:Json_deserializers.delete_resource_policy_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_resource_policy_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1676,14 +1748,16 @@ module DeleteTextMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_text_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : delete_text_message_spend_limit_override_request) ->
-        Json_serializers.delete_text_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteTextMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_text_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_text_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : delete_text_message_spend_limit_override_request) ->
+           Json_serializers.delete_text_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteTextMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_text_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_text_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1724,13 +1798,15 @@ module DeleteVerifiedDestinationNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_verified_destination_number_request) -> [])
-      ~input_serializer:(fun (request : delete_verified_destination_number_request) ->
-        Json_serializers.delete_verified_destination_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteVerifiedDestinationNumber" ~service
-      ~output_deserializer:Json_deserializers.delete_verified_destination_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_verified_destination_number_request) -> [])
+         ~input_serializer:(fun (request : delete_verified_destination_number_request) ->
+           Json_serializers.delete_verified_destination_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteVerifiedDestinationNumber" ~service
+         ~output_deserializer:Json_deserializers.delete_verified_destination_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_verified_destination_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1764,14 +1840,16 @@ module DeleteVoiceMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_voice_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : delete_voice_message_spend_limit_override_request) ->
-        Json_serializers.delete_voice_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DeleteVoiceMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.delete_voice_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_voice_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : delete_voice_message_spend_limit_override_request) ->
+           Json_serializers.delete_voice_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DeleteVoiceMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_voice_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_voice_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1805,13 +1883,15 @@ module DescribeAccountAttributes = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_account_attributes_request) -> [])
-      ~input_serializer:(fun (request : describe_account_attributes_request) ->
-        Json_serializers.describe_account_attributes_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeAccountAttributes" ~service
-      ~output_deserializer:Json_deserializers.describe_account_attributes_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_account_attributes_request) -> [])
+         ~input_serializer:(fun (request : describe_account_attributes_request) ->
+           Json_serializers.describe_account_attributes_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeAccountAttributes" ~service
+         ~output_deserializer:Json_deserializers.describe_account_attributes_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_account_attributes_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1845,13 +1925,15 @@ module DescribeAccountLimits = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_account_limits_request) -> [])
-      ~input_serializer:(fun (request : describe_account_limits_request) ->
-        Json_serializers.describe_account_limits_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeAccountLimits" ~service
-      ~output_deserializer:Json_deserializers.describe_account_limits_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_account_limits_request) -> [])
+         ~input_serializer:(fun (request : describe_account_limits_request) ->
+           Json_serializers.describe_account_limits_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeAccountLimits" ~service
+         ~output_deserializer:Json_deserializers.describe_account_limits_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_account_limits_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1889,13 +1971,15 @@ module DescribeConfigurationSets = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_configuration_sets_request) -> [])
-      ~input_serializer:(fun (request : describe_configuration_sets_request) ->
-        Json_serializers.describe_configuration_sets_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeConfigurationSets" ~service
-      ~output_deserializer:Json_deserializers.describe_configuration_sets_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_configuration_sets_request) -> [])
+         ~input_serializer:(fun (request : describe_configuration_sets_request) ->
+           Json_serializers.describe_configuration_sets_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeConfigurationSets" ~service
+         ~output_deserializer:Json_deserializers.describe_configuration_sets_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_configuration_sets_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1933,12 +2017,15 @@ module DescribeKeywords = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_keywords_request) -> [])
-      ~input_serializer:(fun (request : describe_keywords_request) ->
-        Json_serializers.describe_keywords_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeKeywords" ~service
-      ~output_deserializer:Json_deserializers.describe_keywords_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_keywords_request) -> [])
+         ~input_serializer:(fun (request : describe_keywords_request) ->
+           Json_serializers.describe_keywords_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeKeywords" ~service
+         ~output_deserializer:Json_deserializers.describe_keywords_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_keywords_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1976,13 +2063,15 @@ module DescribeNotifyConfigurations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_notify_configurations_request) -> [])
-      ~input_serializer:(fun (request : describe_notify_configurations_request) ->
-        Json_serializers.describe_notify_configurations_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyConfigurations" ~service
-      ~output_deserializer:Json_deserializers.describe_notify_configurations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_notify_configurations_request) -> [])
+         ~input_serializer:(fun (request : describe_notify_configurations_request) ->
+           Json_serializers.describe_notify_configurations_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyConfigurations" ~service
+         ~output_deserializer:Json_deserializers.describe_notify_configurations_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_notify_configurations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2020,13 +2109,15 @@ module DescribeNotifyTemplates = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_notify_templates_request) -> [])
-      ~input_serializer:(fun (request : describe_notify_templates_request) ->
-        Json_serializers.describe_notify_templates_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyTemplates" ~service
-      ~output_deserializer:Json_deserializers.describe_notify_templates_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_notify_templates_request) -> [])
+         ~input_serializer:(fun (request : describe_notify_templates_request) ->
+           Json_serializers.describe_notify_templates_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyTemplates" ~service
+         ~output_deserializer:Json_deserializers.describe_notify_templates_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_notify_templates_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2064,13 +2155,15 @@ module DescribeOptedOutNumbers = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_opted_out_numbers_request) -> [])
-      ~input_serializer:(fun (request : describe_opted_out_numbers_request) ->
-        Json_serializers.describe_opted_out_numbers_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeOptedOutNumbers" ~service
-      ~output_deserializer:Json_deserializers.describe_opted_out_numbers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_opted_out_numbers_request) -> [])
+         ~input_serializer:(fun (request : describe_opted_out_numbers_request) ->
+           Json_serializers.describe_opted_out_numbers_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeOptedOutNumbers" ~service
+         ~output_deserializer:Json_deserializers.describe_opted_out_numbers_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_opted_out_numbers_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2108,13 +2201,15 @@ module DescribeOptOutLists = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_opt_out_lists_request) -> [])
-      ~input_serializer:(fun (request : describe_opt_out_lists_request) ->
-        Json_serializers.describe_opt_out_lists_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeOptOutLists" ~service
-      ~output_deserializer:Json_deserializers.describe_opt_out_lists_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_opt_out_lists_request) -> [])
+         ~input_serializer:(fun (request : describe_opt_out_lists_request) ->
+           Json_serializers.describe_opt_out_lists_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeOptOutLists" ~service
+         ~output_deserializer:Json_deserializers.describe_opt_out_lists_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_opt_out_lists_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2152,13 +2247,15 @@ module DescribePhoneNumbers = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_phone_numbers_request) -> [])
-      ~input_serializer:(fun (request : describe_phone_numbers_request) ->
-        Json_serializers.describe_phone_numbers_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribePhoneNumbers" ~service
-      ~output_deserializer:Json_deserializers.describe_phone_numbers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_phone_numbers_request) -> [])
+         ~input_serializer:(fun (request : describe_phone_numbers_request) ->
+           Json_serializers.describe_phone_numbers_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribePhoneNumbers" ~service
+         ~output_deserializer:Json_deserializers.describe_phone_numbers_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_phone_numbers_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2196,12 +2293,14 @@ module DescribePools = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_pools_request) -> [])
-      ~input_serializer:(fun (request : describe_pools_request) ->
-        Json_serializers.describe_pools_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribePools" ~service
-      ~output_deserializer:Json_deserializers.describe_pools_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_pools_request) -> [])
+         ~input_serializer:(fun (request : describe_pools_request) ->
+           Json_serializers.describe_pools_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribePools" ~service
+         ~output_deserializer:Json_deserializers.describe_pools_result_of_yojson ~error_deserializer)
 
   let request context (request : describe_pools_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2239,13 +2338,15 @@ module DescribeProtectConfigurations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_protect_configurations_request) -> [])
-      ~input_serializer:(fun (request : describe_protect_configurations_request) ->
-        Json_serializers.describe_protect_configurations_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeProtectConfigurations" ~service
-      ~output_deserializer:Json_deserializers.describe_protect_configurations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_protect_configurations_request) -> [])
+         ~input_serializer:(fun (request : describe_protect_configurations_request) ->
+           Json_serializers.describe_protect_configurations_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeProtectConfigurations" ~service
+         ~output_deserializer:Json_deserializers.describe_protect_configurations_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_protect_configurations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2283,14 +2384,16 @@ module DescribeRcsAgentCountryLaunchStatus = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_rcs_agent_country_launch_status_request) -> [])
-      ~input_serializer:(fun (request : describe_rcs_agent_country_launch_status_request) ->
-        Json_serializers.describe_rcs_agent_country_launch_status_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgentCountryLaunchStatus" ~service
-      ~output_deserializer:
-        Json_deserializers.describe_rcs_agent_country_launch_status_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_rcs_agent_country_launch_status_request) -> [])
+         ~input_serializer:(fun (request : describe_rcs_agent_country_launch_status_request) ->
+           Json_serializers.describe_rcs_agent_country_launch_status_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgentCountryLaunchStatus" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_rcs_agent_country_launch_status_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_rcs_agent_country_launch_status_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2328,13 +2431,15 @@ module DescribeRcsAgents = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_rcs_agents_request) -> [])
-      ~input_serializer:(fun (request : describe_rcs_agents_request) ->
-        Json_serializers.describe_rcs_agents_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgents" ~service
-      ~output_deserializer:Json_deserializers.describe_rcs_agents_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_rcs_agents_request) -> [])
+         ~input_serializer:(fun (request : describe_rcs_agents_request) ->
+           Json_serializers.describe_rcs_agents_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgents" ~service
+         ~output_deserializer:Json_deserializers.describe_rcs_agents_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_rcs_agents_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2372,13 +2477,15 @@ module DescribeRegistrationAttachments = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_attachments_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_attachments_request) ->
-        Json_serializers.describe_registration_attachments_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationAttachments" ~service
-      ~output_deserializer:Json_deserializers.describe_registration_attachments_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_attachments_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_attachments_request) ->
+           Json_serializers.describe_registration_attachments_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationAttachments" ~service
+         ~output_deserializer:Json_deserializers.describe_registration_attachments_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_attachments_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2412,14 +2519,16 @@ module DescribeRegistrationFieldDefinitions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_field_definitions_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_field_definitions_request) ->
-        Json_serializers.describe_registration_field_definitions_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldDefinitions" ~service
-      ~output_deserializer:
-        Json_deserializers.describe_registration_field_definitions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_field_definitions_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_field_definitions_request) ->
+           Json_serializers.describe_registration_field_definitions_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldDefinitions" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_registration_field_definitions_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_field_definitions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2457,13 +2566,15 @@ module DescribeRegistrationFieldValues = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_field_values_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_field_values_request) ->
-        Json_serializers.describe_registration_field_values_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldValues" ~service
-      ~output_deserializer:Json_deserializers.describe_registration_field_values_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_field_values_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_field_values_request) ->
+           Json_serializers.describe_registration_field_values_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldValues" ~service
+         ~output_deserializer:Json_deserializers.describe_registration_field_values_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_field_values_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2501,13 +2612,15 @@ module DescribeRegistrations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registrations_request) -> [])
-      ~input_serializer:(fun (request : describe_registrations_request) ->
-        Json_serializers.describe_registrations_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrations" ~service
-      ~output_deserializer:Json_deserializers.describe_registrations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registrations_request) -> [])
+         ~input_serializer:(fun (request : describe_registrations_request) ->
+           Json_serializers.describe_registrations_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrations" ~service
+         ~output_deserializer:Json_deserializers.describe_registrations_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registrations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2541,14 +2654,16 @@ module DescribeRegistrationSectionDefinitions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_section_definitions_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_section_definitions_request) ->
-        Json_serializers.describe_registration_section_definitions_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationSectionDefinitions" ~service
-      ~output_deserializer:
-        Json_deserializers.describe_registration_section_definitions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_section_definitions_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_section_definitions_request) ->
+           Json_serializers.describe_registration_section_definitions_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationSectionDefinitions" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_registration_section_definitions_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_section_definitions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2582,14 +2697,16 @@ module DescribeRegistrationTypeDefinitions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_type_definitions_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_type_definitions_request) ->
-        Json_serializers.describe_registration_type_definitions_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationTypeDefinitions" ~service
-      ~output_deserializer:
-        Json_deserializers.describe_registration_type_definitions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_type_definitions_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_type_definitions_request) ->
+           Json_serializers.describe_registration_type_definitions_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationTypeDefinitions" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_registration_type_definitions_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_type_definitions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2627,13 +2744,15 @@ module DescribeRegistrationVersions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_registration_versions_request) -> [])
-      ~input_serializer:(fun (request : describe_registration_versions_request) ->
-        Json_serializers.describe_registration_versions_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationVersions" ~service
-      ~output_deserializer:Json_deserializers.describe_registration_versions_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_registration_versions_request) -> [])
+         ~input_serializer:(fun (request : describe_registration_versions_request) ->
+           Json_serializers.describe_registration_versions_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationVersions" ~service
+         ~output_deserializer:Json_deserializers.describe_registration_versions_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_registration_versions_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2671,13 +2790,15 @@ module DescribeSenderIds = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_sender_ids_request) -> [])
-      ~input_serializer:(fun (request : describe_sender_ids_request) ->
-        Json_serializers.describe_sender_ids_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeSenderIds" ~service
-      ~output_deserializer:Json_deserializers.describe_sender_ids_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_sender_ids_request) -> [])
+         ~input_serializer:(fun (request : describe_sender_ids_request) ->
+           Json_serializers.describe_sender_ids_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeSenderIds" ~service
+         ~output_deserializer:Json_deserializers.describe_sender_ids_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_sender_ids_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2711,13 +2832,15 @@ module DescribeSpendLimits = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_spend_limits_request) -> [])
-      ~input_serializer:(fun (request : describe_spend_limits_request) ->
-        Json_serializers.describe_spend_limits_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeSpendLimits" ~service
-      ~output_deserializer:Json_deserializers.describe_spend_limits_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_spend_limits_request) -> [])
+         ~input_serializer:(fun (request : describe_spend_limits_request) ->
+           Json_serializers.describe_spend_limits_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeSpendLimits" ~service
+         ~output_deserializer:Json_deserializers.describe_spend_limits_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_spend_limits_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2755,13 +2878,16 @@ module DescribeVerifiedDestinationNumbers = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_verified_destination_numbers_request) -> [])
-      ~input_serializer:(fun (request : describe_verified_destination_numbers_request) ->
-        Json_serializers.describe_verified_destination_numbers_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DescribeVerifiedDestinationNumbers" ~service
-      ~output_deserializer:Json_deserializers.describe_verified_destination_numbers_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_verified_destination_numbers_request) -> [])
+         ~input_serializer:(fun (request : describe_verified_destination_numbers_request) ->
+           Json_serializers.describe_verified_destination_numbers_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DescribeVerifiedDestinationNumbers" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_verified_destination_numbers_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_verified_destination_numbers_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2802,13 +2928,15 @@ module DisassociateOriginationIdentity = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_origination_identity_request) -> [])
-      ~input_serializer:(fun (request : disassociate_origination_identity_request) ->
-        Json_serializers.disassociate_origination_identity_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DisassociateOriginationIdentity" ~service
-      ~output_deserializer:Json_deserializers.disassociate_origination_identity_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : disassociate_origination_identity_request) -> [])
+         ~input_serializer:(fun (request : disassociate_origination_identity_request) ->
+           Json_serializers.disassociate_origination_identity_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DisassociateOriginationIdentity" ~service
+         ~output_deserializer:Json_deserializers.disassociate_origination_identity_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : disassociate_origination_identity_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2849,13 +2977,15 @@ module DisassociateProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : disassociate_protect_configuration_request) ->
-        Json_serializers.disassociate_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DisassociateProtectConfiguration" ~service
-      ~output_deserializer:Json_deserializers.disassociate_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : disassociate_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : disassociate_protect_configuration_request) ->
+           Json_serializers.disassociate_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DisassociateProtectConfiguration" ~service
+         ~output_deserializer:Json_deserializers.disassociate_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : disassociate_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2896,13 +3026,15 @@ module DiscardRegistrationVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : discard_registration_version_request) -> [])
-      ~input_serializer:(fun (request : discard_registration_version_request) ->
-        Json_serializers.discard_registration_version_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.DiscardRegistrationVersion" ~service
-      ~output_deserializer:Json_deserializers.discard_registration_version_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : discard_registration_version_request) -> [])
+         ~input_serializer:(fun (request : discard_registration_version_request) ->
+           Json_serializers.discard_registration_version_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.DiscardRegistrationVersion" ~service
+         ~output_deserializer:Json_deserializers.discard_registration_version_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : discard_registration_version_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2940,14 +3072,16 @@ module GetProtectConfigurationCountryRuleSet = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_protect_configuration_country_rule_set_request) -> [])
-      ~input_serializer:(fun (request : get_protect_configuration_country_rule_set_request) ->
-        Json_serializers.get_protect_configuration_country_rule_set_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.GetProtectConfigurationCountryRuleSet" ~service
-      ~output_deserializer:
-        Json_deserializers.get_protect_configuration_country_rule_set_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_protect_configuration_country_rule_set_request) -> [])
+         ~input_serializer:(fun (request : get_protect_configuration_country_rule_set_request) ->
+           Json_serializers.get_protect_configuration_country_rule_set_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.GetProtectConfigurationCountryRuleSet" ~service
+         ~output_deserializer:
+           Json_deserializers.get_protect_configuration_country_rule_set_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_protect_configuration_country_rule_set_request) =
     Smaws_Lib.Direct.request context operation request
@@ -2985,13 +3119,15 @@ module GetResourcePolicy = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_resource_policy_request) -> [])
-      ~input_serializer:(fun (request : get_resource_policy_request) ->
-        Json_serializers.get_resource_policy_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.GetResourcePolicy" ~service
-      ~output_deserializer:Json_deserializers.get_resource_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_resource_policy_request) -> [])
+         ~input_serializer:(fun (request : get_resource_policy_request) ->
+           Json_serializers.get_resource_policy_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.GetResourcePolicy" ~service
+         ~output_deserializer:Json_deserializers.get_resource_policy_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_resource_policy_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3025,13 +3161,15 @@ module ListNotifyCountries = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_notify_countries_request) -> [])
-      ~input_serializer:(fun (request : list_notify_countries_request) ->
-        Json_serializers.list_notify_countries_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ListNotifyCountries" ~service
-      ~output_deserializer:Json_deserializers.list_notify_countries_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_notify_countries_request) -> [])
+         ~input_serializer:(fun (request : list_notify_countries_request) ->
+           Json_serializers.list_notify_countries_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ListNotifyCountries" ~service
+         ~output_deserializer:Json_deserializers.list_notify_countries_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_notify_countries_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3069,13 +3207,15 @@ module ListPoolOriginationIdentities = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_pool_origination_identities_request) -> [])
-      ~input_serializer:(fun (request : list_pool_origination_identities_request) ->
-        Json_serializers.list_pool_origination_identities_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ListPoolOriginationIdentities" ~service
-      ~output_deserializer:Json_deserializers.list_pool_origination_identities_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_pool_origination_identities_request) -> [])
+         ~input_serializer:(fun (request : list_pool_origination_identities_request) ->
+           Json_serializers.list_pool_origination_identities_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ListPoolOriginationIdentities" ~service
+         ~output_deserializer:Json_deserializers.list_pool_origination_identities_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_pool_origination_identities_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3113,17 +3253,19 @@ module ListProtectConfigurationRuleSetNumberOverrides = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_protect_configuration_rule_set_number_overrides_request) ->
-        [])
-      ~input_serializer:(fun
-          (request : list_protect_configuration_rule_set_number_overrides_request) ->
-        Json_serializers.list_protect_configuration_rule_set_number_overrides_request_to_yojson
-          request)
-      ~shape_name:"PinpointSMSVoiceV2.ListProtectConfigurationRuleSetNumberOverrides" ~service
-      ~output_deserializer:
-        Json_deserializers.list_protect_configuration_rule_set_number_overrides_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_protect_configuration_rule_set_number_overrides_request) ->
+           [])
+         ~input_serializer:(fun
+             (request : list_protect_configuration_rule_set_number_overrides_request) ->
+           Json_serializers.list_protect_configuration_rule_set_number_overrides_request_to_yojson
+             request)
+         ~shape_name:"PinpointSMSVoiceV2.ListProtectConfigurationRuleSetNumberOverrides" ~service
+         ~output_deserializer:
+           Json_deserializers.list_protect_configuration_rule_set_number_overrides_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_protect_configuration_rule_set_number_overrides_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3162,13 +3304,15 @@ module ListRegistrationAssociations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_registration_associations_request) -> [])
-      ~input_serializer:(fun (request : list_registration_associations_request) ->
-        Json_serializers.list_registration_associations_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ListRegistrationAssociations" ~service
-      ~output_deserializer:Json_deserializers.list_registration_associations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_registration_associations_request) -> [])
+         ~input_serializer:(fun (request : list_registration_associations_request) ->
+           Json_serializers.list_registration_associations_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ListRegistrationAssociations" ~service
+         ~output_deserializer:Json_deserializers.list_registration_associations_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_registration_associations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3206,13 +3350,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+           Json_serializers.list_tags_for_resource_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3258,12 +3404,14 @@ module PutKeyword = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_keyword_request) -> [])
-      ~input_serializer:(fun (request : put_keyword_request) ->
-        Json_serializers.put_keyword_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.PutKeyword" ~service
-      ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_keyword_request) -> [])
+         ~input_serializer:(fun (request : put_keyword_request) ->
+           Json_serializers.put_keyword_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.PutKeyword" ~service
+         ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson ~error_deserializer)
 
   let request context (request : put_keyword_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3301,13 +3449,15 @@ module PutMessageFeedback = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_message_feedback_request) -> [])
-      ~input_serializer:(fun (request : put_message_feedback_request) ->
-        Json_serializers.put_message_feedback_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.PutMessageFeedback" ~service
-      ~output_deserializer:Json_deserializers.put_message_feedback_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_message_feedback_request) -> [])
+         ~input_serializer:(fun (request : put_message_feedback_request) ->
+           Json_serializers.put_message_feedback_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.PutMessageFeedback" ~service
+         ~output_deserializer:Json_deserializers.put_message_feedback_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_message_feedback_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3345,13 +3495,15 @@ module PutOptedOutNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_opted_out_number_request) -> [])
-      ~input_serializer:(fun (request : put_opted_out_number_request) ->
-        Json_serializers.put_opted_out_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.PutOptedOutNumber" ~service
-      ~output_deserializer:Json_deserializers.put_opted_out_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_opted_out_number_request) -> [])
+         ~input_serializer:(fun (request : put_opted_out_number_request) ->
+           Json_serializers.put_opted_out_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.PutOptedOutNumber" ~service
+         ~output_deserializer:Json_deserializers.put_opted_out_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_opted_out_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3397,16 +3549,19 @@ module PutProtectConfigurationRuleSetNumberOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_protect_configuration_rule_set_number_override_request) -> [])
-      ~input_serializer:(fun
-          (request : put_protect_configuration_rule_set_number_override_request) ->
-        Json_serializers.put_protect_configuration_rule_set_number_override_request_to_yojson
-          request)
-      ~shape_name:"PinpointSMSVoiceV2.PutProtectConfigurationRuleSetNumberOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.put_protect_configuration_rule_set_number_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_protect_configuration_rule_set_number_override_request) ->
+           [])
+         ~input_serializer:(fun
+             (request : put_protect_configuration_rule_set_number_override_request) ->
+           Json_serializers.put_protect_configuration_rule_set_number_override_request_to_yojson
+             request)
+         ~shape_name:"PinpointSMSVoiceV2.PutProtectConfigurationRuleSetNumberOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.put_protect_configuration_rule_set_number_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_protect_configuration_rule_set_number_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3448,13 +3603,15 @@ module PutRegistrationFieldValue = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_registration_field_value_request) -> [])
-      ~input_serializer:(fun (request : put_registration_field_value_request) ->
-        Json_serializers.put_registration_field_value_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.PutRegistrationFieldValue" ~service
-      ~output_deserializer:Json_deserializers.put_registration_field_value_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_registration_field_value_request) -> [])
+         ~input_serializer:(fun (request : put_registration_field_value_request) ->
+           Json_serializers.put_registration_field_value_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.PutRegistrationFieldValue" ~service
+         ~output_deserializer:Json_deserializers.put_registration_field_value_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_registration_field_value_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3492,13 +3649,15 @@ module PutResourcePolicy = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_resource_policy_request) -> [])
-      ~input_serializer:(fun (request : put_resource_policy_request) ->
-        Json_serializers.put_resource_policy_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.PutResourcePolicy" ~service
-      ~output_deserializer:Json_deserializers.put_resource_policy_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : put_resource_policy_request) -> [])
+         ~input_serializer:(fun (request : put_resource_policy_request) ->
+           Json_serializers.put_resource_policy_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.PutResourcePolicy" ~service
+         ~output_deserializer:Json_deserializers.put_resource_policy_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : put_resource_policy_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3539,13 +3698,15 @@ module ReleasePhoneNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : release_phone_number_request) -> [])
-      ~input_serializer:(fun (request : release_phone_number_request) ->
-        Json_serializers.release_phone_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ReleasePhoneNumber" ~service
-      ~output_deserializer:Json_deserializers.release_phone_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : release_phone_number_request) -> [])
+         ~input_serializer:(fun (request : release_phone_number_request) ->
+           Json_serializers.release_phone_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ReleasePhoneNumber" ~service
+         ~output_deserializer:Json_deserializers.release_phone_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : release_phone_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3586,12 +3747,15 @@ module ReleaseSenderId = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : release_sender_id_request) -> [])
-      ~input_serializer:(fun (request : release_sender_id_request) ->
-        Json_serializers.release_sender_id_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.ReleaseSenderId" ~service
-      ~output_deserializer:Json_deserializers.release_sender_id_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : release_sender_id_request) -> [])
+         ~input_serializer:(fun (request : release_sender_id_request) ->
+           Json_serializers.release_sender_id_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.ReleaseSenderId" ~service
+         ~output_deserializer:Json_deserializers.release_sender_id_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : release_sender_id_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3637,13 +3801,15 @@ module RequestPhoneNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : request_phone_number_request) -> [])
-      ~input_serializer:(fun (request : request_phone_number_request) ->
-        Json_serializers.request_phone_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.RequestPhoneNumber" ~service
-      ~output_deserializer:Json_deserializers.request_phone_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : request_phone_number_request) -> [])
+         ~input_serializer:(fun (request : request_phone_number_request) ->
+           Json_serializers.request_phone_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.RequestPhoneNumber" ~service
+         ~output_deserializer:Json_deserializers.request_phone_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : request_phone_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3685,12 +3851,15 @@ module RequestSenderId = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : request_sender_id_request) -> [])
-      ~input_serializer:(fun (request : request_sender_id_request) ->
-        Json_serializers.request_sender_id_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.RequestSenderId" ~service
-      ~output_deserializer:Json_deserializers.request_sender_id_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : request_sender_id_request) -> [])
+         ~input_serializer:(fun (request : request_sender_id_request) ->
+           Json_serializers.request_sender_id_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.RequestSenderId" ~service
+         ~output_deserializer:Json_deserializers.request_sender_id_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : request_sender_id_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3736,14 +3905,16 @@ module SendDestinationNumberVerificationCode = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_destination_number_verification_code_request) -> [])
-      ~input_serializer:(fun (request : send_destination_number_verification_code_request) ->
-        Json_serializers.send_destination_number_verification_code_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendDestinationNumberVerificationCode" ~service
-      ~output_deserializer:
-        Json_deserializers.send_destination_number_verification_code_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_destination_number_verification_code_request) -> [])
+         ~input_serializer:(fun (request : send_destination_number_verification_code_request) ->
+           Json_serializers.send_destination_number_verification_code_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendDestinationNumberVerificationCode" ~service
+         ~output_deserializer:
+           Json_deserializers.send_destination_number_verification_code_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_destination_number_verification_code_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3789,13 +3960,15 @@ module SendMediaMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_media_message_request) -> [])
-      ~input_serializer:(fun (request : send_media_message_request) ->
-        Json_serializers.send_media_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendMediaMessage" ~service
-      ~output_deserializer:Json_deserializers.send_media_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_media_message_request) -> [])
+         ~input_serializer:(fun (request : send_media_message_request) ->
+           Json_serializers.send_media_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendMediaMessage" ~service
+         ~output_deserializer:Json_deserializers.send_media_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_media_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3841,13 +4014,15 @@ module SendNotifyTextMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_notify_text_message_request) -> [])
-      ~input_serializer:(fun (request : send_notify_text_message_request) ->
-        Json_serializers.send_notify_text_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendNotifyTextMessage" ~service
-      ~output_deserializer:Json_deserializers.send_notify_text_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_notify_text_message_request) -> [])
+         ~input_serializer:(fun (request : send_notify_text_message_request) ->
+           Json_serializers.send_notify_text_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendNotifyTextMessage" ~service
+         ~output_deserializer:Json_deserializers.send_notify_text_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_notify_text_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3893,13 +4068,15 @@ module SendNotifyVoiceMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_notify_voice_message_request) -> [])
-      ~input_serializer:(fun (request : send_notify_voice_message_request) ->
-        Json_serializers.send_notify_voice_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendNotifyVoiceMessage" ~service
-      ~output_deserializer:Json_deserializers.send_notify_voice_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_notify_voice_message_request) -> [])
+         ~input_serializer:(fun (request : send_notify_voice_message_request) ->
+           Json_serializers.send_notify_voice_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendNotifyVoiceMessage" ~service
+         ~output_deserializer:Json_deserializers.send_notify_voice_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_notify_voice_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3945,12 +4122,15 @@ module SendRcsMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_rcs_message_request) -> [])
-      ~input_serializer:(fun (request : send_rcs_message_request) ->
-        Json_serializers.send_rcs_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendRcsMessage" ~service
-      ~output_deserializer:Json_deserializers.send_rcs_message_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_rcs_message_request) -> [])
+         ~input_serializer:(fun (request : send_rcs_message_request) ->
+           Json_serializers.send_rcs_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendRcsMessage" ~service
+         ~output_deserializer:Json_deserializers.send_rcs_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_rcs_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -3996,12 +4176,15 @@ module SendTextMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_text_message_request) -> [])
-      ~input_serializer:(fun (request : send_text_message_request) ->
-        Json_serializers.send_text_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendTextMessage" ~service
-      ~output_deserializer:Json_deserializers.send_text_message_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_text_message_request) -> [])
+         ~input_serializer:(fun (request : send_text_message_request) ->
+           Json_serializers.send_text_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendTextMessage" ~service
+         ~output_deserializer:Json_deserializers.send_text_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_text_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4047,13 +4230,15 @@ module SendVoiceMessage = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : send_voice_message_request) -> [])
-      ~input_serializer:(fun (request : send_voice_message_request) ->
-        Json_serializers.send_voice_message_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SendVoiceMessage" ~service
-      ~output_deserializer:Json_deserializers.send_voice_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : send_voice_message_request) -> [])
+         ~input_serializer:(fun (request : send_voice_message_request) ->
+           Json_serializers.send_voice_message_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SendVoiceMessage" ~service
+         ~output_deserializer:Json_deserializers.send_voice_message_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : send_voice_message_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4091,14 +4276,16 @@ module SetAccountDefaultProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_account_default_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : set_account_default_protect_configuration_request) ->
-        Json_serializers.set_account_default_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetAccountDefaultProtectConfiguration" ~service
-      ~output_deserializer:
-        Json_deserializers.set_account_default_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_account_default_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : set_account_default_protect_configuration_request) ->
+           Json_serializers.set_account_default_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetAccountDefaultProtectConfiguration" ~service
+         ~output_deserializer:
+           Json_deserializers.set_account_default_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_account_default_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4136,13 +4323,16 @@ module SetDefaultMessageFeedbackEnabled = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_default_message_feedback_enabled_request) -> [])
-      ~input_serializer:(fun (request : set_default_message_feedback_enabled_request) ->
-        Json_serializers.set_default_message_feedback_enabled_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageFeedbackEnabled" ~service
-      ~output_deserializer:Json_deserializers.set_default_message_feedback_enabled_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_default_message_feedback_enabled_request) -> [])
+         ~input_serializer:(fun (request : set_default_message_feedback_enabled_request) ->
+           Json_serializers.set_default_message_feedback_enabled_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageFeedbackEnabled" ~service
+         ~output_deserializer:
+           Json_deserializers.set_default_message_feedback_enabled_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_default_message_feedback_enabled_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4180,13 +4370,15 @@ module SetDefaultMessageType = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_default_message_type_request) -> [])
-      ~input_serializer:(fun (request : set_default_message_type_request) ->
-        Json_serializers.set_default_message_type_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageType" ~service
-      ~output_deserializer:Json_deserializers.set_default_message_type_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_default_message_type_request) -> [])
+         ~input_serializer:(fun (request : set_default_message_type_request) ->
+           Json_serializers.set_default_message_type_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageType" ~service
+         ~output_deserializer:Json_deserializers.set_default_message_type_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_default_message_type_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4224,13 +4416,15 @@ module SetDefaultSenderId = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_default_sender_id_request) -> [])
-      ~input_serializer:(fun (request : set_default_sender_id_request) ->
-        Json_serializers.set_default_sender_id_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetDefaultSenderId" ~service
-      ~output_deserializer:Json_deserializers.set_default_sender_id_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_default_sender_id_request) -> [])
+         ~input_serializer:(fun (request : set_default_sender_id_request) ->
+           Json_serializers.set_default_sender_id_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetDefaultSenderId" ~service
+         ~output_deserializer:Json_deserializers.set_default_sender_id_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_default_sender_id_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4264,14 +4458,16 @@ module SetMediaMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_media_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : set_media_message_spend_limit_override_request) ->
-        Json_serializers.set_media_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetMediaMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.set_media_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_media_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : set_media_message_spend_limit_override_request) ->
+           Json_serializers.set_media_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetMediaMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.set_media_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_media_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4305,14 +4501,16 @@ module SetNotifyMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_notify_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : set_notify_message_spend_limit_override_request) ->
-        Json_serializers.set_notify_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetNotifyMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.set_notify_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_notify_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : set_notify_message_spend_limit_override_request) ->
+           Json_serializers.set_notify_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetNotifyMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.set_notify_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_notify_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4346,13 +4544,16 @@ module SetRcsMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_rcs_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : set_rcs_message_spend_limit_override_request) ->
-        Json_serializers.set_rcs_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetRcsMessageSpendLimitOverride" ~service
-      ~output_deserializer:Json_deserializers.set_rcs_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_rcs_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : set_rcs_message_spend_limit_override_request) ->
+           Json_serializers.set_rcs_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetRcsMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.set_rcs_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_rcs_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4386,13 +4587,16 @@ module SetTextMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_text_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : set_text_message_spend_limit_override_request) ->
-        Json_serializers.set_text_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetTextMessageSpendLimitOverride" ~service
-      ~output_deserializer:Json_deserializers.set_text_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_text_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : set_text_message_spend_limit_override_request) ->
+           Json_serializers.set_text_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetTextMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.set_text_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_text_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4426,14 +4630,16 @@ module SetVoiceMessageSpendLimitOverride = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : set_voice_message_spend_limit_override_request) -> [])
-      ~input_serializer:(fun (request : set_voice_message_spend_limit_override_request) ->
-        Json_serializers.set_voice_message_spend_limit_override_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SetVoiceMessageSpendLimitOverride" ~service
-      ~output_deserializer:
-        Json_deserializers.set_voice_message_spend_limit_override_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : set_voice_message_spend_limit_override_request) -> [])
+         ~input_serializer:(fun (request : set_voice_message_spend_limit_override_request) ->
+           Json_serializers.set_voice_message_spend_limit_override_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SetVoiceMessageSpendLimitOverride" ~service
+         ~output_deserializer:
+           Json_deserializers.set_voice_message_spend_limit_override_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : set_voice_message_spend_limit_override_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4474,13 +4680,15 @@ module SubmitRegistrationVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : submit_registration_version_request) -> [])
-      ~input_serializer:(fun (request : submit_registration_version_request) ->
-        Json_serializers.submit_registration_version_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.SubmitRegistrationVersion" ~service
-      ~output_deserializer:Json_deserializers.submit_registration_version_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : submit_registration_version_request) -> [])
+         ~input_serializer:(fun (request : submit_registration_version_request) ->
+           Json_serializers.submit_registration_version_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.SubmitRegistrationVersion" ~service
+         ~output_deserializer:Json_deserializers.submit_registration_version_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : submit_registration_version_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4523,12 +4731,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_request) -> [])
-      ~input_serializer:(fun (request : tag_resource_request) ->
-        Json_serializers.tag_resource_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_request) -> [])
+         ~input_serializer:(fun (request : tag_resource_request) ->
+           Json_serializers.tag_resource_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4566,12 +4776,14 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_request) -> [])
-      ~input_serializer:(fun (request : untag_resource_request) ->
-        Json_serializers.untag_resource_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_request) -> [])
+         ~input_serializer:(fun (request : untag_resource_request) ->
+           Json_serializers.untag_resource_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer)
 
   let request context (request : untag_resource_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4612,13 +4824,15 @@ module UpdateEventDestination = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_event_destination_request) -> [])
-      ~input_serializer:(fun (request : update_event_destination_request) ->
-        Json_serializers.update_event_destination_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateEventDestination" ~service
-      ~output_deserializer:Json_deserializers.update_event_destination_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_event_destination_request) -> [])
+         ~input_serializer:(fun (request : update_event_destination_request) ->
+           Json_serializers.update_event_destination_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateEventDestination" ~service
+         ~output_deserializer:Json_deserializers.update_event_destination_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_event_destination_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4659,13 +4873,15 @@ module UpdateNotifyConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_notify_configuration_request) -> [])
-      ~input_serializer:(fun (request : update_notify_configuration_request) ->
-        Json_serializers.update_notify_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateNotifyConfiguration" ~service
-      ~output_deserializer:Json_deserializers.update_notify_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_notify_configuration_request) -> [])
+         ~input_serializer:(fun (request : update_notify_configuration_request) ->
+           Json_serializers.update_notify_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateNotifyConfiguration" ~service
+         ~output_deserializer:Json_deserializers.update_notify_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_notify_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4706,13 +4922,15 @@ module UpdatePhoneNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_phone_number_request) -> [])
-      ~input_serializer:(fun (request : update_phone_number_request) ->
-        Json_serializers.update_phone_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdatePhoneNumber" ~service
-      ~output_deserializer:Json_deserializers.update_phone_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_phone_number_request) -> [])
+         ~input_serializer:(fun (request : update_phone_number_request) ->
+           Json_serializers.update_phone_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdatePhoneNumber" ~service
+         ~output_deserializer:Json_deserializers.update_phone_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_phone_number_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4753,12 +4971,14 @@ module UpdatePool = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_pool_request) -> [])
-      ~input_serializer:(fun (request : update_pool_request) ->
-        Json_serializers.update_pool_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdatePool" ~service
-      ~output_deserializer:Json_deserializers.update_pool_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_pool_request) -> [])
+         ~input_serializer:(fun (request : update_pool_request) ->
+           Json_serializers.update_pool_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdatePool" ~service
+         ~output_deserializer:Json_deserializers.update_pool_result_of_yojson ~error_deserializer)
 
   let request context (request : update_pool_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4796,13 +5016,15 @@ module UpdateProtectConfiguration = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_protect_configuration_request) -> [])
-      ~input_serializer:(fun (request : update_protect_configuration_request) ->
-        Json_serializers.update_protect_configuration_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfiguration" ~service
-      ~output_deserializer:Json_deserializers.update_protect_configuration_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_protect_configuration_request) -> [])
+         ~input_serializer:(fun (request : update_protect_configuration_request) ->
+           Json_serializers.update_protect_configuration_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfiguration" ~service
+         ~output_deserializer:Json_deserializers.update_protect_configuration_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_protect_configuration_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4840,14 +5062,16 @@ module UpdateProtectConfigurationCountryRuleSet = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_protect_configuration_country_rule_set_request) -> [])
-      ~input_serializer:(fun (request : update_protect_configuration_country_rule_set_request) ->
-        Json_serializers.update_protect_configuration_country_rule_set_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfigurationCountryRuleSet" ~service
-      ~output_deserializer:
-        Json_deserializers.update_protect_configuration_country_rule_set_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_protect_configuration_country_rule_set_request) -> [])
+         ~input_serializer:(fun (request : update_protect_configuration_country_rule_set_request) ->
+           Json_serializers.update_protect_configuration_country_rule_set_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfigurationCountryRuleSet" ~service
+         ~output_deserializer:
+           Json_deserializers.update_protect_configuration_country_rule_set_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_protect_configuration_country_rule_set_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4889,12 +5113,15 @@ module UpdateRcsAgent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_rcs_agent_request) -> [])
-      ~input_serializer:(fun (request : update_rcs_agent_request) ->
-        Json_serializers.update_rcs_agent_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateRcsAgent" ~service
-      ~output_deserializer:Json_deserializers.update_rcs_agent_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_rcs_agent_request) -> [])
+         ~input_serializer:(fun (request : update_rcs_agent_request) ->
+           Json_serializers.update_rcs_agent_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateRcsAgent" ~service
+         ~output_deserializer:Json_deserializers.update_rcs_agent_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_rcs_agent_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4932,12 +5159,15 @@ module UpdateSenderId = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_sender_id_request) -> [])
-      ~input_serializer:(fun (request : update_sender_id_request) ->
-        Json_serializers.update_sender_id_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.UpdateSenderId" ~service
-      ~output_deserializer:Json_deserializers.update_sender_id_result_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_sender_id_request) -> [])
+         ~input_serializer:(fun (request : update_sender_id_request) ->
+           Json_serializers.update_sender_id_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.UpdateSenderId" ~service
+         ~output_deserializer:Json_deserializers.update_sender_id_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_sender_id_request) =
     Smaws_Lib.Direct.request context operation request
@@ -4978,13 +5208,15 @@ module VerifyDestinationNumber = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : verify_destination_number_request) -> [])
-      ~input_serializer:(fun (request : verify_destination_number_request) ->
-        Json_serializers.verify_destination_number_request_to_yojson request)
-      ~shape_name:"PinpointSMSVoiceV2.VerifyDestinationNumber" ~service
-      ~output_deserializer:Json_deserializers.verify_destination_number_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : verify_destination_number_request) -> [])
+         ~input_serializer:(fun (request : verify_destination_number_request) ->
+           Json_serializers.verify_destination_number_request_to_yojson request)
+         ~shape_name:"PinpointSMSVoiceV2.VerifyDestinationNumber" ~service
+         ~output_deserializer:Json_deserializers.verify_destination_number_result_of_yojson
+         ~error_deserializer)
 
   let request context (request : verify_destination_number_request) =
     Smaws_Lib.Direct.request context operation request

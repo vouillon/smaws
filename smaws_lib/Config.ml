@@ -16,6 +16,10 @@ type t = {
   sts_use_global_endpoint : bool;
       (** Bound to the [AWS::STS::UseGlobalEndpoint] endpoint built-in: whether STS requests in the
           legacy global regions go to the global endpoint ([sts.amazonaws.com]) *)
+  retry_mode : Retry.mode;  (** [AWS_RETRY_MODE] or the profile's [retry_mode] *)
+  max_attempts : int;
+      (** Attempts per call, the first included ([AWS_MAX_ATTEMPTS] or the profile's [max_attempts];
+          3 by default) *)
 }
 
 let string_of_account_id_endpoint_mode = function
@@ -57,6 +61,34 @@ let default_sts_use_global_endpoint () =
     | value -> invalid_setting name value)
   |> Option.value ~default:false
 
+(* A setting from the environment, then the AWS_PROFILE profile of the shared files. *)
+let setting ~env ~profile_key =
+  match env_setting env with
+  | Some value -> Some (env, value)
+  | None ->
+      let profile = Credentials.profile_name () in
+      Option.bind
+        (Result.to_option (Credentials.profile_values ~profile ()))
+        (fun values ->
+          Option.map
+            (fun value -> (profile_key, String.lowercase_ascii value))
+            (Credentials.trimmed values profile_key))
+
+(** [AWS_RETRY_MODE] / [retry_mode]: [standard] (the default; [legacy] means the same here) or
+    [adaptive]. *)
+let default_retry_mode () =
+  match setting ~env:"AWS_RETRY_MODE" ~profile_key:"retry_mode" with
+  | None | Some (_, ("standard" | "legacy")) -> Retry.Standard
+  | Some (_, "adaptive") -> Retry.Adaptive
+  | Some (name, value) -> invalid_setting name value
+
+(** [AWS_MAX_ATTEMPTS] / [max_attempts]: a positive integer, 3 by default. *)
+let default_max_attempts () =
+  match setting ~env:"AWS_MAX_ATTEMPTS" ~profile_key:"max_attempts" with
+  | None -> 3
+  | Some (name, value) -> (
+      match int_of_string_opt value with Some n when n >= 1 -> n | _ -> invalid_setting name value)
+
 (** Create a default configuration which derives the region and authorization from the environment
 *)
 let defaultConfig () =
@@ -74,11 +106,15 @@ let defaultConfig () =
     use_dual_stack = default_use_dual_stack ();
     account_id_endpoint_mode = default_account_id_endpoint_mode ();
     sts_use_global_endpoint = default_sts_use_global_endpoint ();
+    retry_mode = default_retry_mode ();
+    max_attempts = default_max_attempts ();
   }
 
 let make ?endpoint ?(use_fips = default_use_fips ()) ?(use_dual_stack = default_use_dual_stack ())
     ?(account_id_endpoint_mode = default_account_id_endpoint_mode ())
-    ?(sts_use_global_endpoint = default_sts_use_global_endpoint ()) ~resolveRegion ~resolveAuth () =
+    ?(sts_use_global_endpoint = default_sts_use_global_endpoint ())
+    ?(retry_mode = default_retry_mode ()) ?(max_attempts = default_max_attempts ()) ~resolveRegion
+    ~resolveAuth () =
   {
     resolveAuth;
     resolveRegion;
@@ -87,4 +123,6 @@ let make ?endpoint ?(use_fips = default_use_fips ()) ?(use_dual_stack = default_
     use_dual_stack;
     account_id_endpoint_mode;
     sts_use_global_endpoint;
+    retry_mode;
+    max_attempts;
   }

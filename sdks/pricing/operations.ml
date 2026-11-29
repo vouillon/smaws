@@ -37,13 +37,15 @@ module DescribeServices = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_services_request) -> [])
-      ~input_serializer:(fun (request : describe_services_request) ->
-        Json_serializers.describe_services_request_to_yojson request)
-      ~shape_name:"AWSPriceListService.DescribeServices" ~service
-      ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalErrorException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : describe_services_request) -> [])
+         ~input_serializer:(fun (request : describe_services_request) ->
+           Json_serializers.describe_services_request_to_yojson request)
+         ~shape_name:"AWSPriceListService.DescribeServices" ~service
+         ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_services_request) =
     Smaws_Lib.Direct.request context operation request
@@ -88,13 +90,15 @@ module GetAttributeValues = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_attribute_values_request) -> [])
-      ~input_serializer:(fun (request : get_attribute_values_request) ->
-        Json_serializers.get_attribute_values_request_to_yojson request)
-      ~shape_name:"AWSPriceListService.GetAttributeValues" ~service
-      ~output_deserializer:Json_deserializers.get_attribute_values_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalErrorException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_attribute_values_request) -> [])
+         ~input_serializer:(fun (request : get_attribute_values_request) ->
+           Json_serializers.get_attribute_values_request_to_yojson request)
+         ~shape_name:"AWSPriceListService.GetAttributeValues" ~service
+         ~output_deserializer:Json_deserializers.get_attribute_values_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_attribute_values_request) =
     Smaws_Lib.Direct.request context operation request
@@ -135,13 +139,15 @@ module GetPriceListFileUrl = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_price_list_file_url_request) -> [])
-      ~input_serializer:(fun (request : get_price_list_file_url_request) ->
-        Json_serializers.get_price_list_file_url_request_to_yojson request)
-      ~shape_name:"AWSPriceListService.GetPriceListFileUrl" ~service
-      ~output_deserializer:Json_deserializers.get_price_list_file_url_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalErrorException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_price_list_file_url_request) -> [])
+         ~input_serializer:(fun (request : get_price_list_file_url_request) ->
+           Json_serializers.get_price_list_file_url_request_to_yojson request)
+         ~shape_name:"AWSPriceListService.GetPriceListFileUrl" ~service
+         ~output_deserializer:Json_deserializers.get_price_list_file_url_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_price_list_file_url_request) =
     Smaws_Lib.Direct.request context operation request
@@ -186,12 +192,14 @@ module GetProducts = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_products_request) -> [])
-      ~input_serializer:(fun (request : get_products_request) ->
-        Json_serializers.get_products_request_to_yojson request)
-      ~shape_name:"AWSPriceListService.GetProducts" ~service
-      ~output_deserializer:Json_deserializers.get_products_response_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalErrorException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_products_request) -> [])
+         ~input_serializer:(fun (request : get_products_request) ->
+           Json_serializers.get_products_request_to_yojson request)
+         ~shape_name:"AWSPriceListService.GetProducts" ~service
+         ~output_deserializer:Json_deserializers.get_products_response_of_yojson ~error_deserializer)
 
   let request context (request : get_products_request) =
     Smaws_Lib.Direct.request context operation request
@@ -240,13 +248,15 @@ module ListPriceLists = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_price_lists_request) -> [])
-      ~input_serializer:(fun (request : list_price_lists_request) ->
-        Json_serializers.list_price_lists_request_to_yojson request)
-      ~shape_name:"AWSPriceListService.ListPriceLists" ~service
-      ~output_deserializer:Json_deserializers.list_price_lists_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalErrorException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_price_lists_request) -> [])
+         ~input_serializer:(fun (request : list_price_lists_request) ->
+           Json_serializers.list_price_lists_request_to_yojson request)
+         ~shape_name:"AWSPriceListService.ListPriceLists" ~service
+         ~output_deserializer:Json_deserializers.list_price_lists_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_price_lists_request) =
     Smaws_Lib.Direct.request context operation request

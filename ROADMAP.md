@@ -53,8 +53,10 @@ What the generated SDKs already have:
 
 ## Phase 2: runtime features
 
-- **Retries and timeouts:** standard and adaptive retry modes, throttling and transient error
-  classification. These live in the transport-agnostic runner.
+- **Retries and timeouts** (done, prototype branch): standard and adaptive retry modes in the
+  runner (both backends), with full-jitter backoff, the retry quota, throttling and transient
+  classification plus the models' `@retryable` errors, `max_attempts` / `retry_mode` from the
+  environment or profile, and per-request timeouts in both backends.
 - **Credentials: every standard source, with renewal.**
   - *Done (prototype branch):* the full default chain: environment, web identity, profiles
     (assume-role with source_profile chains, credential_source, external_id and MFA; SSO with

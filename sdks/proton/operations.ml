@@ -33,13 +33,16 @@ module AcceptEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : accept_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : accept_environment_account_connection_input) ->
-        Json_serializers.accept_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.AcceptEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.accept_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : accept_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : accept_environment_account_connection_input) ->
+           Json_serializers.accept_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.AcceptEnvironmentAccountConnection" ~service
+         ~output_deserializer:
+           Json_deserializers.accept_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : accept_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -80,13 +83,15 @@ module CancelComponentDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_component_deployment_input) -> [])
-      ~input_serializer:(fun (request : cancel_component_deployment_input) ->
-        Json_serializers.cancel_component_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CancelComponentDeployment" ~service
-      ~output_deserializer:Json_deserializers.cancel_component_deployment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_component_deployment_input) -> [])
+         ~input_serializer:(fun (request : cancel_component_deployment_input) ->
+           Json_serializers.cancel_component_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CancelComponentDeployment" ~service
+         ~output_deserializer:Json_deserializers.cancel_component_deployment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_component_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -127,13 +132,15 @@ module CancelEnvironmentDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_environment_deployment_input) -> [])
-      ~input_serializer:(fun (request : cancel_environment_deployment_input) ->
-        Json_serializers.cancel_environment_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CancelEnvironmentDeployment" ~service
-      ~output_deserializer:Json_deserializers.cancel_environment_deployment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_environment_deployment_input) -> [])
+         ~input_serializer:(fun (request : cancel_environment_deployment_input) ->
+           Json_serializers.cancel_environment_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CancelEnvironmentDeployment" ~service
+         ~output_deserializer:Json_deserializers.cancel_environment_deployment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_environment_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -174,13 +181,15 @@ module CancelServiceInstanceDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_service_instance_deployment_input) -> [])
-      ~input_serializer:(fun (request : cancel_service_instance_deployment_input) ->
-        Json_serializers.cancel_service_instance_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CancelServiceInstanceDeployment" ~service
-      ~output_deserializer:Json_deserializers.cancel_service_instance_deployment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_service_instance_deployment_input) -> [])
+         ~input_serializer:(fun (request : cancel_service_instance_deployment_input) ->
+           Json_serializers.cancel_service_instance_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CancelServiceInstanceDeployment" ~service
+         ~output_deserializer:Json_deserializers.cancel_service_instance_deployment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_service_instance_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -221,13 +230,15 @@ module CancelServicePipelineDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : cancel_service_pipeline_deployment_input) -> [])
-      ~input_serializer:(fun (request : cancel_service_pipeline_deployment_input) ->
-        Json_serializers.cancel_service_pipeline_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CancelServicePipelineDeployment" ~service
-      ~output_deserializer:Json_deserializers.cancel_service_pipeline_deployment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_service_pipeline_deployment_input) -> [])
+         ~input_serializer:(fun (request : cancel_service_pipeline_deployment_input) ->
+           Json_serializers.cancel_service_pipeline_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CancelServicePipelineDeployment" ~service
+         ~output_deserializer:Json_deserializers.cancel_service_pipeline_deployment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : cancel_service_pipeline_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -272,12 +283,15 @@ module CreateComponent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_component_input) -> [])
-      ~input_serializer:(fun (request : create_component_input) ->
-        Json_serializers.create_component_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateComponent" ~service
-      ~output_deserializer:Json_deserializers.create_component_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_component_input) -> [])
+         ~input_serializer:(fun (request : create_component_input) ->
+           Json_serializers.create_component_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateComponent" ~service
+         ~output_deserializer:Json_deserializers.create_component_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_component_input) =
     Smaws_Lib.Direct.request context operation request
@@ -322,13 +336,15 @@ module CreateEnvironment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_input) -> [])
-      ~input_serializer:(fun (request : create_environment_input) ->
-        Json_serializers.create_environment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateEnvironment" ~service
-      ~output_deserializer:Json_deserializers.create_environment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_input) -> [])
+         ~input_serializer:(fun (request : create_environment_input) ->
+           Json_serializers.create_environment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateEnvironment" ~service
+         ~output_deserializer:Json_deserializers.create_environment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -369,13 +385,16 @@ module CreateEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : create_environment_account_connection_input) ->
-        Json_serializers.create_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.create_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : create_environment_account_connection_input) ->
+           Json_serializers.create_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateEnvironmentAccountConnection" ~service
+         ~output_deserializer:
+           Json_deserializers.create_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -416,13 +435,15 @@ module CreateEnvironmentTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_template_input) -> [])
-      ~input_serializer:(fun (request : create_environment_template_input) ->
-        Json_serializers.create_environment_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateEnvironmentTemplate" ~service
-      ~output_deserializer:Json_deserializers.create_environment_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_template_input) -> [])
+         ~input_serializer:(fun (request : create_environment_template_input) ->
+           Json_serializers.create_environment_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateEnvironmentTemplate" ~service
+         ~output_deserializer:Json_deserializers.create_environment_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -467,13 +488,16 @@ module CreateEnvironmentTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_template_version_input) -> [])
-      ~input_serializer:(fun (request : create_environment_template_version_input) ->
-        Json_serializers.create_environment_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateEnvironmentTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.create_environment_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_environment_template_version_input) -> [])
+         ~input_serializer:(fun (request : create_environment_template_version_input) ->
+           Json_serializers.create_environment_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateEnvironmentTemplateVersion" ~service
+         ~output_deserializer:
+           Json_deserializers.create_environment_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_environment_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -514,12 +538,15 @@ module CreateRepository = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_repository_input) -> [])
-      ~input_serializer:(fun (request : create_repository_input) ->
-        Json_serializers.create_repository_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateRepository" ~service
-      ~output_deserializer:Json_deserializers.create_repository_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_repository_input) -> [])
+         ~input_serializer:(fun (request : create_repository_input) ->
+           Json_serializers.create_repository_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateRepository" ~service
+         ~output_deserializer:Json_deserializers.create_repository_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_repository_input) =
     Smaws_Lib.Direct.request context operation request
@@ -564,12 +591,14 @@ module CreateService = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_service_input) -> [])
-      ~input_serializer:(fun (request : create_service_input) ->
-        Json_serializers.create_service_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateService" ~service
-      ~output_deserializer:Json_deserializers.create_service_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_service_input) -> [])
+         ~input_serializer:(fun (request : create_service_input) ->
+           Json_serializers.create_service_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateService" ~service
+         ~output_deserializer:Json_deserializers.create_service_output_of_yojson ~error_deserializer)
 
   let request context (request : create_service_input) =
     Smaws_Lib.Direct.request context operation request
@@ -610,13 +639,15 @@ module CreateServiceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_service_instance_input) -> [])
-      ~input_serializer:(fun (request : create_service_instance_input) ->
-        Json_serializers.create_service_instance_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateServiceInstance" ~service
-      ~output_deserializer:Json_deserializers.create_service_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_service_instance_input) -> [])
+         ~input_serializer:(fun (request : create_service_instance_input) ->
+           Json_serializers.create_service_instance_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateServiceInstance" ~service
+         ~output_deserializer:Json_deserializers.create_service_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_service_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -657,13 +688,15 @@ module CreateServiceSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_service_sync_config_input) -> [])
-      ~input_serializer:(fun (request : create_service_sync_config_input) ->
-        Json_serializers.create_service_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateServiceSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.create_service_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_service_sync_config_input) -> [])
+         ~input_serializer:(fun (request : create_service_sync_config_input) ->
+           Json_serializers.create_service_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateServiceSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.create_service_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_service_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -704,13 +737,15 @@ module CreateServiceTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_service_template_input) -> [])
-      ~input_serializer:(fun (request : create_service_template_input) ->
-        Json_serializers.create_service_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateServiceTemplate" ~service
-      ~output_deserializer:Json_deserializers.create_service_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_service_template_input) -> [])
+         ~input_serializer:(fun (request : create_service_template_input) ->
+           Json_serializers.create_service_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateServiceTemplate" ~service
+         ~output_deserializer:Json_deserializers.create_service_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_service_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -755,13 +790,15 @@ module CreateServiceTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_service_template_version_input) -> [])
-      ~input_serializer:(fun (request : create_service_template_version_input) ->
-        Json_serializers.create_service_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateServiceTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.create_service_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_service_template_version_input) -> [])
+         ~input_serializer:(fun (request : create_service_template_version_input) ->
+           Json_serializers.create_service_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateServiceTemplateVersion" ~service
+         ~output_deserializer:Json_deserializers.create_service_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_service_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -802,13 +839,15 @@ module CreateTemplateSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_template_sync_config_input) -> [])
-      ~input_serializer:(fun (request : create_template_sync_config_input) ->
-        Json_serializers.create_template_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.CreateTemplateSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.create_template_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_template_sync_config_input) -> [])
+         ~input_serializer:(fun (request : create_template_sync_config_input) ->
+           Json_serializers.create_template_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.CreateTemplateSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.create_template_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_template_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -849,12 +888,15 @@ module DeleteComponent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_component_input) -> [])
-      ~input_serializer:(fun (request : delete_component_input) ->
-        Json_serializers.delete_component_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteComponent" ~service
-      ~output_deserializer:Json_deserializers.delete_component_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_component_input) -> [])
+         ~input_serializer:(fun (request : delete_component_input) ->
+           Json_serializers.delete_component_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteComponent" ~service
+         ~output_deserializer:Json_deserializers.delete_component_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_component_input) =
     Smaws_Lib.Direct.request context operation request
@@ -892,12 +934,15 @@ module DeleteDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_deployment_input) -> [])
-      ~input_serializer:(fun (request : delete_deployment_input) ->
-        Json_serializers.delete_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteDeployment" ~service
-      ~output_deserializer:Json_deserializers.delete_deployment_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_deployment_input) -> [])
+         ~input_serializer:(fun (request : delete_deployment_input) ->
+           Json_serializers.delete_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteDeployment" ~service
+         ~output_deserializer:Json_deserializers.delete_deployment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -938,13 +983,15 @@ module DeleteEnvironment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_input) -> [])
-      ~input_serializer:(fun (request : delete_environment_input) ->
-        Json_serializers.delete_environment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteEnvironment" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_environment_input) -> [])
+         ~input_serializer:(fun (request : delete_environment_input) ->
+           Json_serializers.delete_environment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteEnvironment" ~service
+         ~output_deserializer:Json_deserializers.delete_environment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_environment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -985,13 +1032,16 @@ module DeleteEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : delete_environment_account_connection_input) ->
-        Json_serializers.delete_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : delete_environment_account_connection_input) ->
+           Json_serializers.delete_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteEnvironmentAccountConnection" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1032,13 +1082,15 @@ module DeleteEnvironmentTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_template_input) -> [])
-      ~input_serializer:(fun (request : delete_environment_template_input) ->
-        Json_serializers.delete_environment_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteEnvironmentTemplate" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_environment_template_input) -> [])
+         ~input_serializer:(fun (request : delete_environment_template_input) ->
+           Json_serializers.delete_environment_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteEnvironmentTemplate" ~service
+         ~output_deserializer:Json_deserializers.delete_environment_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_environment_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1079,13 +1131,16 @@ module DeleteEnvironmentTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_template_version_input) -> [])
-      ~input_serializer:(fun (request : delete_environment_template_version_input) ->
-        Json_serializers.delete_environment_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteEnvironmentTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_environment_template_version_input) -> [])
+         ~input_serializer:(fun (request : delete_environment_template_version_input) ->
+           Json_serializers.delete_environment_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteEnvironmentTemplateVersion" ~service
+         ~output_deserializer:
+           Json_deserializers.delete_environment_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_environment_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1126,12 +1181,15 @@ module DeleteRepository = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_repository_input) -> [])
-      ~input_serializer:(fun (request : delete_repository_input) ->
-        Json_serializers.delete_repository_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteRepository" ~service
-      ~output_deserializer:Json_deserializers.delete_repository_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_repository_input) -> [])
+         ~input_serializer:(fun (request : delete_repository_input) ->
+           Json_serializers.delete_repository_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteRepository" ~service
+         ~output_deserializer:Json_deserializers.delete_repository_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_repository_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1172,12 +1230,14 @@ module DeleteService = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_service_input) -> [])
-      ~input_serializer:(fun (request : delete_service_input) ->
-        Json_serializers.delete_service_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteService" ~service
-      ~output_deserializer:Json_deserializers.delete_service_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_service_input) -> [])
+         ~input_serializer:(fun (request : delete_service_input) ->
+           Json_serializers.delete_service_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteService" ~service
+         ~output_deserializer:Json_deserializers.delete_service_output_of_yojson ~error_deserializer)
 
   let request context (request : delete_service_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1218,13 +1278,15 @@ module DeleteServiceSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_service_sync_config_input) -> [])
-      ~input_serializer:(fun (request : delete_service_sync_config_input) ->
-        Json_serializers.delete_service_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteServiceSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.delete_service_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_service_sync_config_input) -> [])
+         ~input_serializer:(fun (request : delete_service_sync_config_input) ->
+           Json_serializers.delete_service_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteServiceSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.delete_service_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_service_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1265,13 +1327,15 @@ module DeleteServiceTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_service_template_input) -> [])
-      ~input_serializer:(fun (request : delete_service_template_input) ->
-        Json_serializers.delete_service_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteServiceTemplate" ~service
-      ~output_deserializer:Json_deserializers.delete_service_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_service_template_input) -> [])
+         ~input_serializer:(fun (request : delete_service_template_input) ->
+           Json_serializers.delete_service_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteServiceTemplate" ~service
+         ~output_deserializer:Json_deserializers.delete_service_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_service_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1312,13 +1376,15 @@ module DeleteServiceTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_service_template_version_input) -> [])
-      ~input_serializer:(fun (request : delete_service_template_version_input) ->
-        Json_serializers.delete_service_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteServiceTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.delete_service_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_service_template_version_input) -> [])
+         ~input_serializer:(fun (request : delete_service_template_version_input) ->
+           Json_serializers.delete_service_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteServiceTemplateVersion" ~service
+         ~output_deserializer:Json_deserializers.delete_service_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_service_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1359,13 +1425,15 @@ module DeleteTemplateSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_template_sync_config_input) -> [])
-      ~input_serializer:(fun (request : delete_template_sync_config_input) ->
-        Json_serializers.delete_template_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.DeleteTemplateSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.delete_template_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_template_sync_config_input) -> [])
+         ~input_serializer:(fun (request : delete_template_sync_config_input) ->
+           Json_serializers.delete_template_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.DeleteTemplateSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.delete_template_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_template_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1403,13 +1471,15 @@ module GetAccountSettings = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_account_settings_input) -> [])
-      ~input_serializer:(fun (request : get_account_settings_input) ->
-        Json_serializers.get_account_settings_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetAccountSettings" ~service
-      ~output_deserializer:Json_deserializers.get_account_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_account_settings_input) -> [])
+         ~input_serializer:(fun (request : get_account_settings_input) ->
+           Json_serializers.get_account_settings_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetAccountSettings" ~service
+         ~output_deserializer:Json_deserializers.get_account_settings_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_account_settings_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1447,12 +1517,14 @@ module GetComponent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_component_input) -> [])
-      ~input_serializer:(fun (request : get_component_input) ->
-        Json_serializers.get_component_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetComponent" ~service
-      ~output_deserializer:Json_deserializers.get_component_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_component_input) -> [])
+         ~input_serializer:(fun (request : get_component_input) ->
+           Json_serializers.get_component_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetComponent" ~service
+         ~output_deserializer:Json_deserializers.get_component_output_of_yojson ~error_deserializer)
 
   let request context (request : get_component_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1490,12 +1562,14 @@ module GetDeployment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_deployment_input) -> [])
-      ~input_serializer:(fun (request : get_deployment_input) ->
-        Json_serializers.get_deployment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetDeployment" ~service
-      ~output_deserializer:Json_deserializers.get_deployment_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_deployment_input) -> [])
+         ~input_serializer:(fun (request : get_deployment_input) ->
+           Json_serializers.get_deployment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetDeployment" ~service
+         ~output_deserializer:Json_deserializers.get_deployment_output_of_yojson ~error_deserializer)
 
   let request context (request : get_deployment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1533,12 +1607,15 @@ module GetEnvironment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_environment_input) -> [])
-      ~input_serializer:(fun (request : get_environment_input) ->
-        Json_serializers.get_environment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetEnvironment" ~service
-      ~output_deserializer:Json_deserializers.get_environment_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_environment_input) -> [])
+         ~input_serializer:(fun (request : get_environment_input) ->
+           Json_serializers.get_environment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetEnvironment" ~service
+         ~output_deserializer:Json_deserializers.get_environment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_environment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1576,13 +1653,15 @@ module GetEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : get_environment_account_connection_input) ->
-        Json_serializers.get_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.get_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : get_environment_account_connection_input) ->
+           Json_serializers.get_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetEnvironmentAccountConnection" ~service
+         ~output_deserializer:Json_deserializers.get_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1620,13 +1699,15 @@ module GetEnvironmentTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_environment_template_input) -> [])
-      ~input_serializer:(fun (request : get_environment_template_input) ->
-        Json_serializers.get_environment_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetEnvironmentTemplate" ~service
-      ~output_deserializer:Json_deserializers.get_environment_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_environment_template_input) -> [])
+         ~input_serializer:(fun (request : get_environment_template_input) ->
+           Json_serializers.get_environment_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetEnvironmentTemplate" ~service
+         ~output_deserializer:Json_deserializers.get_environment_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_environment_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1664,13 +1745,15 @@ module GetEnvironmentTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_environment_template_version_input) -> [])
-      ~input_serializer:(fun (request : get_environment_template_version_input) ->
-        Json_serializers.get_environment_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetEnvironmentTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.get_environment_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_environment_template_version_input) -> [])
+         ~input_serializer:(fun (request : get_environment_template_version_input) ->
+           Json_serializers.get_environment_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetEnvironmentTemplateVersion" ~service
+         ~output_deserializer:Json_deserializers.get_environment_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_environment_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1708,12 +1791,14 @@ module GetRepository = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_repository_input) -> [])
-      ~input_serializer:(fun (request : get_repository_input) ->
-        Json_serializers.get_repository_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetRepository" ~service
-      ~output_deserializer:Json_deserializers.get_repository_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_repository_input) -> [])
+         ~input_serializer:(fun (request : get_repository_input) ->
+           Json_serializers.get_repository_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetRepository" ~service
+         ~output_deserializer:Json_deserializers.get_repository_output_of_yojson ~error_deserializer)
 
   let request context (request : get_repository_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1751,13 +1836,15 @@ module GetRepositorySyncStatus = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_repository_sync_status_input) -> [])
-      ~input_serializer:(fun (request : get_repository_sync_status_input) ->
-        Json_serializers.get_repository_sync_status_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetRepositorySyncStatus" ~service
-      ~output_deserializer:Json_deserializers.get_repository_sync_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_repository_sync_status_input) -> [])
+         ~input_serializer:(fun (request : get_repository_sync_status_input) ->
+           Json_serializers.get_repository_sync_status_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetRepositorySyncStatus" ~service
+         ~output_deserializer:Json_deserializers.get_repository_sync_status_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_repository_sync_status_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1791,13 +1878,15 @@ module GetResourcesSummary = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_resources_summary_input) -> [])
-      ~input_serializer:(fun (request : get_resources_summary_input) ->
-        Json_serializers.get_resources_summary_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetResourcesSummary" ~service
-      ~output_deserializer:Json_deserializers.get_resources_summary_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_resources_summary_input) -> [])
+         ~input_serializer:(fun (request : get_resources_summary_input) ->
+           Json_serializers.get_resources_summary_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetResourcesSummary" ~service
+         ~output_deserializer:Json_deserializers.get_resources_summary_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_resources_summary_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1835,12 +1924,14 @@ module GetService = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_input) -> [])
-      ~input_serializer:(fun (request : get_service_input) ->
-        Json_serializers.get_service_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetService" ~service
-      ~output_deserializer:Json_deserializers.get_service_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_input) -> [])
+         ~input_serializer:(fun (request : get_service_input) ->
+           Json_serializers.get_service_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetService" ~service
+         ~output_deserializer:Json_deserializers.get_service_output_of_yojson ~error_deserializer)
 
   let request context (request : get_service_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1878,13 +1969,15 @@ module GetServiceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_instance_input) -> [])
-      ~input_serializer:(fun (request : get_service_instance_input) ->
-        Json_serializers.get_service_instance_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceInstance" ~service
-      ~output_deserializer:Json_deserializers.get_service_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_instance_input) -> [])
+         ~input_serializer:(fun (request : get_service_instance_input) ->
+           Json_serializers.get_service_instance_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceInstance" ~service
+         ~output_deserializer:Json_deserializers.get_service_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1922,13 +2015,15 @@ module GetServiceInstanceSyncStatus = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_instance_sync_status_input) -> [])
-      ~input_serializer:(fun (request : get_service_instance_sync_status_input) ->
-        Json_serializers.get_service_instance_sync_status_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceInstanceSyncStatus" ~service
-      ~output_deserializer:Json_deserializers.get_service_instance_sync_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_instance_sync_status_input) -> [])
+         ~input_serializer:(fun (request : get_service_instance_sync_status_input) ->
+           Json_serializers.get_service_instance_sync_status_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceInstanceSyncStatus" ~service
+         ~output_deserializer:Json_deserializers.get_service_instance_sync_status_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_instance_sync_status_input) =
     Smaws_Lib.Direct.request context operation request
@@ -1966,13 +2061,15 @@ module GetServiceSyncBlockerSummary = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_sync_blocker_summary_input) -> [])
-      ~input_serializer:(fun (request : get_service_sync_blocker_summary_input) ->
-        Json_serializers.get_service_sync_blocker_summary_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceSyncBlockerSummary" ~service
-      ~output_deserializer:Json_deserializers.get_service_sync_blocker_summary_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_sync_blocker_summary_input) -> [])
+         ~input_serializer:(fun (request : get_service_sync_blocker_summary_input) ->
+           Json_serializers.get_service_sync_blocker_summary_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceSyncBlockerSummary" ~service
+         ~output_deserializer:Json_deserializers.get_service_sync_blocker_summary_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_sync_blocker_summary_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2010,13 +2107,15 @@ module GetServiceSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_sync_config_input) -> [])
-      ~input_serializer:(fun (request : get_service_sync_config_input) ->
-        Json_serializers.get_service_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.get_service_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_sync_config_input) -> [])
+         ~input_serializer:(fun (request : get_service_sync_config_input) ->
+           Json_serializers.get_service_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.get_service_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2054,13 +2153,15 @@ module GetServiceTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_template_input) -> [])
-      ~input_serializer:(fun (request : get_service_template_input) ->
-        Json_serializers.get_service_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceTemplate" ~service
-      ~output_deserializer:Json_deserializers.get_service_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_template_input) -> [])
+         ~input_serializer:(fun (request : get_service_template_input) ->
+           Json_serializers.get_service_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceTemplate" ~service
+         ~output_deserializer:Json_deserializers.get_service_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2098,13 +2199,15 @@ module GetServiceTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_service_template_version_input) -> [])
-      ~input_serializer:(fun (request : get_service_template_version_input) ->
-        Json_serializers.get_service_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetServiceTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.get_service_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_service_template_version_input) -> [])
+         ~input_serializer:(fun (request : get_service_template_version_input) ->
+           Json_serializers.get_service_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetServiceTemplateVersion" ~service
+         ~output_deserializer:Json_deserializers.get_service_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_service_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2142,13 +2245,15 @@ module GetTemplateSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_template_sync_config_input) -> [])
-      ~input_serializer:(fun (request : get_template_sync_config_input) ->
-        Json_serializers.get_template_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetTemplateSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.get_template_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_template_sync_config_input) -> [])
+         ~input_serializer:(fun (request : get_template_sync_config_input) ->
+           Json_serializers.get_template_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetTemplateSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.get_template_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_template_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2186,13 +2291,15 @@ module GetTemplateSyncStatus = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_template_sync_status_input) -> [])
-      ~input_serializer:(fun (request : get_template_sync_status_input) ->
-        Json_serializers.get_template_sync_status_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.GetTemplateSyncStatus" ~service
-      ~output_deserializer:Json_deserializers.get_template_sync_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_template_sync_status_input) -> [])
+         ~input_serializer:(fun (request : get_template_sync_status_input) ->
+           Json_serializers.get_template_sync_status_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.GetTemplateSyncStatus" ~service
+         ~output_deserializer:Json_deserializers.get_template_sync_status_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_template_sync_status_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2230,13 +2337,15 @@ module ListComponentOutputs = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_component_outputs_input) -> [])
-      ~input_serializer:(fun (request : list_component_outputs_input) ->
-        Json_serializers.list_component_outputs_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListComponentOutputs" ~service
-      ~output_deserializer:Json_deserializers.list_component_outputs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_component_outputs_input) -> [])
+         ~input_serializer:(fun (request : list_component_outputs_input) ->
+           Json_serializers.list_component_outputs_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListComponentOutputs" ~service
+         ~output_deserializer:Json_deserializers.list_component_outputs_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_component_outputs_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2274,13 +2383,16 @@ module ListComponentProvisionedResources = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_component_provisioned_resources_input) -> [])
-      ~input_serializer:(fun (request : list_component_provisioned_resources_input) ->
-        Json_serializers.list_component_provisioned_resources_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListComponentProvisionedResources" ~service
-      ~output_deserializer:Json_deserializers.list_component_provisioned_resources_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_component_provisioned_resources_input) -> [])
+         ~input_serializer:(fun (request : list_component_provisioned_resources_input) ->
+           Json_serializers.list_component_provisioned_resources_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListComponentProvisionedResources" ~service
+         ~output_deserializer:
+           Json_deserializers.list_component_provisioned_resources_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_component_provisioned_resources_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2314,12 +2426,15 @@ module ListComponents = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_components_input) -> [])
-      ~input_serializer:(fun (request : list_components_input) ->
-        Json_serializers.list_components_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListComponents" ~service
-      ~output_deserializer:Json_deserializers.list_components_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_components_input) -> [])
+         ~input_serializer:(fun (request : list_components_input) ->
+           Json_serializers.list_components_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListComponents" ~service
+         ~output_deserializer:Json_deserializers.list_components_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_components_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2357,12 +2472,15 @@ module ListDeployments = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_deployments_input) -> [])
-      ~input_serializer:(fun (request : list_deployments_input) ->
-        Json_serializers.list_deployments_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListDeployments" ~service
-      ~output_deserializer:Json_deserializers.list_deployments_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_deployments_input) -> [])
+         ~input_serializer:(fun (request : list_deployments_input) ->
+           Json_serializers.list_deployments_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListDeployments" ~service
+         ~output_deserializer:Json_deserializers.list_deployments_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_deployments_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2396,13 +2514,16 @@ module ListEnvironmentAccountConnections = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environment_account_connections_input) -> [])
-      ~input_serializer:(fun (request : list_environment_account_connections_input) ->
-        Json_serializers.list_environment_account_connections_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironmentAccountConnections" ~service
-      ~output_deserializer:Json_deserializers.list_environment_account_connections_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environment_account_connections_input) -> [])
+         ~input_serializer:(fun (request : list_environment_account_connections_input) ->
+           Json_serializers.list_environment_account_connections_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironmentAccountConnections" ~service
+         ~output_deserializer:
+           Json_deserializers.list_environment_account_connections_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environment_account_connections_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2440,13 +2561,15 @@ module ListEnvironmentOutputs = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environment_outputs_input) -> [])
-      ~input_serializer:(fun (request : list_environment_outputs_input) ->
-        Json_serializers.list_environment_outputs_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironmentOutputs" ~service
-      ~output_deserializer:Json_deserializers.list_environment_outputs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environment_outputs_input) -> [])
+         ~input_serializer:(fun (request : list_environment_outputs_input) ->
+           Json_serializers.list_environment_outputs_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironmentOutputs" ~service
+         ~output_deserializer:Json_deserializers.list_environment_outputs_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environment_outputs_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2484,14 +2607,16 @@ module ListEnvironmentProvisionedResources = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environment_provisioned_resources_input) -> [])
-      ~input_serializer:(fun (request : list_environment_provisioned_resources_input) ->
-        Json_serializers.list_environment_provisioned_resources_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironmentProvisionedResources" ~service
-      ~output_deserializer:
-        Json_deserializers.list_environment_provisioned_resources_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environment_provisioned_resources_input) -> [])
+         ~input_serializer:(fun (request : list_environment_provisioned_resources_input) ->
+           Json_serializers.list_environment_provisioned_resources_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironmentProvisionedResources" ~service
+         ~output_deserializer:
+           Json_deserializers.list_environment_provisioned_resources_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environment_provisioned_resources_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2529,13 +2654,15 @@ module ListEnvironmentTemplateVersions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environment_template_versions_input) -> [])
-      ~input_serializer:(fun (request : list_environment_template_versions_input) ->
-        Json_serializers.list_environment_template_versions_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironmentTemplateVersions" ~service
-      ~output_deserializer:Json_deserializers.list_environment_template_versions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environment_template_versions_input) -> [])
+         ~input_serializer:(fun (request : list_environment_template_versions_input) ->
+           Json_serializers.list_environment_template_versions_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironmentTemplateVersions" ~service
+         ~output_deserializer:Json_deserializers.list_environment_template_versions_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environment_template_versions_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2569,13 +2696,15 @@ module ListEnvironmentTemplates = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environment_templates_input) -> [])
-      ~input_serializer:(fun (request : list_environment_templates_input) ->
-        Json_serializers.list_environment_templates_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironmentTemplates" ~service
-      ~output_deserializer:Json_deserializers.list_environment_templates_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environment_templates_input) -> [])
+         ~input_serializer:(fun (request : list_environment_templates_input) ->
+           Json_serializers.list_environment_templates_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironmentTemplates" ~service
+         ~output_deserializer:Json_deserializers.list_environment_templates_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environment_templates_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2613,12 +2742,15 @@ module ListEnvironments = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_environments_input) -> [])
-      ~input_serializer:(fun (request : list_environments_input) ->
-        Json_serializers.list_environments_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListEnvironments" ~service
-      ~output_deserializer:Json_deserializers.list_environments_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_environments_input) -> [])
+         ~input_serializer:(fun (request : list_environments_input) ->
+           Json_serializers.list_environments_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListEnvironments" ~service
+         ~output_deserializer:Json_deserializers.list_environments_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_environments_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2656,12 +2788,15 @@ module ListRepositories = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_repositories_input) -> [])
-      ~input_serializer:(fun (request : list_repositories_input) ->
-        Json_serializers.list_repositories_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListRepositories" ~service
-      ~output_deserializer:Json_deserializers.list_repositories_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_repositories_input) -> [])
+         ~input_serializer:(fun (request : list_repositories_input) ->
+           Json_serializers.list_repositories_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListRepositories" ~service
+         ~output_deserializer:Json_deserializers.list_repositories_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_repositories_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2695,13 +2830,15 @@ module ListRepositorySyncDefinitions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_repository_sync_definitions_input) -> [])
-      ~input_serializer:(fun (request : list_repository_sync_definitions_input) ->
-        Json_serializers.list_repository_sync_definitions_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListRepositorySyncDefinitions" ~service
-      ~output_deserializer:Json_deserializers.list_repository_sync_definitions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_repository_sync_definitions_input) -> [])
+         ~input_serializer:(fun (request : list_repository_sync_definitions_input) ->
+           Json_serializers.list_repository_sync_definitions_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListRepositorySyncDefinitions" ~service
+         ~output_deserializer:Json_deserializers.list_repository_sync_definitions_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_repository_sync_definitions_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2739,13 +2876,15 @@ module ListServiceInstanceOutputs = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_instance_outputs_input) -> [])
-      ~input_serializer:(fun (request : list_service_instance_outputs_input) ->
-        Json_serializers.list_service_instance_outputs_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServiceInstanceOutputs" ~service
-      ~output_deserializer:Json_deserializers.list_service_instance_outputs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_instance_outputs_input) -> [])
+         ~input_serializer:(fun (request : list_service_instance_outputs_input) ->
+           Json_serializers.list_service_instance_outputs_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServiceInstanceOutputs" ~service
+         ~output_deserializer:Json_deserializers.list_service_instance_outputs_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_instance_outputs_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2783,14 +2922,16 @@ module ListServiceInstanceProvisionedResources = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_instance_provisioned_resources_input) -> [])
-      ~input_serializer:(fun (request : list_service_instance_provisioned_resources_input) ->
-        Json_serializers.list_service_instance_provisioned_resources_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServiceInstanceProvisionedResources" ~service
-      ~output_deserializer:
-        Json_deserializers.list_service_instance_provisioned_resources_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_instance_provisioned_resources_input) -> [])
+         ~input_serializer:(fun (request : list_service_instance_provisioned_resources_input) ->
+           Json_serializers.list_service_instance_provisioned_resources_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServiceInstanceProvisionedResources" ~service
+         ~output_deserializer:
+           Json_deserializers.list_service_instance_provisioned_resources_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_instance_provisioned_resources_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2828,13 +2969,15 @@ module ListServiceInstances = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_instances_input) -> [])
-      ~input_serializer:(fun (request : list_service_instances_input) ->
-        Json_serializers.list_service_instances_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServiceInstances" ~service
-      ~output_deserializer:Json_deserializers.list_service_instances_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_instances_input) -> [])
+         ~input_serializer:(fun (request : list_service_instances_input) ->
+           Json_serializers.list_service_instances_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServiceInstances" ~service
+         ~output_deserializer:Json_deserializers.list_service_instances_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_instances_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2872,13 +3015,15 @@ module ListServicePipelineOutputs = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_pipeline_outputs_input) -> [])
-      ~input_serializer:(fun (request : list_service_pipeline_outputs_input) ->
-        Json_serializers.list_service_pipeline_outputs_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServicePipelineOutputs" ~service
-      ~output_deserializer:Json_deserializers.list_service_pipeline_outputs_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_pipeline_outputs_input) -> [])
+         ~input_serializer:(fun (request : list_service_pipeline_outputs_input) ->
+           Json_serializers.list_service_pipeline_outputs_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServicePipelineOutputs" ~service
+         ~output_deserializer:Json_deserializers.list_service_pipeline_outputs_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_pipeline_outputs_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2916,14 +3061,16 @@ module ListServicePipelineProvisionedResources = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_pipeline_provisioned_resources_input) -> [])
-      ~input_serializer:(fun (request : list_service_pipeline_provisioned_resources_input) ->
-        Json_serializers.list_service_pipeline_provisioned_resources_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServicePipelineProvisionedResources" ~service
-      ~output_deserializer:
-        Json_deserializers.list_service_pipeline_provisioned_resources_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_pipeline_provisioned_resources_input) -> [])
+         ~input_serializer:(fun (request : list_service_pipeline_provisioned_resources_input) ->
+           Json_serializers.list_service_pipeline_provisioned_resources_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServicePipelineProvisionedResources" ~service
+         ~output_deserializer:
+           Json_deserializers.list_service_pipeline_provisioned_resources_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_pipeline_provisioned_resources_input) =
     Smaws_Lib.Direct.request context operation request
@@ -2961,13 +3108,15 @@ module ListServiceTemplateVersions = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_template_versions_input) -> [])
-      ~input_serializer:(fun (request : list_service_template_versions_input) ->
-        Json_serializers.list_service_template_versions_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServiceTemplateVersions" ~service
-      ~output_deserializer:Json_deserializers.list_service_template_versions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_template_versions_input) -> [])
+         ~input_serializer:(fun (request : list_service_template_versions_input) ->
+           Json_serializers.list_service_template_versions_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServiceTemplateVersions" ~service
+         ~output_deserializer:Json_deserializers.list_service_template_versions_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_template_versions_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3001,13 +3150,15 @@ module ListServiceTemplates = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_service_templates_input) -> [])
-      ~input_serializer:(fun (request : list_service_templates_input) ->
-        Json_serializers.list_service_templates_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServiceTemplates" ~service
-      ~output_deserializer:Json_deserializers.list_service_templates_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_service_templates_input) -> [])
+         ~input_serializer:(fun (request : list_service_templates_input) ->
+           Json_serializers.list_service_templates_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServiceTemplates" ~service
+         ~output_deserializer:Json_deserializers.list_service_templates_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_service_templates_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3041,12 +3192,14 @@ module ListServices = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_services_input) -> [])
-      ~input_serializer:(fun (request : list_services_input) ->
-        Json_serializers.list_services_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListServices" ~service
-      ~output_deserializer:Json_deserializers.list_services_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_services_input) -> [])
+         ~input_serializer:(fun (request : list_services_input) ->
+           Json_serializers.list_services_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListServices" ~service
+         ~output_deserializer:Json_deserializers.list_services_output_of_yojson ~error_deserializer)
 
   let request context (request : list_services_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3084,13 +3237,15 @@ module ListTagsForResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_input) ->
-        Json_serializers.list_tags_for_resource_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_input) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_input) ->
+           Json_serializers.list_tags_for_resource_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3135,14 +3290,16 @@ module NotifyResourceDeploymentStatusChange = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : notify_resource_deployment_status_change_input) -> [])
-      ~input_serializer:(fun (request : notify_resource_deployment_status_change_input) ->
-        Json_serializers.notify_resource_deployment_status_change_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.NotifyResourceDeploymentStatusChange" ~service
-      ~output_deserializer:
-        Json_deserializers.notify_resource_deployment_status_change_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : notify_resource_deployment_status_change_input) -> [])
+         ~input_serializer:(fun (request : notify_resource_deployment_status_change_input) ->
+           Json_serializers.notify_resource_deployment_status_change_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.NotifyResourceDeploymentStatusChange" ~service
+         ~output_deserializer:
+           Json_deserializers.notify_resource_deployment_status_change_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : notify_resource_deployment_status_change_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3183,13 +3340,16 @@ module RejectEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : reject_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : reject_environment_account_connection_input) ->
-        Json_serializers.reject_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.RejectEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.reject_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : reject_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : reject_environment_account_connection_input) ->
+           Json_serializers.reject_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.RejectEnvironmentAccountConnection" ~service
+         ~output_deserializer:
+           Json_deserializers.reject_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : reject_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3230,12 +3390,14 @@ module TagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : tag_resource_input) -> [])
-      ~input_serializer:(fun (request : tag_resource_input) ->
-        Json_serializers.tag_resource_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.TagResource" ~service
-      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : tag_resource_input) -> [])
+         ~input_serializer:(fun (request : tag_resource_input) ->
+           Json_serializers.tag_resource_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.TagResource" ~service
+         ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer)
 
   let request context (request : tag_resource_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3276,12 +3438,14 @@ module UntagResource = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : untag_resource_input) -> [])
-      ~input_serializer:(fun (request : untag_resource_input) ->
-        Json_serializers.untag_resource_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UntagResource" ~service
-      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : untag_resource_input) -> [])
+         ~input_serializer:(fun (request : untag_resource_input) ->
+           Json_serializers.untag_resource_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UntagResource" ~service
+         ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer)
 
   let request context (request : untag_resource_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3318,13 +3482,15 @@ module UpdateAccountSettings = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_account_settings_input) -> [])
-      ~input_serializer:(fun (request : update_account_settings_input) ->
-        Json_serializers.update_account_settings_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateAccountSettings" ~service
-      ~output_deserializer:Json_deserializers.update_account_settings_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_account_settings_input) -> [])
+         ~input_serializer:(fun (request : update_account_settings_input) ->
+           Json_serializers.update_account_settings_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateAccountSettings" ~service
+         ~output_deserializer:Json_deserializers.update_account_settings_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_account_settings_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3369,12 +3535,15 @@ module UpdateComponent = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_component_input) -> [])
-      ~input_serializer:(fun (request : update_component_input) ->
-        Json_serializers.update_component_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateComponent" ~service
-      ~output_deserializer:Json_deserializers.update_component_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_component_input) -> [])
+         ~input_serializer:(fun (request : update_component_input) ->
+           Json_serializers.update_component_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateComponent" ~service
+         ~output_deserializer:Json_deserializers.update_component_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_component_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3415,13 +3584,15 @@ module UpdateEnvironment = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_environment_input) -> [])
-      ~input_serializer:(fun (request : update_environment_input) ->
-        Json_serializers.update_environment_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateEnvironment" ~service
-      ~output_deserializer:Json_deserializers.update_environment_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_environment_input) -> [])
+         ~input_serializer:(fun (request : update_environment_input) ->
+           Json_serializers.update_environment_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateEnvironment" ~service
+         ~output_deserializer:Json_deserializers.update_environment_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_environment_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3462,13 +3633,16 @@ module UpdateEnvironmentAccountConnection = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_environment_account_connection_input) -> [])
-      ~input_serializer:(fun (request : update_environment_account_connection_input) ->
-        Json_serializers.update_environment_account_connection_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateEnvironmentAccountConnection" ~service
-      ~output_deserializer:Json_deserializers.update_environment_account_connection_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_environment_account_connection_input) -> [])
+         ~input_serializer:(fun (request : update_environment_account_connection_input) ->
+           Json_serializers.update_environment_account_connection_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateEnvironmentAccountConnection" ~service
+         ~output_deserializer:
+           Json_deserializers.update_environment_account_connection_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_environment_account_connection_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3509,13 +3683,15 @@ module UpdateEnvironmentTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_environment_template_input) -> [])
-      ~input_serializer:(fun (request : update_environment_template_input) ->
-        Json_serializers.update_environment_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateEnvironmentTemplate" ~service
-      ~output_deserializer:Json_deserializers.update_environment_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_environment_template_input) -> [])
+         ~input_serializer:(fun (request : update_environment_template_input) ->
+           Json_serializers.update_environment_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateEnvironmentTemplate" ~service
+         ~output_deserializer:Json_deserializers.update_environment_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_environment_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3556,13 +3732,16 @@ module UpdateEnvironmentTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_environment_template_version_input) -> [])
-      ~input_serializer:(fun (request : update_environment_template_version_input) ->
-        Json_serializers.update_environment_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateEnvironmentTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.update_environment_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_environment_template_version_input) -> [])
+         ~input_serializer:(fun (request : update_environment_template_version_input) ->
+           Json_serializers.update_environment_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateEnvironmentTemplateVersion" ~service
+         ~output_deserializer:
+           Json_deserializers.update_environment_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_environment_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3607,12 +3786,14 @@ module UpdateService = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_input) -> [])
-      ~input_serializer:(fun (request : update_service_input) ->
-        Json_serializers.update_service_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateService" ~service
-      ~output_deserializer:Json_deserializers.update_service_output_of_yojson ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_input) -> [])
+         ~input_serializer:(fun (request : update_service_input) ->
+           Json_serializers.update_service_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateService" ~service
+         ~output_deserializer:Json_deserializers.update_service_output_of_yojson ~error_deserializer)
 
   let request context (request : update_service_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3653,13 +3834,15 @@ module UpdateServiceInstance = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_instance_input) -> [])
-      ~input_serializer:(fun (request : update_service_instance_input) ->
-        Json_serializers.update_service_instance_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServiceInstance" ~service
-      ~output_deserializer:Json_deserializers.update_service_instance_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_instance_input) -> [])
+         ~input_serializer:(fun (request : update_service_instance_input) ->
+           Json_serializers.update_service_instance_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServiceInstance" ~service
+         ~output_deserializer:Json_deserializers.update_service_instance_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_instance_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3700,13 +3883,15 @@ module UpdateServicePipeline = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_pipeline_input) -> [])
-      ~input_serializer:(fun (request : update_service_pipeline_input) ->
-        Json_serializers.update_service_pipeline_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServicePipeline" ~service
-      ~output_deserializer:Json_deserializers.update_service_pipeline_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_pipeline_input) -> [])
+         ~input_serializer:(fun (request : update_service_pipeline_input) ->
+           Json_serializers.update_service_pipeline_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServicePipeline" ~service
+         ~output_deserializer:Json_deserializers.update_service_pipeline_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_pipeline_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3747,13 +3932,15 @@ module UpdateServiceSyncBlocker = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_sync_blocker_input) -> [])
-      ~input_serializer:(fun (request : update_service_sync_blocker_input) ->
-        Json_serializers.update_service_sync_blocker_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServiceSyncBlocker" ~service
-      ~output_deserializer:Json_deserializers.update_service_sync_blocker_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_sync_blocker_input) -> [])
+         ~input_serializer:(fun (request : update_service_sync_blocker_input) ->
+           Json_serializers.update_service_sync_blocker_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServiceSyncBlocker" ~service
+         ~output_deserializer:Json_deserializers.update_service_sync_blocker_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_sync_blocker_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3794,13 +3981,15 @@ module UpdateServiceSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_sync_config_input) -> [])
-      ~input_serializer:(fun (request : update_service_sync_config_input) ->
-        Json_serializers.update_service_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServiceSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.update_service_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_sync_config_input) -> [])
+         ~input_serializer:(fun (request : update_service_sync_config_input) ->
+           Json_serializers.update_service_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServiceSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.update_service_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_sync_config_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3841,13 +4030,15 @@ module UpdateServiceTemplate = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_template_input) -> [])
-      ~input_serializer:(fun (request : update_service_template_input) ->
-        Json_serializers.update_service_template_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServiceTemplate" ~service
-      ~output_deserializer:Json_deserializers.update_service_template_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_template_input) -> [])
+         ~input_serializer:(fun (request : update_service_template_input) ->
+           Json_serializers.update_service_template_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServiceTemplate" ~service
+         ~output_deserializer:Json_deserializers.update_service_template_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_template_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3888,13 +4079,15 @@ module UpdateServiceTemplateVersion = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_service_template_version_input) -> [])
-      ~input_serializer:(fun (request : update_service_template_version_input) ->
-        Json_serializers.update_service_template_version_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateServiceTemplateVersion" ~service
-      ~output_deserializer:Json_deserializers.update_service_template_version_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_service_template_version_input) -> [])
+         ~input_serializer:(fun (request : update_service_template_version_input) ->
+           Json_serializers.update_service_template_version_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateServiceTemplateVersion" ~service
+         ~output_deserializer:Json_deserializers.update_service_template_version_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_service_template_version_input) =
     Smaws_Lib.Direct.request context operation request
@@ -3935,13 +4128,15 @@ module UpdateTemplateSyncConfig = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_template_sync_config_input) -> [])
-      ~input_serializer:(fun (request : update_template_sync_config_input) ->
-        Json_serializers.update_template_sync_config_input_to_yojson request)
-      ~shape_name:"AwsProton20200720.UpdateTemplateSyncConfig" ~service
-      ~output_deserializer:Json_deserializers.update_template_sync_config_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", true) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : update_template_sync_config_input) -> [])
+         ~input_serializer:(fun (request : update_template_sync_config_input) ->
+           Json_serializers.update_template_sync_config_input_to_yojson request)
+         ~shape_name:"AwsProton20200720.UpdateTemplateSyncConfig" ~service
+         ~output_deserializer:Json_deserializers.update_template_sync_config_output_of_yojson
+         ~error_deserializer)
 
   let request context (request : update_template_sync_config_input) =
     Smaws_Lib.Direct.request context operation request

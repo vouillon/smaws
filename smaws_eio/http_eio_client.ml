@@ -8,6 +8,7 @@ module type S = sig
   include Http_client_intf.S
 
   val make_eio_client :
+    ?timeout:float ->
     sw:Eio.Switch.t ->
     < mono_clock : [> `Clock of Mtime.t ] Eio.Resource.t
     ; net : [> `Network | `Platform of [> `Generic | `Unix ] ] Eio.Resource.t
@@ -32,6 +33,7 @@ module Make (Connection : Http_eio_connection.S) : S = struct
     | MalformedResponse of string
     | InvalidResponseBodyLength
     | ProtocolError of string
+    | Timeout
     | HttpException of exn
 
   let make_connection_error_handler error_promise err =
@@ -44,14 +46,14 @@ module Make (Connection : Http_eio_connection.S) : S = struct
     < net : [ `Generic | `Unix ] Eio.Net.ty Eio.Resource.t
     ; mono_clock : [ `Clock of Mtime.t ] Eio.Resource.t >
 
-  type t = { sw : Eio.Switch.t; pool : Connection_pool.t; env : env_type }
+  type t = { sw : Eio.Switch.t; pool : Connection_pool.t; env : env_type; timeout : float }
 
-  let make_eio_client ~sw env =
+  let make_eio_client ?(timeout = 30.) ~sw env =
     let env = (env :> env_type) in
-    { pool = Connection_pool.make ~sw; sw; env }
+    { pool = Connection_pool.make ~sw; sw; env; timeout }
 
   let request ~method_ ~uri ?(headers : headers option) ?(body : input_body option) http =
-    let { pool; sw; env } = http in
+    let { pool; sw; env; timeout } = http in
     let network = Eio.Stdenv.net env in
     let mono_clock = Eio.Stdenv.mono_clock env in
     let headers = headers |> Option.value ~default:[] in
@@ -101,5 +103,11 @@ module Make (Connection : Http_eio_connection.S) : S = struct
               | failure -> HttpException failure
             in
             ignore (Eio.Promise.try_resolve response_resolver (Error error)));
-    Eio.Promise.await response_promise
+    (* Bounds the whole exchange; the request fiber is left to fail on its own. *)
+    match
+      Eio.Time.Timeout.run_exn (Eio.Time.Timeout.seconds mono_clock timeout) (fun () ->
+          Eio.Promise.await response_promise)
+    with
+    | result -> result
+    | exception Eio.Time.Timeout -> Error Timeout
 end

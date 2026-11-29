@@ -91,14 +91,16 @@ module CreateAcmeDomainValidation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : create_acme_domain_validation_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : create_acme_domain_validation_request) ->
-        Json_serializers.create_acme_domain_validation_request_to_yojson request)
-      ~shape_name:"CertificateManager.CreateAcmeDomainValidation" ~service
-      ~output_deserializer:Json_deserializers.create_acme_domain_validation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : create_acme_domain_validation_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : create_acme_domain_validation_request) ->
+           Json_serializers.create_acme_domain_validation_request_to_yojson request)
+         ~shape_name:"CertificateManager.CreateAcmeDomainValidation" ~service
+         ~output_deserializer:Json_deserializers.create_acme_domain_validation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_acme_domain_validation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -139,14 +141,16 @@ module CreateAcmeEndpoint = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : create_acme_endpoint_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : create_acme_endpoint_request) ->
-        Json_serializers.create_acme_endpoint_request_to_yojson request)
-      ~shape_name:"CertificateManager.CreateAcmeEndpoint" ~service
-      ~output_deserializer:Json_deserializers.create_acme_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : create_acme_endpoint_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : create_acme_endpoint_request) ->
+           Json_serializers.create_acme_endpoint_request_to_yojson request)
+         ~shape_name:"CertificateManager.CreateAcmeEndpoint" ~service
+         ~output_deserializer:Json_deserializers.create_acme_endpoint_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_acme_endpoint_request) =
     Smaws_Lib.Direct.request context operation request
@@ -191,15 +195,17 @@ module CreateAcmeExternalAccountBinding = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : create_acme_external_account_binding_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : create_acme_external_account_binding_request) ->
-        Json_serializers.create_acme_external_account_binding_request_to_yojson request)
-      ~shape_name:"CertificateManager.CreateAcmeExternalAccountBinding" ~service
-      ~output_deserializer:
-        Json_deserializers.create_acme_external_account_binding_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : create_acme_external_account_binding_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : create_acme_external_account_binding_request) ->
+           Json_serializers.create_acme_external_account_binding_request_to_yojson request)
+         ~shape_name:"CertificateManager.CreateAcmeExternalAccountBinding" ~service
+         ~output_deserializer:
+           Json_deserializers.create_acme_external_account_binding_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : create_acme_external_account_binding_request) =
     Smaws_Lib.Direct.request context operation request
@@ -236,14 +242,16 @@ module DeleteAcmeDomainValidation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : delete_acme_domain_validation_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : delete_acme_domain_validation_request) ->
-        Json_serializers.delete_acme_domain_validation_request_to_yojson request)
-      ~shape_name:"CertificateManager.DeleteAcmeDomainValidation" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : delete_acme_domain_validation_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : delete_acme_domain_validation_request) ->
+           Json_serializers.delete_acme_domain_validation_request_to_yojson request)
+         ~shape_name:"CertificateManager.DeleteAcmeDomainValidation" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_acme_domain_validation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -280,14 +288,16 @@ module DeleteAcmeEndpoint = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : delete_acme_endpoint_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : delete_acme_endpoint_request) ->
-        Json_serializers.delete_acme_endpoint_request_to_yojson request)
-      ~shape_name:"CertificateManager.DeleteAcmeEndpoint" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : delete_acme_endpoint_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : delete_acme_endpoint_request) ->
+           Json_serializers.delete_acme_endpoint_request_to_yojson request)
+         ~shape_name:"CertificateManager.DeleteAcmeEndpoint" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_acme_endpoint_request) =
     Smaws_Lib.Direct.request context operation request
@@ -321,14 +331,16 @@ module DeleteAcmeExternalAccountBinding = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : delete_acme_external_account_binding_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : delete_acme_external_account_binding_request) ->
-        Json_serializers.delete_acme_external_account_binding_request_to_yojson request)
-      ~shape_name:"CertificateManager.DeleteAcmeExternalAccountBinding" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : delete_acme_external_account_binding_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : delete_acme_external_account_binding_request) ->
+           Json_serializers.delete_acme_external_account_binding_request_to_yojson request)
+         ~shape_name:"CertificateManager.DeleteAcmeExternalAccountBinding" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : delete_acme_external_account_binding_request) =
     Smaws_Lib.Direct.request context operation request
@@ -416,14 +428,16 @@ module DescribeAcmeAccount = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : describe_acme_account_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : describe_acme_account_request) ->
-        Json_serializers.describe_acme_account_request_to_yojson request)
-      ~shape_name:"CertificateManager.DescribeAcmeAccount" ~service
-      ~output_deserializer:Json_deserializers.describe_acme_account_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : describe_acme_account_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : describe_acme_account_request) ->
+           Json_serializers.describe_acme_account_request_to_yojson request)
+         ~shape_name:"CertificateManager.DescribeAcmeAccount" ~service
+         ~output_deserializer:Json_deserializers.describe_acme_account_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_acme_account_request) =
     Smaws_Lib.Direct.request context operation request
@@ -461,14 +475,16 @@ module DescribeAcmeDomainValidation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : describe_acme_domain_validation_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : describe_acme_domain_validation_request) ->
-        Json_serializers.describe_acme_domain_validation_request_to_yojson request)
-      ~shape_name:"CertificateManager.DescribeAcmeDomainValidation" ~service
-      ~output_deserializer:Json_deserializers.describe_acme_domain_validation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : describe_acme_domain_validation_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : describe_acme_domain_validation_request) ->
+           Json_serializers.describe_acme_domain_validation_request_to_yojson request)
+         ~shape_name:"CertificateManager.DescribeAcmeDomainValidation" ~service
+         ~output_deserializer:Json_deserializers.describe_acme_domain_validation_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_acme_domain_validation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -506,14 +522,16 @@ module DescribeAcmeEndpoint = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : describe_acme_endpoint_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : describe_acme_endpoint_request) ->
-        Json_serializers.describe_acme_endpoint_request_to_yojson request)
-      ~shape_name:"CertificateManager.DescribeAcmeEndpoint" ~service
-      ~output_deserializer:Json_deserializers.describe_acme_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : describe_acme_endpoint_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : describe_acme_endpoint_request) ->
+           Json_serializers.describe_acme_endpoint_request_to_yojson request)
+         ~shape_name:"CertificateManager.DescribeAcmeEndpoint" ~service
+         ~output_deserializer:Json_deserializers.describe_acme_endpoint_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_acme_endpoint_request) =
     Smaws_Lib.Direct.request context operation request
@@ -551,15 +569,17 @@ module DescribeAcmeExternalAccountBinding = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : describe_acme_external_account_binding_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : describe_acme_external_account_binding_request) ->
-        Json_serializers.describe_acme_external_account_binding_request_to_yojson request)
-      ~shape_name:"CertificateManager.DescribeAcmeExternalAccountBinding" ~service
-      ~output_deserializer:
-        Json_deserializers.describe_acme_external_account_binding_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : describe_acme_external_account_binding_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : describe_acme_external_account_binding_request) ->
+           Json_serializers.describe_acme_external_account_binding_request_to_yojson request)
+         ~shape_name:"CertificateManager.DescribeAcmeExternalAccountBinding" ~service
+         ~output_deserializer:
+           Json_deserializers.describe_acme_external_account_binding_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : describe_acme_external_account_binding_request) =
     Smaws_Lib.Direct.request context operation request
@@ -714,15 +734,17 @@ module GetAcmeExternalAccountBindingCredentials = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : get_acme_external_account_binding_credentials_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : get_acme_external_account_binding_credentials_request) ->
-        Json_serializers.get_acme_external_account_binding_credentials_request_to_yojson request)
-      ~shape_name:"CertificateManager.GetAcmeExternalAccountBindingCredentials" ~service
-      ~output_deserializer:
-        Json_deserializers.get_acme_external_account_binding_credentials_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : get_acme_external_account_binding_credentials_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : get_acme_external_account_binding_credentials_request) ->
+           Json_serializers.get_acme_external_account_binding_credentials_request_to_yojson request)
+         ~shape_name:"CertificateManager.GetAcmeExternalAccountBindingCredentials" ~service
+         ~output_deserializer:
+           Json_deserializers.get_acme_external_account_binding_credentials_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : get_acme_external_account_binding_credentials_request) =
     Smaws_Lib.Direct.request context operation request
@@ -859,14 +881,16 @@ module ListAcmeAccounts = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : list_acme_accounts_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : list_acme_accounts_request) ->
-        Json_serializers.list_acme_accounts_request_to_yojson request)
-      ~shape_name:"CertificateManager.ListAcmeAccounts" ~service
-      ~output_deserializer:Json_deserializers.list_acme_accounts_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : list_acme_accounts_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : list_acme_accounts_request) ->
+           Json_serializers.list_acme_accounts_request_to_yojson request)
+         ~shape_name:"CertificateManager.ListAcmeAccounts" ~service
+         ~output_deserializer:Json_deserializers.list_acme_accounts_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_acme_accounts_request) =
     Smaws_Lib.Direct.request context operation request
@@ -904,14 +928,16 @@ module ListAcmeDomainValidations = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : list_acme_domain_validations_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : list_acme_domain_validations_request) ->
-        Json_serializers.list_acme_domain_validations_request_to_yojson request)
-      ~shape_name:"CertificateManager.ListAcmeDomainValidations" ~service
-      ~output_deserializer:Json_deserializers.list_acme_domain_validations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : list_acme_domain_validations_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : list_acme_domain_validations_request) ->
+           Json_serializers.list_acme_domain_validations_request_to_yojson request)
+         ~shape_name:"CertificateManager.ListAcmeDomainValidations" ~service
+         ~output_deserializer:Json_deserializers.list_acme_domain_validations_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_acme_domain_validations_request) =
     Smaws_Lib.Direct.request context operation request
@@ -945,14 +971,16 @@ module ListAcmeEndpoints = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : list_acme_endpoints_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : list_acme_endpoints_request) ->
-        Json_serializers.list_acme_endpoints_request_to_yojson request)
-      ~shape_name:"CertificateManager.ListAcmeEndpoints" ~service
-      ~output_deserializer:Json_deserializers.list_acme_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : list_acme_endpoints_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : list_acme_endpoints_request) ->
+           Json_serializers.list_acme_endpoints_request_to_yojson request)
+         ~shape_name:"CertificateManager.ListAcmeEndpoints" ~service
+         ~output_deserializer:Json_deserializers.list_acme_endpoints_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_acme_endpoints_request) =
     Smaws_Lib.Direct.request context operation request
@@ -990,14 +1018,17 @@ module ListAcmeExternalAccountBindings = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : list_acme_external_account_bindings_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : list_acme_external_account_bindings_request) ->
-        Json_serializers.list_acme_external_account_bindings_request_to_yojson request)
-      ~shape_name:"CertificateManager.ListAcmeExternalAccountBindings" ~service
-      ~output_deserializer:Json_deserializers.list_acme_external_account_bindings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : list_acme_external_account_bindings_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : list_acme_external_account_bindings_request) ->
+           Json_serializers.list_acme_external_account_bindings_request_to_yojson request)
+         ~shape_name:"CertificateManager.ListAcmeExternalAccountBindings" ~service
+         ~output_deserializer:
+           Json_deserializers.list_acme_external_account_bindings_response_of_yojson
+         ~error_deserializer)
 
   let request context (request : list_acme_external_account_bindings_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1376,14 +1407,16 @@ module RevokeAcmeAccount = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : revoke_acme_account_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : revoke_acme_account_request) ->
-        Json_serializers.revoke_acme_account_request_to_yojson request)
-      ~shape_name:"CertificateManager.RevokeAcmeAccount" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : revoke_acme_account_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : revoke_acme_account_request) ->
+           Json_serializers.revoke_acme_account_request_to_yojson request)
+         ~shape_name:"CertificateManager.RevokeAcmeAccount" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : revoke_acme_account_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1424,14 +1457,16 @@ module RevokeAcmeExternalAccountBinding = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : revoke_acme_external_account_binding_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : revoke_acme_external_account_binding_request) ->
-        Json_serializers.revoke_acme_external_account_binding_request_to_yojson request)
-      ~shape_name:"CertificateManager.RevokeAcmeExternalAccountBinding" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : revoke_acme_external_account_binding_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : revoke_acme_external_account_binding_request) ->
+           Json_serializers.revoke_acme_external_account_binding_request_to_yojson request)
+         ~shape_name:"CertificateManager.RevokeAcmeExternalAccountBinding" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : revoke_acme_external_account_binding_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1633,14 +1668,16 @@ module UpdateAcmeDomainValidation = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : update_acme_domain_validation_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : update_acme_domain_validation_request) ->
-        Json_serializers.update_acme_domain_validation_request_to_yojson request)
-      ~shape_name:"CertificateManager.UpdateAcmeDomainValidation" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : update_acme_domain_validation_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : update_acme_domain_validation_request) ->
+           Json_serializers.update_acme_domain_validation_request_to_yojson request)
+         ~shape_name:"CertificateManager.UpdateAcmeDomainValidation" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : update_acme_domain_validation_request) =
     Smaws_Lib.Direct.request context operation request
@@ -1681,14 +1718,16 @@ module UpdateAcmeEndpoint = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 
   let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (request : update_acme_endpoint_request) ->
-        [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
-      ~input_serializer:(fun (request : update_acme_endpoint_request) ->
-        Json_serializers.update_acme_endpoint_request_to_yojson request)
-      ~shape_name:"CertificateManager.UpdateAcmeEndpoint" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (request : update_acme_endpoint_request) ->
+           [ ("ServiceType", Smaws_Lib.Endpoints.String "ACM-ACME") ])
+         ~input_serializer:(fun (request : update_acme_endpoint_request) ->
+           Json_serializers.update_acme_endpoint_request_to_yojson request)
+         ~shape_name:"CertificateManager.UpdateAcmeEndpoint" ~service
+         ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+         ~error_deserializer)
 
   let request context (request : update_acme_endpoint_request) =
     Smaws_Lib.Direct.request context operation request

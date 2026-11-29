@@ -16,6 +16,7 @@ module Endpoints = Endpoints
 module Sign = Sign
 module Credentials = Credentials
 module Sts = Sts
+module Retry = Retry
 module Operation = Operation
 module Runner = Runner
 module Direct = Direct

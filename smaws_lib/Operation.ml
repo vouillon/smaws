@@ -23,6 +23,8 @@ type response = { status : int; headers : Http.headers; body : string }
 type ('input, 'output, 'error) t = {
   service : Service.descriptor;
   signed : bool;  (** [false] for operations that take no credentials (e.g. STS web identity) *)
+  retryable_errors : (string * bool) list;
+      (** The operation's errors marked [@retryable] in the model: error code, throttling *)
   endpoint_params : 'input -> Endpoints.params;
   serialize : 'input -> unsigned_request;
   parse : response -> ('output Response.t, 'error * Response.metadata) result;
@@ -47,6 +49,9 @@ let with_path_and_query uri (request : unsigned_request) =
         Uri.with_path uri (base ^ path)
   in
   match request.query with [] -> uri | query -> Uri.add_query_params uri query
+
+(** [operation] whose errors [errors] (code, throttling) are retried, as the model says *)
+let with_retryable_errors errors operation = { operation with retryable_errors = errors }
 
 (** [operation] sent without credentials (e.g. STS [AssumeRoleWithWebIdentity]) *)
 let unsigned operation = { operation with signed = false }
