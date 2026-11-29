@@ -2,7 +2,9 @@
 
 [smaws-clients] is composed of generated Amazon Web Services (AWS) service SDKs for OCaml from {{: https://smithy.io/2.0/index.html }Smithy} definitions.
 
-The underlying SDKs use {{:https://github.com/ocaml-multicore/eio} EIO} for its concurrency model, taking advantage of the OCaml 5.0 Effects support, that enables a cleaner and simpler concurrency syntax without monadic support (like {{: https://github.com/ocsigen/lwt} lwt}).
+The generated SDKs perform no I/O themselves: they describe operations as data and run through a
+backend package such as [smaws-eio] ({{:https://github.com/ocaml-multicore/eio} Eio}) or
+[smaws-lwt] ({{:https://github.com/ocsigen/lwt} Lwt}).
 
 {1 Status}
 
@@ -331,7 +333,7 @@ when that happens:
 {- don't test for unknown values with [=] or other comparisons
    ([status = Unknown_value "HIBERNATING"]): the compiler can't check those; use a match.}}
 
-{2 Retries and timeouts}
+{2:retries Retries and timeouts}
 
 Failed calls are retried as the AWS SDKs do. Retried failures are:
 {ul
@@ -425,49 +427,182 @@ If an operation returns an error not specified in its definition, it will be wra
 
 {3 HTTP Errors}
 
-All HTTP errors are packaged as {{!type:Smaws_Lib.Protocols.http_error}`HttpError}, which can be processed if you need to implement retries (there is no builtin retry support).
+All HTTP errors are packaged as {{!type:Smaws_Lib.Protocols.http_error}[`HttpError]}. Transient HTTP
+failures and timeouts are retried automatically according to the configured retry policy (see
+{!section-retries}).
 
 {1 SDK Reference}
 
-All service SDKs that are built are listed below.
+All 169 generated service SDKs are exposed under {!module:Smaws_Clients}:
 
-{!modules: 
+{!modules:
 Smaws_Clients.ACM
+Smaws_Clients.ACMPCA
+Smaws_Clients.ApplicationAutoScaling
+Smaws_Clients.ApplicationDiscoveryService
+Smaws_Clients.ApplicationInsights
 Smaws_Clients.AppRunner
+Smaws_Clients.AppStream
+Smaws_Clients.ARCRegionswitch
+Smaws_Clients.Athena
+Smaws_Clients.AutoScaling
+Smaws_Clients.AutoScalingPlans
+Smaws_Clients.B2bi
 Smaws_Clients.BackupGateway
+Smaws_Clients.BCMDashboards
+Smaws_Clients.BCMDataExports
+Smaws_Clients.BCMPricingCalculator
+Smaws_Clients.BCMRecommendedActions
+Smaws_Clients.BedrockDataAutomationRuntime
+Smaws_Clients.Billing
+Smaws_Clients.Budgets
+Smaws_Clients.Cloud9
+Smaws_Clients.CloudControl
+Smaws_Clients.CloudFormation
+Smaws_Clients.CloudHSM
+Smaws_Clients.CloudHSMV2
+Smaws_Clients.CloudSearch
 Smaws_Clients.CloudTrail
+Smaws_Clients.CloudWatch
+Smaws_Clients.CloudWatchEvents
+Smaws_Clients.CloudWatchLogs
+Smaws_Clients.CodeBuild
+Smaws_Clients.CodeCommit
 Smaws_Clients.CodeConnections
+Smaws_Clients.CodeDeploy
+Smaws_Clients.CodePipeline
+Smaws_Clients.CodeStarconnections
 Smaws_Clients.CognitoIdentity
+Smaws_Clients.CognitoIdentityProvider
+Smaws_Clients.Comprehend
+Smaws_Clients.ComprehendMedical
+Smaws_Clients.ComputeOptimizer
+Smaws_Clients.ComputeOptimizerAutomation
 Smaws_Clients.ConfigService
+Smaws_Clients.CostandUsageReportService
+Smaws_Clients.CostExplorer
+Smaws_Clients.CostOptimizationHub
+Smaws_Clients.DataPipeline
+Smaws_Clients.DatabaseMigrationService
+Smaws_Clients.DataSync
 Smaws_Clients.DAX
+Smaws_Clients.DeviceFarm
+Smaws_Clients.DirectConnect
 Smaws_Clients.DirectoryService
+Smaws_Clients.DocDB
 Smaws_Clients.DynamoDB
 Smaws_Clients.DynamoDBStreams
+Smaws_Clients.EC2
+Smaws_Clients.EC2InstanceConnect
+Smaws_Clients.ECR
+Smaws_Clients.ECRPUBLIC
+Smaws_Clients.ECS
+Smaws_Clients.ElasticBeanstalk
+Smaws_Clients.ElasticLoadBalancing
+Smaws_Clients.ElasticLoadBalancingv2
+Smaws_Clients.ElastiCache
+Smaws_Clients.EMR
 Smaws_Clients.EventBridge
+Smaws_Clients.Evs
+Smaws_Clients.Firehose
 Smaws_Clients.FMS
+Smaws_Clients.Forecast
+Smaws_Clients.Forecastquery
+Smaws_Clients.FraudDetector
+Smaws_Clients.FreeTier
+Smaws_Clients.FSx
+Smaws_Clients.GameLift
+Smaws_Clients.GlobalAccelerator
+Smaws_Clients.Glue
+Smaws_Clients.Health
+Smaws_Clients.HealthLake
+Smaws_Clients.IAM
+Smaws_Clients.Identitystore
+Smaws_Clients.Inspector
+Smaws_Clients.Interconnect
+Smaws_Clients.Invoicing
+Smaws_Clients.IoTFleetWise
+Smaws_Clients.IoTSecureTunneling
+Smaws_Clients.IoTThingsGraph
 Smaws_Clients.Kendra
+Smaws_Clients.KendraRanking
 Smaws_Clients.Keyspaces
+Smaws_Clients.KeyspacesStreams
 Smaws_Clients.Kinesis
 Smaws_Clients.KinesisAnalytics
 Smaws_Clients.KinesisAnalyticsV2
 Smaws_Clients.KMS
+Smaws_Clients.LicenseManager
 Smaws_Clients.Lightsail
+Smaws_Clients.LookoutEquipment
+Smaws_Clients.MachineLearning
+Smaws_Clients.MailManager
 Smaws_Clients.MarketplaceAgreement
+Smaws_Clients.MarketplaceCommerceAnalytics
+Smaws_Clients.MarketplaceEntitlementService
+Smaws_Clients.MarketplaceMetering
+Smaws_Clients.MediaStore
+Smaws_Clients.MemoryDB
 Smaws_Clients.MigrationHub
+Smaws_Clients.MigrationHubConfig
+Smaws_Clients.MTurk
+Smaws_Clients.MWAAServerless
+Smaws_Clients.Neptune
+Smaws_Clients.NetworkFirewall
+Smaws_Clients.Odb
 Smaws_Clients.OpenSearchServerless
+Smaws_Clients.Organizations
+Smaws_Clients.PartnerCentralAccount
+Smaws_Clients.PartnerCentralBenefits
+Smaws_Clients.PartnerCentralChannel
+Smaws_Clients.PartnerCentralSelling
+Smaws_Clients.PaymentCryptography
+Smaws_Clients.PCS
+Smaws_Clients.Personalize
 Smaws_Clients.PI
+Smaws_Clients.PinpointSMSVoiceV2
+Smaws_Clients.Pricing
 Smaws_Clients.Proton
+Smaws_Clients.RDS
+Smaws_Clients.Redshift
+Smaws_Clients.RedshiftData
+Smaws_Clients.RedshiftServerless
+Smaws_Clients.Rekognition
 Smaws_Clients.ResourceGroupsTaggingAPI
+Smaws_Clients.Route53Domains
 Smaws_Clients.Route53RecoveryCluster
+Smaws_Clients.Route53Resolver
+Smaws_Clients.SageMaker
+Smaws_Clients.SecretsManager
+Smaws_Clients.ServiceCatalog
+Smaws_Clients.ServiceQuotas
 Smaws_Clients.ServiceDiscovery
+Smaws_Clients.SES
 Smaws_Clients.SFN
 Smaws_Clients.Shield
 Smaws_Clients.Snowball
+Smaws_Clients.SNS
 Smaws_Clients.SQS
 Smaws_Clients.SSM
+Smaws_Clients.SSMContacts
+Smaws_Clients.SSOAdmin
+Smaws_Clients.StorageGateway
+Smaws_Clients.STS
+Smaws_Clients.Support
 Smaws_Clients.SWF
+Smaws_Clients.Textract
+Smaws_Clients.TimestreamInfluxDB
+Smaws_Clients.TimestreamQuery
+Smaws_Clients.TimestreamWrite
 Smaws_Clients.Transcribe
+Smaws_Clients.Transfer
+Smaws_Clients.Translate
+Smaws_Clients.VerifiedPermissions
+Smaws_Clients.VoiceID
 Smaws_Clients.WAF
+Smaws_Clients.WAFRegional
 Smaws_Clients.WAFV2
 Smaws_Clients.WorkMail
+Smaws_Clients.WorkSpaces
+Smaws_Clients.WorkspacesInstances
 }

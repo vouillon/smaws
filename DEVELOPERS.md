@@ -6,29 +6,34 @@ its libraries and SDKs in your own code.
 
 ## Base Libraries
 
-All the SDK bindings use the [eio](https://github.com/ocaml-multicore/eio) library for async, leveraging [httpun](https://github.com/anmonteiro/httpun)
- by [@anmonteiro](https://github.com/anmonteiro/) for HTTP communication via the `smaws_lib`.
+The generated SDKs (`smaws-clients`) and core runtime (`smaws-lib`) perform no I/O themselves.
+Concurrency-specific HTTP backends live in separate packages:
 
-Jane Street [Base](https://opensource.janestreet.com/base/) is used in some of the parsers and code generators, but
-the `smaws_lib` shared library used by SDKs has minimal dependencies on
-external libraries.
+- `smaws-eio` uses [eio](https://github.com/ocaml-multicore/eio) and [httpun](https://github.com/anmonteiro/httpun) with TLS (`eio-ssl`) and connection pooling.
+- `smaws-lwt` uses [lwt](https://github.com/ocsigen/lwt) and `cohttp-lwt-unix`.
+
+Jane Street [Base](https://opensource.janestreet.com/base/) is used in the parsers and code generators, while
+`smaws_lib` uses only the OCaml standard library and minimal external dependencies.
 
 ## Repository layout
 
 ```
 api-models-aws/          # git submodule containing the Smithy definitions for AWS services
-bin/                 # SDK generator binaries
-codegen/             # code generation for the SDKs
-library/             # SDK generator libraries
-model_tests/         # Smithy model generation tests
-sdk_examples/        # SDK usage examples
-sdkgen/              # SDK generator
-sdks/                # service SDKs builders
-smithy_ast/          # AST for Smithy
-smaws_parse/         # parsing utilities, including HTML, JSON, and Smithy (JSON)
-smaws_lib/           # shared SDK library
-smaws_lib/http       # shared SDK library HTTP implementation
-smaws_lib_test/      # unit test for smaws_lib
+bin/                     # SDK generator binaries
+codegen/                 # code generation primitives
+codegen_test/            # codegen unit tests
+endpoint_tests/          # endpoint rule-set tests for all generated SDKs
+model_tests/             # Smithy protocol conformance tests
+sdks/                    # generated service SDK libraries
+sdks_examples/           # SDK usage examples
+sdkgen/                  # SDK generator orchestrator
+smithy_ast/              # AST for Smithy
+smaws_eio/               # Eio HTTP/TLS backend (smaws-eio)
+smaws_lib/               # shared transport-agnostic runtime library (smaws-lib)
+smaws_lib_test/          # runtime library unit tests
+smaws_lwt/               # Lwt backend (smaws-lwt)
+smaws_parse/             # parsing utilities (HTML, JSON, Smithy)
+smoke_tests/             # opt-in live smoke tests generated from smithy.test#smokeTests
 ```
 
 ## How it works
@@ -91,15 +96,10 @@ client-server communications with one of their services over HTTP:
 * AWS restJson 1
 * AWS EC2 query
 
-At this point in time, only support for AWS JSON 1.0 is implemented (which covers
-about 32 services). Given the similarity to AWS JSON 1.1, this is easily extended
-to 138 services (approximately 1/3 of those available).
-
-Most services use AWS restJson (approximately 224), with a handful implemented with
-the other protocols.
-
-Some protocols are only rarely used, such as AWS restXml, but are needed by critical
-services like S3  & CloudFront, and have complex traits used to provide behaviour for some of their APIs. Others like AWS Query are needed by important services like CloudFormation, IAM, Cloudwatch or SNS, but have XML responses which necessitates the inclusion of an XML parser.
+`AwsJson 1.0`, `AwsJson 1.1`, `AwsQuery` and `EC2 Query` are implemented and generate 169 services
+passing the Smithy protocol conformance suites. `restJson 1` (~252 services) and `restXml` (S3,
+CloudFront, Route 53, S3 Control) are next on the [roadmap](ROADMAP.md). See [AGENTS.md](AGENTS.md)
+for build, test and SDK generation commands.
 
 
 
