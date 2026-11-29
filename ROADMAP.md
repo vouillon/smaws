@@ -1,7 +1,8 @@
 # Roadmap: a comprehensive AWS SDK for OCaml
 
 Goal: every AWS service, usable from any OCaml concurrency library, with the runtime features
-production code expects. `TODO.md` predates this roadmap; this file is the current plan.
+production code expects. `TODO.md` predates this roadmap; this file is the current plan, and
+`DECISIONS.md` lists the decisions still to make.
 
 ## Where we are
 
