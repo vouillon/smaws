@@ -13,8 +13,9 @@
     Run: [dune exec sdks_examples/live_smoke_test.exe -- [region] [profile]]
 
     The region defaults to AWS_REGION, then AWS_DEFAULT_REGION, then us-east-1; credentials come
-    from the given profile of ~/.aws (default profile otherwise). AWS_USE_FIPS_ENDPOINT=true or
-    AWS_USE_DUALSTACK_ENDPOINT=true switch the endpoint variants. *)
+    from the default chain (environment, the given profile of ~/.aws or AWS_PROFILE, container
+    endpoint, EC2 instance metadata). AWS_USE_FIPS_ENDPOINT=true or AWS_USE_DUALSTACK_ENDPOINT=true
+    switch the endpoint variants. *)
 
 open Smaws_Lib
 
@@ -32,6 +33,7 @@ let report ~config ~service name result =
     match Service.request_endpoint ~params:[] ~config ~service () with
     | Ok endpoint -> Uri.to_string endpoint.uri
     | Error message -> "<no endpoint: " ^ message ^ ">"
+    | exception Auth.AuthError message -> "<no credentials: " ^ message ^ ">"
   in
   let outcome, ok =
     match result with Ok summary -> ("OK    " ^ summary, true) | Error e -> ("FAILED " ^ e, false)
@@ -57,10 +59,18 @@ let () =
   let config =
     Config.make
       ~resolveRegion:(fun () -> region)
-      ~resolveAuth:(fun () -> Auth.Profile.resolve env ?profile_name ())
+      ~resolveAuth:(fun () -> raise (Auth.AuthError "replaced by the default chain"))
       ()
   in
-  let context = Context.make_with_eio_http ~sw ~config env in
+  let getenv name =
+    match (profile_name, name) with
+    | Some profile, "AWS_PROFILE" -> Some profile
+    | _ -> Sys.getenv_opt name
+  in
+  let context =
+    Context.make_with_eio_http ~sw ~config env |> Direct.use_default_credentials ~getenv
+  in
+  let config = Context.config context in
   Fmt.pr "Region %s, FIPS %b, dual-stack %b@.@." region config.use_fips config.use_dual_stack;
   let results =
     let open Smaws_Clients in

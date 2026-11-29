@@ -1,6 +1,6 @@
-(** The direct-style {!Runner} instance, over a {!Context}: what the generated [request] functions
-    use today. With Eio, direct style is the native one; this module moves to the Eio backend when
-    the packages are split. *)
+(** The direct-style {!Runner} instance, over {!Context}'s HTTP client: what the generated [request]
+    functions use today. With Eio, direct style is the native one; this module moves to the Eio
+    backend when the packages are split. *)
 
 module Identity = struct
   type 'a t = 'a
@@ -9,15 +9,14 @@ module Identity = struct
   let bind x f = f x
 end
 
-type context = Context : 'http Context.t -> context
+type transport = Client : (module Http.Client with type t = 'http) * 'http -> transport
 
-module Context_transport = struct
-  type t = context
+module Http_transport = struct
+  type t = transport
 
-  let send (Context context) (request : Operation.request) =
-    let module Http = (val Context.http_type context) in
+  let send (Client ((module Http), http)) (request : Operation.request) =
     Http.request ~method_:request.method_ ~uri:request.uri ~headers:request.headers
-      ~body:request.body (Context.http context)
+      ~body:request.body http
     |> Result.map (fun (response, body) ->
         Operation.
           {
@@ -27,10 +26,28 @@ module Context_transport = struct
           })
 end
 
-module Run = Runner.Make (Identity) (Context_transport)
+module Run = Runner.Make (Identity) (Http_transport)
+
+let transport context = Client (Context.http_type context, Context.http context)
 
 let call context operation input =
   let config = Context.config context in
-  Run.call (Context context) ~config
-    ~credentials:(fun () -> config.resolveAuth ())
+  Run.call (transport context) ~config
+    ~credentials:(fun () ->
+      try Ok (config.resolveAuth ()) with Auth.AuthError message -> Error message)
     ~now:Unix.time operation input
+
+(** The default credential chain (environment, shared files, container endpoint, EC2 instance
+    metadata), cached and renewed before expiry, in the shape of {!Config.t.resolveAuth}: it raises
+    {!Auth.AuthError} when no source yields credentials. *)
+let default_credentials ?getenv context : unit -> Auth.t =
+  let provider = Run.default ?getenv ~now:Unix.time (transport context) in
+  fun () ->
+    match provider () with
+    | Ok credentials -> credentials
+    | Error message -> raise (Auth.AuthError message)
+
+(** [context] with its configuration's credentials taken from {!default_credentials}. *)
+let use_default_credentials ?getenv context =
+  let config = Context.config context in
+  Context.with_config context { config with resolveAuth = default_credentials ?getenv context }

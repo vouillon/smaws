@@ -15,13 +15,14 @@ let reply status body : Operation.response =
   { status; headers = [ ("x-amzn-requestid", "req-1") ]; body }
 
 let next_response = ref (reply 200 {|{"greeting":"hi"}|})
+let respond : (Operation.request -> Operation.response) ref = ref (fun _ -> !next_response)
 
 module Recording_transport = struct
   type t = unit
 
   let send () request () =
     sent := request :: !sent;
-    Ok !next_response
+    Ok (!respond request)
 end
 
 module Deferred = Runner.Make (Thunk) (Recording_transport)
@@ -57,7 +58,7 @@ let call input =
   Deferred.call () ~config
     ~credentials:(fun () () ->
       incr credentials_resolved;
-      config.resolveAuth ())
+      Ok (config.resolveAuth ()))
     ~now:(fun () -> 1440938160.)
     operation input
 
@@ -90,6 +91,31 @@ let errors_go_through_parse () =
       Alcotest.(check (option string)) "error code" (Some "SomeError") metadata.error_code
   | _ -> Alcotest.fail "expected the error deserializer's result"
 
+let instance_metadata_deferred () =
+  sent := [];
+  (respond :=
+     fun request ->
+       match Uri.path request.uri with
+       | "/latest/api/token" -> reply 200 "token"
+       | "/latest/meta-data/iam/security-credentials/" -> reply 200 "role"
+       | _ ->
+           reply 200
+             {|{"AccessKeyId":"ASIA","SecretAccessKey":"s","Token":"t","Expiration":"2030-01-01T00:00:00Z"}|});
+  let computation = Deferred.instance_metadata ~getenv:(fun _ -> None) () () in
+  Alcotest.(check int) "nothing sent before forcing" 0 (List.length !sent);
+  (match computation () with
+  | Ok credentials -> Alcotest.(check string) "credentials" "ASIA" credentials.access_key_id
+  | Error message -> Alcotest.fail message);
+  Alcotest.(check (list string))
+    "requests in order"
+    [
+      "/latest/api/token";
+      "/latest/meta-data/iam/security-credentials/";
+      "/latest/meta-data/iam/security-credentials/role";
+    ]
+    (List.rev_map (fun (r : Operation.request) -> Uri.path r.uri) !sent);
+  respond := fun _ -> !next_response
+
 let () =
   Alcotest.run "Runner"
     [
@@ -97,5 +123,6 @@ let () =
         [
           Alcotest.test_case "deferred until forced" `Quick deferred_until_forced;
           Alcotest.test_case "errors go through parse" `Quick errors_go_through_parse;
+          Alcotest.test_case "instance metadata, deferred" `Quick instance_metadata_deferred;
         ] );
     ]

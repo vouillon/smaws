@@ -10,6 +10,7 @@ let config : Smaws_Lib.Config.t =
           secret_access_key = "world";
           session_token = None;
           account_id = None;
+          expiration = None;
         });
     resolveRegion = (fun () -> "us-east-1");
     endpoint = None;

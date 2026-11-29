@@ -22,7 +22,7 @@ Pipeline: Smithy JSON → parse → typed AST → code generation → OCaml sour
 | `codegen/` | Low-level code generation primitives | `Types.ml`, `Builders.ml`, `Modules.ml`, `Shape_resolver.ml`, `Namespace_resolver.ml`, `SafeNames.ml`, `Endpoint_resolver.ml` (rule set → resolver), `Endpoint_params.ml` (operation context params) |
 | `sdkgen/` | Orchestrates generation for one service | `sdkgen.ml` (context type `t`, entry points), `gen_types.ml`, `gen_operations.ml`, `gen_builders.ml`, `gen_serialisers.ml`, `gen_deserialisers.ml`, `gen_module.ml` |
 | `bin/` | Generator executable | `AwsGenerator.ml` → `AwsGenerator.exe` |
-| `smaws_lib/` | Runtime support library used by all SDKs | `Protocols.ml`, `Sign.ml`, `Auth.ml`, `Config.ml`, `CoreTypes.ml`, `Service.ml` (endpoint selection), `Endpoints.ml` (rule functions), `partitions.json` (vendored) |
+| `smaws_lib/` | Runtime support library used by all SDKs | `Protocols.ml`, `Sign.ml`, `Auth.ml`, `Config.ml`, `CoreTypes.ml`, `Service.ml` (endpoint selection), `Endpoints.ml` (rule functions), `partitions.json` (vendored), `Operation.ml` (operations as pure serialise/prepare/parse), `Runner.ml` (runner over an I/O signature; credential providers), `Direct.ml` (direct-style instance), `Credentials.ml` (environment and shared-file sources) |
 | `smaws_lib/http/` | HTTP client stack (eio + httpun) | `http.ml`, `http_eio_client.ml`, `connection_pool.ml` |
 | `smaws_lib/protocols_impl/` | Protocol wire implementations | `AwsJson.ml`, `AwsQuery.ml` |
 | `sdks/` | Generated SDK libraries (one dir per service) | `Smaws_Clients.ml` (aggregates all), `<svc>/types.ml`, `operations.ml`, `builders.ml`, `serializers.ml`, `deserializers.ml` |

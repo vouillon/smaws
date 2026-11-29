@@ -11,7 +11,7 @@ let resolve () =
       Option.bind (Sys.getenv_opt "AWS_ACCOUNT_ID") (fun id ->
           match String.trim id with "" -> None | id -> Some id)
     in
-    { access_key_id; secret_access_key; session_token; account_id }
+    { access_key_id; secret_access_key; session_token; account_id; expiration = None }
   with Not_found ->
     raise
       (AuthError "Could not resolve AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY from environment")

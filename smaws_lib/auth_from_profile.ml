@@ -90,6 +90,7 @@ let resolve env ?profile_name () =
       secret_access_key = aws_secret_access_key;
       session_token = aws_session_token;
       account_id = aws_account_id;
+      expiration = None;
     }
   with Not_found ->
     raise (AuthError "Unable to find $HOME in environment for loading AWS profile")

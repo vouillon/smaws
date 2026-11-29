@@ -14,7 +14,7 @@ let config ?session_token () =
   Config.make
     ~resolveRegion:(fun () -> "us-east-1")
     ~resolveAuth:(fun () : Auth.t ->
-      { access_key_id; secret_access_key; session_token; account_id = None })
+      { access_key_id; secret_access_key; session_token; account_id = None; expiration = None })
     ()
 
 let service =

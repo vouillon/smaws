@@ -6,4 +6,5 @@ let resolve () =
     secret_access_key = "DUMMY";
     session_token = Some "DUMMY";
     account_id = None;
+    expiration = None;
   }

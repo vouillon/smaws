@@ -55,10 +55,14 @@ What the generated SDKs already have:
 
 - **Retries and timeouts:** standard and adaptive retry modes, throttling and transient error
   classification. These live in the transport-agnostic runner.
-- **Credentials: every standard source, with renewal.** Today smaws reads only static keys
-  (`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_SESSION_TOKEN`, or a profile's
-  `aws_access_key_id` in `~/.aws/credentials`). It has no expiry and no refresh: temporary
-  credentials stop working when they expire. Target, as the other AWS SDKs do:
+- **Credentials: every standard source, with renewal.**
+  - *Done:* a default chain (environment, shared-file static keys, container endpoint, EC2
+    IMDSv2) over the transport-agnostic runner, with expiry-based caching and renewal
+    (`Runner.Make`, `Credentials`, `Direct.use_default_credentials`).
+  - *Remaining:* `~/.aws/config` profiles that delegate (assume-role, `credential_process`, SSO),
+    web identity, deduplicating concurrent refreshes per backend, and IMDSv1 fallback.
+
+  Target, as the other AWS SDKs do:
   - **Default provider chain**, in the standard order:
     1. environment;
     2. web identity;

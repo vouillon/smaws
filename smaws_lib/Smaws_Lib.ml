@@ -14,6 +14,7 @@ module Protocols = Protocols
 module Service = Service
 module Endpoints = Endpoints
 module Sign = Sign
+module Credentials = Credentials
 module Operation = Operation
 module Runner = Runner
 module Direct = Direct

@@ -21,3 +21,4 @@ let make_with_eio_http ?(config = Config.defaultConfig ()) ~sw env =
 let config t = t.config
 let http t = t.http
 let http_type t = t.http_type
+let with_config t config = { t with config }

@@ -104,6 +104,11 @@
  (libraries Smaws_Lib alcotest uri))
 
 (test
+ (name credentials_test)
+ (modules credentials_test)
+ (libraries Smaws_Lib alcotest uri))
+
+(test
  (name eio_plain_http_test)
  (modules eio_plain_http_test)
  (libraries Smaws_Lib alcotest eio_main cstruct uri))

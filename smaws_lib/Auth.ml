@@ -19,5 +19,5 @@ let rec resolverChain ~resolvers =
 
 module Dummy = Auth_from_dummy
 
-let make ?session_token ?account_id ~access_key_id ~secret_access_key () =
-  { access_key_id; secret_access_key; session_token; account_id }
+let make ?session_token ?account_id ?expiration ~access_key_id ~secret_access_key () =
+  { access_key_id; secret_access_key; session_token; account_id; expiration }

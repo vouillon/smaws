@@ -14,6 +14,7 @@ let config ?endpoint ?(use_fips = false) ?(use_dual_stack = false) region =
         secret_access_key = "secret";
         session_token = None;
         account_id = None;
+        expiration = None;
       })
     ()
 

@@ -1,7 +1,16 @@
 # Transport-agnostic runtime
 
-Status: design, not yet implemented. Step 1 below is a spike that validates it without changing
-generated code.
+Status: in progress.
+
+- **Step 1 (done):** awsJson and awsQuery requests run through `Operation` / `Runner.Make`, and
+  `Direct` is the direct-style instance.
+- **Steps 2–3, partly done:**
+  - the runner receives credentials from a provider and the clock as a function;
+  - credential providers (default chain, container, IMDS, caching) are written over the runner;
+  - shared files are read with the stdlib.
+
+  Still to do: the RNG injection for `Uuid`, and removing the Eio-based `Auth.Profile` from the
+  core.
 
 ## Goal
 
@@ -158,6 +167,19 @@ once, with a non-identity test monad, to show it doesn't secretly rely on direct
    only.
 6. **Lwt backend** (then Async), with the live smoke test ported to it.
 7. **Runtime features:** retries and timeouts, then paginators and waiters, in the runner.
+
+## Known remaining coupling
+
+- **`Config.t.resolveAuth : unit -> Auth.t` is synchronous.** The runner itself takes a
+  provider in its I/O monad, and only `Direct` adapts `resolveAuth` to it. A Lwt or Async backend
+  must ignore that field and pass its own provider (e.g. `Run.default`). Before the backends
+  ship, credentials should move out of `Config.t` into the runner call or the backend's context,
+  with `resolveAuth` kept only as a direct-style convenience.
+- **Concurrent refreshes:** `Runner.cached` may refresh twice if two calls race on an expiring
+  credential. Deduplication needs a backend primitive (a shared promise or a mutex).
+- **Connection lifetime:** with the Eio client, a program whose switch still holds pooled
+  keep-alive connections doesn't return from `Eio.Switch.run` (observed in a one-off HTTPS check;
+  likely predates this work).
 
 ## Open questions (for the maintainer)
 

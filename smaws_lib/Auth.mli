@@ -11,6 +11,7 @@ module Dummy = Auth_from_dummy
 val make :
   ?session_token:string ->
   ?account_id:string ->
+  ?expiration:float ->
   access_key_id:string ->
   secret_access_key:string ->
   unit ->

@@ -5,6 +5,9 @@ type t = {
   account_id : string option;
       (** The account the credentials belong to, when the credential source knows it; bound to the
           [AWS::Auth::AccountId] endpoint built-in *)
+  expiration : float option;
+      (** When temporary credentials expire, in seconds since the epoch; [None] for credentials that
+          don't expire *)
 }
 (** Authorization credentials
 

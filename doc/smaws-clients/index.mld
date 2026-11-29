@@ -43,7 +43,7 @@ Calling a service operation consists of:
 {2 Limitations}
 
 - {b Service Documentation}: the AWS documentation of services, operations and types is included, with cross-references between them
-- {b Authentication}: only environment variables or the [~/.aws/credentials] file (non-SSO). It does not support authentication methods suitable for use on EC2/ECS/Lambda such as EC2/ECS Metadata Secret retrieval. SSO authentication retrieval is not currently supported.
+- {b Authentication}: environment variables (including on AWS Lambda), static keys in the shared files, the container credentials endpoint (ECS, Fargate, EKS Pod Identity) and EC2 instance metadata, with renewal. Assume-role, web identity, [credential_process] and SSO are not supported yet.
 - {b Middleware}: no middleware support (e.g. to link in tracers, loggers)
 - {b Helpers}: additional SDK helpers, such as DynamoDB DocumentClient, are not available
 - {b Retry and Timeout Handling}: there is no retry mechanism or timeouts implemented
@@ -72,29 +72,46 @@ In the above example:
 
 {3 Authorization}
 
-In the configuration object, an {i authorization resolver} (from the [~resolveAuth] parameter) determines how your AWS credentials are retrieved and used.
+In the configuration object, an {i authorization resolver} (the [~resolveAuth] parameter) supplies
+the AWS credentials used to sign requests. It is called for every request, so it should cache.
 
-{4 From the environment}
+{4 The default credential chain (recommended)}
 
-[Auth.fromEnvironment ()] looks for your credentials in the environment variables [AWS_ACCESS_KEY_ID] [AWS_SECRET_ACCESS_KEY] and (if specified) [AWS_SESSION_TOKEN].
+{[
+let context =
+  Context.make_with_eio_http ~sw ~config env |> Direct.use_default_credentials
+]}
 
-This can be useful for ephemeral cases where you have retrieved a set of credentials (e.g. from a role assumption), but defining and exporting AWS credentials in your environment over long periods (such as in shell scripts) is bad practice and more likely to lead to credential leakage.
+{!Smaws_Lib.Direct.use_default_credentials} replaces the context's resolver with the standard
+chain the AWS SDKs use, trying in order:
 
-{4 From your profile}
++ {b environment variables}: [AWS_ACCESS_KEY_ID], [AWS_SECRET_ACCESS_KEY], optional
+  [AWS_SESSION_TOKEN] and [AWS_ACCOUNT_ID]. This is how {b AWS Lambda} provides the function's
+  credentials;
++ {b shared files}: the [AWS_PROFILE] profile (default [default]) in [~/.aws/credentials] or
+  [~/.aws/config] ([AWS_SHARED_CREDENTIALS_FILE] / [AWS_CONFIG_FILE] override the paths), with
+  static [aws_access_key_id] / [aws_secret_access_key];
++ {b the container credentials endpoint}: ECS and Fargate task roles, EKS Pod Identity, Lambda
+  SnapStart ([AWS_CONTAINER_CREDENTIALS_RELATIVE_URI], or [..._FULL_URI] with
+  [AWS_CONTAINER_AUTHORIZATION_TOKEN] / [..._TOKEN_FILE]);
++ {b EC2 instance metadata} (IMDSv2) for the instance's role; [AWS_EC2_METADATA_DISABLED=true]
+  turns it off.
 
-[Auth.fromProfile ()] takes the name of your current profile (specified by the [AWS_PROFILE] environment variable) and loads your credentials from [$HOME/.aws/config] and/or [$HOME/.aws/credentials]. If a profile name is not specified in [AWS_PROFILE], the profile with name [default] is used.
+Temporary credentials are cached and renewed five minutes before they expire. If a source is
+briefly unavailable, the current credentials keep being used until they actually expire.
 
-{i NOTE: this method only supports profiles stored with [aws_access_key_id]/[aws_secret_access_key] at the moment.}
+{4 Individual sources}
 
-{i This is suitable for local validation, but storing long-lived IAM access keys with broad permissions this way is considered to be poor security practice. We recommend provisioning IAM access keys with narrow permissions and a short expiry time for testing and validation. In the future, we'll support AWS SSO cached credentials for secure access retrieval.}
+[Auth.Environment.resolve] and [Auth.Profile.resolve env ()] read a single source, and
+[Credentials.environment] / [Credentials.shared_files] do the same without raising. Any
+[unit -> Auth.t] function can be used as the resolver.
 
-{4 From EC2 or ECS metadata}
+{4 Not supported yet}
 
-Not currently supported.
-
-{4 From SSO}
-
-Not currently supported.
+Profiles that delegate to another mechanism ([role_arn] assume-role, [credential_process], SSO),
+web identity ([AWS_WEB_IDENTITY_TOKEN_FILE], used by EKS IRSA), and settings in [~/.aws/config]
+other than credentials. Such profiles are reported as not supported rather than silently
+ignored. See [ROADMAP.md].
 
 {2 Context Initialisation}
 
