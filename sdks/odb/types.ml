@@ -1,4 +1,7 @@
-type nonrec character_set_type = NATIONAL [@ocaml.doc ""] | DATABASE [@ocaml.doc ""]
+type nonrec character_set_type =
+  | NATIONAL [@ocaml.doc ""]
+  | DATABASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_resource_status =
@@ -6,6 +9,7 @@ type nonrec managed_resource_status =
   | DISABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec zero_etl_access = {
@@ -17,15 +21,23 @@ type nonrec zero_etl_access = {
 
 type nonrec weeks_of_month = Smaws_Lib.Smithy_api.Types.integer list [@@ocaml.doc ""]
 
-type nonrec wallet_type = INSTANCE [@ocaml.doc ""] | REGIONAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec wallet_type =
+  | INSTANCE [@ocaml.doc ""]
+  | REGIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec vpc_endpoint_type = SERVICENETWORK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpc_endpoint_type =
+  | SERVICENETWORK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec validation_exception_reason =
   | OTHER [@ocaml.doc ""]
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -56,6 +68,7 @@ type nonrec resource_status =
   | PROVISIONING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_odb_peering_connection_output = {
@@ -160,7 +173,11 @@ type nonrec update_odb_network_output = {
 
 type nonrec string_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
 
-type nonrec access = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec policy_document = string [@@ocaml.doc ""]
 
@@ -226,6 +243,7 @@ type nonrec day_of_week_name =
   | WEDNESDAY [@ocaml.doc ""]
   | TUESDAY [@ocaml.doc ""]
   | MONDAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec day_of_week = {
@@ -250,6 +268,7 @@ type nonrec month_name =
   | MARCH [@ocaml.doc ""]
   | FEBRUARY [@ocaml.doc ""]
   | JANUARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec month = { name : month_name option [@ocaml.doc "The name of the month."] }
@@ -257,10 +276,16 @@ type nonrec month = { name : month_name option [@ocaml.doc "The name of the mont
 
 type nonrec months = month list [@@ocaml.doc ""]
 
-type nonrec patching_mode_type = NONROLLING [@ocaml.doc ""] | ROLLING [@ocaml.doc ""]
+type nonrec patching_mode_type =
+  | NONROLLING [@ocaml.doc ""]
+  | ROLLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec preference_type = CUSTOM_PREFERENCE [@ocaml.doc ""] | NO_PREFERENCE [@ocaml.doc ""]
+type nonrec preference_type =
+  | CUSTOM_PREFERENCE [@ocaml.doc ""]
+  | NO_PREFERENCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec maintenance_window = {
@@ -318,6 +343,7 @@ type nonrec autonomous_database_resource_status =
   | PROVISIONING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_autonomous_database_output = {
@@ -340,6 +366,7 @@ type nonrec db_workload =
   | APEX [@ocaml.doc ""]
   | AJD [@ocaml.doc ""]
   | OLTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec database_tool = {
@@ -361,14 +388,19 @@ type nonrec database_tool_list = database_tool list [@@ocaml.doc ""]
 type nonrec database_edition =
   | ENTERPRISE_EDITION [@ocaml.doc ""]
   | STANDARD_EDITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_model =
   | LICENSE_INCLUDED [@ocaml.doc ""]
   | BRING_YOUR_OWN_LICENSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec autonomous_maintenance_schedule_type = REGULAR [@ocaml.doc ""] | EARLY [@ocaml.doc ""]
+type nonrec autonomous_maintenance_schedule_type =
+  | REGULAR [@ocaml.doc ""]
+  | EARLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customer_contact = {
@@ -398,6 +430,7 @@ type nonrec repeat_cadence =
   | MONTHLY [@ocaml.doc ""]
   | WEEKLY [@ocaml.doc ""]
   | ONE_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_term_backup_schedule = {
@@ -412,12 +445,23 @@ type nonrec long_term_backup_schedule = {
 }
 [@@ocaml.doc "The long-term backup schedule for an Autonomous Database."]
 
-type nonrec open_mode = READ_WRITE [@ocaml.doc ""] | READ_ONLY [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec permission_level = UNRESTRICTED [@ocaml.doc ""] | RESTRICTED [@ocaml.doc ""]
+type nonrec open_mode =
+  | READ_WRITE [@ocaml.doc ""]
+  | READ_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec refreshable_mode = MANUAL [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec permission_level =
+  | UNRESTRICTED [@ocaml.doc ""]
+  | RESTRICTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec refreshable_mode =
+  | MANUAL [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_pool_summary = {
   available_compute_capacity : Smaws_Lib.Smithy_api.Types.integer option;
@@ -439,11 +483,13 @@ type nonrec standby_allowlisted_ips_source =
   | NOT_APPLICABLE [@ocaml.doc ""]
   | SEPARATE [@ocaml.doc ""]
   | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_key_provider_input =
   | AWS_KMS [@ocaml.doc ""]
   | ORACLE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec role_arn = string [@@ocaml.doc ""]
@@ -452,6 +498,7 @@ type nonrec external_id_type =
   | TENANT_OCID [@ocaml.doc ""]
   | COMPARTMENT_OCID [@ocaml.doc ""]
   | DATABASE_OCID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_key_id_or_arn = string [@@ocaml.doc ""]
@@ -475,6 +522,8 @@ type nonrec encryption_key_configuration_input =
       [@ocaml.doc
         "The configuration of the Amazon Web Services Key Management Service (KMS) encryption key \
          to use."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The configuration of the encryption key to use for an Autonomous Database. This is a union, so \
    only one of the following members can be specified."]
@@ -706,7 +755,10 @@ type nonrec switchover_autonomous_database_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec supported_aws_integration = KmsTde [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec supported_aws_integration =
+  | KmsTde [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec subscription_error = {
   error_message : Smaws_Lib.Smithy_api.Types.string_ option;
@@ -745,6 +797,7 @@ type nonrec db_node_resource_status =
   | PROVISIONING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_db_node_output = {
@@ -831,9 +884,14 @@ type nonrec source_type =
   | BACKUP_FROM_ID [@ocaml.doc ""]
   | DATABASE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec clone_type = PARTIAL [@ocaml.doc ""] | METADATA [@ocaml.doc ""] | FULL [@ocaml.doc ""]
+type nonrec clone_type =
+  | PARTIAL [@ocaml.doc ""]
+  | METADATA [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec database_clone_configuration = {
@@ -883,7 +941,10 @@ type nonrec cross_region_data_guard_configuration = {
 [@@ocaml.doc
   "The configuration for creating an Autonomous Database as a cross-Region Oracle Data Guard peer."]
 
-type nonrec disaster_recovery_type = BACKUP_BASED [@ocaml.doc ""] | ADG [@ocaml.doc ""]
+type nonrec disaster_recovery_type =
+  | BACKUP_BASED [@ocaml.doc ""]
+  | ADG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cross_region_disaster_recovery_configuration = {
@@ -945,6 +1006,8 @@ type nonrec source_configuration =
   | DatabaseClone of database_clone_configuration
       [@ocaml.doc
         "The configuration for creating the Autonomous Database as a clone of an existing database."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The configuration details for the source used to create an Autonomous Database. This is a \
    union, so only one of the following members can be specified."]
@@ -974,6 +1037,7 @@ type nonrec shape_type =
   | INTEL_FLEX_X9 [@ocaml.doc ""]
   | INTEL [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_network_endpoint = {
@@ -1021,7 +1085,10 @@ type nonrec response_tag_map = (tag_key * tag_value) list [@@ocaml.doc ""]
 
 type nonrec resource_id_list = resource_id list [@@ocaml.doc ""]
 
-type nonrec refreshable_status = NOT_REFRESHING [@ocaml.doc ""] | REFRESHING [@ocaml.doc ""]
+type nonrec refreshable_status =
+  | NOT_REFRESHING [@ocaml.doc ""]
+  | REFRESHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reboot_db_node_output = {
@@ -1077,6 +1144,7 @@ type nonrec operations_insights_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec okv_encryption_key_configuration = {
@@ -1425,7 +1493,11 @@ type nonrec list_gi_versions_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec compute_model = OCPU [@ocaml.doc ""] | ECPU [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compute_model =
+  | OCPU [@ocaml.doc ""]
+  | ECPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec db_system_shape_summary = {
   are_server_types_supported : Smaws_Lib.Smithy_api.Types.boolean_ option;
@@ -1635,6 +1707,7 @@ type nonrec oci_onboarding_status =
   | PENDING_CUSTOMER_ACTION [@ocaml.doc ""]
   | PENDING_LINK_GENERATION [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec oci_identity_domain = {
@@ -1656,7 +1729,10 @@ type nonrec oci_identity_domain = {
 [@@ocaml.doc
   "Information about an Oracle Cloud Infrastructure (OCI) identity domain configuration."]
 
-type nonrec oci_aws_integration = KmsTde [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec oci_aws_integration =
+  | KmsTde [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec oci_iam_role = {
   aws_integration : oci_aws_integration option;
@@ -1768,9 +1844,13 @@ type nonrec objective =
   | BASIC [@ocaml.doc ""]
   | BALANCED [@ocaml.doc ""]
   | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec net_services_architecture = SHARED [@ocaml.doc ""] | DEDICATED [@ocaml.doc ""]
+type nonrec net_services_architecture =
+  | SHARED [@ocaml.doc ""]
+  | DEDICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_odb_peering_connections_output = {
@@ -1825,6 +1905,7 @@ type nonrec db_server_patching_status =
   | MAINTENANCE_IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_server_patching_details = {
@@ -1925,7 +2006,10 @@ type nonrec list_db_servers_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec db_node_maintenance_type = VMDB_REBOOT_MIGRATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec db_node_maintenance_type =
+  | VMDB_REBOOT_MIGRATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec db_node_summary = {
   vnic_id : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "The OCID of the VNIC."]
@@ -2018,7 +2102,11 @@ type nonrec data_collection_options = {
 }
 [@@ocaml.doc "Information about the data collection options enabled for a VM cluster."]
 
-type nonrec disk_redundancy = NORMAL [@ocaml.doc ""] | HIGH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec disk_redundancy =
+  | NORMAL [@ocaml.doc ""]
+  | HIGH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec db_iorm_config = {
   share : Smaws_Lib.Smithy_api.Types.integer option;
@@ -2040,6 +2128,7 @@ type nonrec iorm_lifecycle_state =
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | BOOTSTRAPPING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exadata_iorm_config = {
@@ -2062,6 +2151,7 @@ type nonrec iam_role_status =
   | FAILED [@ocaml.doc ""]
   | DISASSOCIATING [@ocaml.doc ""]
   | ASSOCIATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_role = {
@@ -2582,7 +2672,11 @@ type nonrec list_autonomous_virtual_machines_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec database_type = CLONE [@ocaml.doc ""] | REGULAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec database_type =
+  | CLONE [@ocaml.doc ""]
+  | REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec database_connection_string_map =
   (Smaws_Lib.Smithy_api.Types.string_ * Smaws_Lib.Smithy_api.Types.string_) list
@@ -2674,6 +2768,7 @@ type nonrec data_safe_status =
   | DEREGISTERING [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
   | REGISTERING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec database_management_status =
@@ -2683,6 +2778,7 @@ type nonrec database_management_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec autonomous_database_connection_urls = {
@@ -2717,6 +2813,7 @@ type nonrec data_guard_role =
   | DISABLED_STANDBY [@ocaml.doc ""]
   | STANDBY [@ocaml.doc ""]
   | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec disaster_recovery_configuration = {
@@ -2737,6 +2834,7 @@ type nonrec encryption_key_provider =
   | OKV [@ocaml.doc ""]
   | AWS_KMS [@ocaml.doc ""]
   | ORACLE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_encryption_key_configuration = {
@@ -2762,6 +2860,8 @@ type nonrec encryption_key_configuration =
   | AwsEncryptionKey of aws_encryption_key_configuration
       [@ocaml.doc
         "The configuration of the Amazon Web Services Key Management Service (KMS) encryption key."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The configuration of the encryption key used for an Autonomous Database. This is a union, so \
    only one of the following members can be specified."]
@@ -3145,6 +3245,7 @@ type nonrec autonomous_database_backup_status =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec autonomous_database_backup_type =
@@ -3154,6 +3255,7 @@ type nonrec autonomous_database_backup_type =
   | LONGTERM [@ocaml.doc ""]
   | FULL [@ocaml.doc ""]
   | INCREMENTAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec autonomous_database_backup_summary = {
@@ -3837,7 +3939,10 @@ type nonrec get_cloud_autonomous_vm_cluster_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec autonomous_database_wallet_status = UPDATING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec autonomous_database_wallet_status =
+  | UPDATING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec autonomous_database_wallet_details = {

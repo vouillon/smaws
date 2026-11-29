@@ -37,10 +37,15 @@ let test_string_map_to_yojson tree =
 let test_string_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
-let test_int_enum_to_yojson (x : test_int_enum) = match x with TWO -> `Int 2 | ONE -> `Int 1
+let test_int_enum_to_yojson (x : test_int_enum) =
+  match x with TWO -> `Int 2 | ONE -> `Int 1 | Unknown_value v -> `Int v
 
 let test_enum_to_yojson (x : test_enum) =
-  match x with BAZ -> `String "BAZ" | BAR -> `String "BAR" | FOO -> `String "FOO"
+  match x with
+  | BAZ -> `String "BAZ"
+  | BAR -> `String "BAR"
+  | FOO -> `String "FOO"
+  | Unknown_value v -> `String v
 
 let simple_scalar_properties_output_to_yojson (x : simple_scalar_properties_output) =
   assoc_to_yojson
@@ -68,10 +73,14 @@ let required_string_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
 let required_int_enum_to_yojson (x : required_int_enum) =
-  match x with TWO -> `Int 2 | ONE -> `Int 1
+  match x with TWO -> `Int 2 | ONE -> `Int 1 | Unknown_value v -> `Int v
 
 let required_enum_to_yojson (x : required_enum) =
-  match x with BAZ -> `String "BAZ" | BAR -> `String "BAR" | FOO -> `String "FOO"
+  match x with
+  | BAZ -> `String "BAZ"
+  | BAR -> `String "BAR"
+  | FOO -> `String "FOO"
+  | Unknown_value v -> `String v
 
 let put_with_content_encoding_input_to_yojson (x : put_with_content_encoding_input) =
   assoc_to_yojson
@@ -327,6 +336,7 @@ let my_union_to_yojson (x : my_union) =
   | StringValue arg ->
       assoc_to_yojson
         [ ("stringValue", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "my_union: Unknown_value has no value to serialise"
 
 let json_unions_output_to_yojson (x : json_unions_output) =
   assoc_to_yojson [ ("contents", option_to_yojson my_union_to_yojson x.contents) ]

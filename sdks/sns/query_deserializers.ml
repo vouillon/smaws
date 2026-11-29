@@ -663,7 +663,7 @@ let set_endpoint_attributes_input_of_xml i =
 
 let sms_sandbox_phone_number_verification_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Verified" -> Verified | "Pending" -> Pending | _ -> failwith "unknown enum value"
+  (match s with "Verified" -> Verified | "Pending" -> Pending | _ -> Unknown_value s
     : sms_sandbox_phone_number_verification_status)
 
 let sms_sandbox_phone_number_of_xml i =
@@ -695,7 +695,7 @@ let route_type_of_xml i =
    | "Premium" -> Premium
    | "Promotional" -> Promotional
    | "Transactional" -> Transactional
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : route_type)
 
 let remove_permission_input_of_xml i =
@@ -1252,11 +1252,7 @@ let iso2_country_code_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let number_capability_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "VOICE" -> VOICE
-   | "MMS" -> MMS
-   | "SMS" -> SMS
-   | _ -> failwith "unknown enum value"
+  (match s with "VOICE" -> VOICE | "MMS" -> MMS | "SMS" -> SMS | _ -> Unknown_value s
     : number_capability)
 
 let number_capability_list_of_xml i =
@@ -1724,7 +1720,7 @@ let language_code_string_of_xml i =
    | "es-419" -> Es_419
    | "en-GB" -> En_GB
    | "en-US" -> En_US
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : language_code_string)
 
 let invalid_state_exception_of_xml i =

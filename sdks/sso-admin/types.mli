@@ -2,6 +2,7 @@ type nonrec validation_exception_reason =
   | KMS_DISABLED_EXCEPTION [@ocaml.doc ""]
   | KMS_INVALID_STATE_EXCEPTION [@ocaml.doc ""]
   | KMS_INVALID_KEY_USAGE_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_message = string [@@ocaml.doc ""]
@@ -16,6 +17,7 @@ type nonrec validation_exception = {
 type nonrec user_background_session_application_status =
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_trusted_token_issuer_response = unit [@@ocaml.doc ""]
@@ -28,7 +30,10 @@ type nonrec claim_attribute_path = string [@@ocaml.doc ""]
 
 type nonrec jmes_path = string [@@ocaml.doc ""]
 
-type nonrec jwks_retrieval_option = OPEN_ID_DISCOVERY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec jwks_retrieval_option =
+  | OPEN_ID_DISCOVERY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec oidc_jwt_update_configuration = {
   jwks_retrieval_option : jwks_retrieval_option option;
@@ -57,6 +62,8 @@ type nonrec trusted_token_issuer_update_configuration =
       [@ocaml.doc
         "A structure that describes an updated configuration for a trusted token issuer that uses \
          OpenID Connect (OIDC) with JSON web tokens (JWT)."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that contains details to be updated for a trusted token issuer configuration. The \
    structure and settings that you can include depend on the type of the trusted token issuer \
@@ -79,7 +86,9 @@ type nonrec update_trusted_token_issuer_request = {
 
 type nonrec throttling_exception_message = string [@@ocaml.doc ""]
 
-type nonrec throttling_exception_reason = KMS_THROTTLING_EXCEPTION [@ocaml.doc ""]
+type nonrec throttling_exception_reason =
+  | KMS_THROTTLING_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec throttling_exception = {
@@ -92,7 +101,9 @@ type nonrec throttling_exception = {
 
 type nonrec resource_not_found_message = string [@@ocaml.doc ""]
 
-type nonrec resource_not_found_exception_reason = KMS_NOT_FOUND_EXCEPTION [@ocaml.doc ""]
+type nonrec resource_not_found_exception_reason =
+  | KMS_NOT_FOUND_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -121,7 +132,9 @@ type nonrec conflict_exception = { message : conflict_exception_message option [
 
 type nonrec access_denied_exception_message = string [@@ocaml.doc ""]
 
-type nonrec access_denied_exception_reason = KMS_ACCESS_DENIED_EXCEPTION [@ocaml.doc ""]
+type nonrec access_denied_exception_reason =
+  | KMS_ACCESS_DENIED_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -171,6 +184,7 @@ type nonrec name_type = string [@@ocaml.doc ""]
 type nonrec kms_key_type =
   | CUSTOMER_MANAGED_KEY [@ocaml.doc ""]
   | AWS_OWNED_KMS_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_key_arn = string [@@ocaml.doc ""]
@@ -265,10 +279,16 @@ type nonrec application_name_type = string [@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
 
-type nonrec application_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec application_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sign_in_origin = APPLICATION [@ocaml.doc ""] | IDENTITY_CENTER [@ocaml.doc ""]
+type nonrec sign_in_origin =
+  | APPLICATION [@ocaml.doc ""]
+  | IDENTITY_CENTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_url = string [@@ocaml.doc ""]
@@ -341,7 +361,10 @@ type nonrec ur_i = string [@@ocaml.doc ""]
 
 type nonrec trusted_token_issuer_url = string [@@ocaml.doc ""]
 
-type nonrec trusted_token_issuer_type = OIDC_JWT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec trusted_token_issuer_type =
+  | OIDC_JWT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trusted_token_issuer_metadata = {
   trusted_token_issuer_type : trusted_token_issuer_type option;
@@ -389,6 +412,8 @@ type nonrec trusted_token_issuer_configuration =
       [@ocaml.doc
         "A structure that describes the settings for a trusted token issuer that works with OpenID \
          Connect (OIDC) by using JSON Web Tokens (JWT)."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that describes the configuration of a trusted token issuer. The structure and \
    available settings are determined by the type of the trusted token issuer."]
@@ -401,7 +426,10 @@ type nonrec token_exchange_grant = unit [@@ocaml.doc ""]
 
 type nonrec token = string [@@ocaml.doc ""]
 
-type nonrec target_type = AWS_ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_type =
+  | AWS_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_id = string [@@ocaml.doc ""]
 
@@ -445,6 +473,7 @@ type nonrec status_values =
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scope = string [@@ocaml.doc ""]
@@ -466,6 +495,7 @@ type nonrec region_status =
   | REMOVING [@ocaml.doc ""]
   | ADDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remove_region_response = {
@@ -637,6 +667,7 @@ type nonrec provision_permission_set_response = {
 type nonrec provision_target_type =
   | ALL_PROVISIONED_ACCOUNTS [@ocaml.doc ""]
   | AWS_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provision_permission_set_request = {
@@ -786,6 +817,7 @@ type nonrec list_permission_sets_provisioned_to_account_response = {
 type nonrec provisioning_status =
   | LATEST_PERMISSION_SET_NOT_PROVISIONED [@ocaml.doc ""]
   | LATEST_PERMISSION_SET_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_permission_sets_provisioned_to_account_request = {
@@ -935,6 +967,7 @@ type nonrec instance_status =
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata = {
@@ -1027,7 +1060,10 @@ type nonrec application_provider_arn = string [@@ocaml.doc ""]
 
 type nonrec identity_store_arn = string [@@ocaml.doc ""]
 
-type nonrec application_visibility = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec application_visibility =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec portal_options = {
@@ -1122,7 +1158,11 @@ type nonrec list_applications_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec federation_protocol = OAUTH [@ocaml.doc ""] | SAML [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec federation_protocol =
+  | OAUTH [@ocaml.doc ""]
+  | SAML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec icon_url = string [@@ocaml.doc ""]
 
@@ -1215,7 +1255,11 @@ type nonrec list_application_providers_request = {
 
 type nonrec principal_id = string [@@ocaml.doc ""]
 
-type nonrec principal_type = GROUP [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec principal_type =
+  | GROUP [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec application_assignment_for_principal = {
   principal_type : principal_type option;
@@ -1788,6 +1832,7 @@ type nonrec instance_access_control_attribute_configuration_status =
   | CREATION_FAILED [@ocaml.doc ""]
   | CREATION_IN_PROGRESS [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_access_control_attribute_configuration_status_reason = string [@@ocaml.doc ""]
@@ -1816,6 +1861,7 @@ type nonrec kms_key_status =
   | UPDATE_FAILED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_configuration_details = {
@@ -2432,6 +2478,7 @@ type nonrec grant_type =
   | JWT_BEARER [@ocaml.doc ""]
   | REFRESH_TOKEN [@ocaml.doc ""]
   | AUTHORIZATION_CODE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authorization_code_grant = {
@@ -2484,6 +2531,8 @@ type nonrec grant =
         "Configuration options for the [urn:ietf:params:oauth:grant-type:jwt-bearer] grant type."]
   | AuthorizationCode of authorization_code_grant
       [@ocaml.doc "Configuration options for the [authorization_code] grant type."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The Grant union represents the set of possible configuration options for the selected grant \
    type. Exactly one member of the union must be specified, and must match the grant type \
@@ -2496,7 +2545,10 @@ type nonrec put_application_grant_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec authentication_method_type = IAM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec authentication_method_type =
+  | IAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec actor_policy_document = Smaws_Lib.CoreTypes.Document.t [@@ocaml.doc ""]
 
@@ -2508,6 +2560,8 @@ type nonrec iam_authentication_method = {
 type nonrec authentication_method =
   | Iam of iam_authentication_method
       [@ocaml.doc "A structure that describes details for IAM authentication."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that describes an authentication method that can be used by an application."]
 

@@ -10,7 +10,10 @@ type nonrec environment_id = string [@@ocaml.doc ""]
 
 type nonrec connector_id = string [@@ocaml.doc ""]
 
-type nonrec entitlement_type = WINDOWS_SERVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec entitlement_type =
+  | WINDOWS_SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec entitlement_status =
   | CREATE_FAILED [@ocaml.doc ""]
@@ -19,6 +22,7 @@ type nonrec entitlement_status =
   | DELETED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_detail = {
@@ -56,6 +60,7 @@ type nonrec vlan_state =
   | DELETING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vlan_id = int [@@ocaml.doc ""]
@@ -119,9 +124,13 @@ type nonrec vcf_version =
   | SELF_DEPLOYED [@ocaml.doc ""]
   | VCF_5_2_2 [@ocaml.doc ""]
   | VCF_5_2_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_type = I7I_METAL_24XL [@ocaml.doc ""] | I4I_METAL [@ocaml.doc ""]
+type nonrec instance_type =
+  | I7I_METAL_24XL [@ocaml.doc ""]
+  | I4I_METAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_type_list = instance_type list [@@ocaml.doc ""]
@@ -180,6 +189,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -209,6 +219,7 @@ type nonrec connector_type =
   | VCENTER [@ocaml.doc ""]
   | SDDC_MANAGER [@ocaml.doc ""]
   | OPERATIONS_MANAGER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec appliance_fqdn = string [@@ocaml.doc ""]
@@ -223,12 +234,14 @@ type nonrec connector_state =
   | ACTIVE [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec check_result =
   | UNKNOWN [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PASSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec check_type =
@@ -245,6 +258,7 @@ type nonrec check_type =
   | REACHABILITY [@ocaml.doc ""]
   | KEY_COVERAGE [@ocaml.doc ""]
   | KEY_REUSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connector_check = {
@@ -500,6 +514,7 @@ type nonrec environment_state =
   | DELETING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_summary = {
@@ -591,6 +606,7 @@ type nonrec host_state =
   | UPDATING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec host = {

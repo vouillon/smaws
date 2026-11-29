@@ -18,7 +18,7 @@ let throttling_exception_of_yojson tree path =
 let target_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetType")
      : target_type)
     : target_type)
@@ -29,7 +29,10 @@ let target_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      id = option_of_yojson (value_for_key target_id_of_yojson "Id") _list path;
-     type_ = value_for_key target_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_type)
+         target_type_of_yojson "Type" _list path;
    }
     : target)
 
@@ -136,7 +139,10 @@ let create_home_region_control_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
-     target = value_for_key target_of_yojson "Target" _list path;
+     target =
+       value_for_key_or
+         ~default:({ id = None; type_ = (Unknown_value "" : target_type) } : target)
+         target_of_yojson "Target" _list path;
      home_region = value_for_key_or ~default:"" home_region_of_yojson "HomeRegion" _list path;
    }
     : create_home_region_control_request)

@@ -10,6 +10,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | OTHER -> `String "OTHER"
   | FIELD_VALIDATION_FAILED -> `String "FIELD_VALIDATION_FAILED"
+  | Unknown_value v -> `String v
 
 let validation_exception_to_yojson (x : validation_exception) =
   assoc_to_yojson
@@ -37,11 +38,12 @@ let status_to_yojson (x : status) =
   | DELETING -> `String "DELETING"
   | AVAILABLE -> `String "AVAILABLE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let port_to_yojson = int_to_yojson
 
 let network_type_to_yojson (x : network_type) =
-  match x with DUAL -> `String "DUAL" | IPV4 -> `String "IPV4"
+  match x with DUAL -> `String "DUAL" | IPV4 -> `String "IPV4" | Unknown_value v -> `String v
 
 let db_instance_type_to_yojson (x : db_instance_type) =
   match x with
@@ -54,12 +56,14 @@ let db_instance_type_to_yojson (x : db_instance_type) =
   | DB_INFLUX_XLARGE -> `String "db.influx.xlarge"
   | DB_INFLUX_LARGE -> `String "db.influx.large"
   | DB_INFLUX_MEDIUM -> `String "db.influx.medium"
+  | Unknown_value v -> `String v
 
 let db_storage_type_to_yojson (x : db_storage_type) =
   match x with
   | INFLUX_IO_INCLUDED_T3 -> `String "InfluxIOIncludedT3"
   | INFLUX_IO_INCLUDED_T2 -> `String "InfluxIOIncludedT2"
   | INFLUX_IO_INCLUDED_T1 -> `String "InfluxIOIncludedT1"
+  | Unknown_value v -> `String v
 
 let allocated_storage_to_yojson = int_to_yojson
 
@@ -67,6 +71,7 @@ let deployment_type_to_yojson (x : deployment_type) =
   match x with
   | WITH_MULTIAZ_STANDBY -> `String "WITH_MULTIAZ_STANDBY"
   | SINGLE_AZ -> `String "SINGLE_AZ"
+  | Unknown_value v -> `String v
 
 let db_parameter_group_identifier_to_yojson = string_to_yojson
 
@@ -91,6 +96,7 @@ let instance_mode_to_yojson (x : instance_mode) =
   | REPLICA -> `String "REPLICA"
   | STANDBY -> `String "STANDBY"
   | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let instance_mode_list_to_yojson tree = list_to_yojson instance_mode_to_yojson tree
 let iana_timezone_to_yojson = string_to_yojson
@@ -216,13 +222,17 @@ let cluster_status_to_yojson (x : cluster_status) =
   | DELETING -> `String "DELETING"
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let update_db_cluster_output_to_yojson (x : update_db_cluster_output) =
   assoc_to_yojson
     [ ("dbClusterStatus", option_to_yojson cluster_status_to_yojson x.db_cluster_status) ]
 
 let failover_mode_to_yojson (x : failover_mode) =
-  match x with NO_FAILOVER -> `String "NO_FAILOVER" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | NO_FAILOVER -> `String "NO_FAILOVER"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let update_db_cluster_input_to_yojson (x : update_db_cluster_input) =
   assoc_to_yojson
@@ -249,7 +259,11 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     ]
 
 let tracing_type_to_yojson (x : tracing_type) =
-  match x with DISABLED -> `String "disabled" | JAEGER -> `String "jaeger" | LOG -> `String "log"
+  match x with
+  | DISABLED -> `String "disabled"
+  | JAEGER -> `String "jaeger"
+  | LOG -> `String "log"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let request_tag_map_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_to_yojson tree
@@ -337,11 +351,17 @@ let percent_or_absolute_long_to_yojson (x : percent_or_absolute_long) =
   | Percent arg ->
       assoc_to_yojson
         [ ("percent", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "percent_or_absolute_long: Unknown_value has no value to serialise"
 
 let password_to_yojson = string_to_yojson
 
 let log_level_to_yojson (x : log_level) =
-  match x with ERROR -> `String "error" | INFO -> `String "info" | DEBUG -> `String "debug"
+  match x with
+  | ERROR -> `String "error"
+  | INFO -> `String "info"
+  | DEBUG -> `String "debug"
+  | Unknown_value v -> `String v
 
 let duration_type_to_yojson (x : duration_type) =
   match x with
@@ -350,6 +370,7 @@ let duration_type_to_yojson (x : duration_type) =
   | SECONDS -> `String "seconds"
   | MINUTES -> `String "minutes"
   | HOURS -> `String "hours"
+  | Unknown_value v -> `String v
 
 let duration_to_yojson (x : duration) =
   assoc_to_yojson
@@ -445,12 +466,14 @@ let influx_d_bv2_parameters_to_yojson (x : influx_d_bv2_parameters) =
       );
     ]
 
-let log_formats_to_yojson (x : log_formats) = match x with FULL -> `String "full"
+let log_formats_to_yojson (x : log_formats) =
+  match x with FULL -> `String "full" | Unknown_value v -> `String v
 
 let data_fusion_runtime_type_to_yojson (x : data_fusion_runtime_type) =
   match x with
   | MULTI_THREAD_ALT -> `String "multi-thread-alt"
   | MULTI_THREAD -> `String "multi-thread"
+  | Unknown_value v -> `String v
 
 let influx_d_bv3_core_parameters_to_yojson (x : influx_d_bv3_core_parameters) =
   assoc_to_yojson
@@ -681,6 +704,7 @@ let parameters_to_yojson (x : parameters) =
       assoc_to_yojson [ ("InfluxDBv3Core", Some (influx_d_bv3_core_parameters_to_yojson arg)) ]
   | InfluxDBv2 arg ->
       assoc_to_yojson [ ("InfluxDBv2", Some (influx_d_bv2_parameters_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "parameters: Unknown_value has no value to serialise"
 
 let organization_to_yojson = string_to_yojson
 let next_token_to_yojson = string_to_yojson
@@ -795,13 +819,16 @@ let list_db_instances_for_cluster_input_to_yojson (x : list_db_instances_for_clu
 let db_cluster_name_to_yojson = string_to_yojson
 
 let cluster_deployment_type_to_yojson (x : cluster_deployment_type) =
-  match x with MULTI_NODE_READ_REPLICAS -> `String "MULTI_NODE_READ_REPLICAS"
+  match x with
+  | MULTI_NODE_READ_REPLICAS -> `String "MULTI_NODE_READ_REPLICAS"
+  | Unknown_value v -> `String v
 
 let engine_type_to_yojson (x : engine_type) =
   match x with
   | INFLUXDB_V3_ENTERPRISE -> `String "INFLUXDB_V3_ENTERPRISE"
   | INFLUXDB_V3_CORE -> `String "INFLUXDB_V3_CORE"
   | INFLUXDB_V2 -> `String "INFLUXDB_V2"
+  | Unknown_value v -> `String v
 
 let db_cluster_summary_to_yojson (x : db_cluster_summary) =
   assoc_to_yojson

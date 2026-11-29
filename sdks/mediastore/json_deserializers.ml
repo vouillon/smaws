@@ -93,8 +93,7 @@ let container_level_metrics_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ContainerLevelMetrics" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContainerLevelMetrics")
      : container_level_metrics)
     : container_level_metrics)
@@ -119,14 +118,24 @@ let metric_policy_of_yojson tree path =
      metric_policy_rules =
        option_of_yojson (value_for_key metric_policy_rules_of_yojson "MetricPolicyRules") _list path;
      container_level_metrics =
-       value_for_key container_level_metrics_of_yojson "ContainerLevelMetrics" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : container_level_metrics)
+         container_level_metrics_of_yojson "ContainerLevelMetrics" _list path;
    }
     : metric_policy)
 
 let put_metric_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     metric_policy = value_for_key metric_policy_of_yojson "MetricPolicy" _list path;
+     metric_policy =
+       value_for_key_or
+         ~default:
+           ({
+              metric_policy_rules = None;
+              container_level_metrics = (Unknown_value "" : container_level_metrics);
+            }
+             : metric_policy)
+         metric_policy_of_yojson "MetricPolicy" _list path;
      container_name =
        value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
@@ -161,7 +170,7 @@ let method_name_of_yojson (tree : t) path =
     | `String "DELETE" -> DELETE
     | `String "GET" -> GET
     | `String "PUT" -> PUT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MethodName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MethodName")
      : method_name)
     : method_name)
@@ -238,7 +247,7 @@ let container_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContainerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContainerStatus")
      : container_status)
     : container_status)
@@ -283,7 +292,17 @@ let list_containers_input_of_yojson tree path =
 
 let get_metric_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ metric_policy = value_for_key metric_policy_of_yojson "MetricPolicy" _list path }
+  ({
+     metric_policy =
+       value_for_key_or
+         ~default:
+           ({
+              metric_policy_rules = None;
+              container_level_metrics = (Unknown_value "" : container_level_metrics);
+            }
+             : metric_policy)
+         metric_policy_of_yojson "MetricPolicy" _list path;
+   }
     : get_metric_policy_output)
 
 let get_metric_policy_input_of_yojson tree path =

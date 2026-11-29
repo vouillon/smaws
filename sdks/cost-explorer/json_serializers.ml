@@ -104,7 +104,9 @@ let update_cost_category_definition_response_to_yojson
     ]
 
 let cost_category_rule_version_to_yojson (x : cost_category_rule_version) =
-  match x with CostCategoryExpressionV1 -> `String "CostCategoryExpression.v1"
+  match x with
+  | CostCategoryExpressionV1 -> `String "CostCategoryExpression.v1"
+  | Unknown_value v -> `String v
 
 let cost_category_value_to_yojson = string_to_yojson
 
@@ -145,6 +147,7 @@ let dimension_to_yojson (x : dimension) =
   | LINKED_ACCOUNT -> `String "LINKED_ACCOUNT"
   | INSTANCE_TYPE -> `String "INSTANCE_TYPE"
   | AZ -> `String "AZ"
+  | Unknown_value v -> `String v
 
 let match_option_to_yojson (x : match_option) =
   match x with
@@ -156,6 +159,7 @@ let match_option_to_yojson (x : match_option) =
   | STARTS_WITH -> `String "STARTS_WITH"
   | ABSENT -> `String "ABSENT"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let match_options_to_yojson tree = list_to_yojson match_option_to_yojson tree
 
@@ -202,7 +206,10 @@ and expressions_to_yojson tree = list_to_yojson expression_to_yojson tree
 
 let cost_category_inherited_value_dimension_name_to_yojson
     (x : cost_category_inherited_value_dimension_name) =
-  match x with TAG -> `String "TAG" | LINKED_ACCOUNT_NAME -> `String "LINKED_ACCOUNT_NAME"
+  match x with
+  | TAG -> `String "TAG"
+  | LINKED_ACCOUNT_NAME -> `String "LINKED_ACCOUNT_NAME"
+  | Unknown_value v -> `String v
 
 let cost_category_inherited_value_dimension_to_yojson (x : cost_category_inherited_value_dimension)
     =
@@ -214,7 +221,10 @@ let cost_category_inherited_value_dimension_to_yojson (x : cost_category_inherit
     ]
 
 let cost_category_rule_type_to_yojson (x : cost_category_rule_type) =
-  match x with INHERITED_VALUE -> `String "INHERITED_VALUE" | REGULAR -> `String "REGULAR"
+  match x with
+  | INHERITED_VALUE -> `String "INHERITED_VALUE"
+  | REGULAR -> `String "REGULAR"
+  | Unknown_value v -> `String v
 
 let cost_category_rule_to_yojson (x : cost_category_rule) =
   assoc_to_yojson
@@ -236,10 +246,13 @@ let cost_category_split_charge_method_to_yojson (x : cost_category_split_charge_
   | EVEN -> `String "EVEN"
   | PROPORTIONAL -> `String "PROPORTIONAL"
   | FIXED -> `String "FIXED"
+  | Unknown_value v -> `String v
 
 let cost_category_split_charge_rule_parameter_type_to_yojson
     (x : cost_category_split_charge_rule_parameter_type) =
-  match x with ALLOCATION_PERCENTAGES -> `String "ALLOCATION_PERCENTAGES"
+  match x with
+  | ALLOCATION_PERCENTAGES -> `String "ALLOCATION_PERCENTAGES"
+  | Unknown_value v -> `String v
 
 let cost_category_split_charge_rule_parameter_values_list_to_yojson tree =
   list_to_yojson generic_string_to_yojson tree
@@ -314,7 +327,10 @@ let update_cost_allocation_tags_status_response_to_yojson
     [ ("Errors", option_to_yojson update_cost_allocation_tags_status_errors_to_yojson x.errors) ]
 
 let cost_allocation_tag_status_to_yojson (x : cost_allocation_tag_status) =
-  match x with INACTIVE -> `String "Inactive" | ACTIVE -> `String "Active"
+  match x with
+  | INACTIVE -> `String "Inactive"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let cost_allocation_tag_status_entry_to_yojson (x : cost_allocation_tag_status_entry) =
   assoc_to_yojson
@@ -344,15 +360,19 @@ let anomaly_subscription_frequency_to_yojson (x : anomaly_subscription_frequency
   | WEEKLY -> `String "WEEKLY"
   | IMMEDIATE -> `String "IMMEDIATE"
   | DAILY -> `String "DAILY"
+  | Unknown_value v -> `String v
 
 let monitor_arn_list_to_yojson tree = list_to_yojson arn_to_yojson tree
 let subscriber_address_to_yojson = string_to_yojson
 
 let subscriber_type_to_yojson (x : subscriber_type) =
-  match x with SNS -> `String "SNS" | EMAIL -> `String "EMAIL"
+  match x with SNS -> `String "SNS" | EMAIL -> `String "EMAIL" | Unknown_value v -> `String v
 
 let subscriber_status_to_yojson (x : subscriber_status) =
-  match x with DECLINED -> `String "DECLINED" | CONFIRMED -> `String "CONFIRMED"
+  match x with
+  | DECLINED -> `String "DECLINED"
+  | CONFIRMED -> `String "CONFIRMED"
+  | Unknown_value v -> `String v
 
 let subscriber_to_yojson (x : subscriber) =
   assoc_to_yojson
@@ -417,6 +437,7 @@ let numeric_operator_to_yojson (x : numeric_operator) =
   | LESS_THAN_OR_EQUAL -> `String "LESS_THAN_OR_EQUAL"
   | GREATER_THAN_OR_EQUAL -> `String "GREATER_THAN_OR_EQUAL"
   | EQUAL -> `String "EQUAL"
+  | Unknown_value v -> `String v
 
 let generic_double_to_yojson = double_to_yojson
 
@@ -444,7 +465,10 @@ let terminate_recommendation_detail_to_yojson (x : terminate_recommendation_deta
     ]
 
 let term_in_years_to_yojson (x : term_in_years) =
-  match x with THREE_YEARS -> `String "THREE_YEARS" | ONE_YEAR -> `String "ONE_YEAR"
+  match x with
+  | THREE_YEARS -> `String "THREE_YEARS"
+  | ONE_YEAR -> `String "ONE_YEAR"
+  | Unknown_value v -> `String v
 
 let generic_boolean_to_yojson = bool_to_yojson
 
@@ -535,6 +559,7 @@ let platform_difference_to_yojson (x : platform_difference) =
   | STORAGE_INTERFACE -> `String "STORAGE_INTERFACE"
   | NETWORK_INTERFACE -> `String "NETWORK_INTERFACE"
   | HYPERVISOR -> `String "HYPERVISOR"
+  | Unknown_value v -> `String v
 
 let platform_differences_to_yojson tree = list_to_yojson platform_difference_to_yojson tree
 
@@ -582,6 +607,7 @@ let supported_savings_plans_type_to_yojson (x : supported_savings_plans_type) =
   | SAGEMAKER_SP -> `String "SAGEMAKER_SP"
   | EC2_INSTANCE_SP -> `String "EC2_INSTANCE_SP"
   | COMPUTE_SP -> `String "COMPUTE_SP"
+  | Unknown_value v -> `String v
 
 let recommendation_id_to_yojson = string_to_yojson
 
@@ -608,6 +634,7 @@ let cost_allocation_tag_backfill_status_to_yojson (x : cost_allocation_tag_backf
   | FAILED -> `String "FAILED"
   | PROCESSING -> `String "PROCESSING"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let cost_allocation_tag_backfill_request_to_yojson (x : cost_allocation_tag_backfill_request) =
   assoc_to_yojson
@@ -647,7 +674,10 @@ let start_commitment_purchase_analysis_response_to_yojson
     ]
 
 let account_scope_to_yojson (x : account_scope) =
-  match x with LINKED -> `String "LINKED" | PAYER -> `String "PAYER"
+  match x with
+  | LINKED -> `String "LINKED"
+  | PAYER -> `String "PAYER"
+  | Unknown_value v -> `String v
 
 let account_id_to_yojson = string_to_yojson
 
@@ -656,6 +686,7 @@ let analysis_type_to_yojson (x : analysis_type) =
   | TARGET_AVERAGE_COVERAGE -> `String "TARGET_AVERAGE_COVERAGE"
   | CUSTOM_COMMITMENT -> `String "CUSTOM_COMMITMENT"
   | MAX_SAVINGS -> `String "MAX_SAVINGS"
+  | Unknown_value v -> `String v
 
 let payment_option_to_yojson (x : payment_option) =
   match x with
@@ -665,6 +696,7 @@ let payment_option_to_yojson (x : payment_option) =
   | ALL_UPFRONT -> `String "ALL_UPFRONT"
   | PARTIAL_UPFRONT -> `String "PARTIAL_UPFRONT"
   | NO_UPFRONT -> `String "NO_UPFRONT"
+  | Unknown_value v -> `String v
 
 let savings_plans_commitment_to_yojson = double_to_yojson
 
@@ -722,7 +754,10 @@ let start_commitment_purchase_analysis_request_to_yojson
     ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let sort_definition_key_to_yojson = string_to_yojson
 
@@ -736,7 +771,10 @@ let sort_definition_to_yojson (x : sort_definition) =
 let sort_definitions_to_yojson tree = list_to_yojson sort_definition_to_yojson tree
 
 let offering_class_to_yojson (x : offering_class) =
-  match x with CONVERTIBLE -> `String "CONVERTIBLE" | STANDARD -> `String "STANDARD"
+  match x with
+  | CONVERTIBLE -> `String "CONVERTIBLE"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let ec2_specification_to_yojson (x : ec2_specification) =
   assoc_to_yojson [ ("OfferingClass", option_to_yojson offering_class_to_yojson x.offering_class) ]
@@ -900,6 +938,7 @@ let lookback_period_in_days_to_yojson (x : lookback_period_in_days) =
   | SIXTY_DAYS -> `String "SIXTY_DAYS"
   | THIRTY_DAYS -> `String "THIRTY_DAYS"
   | SEVEN_DAYS -> `String "SEVEN_DAYS"
+  | Unknown_value v -> `String v
 
 let savings_plans_purchase_recommendation_to_yojson (x : savings_plans_purchase_recommendation) =
   assoc_to_yojson
@@ -982,6 +1021,7 @@ let savings_plans_data_type_to_yojson (x : savings_plans_data_type) =
   | AMORTIZED_COMMITMENT -> `String "AMORTIZED_COMMITMENT"
   | UTILIZATION -> `String "UTILIZATION"
   | ATTRIBUTES -> `String "ATTRIBUTES"
+  | Unknown_value v -> `String v
 
 let savings_plans_data_types_to_yojson tree = list_to_yojson savings_plans_data_type_to_yojson tree
 
@@ -1022,7 +1062,10 @@ let root_cause_to_yojson (x : root_cause) =
 let root_causes_to_yojson tree = list_to_yojson root_cause_to_yojson tree
 
 let rightsizing_type_to_yojson (x : rightsizing_type) =
-  match x with MODIFY -> `String "MODIFY" | TERMINATE -> `String "TERMINATE"
+  match x with
+  | MODIFY -> `String "MODIFY"
+  | TERMINATE -> `String "TERMINATE"
+  | Unknown_value v -> `String v
 
 let rightsizing_recommendation_summary_to_yojson (x : rightsizing_recommendation_summary) =
   assoc_to_yojson
@@ -1088,6 +1131,7 @@ let finding_reason_code_to_yojson (x : finding_reason_code) =
   | MEMORY_OVER_PROVISIONED -> `String "MEMORY_OVER_PROVISIONED"
   | CPU_UNDER_PROVISIONED -> `String "CPU_UNDER_PROVISIONED"
   | CPU_OVER_PROVISIONED -> `String "CPU_OVER_PROVISIONED"
+  | Unknown_value v -> `String v
 
 let finding_reason_codes_to_yojson tree = list_to_yojson finding_reason_code_to_yojson tree
 
@@ -1112,6 +1156,7 @@ let recommendation_target_to_yojson (x : recommendation_target) =
   match x with
   | CROSS_INSTANCE_FAMILY -> `String "CROSS_INSTANCE_FAMILY"
   | SAME_INSTANCE_FAMILY -> `String "SAME_INSTANCE_FAMILY"
+  | Unknown_value v -> `String v
 
 let rightsizing_recommendation_configuration_to_yojson
     (x : rightsizing_recommendation_configuration) =
@@ -1476,6 +1521,7 @@ let anomaly_feedback_type_to_yojson (x : anomaly_feedback_type) =
   | PLANNED_ACTIVITY -> `String "PLANNED_ACTIVITY"
   | NO -> `String "NO"
   | YES -> `String "YES"
+  | Unknown_value v -> `String v
 
 let provide_anomaly_feedback_request_to_yojson (x : provide_anomaly_feedback_request) =
   assoc_to_yojson
@@ -1491,7 +1537,10 @@ let non_negative_integer_to_yojson = int_to_yojson
 let next_page_token_to_yojson = string_to_yojson
 
 let monitor_type_to_yojson (x : monitor_type) =
-  match x with CUSTOM -> `String "CUSTOM" | DIMENSIONAL -> `String "DIMENSIONAL"
+  match x with
+  | CUSTOM -> `String "CUSTOM"
+  | DIMENSIONAL -> `String "DIMENSIONAL"
+  | Unknown_value v -> `String v
 
 let monitor_dimension_to_yojson (x : monitor_dimension) =
   match x with
@@ -1499,6 +1548,7 @@ let monitor_dimension_to_yojson (x : monitor_dimension) =
   | TAG -> `String "TAG"
   | LINKED_ACCOUNT -> `String "LINKED_ACCOUNT"
   | SERVICE -> `String "SERVICE"
+  | Unknown_value v -> `String v
 
 let metric_names_to_yojson tree = list_to_yojson metric_name_to_yojson tree
 
@@ -1511,6 +1561,7 @@ let metric_to_yojson (x : metric) =
   | AMORTIZED_COST -> `String "AMORTIZED_COST"
   | UNBLENDED_COST -> `String "UNBLENDED_COST"
   | BLENDED_COST -> `String "BLENDED_COST"
+  | Unknown_value v -> `String v
 
 let max_results_to_yojson = int_to_yojson
 
@@ -1525,6 +1576,7 @@ let generation_status_to_yojson (x : generation_status) =
   | FAILED -> `String "FAILED"
   | PROCESSING -> `String "PROCESSING"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let generation_summary_to_yojson (x : generation_summary) =
   assoc_to_yojson
@@ -1597,10 +1649,13 @@ let list_cost_category_resource_associations_request_to_yojson
     ]
 
 let cost_category_status_component_to_yojson (x : cost_category_status_component) =
-  match x with COST_EXPLORER -> `String "COST_EXPLORER"
+  match x with COST_EXPLORER -> `String "COST_EXPLORER" | Unknown_value v -> `String v
 
 let cost_category_status_to_yojson (x : cost_category_status) =
-  match x with APPLIED -> `String "APPLIED" | PROCESSING -> `String "PROCESSING"
+  match x with
+  | APPLIED -> `String "APPLIED"
+  | PROCESSING -> `String "PROCESSING"
+  | Unknown_value v -> `String v
 
 let cost_category_processing_status_to_yojson (x : cost_category_processing_status) =
   assoc_to_yojson
@@ -1653,7 +1708,10 @@ let list_cost_category_definitions_request_to_yojson (x : list_cost_category_def
     ]
 
 let cost_allocation_tag_type_to_yojson (x : cost_allocation_tag_type) =
-  match x with USER_DEFINED -> `String "UserDefined" | AWS_GENERATED -> `String "AWSGenerated"
+  match x with
+  | USER_DEFINED -> `String "UserDefined"
+  | AWS_GENERATED -> `String "AWSGenerated"
+  | Unknown_value v -> `String v
 
 let cost_allocation_tag_to_yojson (x : cost_allocation_tag) =
   assoc_to_yojson
@@ -1713,6 +1771,7 @@ let analysis_status_to_yojson (x : analysis_status) =
   | FAILED -> `String "FAILED"
   | PROCESSING -> `String "PROCESSING"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let error_code_to_yojson (x : error_code) =
   match x with
@@ -1721,6 +1780,7 @@ let error_code_to_yojson (x : error_code) =
   | INVALID_SAVINGS_PLANS_TO_ADD -> `String "INVALID_SAVINGS_PLANS_TO_ADD"
   | INTERNAL_FAILURE -> `String "INTERNAL_FAILURE"
   | NO_USAGE_FOUND -> `String "NO_USAGE_FOUND"
+  | Unknown_value v -> `String v
 
 let analysis_summary_to_yojson (x : analysis_summary) =
   assoc_to_yojson
@@ -1780,6 +1840,7 @@ let group_definition_type_to_yojson (x : group_definition_type) =
   | COST_CATEGORY -> `String "COST_CATEGORY"
   | TAG -> `String "TAG"
   | DIMENSION -> `String "DIMENSION"
+  | Unknown_value v -> `String v
 
 let group_definition_key_to_yojson = string_to_yojson
 
@@ -1797,6 +1858,7 @@ let granularity_to_yojson (x : granularity) =
   | HOURLY -> `String "HOURLY"
   | MONTHLY -> `String "MONTHLY"
   | DAILY -> `String "DAILY"
+  | Unknown_value v -> `String v
 
 let forecast_result_to_yojson (x : forecast_result) =
   assoc_to_yojson
@@ -2094,6 +2156,7 @@ let context_to_yojson (x : context) =
   | SAVINGS_PLANS -> `String "SAVINGS_PLANS"
   | RESERVATIONS -> `String "RESERVATIONS"
   | COST_AND_USAGE -> `String "COST_AND_USAGE"
+  | Unknown_value v -> `String v
 
 let get_dimension_values_request_to_yojson (x : get_dimension_values_request) =
   assoc_to_yojson
@@ -2341,7 +2404,10 @@ let get_approximate_usage_records_response_to_yojson (x : get_approximate_usage_
     ]
 
 let approximation_dimension_to_yojson (x : approximation_dimension) =
-  match x with RESOURCE -> `String "RESOURCE" | SERVICE -> `String "SERVICE"
+  match x with
+  | RESOURCE -> `String "RESOURCE"
+  | SERVICE -> `String "SERVICE"
+  | Unknown_value v -> `String v
 
 let get_approximate_usage_records_request_to_yojson (x : get_approximate_usage_records_request) =
   assoc_to_yojson

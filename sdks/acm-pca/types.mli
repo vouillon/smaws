@@ -4,6 +4,7 @@ type nonrec validity_period_type =
   | DAYS [@ocaml.doc ""]
   | ABSOLUTE [@ocaml.doc ""]
   | END_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec positive_long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -62,6 +63,7 @@ type nonrec s3_bucket_name3_to255 = string [@@ocaml.doc ""]
 type nonrec s3_object_acl =
   | BUCKET_OWNER_FULL_CONTROL [@ocaml.doc ""]
   | PUBLIC_READ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec crl_distribution_point_extension_configuration = {
@@ -82,7 +84,11 @@ type nonrec crl_distribution_point_extension_configuration = {
    extension omitted or not in certificates issued by your CA, you can set the {b OmitExtension} \
    parameter."]
 
-type nonrec crl_type = PARTITIONED [@ocaml.doc ""] | COMPLETE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec crl_type =
+  | PARTITIONED [@ocaml.doc ""]
+  | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec crl_path_string = string [@@ocaml.doc ""]
 
@@ -275,6 +281,7 @@ type nonrec certificate_authority_status =
   | ACTIVE [@ocaml.doc ""]
   | PENDING_CERTIFICATE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_certificate_authority_request = {
@@ -438,6 +445,7 @@ type nonrec signing_algorithm =
   | SHA512WITHECDSA [@ocaml.doc ""]
   | SHA384WITHECDSA [@ocaml.doc ""]
   | SHA256WITHECDSA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_key = string [@@ocaml.doc ""]
@@ -453,6 +461,7 @@ type nonrec revocation_reason =
   | CERTIFICATE_AUTHORITY_COMPROMISE [@ocaml.doc ""]
   | KEY_COMPROMISE [@ocaml.doc ""]
   | UNSPECIFIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec revoke_certificate_request = {
@@ -509,7 +518,10 @@ type nonrec restore_certificate_authority_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec resource_owner = OTHER_ACCOUNTS [@ocaml.doc ""] | SELF [@ocaml.doc ""]
+type nonrec resource_owner =
+  | OTHER_ACCOUNTS [@ocaml.doc ""]
+  | SELF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec qualifier = {
@@ -551,7 +563,10 @@ type nonrec lockout_prevented_exception = { message : string_ option [@ocaml.doc
 
 type nonrec principal = string [@@ocaml.doc ""]
 
-type nonrec policy_qualifier_id = CPS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_qualifier_id =
+  | CPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec policy_qualifier_info = {
   qualifier : qualifier;
@@ -588,6 +603,7 @@ type nonrec action_type =
   | ListPermissions [@ocaml.doc ""]
   | GetCertificate [@ocaml.doc ""]
   | IssueCertificate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_list = action_type list [@@ocaml.doc ""]
@@ -725,13 +741,17 @@ type nonrec invalid_next_token_exception = { message : string_ option [@ocaml.do
    https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html \
    }ListCertificateAuthorities}."]
 
-type nonrec certificate_authority_type = SUBORDINATE [@ocaml.doc ""] | ROOT [@ocaml.doc ""]
+type nonrec certificate_authority_type =
+  | SUBORDINATE [@ocaml.doc ""]
+  | ROOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failure_reason =
   | OTHER [@ocaml.doc ""]
   | UNSUPPORTED_ALGORITHM [@ocaml.doc ""]
   | REQUEST_TIMED_OUT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_algorithm =
@@ -745,6 +765,7 @@ type nonrec key_algorithm =
   | RSA_4096 [@ocaml.doc ""]
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec country_code_string = string [@@ocaml.doc ""]
@@ -842,6 +863,7 @@ type nonrec access_method_type =
   | RESOURCE_PKI_NOTIFY [@ocaml.doc ""]
   | RESOURCE_PKI_MANIFEST [@ocaml.doc ""]
   | CA_REPOSITORY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_method = {
@@ -951,11 +973,13 @@ type nonrec key_storage_security_standard =
   | CCPC_LEVEL_1_OR_HIGHER [@ocaml.doc ""]
   | FIPS_140_2_LEVEL_3_OR_HIGHER [@ocaml.doc ""]
   | FIPS_140_2_LEVEL_2_OR_HIGHER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_authority_usage_mode =
   | SHORT_LIVED_CERTIFICATE [@ocaml.doc ""]
   | GENERAL_PURPOSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_authority = {
@@ -1081,6 +1105,7 @@ type nonrec extended_key_usage_type =
   | CODE_SIGNING [@ocaml.doc ""]
   | CLIENT_AUTH [@ocaml.doc ""]
   | SERVER_AUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec extended_key_usage = {
@@ -1411,6 +1436,7 @@ type nonrec audit_report_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_certificate_authority_audit_report_response = {
@@ -1596,7 +1622,10 @@ type nonrec create_certificate_authority_audit_report_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec audit_report_response_format = CSV [@ocaml.doc ""] | JSON [@ocaml.doc ""]
+type nonrec audit_report_response_format =
+  | CSV [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec create_certificate_authority_audit_report_request = {

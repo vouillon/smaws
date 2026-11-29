@@ -14,7 +14,7 @@ let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
 let subscription_type_to_yojson (x : subscription_type) =
-  match x with PRODUCTION -> `String "PRODUCTION"
+  match x with PRODUCTION -> `String "PRODUCTION" | Unknown_value v -> `String v
 
 let subnet_id_to_yojson = string_to_yojson
 let string__to_yojson = string_to_yojson
@@ -167,6 +167,7 @@ let hsm_status_to_yojson (x : hsm_status) =
   | UPDATING -> `String "UPDATING"
   | RUNNING -> `String "RUNNING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let hsm_serial_number_to_yojson = string_to_yojson
 
@@ -179,7 +180,10 @@ let get_config_response_to_yojson (x : get_config_response) =
     ]
 
 let client_version_to_yojson (x : client_version) =
-  match x with FIVE_THREE -> `String "5.3" | FIVE_ONE -> `String "5.1"
+  match x with
+  | FIVE_THREE -> `String "5.3"
+  | FIVE_ONE -> `String "5.1"
+  | Unknown_value v -> `String v
 
 let get_config_request_to_yojson (x : get_config_request) =
   assoc_to_yojson
@@ -249,6 +253,7 @@ let cloud_hsm_object_state_to_yojson (x : cloud_hsm_object_state) =
   | DEGRADED -> `String "DEGRADED"
   | UPDATING -> `String "UPDATING"
   | READY -> `String "READY"
+  | Unknown_value v -> `String v
 
 let describe_hapg_response_to_yojson (x : describe_hapg_response) =
   assoc_to_yojson

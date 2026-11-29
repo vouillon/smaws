@@ -10,6 +10,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let field_name_to_yojson = string_to_yojson
 let error_message_to_yojson = string_to_yojson
@@ -45,7 +46,9 @@ let update_billing_view_response_to_yojson (x : update_billing_view_response) =
 
 let billing_view_name_to_yojson = string_to_yojson
 let billing_view_description_to_yojson = string_to_yojson
-let dimension_to_yojson (x : dimension) = match x with LINKED_ACCOUNT -> `String "LINKED_ACCOUNT"
+
+let dimension_to_yojson (x : dimension) =
+  match x with LINKED_ACCOUNT -> `String "LINKED_ACCOUNT" | Unknown_value v -> `String v
 
 let dimension_values_to_yojson (x : dimension_values) =
   assoc_to_yojson
@@ -170,7 +173,7 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
     ]
 
 let search_option_to_yojson (x : search_option) =
-  match x with STARTS_WITH -> `String "STARTS_WITH"
+  match x with STARTS_WITH -> `String "STARTS_WITH" | Unknown_value v -> `String v
 
 let search_value_to_yojson = string_to_yojson
 
@@ -221,6 +224,7 @@ let billing_view_type_to_yojson (x : billing_view_type) =
   | CUSTOM -> `String "CUSTOM"
   | BILLING_GROUP -> `String "BILLING_GROUP"
   | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let billing_view_status_to_yojson (x : billing_view_status) =
   match x with
@@ -228,6 +232,7 @@ let billing_view_status_to_yojson (x : billing_view_status) =
   | CREATING -> `String "CREATING"
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let billing_view_status_reason_to_yojson (x : billing_view_status_reason) =
   match x with
@@ -239,6 +244,7 @@ let billing_view_status_reason_to_yojson (x : billing_view_status_reason) =
   | SOURCE_VIEW_ACCESS_DENIED -> `String "SOURCE_VIEW_ACCESS_DENIED"
   | SOURCE_VIEW_UPDATING -> `String "SOURCE_VIEW_UPDATING"
   | SOURCE_VIEW_UNHEALTHY -> `String "SOURCE_VIEW_UNHEALTHY"
+  | Unknown_value v -> `String v
 
 let billing_view_status_reasons_to_yojson tree =
   list_to_yojson billing_view_status_reason_to_yojson tree

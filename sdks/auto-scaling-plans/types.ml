@@ -38,6 +38,7 @@ type nonrec service_namespace =
   | EC2 [@ocaml.doc ""]
   | ECS [@ocaml.doc ""]
   | AUTOSCALING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_id_max_len1600 = string [@@ocaml.doc ""]
@@ -51,6 +52,7 @@ type nonrec scalable_dimension =
   | EC2SpotFleetRequestTargetCapacity [@ocaml.doc ""]
   | ECSServiceDesiredCount [@ocaml.doc ""]
   | AutoScalingGroupDesiredCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_capacity = int [@@ocaml.doc ""]
@@ -69,6 +71,7 @@ type nonrec scaling_metric_type =
   | ASGAverageNetworkOut [@ocaml.doc ""]
   | ASGAverageNetworkIn [@ocaml.doc ""]
   | ASGAverageCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_label = string [@@ocaml.doc ""]
@@ -127,6 +130,7 @@ type nonrec metric_statistic =
   | Maximum [@ocaml.doc ""]
   | Minimum [@ocaml.doc ""]
   | Average [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_unit = string [@@ocaml.doc ""]
@@ -219,6 +223,7 @@ type nonrec load_metric_type =
   | ASGTotalNetworkOut [@ocaml.doc ""]
   | ASGTotalNetworkIn [@ocaml.doc ""]
   | ASGTotalCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predefined_load_metric_specification = {
@@ -294,16 +299,19 @@ type nonrec predictive_scaling_max_capacity_behavior =
   | SetMaxCapacityAboveForecastCapacity [@ocaml.doc ""]
   | SetMaxCapacityToForecastCapacity [@ocaml.doc ""]
   | SetForecastCapacityToMaxCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_mode =
   | ForecastOnly [@ocaml.doc ""]
   | ForecastAndScale [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scaling_policy_update_behavior =
   | ReplaceExternalPolicies [@ocaml.doc ""]
   | KeepExternalPolicies [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec disable_dynamic_scaling = bool [@@ocaml.doc ""]
@@ -479,11 +487,15 @@ type nonrec scaling_status_code =
   | Active [@ocaml.doc ""]
   | PartiallyActive [@ocaml.doc ""]
   | Inactive [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_name = string [@@ocaml.doc ""]
 
-type nonrec policy_type = TargetTrackingScaling [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_type =
+  | TargetTrackingScaling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scaling_policy = {
   target_tracking_configuration : target_tracking_configuration option;
@@ -505,6 +517,7 @@ type nonrec scaling_plan_status_code =
   | CreationInProgress [@ocaml.doc ""]
   | ActiveWithProblems [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scaling_plan = {
@@ -624,6 +637,7 @@ type nonrec forecast_data_type =
   | ScheduledActionMinCapacity [@ocaml.doc ""]
   | LoadForecast [@ocaml.doc ""]
   | CapacityForecast [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_scaling_plan_resource_forecast_data_request = {

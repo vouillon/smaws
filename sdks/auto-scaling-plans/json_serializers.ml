@@ -37,6 +37,7 @@ let service_namespace_to_yojson (x : service_namespace) =
   | EC2 -> `String "ec2"
   | ECS -> `String "ecs"
   | AUTOSCALING -> `String "autoscaling"
+  | Unknown_value v -> `String v
 
 let resource_id_max_len1600_to_yojson = string_to_yojson
 
@@ -50,6 +51,7 @@ let scalable_dimension_to_yojson (x : scalable_dimension) =
   | EC2SpotFleetRequestTargetCapacity -> `String "ec2:spot-fleet-request:TargetCapacity"
   | ECSServiceDesiredCount -> `String "ecs:service:DesiredCount"
   | AutoScalingGroupDesiredCapacity -> `String "autoscaling:autoScalingGroup:DesiredCapacity"
+  | Unknown_value v -> `String v
 
 let resource_capacity_to_yojson = int_to_yojson
 
@@ -68,6 +70,7 @@ let scaling_metric_type_to_yojson (x : scaling_metric_type) =
   | ASGAverageNetworkOut -> `String "ASGAverageNetworkOut"
   | ASGAverageNetworkIn -> `String "ASGAverageNetworkIn"
   | ASGAverageCPUUtilization -> `String "ASGAverageCPUUtilization"
+  | Unknown_value v -> `String v
 
 let resource_label_to_yojson = string_to_yojson
 
@@ -101,6 +104,7 @@ let metric_statistic_to_yojson (x : metric_statistic) =
   | Maximum -> `String "Maximum"
   | Minimum -> `String "Minimum"
   | Average -> `String "Average"
+  | Unknown_value v -> `String v
 
 let metric_unit_to_yojson = string_to_yojson
 
@@ -144,6 +148,7 @@ let load_metric_type_to_yojson (x : load_metric_type) =
   | ASGTotalNetworkOut -> `String "ASGTotalNetworkOut"
   | ASGTotalNetworkIn -> `String "ASGTotalNetworkIn"
   | ASGTotalCPUUtilization -> `String "ASGTotalCPUUtilization"
+  | Unknown_value v -> `String v
 
 let predefined_load_metric_specification_to_yojson (x : predefined_load_metric_specification) =
   assoc_to_yojson
@@ -170,16 +175,19 @@ let predictive_scaling_max_capacity_behavior_to_yojson
   | SetMaxCapacityAboveForecastCapacity -> `String "SetMaxCapacityAboveForecastCapacity"
   | SetMaxCapacityToForecastCapacity -> `String "SetMaxCapacityToForecastCapacity"
   | SetForecastCapacityToMaxCapacity -> `String "SetForecastCapacityToMaxCapacity"
+  | Unknown_value v -> `String v
 
 let predictive_scaling_mode_to_yojson (x : predictive_scaling_mode) =
   match x with
   | ForecastOnly -> `String "ForecastOnly"
   | ForecastAndScale -> `String "ForecastAndScale"
+  | Unknown_value v -> `String v
 
 let scaling_policy_update_behavior_to_yojson (x : scaling_policy_update_behavior) =
   match x with
   | ReplaceExternalPolicies -> `String "ReplaceExternalPolicies"
   | KeepExternalPolicies -> `String "KeepExternalPolicies"
+  | Unknown_value v -> `String v
 
 let disable_dynamic_scaling_to_yojson = bool_to_yojson
 
@@ -242,11 +250,14 @@ let scaling_status_code_to_yojson (x : scaling_status_code) =
   | Active -> `String "Active"
   | PartiallyActive -> `String "PartiallyActive"
   | Inactive -> `String "Inactive"
+  | Unknown_value v -> `String v
 
 let policy_name_to_yojson = string_to_yojson
 
 let policy_type_to_yojson (x : policy_type) =
-  match x with TargetTrackingScaling -> `String "TargetTrackingScaling"
+  match x with
+  | TargetTrackingScaling -> `String "TargetTrackingScaling"
+  | Unknown_value v -> `String v
 
 let scaling_policy_to_yojson (x : scaling_policy) =
   assoc_to_yojson
@@ -269,6 +280,7 @@ let scaling_plan_status_code_to_yojson (x : scaling_plan_status_code) =
   | CreationInProgress -> `String "CreationInProgress"
   | ActiveWithProblems -> `String "ActiveWithProblems"
   | Active -> `String "Active"
+  | Unknown_value v -> `String v
 
 let scaling_plan_to_yojson (x : scaling_plan) =
   assoc_to_yojson
@@ -328,6 +340,7 @@ let forecast_data_type_to_yojson (x : forecast_data_type) =
   | ScheduledActionMinCapacity -> `String "ScheduledActionMinCapacity"
   | LoadForecast -> `String "LoadForecast"
   | CapacityForecast -> `String "CapacityForecast"
+  | Unknown_value v -> `String v
 
 let get_scaling_plan_resource_forecast_data_request_to_yojson
     (x : get_scaling_plan_resource_forecast_data_request) =

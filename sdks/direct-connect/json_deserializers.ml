@@ -20,7 +20,7 @@ let address_family_of_yojson (tree : t) path =
   ((match tree with
     | `String "ipv6" -> IPv6
     | `String "ipv4" -> IPv4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AddressFamily" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AddressFamily")
      : address_family)
     : address_family)
@@ -37,8 +37,7 @@ let virtual_interface_state_of_yojson (tree : t) path =
     | `String "pending" -> Pending
     | `String "verifying" -> Verifying
     | `String "confirming" -> Confirming
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "VirtualInterfaceState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VirtualInterfaceState")
      : virtual_interface_state)
     : virtual_interface_state)
@@ -67,7 +66,7 @@ let bgp_peer_state_of_yojson (tree : t) path =
     | `String "available" -> Available
     | `String "pending" -> Pending
     | `String "verifying" -> Verifying
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BGPPeerState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BGPPeerState")
      : bgp_peer_state)
     : bgp_peer_state)
@@ -77,7 +76,7 @@ let bgp_status_of_yojson (tree : t) path =
     | `String "unknown" -> Unknown
     | `String "down" -> Down
     | `String "up" -> Up
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BGPStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BGPStatus")
      : bgp_status)
     : bgp_status)
@@ -323,7 +322,7 @@ let lag_state_of_yojson (tree : t) path =
     | `String "available" -> Available
     | `String "pending" -> Pending
     | `String "requested" -> Requested
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LagState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LagState")
      : lag_state)
     : lag_state)
@@ -342,7 +341,7 @@ let connection_state_of_yojson (tree : t) path =
     | `String "pending" -> Pending
     | `String "requested" -> Requested
     | `String "ordering" -> Ordering
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionState")
      : connection_state)
     : connection_state)
@@ -355,8 +354,7 @@ let has_logical_redundancy_of_yojson (tree : t) path =
     | `String "no" -> No
     | `String "yes" -> Yes
     | `String "unknown" -> Unknown
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "HasLogicalRedundancy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HasLogicalRedundancy")
      : has_logical_redundancy)
     : has_logical_redundancy)
@@ -508,8 +506,7 @@ let direct_connect_gateway_state_of_yojson (tree : t) path =
     | `String "deleting" -> Deleting
     | `String "available" -> Available
     | `String "pending" -> Pending
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DirectConnectGatewayState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectConnectGatewayState")
      : direct_connect_gateway_state)
     : direct_connect_gateway_state)
@@ -570,9 +567,7 @@ let direct_connect_gateway_association_state_of_yojson (tree : t) path =
     | `String "disassociating" -> Disassociating
     | `String "associated" -> Associated
     | `String "associating" -> Associating
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "DirectConnectGatewayAssociationState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectConnectGatewayAssociationState")
      : direct_connect_gateway_association_state)
     : direct_connect_gateway_association_state)
@@ -583,7 +578,7 @@ let gateway_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "transitGateway" -> TransitGateway
     | `String "virtualPrivateGateway" -> VirtualPrivateGateway
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GatewayType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GatewayType")
      : gateway_type)
     : gateway_type)
@@ -972,7 +967,7 @@ let loa_content_of_yojson = blob_of_yojson
 let loa_content_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "application/pdf" -> PDF
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LoaContentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LoaContentType")
      : loa_content_type)
     : loa_content_type)
@@ -1029,7 +1024,7 @@ let interconnect_state_of_yojson (tree : t) path =
     | `String "available" -> Available
     | `String "pending" -> Pending
     | `String "requested" -> Requested
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InterconnectState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InterconnectState")
      : interconnect_state)
     : interconnect_state)
@@ -1169,9 +1164,7 @@ let direct_connect_gateway_attachment_state_of_yojson (tree : t) path =
     | `String "detaching" -> Detaching
     | `String "attached" -> Attached
     | `String "attaching" -> Attaching
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "DirectConnectGatewayAttachmentState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectConnectGatewayAttachmentState")
      : direct_connect_gateway_attachment_state)
     : direct_connect_gateway_attachment_state)
@@ -1180,8 +1173,7 @@ let direct_connect_gateway_attachment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PrivateVirtualInterface" -> PrivateVirtualInterface
     | `String "TransitVirtualInterface" -> TransitVirtualInterface
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DirectConnectGatewayAttachmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectConnectGatewayAttachmentType")
      : direct_connect_gateway_attachment_type)
     : direct_connect_gateway_attachment_type)
@@ -1297,10 +1289,7 @@ let direct_connect_gateway_association_proposal_state_of_yojson (tree : t) path 
     | `String "deleted" -> Deleted
     | `String "accepted" -> Accepted
     | `String "requested" -> Requested
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "DirectConnectGatewayAssociationProposalState"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectConnectGatewayAssociationProposalState")
      : direct_connect_gateway_association_proposal_state)
     : direct_connect_gateway_association_proposal_state)
@@ -1393,7 +1382,7 @@ let nni_partner_type_of_yojson (tree : t) path =
     | `String "nonPartner" -> NonPartner
     | `String "v2" -> V2
     | `String "v1" -> V1
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NniPartnerType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NniPartnerType")
      : nni_partner_type)
     : nni_partner_type)

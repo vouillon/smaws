@@ -3,6 +3,7 @@ open Types
 let unit_of_xml _ = ()
 
 let foo_union_of_xml i =
+  let unknown__ = ref None in
   let r_integer = ref None in
   let r_string_ = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "integer"; "string" ] (fun tag _ ->
@@ -10,13 +11,18 @@ let foo_union_of_xml i =
       | "integer" ->
           r_integer := Some (int_of_string (Smaws_Lib.Xml.Parse.Read.element i "integer" ()))
       | "string" -> r_string_ := Some (Smaws_Lib.Xml.Parse.Read.element i "string" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_integer with
    | Some v -> Integer v
    | None -> (
        match ( ! ) r_string_ with
        | Some v -> String v
-       | None -> failwith "no union member present in xml response")
+       | None -> (
+           match !unknown__ with
+           | Some tag -> Unknown_value tag
+           | None -> failwith "no union member present in xml response"))
     : foo_union)
 
 let union_set_of_xml i =
@@ -116,7 +122,7 @@ let integer_list_of_xml i =
 
 let integer_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "3" -> C | "2" -> B | "1" -> A | _ -> failwith "unknown enum value"
+  (match s with "3" -> C | "2" -> B | "1" -> A | _ -> Unknown_value (int_of_string s)
     : integer_enum)
 
 let integer_enum_set_of_xml i =
@@ -151,7 +157,7 @@ let foo_enum_of_xml i =
    | "Bar" -> BAR
    | "Baz" -> BAZ
    | "Foo" -> FOO
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : foo_enum)
 
 let foo_enum_set_of_xml i =

@@ -5,8 +5,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "BUSINESS_VALIDATION_FAILED" -> BUSINESS_VALIDATION_FAILED
     | `String "REQUEST_VALIDATION_FAILED" -> REQUEST_VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -36,7 +35,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_field_list_of_yojson "fieldList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
@@ -77,7 +79,7 @@ let coverage_of_yojson (tree : t) path =
   ((match tree with
     | `String "MANAGEMENT_ACCOUNT_ONLY" -> MANAGEMENT_ACCOUNT_ONLY
     | `String "ENTIRE_ORGANIZATION" -> ENTIRE_ORGANIZATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Coverage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Coverage")
      : coverage)
     : coverage)
@@ -92,7 +94,10 @@ let resold_enterprise_of_yojson tree path =
      tam_location =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "tamLocation" _list path;
-     coverage = value_for_key coverage_of_yojson "coverage" _list path;
+     coverage =
+       value_for_key_or
+         ~default:(Unknown_value "" : coverage)
+         coverage_of_yojson "coverage" _list path;
    }
     : resold_enterprise)
 
@@ -100,7 +105,7 @@ let provider_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISTRIBUTION_SELLER" -> DISTRIBUTION_SELLER
     | `String "DISTRIBUTOR" -> DISTRIBUTOR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Provider" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Provider")
      : provider)
     : provider)
@@ -112,7 +117,10 @@ let partner_led_support_of_yojson tree path =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "tamLocation" _list path;
      provider = option_of_yojson (value_for_key provider_of_yojson "provider") _list path;
-     coverage = value_for_key coverage_of_yojson "coverage" _list path;
+     coverage =
+       value_for_key_or
+         ~default:(Unknown_value "" : coverage)
+         coverage_of_yojson "coverage" _list path;
    }
     : partner_led_support)
 
@@ -124,7 +132,10 @@ let resold_unified_operations_of_yojson tree path =
      tam_location =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "tamLocation" _list path;
-     coverage = value_for_key coverage_of_yojson "coverage" _list path;
+     coverage =
+       value_for_key_or
+         ~default:(Unknown_value "" : coverage)
+         coverage_of_yojson "coverage" _list path;
    }
     : resold_unified_operations)
 
@@ -135,7 +146,7 @@ let support_plan_of_yojson (tree : t) path =
        ResoldUnifiedOperations (resold_unified_operations_of_yojson value_ path)
    | "partnerLedSupport" -> PartnerLedSupport (partner_led_support_of_yojson value_ path)
    | "resoldEnterprise" -> ResoldEnterprise (resold_enterprise_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "SupportPlan" unknown)
+   | unknown -> Unknown_value unknown
     : support_plan)
 
 let update_relationship_request_of_yojson tree path =
@@ -311,8 +322,7 @@ let tag_resource_request_of_yojson tree path =
 let start_service_period_type_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpdatedAt" -> UPDATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StartServicePeriodTypeSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StartServicePeriodTypeSortName")
      : start_service_period_type_sort_name)
     : start_service_period_type_sort_name)
@@ -321,7 +331,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "Descending" -> DESCENDING
     | `String "Ascending" -> ASCENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -329,8 +339,14 @@ let sort_order_of_yojson (tree : t) path =
 let start_service_period_type_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key start_service_period_type_sort_name_of_yojson "sortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "sortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : start_service_period_type_sort_name)
+         start_service_period_type_sort_name_of_yojson "sortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "sortOrder" _list path;
    }
     : start_service_period_type_sort)
 
@@ -338,7 +354,7 @@ let service_period_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FIXED_COMMITMENT_PERIOD" -> FIXED_COMMITMENT_PERIOD
     | `String "MINIMUM_NOTICE_PERIOD" -> MINIMUM_NOTICE_PERIOD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServicePeriodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServicePeriodType")
      : service_period_type)
     : service_period_type)
@@ -367,7 +383,9 @@ let start_service_period_payload_of_yojson tree path =
      minimum_notice_days =
        option_of_yojson (value_for_key minimum_notice_days_of_yojson "minimumNoticeDays") _list path;
      service_period_type =
-       value_for_key service_period_type_of_yojson "servicePeriodType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : service_period_type)
+         service_period_type_of_yojson "servicePeriodType" _list path;
      note = option_of_yojson (value_for_key note_of_yojson "note") _list path;
      program_management_account_identifier =
        value_for_key_or ~default:"" program_management_account_identifier_of_yojson
@@ -411,7 +429,7 @@ let sector_of_yojson (tree : t) path =
     | `String "GOVERNMENT_EXCEPTION" -> GOVERNMENT_EXCEPTION
     | `String "GOVERNMENT" -> GOVERNMENT
     | `String "COMMERCIAL" -> COMMERCIAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Sector" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Sector")
      : sector)
     : sector)
@@ -419,8 +437,7 @@ let sector_of_yojson (tree : t) path =
 let revoke_service_period_type_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpdatedAt" -> UPDATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RevokeServicePeriodTypeSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RevokeServicePeriodTypeSortName")
      : revoke_service_period_type_sort_name)
     : revoke_service_period_type_sort_name)
@@ -428,8 +445,14 @@ let revoke_service_period_type_sort_name_of_yojson (tree : t) path =
 let revoke_service_period_type_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key revoke_service_period_type_sort_name_of_yojson "sortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "sortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : revoke_service_period_type_sort_name)
+         revoke_service_period_type_sort_name_of_yojson "sortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "sortOrder" _list path;
    }
     : revoke_service_period_type_sort)
 
@@ -471,7 +494,7 @@ let resale_account_model_of_yojson (tree : t) path =
     | `String "SOLUTION_PROVIDER" -> SOLUTION_PROVIDER
     | `String "END_CUSTOMER" -> END_CUSTOMER
     | `String "DISTRIBUTOR" -> DISTRIBUTOR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResaleAccountModel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResaleAccountModel")
      : resale_account_model)
     : resale_account_model)
@@ -481,7 +504,7 @@ let association_type_of_yojson (tree : t) path =
     | `String "INTERNAL" -> INTERNAL
     | `String "END_CUSTOMER" -> END_CUSTOMER
     | `String "DOWNSTREAM_SELLER" -> DOWNSTREAM_SELLER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssociationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssociationType")
      : association_type)
     : association_type)
@@ -553,7 +576,7 @@ let handshake_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "ACCEPTED" -> ACCEPTED
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HandshakeStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakeStatus")
      : handshake_status)
     : handshake_status)
@@ -591,9 +614,7 @@ let reject_channel_handshake_request_of_yojson tree path =
 let program_management_account_type_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpdatedAt" -> UPDATED_AT
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ProgramManagementAccountTypeSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProgramManagementAccountTypeSortName")
      : program_management_account_type_sort_name)
     : program_management_account_type_sort_name)
@@ -601,8 +622,14 @@ let program_management_account_type_sort_name_of_yojson (tree : t) path =
 let program_management_account_type_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key program_management_account_type_sort_name_of_yojson "sortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "sortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : program_management_account_type_sort_name)
+         program_management_account_type_sort_name_of_yojson "sortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "sortOrder" _list path;
    }
     : program_management_account_type_sort)
 
@@ -611,7 +638,7 @@ let program_of_yojson (tree : t) path =
     | `String "DISTRIBUTION_SELLER" -> DISTRIBUTION_SELLER
     | `String "DISTRIBUTION" -> DISTRIBUTION
     | `String "SOLUTION_PROVIDER" -> SOLUTION_PROVIDER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Program" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Program")
      : program)
     : program)
@@ -628,8 +655,7 @@ let program_management_account_status_of_yojson (tree : t) path =
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProgramManagementAccountStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProgramManagementAccountStatus")
      : program_management_account_status)
     : program_management_account_status)
@@ -690,7 +716,7 @@ let participant_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECEIVER" -> RECEIVER
     | `String "SENDER" -> SENDER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParticipantType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParticipantType")
      : participant_type)
     : participant_type)
@@ -700,8 +726,7 @@ let next_token_of_yojson = string_of_yojson
 let list_relationships_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpdatedAt" -> UPDATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListRelationshipsSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListRelationshipsSortName")
      : list_relationships_sort_name)
     : list_relationships_sort_name)
@@ -709,8 +734,14 @@ let list_relationships_sort_name_of_yojson (tree : t) path =
 let list_relationships_sort_base_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key list_relationships_sort_name_of_yojson "sortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "sortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_relationships_sort_name)
+         list_relationships_sort_name_of_yojson "sortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "sortOrder" _list path;
    }
     : list_relationships_sort_base)
 
@@ -757,9 +788,7 @@ let list_relationships_request_of_yojson tree path =
 let list_program_management_accounts_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpdatedAt" -> UPDATED_AT
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ListProgramManagementAccountsSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListProgramManagementAccountsSortName")
      : list_program_management_accounts_sort_name)
     : list_program_management_accounts_sort_name)
@@ -768,8 +797,13 @@ let list_program_management_accounts_sort_base_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sort_by =
-       value_for_key list_program_management_accounts_sort_name_of_yojson "sortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "sortOrder" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : list_program_management_accounts_sort_name)
+         list_program_management_accounts_sort_name_of_yojson "sortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "sortOrder" _list path;
    }
     : list_program_management_accounts_sort_base)
 
@@ -820,8 +854,7 @@ let list_channel_handshakes_type_sort_of_yojson (tree : t) path =
        RevokeServicePeriodTypeSort (revoke_service_period_type_sort_of_yojson value_ path)
    | "startServicePeriodTypeSort" ->
        StartServicePeriodTypeSort (start_service_period_type_sort_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ListChannelHandshakesTypeSort" unknown)
+   | unknown -> Unknown_value unknown
     : list_channel_handshakes_type_sort)
 
 let list_channel_handshakes_type_filters_of_yojson (tree : t) path =
@@ -834,8 +867,7 @@ let list_channel_handshakes_type_filters_of_yojson (tree : t) path =
        RevokeServicePeriodTypeFilters (revoke_service_period_type_filters_of_yojson value_ path)
    | "startServicePeriodTypeFilters" ->
        StartServicePeriodTypeFilters (start_service_period_type_filters_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ListChannelHandshakesTypeFilters" unknown)
+   | unknown -> Unknown_value unknown
     : list_channel_handshakes_type_filters)
 
 let handshake_type_of_yojson (tree : t) path =
@@ -843,7 +875,7 @@ let handshake_type_of_yojson (tree : t) path =
     | `String "PROGRAM_MANAGEMENT_ACCOUNT" -> PROGRAM_MANAGEMENT_ACCOUNT
     | `String "REVOKE_SERVICE_PERIOD" -> REVOKE_SERVICE_PERIOD
     | `String "START_SERVICE_PERIOD" -> START_SERVICE_PERIOD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HandshakeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakeType")
      : handshake_type)
     : handshake_type)
@@ -862,7 +894,7 @@ let handshake_detail_of_yojson (tree : t) path =
    | "startServicePeriodHandshakeDetail" ->
        StartServicePeriodHandshakeDetail
          (start_service_period_handshake_detail_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "HandshakeDetail" unknown)
+   | unknown -> Unknown_value unknown
     : handshake_detail)
 
 let channel_handshake_summary_of_yojson tree path =
@@ -935,9 +967,15 @@ let list_channel_handshakes_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     participant_type = value_for_key participant_type_of_yojson "participantType" _list path;
+     participant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant_type)
+         participant_type_of_yojson "participantType" _list path;
      catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
-     handshake_type = value_for_key handshake_type_of_yojson "handshakeType" _list path;
+     handshake_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : handshake_type)
+         handshake_type_of_yojson "handshakeType" _list path;
    }
     : list_channel_handshakes_request)
 
@@ -1022,7 +1060,8 @@ let create_relationship_request_of_yojson tree path =
        option_of_yojson (value_for_key support_plan_of_yojson "requestedSupportPlan") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     sector = value_for_key sector_of_yojson "sector" _list path;
+     sector =
+       value_for_key_or ~default:(Unknown_value "" : sector) sector_of_yojson "sector" _list path;
      resale_account_model =
        option_of_yojson
          (value_for_key resale_account_model_of_yojson "resaleAccountModel")
@@ -1034,7 +1073,10 @@ let create_relationship_request_of_yojson tree path =
      program_management_account_identifier =
        value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
-     association_type = value_for_key association_type_of_yojson "associationType" _list path;
+     association_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : association_type)
+         association_type_of_yojson "associationType" _list path;
      catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : create_relationship_request)
@@ -1067,7 +1109,8 @@ let create_program_management_account_request_of_yojson tree path =
      display_name =
        value_for_key_or ~default:"" program_management_account_display_name_of_yojson "displayName"
          _list path;
-     program = value_for_key program_of_yojson "program" _list path;
+     program =
+       value_for_key_or ~default:(Unknown_value "" : program) program_of_yojson "program" _list path;
      catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : create_program_management_account_request)
@@ -1097,8 +1140,7 @@ let channel_handshake_payload_of_yojson (tree : t) path =
        RevokeServicePeriodPayload (revoke_service_period_payload_of_yojson value_ path)
    | "startServicePeriodPayload" ->
        StartServicePeriodPayload (start_service_period_payload_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ChannelHandshakePayload" unknown)
+   | unknown -> Unknown_value unknown
     : channel_handshake_payload)
 
 let create_channel_handshake_request_of_yojson tree path =
@@ -1112,7 +1154,10 @@ let create_channel_handshake_request_of_yojson tree path =
        value_for_key_or ~default:"" associated_resource_identifier_of_yojson
          "associatedResourceIdentifier" _list path;
      catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
-     handshake_type = value_for_key handshake_type_of_yojson "handshakeType" _list path;
+     handshake_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : handshake_type)
+         handshake_type_of_yojson "handshakeType" _list path;
    }
     : create_channel_handshake_request)
 

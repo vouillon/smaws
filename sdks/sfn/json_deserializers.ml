@@ -19,8 +19,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "CANNOT_UPDATE_COMPLETED_MAP_RUN" -> CANNOT_UPDATE_COMPLETED_MAP_RUN
     | `String "MISSING_REQUIRED_PARAMETER" -> MISSING_REQUIRED_PARAMETER
     | `String "API_DOES_NOT_SUPPORT_LABELED_ARNS" -> API_DOES_NOT_SUPPORT_LABELED_ARNS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -42,9 +41,7 @@ let validate_state_machine_definition_severity_of_yojson (tree : t) path =
   ((match tree with
     | `String "WARNING" -> WARNING
     | `String "ERROR" -> ERROR
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ValidateStateMachineDefinitionSeverity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidateStateMachineDefinitionSeverity")
      : validate_state_machine_definition_severity)
     : validate_state_machine_definition_severity)
@@ -53,10 +50,7 @@ let validate_state_machine_definition_result_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "FAIL" -> FAIL
     | `String "OK" -> OK
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ValidateStateMachineDefinitionResultCode"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidateStateMachineDefinitionResultCode")
      : validate_state_machine_definition_result_code)
     : validate_state_machine_definition_result_code)
@@ -79,7 +73,9 @@ let validate_state_machine_definition_diagnostic_of_yojson tree path =
        value_for_key_or ~default:"" validate_state_machine_definition_code_of_yojson "code" _list
          path;
      severity =
-       value_for_key validate_state_machine_definition_severity_of_yojson "severity" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : validate_state_machine_definition_severity)
+         validate_state_machine_definition_severity_of_yojson "severity" _list path;
    }
     : validate_state_machine_definition_diagnostic)
 
@@ -97,7 +93,9 @@ let validate_state_machine_definition_output_of_yojson tree path =
        value_for_key_or ~default:[] validate_state_machine_definition_diagnostic_list_of_yojson
          "diagnostics" _list path;
      result_ =
-       value_for_key validate_state_machine_definition_result_code_of_yojson "result" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : validate_state_machine_definition_result_code)
+         validate_state_machine_definition_result_code_of_yojson "result" _list path;
    }
     : validate_state_machine_definition_output)
 
@@ -108,7 +106,7 @@ let state_machine_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXPRESS" -> EXPRESS
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StateMachineType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StateMachineType")
      : state_machine_type)
     : state_machine_type)
@@ -152,7 +150,7 @@ let log_level_of_yojson (tree : t) path =
     | `String "FATAL" -> FATAL
     | `String "ERROR" -> ERROR
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogLevel")
      : log_level)
     : log_level)
@@ -204,7 +202,7 @@ let encryption_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER_MANAGED_KMS_KEY" -> CUSTOMER_MANAGED_KMS_KEY
     | `String "AWS_OWNED_KEY" -> AWS_OWNED_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionType")
      : encryption_type)
     : encryption_type)
@@ -212,7 +210,10 @@ let encryption_type_of_yojson (tree : t) path =
 let encryption_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key encryption_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_type)
+         encryption_type_of_yojson "type" _list path;
      kms_data_key_reuse_period_seconds =
        option_of_yojson
          (value_for_key kms_data_key_reuse_period_seconds_of_yojson "kmsDataKeyReusePeriodSeconds")
@@ -517,7 +518,7 @@ let test_execution_status_of_yojson (tree : t) path =
     | `String "RETRIABLE" -> RETRIABLE
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TestExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestExecutionStatus")
      : test_execution_status)
     : test_execution_status)
@@ -540,7 +541,7 @@ let inspection_level_of_yojson (tree : t) path =
     | `String "TRACE" -> TRACE
     | `String "DEBUG" -> DEBUG
     | `String "INFO" -> INFO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InspectionLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InspectionLevel")
      : inspection_level)
     : inspection_level)
@@ -560,8 +561,7 @@ let mock_response_validation_mode_of_yojson (tree : t) path =
     | `String "NONE" -> NONE
     | `String "PRESENT" -> PRESENT
     | `String "STRICT" -> STRICT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MockResponseValidationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MockResponseValidationMode")
      : mock_response_validation_mode)
     : mock_response_validation_mode)
@@ -772,7 +772,7 @@ let sync_execution_status_of_yojson (tree : t) path =
     | `String "TIMED_OUT" -> TIMED_OUT
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SyncExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SyncExecutionStatus")
      : sync_execution_status)
     : sync_execution_status)
@@ -803,7 +803,7 @@ let kms_key_state_of_yojson (tree : t) path =
     | `String "PENDING_IMPORT" -> PENDING_IMPORT
     | `String "PENDING_DELETION" -> PENDING_DELETION
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KmsKeyState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KmsKeyState")
      : kms_key_state)
     : kms_key_state)
@@ -846,7 +846,7 @@ let state_machine_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETING" -> DELETING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StateMachineStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StateMachineStatus")
      : state_machine_status)
     : state_machine_status)
@@ -858,7 +858,10 @@ let state_machine_list_item_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "creationDate" _list path;
-     type_ = value_for_key state_machine_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : state_machine_type)
+         state_machine_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
      state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
@@ -973,7 +976,10 @@ let start_sync_execution_output_of_yojson tree path =
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     status = value_for_key sync_execution_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : sync_execution_status)
+         sync_execution_status_of_yojson "status" _list path;
      stop_date =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -992,7 +998,7 @@ let included_data_of_yojson (tree : t) path =
   ((match tree with
     | `String "METADATA_ONLY" -> METADATA_ONLY
     | `String "ALL_DATA" -> ALL_DATA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IncludedData" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IncludedData")
      : included_data)
     : included_data)
@@ -1156,7 +1162,7 @@ let map_run_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "RUNNING" -> RUNNING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MapRunStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MapRunStatus")
      : map_run_status)
     : map_run_status)
@@ -1339,7 +1345,7 @@ let execution_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "RUNNING" -> RUNNING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatus")
      : execution_status)
     : execution_status)
@@ -1361,7 +1367,10 @@ let execution_list_item_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startDate" _list path;
-     status = value_for_key execution_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_status)
+         execution_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
      state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
      execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
@@ -1383,8 +1392,7 @@ let execution_redrive_filter_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_REDRIVEN" -> NOT_REDRIVEN
     | `String "REDRIVEN" -> REDRIVEN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExecutionRedriveFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionRedriveFilter")
      : execution_redrive_filter)
     : execution_redrive_filter)
@@ -1562,7 +1570,7 @@ let history_event_type_of_yojson (tree : t) path =
     | `String "ActivityScheduleFailed" -> ActivityScheduleFailed
     | `String "ActivityScheduled" -> ActivityScheduled
     | `String "ActivityFailed" -> ActivityFailed
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HistoryEventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HistoryEventType")
      : history_event_type)
     : history_event_type)
@@ -1858,7 +1866,10 @@ let history_event_of_yojson tree path =
      previous_event_id =
        Some (value_for_key_or ~default:0L event_id_of_yojson "previousEventId" _list path);
      id = value_for_key_or ~default:0L event_id_of_yojson "id" _list path;
-     type_ = value_for_key history_event_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : history_event_type)
+         history_event_type_of_yojson "type" _list path;
      timestamp =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1923,8 +1934,7 @@ let execution_redrive_status_of_yojson (tree : t) path =
     | `String "REDRIVABLE_BY_MAP_RUN" -> REDRIVABLE_BY_MAP_RUN
     | `String "NOT_REDRIVABLE" -> NOT_REDRIVABLE
     | `String "REDRIVABLE" -> REDRIVABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExecutionRedriveStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionRedriveStatus")
      : execution_redrive_status)
     : execution_redrive_status)
@@ -1956,7 +1966,10 @@ let describe_state_machine_output_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "creationDate" _list path;
-     type_ = value_for_key state_machine_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : state_machine_type)
+         state_machine_type_of_yojson "type" _list path;
      role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path;
      definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
      status = option_of_yojson (value_for_key state_machine_status_of_yojson "status") _list path;
@@ -2094,7 +2107,10 @@ let describe_map_run_output_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startDate" _list path;
-     status = value_for_key map_run_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : map_run_status)
+         map_run_status_of_yojson "status" _list path;
      execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
      map_run_arn = value_for_key_or ~default:"" long_arn_of_yojson "mapRunArn" _list path;
    }
@@ -2140,7 +2156,10 @@ let describe_execution_output_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startDate" _list path;
-     status = value_for_key execution_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_status)
+         execution_status_of_yojson "status" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
      state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
      execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;

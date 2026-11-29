@@ -31,7 +31,11 @@ type nonrec scheduled_query_name = string [@@ocaml.doc ""]
 
 type nonrec scheduled_query_description = string [@@ocaml.doc ""]
 
-type nonrec query_language = PPL [@ocaml.doc ""] | SQL [@ocaml.doc ""] | CWLI [@ocaml.doc ""]
+type nonrec query_language =
+  | PPL [@ocaml.doc ""]
+  | SQL [@ocaml.doc ""]
+  | CWLI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_string = string [@@ocaml.doc ""]
@@ -81,10 +85,16 @@ type nonrec destination_configuration = {
   "Configuration for where to deliver scheduled query results. Specifies the destination type and \
    associated settings for result delivery."]
 
-type nonrec scheduled_query_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec scheduled_query_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec schedule_type = AWS_MANAGED [@ocaml.doc ""] | CUSTOMER_MANAGED [@ocaml.doc ""]
+type nonrec schedule_type =
+  | AWS_MANAGED [@ocaml.doc ""]
+  | CUSTOMER_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -95,6 +105,7 @@ type nonrec execution_status =
   | Complete [@ocaml.doc ""]
   | InvalidQuery [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_scheduled_query_response = {
@@ -234,6 +245,7 @@ type nonrec evaluation_frequency =
   | TEN_MIN [@ocaml.doc ""]
   | FIVE_MIN [@ocaml.doc ""]
   | ONE_MIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_pattern = string [@@ocaml.doc ""]
@@ -317,7 +329,11 @@ type nonrec anomaly_id = string [@@ocaml.doc ""]
 
 type nonrec pattern_id = string [@@ocaml.doc ""]
 
-type nonrec suppression_type = INFINITE [@ocaml.doc ""] | LIMITED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec suppression_type =
+  | INFINITE [@ocaml.doc ""]
+  | LIMITED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
 
@@ -325,6 +341,7 @@ type nonrec suppression_unit =
   | HOURS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
   | SECONDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec suppression_period = {
@@ -423,6 +440,7 @@ type nonrec type_ =
   | DOUBLE [@ocaml.doc ""]
   | INTEGER [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec type_converter_entry = {
@@ -469,13 +487,17 @@ type nonrec query_id = string [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
 
-type nonrec scheduled_query_destination_type = S3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scheduled_query_destination_type =
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec action_status =
   | COMPLETE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | CLIENT_ERROR [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_query_destination = {
@@ -729,7 +751,11 @@ type nonrec grok = {
 
 type nonrec flatten = bool [@@ocaml.doc ""]
 
-type nonrec flattened_element = LAST [@ocaml.doc ""] | FIRST [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec flattened_element =
+  | LAST [@ocaml.doc ""]
+  | FIRST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_to_map = {
   flattened_element : flattened_element option;
@@ -897,9 +923,14 @@ type nonrec event_source =
   | VPC_FLOW [@ocaml.doc ""]
   | ROUTE53_RESOLVER [@ocaml.doc ""]
   | CLOUD_TRAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ocsf_version = V1_5 [@ocaml.doc ""] | V1_1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ocsf_version =
+  | V1_5 [@ocaml.doc ""]
+  | V1_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec mapping_version = string [@@ocaml.doc ""]
 
@@ -1284,7 +1315,10 @@ type nonrec table_fields = string_ list [@@ocaml.doc ""]
 
 type nonrec system_field = string [@@ocaml.doc ""]
 
-type nonrec syslog_source_type = VPCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec syslog_source_type =
+  | VPCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec log_group_arn = string [@@ocaml.doc ""]
 
@@ -1304,7 +1338,10 @@ type nonrec syslog_configuration = {
 
 type nonrec syslog_configurations = syslog_configuration list [@@ocaml.doc ""]
 
-type nonrec suppression_state = UNSUPPRESSED [@ocaml.doc ""] | SUPPRESSED [@ocaml.doc ""]
+type nonrec suppression_state =
+  | UNSUPPRESSED [@ocaml.doc ""]
+  | SUPPRESSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec success = bool [@@ocaml.doc ""]
@@ -1313,7 +1350,10 @@ type nonrec filter_name = string [@@ocaml.doc ""]
 
 type nonrec destination_arn = string [@@ocaml.doc ""]
 
-type nonrec distribution = ByLogStream [@ocaml.doc ""] | Random [@ocaml.doc ""]
+type nonrec distribution =
+  | ByLogStream [@ocaml.doc ""]
+  | Random [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The method used to distribute log data to the destination, which can be either random or \
    grouped by log stream."]
@@ -1377,7 +1417,11 @@ type nonrec stop_query_request = {
 
 type nonrec stats_value = float [@@ocaml.doc ""]
 
-type nonrec state = Baseline [@ocaml.doc ""] | Suppressed [@ocaml.doc ""] | Active [@ocaml.doc ""]
+type nonrec state =
+  | Baseline [@ocaml.doc ""]
+  | Suppressed [@ocaml.doc ""]
+  | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_query_response = {
@@ -1594,6 +1638,8 @@ type nonrec start_live_tail_response_stream =
       [@ocaml.doc
         "This object contains information about this Live Tail session, including the log groups \
          included and the log stream filters, if any."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "This object includes the stream returned by your {{: \
    https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartLiveTail.html \
@@ -1673,6 +1719,7 @@ type nonrec standard_unit =
   | Milliseconds [@ocaml.doc ""]
   | Microseconds [@ocaml.doc ""]
   | Seconds [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_quota_exceeded_exception = { message : message option [@ocaml.doc ""] }
@@ -1695,7 +1742,10 @@ type nonrec searched_log_stream = {
 
 type nonrec searched_log_streams = searched_log_stream list [@@ocaml.doc ""]
 
-type nonrec scope = ALL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scope =
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scheduled_query_summary = {
   last_updated_time : timestamp option;
@@ -1757,6 +1807,7 @@ type nonrec s3_table_integration_source_status =
   | FAILED [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_table_integration_source_status_reason = string [@@ocaml.doc ""]
@@ -1804,7 +1855,11 @@ type nonrec policy_name = string [@@ocaml.doc ""]
 
 type nonrec policy_document = string [@@ocaml.doc ""]
 
-type nonrec policy_scope = RESOURCE [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_scope =
+  | RESOURCE [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec expected_revision_id = string [@@ocaml.doc ""]
 
@@ -1876,6 +1931,8 @@ type nonrec resource_config =
       [@ocaml.doc
         "This structure contains configuration details about an integration between CloudWatch \
          Logs and OpenSearch Service."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "This structure contains configuration details about an integration between CloudWatch Logs and \
    another entity."]
@@ -1904,6 +1961,7 @@ type nonrec entity_rejection_error_type =
   | INVALID_KEY_ATTRIBUTE [@ocaml.doc ""]
   | INVALID_TYPE_VALUE [@ocaml.doc ""]
   | INVALID_ENTITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rejected_entity_info = {
@@ -1944,6 +2002,7 @@ type nonrec query_status =
   | Complete [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
   | Scheduled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_statistics = {
@@ -2480,6 +2539,7 @@ type nonrec integration_status =
   | FAILED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_integration_response = {
@@ -2493,7 +2553,10 @@ type nonrec put_integration_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec integration_type = OPENSEARCH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec integration_type =
+  | OPENSEARCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec put_integration_request = {
   integration_type : integration_type;
@@ -2506,7 +2569,11 @@ type nonrec put_integration_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec index_source = LOG_GROUP [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec index_source =
+  | LOG_GROUP [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec index_policy = {
   source : index_source option;
@@ -2636,10 +2703,16 @@ type nonrec delivery_source_configuration =
   (delivery_source_configuration_key * delivery_source_configuration_value) list
 [@@ocaml.doc ""]
 
-type nonrec delivery_source_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec delivery_source_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec delivery_source_status_reason = RESOURCE_DELETED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec delivery_source_status_reason =
+  | RESOURCE_DELETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec delivery_source = {
   status_reason : delivery_source_status_reason option;
@@ -2777,6 +2850,7 @@ type nonrec delivery_destination_type =
   | FH [@ocaml.doc ""]
   | CWL [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec output_format =
@@ -2785,6 +2859,7 @@ type nonrec output_format =
   | W3C [@ocaml.doc ""]
   | PLAIN [@ocaml.doc ""]
   | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_destination_configuration = {
@@ -2973,6 +3048,7 @@ type nonrec policy_type =
   | FIELD_INDEX_POLICY [@ocaml.doc ""]
   | SUBSCRIPTION_FILTER_POLICY [@ocaml.doc ""]
   | DATA_PROTECTION_POLICY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_policy = {
@@ -3175,7 +3251,10 @@ type nonrec output_log_events = output_log_event list [@@ocaml.doc ""]
 
 type nonrec output_formats = output_format list [@@ocaml.doc ""]
 
-type nonrec order_by = LastEventTime [@ocaml.doc ""] | LogStreamName [@ocaml.doc ""]
+type nonrec order_by =
+  | LastEventTime [@ocaml.doc ""]
+  | LogStreamName [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec open_search_workspace_id = string [@@ocaml.doc ""]
@@ -3184,6 +3263,7 @@ type nonrec open_search_resource_status_type =
   | ERROR [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integration_status_message = string [@@ocaml.doc ""]
@@ -3574,6 +3654,7 @@ type nonrec log_group_class =
   | DELIVERY [@ocaml.doc ""]
   | INFREQUENT_ACCESS [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_group_summary = {
@@ -3687,6 +3768,7 @@ type nonrec anomaly_detector_status =
   | ANALYZING [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec epoch_millis = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -3952,6 +4034,7 @@ type nonrec list_aggregate_log_group_summaries_response = {
 type nonrec list_aggregate_log_group_summaries_group_by =
   | DATA_SOURCE_NAME_AND_TYPE [@ocaml.doc ""]
   | DATA_SOURCE_NAME_TYPE_AND_FORMAT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_log_groups_request_limit = int [@@ocaml.doc ""]
@@ -4235,6 +4318,8 @@ type nonrec get_log_object_response_stream =
          when there's an issue with the internal streaming mechanism used by the GetLogObject \
          operation."]
   | Fields of fields_data [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A stream of structured log data returned by the GetLogObject operation. This stream contains \
    log events with their associated metadata and extracted fields."]
@@ -4459,6 +4544,8 @@ type nonrec integration_details =
       [@ocaml.doc
         "This structure contains complete information about one integration between CloudWatch \
          Logs and OpenSearch Service."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "This structure contains information about the integration configuration. For an integration \
    with OpenSearch Service, this includes information about OpenSearch Service resources such as \
@@ -5007,9 +5094,13 @@ type nonrec data_protection_status =
   | ARCHIVED [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
   | ACTIVATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec inherited_property = ACCOUNT_DATA_PROTECTION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec inherited_property =
+  | ACCOUNT_DATA_PROTECTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec inherited_properties = inherited_property list [@@ocaml.doc ""]
 
@@ -5199,6 +5290,7 @@ type nonrec import_status =
   | COMPLETED [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_statistics = {
@@ -5316,7 +5408,11 @@ type nonrec describe_import_task_batches_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec index_type = FIELD_INDEX [@ocaml.doc ""] | FACET [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec index_type =
+  | FIELD_INDEX [@ocaml.doc ""]
+  | FACET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec field_index = {
   type_ : index_type option;
@@ -5381,6 +5477,7 @@ type nonrec export_task_status_code =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_task_status_message = string [@@ocaml.doc ""]
@@ -5574,6 +5671,7 @@ type nonrec delivery_source_configuration_schema_value_type =
   | INT [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_source_configuration_supported_values =

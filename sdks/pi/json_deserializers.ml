@@ -9,7 +9,7 @@ let service_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DOCDB" -> DOCDB
     | `String "RDS" -> RDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceType")
      : service_type)
     : service_type)
@@ -24,7 +24,10 @@ let untag_resource_request_of_yojson tree path =
      tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
      resource_ar_n =
        value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : untag_resource_request)
 
@@ -49,7 +52,7 @@ let text_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "MARKDOWN" -> MARKDOWN
     | `String "PLAIN_TEXT" -> PLAIN_TEXT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TextFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TextFormat")
      : text_format)
     : text_format)
@@ -76,7 +79,10 @@ let tag_resource_request_of_yojson tree path =
      tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
      resource_ar_n =
        value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : tag_resource_request)
 
@@ -87,7 +93,7 @@ let severity_of_yojson (tree : t) path =
     | `String "HIGH" -> HIGH
     | `String "MEDIUM" -> MEDIUM
     | `String "LOW" -> LOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Severity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Severity")
      : severity)
     : severity)
@@ -155,7 +161,7 @@ let period_alignment_of_yojson (tree : t) path =
   ((match tree with
     | `String "START_TIME" -> START_TIME
     | `String "END_TIME" -> END_TIME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PeriodAlignment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PeriodAlignment")
      : period_alignment)
     : period_alignment)
@@ -170,7 +176,10 @@ let list_tags_for_resource_request_of_yojson tree path =
   ({
      resource_ar_n =
        value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -181,7 +190,7 @@ let analysis_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "RUNNING" -> RUNNING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AnalysisStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnalysisStatus")
      : analysis_status)
     : analysis_status)
@@ -226,7 +235,10 @@ let list_performance_analysis_reports_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : list_performance_analysis_reports_request)
 
@@ -253,7 +265,10 @@ let list_performance_analysis_report_recommendations_request_of_yojson tree path
      analysis_report_id =
        value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : list_performance_analysis_report_recommendations_request)
 
@@ -275,7 +290,10 @@ let list_available_resource_metrics_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      metric_types = value_for_key_or ~default:[] metric_type_list_of_yojson "MetricTypes" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : list_available_resource_metrics_request)
 
@@ -328,7 +346,7 @@ let fine_grained_action_of_yojson (tree : t) path =
     | `String "GetResourceMetrics" -> GET_RESOURCE_METRICS
     | `String "GetDimensionKeyDetails" -> GET_DIMENSION_KEY_DETAILS
     | `String "DescribeDimensionKeys" -> DESCRIBE_DIMENSION_KEYS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FineGrainedAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FineGrainedAction")
      : fine_grained_action)
     : fine_grained_action)
@@ -347,7 +365,10 @@ let list_available_resource_dimensions_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      metrics = value_for_key_or ~default:[] dimensions_metric_list_of_yojson "Metrics" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : list_available_resource_dimensions_request)
 
@@ -441,7 +462,10 @@ let get_resource_metrics_request_of_yojson tree path =
      metric_queries =
        value_for_key_or ~default:[] metric_query_list_of_yojson "MetricQueries" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : get_resource_metrics_request)
 
@@ -453,7 +477,7 @@ let feature_status_of_yojson (tree : t) path =
     | `String "UNSUPPORTED" -> UNSUPPORTED
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FeatureStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FeatureStatus")
      : feature_status)
     : feature_status)
@@ -479,7 +503,10 @@ let get_resource_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : get_resource_metadata_request)
 
@@ -487,7 +514,7 @@ let context_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONTEXTUAL" -> CONTEXTUAL
     | `String "CAUSAL" -> CAUSAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContextType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContextType")
      : context_type)
     : context_type)
@@ -570,7 +597,7 @@ let get_performance_analysis_report_response_of_yojson tree path =
 let accept_language_of_yojson (tree : t) path =
   ((match tree with
     | `String "EN_US" -> EN_US
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AcceptLanguage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AcceptLanguage")
      : accept_language)
     : accept_language)
@@ -584,7 +611,10 @@ let get_performance_analysis_report_request_of_yojson tree path =
      analysis_report_id =
        value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : get_performance_analysis_report_request)
 
@@ -593,7 +623,7 @@ let detail_status_of_yojson (tree : t) path =
     | `String "UNAVAILABLE" -> UNAVAILABLE
     | `String "PROCESSING" -> PROCESSING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DetailStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DetailStatus")
      : detail_status)
     : detail_status)
@@ -629,7 +659,10 @@ let get_dimension_key_details_request_of_yojson tree path =
        value_for_key_or ~default:"" request_string_of_yojson "GroupIdentifier" _list path;
      group = value_for_key_or ~default:"" request_string_of_yojson "Group" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : get_dimension_key_details_request)
 
@@ -703,7 +736,10 @@ let describe_dimension_keys_request_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          iso_timestamp_of_yojson "StartTime" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : describe_dimension_keys_request)
 
@@ -717,7 +753,10 @@ let delete_performance_analysis_report_request_of_yojson tree path =
      analysis_report_id =
        value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : delete_performance_analysis_report_request)
 
@@ -739,6 +778,9 @@ let create_performance_analysis_report_request_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          iso_timestamp_of_yojson "StartTime" _list path;
      identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
-     service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
+     service_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_type)
+         service_type_of_yojson "ServiceType" _list path;
    }
     : create_performance_analysis_report_request)

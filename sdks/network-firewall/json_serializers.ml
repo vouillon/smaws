@@ -22,6 +22,7 @@ let firewall_status_value_to_yojson (x : firewall_status_value) =
   | READY -> `String "READY"
   | DELETING -> `String "DELETING"
   | PROVISIONING -> `String "PROVISIONING"
+  | Unknown_value v -> `String v
 
 let az_subnet_to_yojson = string_to_yojson
 let endpoint_id_to_yojson = string_to_yojson
@@ -34,6 +35,7 @@ let attachment_status_to_yojson (x : attachment_status) =
   | FAILED -> `String "FAILED"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let status_message_to_yojson = string_to_yojson
 
@@ -66,7 +68,11 @@ let resource_id_to_yojson = string_to_yojson
 let collection_member__string_to_yojson = string_to_yojson
 
 let ip_address_type_to_yojson (x : ip_address_type) =
-  match x with IPV6 -> `String "IPV6" | IPV4 -> `String "IPV4" | DUALSTACK -> `String "DUALSTACK"
+  match x with
+  | IPV6 -> `String "IPV6"
+  | IPV4 -> `String "IPV4"
+  | DUALSTACK -> `String "DUALSTACK"
+  | Unknown_value v -> `String v
 
 let subnet_mapping_to_yojson (x : subnet_mapping) =
   assoc_to_yojson
@@ -110,6 +116,7 @@ let resource_status_to_yojson (x : resource_status) =
   | ERROR -> `String "ERROR"
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let last_update_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let number_of_associations_to_yojson = int_to_yojson
@@ -119,6 +126,7 @@ let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | AWS_OWNED_KMS_KEY -> `String "AWS_OWNED_KMS_KEY"
   | CUSTOMER_KMS -> `String "CUSTOMER_KMS"
+  | Unknown_value v -> `String v
 
 let encryption_configuration_to_yojson (x : encryption_configuration) =
   assoc_to_yojson
@@ -213,7 +221,11 @@ let server_certificate_scopes_to_yojson tree =
   list_to_yojson server_certificate_scope_to_yojson tree
 
 let revocation_check_action_to_yojson (x : revocation_check_action) =
-  match x with REJECT -> `String "REJECT" | DROP -> `String "DROP" | PASS -> `String "PASS"
+  match x with
+  | REJECT -> `String "REJECT"
+  | DROP -> `String "DROP"
+  | PASS -> `String "PASS"
+  | Unknown_value v -> `String v
 
 let check_certificate_revocation_status_actions_to_yojson
     (x : check_certificate_revocation_status_actions) =
@@ -311,6 +323,7 @@ let rule_group_type_to_yojson (x : rule_group_type) =
   | STATEFUL_DOMAIN -> `String "STATEFUL_DOMAIN"
   | STATEFUL -> `String "STATEFUL"
   | STATELESS -> `String "STATELESS"
+  | Unknown_value v -> `String v
 
 let rule_capacity_to_yojson = int_to_yojson
 
@@ -327,6 +340,7 @@ let identified_type_to_yojson (x : identified_type) =
   match x with
   | STATELESS_RULE_CONTAINS_TCP_FLAGS -> `String "STATELESS_RULE_CONTAINS_TCP_FLAGS"
   | STATELESS_RULE_FORWARDING_ASYMMETRICALLY -> `String "STATELESS_RULE_FORWARDING_ASYMMETRICALLY"
+  | Unknown_value v -> `String v
 
 let analysis_result_to_yojson (x : analysis_result) =
   assoc_to_yojson
@@ -339,7 +353,11 @@ let analysis_result_to_yojson (x : analysis_result) =
 let analysis_result_list_to_yojson tree = list_to_yojson analysis_result_to_yojson tree
 
 let summary_rule_option_to_yojson (x : summary_rule_option) =
-  match x with METADATA -> `String "METADATA" | MSG -> `String "MSG" | SID -> `String "SID"
+  match x with
+  | METADATA -> `String "METADATA"
+  | MSG -> `String "MSG"
+  | SID -> `String "SID"
+  | Unknown_value v -> `String v
 
 let summary_rule_options_to_yojson tree = list_to_yojson summary_rule_option_to_yojson tree
 
@@ -413,7 +431,10 @@ let rules_string_to_yojson = string_to_yojson
 let rule_targets_to_yojson tree = list_to_yojson collection_member__string_to_yojson tree
 
 let target_type_to_yojson (x : target_type) =
-  match x with HTTP_HOST -> `String "HTTP_HOST" | TLS_SNI -> `String "TLS_SNI"
+  match x with
+  | HTTP_HOST -> `String "HTTP_HOST"
+  | TLS_SNI -> `String "TLS_SNI"
+  | Unknown_value v -> `String v
 
 let target_types_to_yojson tree = list_to_yojson target_type_to_yojson tree
 
@@ -423,6 +444,7 @@ let generated_rules_type_to_yojson (x : generated_rules_type) =
   | REJECTLIST -> `String "REJECTLIST"
   | DENYLIST -> `String "DENYLIST"
   | ALLOWLIST -> `String "ALLOWLIST"
+  | Unknown_value v -> `String v
 
 let rules_source_list_to_yojson (x : rules_source_list) =
   assoc_to_yojson
@@ -438,6 +460,7 @@ let stateful_action_to_yojson (x : stateful_action) =
   | ALERT -> `String "ALERT"
   | DROP -> `String "DROP"
   | PASS -> `String "PASS"
+  | Unknown_value v -> `String v
 
 let stateful_rule_protocol_to_yojson (x : stateful_rule_protocol) =
   match x with
@@ -462,12 +485,13 @@ let stateful_rule_protocol_to_yojson (x : stateful_rule_protocol) =
   | UDP -> `String "UDP"
   | TCP -> `String "TCP"
   | ANY -> `String "IP"
+  | Unknown_value v -> `String v
 
 let source_to_yojson = string_to_yojson
 let port_to_yojson = string_to_yojson
 
 let stateful_rule_direction_to_yojson (x : stateful_rule_direction) =
-  match x with ANY -> `String "ANY" | FORWARD -> `String "FORWARD"
+  match x with ANY -> `String "ANY" | FORWARD -> `String "FORWARD" | Unknown_value v -> `String v
 
 let destination_to_yojson = string_to_yojson
 
@@ -515,6 +539,7 @@ let tcp_flag_to_yojson (x : tcp_flag) =
   | RST -> `String "RST"
   | SYN -> `String "SYN"
   | FIN -> `String "FIN"
+  | Unknown_value v -> `String v
 
 let flags_to_yojson tree = list_to_yojson tcp_flag_to_yojson tree
 
@@ -605,6 +630,7 @@ let rule_order_to_yojson (x : rule_order) =
   match x with
   | STRICT_ORDER -> `String "STRICT_ORDER"
   | DEFAULT_ACTION_ORDER -> `String "DEFAULT_ACTION_ORDER"
+  | Unknown_value v -> `String v
 
 let stateful_rule_options_to_yojson (x : stateful_rule_options) =
   assoc_to_yojson [ ("RuleOrder", option_to_yojson rule_order_to_yojson x.rule_order) ]
@@ -639,7 +665,11 @@ let update_rule_group_request_to_yojson (x : update_rule_group_request) =
     ]
 
 let proxy_rule_phase_action_to_yojson (x : proxy_rule_phase_action) =
-  match x with ALERT -> `String "ALERT" | DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with
+  | ALERT -> `String "ALERT"
+  | DENY -> `String "DENY"
+  | ALLOW -> `String "ALLOW"
+  | Unknown_value v -> `String v
 
 let condition_operator_to_yojson = string_to_yojson
 let condition_key_to_yojson = string_to_yojson
@@ -692,6 +722,7 @@ let rule_group_request_phase_to_yojson (x : rule_group_request_phase) =
   | POST_RES -> `String "POST_RES"
   | PRE_REQ -> `String "PRE_REQ"
   | PRE_DNS -> `String "PRE_DNS"
+  | Unknown_value v -> `String v
 
 let insert_position_to_yojson = int_to_yojson
 
@@ -779,18 +810,20 @@ let proxy_state_to_yojson (x : proxy_state) =
   | DETACHING -> `String "DETACHING"
   | ATTACHED -> `String "ATTACHED"
   | ATTACHING -> `String "ATTACHING"
+  | Unknown_value v -> `String v
 
 let proxy_modify_state_to_yojson (x : proxy_modify_state) =
   match x with
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | MODIFYING -> `String "MODIFYING"
+  | Unknown_value v -> `String v
 
 let nat_gateway_id_to_yojson = string_to_yojson
 let nat_gateway_port_to_yojson = int_to_yojson
 
 let listener_property_type_to_yojson (x : listener_property_type) =
-  match x with HTTPS -> `String "HTTPS" | HTTP -> `String "HTTP"
+  match x with HTTPS -> `String "HTTPS" | HTTP -> `String "HTTP" | Unknown_value v -> `String v
 
 let listener_property_to_yojson (x : listener_property) =
   assoc_to_yojson
@@ -802,7 +835,10 @@ let listener_property_to_yojson (x : listener_property) =
 let listener_properties_to_yojson tree = list_to_yojson listener_property_to_yojson tree
 
 let tls_intercept_mode_to_yojson (x : tls_intercept_mode) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let tls_intercept_properties_to_yojson (x : tls_intercept_properties) =
   assoc_to_yojson
@@ -933,13 +969,18 @@ let unsupported_operation_exception_to_yojson (x : unsupported_operation_excepti
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let log_type_to_yojson (x : log_type) =
-  match x with TLS -> `String "TLS" | FLOW -> `String "FLOW" | ALERT -> `String "ALERT"
+  match x with
+  | TLS -> `String "TLS"
+  | FLOW -> `String "FLOW"
+  | ALERT -> `String "ALERT"
+  | Unknown_value v -> `String v
 
 let log_destination_type_to_yojson (x : log_destination_type) =
   match x with
   | KINESIS_DATA_FIREHOSE -> `String "KinesisDataFirehose"
   | CLOUDWATCH_LOGS -> `String "CloudWatchLogs"
   | S3 -> `String "S3"
+  | Unknown_value v -> `String v
 
 let hash_map_value_to_yojson = string_to_yojson
 let hash_map_key_to_yojson = string_to_yojson
@@ -1031,7 +1072,7 @@ let stateless_rule_group_references_to_yojson tree =
   list_to_yojson stateless_rule_group_reference_to_yojson tree
 
 let override_action_to_yojson (x : override_action) =
-  match x with DROP_TO_ALERT -> `String "DROP_TO_ALERT"
+  match x with DROP_TO_ALERT -> `String "DROP_TO_ALERT" | Unknown_value v -> `String v
 
 let stateful_rule_group_override_to_yojson (x : stateful_rule_group_override) =
   assoc_to_yojson [ ("Action", option_to_yojson override_action_to_yojson x.action) ]
@@ -1058,6 +1099,7 @@ let stream_exception_policy_to_yojson (x : stream_exception_policy) =
   | REJECT -> `String "REJECT"
   | CONTINUE -> `String "CONTINUE"
   | DROP -> `String "DROP"
+  | Unknown_value v -> `String v
 
 let tcp_idle_timeout_range_bound_to_yojson = int_to_yojson
 
@@ -1203,7 +1245,10 @@ let update_firewall_delete_protection_request_to_yojson
     ]
 
 let enabled_analysis_type_to_yojson (x : enabled_analysis_type) =
-  match x with HTTP_HOST -> `String "HTTP_HOST" | TLS_SNI -> `String "TLS_SNI"
+  match x with
+  | HTTP_HOST -> `String "HTTP_HOST"
+  | TLS_SNI -> `String "TLS_SNI"
+  | Unknown_value v -> `String v
 
 let enabled_analysis_types_to_yojson tree = list_to_yojson enabled_analysis_type_to_yojson tree
 
@@ -1230,7 +1275,7 @@ let update_firewall_analysis_settings_request_to_yojson
     ]
 
 let container_monitoring_type_to_yojson (x : container_monitoring_type) =
-  match x with EKS -> `String "EKS" | ECS -> `String "ECS"
+  match x with EKS -> `String "EKS" | ECS -> `String "ECS" | Unknown_value v -> `String v
 
 let container_attribute_key_to_yojson = string_to_yojson
 let container_attribute_value_to_yojson = string_to_yojson
@@ -1259,6 +1304,7 @@ let container_association_status_to_yojson (x : container_association_status) =
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_container_association_response_to_yojson (x : update_container_association_response) =
   assoc_to_yojson
@@ -1345,6 +1391,7 @@ let transit_gateway_attachment_status_to_yojson (x : transit_gateway_attachment_
   | DELETED -> `String "DELETED"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let transit_gateway_attachment_sync_state_to_yojson (x : transit_gateway_attachment_sync_state) =
   assoc_to_yojson
@@ -1385,6 +1432,7 @@ let per_object_sync_status_to_yojson (x : per_object_sync_status) =
   | CAPACITY_CONSTRAINED -> `String "CAPACITY_CONSTRAINED"
   | IN_SYNC -> `String "IN_SYNC"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let per_object_status_to_yojson (x : per_object_status) =
   assoc_to_yojson
@@ -1426,7 +1474,10 @@ let summary_to_yojson (x : summary) =
   assoc_to_yojson [ ("RuleSummaries", option_to_yojson rule_summaries_to_yojson x.rule_summaries) ]
 
 let subscription_status_to_yojson (x : subscription_status) =
-  match x with SUBSCRIBED -> `String "SUBSCRIBED" | NOT_SUBSCRIBED -> `String "NOT_SUBSCRIBED"
+  match x with
+  | SUBSCRIBED -> `String "SUBSCRIBED"
+  | NOT_SUBSCRIBED -> `String "NOT_SUBSCRIBED"
+  | Unknown_value v -> `String v
 
 let subnet_mappings_to_yojson tree = list_to_yojson subnet_mapping_to_yojson tree
 let status_to_yojson = string_to_yojson
@@ -1439,6 +1490,7 @@ let flow_operation_status_to_yojson (x : flow_operation_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | COMPLETED -> `String "COMPLETED"
+  | Unknown_value v -> `String v
 
 let start_flow_flush_response_to_yojson (x : start_flow_flush_response) =
   assoc_to_yojson
@@ -1528,9 +1580,13 @@ let resource_managed_type_to_yojson (x : resource_managed_type) =
   | ACTIVE_THREAT_DEFENSE -> `String "ACTIVE_THREAT_DEFENSE"
   | AWS_MANAGED_DOMAIN_LISTS -> `String "AWS_MANAGED_DOMAIN_LISTS"
   | AWS_MANAGED_THREAT_SIGNATURES -> `String "AWS_MANAGED_THREAT_SIGNATURES"
+  | Unknown_value v -> `String v
 
 let resource_managed_status_to_yojson (x : resource_managed_status) =
-  match x with ACCOUNT -> `String "ACCOUNT" | MANAGED -> `String "MANAGED"
+  match x with
+  | ACCOUNT -> `String "ACCOUNT"
+  | MANAGED -> `String "MANAGED"
+  | Unknown_value v -> `String v
 
 let resource_arn_list_to_yojson tree = list_to_yojson resource_arn_to_yojson tree
 let report_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -1739,7 +1795,10 @@ let list_proxies_request_to_yojson (x : list_proxies_request) =
     ]
 
 let flow_operation_type_to_yojson (x : flow_operation_type) =
-  match x with FLOW_CAPTURE -> `String "FLOW_CAPTURE" | FLOW_FLUSH -> `String "FLOW_FLUSH"
+  match x with
+  | FLOW_CAPTURE -> `String "FLOW_CAPTURE"
+  | FLOW_FLUSH -> `String "FLOW_FLUSH"
+  | Unknown_value v -> `String v
 
 let flow_request_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -2352,6 +2411,7 @@ let configuration_sync_state_to_yojson (x : configuration_sync_state) =
   | CAPACITY_CONSTRAINED -> `String "CAPACITY_CONSTRAINED"
   | IN_SYNC -> `String "IN_SYNC"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let cidr_count_to_yojson = int_to_yojson
 

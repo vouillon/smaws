@@ -76,7 +76,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "SESSION" -> SESSION
     | `String "SPEAKER" -> SPEAKER
     | `String "WATCHLIST" -> WATCHLIST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -108,7 +108,7 @@ let conflict_type_of_yojson (tree : t) path =
     | `String "CANNOT_DELETE_NON_EMPTY_WATCHLIST" -> CANNOT_DELETE_NON_EMPTY_WATCHLIST
     | `String "FRAUDSTER_MUST_BELONG_TO_AT_LEAST_ONE_WATCHLIST" ->
         FRAUDSTER_MUST_BELONG_TO_AT_LEAST_ONE_WATCHLIST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConflictType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConflictType")
      : conflict_type)
     : conflict_type)
@@ -200,8 +200,7 @@ let speaker_enrollment_job_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "COMPLETED_WITH_ERRORS" -> COMPLETED_WITH_ERRORS
     | `String "FAILED" -> FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SpeakerEnrollmentJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SpeakerEnrollmentJobStatus")
      : speaker_enrollment_job_status)
     : speaker_enrollment_job_status)
@@ -212,8 +211,7 @@ let existing_enrollment_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "SKIP" -> SKIP
     | `String "OVERWRITE" -> OVERWRITE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExistingEnrollmentAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExistingEnrollmentAction")
      : existing_enrollment_action)
     : existing_enrollment_action)
@@ -222,8 +220,7 @@ let fraud_detection_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "IGNORE" -> IGNORE
     | `String "FAIL" -> FAIL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FraudDetectionAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FraudDetectionAction")
      : fraud_detection_action)
     : fraud_detection_action)
@@ -357,8 +354,7 @@ let fraudster_registration_job_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "COMPLETED_WITH_ERRORS" -> COMPLETED_WITH_ERRORS
     | `String "FAILED" -> FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FraudsterRegistrationJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FraudsterRegistrationJobStatus")
      : fraudster_registration_job_status)
     : fraudster_registration_job_status)
@@ -367,8 +363,7 @@ let duplicate_registration_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "SKIP" -> SKIP
     | `String "REGISTER_AS_NEW" -> REGISTER_AS_NEW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DuplicateRegistrationAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DuplicateRegistrationAction")
      : duplicate_registration_action)
     : duplicate_registration_action)
@@ -458,7 +453,7 @@ let speaker_status_of_yojson (tree : t) path =
     | `String "EXPIRED" -> EXPIRED
     | `String "OPTED_OUT" -> OPTED_OUT
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SpeakerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SpeakerStatus")
      : speaker_status)
     : speaker_status)
@@ -713,7 +708,7 @@ let streaming_status_of_yojson (tree : t) path =
     | `String "PENDING_CONFIGURATION" -> PENDING_CONFIGURATION
     | `String "ONGOING" -> ONGOING
     | `String "ENDED" -> ENDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StreamingStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamingStatus")
      : streaming_status)
     : streaming_status)
@@ -729,8 +724,7 @@ let authentication_decision_of_yojson (tree : t) path =
     | `String "SPEAKER_OPTED_OUT" -> SPEAKER_OPTED_OUT
     | `String "SPEAKER_ID_NOT_PROVIDED" -> SPEAKER_ID_NOT_PROVIDED
     | `String "SPEAKER_EXPIRED" -> SPEAKER_EXPIRED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AuthenticationDecision" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuthenticationDecision")
      : authentication_decision)
     : authentication_decision)
@@ -783,8 +777,7 @@ let fraud_detection_decision_of_yojson (tree : t) path =
     | `String "HIGH_RISK" -> HIGH_RISK
     | `String "LOW_RISK" -> LOW_RISK
     | `String "NOT_ENOUGH_SPEECH" -> NOT_ENOUGH_SPEECH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FraudDetectionDecision" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FraudDetectionDecision")
      : fraud_detection_decision)
     : fraud_detection_decision)
@@ -793,8 +786,7 @@ let fraud_detection_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KNOWN_FRAUDSTER" -> KNOWN_FRAUDSTER
     | `String "VOICE_SPOOFING" -> VOICE_SPOOFING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FraudDetectionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FraudDetectionReason")
      : fraud_detection_reason)
     : fraud_detection_reason)
@@ -1040,7 +1032,7 @@ let domain_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "PENDING" -> PENDING
     | `String "SUSPENDED" -> SUSPENDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DomainStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DomainStatus")
      : domain_status)
     : domain_status)
@@ -1055,8 +1047,7 @@ let server_side_encryption_update_status_of_yojson (tree : t) path =
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "COMPLETED" -> COMPLETED
     | `String "FAILED" -> FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ServerSideEncryptionUpdateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServerSideEncryptionUpdateStatus")
      : server_side_encryption_update_status)
     : server_side_encryption_update_status)

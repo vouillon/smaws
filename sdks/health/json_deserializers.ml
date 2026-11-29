@@ -28,7 +28,7 @@ let event_type_category_of_yojson (tree : t) path =
     | `String "scheduledChange" -> SCHEDULED_CHANGE
     | `String "accountNotification" -> ACCOUNT_NOTIFICATION
     | `String "issue" -> ISSUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "eventTypeCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "eventTypeCategory")
      : event_type_category)
     : event_type_category)
@@ -41,7 +41,7 @@ let event_status_code_of_yojson (tree : t) path =
     | `String "upcoming" -> UPCOMING
     | `String "closed" -> CLOSED
     | `String "open" -> OPEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "eventStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "eventStatusCode")
      : event_status_code)
     : event_status_code)
@@ -54,7 +54,7 @@ let event_scope_code_of_yojson (tree : t) path =
     | `String "NONE" -> NONE
     | `String "ACCOUNT_SPECIFIC" -> ACCOUNT_SPECIFIC
     | `String "PUBLIC" -> PUBLIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "eventScopeCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "eventScopeCode")
      : event_scope_code)
     : event_scope_code)
@@ -68,7 +68,7 @@ let event_arn_list_of_yojson tree path = list_of_yojson event_arn_of_yojson tree
 let event_aggregate_field_of_yojson (tree : t) path =
   ((match tree with
     | `String "eventTypeCategory" -> EventTypeCategory
-    | `String value -> raise (deserialize_unknown_enum_value_error path "eventAggregateField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "eventAggregateField")
      : event_aggregate_field)
     : event_aggregate_field)
@@ -85,7 +85,7 @@ let entity_status_code_of_yojson (tree : t) path =
     | `String "UNKNOWN" -> UNKNOWN
     | `String "UNIMPAIRED" -> UNIMPAIRED
     | `String "IMPAIRED" -> IMPAIRED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "entityStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "entityStatusCode")
      : entity_status_code)
     : entity_status_code)
@@ -131,7 +131,7 @@ let event_actionability_of_yojson (tree : t) path =
     | `String "INFORMATIONAL" -> INFORMATIONAL
     | `String "ACTION_MAY_BE_REQUIRED" -> ACTION_MAY_BE_REQUIRED
     | `String "ACTION_REQUIRED" -> ACTION_REQUIRED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventActionability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventActionability")
      : event_actionability)
     : event_actionability)
@@ -141,7 +141,7 @@ let event_persona_of_yojson (tree : t) path =
     | `String "BILLING" -> BILLING
     | `String "SECURITY" -> SECURITY
     | `String "OPERATIONS" -> OPERATIONS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventPersona" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventPersona")
      : event_persona)
     : event_persona)
@@ -354,7 +354,7 @@ let event_type_persona_of_yojson (tree : t) path =
     | `String "BILLING" -> BILLING
     | `String "SECURITY" -> SECURITY
     | `String "OPERATIONS" -> OPERATIONS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventTypePersona" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventTypePersona")
      : event_type_persona)
     : event_type_persona)
@@ -367,8 +367,7 @@ let event_type_actionability_of_yojson (tree : t) path =
     | `String "INFORMATIONAL" -> INFORMATIONAL
     | `String "ACTION_MAY_BE_REQUIRED" -> ACTION_MAY_BE_REQUIRED
     | `String "ACTION_REQUIRED" -> ACTION_REQUIRED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EventTypeActionability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventTypeActionability")
      : event_type_actionability)
     : event_type_actionability)
@@ -683,7 +682,10 @@ let describe_event_aggregates_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     aggregate_field = value_for_key event_aggregate_field_of_yojson "aggregateField" _list path;
+     aggregate_field =
+       value_for_key_or
+         ~default:(Unknown_value "" : event_aggregate_field)
+         event_aggregate_field_of_yojson "aggregateField" _list path;
      filter = option_of_yojson (value_for_key event_filter_of_yojson "filter") _list path;
    }
     : describe_event_aggregates_request)

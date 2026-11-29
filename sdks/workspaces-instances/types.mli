@@ -5,6 +5,7 @@ type nonrec provision_state_enum =
   | DEALLOCATING [@ocaml.doc ""]
   | ALLOCATED [@ocaml.doc ""]
   | ALLOCATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspace_instance_id = string [@@ocaml.doc ""]
@@ -45,6 +46,7 @@ type nonrec volume_type_enum =
   | IO2 [@ocaml.doc ""]
   | IO1 [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_id = string [@@ocaml.doc ""]
@@ -58,6 +60,7 @@ type nonrec validation_exception_reason =
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNSUPPORTED_OPERATION [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -132,6 +135,7 @@ type nonrec tenancy_enum =
   | HOST [@ocaml.doc ""]
   | DEDICATED [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -141,6 +145,7 @@ type nonrec resource_type_enum =
   | SPOT_INSTANCES_REQUEST [@ocaml.doc ""]
   | VOLUME [@ocaml.doc ""]
   | INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag = {
@@ -168,7 +173,11 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc "Specifies tags to add to a WorkSpace Instance."]
 
-type nonrec billing_mode = HOURLY [@ocaml.doc ""] | MONTHLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec billing_mode =
+  | HOURLY [@ocaml.doc ""]
+  | MONTHLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec platform_type_enum =
   | SUSE [@ocaml.doc ""]
@@ -178,11 +187,13 @@ type nonrec platform_type_enum =
   | LINUX_UNIX [@ocaml.doc ""]
   | WINDOWS_BYOL [@ocaml.doc ""]
   | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_configuration_tenancy_enum =
   | DEDICATED [@ocaml.doc ""]
   | SHARED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_instance_configuration = {
@@ -209,10 +220,16 @@ type nonrec string128 = string [@@ocaml.doc ""]
 
 type nonrec non_negative_integer = int [@@ocaml.doc ""]
 
-type nonrec instance_interruption_behavior_enum = STOP [@ocaml.doc ""] | HIBERNATE [@ocaml.doc ""]
+type nonrec instance_interruption_behavior_enum =
+  | STOP [@ocaml.doc ""]
+  | HIBERNATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec spot_instance_type_enum = PERSISTENT [@ocaml.doc ""] | ONE_TIME [@ocaml.doc ""]
+type nonrec spot_instance_type_enum =
+  | PERSISTENT [@ocaml.doc ""]
+  | ONE_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_market_options = {
@@ -278,7 +295,10 @@ type nonrec private_ip_address_specification = {
 
 type nonrec private_ip_addresses = private_ip_address_specification list [@@ocaml.doc ""]
 
-type nonrec hostname_type_enum = RESOURCE_NAME [@ocaml.doc ""] | IP_NAME [@ocaml.doc ""]
+type nonrec hostname_type_enum =
+  | RESOURCE_NAME [@ocaml.doc ""]
+  | IP_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec private_dns_name_options_request = {
@@ -345,6 +365,7 @@ type nonrec interface_type_enum =
   | EFA_ONLY [@ocaml.doc ""]
   | EFA [@ocaml.doc ""]
   | INTERFACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipv4_prefix = string [@@ocaml.doc ""]
@@ -422,7 +443,10 @@ type nonrec network_interfaces = instance_network_interface_specification list [
 
 type nonrec max_results = int [@@ocaml.doc ""]
 
-type nonrec market_type_enum = CAPACITY_BLOCK [@ocaml.doc ""] | SPOT [@ocaml.doc ""]
+type nonrec market_type_enum =
+  | CAPACITY_BLOCK [@ocaml.doc ""]
+  | SPOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_name = string [@@ocaml.doc ""]
@@ -455,6 +479,7 @@ type nonrec capacity_reservation_preference_enum =
   | NONE [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
   | CAPACITY_RESERVATIONS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_target = {
@@ -473,7 +498,11 @@ type nonrec capacity_reservation_specification = {
 }
 [@@ocaml.doc "Specifies capacity reservation preferences."]
 
-type nonrec amd_sev_snp_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec amd_sev_snp_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cpu_options_request = {
   threads_per_core : non_negative_integer option; [@ocaml.doc "Number of threads per CPU core."]
@@ -483,7 +512,10 @@ type nonrec cpu_options_request = {
 }
 [@@ocaml.doc "Configures CPU-specific settings for WorkSpace Instance."]
 
-type nonrec cpu_credits_enum = UNLIMITED [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec cpu_credits_enum =
+  | UNLIMITED [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec credit_specification_request = {
@@ -529,7 +561,10 @@ type nonrec license_configuration_request = {
 
 type nonrec license_specifications = license_configuration_request list [@@ocaml.doc ""]
 
-type nonrec auto_recovery_enum = DEFAULT [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec auto_recovery_enum =
+  | DEFAULT [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_maintenance_options_request = {
@@ -538,18 +573,30 @@ type nonrec instance_maintenance_options_request = {
 }
 [@@ocaml.doc "Configures automatic maintenance settings for WorkSpace Instance."]
 
-type nonrec http_endpoint_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec http_endpoint_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec http_protocol_ipv6_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec http_protocol_ipv6_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec http_put_response_hop_limit = int [@@ocaml.doc ""]
 
-type nonrec http_tokens_enum = REQUIRED [@ocaml.doc ""] | OPTIONAL [@ocaml.doc ""]
+type nonrec http_tokens_enum =
+  | REQUIRED [@ocaml.doc ""]
+  | OPTIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_metadata_tags_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec instance_metadata_tags_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_options_request = {
@@ -570,6 +617,7 @@ type nonrec bandwidth_weighting_enum =
   | EBS_1 [@ocaml.doc ""]
   | VPC_1 [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_network_performance_options_request = {
@@ -800,7 +848,10 @@ type nonrec conflict_exception = {
 
 type nonrec disassociate_volume_response = unit [@@ocaml.doc ""]
 
-type nonrec disassociate_mode_enum = NO_FORCE [@ocaml.doc ""] | FORCE [@ocaml.doc ""]
+type nonrec disassociate_mode_enum =
+  | NO_FORCE [@ocaml.doc ""]
+  | FORCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec disassociate_volume_request = {

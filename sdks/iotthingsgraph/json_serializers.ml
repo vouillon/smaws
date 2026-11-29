@@ -10,6 +10,7 @@ let upload_status_to_yojson (x : upload_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let upload_id_to_yojson = string_to_yojson
 
@@ -17,7 +18,7 @@ let upload_entity_definitions_response_to_yojson (x : upload_entity_definitions_
   assoc_to_yojson [ ("uploadId", Some (upload_id_to_yojson x.upload_id)) ]
 
 let definition_language_to_yojson (x : definition_language) =
-  match x with GRAPHQL -> `String "GRAPHQL"
+  match x with GRAPHQL -> `String "GRAPHQL" | Unknown_value v -> `String v
 
 let definition_text_to_yojson = string_to_yojson
 
@@ -125,9 +126,13 @@ let system_instance_deployment_status_to_yojson (x : system_instance_deployment_
   | DEPLOY_IN_PROGRESS -> `String "DEPLOY_IN_PROGRESS"
   | BOOTSTRAP -> `String "BOOTSTRAP"
   | NOT_DEPLOYED -> `String "NOT_DEPLOYED"
+  | Unknown_value v -> `String v
 
 let deployment_target_to_yojson (x : deployment_target) =
-  match x with CLOUD -> `String "CLOUD" | GREENGRASS -> `String "GREENGRASS"
+  match x with
+  | CLOUD -> `String "CLOUD"
+  | GREENGRASS -> `String "GREENGRASS"
+  | Unknown_value v -> `String v
 
 let group_name_to_yojson = string_to_yojson
 let greengrass_group_id_to_yojson = string_to_yojson
@@ -187,7 +192,7 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
 let system_template_summaries_to_yojson tree = list_to_yojson system_template_summary_to_yojson tree
 
 let system_template_filter_name_to_yojson (x : system_template_filter_name) =
-  match x with FLOW_TEMPLATE_ID -> `String "FLOW_TEMPLATE_ID"
+  match x with FLOW_TEMPLATE_ID -> `String "FLOW_TEMPLATE_ID" | Unknown_value v -> `String v
 
 let system_template_filter_value_to_yojson = string_to_yojson
 
@@ -218,6 +223,7 @@ let system_instance_filter_name_to_yojson (x : system_instance_filter_name) =
   | GREENGRASS_GROUP_NAME -> `String "GREENGRASS_GROUP_NAME"
   | STATUS -> `String "STATUS"
   | SYSTEM_TEMPLATE_ID -> `String "SYSTEM_TEMPLATE_ID"
+  | Unknown_value v -> `String v
 
 let system_instance_filter_value_to_yojson = string_to_yojson
 
@@ -328,7 +334,7 @@ let search_flow_templates_response_to_yojson (x : search_flow_templates_response
     ]
 
 let flow_template_filter_name_to_yojson (x : flow_template_filter_name) =
-  match x with DEVICE_MODEL_ID -> `String "DEVICE_MODEL_ID"
+  match x with DEVICE_MODEL_ID -> `String "DEVICE_MODEL_ID" | Unknown_value v -> `String v
 
 let flow_template_filter_value_to_yojson = string_to_yojson
 
@@ -360,6 +366,7 @@ let flow_execution_status_to_yojson (x : flow_execution_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | ABORTED -> `String "ABORTED"
   | RUNNING -> `String "RUNNING"
+  | Unknown_value v -> `String v
 
 let flow_execution_summary_to_yojson (x : flow_execution_summary) =
   assoc_to_yojson
@@ -404,6 +411,7 @@ let entity_type_to_yojson (x : entity_type) =
   | DEVICE_MODEL -> `String "DEVICE_MODEL"
   | SERVICE -> `String "SERVICE"
   | DEVICE -> `String "DEVICE"
+  | Unknown_value v -> `String v
 
 let entity_description_to_yojson (x : entity_description) =
   assoc_to_yojson
@@ -432,6 +440,7 @@ let entity_filter_name_to_yojson (x : entity_filter_name) =
   | SEMANTIC_TYPE_PATH -> `String "SEMANTIC_TYPE_PATH"
   | NAMESPACE -> `String "NAMESPACE"
   | NAME -> `String "NAME"
+  | Unknown_value v -> `String v
 
 let entity_filter_value_to_yojson = string_to_yojson
 let entity_filter_values_to_yojson tree = list_to_yojson entity_filter_value_to_yojson tree
@@ -458,13 +467,14 @@ let search_entities_request_to_yojson (x : search_entities_request) =
 let namespace_name_to_yojson = string_to_yojson
 
 let namespace_deletion_status_error_codes_to_yojson (x : namespace_deletion_status_error_codes) =
-  match x with VALIDATION_FAILED -> `String "VALIDATION_FAILED"
+  match x with VALIDATION_FAILED -> `String "VALIDATION_FAILED" | Unknown_value v -> `String v
 
 let namespace_deletion_status_to_yojson (x : namespace_deletion_status) =
   match x with
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
   assoc_to_yojson
@@ -502,6 +512,7 @@ let flow_execution_event_type_to_yojson (x : flow_execution_event_type) =
   | EXECUTION_ABORTED -> `String "EXECUTION_ABORTED"
   | EXECUTION_FAILED -> `String "EXECUTION_FAILED"
   | EXECUTION_STARTED -> `String "EXECUTION_STARTED"
+  | Unknown_value v -> `String v
 
 let flow_execution_message_payload_to_yojson = string_to_yojson
 

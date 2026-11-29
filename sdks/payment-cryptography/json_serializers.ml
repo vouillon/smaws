@@ -5,12 +5,14 @@ let wrapping_key_spec_to_yojson (x : wrapping_key_spec) =
   match x with
   | RSA_OAEP_SHA_256 -> `String "RSA_OAEP_SHA_256"
   | RSA_OAEP_SHA_512 -> `String "RSA_OAEP_SHA_512"
+  | Unknown_value v -> `String v
 
 let wrapped_key_material_format_to_yojson (x : wrapped_key_material_format) =
   match x with
   | KEY_CRYPTOGRAM -> `String "KEY_CRYPTOGRAM"
   | TR31_KEY_BLOCK -> `String "TR31_KEY_BLOCK"
   | TR34_KEY_BLOCK -> `String "TR34_KEY_BLOCK"
+  | Unknown_value v -> `String v
 
 let wrapped_key_cryptogram_to_yojson = string_to_yojson
 let key_arn_to_yojson = string_to_yojson
@@ -23,6 +25,7 @@ let key_check_value_algorithm_to_yojson (x : key_check_value_algorithm) =
   | ANSI_X9_24 -> `String "ANSI_X9_24"
   | HMAC -> `String "HMAC"
   | SHA_1 -> `String "SHA_1"
+  | Unknown_value v -> `String v
 
 let wrapped_key_to_yojson (x : wrapped_key) =
   assoc_to_yojson
@@ -138,6 +141,7 @@ let key_usage_to_yojson (x : key_usage) =
   | TR31_V1_IBM3624_PIN_VERIFICATION_KEY -> `String "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
   | TR31_V2_VISA_PIN_VERIFICATION_KEY -> `String "TR31_V2_VISA_PIN_VERIFICATION_KEY"
   | TR31_K2_TR34_ASYMMETRIC_KEY -> `String "TR31_K2_TR34_ASYMMETRIC_KEY"
+  | Unknown_value v -> `String v
 
 let key_class_to_yojson (x : key_class) =
   match x with
@@ -145,6 +149,7 @@ let key_class_to_yojson (x : key_class) =
   | ASYMMETRIC_KEY_PAIR -> `String "ASYMMETRIC_KEY_PAIR"
   | PRIVATE_KEY -> `String "PRIVATE_KEY"
   | PUBLIC_KEY -> `String "PUBLIC_KEY"
+  | Unknown_value v -> `String v
 
 let key_algorithm_to_yojson (x : key_algorithm) =
   match x with
@@ -163,6 +168,7 @@ let key_algorithm_to_yojson (x : key_algorithm) =
   | ECC_NIST_P256 -> `String "ECC_NIST_P256"
   | ECC_NIST_P384 -> `String "ECC_NIST_P384"
   | ECC_NIST_P521 -> `String "ECC_NIST_P521"
+  | Unknown_value v -> `String v
 
 let key_modes_of_use_to_yojson (x : key_modes_of_use) =
   assoc_to_yojson
@@ -218,7 +224,7 @@ let trusted_certificate_public_key_to_yojson (x : trusted_certificate_public_key
 let tr34_wrapped_key_block_to_yojson = string_to_yojson
 
 let tr34_key_block_format_to_yojson (x : tr34_key_block_format) =
-  match x with X9_TR34_2012 -> `String "X9_TR34_2012"
+  match x with X9_TR34_2012 -> `String "X9_TR34_2012" | Unknown_value v -> `String v
 
 let tr31_wrapped_key_block_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -255,6 +261,7 @@ let symmetric_key_algorithm_to_yojson (x : symmetric_key_algorithm) =
   | AES_128 -> `String "AES_128"
   | TDES_3KEY -> `String "TDES_3KEY"
   | TDES_2KEY -> `String "TDES_2KEY"
+  | Unknown_value v -> `String v
 
 let key_state_to_yojson (x : key_state) =
   match x with
@@ -262,11 +269,13 @@ let key_state_to_yojson (x : key_state) =
   | CREATE_COMPLETE -> `String "CREATE_COMPLETE"
   | DELETE_PENDING -> `String "DELETE_PENDING"
   | DELETE_COMPLETE -> `String "DELETE_COMPLETE"
+  | Unknown_value v -> `String v
 
 let key_origin_to_yojson (x : key_origin) =
   match x with
   | EXTERNAL -> `String "EXTERNAL"
   | AWS_PAYMENT_CRYPTOGRAPHY -> `String "AWS_PAYMENT_CRYPTOGRAPHY"
+  | Unknown_value v -> `String v
 
 let derive_key_usage_to_yojson (x : derive_key_usage) =
   match x with
@@ -289,9 +298,13 @@ let derive_key_usage_to_yojson (x : derive_key_usage) =
   | TR31_P1_PIN_GENERATION_KEY -> `String "TR31_P1_PIN_GENERATION_KEY"
   | TR31_V1_IBM3624_PIN_VERIFICATION_KEY -> `String "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
   | TR31_V2_VISA_PIN_VERIFICATION_KEY -> `String "TR31_V2_VISA_PIN_VERIFICATION_KEY"
+  | Unknown_value v -> `String v
 
 let multi_region_key_type_to_yojson (x : multi_region_key_type) =
-  match x with PRIMARY -> `String "PRIMARY" | REPLICA -> `String "REPLICA"
+  match x with
+  | PRIMARY -> `String "PRIMARY"
+  | REPLICA -> `String "REPLICA"
+  | Unknown_value v -> `String v
 
 let region_to_yojson = string_to_yojson
 
@@ -301,6 +314,7 @@ let key_replication_state_to_yojson (x : key_replication_state) =
   | DELETE_IN_PROGRESS -> `String "DELETE_IN_PROGRESS"
   | FAILED -> `String "FAILED"
   | SYNCHRONIZED -> `String "SYNCHRONIZED"
+  | Unknown_value v -> `String v
 
 let replication_status_type_to_yojson (x : replication_status_type) =
   assoc_to_yojson
@@ -321,6 +335,7 @@ let session_status_to_yojson (x : session_status) =
   | APPROVED -> `String "APPROVED"
   | FAILED -> `String "FAILED"
   | CANCELLED -> `String "CANCELLED"
+  | Unknown_value v -> `String v
 
 let mpa_status_message_to_yojson = string_to_yojson
 
@@ -379,6 +394,7 @@ let signing_algorithm_type_to_yojson (x : signing_algorithm_type) =
   | SHA256 -> `String "SHA256"
   | SHA384 -> `String "SHA384"
   | SHA512 -> `String "SHA512"
+  | Unknown_value v -> `String v
 
 let shared_information_to_yojson = string_to_yojson
 
@@ -488,18 +504,24 @@ let import_key_cryptogram_to_yojson (x : import_key_cryptogram) =
     ]
 
 let key_derivation_function_to_yojson (x : key_derivation_function) =
-  match x with ANSI_X963 -> `String "ANSI_X963" | NIST_SP800 -> `String "NIST_SP800"
+  match x with
+  | ANSI_X963 -> `String "ANSI_X963"
+  | NIST_SP800 -> `String "NIST_SP800"
+  | Unknown_value v -> `String v
 
 let key_derivation_hash_algorithm_to_yojson (x : key_derivation_hash_algorithm) =
   match x with
   | SHA_512 -> `String "SHA_512"
   | SHA_384 -> `String "SHA_384"
   | SHA_256 -> `String "SHA_256"
+  | Unknown_value v -> `String v
 
 let diffie_hellman_derivation_data_to_yojson (x : diffie_hellman_derivation_data) =
   match x with
   | SharedInformation arg ->
       assoc_to_yojson [ ("SharedInformation", Some (shared_information_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "diffie_hellman_derivation_data: Unknown_value has no value to serialise"
 
 let import_diffie_hellman_tr31_key_block_to_yojson (x : import_diffie_hellman_tr31_key_block) =
   assoc_to_yojson
@@ -522,6 +544,7 @@ let as2805_key_variant_to_yojson (x : as2805_key_variant) =
   | MESSAGE_AUTHENTICATION_KEY_VARIANT_24 -> `String "MESSAGE_AUTHENTICATION_KEY_VARIANT_24"
   | PIN_ENCRYPTION_KEY_VARIANT_28 -> `String "PIN_ENCRYPTION_KEY_VARIANT_28"
   | TERMINAL_MAJOR_KEY_VARIANT_00 -> `String "TERMINAL_MAJOR_KEY_VARIANT_00"
+  | Unknown_value v -> `String v
 
 let import_as2805_key_cryptogram_to_yojson (x : import_as2805_key_cryptogram) =
   assoc_to_yojson
@@ -553,6 +576,8 @@ let import_key_material_to_yojson (x : import_key_material) =
   | RootCertificatePublicKey arg ->
       assoc_to_yojson
         [ ("RootCertificatePublicKey", Some (root_certificate_public_key_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "import_key_material: Unknown_value has no value to serialise"
 
 let mpa_requester_comment_to_yojson = string_to_yojson
 
@@ -608,6 +633,7 @@ let key_material_type_to_yojson (x : key_material_type) =
   | ROOT_PUBLIC_KEY_CERTIFICATE -> `String "ROOT_PUBLIC_KEY_CERTIFICATE"
   | TRUSTED_PUBLIC_KEY_CERTIFICATE -> `String "TRUSTED_PUBLIC_KEY_CERTIFICATE"
   | KEY_CRYPTOGRAM -> `String "KEY_CRYPTOGRAM"
+  | Unknown_value v -> `String v
 
 let get_parameters_for_import_input_to_yojson (x : get_parameters_for_import_input) =
   assoc_to_yojson
@@ -644,7 +670,9 @@ let get_parameters_for_export_input_to_yojson (x : get_parameters_for_export_inp
     ]
 
 let mpa_operation_to_yojson (x : mpa_operation) =
-  match x with IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE -> `String "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE"
+  match x with
+  | IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE -> `String "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE"
+  | Unknown_value v -> `String v
 
 let mpa_team_arn_to_yojson = string_to_yojson
 
@@ -653,6 +681,7 @@ let association_state_to_yojson (x : association_state) =
   | ACTIVE -> `String "ACTIVE"
   | UPDATE_PENDING -> `String "UPDATE_PENDING"
   | DELETE_PENDING -> `String "DELETE_PENDING"
+  | Unknown_value v -> `String v
 
 let mpa_team_association_to_yojson (x : mpa_team_association) =
   assoc_to_yojson
@@ -719,6 +748,7 @@ let key_exportability_to_yojson (x : key_exportability) =
   | EXPORTABLE -> `String "EXPORTABLE"
   | NON_EXPORTABLE -> `String "NON_EXPORTABLE"
   | SENSITIVE -> `String "SENSITIVE"
+  | Unknown_value v -> `String v
 
 let key_version_to_yojson = string_to_yojson
 let optional_block_value_to_yojson = string_to_yojson
@@ -803,6 +833,8 @@ let export_key_material_to_yojson (x : export_key_material) =
       assoc_to_yojson [ ("Tr34KeyBlock", Some (export_tr34_key_block_to_yojson arg)) ]
   | Tr31KeyBlock arg ->
       assoc_to_yojson [ ("Tr31KeyBlock", Some (export_tr31_key_block_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "export_key_material: Unknown_value has no value to serialise"
 
 let hex_length20_or24_to_yojson = string_to_yojson
 

@@ -28,7 +28,11 @@ let user_group_id_list_to_query path xs =
 
 let authentication_type_to_query path (x : authentication_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IAM -> "iam" | NO_PASSWORD -> "no-password" | PASSWORD -> "password")
+    (match x with
+    | IAM -> "iam"
+    | NO_PASSWORD -> "no-password"
+    | PASSWORD -> "password"
+    | Unknown_value v -> v)
 
 let integer_optional_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -188,15 +192,20 @@ let service_update_severity_to_query path (x : service_update_severity) =
     | LOW -> "low"
     | MEDIUM -> "medium"
     | IMPORTANT -> "important"
-    | CRITICAL -> "critical")
+    | CRITICAL -> "critical"
+    | Unknown_value v -> v)
 
 let service_update_status_to_query path (x : service_update_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with EXPIRED -> "expired" | CANCELLED -> "cancelled" | AVAILABLE -> "available")
+    (match x with
+    | EXPIRED -> "expired"
+    | CANCELLED -> "cancelled"
+    | AVAILABLE -> "available"
+    | Unknown_value v -> v)
 
 let service_update_type_to_query path (x : service_update_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SECURITY_UPDATE -> "security-update")
+    (match x with SECURITY_UPDATE -> "security-update" | Unknown_value v -> v)
 
 let update_action_status_to_query path (x : update_action_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -209,11 +218,12 @@ let update_action_status_to_query path (x : update_action_status) =
     | STOPPING -> "stopping"
     | IN_PROGRESS -> "in-progress"
     | WAITING_TO_START -> "waiting-to-start"
-    | NOT_APPLIED -> "not-applied")
+    | NOT_APPLIED -> "not-applied"
+    | Unknown_value v -> v)
 
 let sla_met_to_query path (x : sla_met) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with NA -> "n/a" | NO -> "no" | YES -> "yes")
+    (match x with NA -> "n/a" | NO -> "no" | YES -> "yes" | Unknown_value v -> v)
 
 let node_update_status_to_query path (x : node_update_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -223,11 +233,12 @@ let node_update_status_to_query path (x : node_update_status) =
     | STOPPING -> "stopping"
     | IN_PROGRESS -> "in-progress"
     | WAITING_TO_START -> "waiting-to-start"
-    | NOT_APPLIED -> "not-applied")
+    | NOT_APPLIED -> "not-applied"
+    | Unknown_value v -> v)
 
 let node_update_initiated_by_to_query path (x : node_update_initiated_by) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CUSTOMER -> "customer" | SYSTEM -> "system")
+    (match x with CUSTOMER -> "customer" | SYSTEM -> "system" | Unknown_value v -> v)
 
 let node_group_member_update_status_to_query path (x : node_group_member_update_status) =
   List.concat
@@ -454,7 +465,7 @@ let update_action_results_message_to_query path (x : update_action_results_messa
 
 let transit_encryption_mode_to_query path (x : transit_encryption_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REQUIRED -> "required" | PREFERRED -> "preferred")
+    (match x with REQUIRED -> "required" | PREFERRED -> "preferred" | Unknown_value v -> v)
 
 let time_range_filter_to_query path (x : time_range_filter) =
   List.concat
@@ -480,7 +491,7 @@ let global_replication_group_info_to_query path (x : global_replication_group_in
 
 let pending_automatic_failover_status_to_query path (x : pending_automatic_failover_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let double_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.float_field path v
 
@@ -502,15 +513,18 @@ let resharding_status_to_query path (x : resharding_status) =
 
 let auth_token_update_status_to_query path (x : auth_token_update_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ROTATING -> "ROTATING" | SETTING -> "SETTING")
+    (match x with ROTATING -> "ROTATING" | SETTING -> "SETTING" | Unknown_value v -> v)
 
 let log_type_to_query path (x : log_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ENGINE_LOG -> "engine-log" | SLOW_LOG -> "slow-log")
+    (match x with ENGINE_LOG -> "engine-log" | SLOW_LOG -> "slow-log" | Unknown_value v -> v)
 
 let destination_type_to_query path (x : destination_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with KinesisFirehose -> "kinesis-firehose" | CloudWatchLogs -> "cloudwatch-logs")
+    (match x with
+    | KinesisFirehose -> "kinesis-firehose"
+    | CloudWatchLogs -> "cloudwatch-logs"
+    | Unknown_value v -> v)
 
 let cloud_watch_logs_destination_details_to_query path (x : cloud_watch_logs_destination_details) =
   List.concat
@@ -547,7 +561,7 @@ let destination_details_to_query path (x : destination_details) =
 
 let log_format_to_query path (x : log_format) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with JSON -> "json" | TEXT -> "text")
+    (match x with JSON -> "json" | TEXT -> "text" | Unknown_value v -> v)
 
 let pending_log_delivery_configuration_to_query path (x : pending_log_delivery_configuration) =
   List.concat
@@ -574,7 +588,11 @@ let boolean_optional_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bo
 
 let cluster_mode_to_query path (x : cluster_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with COMPATIBLE -> "compatible" | DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with
+    | COMPATIBLE -> "compatible"
+    | DISABLED -> "disabled"
+    | ENABLED -> "enabled"
+    | Unknown_value v -> v)
 
 let replication_group_pending_modified_values_to_query path
     (x : replication_group_pending_modified_values) =
@@ -688,11 +706,12 @@ let automatic_failover_status_to_query path (x : automatic_failover_status) =
     | DISABLING -> "disabling"
     | ENABLING -> "enabling"
     | DISABLED -> "disabled"
-    | ENABLED -> "enabled")
+    | ENABLED -> "enabled"
+    | Unknown_value v -> v)
 
 let multi_az_status_to_query path (x : multi_az_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let replication_group_outpost_arn_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "ReplicationGroupOutpostArn" string__to_query
@@ -700,7 +719,11 @@ let replication_group_outpost_arn_list_to_query path xs =
 
 let storage_encryption_type_to_query path (x : storage_encryption_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SSE_KMS -> "sse-kms" | SSE_ELASTICACHE -> "sse-elasticache" | NONE -> "none")
+    (match x with
+    | SSE_KMS -> "sse-kms"
+    | SSE_ELASTICACHE -> "sse-elasticache"
+    | NONE -> "none"
+    | Unknown_value v -> v)
 
 let log_delivery_configuration_status_to_query path (x : log_delivery_configuration_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -709,7 +732,8 @@ let log_delivery_configuration_status_to_query path (x : log_delivery_configurat
     | DISABLING -> "disabling"
     | MODIFYING -> "modifying"
     | ENABLING -> "enabling"
-    | ACTIVE -> "active")
+    | ACTIVE -> "active"
+    | Unknown_value v -> v)
 
 let log_delivery_configuration_to_query path (x : log_delivery_configuration) =
   List.concat
@@ -740,17 +764,21 @@ let log_delivery_configuration_list_to_query path xs =
 
 let data_tiering_status_to_query path (x : data_tiering_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let boolean__to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
 let network_type_to_query path (x : network_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DUAL_STACK -> "dual_stack" | IPV6 -> "ipv6" | IPV4 -> "ipv4")
+    (match x with
+    | DUAL_STACK -> "dual_stack"
+    | IPV6 -> "ipv6"
+    | IPV4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let ip_discovery_to_query path (x : ip_discovery) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IPV6 -> "ipv6" | IPV4 -> "ipv4")
+    (match x with IPV6 -> "ipv6" | IPV4 -> "ipv4" | Unknown_value v -> v)
 
 let durability_to_query path (x : durability) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -758,11 +786,16 @@ let durability_to_query path (x : durability) =
     | DISABLED -> "disabled"
     | SYNC -> "sync"
     | ASYNC -> "async"
-    | DEFAULT -> "default")
+    | DEFAULT -> "default"
+    | Unknown_value v -> v)
 
 let effective_durability_to_query path (x : effective_durability) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | SYNC -> "sync" | ASYNC -> "async")
+    (match x with
+    | DISABLED -> "disabled"
+    | SYNC -> "sync"
+    | ASYNC -> "async"
+    | Unknown_value v -> v)
 
 let replication_group_to_query path (x : replication_group) =
   List.concat
@@ -1144,7 +1177,8 @@ let source_type_to_query path (x : source_type) =
     | Cache_subnet_group -> "cache-subnet-group"
     | Cache_security_group -> "cache-security-group"
     | Cache_parameter_group -> "cache-parameter-group"
-    | Cache_cluster -> "cache-cluster")
+    | Cache_cluster -> "cache-cluster"
+    | Unknown_value v -> v)
 
 let snapshot_quota_exceeded_fault_to_query path (x : snapshot_quota_exceeded_fault) =
   List.concat
@@ -1510,7 +1544,8 @@ let serverless_cache_not_found_fault_to_query path (x : serverless_cache_not_fou
     ]
 
 let data_storage_unit_to_query path (x : data_storage_unit) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with GB -> "GB")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with GB -> "GB" | Unknown_value v -> v)
 
 let data_storage_to_query path (x : data_storage) =
   List.concat
@@ -2471,7 +2506,10 @@ let password_list_input_to_query path xs =
 
 let change_type_to_query path (x : change_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Requires_reboot -> "requires-reboot" | Immediate -> "immediate")
+    (match x with
+    | Requires_reboot -> "requires-reboot"
+    | Immediate -> "immediate"
+    | Unknown_value v -> v)
 
 let parameter_to_query path (x : parameter) =
   List.concat
@@ -2510,7 +2548,10 @@ let parameters_list_to_query path xs =
 
 let outpost_mode_to_query path (x : outpost_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CROSS_OUTPOST -> "cross-outpost" | SINGLE_OUTPOST -> "single-outpost")
+    (match x with
+    | CROSS_OUTPOST -> "cross-outpost"
+    | SINGLE_OUTPOST -> "single-outpost"
+    | Unknown_value v -> v)
 
 let node_type_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" string__to_query path xs
@@ -2566,7 +2607,11 @@ let access_string_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.strin
 
 let input_authentication_type_to_query path (x : input_authentication_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IAM -> "iam" | NO_PASSWORD -> "no-password-required" | PASSWORD -> "password")
+    (match x with
+    | IAM -> "iam"
+    | NO_PASSWORD -> "no-password-required"
+    | PASSWORD -> "password"
+    | Unknown_value v -> v)
 
 let authentication_mode_to_query path (x : authentication_mode) =
   List.concat
@@ -2758,7 +2803,7 @@ let cache_security_group_name_list_to_query path xs =
 
 let auth_token_update_strategy_type_to_query path (x : auth_token_update_strategy_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DELETE -> "DELETE" | ROTATE -> "ROTATE" | SET -> "SET")
+    (match x with DELETE -> "DELETE" | ROTATE -> "ROTATE" | SET -> "SET" | Unknown_value v -> v)
 
 let log_delivery_configuration_request_to_query path (x : log_delivery_configuration_request) =
   List.concat
@@ -3001,7 +3046,7 @@ let modify_cache_cluster_result_to_query path (x : modify_cache_cluster_result) 
 
 let az_mode_to_query path (x : az_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CROSS_AZ -> "cross-az" | SINGLE_AZ -> "single-az")
+    (match x with CROSS_AZ -> "cross-az" | SINGLE_AZ -> "single-az" | Unknown_value v -> v)
 
 let modify_cache_cluster_message_to_query path (x : modify_cache_cluster_message) =
   List.concat

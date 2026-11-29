@@ -118,6 +118,7 @@ type nonrec verification_status =
   | Failed [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec identity_verification_attributes = {
@@ -189,7 +190,11 @@ type nonrec receipt_rule_name = string [@@ocaml.doc ""]
 
 type nonrec enabled = bool [@@ocaml.doc ""]
 
-type nonrec tls_policy = Optional [@ocaml.doc ""] | Require [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tls_policy =
+  | Optional [@ocaml.doc ""]
+  | Require [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recipient = string [@@ocaml.doc ""]
 
@@ -314,7 +319,10 @@ type nonrec bounce_action = {
    https://docs.aws.amazon.com/ses/latest/dg/receiving-email-action-bounce.html }Amazon SES \
    Developer Guide}."]
 
-type nonrec invocation_type = RequestResponse [@ocaml.doc ""] | Event [@ocaml.doc ""]
+type nonrec invocation_type =
+  | RequestResponse [@ocaml.doc ""]
+  | Event [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_action = {
@@ -358,7 +366,10 @@ type nonrec lambda_action = {
    https://docs.aws.amazon.com/ses/latest/dg/receiving-email-action-lambda.html }Amazon SES \
    Developer Guide}."]
 
-type nonrec stop_scope = RULE_SET [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec stop_scope =
+  | RULE_SET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stop_action = {
   topic_arn : amazon_resource_name option;
@@ -400,7 +411,11 @@ type nonrec add_header_action = {
    https://docs.aws.amazon.com/ses/latest/dg/receiving-email-action-add-header.html }Amazon SES \
    Developer Guide}."]
 
-type nonrec sns_action_encoding = Base64 [@ocaml.doc ""] | UTF8 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sns_action_encoding =
+  | Base64 [@ocaml.doc ""]
+  | UTF8 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sns_action = {
   encoding : sns_action_encoding option;
@@ -745,6 +760,7 @@ type nonrec event_type =
   | BOUNCE [@ocaml.doc ""]
   | REJECT [@ocaml.doc ""]
   | SEND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_types = event_type list [@@ocaml.doc ""]
@@ -773,6 +789,7 @@ type nonrec dimension_value_source =
   | LINK_TAG [@ocaml.doc ""]
   | EMAIL_HEADER [@ocaml.doc ""]
   | MESSAGE_TAG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_dimension_value = string [@@ocaml.doc ""]
@@ -1032,6 +1049,7 @@ type nonrec notification_type =
   | Delivery [@ocaml.doc ""]
   | Complaint [@ocaml.doc ""]
   | Bounce [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notification_topic = string [@@ocaml.doc ""]
@@ -1067,6 +1085,7 @@ type nonrec mail_from_domain_name = string [@@ocaml.doc ""]
 type nonrec behavior_on_mx_failure =
   | RejectMessage [@ocaml.doc ""]
   | UseDefaultValue [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec set_identity_mail_from_domain_request = {
@@ -1651,6 +1670,7 @@ type nonrec bulk_email_status =
   | MailFromDomainNotVerified [@ocaml.doc ""]
   | MessageRejected [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error = string [@@ocaml.doc ""]
@@ -1877,6 +1897,7 @@ type nonrec bounce_type =
   | ExceededQuota [@ocaml.doc ""]
   | MessageTooLarge [@ocaml.doc ""]
   | DoesNotExist [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dsn_action =
@@ -1885,6 +1906,7 @@ type nonrec dsn_action =
   | DELIVERED [@ocaml.doc ""]
   | DELAYED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remote_mta = string [@@ocaml.doc ""]
@@ -2157,7 +2179,11 @@ type nonrec list_receipt_rule_sets_request = {
 
 type nonrec receipt_filter_name = string [@@ocaml.doc ""]
 
-type nonrec receipt_filter_policy = Allow [@ocaml.doc ""] | Block [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec receipt_filter_policy =
+  | Allow [@ocaml.doc ""]
+  | Block [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cidr = string [@@ocaml.doc ""]
 
@@ -2244,7 +2270,11 @@ type nonrec list_identities_response = {
   "A list of all identities that you have attempted to verify under your Amazon Web Services \
    account, regardless of verification status."]
 
-type nonrec identity_type = Domain [@ocaml.doc ""] | EmailAddress [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec identity_type =
+  | Domain [@ocaml.doc ""]
+  | EmailAddress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_identities_request = {
   max_items : max_items option;
@@ -2528,6 +2558,7 @@ type nonrec custom_mail_from_status =
   | Failed [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec identity_mail_from_domain_attributes = {
@@ -2749,6 +2780,7 @@ type nonrec configuration_set_attribute =
   | DELIVERY_OPTIONS [@ocaml.doc ""]
   | TRACKING_OPTIONS [@ocaml.doc ""]
   | EVENT_DESTINATIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_set_attribute_list = configuration_set_attribute list [@@ocaml.doc ""]

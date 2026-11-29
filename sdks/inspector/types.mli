@@ -53,6 +53,7 @@ type nonrec no_such_entity_error_code =
   | ASSESSMENT_RUN_DOES_NOT_EXIST [@ocaml.doc ""]
   | ASSESSMENT_TEMPLATE_DOES_NOT_EXIST [@ocaml.doc ""]
   | ASSESSMENT_TARGET_DOES_NOT_EXIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec no_such_entity_exception = {
@@ -120,6 +121,7 @@ type nonrec invalid_input_error_code =
   | INVALID_ASSESSMENT_RUN_ARN [@ocaml.doc ""]
   | INVALID_ASSESSMENT_TEMPLATE_ARN [@ocaml.doc ""]
   | INVALID_ASSESSMENT_TARGET_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_input_exception = {
@@ -147,6 +149,7 @@ type nonrec access_denied_error_code =
   | ACCESS_DENIED_TO_ASSESSMENT_RUN [@ocaml.doc ""]
   | ACCESS_DENIED_TO_ASSESSMENT_TEMPLATE [@ocaml.doc ""]
   | ACCESS_DENIED_TO_ASSESSMENT_TARGET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -173,6 +176,7 @@ type nonrec inspector_event =
   | ASSESSMENT_RUN_STATE_CHANGED [@ocaml.doc ""]
   | ASSESSMENT_RUN_COMPLETED [@ocaml.doc ""]
   | ASSESSMENT_RUN_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsubscribe_from_event_request = {
@@ -274,6 +278,7 @@ type nonrec limit_exceeded_error_code =
   | ASSESSMENT_RUN_LIMIT_EXCEEDED [@ocaml.doc ""]
   | ASSESSMENT_TEMPLATE_LIMIT_EXCEEDED [@ocaml.doc ""]
   | ASSESSMENT_TARGET_LIMIT_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec limit_exceeded_exception = {
@@ -286,7 +291,10 @@ type nonrec limit_exceeded_exception = {
   "The request was rejected because it attempted to create resources beyond the current AWS \
    account limits. The error code describes the limit exceeded."]
 
-type nonrec stop_action = SKIP_EVALUATION [@ocaml.doc ""] | START_EVALUATION [@ocaml.doc ""]
+type nonrec stop_action =
+  | SKIP_EVALUATION [@ocaml.doc ""]
+  | START_EVALUATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_assessment_run_request = {
@@ -321,6 +329,7 @@ type nonrec start_assessment_run_request = {
 type nonrec invalid_cross_account_role_error_code =
   | ROLE_DOES_NOT_HAVE_CORRECT_POLICY [@ocaml.doc ""]
   | ROLE_DOES_NOT_EXIST_OR_INVALID_TRUST_RELATIONSHIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_cross_account_role_exception = {
@@ -367,6 +376,7 @@ type nonrec severity =
   | HIGH [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec severity_list = severity list [@@ocaml.doc ""]
@@ -393,7 +403,10 @@ type nonrec security_groups = security_group list [@@ocaml.doc ""]
 
 type nonrec scope_value = string [@@ocaml.doc ""]
 
-type nonrec scope_type = RULES_PACKAGE_ARN [@ocaml.doc ""] | INSTANCE_ID [@ocaml.doc ""]
+type nonrec scope_type =
+  | RULES_PACKAGE_ARN [@ocaml.doc ""]
+  | INSTANCE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scope = {
@@ -449,15 +462,24 @@ type nonrec resource_group = {
 
 type nonrec resource_group_list = resource_group list [@@ocaml.doc ""]
 
-type nonrec report_type = FULL [@ocaml.doc ""] | FINDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_type =
+  | FULL [@ocaml.doc ""]
+  | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec report_status =
   | COMPLETED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | WORK_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec report_file_format = PDF [@ocaml.doc ""] | HTML [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_file_format =
+  | PDF [@ocaml.doc ""]
+  | HTML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec failed_item_error_code =
   | INTERNAL_ERROR [@ocaml.doc ""]
@@ -466,6 +488,7 @@ type nonrec failed_item_error_code =
   | ITEM_DOES_NOT_EXIST [@ocaml.doc ""]
   | DUPLICATE_ARN [@ocaml.doc ""]
   | INVALID_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failed_item_details = {
@@ -515,7 +538,10 @@ type nonrec private_ip = {
 
 type nonrec private_ip_addresses = private_ip list [@@ocaml.doc ""]
 
-type nonrec preview_status = COMPLETED [@ocaml.doc ""] | WORK_IN_PROGRESS [@ocaml.doc ""]
+type nonrec preview_status =
+  | COMPLETED [@ocaml.doc ""]
+  | WORK_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec preview_generation_in_progress_exception = { message : error_message [@ocaml.doc ""] }
@@ -531,6 +557,7 @@ type nonrec agent_health =
   | UNKNOWN [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec agent_version = string [@@ocaml.doc ""]
@@ -637,7 +664,10 @@ type nonrec name_pattern = string [@@ocaml.doc ""]
 
 type nonrec message = string [@@ocaml.doc ""]
 
-type nonrec locale = EN_US [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec locale =
+  | EN_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
   tags : tag_list; [@ocaml.doc "A collection of key and value pairs."]
@@ -962,6 +992,7 @@ type nonrec assessment_run_state =
   | START_DATA_COLLECTION_IN_PROGRESS [@ocaml.doc ""]
   | START_DATA_COLLECTION_PENDING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec assessment_run_state_list = assessment_run_state list [@@ocaml.doc ""]
@@ -1034,6 +1065,7 @@ type nonrec agent_health_code =
   | SHUTDOWN [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | IDLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec assessment_run_agent = {
@@ -1257,7 +1289,10 @@ type nonrec describe_resource_groups_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec asset_type = EC2_INSTANCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec asset_type =
+  | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ami_id = string [@@ocaml.doc ""]
 
@@ -1484,6 +1519,7 @@ type nonrec assessment_run_notification_sns_status_code =
   | ACCESS_DENIED [@ocaml.doc ""]
   | TOPIC_DOES_NOT_EXIST [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec assessment_run_notification = {

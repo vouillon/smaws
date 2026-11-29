@@ -12,6 +12,7 @@ let match_field_type_to_yojson (x : match_field_type) =
   | HEADER -> `String "HEADER"
   | QUERY_STRING -> `String "QUERY_STRING"
   | URI -> `String "URI"
+  | Unknown_value v -> `String v
 
 let match_field_data_to_yojson = string_to_yojson
 
@@ -30,6 +31,7 @@ let text_transformation_to_yojson (x : text_transformation) =
   | HTML_ENTITY_DECODE -> `String "HTML_ENTITY_DECODE"
   | COMPRESS_WHITE_SPACE -> `String "COMPRESS_WHITE_SPACE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let xss_match_tuple_to_yojson (x : xss_match_tuple) =
   assoc_to_yojson
@@ -41,7 +43,10 @@ let xss_match_tuple_to_yojson (x : xss_match_tuple) =
 let xss_match_tuples_to_yojson tree = list_to_yojson xss_match_tuple_to_yojson tree
 
 let change_action_to_yojson (x : change_action) =
-  match x with DELETE -> `String "DELETE" | INSERT -> `String "INSERT"
+  match x with
+  | DELETE -> `String "DELETE"
+  | INSERT -> `String "INSERT"
+  | Unknown_value v -> `String v
 
 let xss_match_set_update_to_yojson (x : xss_match_set_update) =
   assoc_to_yojson
@@ -74,13 +79,17 @@ let xss_match_set_to_yojson (x : xss_match_set) =
 let rule_priority_to_yojson = int_to_yojson
 
 let waf_action_type_to_yojson (x : waf_action_type) =
-  match x with COUNT -> `String "COUNT" | ALLOW -> `String "ALLOW" | BLOCK -> `String "BLOCK"
+  match x with
+  | COUNT -> `String "COUNT"
+  | ALLOW -> `String "ALLOW"
+  | BLOCK -> `String "BLOCK"
+  | Unknown_value v -> `String v
 
 let waf_action_to_yojson (x : waf_action) =
   assoc_to_yojson [ ("Type", Some (waf_action_type_to_yojson x.type_)) ]
 
 let waf_override_action_type_to_yojson (x : waf_override_action_type) =
-  match x with COUNT -> `String "COUNT" | NONE -> `String "NONE"
+  match x with COUNT -> `String "COUNT" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let waf_override_action_to_yojson (x : waf_override_action) =
   assoc_to_yojson [ ("Type", Some (waf_override_action_type_to_yojson x.type_)) ]
@@ -90,6 +99,7 @@ let waf_rule_type_to_yojson (x : waf_rule_type) =
   | GROUP -> `String "GROUP"
   | RATE_BASED -> `String "RATE_BASED"
   | REGULAR -> `String "REGULAR"
+  | Unknown_value v -> `String v
 
 let excluded_rule_to_yojson (x : excluded_rule) =
   assoc_to_yojson [ ("RuleId", Some (resource_id_to_yojson x.rule_id)) ]
@@ -198,6 +208,7 @@ let parameter_exception_field_to_yojson (x : parameter_exception_field) =
   | WAF_OVERRIDE_ACTION -> `String "WAF_OVERRIDE_ACTION"
   | WAF_ACTION -> `String "WAF_ACTION"
   | CHANGE_ACTION -> `String "CHANGE_ACTION"
+  | Unknown_value v -> `String v
 
 let parameter_exception_parameter_to_yojson = string_to_yojson
 
@@ -207,6 +218,7 @@ let parameter_exception_reason_to_yojson (x : parameter_exception_reason) =
   | ILLEGAL_ARGUMENT -> `String "ILLEGAL_ARGUMENT"
   | ILLEGAL_COMBINATION -> `String "ILLEGAL_COMBINATION"
   | INVALID_OPTION -> `String "INVALID_OPTION"
+  | Unknown_value v -> `String v
 
 let waf_invalid_parameter_exception_to_yojson (x : waf_invalid_parameter_exception) =
   assoc_to_yojson
@@ -233,6 +245,7 @@ let migration_error_type_to_yojson (x : migration_error_type) =
   | S3_BUCKET_NO_PERMISSION -> `String "S3_BUCKET_NO_PERMISSION"
   | ENTITY_NOT_FOUND -> `String "ENTITY_NOT_FOUND"
   | ENTITY_NOT_SUPPORTED -> `String "ENTITY_NOT_SUPPORTED"
+  | Unknown_value v -> `String v
 
 let error_reason_to_yojson = string_to_yojson
 
@@ -316,6 +329,7 @@ let comparison_operator_to_yojson (x : comparison_operator) =
   | LE -> `String "LE"
   | NE -> `String "NE"
   | EQ -> `String "EQ"
+  | Unknown_value v -> `String v
 
 let size_to_yojson = long_to_yojson
 
@@ -360,6 +374,7 @@ let predicate_type_to_yojson (x : predicate_type) =
   | SQL_INJECTION_MATCH -> `String "SqlInjectionMatch"
   | BYTE_MATCH -> `String "ByteMatch"
   | IP_MATCH -> `String "IPMatch"
+  | Unknown_value v -> `String v
 
 let predicate_to_yojson (x : predicate) =
   assoc_to_yojson
@@ -475,7 +490,7 @@ let update_ip_set_response_to_yojson (x : update_ip_set_response) =
   assoc_to_yojson [ ("ChangeToken", option_to_yojson change_token_to_yojson x.change_token) ]
 
 let ip_set_descriptor_type_to_yojson (x : ip_set_descriptor_type) =
-  match x with IPV6 -> `String "IPV6" | IPV4 -> `String "IPV4"
+  match x with IPV6 -> `String "IPV6" | IPV4 -> `String "IPV4" | Unknown_value v -> `String v
 
 let ip_set_descriptor_value_to_yojson = string_to_yojson
 
@@ -507,7 +522,7 @@ let update_geo_match_set_response_to_yojson (x : update_geo_match_set_response) 
   assoc_to_yojson [ ("ChangeToken", option_to_yojson change_token_to_yojson x.change_token) ]
 
 let geo_match_constraint_type_to_yojson (x : geo_match_constraint_type) =
-  match x with Country -> `String "Country"
+  match x with Country -> `String "Country" | Unknown_value v -> `String v
 
 let geo_match_constraint_value_to_yojson (x : geo_match_constraint_value) =
   match x with
@@ -760,6 +775,7 @@ let geo_match_constraint_value_to_yojson (x : geo_match_constraint_value) =
   | AL -> `String "AL"
   | AX -> `String "AX"
   | AF -> `String "AF"
+  | Unknown_value v -> `String v
 
 let geo_match_constraint_to_yojson (x : geo_match_constraint) =
   assoc_to_yojson
@@ -797,6 +813,7 @@ let positional_constraint_to_yojson (x : positional_constraint) =
   | ENDS_WITH -> `String "ENDS_WITH"
   | STARTS_WITH -> `String "STARTS_WITH"
   | EXACTLY -> `String "EXACTLY"
+  | Unknown_value v -> `String v
 
 let byte_match_tuple_to_yojson (x : byte_match_tuple) =
   assoc_to_yojson
@@ -1042,7 +1059,9 @@ let regex_match_set_to_yojson (x : regex_match_set) =
     ]
 
 let redacted_fields_to_yojson tree = list_to_yojson field_to_match_to_yojson tree
-let rate_key_to_yojson (x : rate_key) = match x with IP -> `String "IP"
+
+let rate_key_to_yojson (x : rate_key) =
+  match x with IP -> `String "IP" | Unknown_value v -> `String v
 
 let rate_based_rule_to_yojson (x : rate_based_rule) =
   assoc_to_yojson
@@ -1504,6 +1523,7 @@ let change_token_status_to_yojson (x : change_token_status) =
   | INSYNC -> `String "INSYNC"
   | PENDING -> `String "PENDING"
   | PROVISIONED -> `String "PROVISIONED"
+  | Unknown_value v -> `String v
 
 let get_change_token_status_response_to_yojson (x : get_change_token_status_response) =
   assoc_to_yojson

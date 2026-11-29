@@ -143,6 +143,7 @@ type nonrec failover_status =
   | CANCELLING [@ocaml.doc ""]
   | FAILING_OVER [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failover_state = {
@@ -658,6 +659,7 @@ type nonrec source_type =
   | Db_security_group [@ocaml.doc ""]
   | Db_parameter_group [@ocaml.doc ""]
   | Db_instance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_not_found_fault = {
@@ -1089,7 +1091,10 @@ type nonrec resource_not_found_fault = {
 }
 [@@ocaml.doc "The specified resource ID was not found."]
 
-type nonrec apply_method = Pending_reboot [@ocaml.doc ""] | Immediate [@ocaml.doc ""]
+type nonrec apply_method =
+  | Pending_reboot [@ocaml.doc ""]
+  | Immediate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {

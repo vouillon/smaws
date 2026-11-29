@@ -132,6 +132,7 @@ let task_status_to_yojson (x : task_status) =
   | FALSE -> `String "FALSE"
   | FAILED -> `String "FAILED"
   | FINISHED -> `String "FINISHED"
+  | Unknown_value v -> `String v
 
 let pipeline_object_map_to_yojson tree = map_to_yojson id_to_yojson pipeline_object_to_yojson tree
 
@@ -174,6 +175,7 @@ let operator_type_to_yojson (x : operator_type) =
   | LessThanOrEqual -> `String "LE"
   | ReferenceEqual -> `String "REF_EQ"
   | Equal -> `String "EQ"
+  | Unknown_value v -> `String v
 
 let operator_to_yojson (x : operator) =
   assoc_to_yojson

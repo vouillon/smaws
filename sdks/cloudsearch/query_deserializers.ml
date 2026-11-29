@@ -35,7 +35,7 @@ let option_state_of_xml i =
    | "Active" -> Active
    | "Processing" -> Processing
    | "RequiresIndexDocuments" -> RequiresIndexDocuments
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : option_state)
 
 let boolean__of_xml i =
@@ -80,7 +80,7 @@ let option_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      pending_deletion = ( ! ) r_pending_deletion;
-     state = Smaws_Lib.Xml.Parse.required "State" (( ! ) r_state) i;
+     state = Stdlib.Option.value (( ! ) r_state) ~default:(Unknown_value "" : option_state);
      update_version = Some (Stdlib.Option.value (( ! ) r_update_version) ~default:0);
      update_date =
        Stdlib.Option.value (( ! ) r_update_date)
@@ -108,7 +108,17 @@ let access_policies_status_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options = Stdlib.Option.value (( ! ) r_options) ~default:"";
    }
     : access_policies_status)
@@ -124,7 +134,24 @@ let update_service_access_policies_response_of_xml i =
                  (fun i _ -> access_policies_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ access_policies = Smaws_Lib.Xml.Parse.required "AccessPolicies" (( ! ) r_access_policies) i }
+  ({
+     access_policies =
+       Stdlib.Option.value (( ! ) r_access_policies)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options = "";
+            }
+             : access_policies_status);
+   }
     : update_service_access_policies_response)
 
 let domain_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -248,7 +275,7 @@ let partition_instance_type_of_xml i =
    | "search.m2.xlarge" -> Search_m2_xlarge
    | "search.m1.large" -> Search_m1_large
    | "search.m1.small" -> Search_m1_small
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : partition_instance_type)
 
 let scaling_parameters_of_xml i =
@@ -303,7 +330,17 @@ let scaling_parameters_status_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options =
        Stdlib.Option.value (( ! ) r_options)
          ~default:
@@ -329,7 +366,27 @@ let update_scaling_parameters_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      scaling_parameters =
-       Smaws_Lib.Xml.Parse.required "ScalingParameters" (( ! ) r_scaling_parameters) i;
+       Stdlib.Option.value (( ! ) r_scaling_parameters)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   desired_partition_count = Some 0;
+                   desired_replication_count = Some 0;
+                   desired_instance_type = None;
+                 }
+                  : scaling_parameters);
+            }
+             : scaling_parameters_status);
    }
     : update_scaling_parameters_response)
 
@@ -370,7 +427,7 @@ let tls_security_policy_of_xml i =
   (match s with
    | "Policy-Min-TLS-1-2-2019-07" -> POLICY_MIN_TLS_1_2_2019_07
    | "Policy-Min-TLS-1-0-2019-07" -> POLICY_MIN_TLS_1_0_2019_07
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : tls_security_policy)
 
 let domain_endpoint_options_of_xml i =
@@ -409,7 +466,17 @@ let domain_endpoint_options_status_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options =
        Stdlib.Option.value (( ! ) r_options)
          ~default:({ tls_security_policy = None; enforce_http_s = None } : domain_endpoint_options);
@@ -489,7 +556,17 @@ let availability_options_status_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Options" (fun i _ -> multi_a_z_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options = Stdlib.Option.value (( ! ) r_options) ~default:false;
    }
     : availability_options_status)
@@ -645,11 +722,7 @@ let standard_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let suggester_fuzzy_matching_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "high" -> High
-   | "low" -> Low
-   | "none" -> None_
-   | _ -> failwith "unknown enum value"
+  (match s with "high" -> High | "low" -> Low | "none" -> None_ | _ -> Unknown_value s
     : suggester_fuzzy_matching)
 
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -731,7 +804,17 @@ let suggester_status_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Options" (fun i _ -> suggester_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options =
        Stdlib.Option.value (( ! ) r_options)
          ~default:
@@ -1127,7 +1210,7 @@ let index_field_type_of_xml i =
    | "literal" -> Literal
    | "double" -> Double
    | "int" -> Int
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : index_field_type)
 
 let dynamic_field_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1459,7 +1542,8 @@ let index_field_of_xml i =
      literal_options = ( ! ) r_literal_options;
      double_options = ( ! ) r_double_options;
      int_options = ( ! ) r_int_options;
-     index_field_type = Smaws_Lib.Xml.Parse.required "IndexFieldType" (( ! ) r_index_field_type) i;
+     index_field_type =
+       Stdlib.Option.value (( ! ) r_index_field_type) ~default:(Unknown_value "" : index_field_type);
      index_field_name = Stdlib.Option.value (( ! ) r_index_field_name) ~default:"";
    }
     : index_field)
@@ -1479,8 +1563,36 @@ let index_field_status_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Options" (fun i _ -> index_field_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:
+           ({
+              date_array_options = None;
+              text_array_options = None;
+              literal_array_options = None;
+              double_array_options = None;
+              int_array_options = None;
+              lat_lon_options = None;
+              date_options = None;
+              text_options = None;
+              literal_options = None;
+              double_options = None;
+              int_options = None;
+              index_field_type = (Unknown_value "" : index_field_type);
+              index_field_name = "";
+            }
+             : index_field);
    }
     : index_field_status)
 
@@ -1558,7 +1670,17 @@ let expression_status_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Options" (fun i _ -> expression_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
      options =
        Stdlib.Option.value (( ! ) r_options)
          ~default:({ expression_value = ""; expression_name = "" } : expression);
@@ -1751,7 +1873,24 @@ let describe_service_access_policies_response_of_xml i =
                  (fun i _ -> access_policies_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ access_policies = Smaws_Lib.Xml.Parse.required "AccessPolicies" (( ! ) r_access_policies) i }
+  ({
+     access_policies =
+       Stdlib.Option.value (( ! ) r_access_policies)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options = "";
+            }
+             : access_policies_status);
+   }
     : describe_service_access_policies_response)
 
 let describe_service_access_policies_request_of_xml i =
@@ -1788,7 +1927,27 @@ let describe_scaling_parameters_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      scaling_parameters =
-       Smaws_Lib.Xml.Parse.required "ScalingParameters" (( ! ) r_scaling_parameters) i;
+       Stdlib.Option.value (( ! ) r_scaling_parameters)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   desired_partition_count = Some 0;
+                   desired_replication_count = Some 0;
+                   desired_instance_type = None;
+                 }
+                  : scaling_parameters);
+            }
+             : scaling_parameters_status);
    }
     : describe_scaling_parameters_response)
 
@@ -2046,7 +2205,7 @@ let analysis_scheme_language_of_xml i =
    | "ca" -> Ca
    | "bg" -> Bg
    | "ar" -> Ar
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : analysis_scheme_language)
 
 let algorithmic_stemming_of_xml i =
@@ -2056,7 +2215,7 @@ let algorithmic_stemming_of_xml i =
    | "light" -> Light
    | "minimal" -> Minimal
    | "none" -> None_
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : algorithmic_stemming)
 
 let analysis_options_of_xml i =
@@ -2137,7 +2296,9 @@ let analysis_scheme_of_xml i =
   ({
      analysis_options = ( ! ) r_analysis_options;
      analysis_scheme_language =
-       Smaws_Lib.Xml.Parse.required "AnalysisSchemeLanguage" (( ! ) r_analysis_scheme_language) i;
+       Stdlib.Option.value
+         (( ! ) r_analysis_scheme_language)
+         ~default:(Unknown_value "" : analysis_scheme_language);
      analysis_scheme_name = Stdlib.Option.value (( ! ) r_analysis_scheme_name) ~default:"";
    }
     : analysis_scheme)
@@ -2159,8 +2320,26 @@ let analysis_scheme_status_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status)
+         ~default:
+           ({
+              pending_deletion = None;
+              state = (Unknown_value "" : option_state);
+              update_version = Some 0;
+              update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : option_status);
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:
+           ({
+              analysis_options = None;
+              analysis_scheme_language = (Unknown_value "" : analysis_scheme_language);
+              analysis_scheme_name = "";
+            }
+             : analysis_scheme);
    }
     : analysis_scheme_status)
 
@@ -2228,7 +2407,31 @@ let delete_suggester_response_of_xml i =
                  (fun i _ -> suggester_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ suggester = Smaws_Lib.Xml.Parse.required "Suggester" (( ! ) r_suggester) i }
+  ({
+     suggester =
+       Stdlib.Option.value (( ! ) r_suggester)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   document_suggester_options =
+                     ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
+                       : document_suggester_options);
+                   suggester_name = "";
+                 }
+                  : suggester);
+            }
+             : suggester_status);
+   }
     : delete_suggester_response)
 
 let delete_suggester_request_of_xml i =
@@ -2266,7 +2469,40 @@ let delete_index_field_response_of_xml i =
                  (fun i _ -> index_field_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ index_field = Smaws_Lib.Xml.Parse.required "IndexField" (( ! ) r_index_field) i }
+  ({
+     index_field =
+       Stdlib.Option.value (( ! ) r_index_field)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   date_array_options = None;
+                   text_array_options = None;
+                   literal_array_options = None;
+                   double_array_options = None;
+                   int_array_options = None;
+                   lat_lon_options = None;
+                   date_options = None;
+                   text_options = None;
+                   literal_options = None;
+                   double_options = None;
+                   int_options = None;
+                   index_field_type = (Unknown_value "" : index_field_type);
+                   index_field_name = "";
+                 }
+                  : index_field);
+            }
+             : index_field_status);
+   }
     : delete_index_field_response)
 
 let delete_index_field_request_of_xml i =
@@ -2304,7 +2540,24 @@ let delete_expression_response_of_xml i =
                  (fun i _ -> expression_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ expression = Smaws_Lib.Xml.Parse.required "Expression" (( ! ) r_expression) i }
+  ({
+     expression =
+       Stdlib.Option.value (( ! ) r_expression)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options = ({ expression_value = ""; expression_name = "" } : expression);
+            }
+             : expression_status);
+   }
     : delete_expression_response)
 
 let delete_expression_request_of_xml i =
@@ -2368,7 +2621,30 @@ let delete_analysis_scheme_response_of_xml i =
                  (fun i _ -> analysis_scheme_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ analysis_scheme = Smaws_Lib.Xml.Parse.required "AnalysisScheme" (( ! ) r_analysis_scheme) i }
+  ({
+     analysis_scheme =
+       Stdlib.Option.value (( ! ) r_analysis_scheme)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   analysis_options = None;
+                   analysis_scheme_language = (Unknown_value "" : analysis_scheme_language);
+                   analysis_scheme_name = "";
+                 }
+                  : analysis_scheme);
+            }
+             : analysis_scheme_status);
+   }
     : delete_analysis_scheme_response)
 
 let delete_analysis_scheme_request_of_xml i =
@@ -2406,7 +2682,31 @@ let define_suggester_response_of_xml i =
                  (fun i _ -> suggester_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ suggester = Smaws_Lib.Xml.Parse.required "Suggester" (( ! ) r_suggester) i }
+  ({
+     suggester =
+       Stdlib.Option.value (( ! ) r_suggester)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   document_suggester_options =
+                     ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
+                       : document_suggester_options);
+                   suggester_name = "";
+                 }
+                  : suggester);
+            }
+             : suggester_status);
+   }
     : define_suggester_response)
 
 let define_suggester_request_of_xml i =
@@ -2451,7 +2751,40 @@ let define_index_field_response_of_xml i =
                  (fun i _ -> index_field_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ index_field = Smaws_Lib.Xml.Parse.required "IndexField" (( ! ) r_index_field) i }
+  ({
+     index_field =
+       Stdlib.Option.value (( ! ) r_index_field)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   date_array_options = None;
+                   text_array_options = None;
+                   literal_array_options = None;
+                   double_array_options = None;
+                   int_array_options = None;
+                   lat_lon_options = None;
+                   date_options = None;
+                   text_options = None;
+                   literal_options = None;
+                   double_options = None;
+                   int_options = None;
+                   index_field_type = (Unknown_value "" : index_field_type);
+                   index_field_name = "";
+                 }
+                  : index_field);
+            }
+             : index_field_status);
+   }
     : define_index_field_response)
 
 let define_index_field_request_of_xml i =
@@ -2473,7 +2806,25 @@ let define_index_field_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     index_field = Smaws_Lib.Xml.Parse.required "IndexField" (( ! ) r_index_field) i;
+     index_field =
+       Stdlib.Option.value (( ! ) r_index_field)
+         ~default:
+           ({
+              date_array_options = None;
+              text_array_options = None;
+              literal_array_options = None;
+              double_array_options = None;
+              int_array_options = None;
+              lat_lon_options = None;
+              date_options = None;
+              text_options = None;
+              literal_options = None;
+              double_options = None;
+              int_options = None;
+              index_field_type = (Unknown_value "" : index_field_type);
+              index_field_name = "";
+            }
+             : index_field);
      domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_index_field_request)
@@ -2489,7 +2840,24 @@ let define_expression_response_of_xml i =
                  (fun i _ -> expression_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ expression = Smaws_Lib.Xml.Parse.required "Expression" (( ! ) r_expression) i }
+  ({
+     expression =
+       Stdlib.Option.value (( ! ) r_expression)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options = ({ expression_value = ""; expression_name = "" } : expression);
+            }
+             : expression_status);
+   }
     : define_expression_response)
 
 let define_expression_request_of_xml i =
@@ -2527,7 +2895,30 @@ let define_analysis_scheme_response_of_xml i =
                  (fun i _ -> analysis_scheme_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ analysis_scheme = Smaws_Lib.Xml.Parse.required "AnalysisScheme" (( ! ) r_analysis_scheme) i }
+  ({
+     analysis_scheme =
+       Stdlib.Option.value (( ! ) r_analysis_scheme)
+         ~default:
+           ({
+              status =
+                ({
+                   pending_deletion = None;
+                   state = (Unknown_value "" : option_state);
+                   update_version = Some 0;
+                   update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                   creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+                 }
+                  : option_status);
+              options =
+                ({
+                   analysis_options = None;
+                   analysis_scheme_language = (Unknown_value "" : analysis_scheme_language);
+                   analysis_scheme_name = "";
+                 }
+                  : analysis_scheme);
+            }
+             : analysis_scheme_status);
+   }
     : define_analysis_scheme_response)
 
 let define_analysis_scheme_request_of_xml i =
@@ -2549,7 +2940,15 @@ let define_analysis_scheme_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     analysis_scheme = Smaws_Lib.Xml.Parse.required "AnalysisScheme" (( ! ) r_analysis_scheme) i;
+     analysis_scheme =
+       Stdlib.Option.value (( ! ) r_analysis_scheme)
+         ~default:
+           ({
+              analysis_options = None;
+              analysis_scheme_language = (Unknown_value "" : analysis_scheme_language);
+              analysis_scheme_name = "";
+            }
+             : analysis_scheme);
      domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_analysis_scheme_request)

@@ -12,6 +12,8 @@ type nonrec attach_point =
   | Arn of amazon_resource_name [@ocaml.doc "Identifies an attach point by full ARN."]
   | DirectConnectGateway of direct_connect_gateway_attach_point
       [@ocaml.doc "Identifies an DirectConnect Gateway attach point by DirectConnectGatewayID."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Identifies an attach point to use with a Connection."]
 
 type nonrec environment_id = string [@@ocaml.doc ""]
@@ -29,6 +31,8 @@ type nonrec provider =
       [@ocaml.doc
         "The provider's name. Specifically, connections to/from this Cloud Service Provider will \
          be considered Multicloud connections."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Describes the respective AWS Interconnect Partner organization."]
 
 type nonrec location = string [@@ocaml.doc ""]
@@ -44,6 +48,7 @@ type nonrec connection_state =
   | PENDING [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_shared_id = string [@@ocaml.doc ""]
@@ -154,7 +159,10 @@ type nonrec resource_not_found_exception = {
 
 type nonrec remote_owner_account = string [@@ocaml.doc ""]
 
-type nonrec remote_account_identifier_type = EMAIL [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""]
+type nonrec remote_account_identifier_type =
+  | EMAIL [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remote_account_identifier =
@@ -162,6 +170,8 @@ type nonrec remote_account_identifier =
       [@ocaml.doc
         "A generic bit of identifying information. Can be used in place of any of the more \
          specific types."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The types of identifiers that may be needed for remote account specification."]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -182,6 +192,7 @@ type nonrec environment_state =
   | UNAVAILABLE [@ocaml.doc ""]
   | LIMITED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec bandwidth_list = connection_bandwidth list [@@ocaml.doc ""]
@@ -322,7 +333,10 @@ type nonrec list_connections_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec attach_point_type = DirectConnectGateway [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec attach_point_type =
+  | DirectConnectGateway [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attach_point_descriptor = {
   name : Smaws_Lib.Smithy_api.Types.string_;

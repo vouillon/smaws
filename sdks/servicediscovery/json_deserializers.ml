@@ -19,7 +19,7 @@ let record_type_of_yojson (tree : t) path =
     | `String "AAAA" -> AAAA
     | `String "A" -> A
     | `String "SRV" -> SRV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RecordType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecordType")
      : record_type)
     : record_type)
@@ -30,7 +30,10 @@ let dns_record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tt_l = value_for_key_or ~default:0L record_tt_l_of_yojson "TTL" _list path;
-     type_ = value_for_key record_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : record_type)
+         record_type_of_yojson "Type" _list path;
    }
     : dns_record)
 
@@ -46,7 +49,7 @@ let health_check_type_of_yojson (tree : t) path =
     | `String "TCP" -> TCP
     | `String "HTTPS" -> HTTPS
     | `String "HTTP" -> HTTP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthCheckType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthCheckType")
      : health_check_type)
     : health_check_type)
@@ -61,7 +64,10 @@ let health_check_config_of_yojson tree path =
        option_of_yojson (value_for_key failure_threshold_of_yojson "FailureThreshold") _list path;
      resource_path =
        option_of_yojson (value_for_key resource_path_of_yojson "ResourcePath") _list path;
-     type_ = value_for_key health_check_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : health_check_type)
+         health_check_type_of_yojson "Type" _list path;
    }
     : health_check_config)
 
@@ -254,7 +260,7 @@ let custom_health_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CustomHealthStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomHealthStatus")
      : custom_health_status)
     : custom_health_status)
@@ -262,7 +268,10 @@ let custom_health_status_of_yojson (tree : t) path =
 let update_instance_custom_health_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key custom_health_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : custom_health_status)
+         custom_health_status_of_yojson "Status" _list path;
      instance_id = value_for_key_or ~default:"" resource_id_of_yojson "InstanceId" _list path;
      service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
@@ -366,7 +375,7 @@ let tag_resource_request_of_yojson tree path =
 let service_type_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "HTTP" -> HTTP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceTypeOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceTypeOption")
      : service_type_option)
     : service_type_option)
@@ -376,7 +385,7 @@ let service_type_of_yojson (tree : t) path =
     | `String "DNS" -> DNS
     | `String "DNS_HTTP" -> DNS_HTTP
     | `String "HTTP" -> HTTP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceType")
      : service_type)
     : service_type)
@@ -389,7 +398,7 @@ let routing_policy_of_yojson (tree : t) path =
   ((match tree with
     | `String "WEIGHTED" -> WEIGHTED
     | `String "MULTIVALUE" -> MULTIVALUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RoutingPolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RoutingPolicy")
      : routing_policy)
     : routing_policy)
@@ -444,7 +453,7 @@ let service_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOURCE_OWNER" -> RESOURCE_OWNER
     | `String "NAMESPACE_ID" -> NAMESPACE_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceFilterName")
      : service_filter_name)
     : service_filter_name)
@@ -458,7 +467,7 @@ let filter_condition_of_yojson (tree : t) path =
     | `String "BETWEEN" -> BETWEEN
     | `String "IN" -> IN
     | `String "EQ" -> EQ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterCondition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterCondition")
      : filter_condition)
     : filter_condition)
@@ -468,7 +477,10 @@ let service_filter_of_yojson tree path =
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
      values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name = value_for_key service_filter_name_of_yojson "Name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_filter_name)
+         service_filter_name_of_yojson "Name" _list path;
    }
     : service_filter)
 
@@ -601,7 +613,7 @@ let operation_status_of_yojson (tree : t) path =
     | `String "SUCCESS" -> SUCCESS
     | `String "PENDING" -> PENDING
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationStatus")
      : operation_status)
     : operation_status)
@@ -633,7 +645,7 @@ let operation_filter_name_of_yojson (tree : t) path =
     | `String "STATUS" -> STATUS
     | `String "SERVICE_ID" -> SERVICE_ID
     | `String "NAMESPACE_ID" -> NAMESPACE_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationFilterName")
      : operation_filter_name)
     : operation_filter_name)
@@ -643,7 +655,10 @@ let operation_filter_of_yojson tree path =
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
      values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name = value_for_key operation_filter_name_of_yojson "Name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : operation_filter_name)
+         operation_filter_name_of_yojson "Name" _list path;
    }
     : operation_filter)
 
@@ -665,7 +680,7 @@ let namespace_type_of_yojson (tree : t) path =
     | `String "HTTP" -> HTTP
     | `String "DNS_PRIVATE" -> DNS_PRIVATE
     | `String "DNS_PUBLIC" -> DNS_PUBLIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NamespaceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NamespaceType")
      : namespace_type)
     : namespace_type)
@@ -731,7 +746,7 @@ let namespace_filter_name_of_yojson (tree : t) path =
     | `String "HTTP_NAME" -> HTTP_NAME
     | `String "NAME" -> NAME
     | `String "TYPE" -> TYPE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NamespaceFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NamespaceFilterName")
      : namespace_filter_name)
     : namespace_filter_name)
@@ -741,7 +756,10 @@ let namespace_filter_of_yojson tree path =
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
      values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name = value_for_key namespace_filter_name_of_yojson "Name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : namespace_filter_name)
+         namespace_filter_name_of_yojson "Name" _list path;
    }
     : namespace_filter)
 
@@ -823,7 +841,7 @@ let operation_type_of_yojson (tree : t) path =
     | `String "UPDATE_NAMESPACE" -> UPDATE_NAMESPACE
     | `String "DELETE_NAMESPACE" -> DELETE_NAMESPACE
     | `String "CREATE_NAMESPACE" -> CREATE_NAMESPACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationType")
      : operation_type)
     : operation_type)
@@ -836,7 +854,7 @@ let operation_target_type_of_yojson (tree : t) path =
     | `String "INSTANCE" -> INSTANCE
     | `String "SERVICE" -> SERVICE
     | `String "NAMESPACE" -> NAMESPACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationTargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationTargetType")
      : operation_target_type)
     : operation_target_type)
@@ -909,7 +927,7 @@ let health_status_of_yojson (tree : t) path =
     | `String "UNKNOWN" -> UNKNOWN
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthStatus")
      : health_status)
     : health_status)
@@ -1029,7 +1047,7 @@ let health_status_filter_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthStatusFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthStatusFilter")
      : health_status_filter)
     : health_status_filter)

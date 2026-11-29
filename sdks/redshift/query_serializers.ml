@@ -9,7 +9,8 @@ let zero_etl_integration_status_to_query path (x : zero_etl_integration_status) 
     | FAILED -> "failed"
     | MODIFYING -> "modifying"
     | ACTIVE -> "active"
-    | CREATING -> "creating")
+    | CREATING -> "creating"
+    | Unknown_value v -> v)
 
 let string__to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -84,21 +85,30 @@ let usage_limit_feature_type_to_query path (x : usage_limit_feature_type) =
     | EXTRA_COMPUTE_FOR_AUTOMATIC_OPTIMIZATION -> "extra-compute-for-automatic-optimization"
     | CROSS_REGION_DATASHARING -> "cross-region-datasharing"
     | CONCURRENCY_SCALING -> "concurrency-scaling"
-    | SPECTRUM -> "spectrum")
+    | SPECTRUM -> "spectrum"
+    | Unknown_value v -> v)
 
 let usage_limit_limit_type_to_query path (x : usage_limit_limit_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DATA_SCANNED -> "data-scanned" | TIME -> "time")
+    (match x with DATA_SCANNED -> "data-scanned" | TIME -> "time" | Unknown_value v -> v)
 
 let long_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.long_field path v
 
 let usage_limit_period_to_query path (x : usage_limit_period) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with MONTHLY -> "monthly" | WEEKLY -> "weekly" | DAILY -> "daily")
+    (match x with
+    | MONTHLY -> "monthly"
+    | WEEKLY -> "weekly"
+    | DAILY -> "daily"
+    | Unknown_value v -> v)
 
 let usage_limit_breach_action_to_query path (x : usage_limit_breach_action) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLE -> "disable" | EMIT_METRIC -> "emit-metric" | LOG -> "log")
+    (match x with
+    | DISABLE -> "disable"
+    | EMIT_METRIC -> "emit-metric"
+    | LOG -> "log"
+    | Unknown_value v -> v)
 
 let tag_to_query path (x : tag) =
   List.concat
@@ -213,7 +223,8 @@ let partner_integration_status_to_query path (x : partner_integration_status) =
     | ConnectionFailure -> "ConnectionFailure"
     | RuntimeFailure -> "RuntimeFailure"
     | Inactive -> "Inactive"
-    | Active -> "Active")
+    | Active -> "Active"
+    | Unknown_value v -> v)
 
 let partner_integration_status_message_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -386,7 +397,8 @@ let table_restore_status_type_to_query path (x : table_restore_status_type) =
     | FAILED -> "FAILED"
     | SUCCEEDED -> "SUCCEEDED"
     | IN_PROGRESS -> "IN_PROGRESS"
-    | PENDING -> "PENDING")
+    | PENDING -> "PENDING"
+    | Unknown_value v -> v)
 
 let t_stamp_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.timestamp_iso_field path v
 let long_optional_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.long_field path v
@@ -567,7 +579,8 @@ let source_type_to_query path (x : source_type) =
     | Cluster_snapshot -> "cluster-snapshot"
     | Cluster_security_group -> "cluster-security-group"
     | Cluster_parameter_group -> "cluster-parameter-group"
-    | Cluster -> "cluster")
+    | Cluster -> "cluster"
+    | Unknown_value v -> v)
 
 let source_not_found_fault_to_query path (x : source_not_found_fault) =
   List.concat
@@ -584,14 +597,15 @@ let source_arn_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_f
 
 let sort_by_order_to_query path (x : sort_by_order) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DESCENDING -> "DESC" | ASCENDING -> "ASC")
+    (match x with DESCENDING -> "DESC" | ASCENDING -> "ASC" | Unknown_value v -> v)
 
 let snapshot_attribute_to_sort_by_to_query path (x : snapshot_attribute_to_sort_by) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | CREATE_TIME -> "CREATE_TIME"
     | TOTAL_SIZE -> "TOTAL_SIZE"
-    | SOURCE_TYPE -> "SOURCE_TYPE")
+    | SOURCE_TYPE -> "SOURCE_TYPE"
+    | Unknown_value v -> v)
 
 let snapshot_sorting_entity_to_query path (x : snapshot_sorting_entity) =
   List.concat
@@ -642,7 +656,11 @@ let integer_optional_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.in
 
 let schedule_state_to_query path (x : schedule_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILED -> "FAILED" | ACTIVE -> "ACTIVE" | MODIFYING -> "MODIFYING")
+    (match x with
+    | FAILED -> "FAILED"
+    | ACTIVE -> "ACTIVE"
+    | MODIFYING -> "MODIFYING"
+    | Unknown_value v -> v)
 
 let cluster_associated_to_schedule_to_query path (x : cluster_associated_to_schedule) =
   List.concat
@@ -947,7 +965,7 @@ let snapshot_copy_already_disabled_fault_to_query path (x : snapshot_copy_alread
 
 let service_authorization_to_query path (x : service_authorization) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "Disabled" | ENABLED -> "Enabled")
+    (match x with DISABLED -> "Disabled" | ENABLED -> "Enabled" | Unknown_value v -> v)
 
 let lake_formation_query_to_query path (x : lake_formation_query) =
   List.concat
@@ -957,6 +975,8 @@ let lake_formation_scope_union_to_query path (x : lake_formation_scope_union) =
   match x with
   | LakeFormationQuery v ->
       lake_formation_query_to_query (List.append path [ "LakeFormationQuery" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "lake_formation_scope_union: Unknown_value has no value to serialise"
 
 let lake_formation_service_integrations_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" lake_formation_scope_union_to_query
@@ -969,6 +989,8 @@ let read_write_access_to_query path (x : read_write_access) =
 let s3_access_grants_scope_union_to_query path (x : s3_access_grants_scope_union) =
   match x with
   | ReadWriteAccess v -> read_write_access_to_query (List.append path [ "ReadWriteAccess" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "s3_access_grants_scope_union: Unknown_value has no value to serialise"
 
 let s3_access_grants_service_integrations_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
@@ -979,7 +1001,10 @@ let connect_to_query path (x : connect) =
     [ service_authorization_to_query (List.append path [ "Authorization" ]) x.authorization ]
 
 let redshift_scope_union_to_query path (x : redshift_scope_union) =
-  match x with Connect v -> connect_to_query (List.append path [ "Connect" ]) v
+  match x with
+  | Connect v -> connect_to_query (List.append path [ "Connect" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "redshift_scope_union: Unknown_value has no value to serialise"
 
 let redshift_service_integrations_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" redshift_scope_union_to_query path
@@ -992,6 +1017,8 @@ let service_integrations_union_to_query path (x : service_integrations_union) =
       s3_access_grants_service_integrations_to_query (List.append path [ "S3AccessGrants" ]) v
   | LakeFormation v ->
       lake_formation_service_integrations_to_query (List.append path [ "LakeFormation" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "service_integrations_union: Unknown_value has no value to serialise"
 
 let service_integration_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" service_integrations_union_to_query
@@ -1082,7 +1109,7 @@ let scheduled_action_type_to_query path (x : scheduled_action_type) =
 
 let scheduled_action_state_to_query path (x : scheduled_action_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISABLED -> "DISABLED" | ACTIVE -> "ACTIVE")
+    (match x with DISABLED -> "DISABLED" | ACTIVE -> "ACTIVE" | Unknown_value v -> v)
 
 let scheduled_action_time_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "ScheduledActionTime" t_stamp_to_query path
@@ -1140,7 +1167,8 @@ let scheduled_action_type_values_to_query path (x : scheduled_action_type_values
     (match x with
     | RESUME_CLUSTER -> "ResumeCluster"
     | PAUSE_CLUSTER -> "PauseCluster"
-    | RESIZE_CLUSTER -> "ResizeCluster")
+    | RESIZE_CLUSTER -> "ResizeCluster"
+    | Unknown_value v -> v)
 
 let scheduled_action_type_unsupported_fault_to_query path
     (x : scheduled_action_type_unsupported_fault) =
@@ -1170,7 +1198,10 @@ let scheduled_action_not_found_fault_to_query path (x : scheduled_action_not_fou
 
 let scheduled_action_filter_name_to_query path (x : scheduled_action_filter_name) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IAM_ROLE -> "iam-role" | CLUSTER_IDENTIFIER -> "cluster-identifier")
+    (match x with
+    | IAM_ROLE -> "iam-role"
+    | CLUSTER_IDENTIFIER -> "cluster-identifier"
+    | Unknown_value v -> v)
 
 let scheduled_action_filter_to_query path (x : scheduled_action_filter) =
   List.concat
@@ -1473,11 +1504,19 @@ let resize_info_to_query path (x : resize_info) =
 
 let aqua_status_to_query path (x : aqua_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with APPLYING -> "applying" | DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with
+    | APPLYING -> "applying"
+    | DISABLED -> "disabled"
+    | ENABLED -> "enabled"
+    | Unknown_value v -> v)
 
 let aqua_configuration_status_to_query path (x : aqua_configuration_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with AUTO -> "auto" | DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with
+    | AUTO -> "auto"
+    | DISABLED -> "disabled"
+    | ENABLED -> "enabled"
+    | Unknown_value v -> v)
 
 let aqua_configuration_to_query path (x : aqua_configuration) =
   List.concat
@@ -1499,7 +1538,8 @@ let reserved_node_exchange_status_type_to_query path (x : reserved_node_exchange
     | RETRYING -> "RETRYING"
     | IN_PROGRESS -> "IN_PROGRESS"
     | PENDING -> "PENDING"
-    | REQUESTED -> "REQUESTED")
+    | REQUESTED -> "REQUESTED"
+    | Unknown_value v -> v)
 
 let reserved_node_exchange_status_to_query path (x : reserved_node_exchange_status) =
   List.concat
@@ -1877,7 +1917,7 @@ let endpoint_authorization_not_found_fault_to_query path
 
 let authorization_status_to_query path (x : authorization_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REVOKING -> "Revoking" | AUTHORIZED -> "Authorized")
+    (match x with REVOKING -> "Revoking" | AUTHORIZED -> "Authorized" | Unknown_value v -> v)
 
 let endpoint_authorization_to_query path (x : endpoint_authorization) =
   List.concat
@@ -2541,7 +2581,7 @@ let resize_cluster_result_to_query path (x : resize_cluster_result) =
 
 let parameter_apply_type_to_query path (x : parameter_apply_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Dynamic -> "dynamic" | Static -> "static")
+    (match x with Dynamic -> "dynamic" | Static -> "static" | Unknown_value v -> v)
 
 let parameter_to_query path (x : parameter) =
   List.concat
@@ -2628,7 +2668,7 @@ let recurring_charge_list_to_query path xs =
 
 let reserved_node_offering_type_to_query path (x : reserved_node_offering_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Upgradable -> "Upgradable" | Regular -> "Regular")
+    (match x with Upgradable -> "Upgradable" | Regular -> "Regular" | Unknown_value v -> v)
 
 let reserved_node_to_query path (x : reserved_node) =
   List.concat
@@ -2761,7 +2801,10 @@ let reserved_node_exchange_not_found_fault_to_query path
 
 let reserved_node_exchange_action_type_to_query path (x : reserved_node_exchange_action_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with RESIZE_CLUSTER -> "resize-cluster" | RESTORE_CLUSTER -> "restore-cluster")
+    (match x with
+    | RESIZE_CLUSTER -> "resize-cluster"
+    | RESTORE_CLUSTER -> "restore-cluster"
+    | Unknown_value v -> v)
 
 let reserved_node_configuration_option_to_query path (x : reserved_node_configuration_option) =
   List.concat
@@ -2801,7 +2844,8 @@ let data_share_status_to_query path (x : data_share_status) =
     | DEAUTHORIZED -> "DEAUTHORIZED"
     | AUTHORIZED -> "AUTHORIZED"
     | PENDING_AUTHORIZATION -> "PENDING_AUTHORIZATION"
-    | ACTIVE -> "ACTIVE")
+    | ACTIVE -> "ACTIVE"
+    | Unknown_value v -> v)
 
 let data_share_association_to_query path (x : data_share_association) =
   List.concat
@@ -2834,7 +2878,8 @@ let data_share_association_list_to_query path xs =
     xs
 
 let data_share_type_to_query path (x : data_share_type) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with INTERNAL -> "INTERNAL")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with INTERNAL -> "INTERNAL" | Unknown_value v -> v)
 
 let data_share_to_query path (x : data_share) =
   List.concat
@@ -2862,7 +2907,10 @@ let data_share_to_query path (x : data_share) =
 
 let namespace_registration_status_to_query path (x : namespace_registration_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DEREGISTERING -> "Deregistering" | REGISTERING -> "Registering")
+    (match x with
+    | DEREGISTERING -> "Deregistering"
+    | REGISTERING -> "Registering"
+    | Unknown_value v -> v)
 
 let register_namespace_output_message_to_query path (x : register_namespace_output_message) =
   List.concat
@@ -2881,6 +2929,8 @@ let namespace_identifier_union_to_query path (x : namespace_identifier_union) =
       provisioned_identifier_to_query (List.append path [ "ProvisionedIdentifier" ]) v
   | ServerlessIdentifier v ->
       serverless_identifier_to_query (List.append path [ "ServerlessIdentifier" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "namespace_identifier_union: Unknown_value has no value to serialise"
 
 let consumer_identifier_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" string__to_query path xs
@@ -3114,7 +3164,7 @@ let authorized_token_issuer_list_to_query path xs =
 
 let application_type_to_query path (x : application_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with LAKEHOUSE -> "Lakehouse" | NONE -> "None")
+    (match x with LAKEHOUSE -> "Lakehouse" | NONE -> "None" | Unknown_value v -> v)
 
 let redshift_idc_application_to_query path (x : redshift_idc_application) =
   List.concat
@@ -3216,11 +3266,14 @@ let lakehouse_configuration_to_query path (x : lakehouse_configuration) =
 
 let lakehouse_registration_to_query path (x : lakehouse_registration) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DEREGISTER -> "Deregister" | REGISTER -> "Register")
+    (match x with DEREGISTER -> "Deregister" | REGISTER -> "Register" | Unknown_value v -> v)
 
 let lakehouse_idc_registration_to_query path (x : lakehouse_idc_registration) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DISASSOCIATE -> "Disassociate" | ASSOCIATE -> "Associate")
+    (match x with
+    | DISASSOCIATE -> "Disassociate"
+    | ASSOCIATE -> "Associate"
+    | Unknown_value v -> v)
 
 let modify_lakehouse_configuration_message_to_query path
     (x : modify_lakehouse_configuration_message) =
@@ -3886,11 +3939,11 @@ let modify_aqua_input_message_to_query path (x : modify_aqua_input_message) =
 
 let impact_ranking_type_to_query path (x : impact_ranking_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with LOW -> "LOW" | MEDIUM -> "MEDIUM" | HIGH -> "HIGH")
+    (match x with LOW -> "LOW" | MEDIUM -> "MEDIUM" | HIGH -> "HIGH" | Unknown_value v -> v)
 
 let recommended_action_type_to_query path (x : recommended_action_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CLI -> "CLI" | SQL -> "SQL")
+    (match x with CLI -> "CLI" | SQL -> "SQL" | Unknown_value v -> v)
 
 let recommended_action_to_query path (x : recommended_action) =
   List.concat
@@ -4242,7 +4295,7 @@ let bucket_not_found_fault_to_query path (x : bucket_not_found_fault) =
 
 let log_destination_type_to_query path (x : log_destination_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CLOUDWATCH -> "cloudwatch" | S3 -> "s3")
+    (match x with CLOUDWATCH -> "cloudwatch" | S3 -> "s3" | Unknown_value v -> v)
 
 let log_type_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" string__to_query path xs
@@ -4695,7 +4748,10 @@ let describe_orderable_cluster_options_message_to_query path
 
 let mode_to_query path (x : mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with HIGH_PERFORMANCE -> "high-performance" | STANDARD -> "standard")
+    (match x with
+    | HIGH_PERFORMANCE -> "high-performance"
+    | STANDARD -> "standard"
+    | Unknown_value v -> v)
 
 let node_configuration_option_to_query path (x : node_configuration_option) =
   List.concat
@@ -4736,7 +4792,8 @@ let action_type_to_query path (x : action_type) =
     (match x with
     | RESIZE_CLUSTER -> "resize-cluster"
     | RECOMMEND_NODE_CONFIG -> "recommend-node-config"
-    | RESTORE_CLUSTER -> "restore-cluster")
+    | RESTORE_CLUSTER -> "restore-cluster"
+    | Unknown_value v -> v)
 
 let node_configuration_options_filter_name_to_query path
     (x : node_configuration_options_filter_name) =
@@ -4745,7 +4802,8 @@ let node_configuration_options_filter_name_to_query path
     | MODE -> "Mode"
     | ESTIMATED_DISK_UTILIZATION_PERCENT -> "EstimatedDiskUtilizationPercent"
     | NUM_NODES -> "NumberOfNodes"
-    | NODE_TYPE -> "NodeType")
+    | NODE_TYPE -> "NodeType"
+    | Unknown_value v -> v)
 
 let operator_type_to_query path (x : operator_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -4756,7 +4814,8 @@ let operator_type_to_query path (x : operator_type) =
     | LE -> "le"
     | GT -> "gt"
     | LT -> "lt"
-    | EQ -> "eq")
+    | EQ -> "eq"
+    | Unknown_value v -> v)
 
 let node_configuration_options_filter_to_query path (x : node_configuration_options_filter) =
   List.concat
@@ -4827,7 +4886,8 @@ let describe_integrations_filter_name_to_query path (x : describe_integrations_f
     | STATUS -> "status"
     | SOURCE_TYPES -> "source-types"
     | SOURCE_ARN -> "source-arn"
-    | INTEGRATION_ARN -> "integration-arn")
+    | INTEGRATION_ARN -> "integration-arn"
+    | Unknown_value v -> v)
 
 let describe_integrations_filter_value_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "Value" string__to_query path xs
@@ -5307,7 +5367,8 @@ let data_share_status_for_producer_to_query path (x : data_share_status_for_prod
     | DEAUTHORIZED -> "DEAUTHORIZED"
     | PENDING_AUTHORIZATION -> "PENDING_AUTHORIZATION"
     | AUTHORIZED -> "AUTHORIZED"
-    | ACTIVE -> "ACTIVE")
+    | ACTIVE -> "ACTIVE"
+    | Unknown_value v -> v)
 
 let describe_data_shares_for_producer_message_to_query path
     (x : describe_data_shares_for_producer_message) =
@@ -5341,7 +5402,7 @@ let describe_data_shares_for_consumer_result_to_query path
 
 let data_share_status_for_consumer_to_query path (x : data_share_status_for_consumer) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with AVAILABLE -> "AVAILABLE" | ACTIVE -> "ACTIVE")
+    (match x with AVAILABLE -> "AVAILABLE" | ACTIVE -> "ACTIVE" | Unknown_value v -> v)
 
 let describe_data_shares_for_consumer_message_to_query path
     (x : describe_data_shares_for_consumer_message) =

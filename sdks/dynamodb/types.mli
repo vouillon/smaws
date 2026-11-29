@@ -57,6 +57,8 @@ type attribute_value =
          for mathematical operations."]
   | S of string_attribute_value
       [@ocaml.doc "An attribute of type String. For example:\n\n  [\"S\": \"Hello\"]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the data for an attribute.\n\n\
   \ Each attribute value is described as a name-value pair. The name is the data type, and the \
@@ -109,6 +111,7 @@ type nonrec witness_status =
   | ACTIVE [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_object = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -220,6 +223,7 @@ type nonrec table_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec region_name = string [@@ocaml.doc ""]
@@ -231,6 +235,7 @@ type nonrec index_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec positive_long_object = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -333,6 +338,7 @@ type nonrec replica_status =
   | UPDATING [@ocaml.doc ""]
   | CREATION_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replica_auto_scaling_description = {
@@ -497,7 +503,11 @@ type nonrec update_table_replica_auto_scaling_input = {
 
 type nonrec key_schema_attribute_name = string [@@ocaml.doc ""]
 
-type nonrec scalar_attribute_type = B [@ocaml.doc ""] | N [@ocaml.doc ""] | S [@ocaml.doc ""]
+type nonrec scalar_attribute_type =
+  | B [@ocaml.doc ""]
+  | N [@ocaml.doc ""]
+  | S [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attribute_definition = {
@@ -513,7 +523,11 @@ type nonrec attribute_definition = {
 
 type nonrec attribute_definitions = attribute_definition list [@@ocaml.doc ""]
 
-type nonrec key_type = RANGE [@ocaml.doc ""] | HASH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_type =
+  | RANGE [@ocaml.doc ""]
+  | HASH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec key_schema_element = {
   key_type : key_type;
@@ -576,7 +590,10 @@ type nonrec provisioned_throughput_description = {
 
 type nonrec table_id = string [@@ocaml.doc ""]
 
-type nonrec billing_mode = PAY_PER_REQUEST [@ocaml.doc ""] | PROVISIONED [@ocaml.doc ""]
+type nonrec billing_mode =
+  | PAY_PER_REQUEST [@ocaml.doc ""]
+  | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_mode_summary = {
@@ -605,6 +622,7 @@ type nonrec projection_type =
   | INCLUDE [@ocaml.doc ""]
   | KEYS_ONLY [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec non_key_attribute_name = string [@@ocaml.doc ""]
@@ -790,6 +808,7 @@ type nonrec stream_view_type =
   | NEW_AND_OLD_IMAGES [@ocaml.doc ""]
   | OLD_IMAGE [@ocaml.doc ""]
   | NEW_IMAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_specification = {
@@ -865,7 +884,10 @@ type nonrec replica_global_secondary_index_description_list =
   replica_global_secondary_index_description list
 [@@ocaml.doc ""]
 
-type nonrec table_class = STANDARD_INFREQUENT_ACCESS [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec table_class =
+  | STANDARD_INFREQUENT_ACCESS [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec table_class_summary = {
@@ -882,6 +904,7 @@ type nonrec global_table_settings_replication_mode =
   | ENABLED_WITH_OVERRIDES [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replica_description = {
@@ -975,9 +998,14 @@ type nonrec sse_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sse_type = KMS [@ocaml.doc ""] | AES256 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sse_type =
+  | KMS [@ocaml.doc ""]
+  | AES256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec kms_master_key_arn = string [@@ocaml.doc ""]
 
@@ -1030,7 +1058,10 @@ type nonrec archival_summary = {
 
 type nonrec deletion_protection_enabled = bool [@@ocaml.doc ""]
 
-type nonrec multi_region_consistency = STRONG [@ocaml.doc ""] | EVENTUAL [@ocaml.doc ""]
+type nonrec multi_region_consistency =
+  | STRONG [@ocaml.doc ""]
+  | EVENTUAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec table_description = {
@@ -1627,11 +1658,13 @@ type nonrec destination_status =
   | DISABLING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec approximate_creation_date_time_precision =
   | MICROSECOND [@ocaml.doc ""]
   | MILLISECOND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_kinesis_streaming_configuration = {
@@ -1774,7 +1807,11 @@ type nonrec update_item_output = {
 }
 [@@ocaml.doc "Represents the output of an [UpdateItem] operation."]
 
-type nonrec attribute_action = DELETE [@ocaml.doc ""] | PUT [@ocaml.doc ""] | ADD [@ocaml.doc ""]
+type nonrec attribute_action =
+  | DELETE [@ocaml.doc ""]
+  | PUT [@ocaml.doc ""]
+  | ADD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attribute_value_update = {
@@ -1861,6 +1898,7 @@ type nonrec comparison_operator =
   | IN [@ocaml.doc ""]
   | NE [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attribute_value_list = attribute_value list [@@ocaml.doc ""]
@@ -2033,7 +2071,11 @@ type nonrec expected_attribute_value = {
 type nonrec expected_attribute_map = (attribute_name * expected_attribute_value) list
 [@@ocaml.doc ""]
 
-type nonrec conditional_operator = OR [@ocaml.doc ""] | AND [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec conditional_operator =
+  | OR [@ocaml.doc ""]
+  | AND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec return_value =
   | UPDATED_NEW [@ocaml.doc ""]
@@ -2041,12 +2083,14 @@ type nonrec return_value =
   | UPDATED_OLD [@ocaml.doc ""]
   | ALL_OLD [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec return_consumed_capacity =
   | NONE [@ocaml.doc ""]
   | TOTAL [@ocaml.doc ""]
   | INDEXES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Determines the level of detail about either provisioned or on-demand throughput consumption \
    that is returned in the response:\n\n\
@@ -2060,7 +2104,10 @@ type nonrec return_consumed_capacity =
    {!type-consumed_capacity} for the operation.} {- [NONE] - No {!type-consumed_capacity} details \
    are included in the response.}}"]
 
-type nonrec return_item_collection_metrics = NONE [@ocaml.doc ""] | SIZE [@ocaml.doc ""]
+type nonrec return_item_collection_metrics =
+  | NONE [@ocaml.doc ""]
+  | SIZE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_expression = string [@@ocaml.doc ""]
@@ -2082,6 +2129,7 @@ type nonrec expression_attribute_value_map =
 type nonrec return_values_on_condition_check_failure =
   | NONE [@ocaml.doc ""]
   | ALL_OLD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_item_input = {
@@ -2576,6 +2624,7 @@ type nonrec global_table_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_table_description = {
@@ -2646,11 +2695,13 @@ type nonrec contributor_insights_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec contributor_insights_mode =
   | THROTTLED_KEYS [@ocaml.doc ""]
   | ACCESSED_AND_THROTTLED_KEYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_contributor_insights_output = {
@@ -2666,7 +2717,10 @@ type nonrec update_contributor_insights_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec contributor_insights_action = DISABLE [@ocaml.doc ""] | ENABLE [@ocaml.doc ""]
+type nonrec contributor_insights_action =
+  | DISABLE [@ocaml.doc ""]
+  | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_contributor_insights_input = {
@@ -2684,10 +2738,16 @@ type nonrec update_contributor_insights_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec continuous_backups_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec continuous_backups_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec point_in_time_recovery_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec point_in_time_recovery_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recovery_period_in_days = int [@@ocaml.doc ""]
@@ -3180,6 +3240,7 @@ type nonrec time_to_live_status =
   | ENABLED [@ocaml.doc ""]
   | DISABLING [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec time_to_live_description = {
@@ -3416,6 +3477,7 @@ type nonrec select =
   | SPECIFIC_ATTRIBUTES [@ocaml.doc ""]
   | ALL_PROJECTED_ATTRIBUTES [@ocaml.doc ""]
   | ALL_ATTRIBUTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scan_total_segments = int [@@ocaml.doc ""]
@@ -3799,7 +3861,11 @@ type nonrec scan_input = {
 
 type nonrec s3_sse_kms_key_id = string [@@ocaml.doc ""]
 
-type nonrec s3_sse_algorithm = KMS [@ocaml.doc ""] | AES256 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec s3_sse_algorithm =
+  | KMS [@ocaml.doc ""]
+  | AES256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_prefix = string [@@ocaml.doc ""]
 
@@ -4456,6 +4522,7 @@ type nonrec batch_statement_error_code_enum =
   | RequestLimitExceeded [@ocaml.doc ""]
   | ItemCollectionSizeLimitExceeded [@ocaml.doc ""]
   | ConditionalCheckFailed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_statement_error = {
@@ -4583,6 +4650,7 @@ type nonrec import_status =
   | CANCELLING [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_log_group_arn = string [@@ocaml.doc ""]
@@ -4591,6 +4659,7 @@ type nonrec input_format =
   | CSV [@ocaml.doc ""]
   | ION [@ocaml.doc ""]
   | DYNAMODB_JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_start_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -4689,9 +4758,13 @@ type nonrec export_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec export_type = INCREMENTAL_EXPORT [@ocaml.doc ""] | FULL_EXPORT [@ocaml.doc ""]
+type nonrec export_type =
+  | INCREMENTAL_EXPORT [@ocaml.doc ""]
+  | FULL_EXPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_summary = {
@@ -4783,12 +4856,14 @@ type nonrec backup_status =
   | AVAILABLE [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec backup_type =
   | AWS_BACKUP [@ocaml.doc ""]
   | SYSTEM [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec backup_size_bytes = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -4847,6 +4922,7 @@ type nonrec backup_type_filter =
   | AWS_BACKUP [@ocaml.doc ""]
   | SYSTEM [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_backups_input = {
@@ -5023,13 +5099,17 @@ type nonrec input_compression_type =
   | NONE [@ocaml.doc ""]
   | ZSTD [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_from_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec export_to_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec export_view_type = NEW_AND_OLD_IMAGES [@ocaml.doc ""] | NEW_IMAGE [@ocaml.doc ""]
+type nonrec export_view_type =
+  | NEW_AND_OLD_IMAGES [@ocaml.doc ""]
+  | NEW_IMAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec incremental_export_specification = {
@@ -5286,7 +5366,11 @@ type nonrec export_end_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec export_manifest = string [@@ocaml.doc ""]
 
-type nonrec export_format = ION [@ocaml.doc ""] | DYNAMODB_JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec export_format =
+  | ION [@ocaml.doc ""]
+  | DYNAMODB_JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec billed_size_bytes = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 

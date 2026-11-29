@@ -2,7 +2,10 @@ type nonrec utilization_pct = float [@@ocaml.doc ""]
 
 type nonrec update_auto_management_response = unit [@@ocaml.doc ""]
 
-type nonrec opt_in_type = NotifyAndAdjust [@ocaml.doc ""] | NotifyOnly [@ocaml.doc ""]
+type nonrec opt_in_type =
+  | NotifyAndAdjust [@ocaml.doc ""]
+  | NotifyOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec amazon_resource_name = string [@@ocaml.doc ""]
@@ -138,6 +141,7 @@ type nonrec report_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_message = string [@@ocaml.doc ""]
@@ -168,7 +172,10 @@ type nonrec invalid_pagination_token_exception = {
 
 type nonrec start_auto_management_response = unit [@@ocaml.doc ""]
 
-type nonrec opt_in_level = ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec opt_in_level =
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_auto_management_request = {
   exclusion_list : exclusion_list option;
@@ -214,7 +221,10 @@ type nonrec dependency_access_denied_exception = {
 
 type nonrec request_id = string [@@ocaml.doc ""]
 
-type nonrec request_type = AutomaticManagement [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec request_type =
+  | AutomaticManagement [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec customer_service_engagement_id = string [@@ocaml.doc ""]
 
@@ -236,6 +246,7 @@ type nonrec request_status =
   | APPROVED [@ocaml.doc ""]
   | CASE_OPENED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -252,9 +263,13 @@ type nonrec applied_level_enum =
   | ALL [@ocaml.doc ""]
   | RESOURCE [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec quota_context_scope = ACCOUNT [@ocaml.doc ""] | RESOURCE [@ocaml.doc ""]
+type nonrec quota_context_scope =
+  | ACCOUNT [@ocaml.doc ""]
+  | RESOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec quota_context_scope_type = string [@@ocaml.doc ""]
@@ -538,6 +553,7 @@ type nonrec period_unit =
   | SECOND [@ocaml.doc ""]
   | MILLISECOND [@ocaml.doc ""]
   | MICROSECOND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec quota_period = {
@@ -552,6 +568,7 @@ type nonrec error_code =
   | DEPENDENCY_SERVICE_ERROR [@ocaml.doc ""]
   | DEPENDENCY_THROTTLING_ERROR [@ocaml.doc ""]
   | DEPENDENCY_ACCESS_DENIED_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -1029,7 +1046,11 @@ type nonrec get_aws_default_service_quota_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec opt_in_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec opt_in_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec quota_info = {
   quota_name : quota_name option;
@@ -1085,6 +1106,7 @@ type nonrec service_quota_template_not_in_use_exception = {
 type nonrec service_quota_template_association_status =
   | DISASSOCIATED [@ocaml.doc ""]
   | ASSOCIATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_association_for_service_quota_template_response = {

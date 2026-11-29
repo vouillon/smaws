@@ -56,7 +56,7 @@ let user_role_of_yojson (tree : t) path =
     | `String "SYSTEM_USER" -> SYSTEM_USER
     | `String "RESOURCE" -> RESOURCE
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UserRole" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UserRole")
      : user_role)
     : user_role)
@@ -151,7 +151,7 @@ let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EQUIPMENT" -> EQUIPMENT
     | `String "ROOM" -> ROOM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -203,8 +203,7 @@ let mobile_device_access_rule_effect_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MobileDeviceAccessRuleEffect" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MobileDeviceAccessRuleEffect")
      : mobile_device_access_rule_effect)
     : mobile_device_access_rule_effect)
@@ -250,7 +249,10 @@ let update_mobile_device_access_rule_request_of_yojson tree path =
        option_of_yojson (value_for_key device_type_list_of_yojson "NotDeviceTypes") _list path;
      device_types =
        option_of_yojson (value_for_key device_type_list_of_yojson "DeviceTypes") _list path;
-     effect_ = value_for_key mobile_device_access_rule_effect_of_yojson "Effect" _list path;
+     effect_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : mobile_device_access_rule_effect)
+         mobile_device_access_rule_effect_of_yojson "Effect" _list path;
      description =
        option_of_yojson
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
@@ -301,8 +303,7 @@ let impersonation_role_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "READ_ONLY" -> READ_ONLY
     | `String "FULL_ACCESS" -> FULL_ACCESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ImpersonationRoleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImpersonationRoleType")
      : impersonation_role_type)
     : impersonation_role_type)
@@ -316,7 +317,7 @@ let access_effect_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccessEffect" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessEffect")
      : access_effect)
     : access_effect)
@@ -329,7 +330,10 @@ let impersonation_rule_of_yojson tree path =
      not_target_users =
        option_of_yojson (value_for_key target_users_of_yojson "NotTargetUsers") _list path;
      target_users = option_of_yojson (value_for_key target_users_of_yojson "TargetUsers") _list path;
-     effect_ = value_for_key access_effect_of_yojson "Effect" _list path;
+     effect_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_effect)
+         access_effect_of_yojson "Effect" _list path;
      description =
        option_of_yojson
          (value_for_key impersonation_rule_description_of_yojson "Description")
@@ -351,7 +355,10 @@ let update_impersonation_role_request_of_yojson tree path =
        option_of_yojson
          (value_for_key impersonation_role_description_of_yojson "Description")
          _list path;
-     type_ = value_for_key impersonation_role_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : impersonation_role_type)
+         impersonation_role_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" impersonation_role_name_of_yojson "Name" _list path;
      impersonation_role_id =
        value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
@@ -610,7 +617,7 @@ let folder_name_of_yojson (tree : t) path =
     | `String "SENT_ITEMS" -> SENT_ITEMS
     | `String "DELETED_ITEMS" -> DELETED_ITEMS
     | `String "INBOX" -> INBOX
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FolderName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FolderName")
      : folder_name)
     : folder_name)
@@ -620,7 +627,7 @@ let retention_action_of_yojson (tree : t) path =
     | `String "PERMANENTLY_DELETE" -> PERMANENTLY_DELETE
     | `String "DELETE" -> DELETE
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RetentionAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RetentionAction")
      : retention_action)
     : retention_action)
@@ -631,8 +638,14 @@ let folder_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      period = option_of_yojson (value_for_key retention_period_of_yojson "Period") _list path;
-     action = value_for_key retention_action_of_yojson "Action" _list path;
-     name = value_for_key folder_name_of_yojson "Name" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : retention_action)
+         retention_action_of_yojson "Action" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : folder_name)
+         folder_name_of_yojson "Name" _list path;
    }
     : folder_configuration)
 
@@ -667,7 +680,10 @@ let put_mobile_device_access_override_request_of_yojson tree path =
        option_of_yojson
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
          _list path;
-     effect_ = value_for_key mobile_device_access_rule_effect_of_yojson "Effect" _list path;
+     effect_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : mobile_device_access_rule_effect)
+         mobile_device_access_rule_effect_of_yojson "Effect" _list path;
      device_id = value_for_key_or ~default:"" device_id_of_yojson "DeviceId" _list path;
      user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
      organization_id =
@@ -684,7 +700,7 @@ let permission_type_of_yojson (tree : t) path =
     | `String "SEND_ON_BEHALF" -> SEND_ON_BEHALF
     | `String "SEND_AS" -> SEND_AS
     | `String "FULL_ACCESS" -> FULL_ACCESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PermissionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PermissionType")
      : permission_type)
     : permission_type)
@@ -724,8 +740,7 @@ let identity_provider_authentication_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "IDENTITY_PROVIDER_AND_DIRECTORY" -> IDENTITY_PROVIDER_AND_DIRECTORY
     | `String "IDENTITY_PROVIDER_ONLY" -> IDENTITY_PROVIDER_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IdentityProviderAuthenticationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdentityProviderAuthenticationMode")
      : identity_provider_authentication_mode)
     : identity_provider_authentication_mode)
@@ -746,9 +761,7 @@ let personal_access_token_configuration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "PersonalAccessTokenConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PersonalAccessTokenConfigurationStatus")
      : personal_access_token_configuration_status)
     : personal_access_token_configuration_status)
@@ -762,7 +775,10 @@ let personal_access_token_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key personal_access_token_lifetime_in_days_of_yojson "LifetimeInDays")
          _list path;
-     status = value_for_key personal_access_token_configuration_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : personal_access_token_configuration_status)
+         personal_access_token_configuration_status_of_yojson "Status" _list path;
    }
     : personal_access_token_configuration)
 
@@ -770,14 +786,22 @@ let put_identity_provider_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      personal_access_token_configuration =
-       value_for_key personal_access_token_configuration_of_yojson
-         "PersonalAccessTokenConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              lifetime_in_days = None;
+              status = (Unknown_value "" : personal_access_token_configuration_status);
+            }
+             : personal_access_token_configuration)
+         personal_access_token_configuration_of_yojson "PersonalAccessTokenConfiguration" _list path;
      identity_center_configuration =
        value_for_key_or
          ~default:({ application_arn = ""; instance_arn = "" } : identity_center_configuration)
          identity_center_configuration_of_yojson "IdentityCenterConfiguration" _list path;
      authentication_mode =
-       value_for_key identity_provider_authentication_mode_of_yojson "AuthenticationMode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : identity_provider_authentication_mode)
+         identity_provider_authentication_mode_of_yojson "AuthenticationMode" _list path;
      organization_id =
        value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
    }
@@ -809,8 +833,7 @@ let access_control_rule_effect_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessControlRuleEffect" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessControlRuleEffect")
      : access_control_rule_effect)
     : access_control_rule_effect)
@@ -848,7 +871,10 @@ let put_access_control_rule_request_of_yojson tree path =
      description =
        value_for_key_or ~default:"" access_control_rule_description_of_yojson "Description" _list
          path;
-     effect_ = value_for_key access_control_rule_effect_of_yojson "Effect" _list path;
+     effect_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_control_rule_effect)
+         access_control_rule_effect_of_yojson "Effect" _list path;
      name = value_for_key_or ~default:"" access_control_rule_name_of_yojson "Name" _list path;
    }
     : put_access_control_rule_request)
@@ -860,7 +886,7 @@ let entity_state_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityState")
      : entity_state)
     : entity_state)
@@ -1000,7 +1026,7 @@ let member_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "USER" -> USER
     | `String "GROUP" -> GROUP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MemberType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MemberType")
      : member_type)
     : member_type)
@@ -1008,7 +1034,10 @@ let member_type_of_yojson (tree : t) path =
 let delegate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key member_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_type)
+         member_type_of_yojson "Type" _list path;
      id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
    }
     : delegate)
@@ -1266,7 +1295,10 @@ let permission_of_yojson tree path =
   ({
      permission_values =
        value_for_key_or ~default:[] permission_values_of_yojson "PermissionValues" _list path;
-     grantee_type = value_for_key member_type_of_yojson "GranteeType" _list path;
+     grantee_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_type)
+         member_type_of_yojson "GranteeType" _list path;
      grantee_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "GranteeId" _list path;
    }
     : permission)
@@ -1300,8 +1332,7 @@ let mailbox_export_job_state_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETED" -> COMPLETED
     | `String "RUNNING" -> RUNNING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MailboxExportJobState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MailboxExportJobState")
      : mailbox_export_job_state)
     : mailbox_export_job_state)
@@ -1502,8 +1533,7 @@ let availability_provider_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "LAMBDA" -> LAMBDA
     | `String "EWS" -> EWS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AvailabilityProviderType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AvailabilityProviderType")
      : availability_provider_type)
     : availability_provider_type)
@@ -1750,8 +1780,7 @@ let dns_record_verification_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "VERIFIED" -> VERIFIED
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DnsRecordVerificationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DnsRecordVerificationStatus")
      : dns_record_verification_status)
     : dns_record_verification_status)
@@ -2171,7 +2200,7 @@ let entity_type_of_yojson (tree : t) path =
     | `String "RESOURCE" -> RESOURCE
     | `String "USER" -> USER
     | `String "GROUP" -> GROUP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityType")
      : entity_type)
     : entity_type)
@@ -2512,7 +2541,10 @@ let create_resource_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "HiddenFromGlobalAddressList") _list path;
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
-     type_ = value_for_key resource_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
      organization_id =
        value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
@@ -2597,7 +2629,10 @@ let create_mobile_device_access_rule_request_of_yojson tree path =
        option_of_yojson (value_for_key device_type_list_of_yojson "NotDeviceTypes") _list path;
      device_types =
        option_of_yojson (value_for_key device_type_list_of_yojson "DeviceTypes") _list path;
-     effect_ = value_for_key mobile_device_access_rule_effect_of_yojson "Effect" _list path;
+     effect_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : mobile_device_access_rule_effect)
+         mobile_device_access_rule_effect_of_yojson "Effect" _list path;
      description =
        option_of_yojson
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
@@ -2628,7 +2663,10 @@ let create_impersonation_role_request_of_yojson tree path =
        option_of_yojson
          (value_for_key impersonation_role_description_of_yojson "Description")
          _list path;
-     type_ = value_for_key impersonation_role_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : impersonation_role_type)
+         impersonation_role_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" impersonation_role_name_of_yojson "Name" _list path;
      organization_id =
        value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;

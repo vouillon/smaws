@@ -8,7 +8,8 @@ let capacity_reservation_state_enum_to_query path (x : capacity_reservation_stat
     | FAILED -> "failed"
     | REBALANCING -> "rebalancing"
     | PENDING -> "pending"
-    | PROVISIONED -> "provisioned")
+    | PROVISIONED -> "provisioned"
+    | Unknown_value v -> v)
 
 let state_reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -80,7 +81,7 @@ let trust_store_arn_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.str
 
 let trust_store_status_to_query path (x : trust_store_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CREATING -> "CREATING" | ACTIVE -> "ACTIVE")
+    (match x with CREATING -> "CREATING" | ACTIVE -> "ACTIVE" | Unknown_value v -> v)
 
 let number_of_ca_certificates_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -114,7 +115,8 @@ let trust_stores_to_query path xs =
 let revocation_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.long_field path v
 
 let revocation_type_to_query path (x : revocation_type) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with CRL -> "CRL")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with CRL -> "CRL" | Unknown_value v -> v)
 
 let number_of_revoked_entries_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.long_field path v
@@ -186,7 +188,7 @@ let trust_store_associations_to_query path xs =
 
 let trust_store_association_status_enum_to_query path (x : trust_store_association_status_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REMOVED -> "removed" | ACTIVE -> "active")
+    (match x with REMOVED -> "removed" | ACTIVE -> "active" | Unknown_value v -> v)
 
 let trust_store_association_not_found_exception_to_query path
     (x : trust_store_association_not_found_exception) =
@@ -202,7 +204,10 @@ let trust_store_arns_to_query path xs =
 
 let transform_type_enum_to_query path (x : transform_type_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with URL_REWRITE -> "url-rewrite" | HOST_HEADER_REWRITE -> "host-header-rewrite")
+    (match x with
+    | URL_REWRITE -> "url-rewrite"
+    | HOST_HEADER_REWRITE -> "host-header-rewrite"
+    | Unknown_value v -> v)
 
 let too_many_unique_target_groups_per_load_balancer_exception_to_query path
     (x : too_many_unique_target_groups_per_load_balancer_exception) =
@@ -305,7 +310,12 @@ let too_many_actions_exception_to_query path (x : too_many_actions_exception) =
 
 let target_type_enum_to_query path (x : target_type_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ALB -> "alb" | LAMBDA -> "lambda" | IP -> "ip" | INSTANCE -> "instance")
+    (match x with
+    | ALB -> "alb"
+    | LAMBDA -> "lambda"
+    | IP -> "ip"
+    | INSTANCE -> "instance"
+    | Unknown_value v -> v)
 
 let target_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -318,7 +328,8 @@ let target_health_state_enum_to_query path (x : target_health_state_enum) =
     | UNHEALTHY_DRAINING -> "unhealthy.draining"
     | UNHEALTHY -> "unhealthy"
     | HEALTHY -> "healthy"
-    | INITIAL -> "initial")
+    | INITIAL -> "initial"
+    | Unknown_value v -> v)
 
 let target_health_reason_enum_to_query path (x : target_health_reason_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -334,7 +345,8 @@ let target_health_reason_enum_to_query path (x : target_health_reason_enum) =
     | TIMEOUT -> "Target.Timeout"
     | RESPONSE_CODE_MISMATCH -> "Target.ResponseCodeMismatch"
     | INITIAL_HEALTH_CHECKING -> "Elb.InitialHealthChecking"
-    | REGISTRATION_IN_PROGRESS -> "Elb.RegistrationInProgress")
+    | REGISTRATION_IN_PROGRESS -> "Elb.RegistrationInProgress"
+    | Unknown_value v -> v)
 
 let port_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let quic_server_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -371,11 +383,11 @@ let target_health_to_query path (x : target_health) =
 
 let anomaly_result_enum_to_query path (x : anomaly_result_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with NORMAL -> "normal" | ANOMALOUS -> "anomalous")
+    (match x with NORMAL -> "normal" | ANOMALOUS -> "anomalous" | Unknown_value v -> v)
 
 let mitigation_in_effect_enum_to_query path (x : mitigation_in_effect_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with NO -> "no" | YES -> "yes")
+    (match x with NO -> "no" | YES -> "yes" | Unknown_value v -> v)
 
 let anomaly_detection_to_query path (x : anomaly_detection) =
   List.concat
@@ -395,7 +407,8 @@ let target_administrative_override_state_enum_to_query path
     | ZONAL_SHIFT_DELEGATED_TO_DNS -> "zonal_shift_delegated_to_dns"
     | ZONAL_SHIFT_ACTIVE -> "zonal_shift_active"
     | NO_OVERRIDE -> "no_override"
-    | UNKNOWN -> "unknown")
+    | UNKNOWN -> "unknown"
+    | Unknown_value v -> v)
 
 let target_administrative_override_reason_enum_to_query path
     (x : target_administrative_override_reason_enum) =
@@ -404,7 +417,8 @@ let target_administrative_override_reason_enum_to_query path
     | ZONAL_SHIFT_DELEGATED_TO_DNS -> "AdministrativeOverride.ZonalShiftDelegatedToDns"
     | ZONAL_SHIFT_ENGAGED -> "AdministrativeOverride.ZonalShiftActive"
     | NO_OVERRIDE_ENGAGED -> "AdministrativeOverride.NoOverride"
-    | INTERNAL_ERROR -> "AdministrativeOverride.Unknown")
+    | INTERNAL_ERROR -> "AdministrativeOverride.Unknown"
+    | Unknown_value v -> v)
 
 let administrative_override_to_query path (x : administrative_override) =
   List.concat
@@ -460,7 +474,8 @@ let protocol_enum_to_query path (x : protocol_enum) =
     | TLS -> "TLS"
     | TCP -> "TCP"
     | HTTPS -> "HTTPS"
-    | HTTP -> "HTTP")
+    | HTTP -> "HTTP"
+    | Unknown_value v -> v)
 
 let health_check_enabled_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
@@ -497,7 +512,7 @@ let protocol_version_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.st
 
 let target_group_ip_address_type_enum_to_query path (x : target_group_ip_address_type_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IPV6 -> "ipv6" | IPV4 -> "ipv4")
+    (match x with IPV6 -> "ipv6" | IPV4 -> "ipv4" | Unknown_value v -> v)
 
 let target_control_port_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -847,12 +862,13 @@ let ip_address_type_to_query path (x : ip_address_type) =
     (match x with
     | DUALSTACK_WITHOUT_PUBLIC_IPV4 -> "dualstack-without-public-ipv4"
     | DUALSTACK -> "dualstack"
-    | IPV4 -> "ipv4")
+    | IPV4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let enable_prefix_for_ipv6_source_nat_enum_to_query path
     (x : enable_prefix_for_ipv6_source_nat_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with OFF -> "off" | ON -> "on")
+    (match x with OFF -> "off" | ON -> "on" | Unknown_value v -> v)
 
 let set_subnets_output_to_query path (x : set_subnets_output) =
   List.concat
@@ -951,7 +967,7 @@ let security_groups_to_query path xs =
 let enforce_security_group_inbound_rules_on_private_link_traffic_enum_to_query path
     (x : enforce_security_group_inbound_rules_on_private_link_traffic_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let set_security_groups_output_to_query path (x : set_security_groups_output) =
   List.concat
@@ -1111,7 +1127,8 @@ let action_type_enum_to_query path (x : action_type_enum) =
     | REDIRECT -> "redirect"
     | AUTHENTICATE_COGNITO -> "authenticate-cognito"
     | AUTHENTICATE_OIDC -> "authenticate-oidc"
-    | FORWARD -> "forward")
+    | FORWARD -> "forward"
+    | Unknown_value v -> v)
 
 let authenticate_oidc_action_issuer_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1154,7 +1171,11 @@ let authenticate_oidc_action_authentication_request_extra_params_to_query path p
 let authenticate_oidc_action_conditional_behavior_enum_to_query path
     (x : authenticate_oidc_action_conditional_behavior_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with AUTHENTICATE -> "authenticate" | ALLOW -> "allow" | DENY -> "deny")
+    (match x with
+    | AUTHENTICATE -> "authenticate"
+    | ALLOW -> "allow"
+    | DENY -> "deny"
+    | Unknown_value v -> v)
 
 let authenticate_oidc_action_use_existing_client_secret_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -1244,7 +1265,11 @@ let authenticate_cognito_action_authentication_request_extra_params_to_query pat
 let authenticate_cognito_action_conditional_behavior_enum_to_query path
     (x : authenticate_cognito_action_conditional_behavior_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with AUTHENTICATE -> "authenticate" | ALLOW -> "allow" | DENY -> "deny")
+    (match x with
+    | AUTHENTICATE -> "authenticate"
+    | ALLOW -> "allow"
+    | DENY -> "deny"
+    | Unknown_value v -> v)
 
 let authenticate_cognito_action_config_to_query path (x : authenticate_cognito_action_config) =
   List.concat
@@ -1306,7 +1331,7 @@ let redirect_action_query_to_query path v =
 
 let redirect_action_status_code_enum_to_query path (x : redirect_action_status_code_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with HTTP_302 -> "HTTP_302" | HTTP_301 -> "HTTP_301")
+    (match x with HTTP_302 -> "HTTP_302" | HTTP_301 -> "HTTP_301" | Unknown_value v -> v)
 
 let redirect_action_config_to_query path (x : redirect_action_config) =
   List.concat
@@ -1376,7 +1401,8 @@ let jwt_validation_action_additional_claim_format_enum_to_query path
     (match x with
     | SPACE_SEPARATED_VALUES -> "space-separated-values"
     | STRING_ARRAY -> "string-array"
-    | SINGLE_STRING -> "single-string")
+    | SINGLE_STRING -> "single-string"
+    | Unknown_value v -> v)
 
 let jwt_validation_action_additional_claim_name_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1706,7 +1732,8 @@ let remove_listener_certificates_input_to_query path (x : remove_listener_certif
     ]
 
 let remove_ipam_pool_enum_to_query path (x : remove_ipam_pool_enum) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with Ipv4 -> "ipv4")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with Ipv4 -> "ipv4" | Unknown_value v -> v)
 
 let remove_ipam_pools_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" remove_ipam_pool_enum_to_query path
@@ -1747,7 +1774,7 @@ let ignore_client_certificate_expiry_to_query path v =
 
 let advertise_trust_store_ca_names_enum_to_query path (x : advertise_trust_store_ca_names_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let mutual_authentication_attributes_to_query path (x : mutual_authentication_attributes) =
   List.concat
@@ -2217,7 +2244,10 @@ let load_balancer_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.
 
 let load_balancer_scheme_enum_to_query path (x : load_balancer_scheme_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with INTERNAL -> "internal" | INTERNET_FACING -> "internet-facing")
+    (match x with
+    | INTERNAL -> "internal"
+    | INTERNET_FACING -> "internet-facing"
+    | Unknown_value v -> v)
 
 let load_balancer_state_enum_to_query path (x : load_balancer_state_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -2225,7 +2255,8 @@ let load_balancer_state_enum_to_query path (x : load_balancer_state_enum) =
     | FAILED -> "failed"
     | ACTIVE_IMPAIRED -> "active_impaired"
     | PROVISIONING -> "provisioning"
-    | ACTIVE -> "active")
+    | ACTIVE -> "active"
+    | Unknown_value v -> v)
 
 let load_balancer_state_to_query path (x : load_balancer_state) =
   List.concat
@@ -2240,7 +2271,11 @@ let load_balancer_state_to_query path (x : load_balancer_state) =
 
 let load_balancer_type_enum_to_query path (x : load_balancer_type_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with GATEWAY -> "gateway" | NETWORK -> "network" | APPLICATION -> "application")
+    (match x with
+    | GATEWAY -> "gateway"
+    | NETWORK -> "network"
+    | APPLICATION -> "application"
+    | Unknown_value v -> v)
 
 let customer_owned_ipv4_pool_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2319,7 +2354,7 @@ let listener_arns_to_query path xs =
 let describe_target_health_input_include_enum_to_query path
     (x : describe_target_health_input_include_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ALL -> "All" | ANOMALY -> "AnomalyDetection")
+    (match x with ALL -> "All" | ANOMALY -> "AnomalyDetection" | Unknown_value v -> v)
 
 let list_of_describe_target_health_include_options_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"

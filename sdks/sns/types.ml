@@ -579,6 +579,7 @@ type nonrec set_endpoint_attributes_input = {
 type nonrec sms_sandbox_phone_number_verification_status =
   | Verified [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Enum listing out all supported destination phone number verification statuses. The following \
    enum values are supported. 1. PENDING : The destination phone number is pending verification. \
@@ -606,6 +607,7 @@ type nonrec route_type =
   | Premium [@ocaml.doc ""]
   | Promotional [@ocaml.doc ""]
   | Transactional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Enum listing out all supported route types. The following enum values are supported. 1. \
    Transactional : Non-marketing traffic 2. Promotional : Marketing 3. Premium : Premium routes \
@@ -1015,7 +1017,11 @@ type nonrec phone_number_list = phone_number list [@@ocaml.doc ""]
 
 type nonrec iso2_country_code = string [@@ocaml.doc ""]
 
-type nonrec number_capability = VOICE [@ocaml.doc ""] | MMS [@ocaml.doc ""] | SMS [@ocaml.doc ""]
+type nonrec number_capability =
+  | VOICE [@ocaml.doc ""]
+  | MMS [@ocaml.doc ""]
+  | SMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Enum listing out all supported number capabilities."]
 
 type nonrec number_capability_list = number_capability list [@@ocaml.doc ""]
@@ -1234,6 +1240,7 @@ type nonrec language_code_string =
   | Es_419 [@ocaml.doc ""]
   | En_GB [@ocaml.doc ""]
   | En_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Supported language code for sending OTP message"]
 
 type nonrec invalid_state_exception = { message : string_ option [@ocaml.doc ""] }

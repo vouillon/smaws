@@ -4,12 +4,16 @@ open Types
 let website_url_to_yojson = string_to_yojson
 
 let visibility_to_yojson (x : visibility) =
-  match x with LIMITED -> `String "Limited" | FULL -> `String "Full"
+  match x with
+  | LIMITED -> `String "Limited"
+  | FULL -> `String "Full"
+  | Unknown_value v -> `String v
 
 let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | BUSINESS_VALIDATION_FAILED -> `String "BUSINESS_VALIDATION_FAILED"
   | REQUEST_VALIDATION_FAILED -> `String "REQUEST_VALIDATION_FAILED"
+  | Unknown_value v -> `String v
 
 let validation_exception_error_code_to_yojson (x : validation_exception_error_code) =
   match x with
@@ -23,6 +27,7 @@ let validation_exception_error_code_to_yojson (x : validation_exception_error_co
   | INVALID_STRING_FORMAT -> `String "INVALID_STRING_FORMAT"
   | INVALID_ENUM_VALUE -> `String "INVALID_ENUM_VALUE"
   | REQUIRED_FIELD_MISSING -> `String "REQUIRED_FIELD_MISSING"
+  | Unknown_value v -> `String v
 
 let validation_exception_error_to_yojson (x : validation_exception_error) =
   assoc_to_yojson
@@ -70,11 +75,12 @@ let primary_need_from_aws_to_yojson (x : primary_need_from_aws) =
   | CO_SELL_COMPETITIVE_INFORMATION -> `String "Co-Sell - Competitive Information"
   | CO_SELL_BUSINESS_PRESENTATION -> `String "Co-Sell - Business Presentation"
   | CO_SELL_ARCHITECTURAL_VALIDATION -> `String "Co-Sell - Architectural Validation"
+  | Unknown_value v -> `String v
 
 let primary_needs_from_aws_to_yojson tree = list_to_yojson primary_need_from_aws_to_yojson tree
 
 let national_security_to_yojson (x : national_security) =
-  match x with NO -> `String "No" | YES -> `String "Yes"
+  match x with NO -> `String "No" | YES -> `String "Yes" | Unknown_value v -> `String v
 
 let industry_to_yojson (x : industry) =
   match x with
@@ -106,6 +112,7 @@ let industry_to_yojson (x : industry) =
   | AUTOMOTIVE -> `String "Automotive"
   | AGRICULTURE -> `String "Agriculture"
   | AEROSPACE_SATELLITE -> `String "Aerospace"
+  | Unknown_value v -> `String v
 
 let name_to_yojson = string_to_yojson
 let aws_account_to_yojson = string_to_yojson
@@ -362,6 +369,7 @@ let country_code_to_yojson (x : country_code) =
   | AX -> `String "AX"
   | AF -> `String "AF"
   | US -> `String "US"
+  | Unknown_value v -> `String v
 
 let address_to_yojson (x : address) =
   assoc_to_yojson
@@ -419,6 +427,7 @@ let delivery_model_to_yojson (x : delivery_model) =
   | MANAGED_SERVICES -> `String "Managed Services"
   | BYOL_OR_AMI -> `String "BYOL or AMI"
   | SAAS_OR_PAAS -> `String "SaaS or PaaS"
+  | Unknown_value v -> `String v
 
 let delivery_models_to_yojson tree = list_to_yojson delivery_model_to_yojson tree
 let amount_to_yojson = string_to_yojson
@@ -593,9 +602,10 @@ let currency_code_to_yojson (x : currency_code) =
   | GBP -> `String "GBP"
   | EUR -> `String "EUR"
   | USD -> `String "USD"
+  | Unknown_value v -> `String v
 
 let payment_frequency_to_yojson (x : payment_frequency) =
-  match x with MONTHLY -> `String "Monthly"
+  match x with MONTHLY -> `String "Monthly" | Unknown_value v -> `String v
 
 let estimation_url_to_yojson = string_to_yojson
 
@@ -614,7 +624,7 @@ let expected_customer_spend_list_to_yojson tree =
   list_to_yojson expected_customer_spend_to_yojson tree
 
 let expected_contract_duration_term_to_yojson (x : expected_contract_duration_term) =
-  match x with MONTHS -> `String "Months"
+  match x with MONTHS -> `String "Months" | Unknown_value v -> `String v
 
 let expected_contract_duration_to_yojson (x : expected_contract_duration) =
   assoc_to_yojson
@@ -638,6 +648,7 @@ let sales_activity_to_yojson (x : sales_activity) =
   | CONDUCTED_POC_DEMO -> `String "Conducted POC / Demo"
   | CUSTOMER_HAS_SHOWN_INTEREST -> `String "Customer has shown interest in solution"
   | INITIALIZED_DISCUSSIONS_WITH_CUSTOMER -> `String "Initialized discussions with customer"
+  | Unknown_value v -> `String v
 
 let sales_activities_to_yojson tree = list_to_yojson sales_activity_to_yojson tree
 
@@ -654,8 +665,10 @@ let competitor_name_to_yojson (x : competitor_name) =
   | CO_LOCATION -> `String "Co-location"
   | ON_PREM -> `String "On-Prem"
   | ORACLE_CLOUD -> `String "Oracle Cloud"
+  | Unknown_value v -> `String v
 
-let aws_partition_to_yojson (x : aws_partition) = match x with AWS_EUSC -> `String "aws-eusc"
+let aws_partition_to_yojson (x : aws_partition) =
+  match x with AWS_EUSC -> `String "aws-eusc" | Unknown_value v -> `String v
 
 let project_to_yojson (x : project) =
   assoc_to_yojson
@@ -691,9 +704,13 @@ let opportunity_type_to_yojson (x : opportunity_type) =
   | EXPANSION -> `String "Expansion"
   | FLAT_RENEWAL -> `String "Flat Renewal"
   | NET_NEW_BUSINESS -> `String "Net New Business"
+  | Unknown_value v -> `String v
 
 let marketing_source_to_yojson (x : marketing_source) =
-  match x with NONE -> `String "None" | MARKETING_ACTIVITY -> `String "Marketing Activity"
+  match x with
+  | NONE -> `String "None"
+  | MARKETING_ACTIVITY -> `String "Marketing Activity"
+  | Unknown_value v -> `String v
 
 let channel_to_yojson (x : channel) =
   match x with
@@ -710,11 +727,12 @@ let channel_to_yojson (x : channel) =
   | DISPLAY -> `String "Display"
   | CONTENT_SYNDICATION -> `String "Content Syndication"
   | AWS_MARKETING_CENTRAL -> `String "AWS Marketing Central"
+  | Unknown_value v -> `String v
 
 let channels_to_yojson tree = list_to_yojson channel_to_yojson tree
 
 let aws_funding_used_to_yojson (x : aws_funding_used) =
-  match x with NO -> `String "No" | YES -> `String "Yes"
+  match x with NO -> `String "No" | YES -> `String "Yes" | Unknown_value v -> `String v
 
 let marketing_to_yojson (x : marketing) =
   assoc_to_yojson
@@ -732,6 +750,7 @@ let revenue_model_to_yojson (x : revenue_model) =
   | SUBSCRIPTION -> `String "Subscription"
   | PAY_AS_YOU_GO -> `String "Pay-as-you-go"
   | CONTRACT -> `String "Contract"
+  | Unknown_value v -> `String v
 
 let monetary_value_to_yojson (x : monetary_value) =
   assoc_to_yojson
@@ -760,6 +779,7 @@ let stage_to_yojson (x : stage) =
   | TECHNICAL_VALIDATION -> `String "Technical Validation"
   | QUALIFIED -> `String "Qualified"
   | PROSPECT -> `String "Prospect"
+  | Unknown_value v -> `String v
 
 let closed_lost_reason_to_yojson (x : closed_lost_reason) =
   match x with
@@ -782,6 +802,7 @@ let closed_lost_reason_to_yojson (x : closed_lost_reason) =
   | LEGAL_TAX_REGULATORY -> `String "Legal / Tax / Regulatory"
   | DELAY_CANCELLATION_OF_PROJECT -> `String "Delay / Cancellation of Project"
   | CUSTOMER_DEFICIENCY -> `String "Customer Deficiency"
+  | Unknown_value v -> `String v
 
 let review_status_to_yojson (x : review_status) =
   match x with
@@ -791,6 +812,7 @@ let review_status_to_yojson (x : review_status) =
   | IN_REVIEW -> `String "In review"
   | SUBMITTED -> `String "Submitted"
   | PENDING_SUBMISSION -> `String "Pending Submission"
+  | Unknown_value v -> `String v
 
 let next_steps_history_to_yojson (x : next_steps_history) =
   assoc_to_yojson
@@ -865,6 +887,7 @@ let conflict_exception_to_yojson (x : conflict_exception) =
 let access_denied_exception_error_code_to_yojson (x : access_denied_exception_error_code) =
   match x with
   | INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE -> `String "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -895,6 +918,7 @@ let market_segment_to_yojson (x : market_segment) =
   | MEDIUM -> `String "Medium"
   | LARGE -> `String "Large"
   | ENTERPRISE -> `String "Enterprise"
+  | Unknown_value v -> `String v
 
 let lead_customer_to_yojson (x : lead_customer) =
   assoc_to_yojson
@@ -976,6 +1000,7 @@ let engagement_context_type_to_yojson (x : engagement_context_type) =
   | PROSPECTING_RESULT -> `String "ProspectingResult"
   | LEAD -> `String "Lead"
   | CUSTOMER_PROJECT -> `String "CustomerProject"
+  | Unknown_value v -> `String v
 
 let engagement_customer_to_yojson (x : engagement_customer) =
   assoc_to_yojson
@@ -1076,6 +1101,9 @@ let update_engagement_context_payload_to_yojson (x : update_engagement_context_p
   | CustomerProject arg ->
       assoc_to_yojson [ ("CustomerProject", Some (customer_projects_context_to_yojson arg)) ]
   | Lead arg -> assoc_to_yojson [ ("Lead", Some (update_lead_context_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "update_engagement_context_payload: Unknown_value has no value to serialise"
 
 let update_engagement_context_request_to_yojson (x : update_engagement_context_request) =
   assoc_to_yojson
@@ -1111,6 +1139,7 @@ let task_status_to_yojson (x : task_status) =
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let task_statuses_to_yojson tree = list_to_yojson task_status_to_yojson tree
 let task_name_list_to_yojson tree = list_to_yojson task_name_to_yojson tree
@@ -1143,7 +1172,10 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
     ]
 
 let sales_involvement_type_to_yojson (x : sales_involvement_type) =
-  match x with CO_SELL -> `String "Co-Sell" | FOR_VISIBILITY_ONLY -> `String "For Visibility Only"
+  match x with
+  | CO_SELL -> `String "Co-Sell"
+  | FOR_VISIBILITY_ONLY -> `String "For Visibility Only"
+  | Unknown_value v -> `String v
 
 let submit_opportunity_request_to_yojson (x : submit_opportunity_request) =
   assoc_to_yojson
@@ -1184,6 +1216,7 @@ let prospecting_task_status_to_yojson (x : prospecting_task_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let start_prospecting_from_engagement_task_response_to_yojson
     (x : start_prospecting_from_engagement_task_response) =
@@ -1236,6 +1269,7 @@ let reason_code_to_yojson (x : reason_code) =
   | ENGAGEMENT_ACCESS_DENIED -> `String "EngagementAccessDenied"
   | INVITATION_VALIDATION_FAILED -> `String "InvitationValidationFailed"
   | INVITATION_ACCESS_DENIED -> `String "InvitationAccessDenied"
+  | Unknown_value v -> `String v
 
 let context_identifier_to_yojson = string_to_yojson
 
@@ -1335,9 +1369,13 @@ let start_engagement_by_accepting_invitation_task_request_to_yojson
     ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
-let sort_by_to_yojson (x : sort_by) = match x with CREATED_DATE -> `String "CreatedDate"
+let sort_by_to_yojson (x : sort_by) =
+  match x with CREATED_DATE -> `String "CreatedDate" | Unknown_value v -> `String v
 
 let sort_object_to_yojson (x : sort_object) =
   assoc_to_yojson
@@ -1351,6 +1389,7 @@ let solution_status_to_yojson (x : solution_status) =
   | DRAFT -> `String "Draft"
   | INACTIVE -> `String "Inactive"
   | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let solution_sort_name_to_yojson (x : solution_sort_name) =
   match x with
@@ -1359,6 +1398,7 @@ let solution_sort_name_to_yojson (x : solution_sort_name) =
   | STATUS -> `String "Status"
   | NAME -> `String "Name"
   | IDENTIFIER -> `String "Identifier"
+  | Unknown_value v -> `String v
 
 let solution_sort_to_yojson (x : solution_sort) =
   assoc_to_yojson
@@ -1402,7 +1442,7 @@ let sender_contact_to_yojson (x : sender_contact) =
 let sender_contact_list_to_yojson tree = list_to_yojson sender_contact_to_yojson tree
 
 let resource_type_to_yojson (x : resource_type) =
-  match x with OPPORTUNITY -> `String "Opportunity"
+  match x with OPPORTUNITY -> `String "Opportunity" | Unknown_value v -> `String v
 
 let resource_template_name_to_yojson = string_to_yojson
 let resource_snapshot_arn_to_yojson = string_to_yojson
@@ -1509,6 +1549,7 @@ let opportunity_origin_to_yojson (x : opportunity_origin) =
   match x with
   | PARTNER_REFERRAL -> `String "Partner Referral"
   | AWS_REFERRAL -> `String "AWS Referral"
+  | Unknown_value v -> `String v
 
 let aws_closed_lost_reason_to_yojson (x : aws_closed_lost_reason) =
   match x with
@@ -1560,6 +1601,7 @@ let aws_closed_lost_reason_to_yojson (x : aws_closed_lost_reason) =
   | COMPANY_ACQUIRED_DISSOLVED -> `String "Company Acquired/Dissolved"
   | BUSINESS_ASSOCIATE_AGREEMENT -> `String "Business Associate Agreement"
   | ADMINISTRATIVE -> `String "Administrative"
+  | Unknown_value v -> `String v
 
 let aws_opportunity_stage_to_yojson (x : aws_opportunity_stage) =
   match x with
@@ -1587,6 +1629,7 @@ let aws_opportunity_stage_to_yojson (x : aws_opportunity_stage) =
   | PROSPECT -> `String "Prospect"
   | IN_PROGRESS -> `String "In Progress"
   | NOT_STARTED -> `String "Not Started"
+  | Unknown_value v -> `String v
 
 let profile_next_steps_history_to_yojson (x : profile_next_steps_history) =
   assoc_to_yojson
@@ -1617,6 +1660,7 @@ let aws_member_business_title_to_yojson (x : aws_member_business_title) =
   | WWPSPDM -> `String "WWPSPDM"
   | AWS_ACCOUNT_OWNER -> `String "AWSAccountOwner"
   | AWS_SALES_REP -> `String "AWSSalesRep"
+  | Unknown_value v -> `String v
 
 let aws_team_member_to_yojson (x : aws_team_member) =
   assoc_to_yojson
@@ -1630,7 +1674,11 @@ let aws_team_member_to_yojson (x : aws_team_member) =
 let aws_opportunity_team_members_list_to_yojson tree = list_to_yojson aws_team_member_to_yojson tree
 
 let engagement_score_to_yojson (x : engagement_score) =
-  match x with LOW -> `String "Low" | MEDIUM -> `String "Medium" | HIGH -> `String "High"
+  match x with
+  | LOW -> `String "Low"
+  | MEDIUM -> `String "Medium"
+  | HIGH -> `String "High"
+  | Unknown_value v -> `String v
 
 let monetary_amount_to_yojson = string_to_yojson
 
@@ -1726,6 +1774,7 @@ let involvement_type_change_reason_to_yojson (x : involvement_type_change_reason
   | CUSTOMER_REQUESTED -> `String "Customer Requested"
   | CHANGE_IN_DEAL_INFORMATION -> `String "Change in Deal Information"
   | EXPANSION_OPPORTUNITY -> `String "Expansion Opportunity"
+  | Unknown_value v -> `String v
 
 let aws_opportunity_related_entities_to_yojson (x : aws_opportunity_related_entities) =
   assoc_to_yojson
@@ -1782,11 +1831,16 @@ let resource_snapshot_payload_to_yojson (x : resource_snapshot_payload) =
         ]
   | OpportunitySummary arg ->
       assoc_to_yojson [ ("OpportunitySummary", Some (opportunity_summary_view_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "resource_snapshot_payload: Unknown_value has no value to serialise"
 
 let resource_snapshot_job_arn_to_yojson = string_to_yojson
 
 let resource_snapshot_job_status_to_yojson (x : resource_snapshot_job_status) =
-  match x with STOPPED -> `String "Stopped" | RUNNING -> `String "Running"
+  match x with
+  | STOPPED -> `String "Stopped"
+  | RUNNING -> `String "Running"
+  | Unknown_value v -> `String v
 
 let resource_snapshot_job_summary_to_yojson (x : resource_snapshot_job_summary) =
   assoc_to_yojson
@@ -1812,6 +1866,7 @@ let related_entity_type_to_yojson (x : related_entity_type) =
   | AWS_MARKETPLACE_OFFERS -> `String "AwsMarketplaceOffers"
   | AWS_PRODUCTS -> `String "AwsProducts"
   | SOLUTIONS -> `String "Solutions"
+  | Unknown_value v -> `String v
 
 let rejection_reason_string_to_yojson = string_to_yojson
 
@@ -1834,6 +1889,7 @@ let receiver_responsibility_to_yojson (x : receiver_responsibility) =
   | HARDWARE_PARTNER -> `String "Hardware Partner"
   | RESELLER -> `String "Reseller"
   | DISTRIBUTOR -> `String "Distributor"
+  | Unknown_value v -> `String v
 
 let receiver_responsibility_list_to_yojson tree =
   list_to_yojson receiver_responsibility_to_yojson tree
@@ -1850,6 +1906,7 @@ let account_receiver_to_yojson (x : account_receiver) =
 let receiver_to_yojson (x : receiver) =
   match x with
   | Account arg -> assoc_to_yojson [ ("Account", Some (account_receiver_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "receiver: Unknown_value has no value to serialise"
 
 let put_selling_system_settings_response_to_yojson (x : put_selling_system_settings_response) =
   assoc_to_yojson
@@ -1895,6 +1952,7 @@ let prospecting_from_engagement_task_sort_name_to_yojson
   | FailedEngagementCount -> `String "FailedEngagementCount"
   | TaskName -> `String "TaskName"
   | StartTime -> `String "StartTime"
+  | Unknown_value v -> `String v
 
 let prospecting_from_engagement_task_sort_to_yojson (x : prospecting_from_engagement_task_sort) =
   assoc_to_yojson
@@ -1968,9 +2026,13 @@ let payload_to_yojson (x : payload) =
   | OpportunityInvitation arg ->
       assoc_to_yojson
         [ ("OpportunityInvitation", Some (opportunity_invitation_payload_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "payload: Unknown_value has no value to serialise"
 
 let participant_type_to_yojson (x : participant_type) =
-  match x with RECEIVER -> `String "RECEIVER" | SENDER -> `String "SENDER"
+  match x with
+  | RECEIVER -> `String "RECEIVER"
+  | SENDER -> `String "SENDER"
+  | Unknown_value v -> `String v
 
 let page_size_to_yojson = int_to_yojson
 let opportunity_arn_to_yojson = string_to_yojson
@@ -2031,6 +2093,7 @@ let opportunity_sort_name_to_yojson (x : opportunity_sort_name) =
   | CUSTOMER_COMPANY_NAME -> `String "CustomerCompanyName"
   | IDENTIFIER -> `String "Identifier"
   | LAST_MODIFIEDDATE -> `String "LastModifiedDate"
+  | Unknown_value v -> `String v
 
 let opportunity_sort_to_yojson (x : opportunity_sort) =
   assoc_to_yojson
@@ -2043,7 +2106,7 @@ let opportunity_identifiers_to_yojson tree = list_to_yojson opportunity_identifi
 
 let opportunity_engagement_invitation_sort_name_to_yojson
     (x : opportunity_engagement_invitation_sort_name) =
-  match x with INVITATION_DATE -> `String "InvitationDate"
+  match x with INVITATION_DATE -> `String "InvitationDate" | Unknown_value v -> `String v
 
 let opportunity_engagement_invitation_sort_to_yojson (x : opportunity_engagement_invitation_sort) =
   assoc_to_yojson
@@ -2056,7 +2119,7 @@ let member_page_size_to_yojson = int_to_yojson
 let member_company_name_to_yojson = string_to_yojson
 
 let list_tasks_sort_name_to_yojson (x : list_tasks_sort_name) =
-  match x with START_TIME -> `String "StartTime"
+  match x with START_TIME -> `String "StartTime" | Unknown_value v -> `String v
 
 let list_tasks_sort_base_to_yojson (x : list_tasks_sort_base) =
   assoc_to_yojson
@@ -2302,7 +2365,7 @@ let list_engagements_response_to_yojson (x : list_engagements_response) =
 let aws_account_list_to_yojson tree = list_to_yojson aws_account_to_yojson tree
 
 let engagement_sort_name_to_yojson (x : engagement_sort_name) =
-  match x with CreatedDate -> `String "CreatedDate"
+  match x with CreatedDate -> `String "CreatedDate" | Unknown_value v -> `String v
 
 let engagement_sort_to_yojson (x : engagement_sort) =
   assoc_to_yojson
@@ -2404,6 +2467,7 @@ let engagement_invitation_payload_type_to_yojson (x : engagement_invitation_payl
   match x with
   | LEAD_INVITATION -> `String "LeadInvitation"
   | OPPORTUNITY_INVITATION -> `String "OpportunityInvitation"
+  | Unknown_value v -> `String v
 
 let invitation_status_to_yojson (x : invitation_status) =
   match x with
@@ -2411,6 +2475,7 @@ let invitation_status_to_yojson (x : invitation_status) =
   | REJECTED -> `String "REJECTED"
   | PENDING -> `String "PENDING"
   | ACCEPTED -> `String "ACCEPTED"
+  | Unknown_value v -> `String v
 
 let engagement_invitation_summary_to_yojson (x : engagement_invitation_summary) =
   assoc_to_yojson
@@ -2741,6 +2806,8 @@ let engagement_context_payload_to_yojson (x : engagement_context_payload) =
   | Lead arg -> assoc_to_yojson [ ("Lead", Some (lead_context_to_yojson arg)) ]
   | CustomerProject arg ->
       assoc_to_yojson [ ("CustomerProject", Some (customer_projects_context_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "engagement_context_payload: Unknown_value has no value to serialise"
 
 let engagement_context_details_to_yojson (x : engagement_context_details) =
   assoc_to_yojson

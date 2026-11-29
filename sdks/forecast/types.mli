@@ -2,7 +2,11 @@ type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
 
-type nonrec evaluation_type = COMPUTED [@ocaml.doc ""] | SUMMARY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec evaluation_type =
+  | COMPUTED [@ocaml.doc ""]
+  | SUMMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec double = float [@@ocaml.doc ""]
 
@@ -304,6 +308,7 @@ type nonrec operation =
   | MULTIPLY [@ocaml.doc ""]
   | SUBTRACT [@ocaml.doc ""]
   | ADD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action = {
@@ -336,6 +341,7 @@ type nonrec condition =
   | LESS_THAN [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec time_series_condition = {
@@ -394,6 +400,7 @@ type nonrec attribute_type =
   | FLOAT [@ocaml.doc ""]
   | INTEGER [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schema_attribute = {
@@ -457,10 +464,16 @@ type nonrec time_series_replacements_data_source = {
    well as at least 1 changed time series. This dataset is merged with the baseline related time \
    series to create a transformed dataset that is used for the what-if forecast."]
 
-type nonrec time_series_granularity = SPECIFIC [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec time_series_granularity =
+  | SPECIFIC [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec time_point_granularity = SPECIFIC [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec time_point_granularity =
+  | SPECIFIC [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec month =
@@ -476,6 +489,7 @@ type nonrec month =
   | MARCH [@ocaml.doc ""]
   | FEBRUARY [@ocaml.doc ""]
   | JANUARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec day_of_month = int [@@ocaml.doc ""]
@@ -488,6 +502,7 @@ type nonrec day_of_week =
   | WEDNESDAY [@ocaml.doc ""]
   | TUESDAY [@ocaml.doc ""]
   | MONDAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hour = int [@@ocaml.doc ""]
@@ -702,13 +717,18 @@ type nonrec statistics = {
    {{: https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html \
    }CreateDatasetImportJob} operation."]
 
-type nonrec state = Deleted [@ocaml.doc ""] | Active [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec state =
+  | Deleted [@ocaml.doc ""]
+  | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scaling_type =
   | ReverseLogarithmic [@ocaml.doc ""]
   | Logarithmic [@ocaml.doc ""]
   | Linear [@ocaml.doc ""]
   | Auto [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resume_resource_request = {
@@ -1025,6 +1045,7 @@ type nonrec optimization_metric =
   | AverageWeightedQuantileLoss [@ocaml.doc ""]
   | RMSE [@ocaml.doc ""]
   | WAPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -1094,7 +1115,11 @@ type nonrec list_what_if_forecasts_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec filter_condition_string = IS_NOT [@ocaml.doc ""] | IS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec filter_condition_string =
+  | IS_NOT [@ocaml.doc ""]
+  | IS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec filter = {
   condition : filter_condition_string;
@@ -1696,6 +1721,7 @@ type nonrec dataset_type =
   | ITEM_METADATA [@ocaml.doc ""]
   | RELATED_TIME_SERIES [@ocaml.doc ""]
   | TARGET_TIME_SERIES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain =
@@ -1706,6 +1732,7 @@ type nonrec domain =
   | INVENTORY_PLANNING [@ocaml.doc ""]
   | CUSTOM [@ocaml.doc ""]
   | RETAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_summary = {
@@ -1754,7 +1781,11 @@ type nonrec list_datasets_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec import_mode = INCREMENTAL [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec import_mode =
+  | INCREMENTAL [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dataset_import_job_summary = {
   import_mode : import_mode option;
@@ -1907,6 +1938,7 @@ type nonrec hyper_parameter_tuning_job_config = {
 type nonrec auto_ml_override_strategy =
   | AccuracyOptimized [@ocaml.doc ""]
   | LatencyOptimized [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_accuracy_metrics_response = {
@@ -1943,7 +1975,10 @@ type nonrec forecast_dimensions = name list [@@ocaml.doc ""]
 
 type nonrec field_statistics = (string_ * statistics) list [@@ocaml.doc ""]
 
-type nonrec featurization_method_name = Filling [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec featurization_method_name =
+  | Filling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec featurization_method_parameters = (parameter_key * parameter_value) list
 [@@ocaml.doc ""]

@@ -5,7 +5,10 @@ type nonrec validation_exception = { message : error_message option [@ocaml.doc 
 
 type nonrec amazon_resource_name = string [@@ocaml.doc ""]
 
-type nonrec scheduled_query_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec scheduled_query_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_scheduled_query_request = {
@@ -36,10 +39,16 @@ type nonrec access_denied_exception = { message : service_error_message option [
 
 type nonrec max_query_capacity = int [@@ocaml.doc ""]
 
-type nonrec query_pricing_model = COMPUTE_UNITS [@ocaml.doc ""] | BYTES_SCANNED [@ocaml.doc ""]
+type nonrec query_pricing_model =
+  | COMPUTE_UNITS [@ocaml.doc ""]
+  | BYTES_SCANNED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec compute_mode = PROVISIONED [@ocaml.doc ""] | ON_DEMAND [@ocaml.doc ""]
+type nonrec compute_mode =
+  | PROVISIONED [@ocaml.doc ""]
+  | ON_DEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_tc_u = int [@@ocaml.doc ""]
@@ -63,6 +72,7 @@ type nonrec last_update_status =
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -209,6 +219,7 @@ type nonrec scalar_type =
   | BIGINT [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
   | VARCHAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type column_info = {
@@ -467,6 +478,7 @@ type nonrec max_query_results = int [@@ocaml.doc ""]
 type nonrec query_insights_mode =
   | DISABLED [@ocaml.doc ""]
   | ENABLED_WITH_RATE_CONTROL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_insights = {
@@ -649,7 +661,10 @@ type nonrec s3_bucket_name = string [@@ocaml.doc ""]
 
 type nonrec s3_object_key_prefix = string [@@ocaml.doc ""]
 
-type nonrec s3_encryption_option = SSE_KMS [@ocaml.doc ""] | SSE_S3 [@ocaml.doc ""]
+type nonrec s3_encryption_option =
+  | SSE_KMS [@ocaml.doc ""]
+  | SSE_S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_configuration = {
@@ -690,6 +705,7 @@ type nonrec scheduled_query_run_status =
   | MANUAL_TRIGGER_SUCCESS [@ocaml.doc ""]
   | AUTO_TRIGGER_FAILURE [@ocaml.doc ""]
   | AUTO_TRIGGER_SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_query = {
@@ -741,6 +757,7 @@ type nonrec client_token = string [@@ocaml.doc ""]
 type nonrec scheduled_query_insights_mode =
   | DISABLED [@ocaml.doc ""]
   | ENABLED_WITH_RATE_CONTROL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_query_insights = {
@@ -795,7 +812,10 @@ type nonrec notification_configuration = {
 
 type nonrec schema_name = string [@@ocaml.doc ""]
 
-type nonrec dimension_value_type = VARCHAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dimension_value_type =
+  | VARCHAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dimension_mapping = {
   dimension_value_type : dimension_value_type; [@ocaml.doc "Type for the dimension."]
@@ -813,6 +833,7 @@ type nonrec scalar_measure_value_type =
   | DOUBLE [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
   | BIGINT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec multi_measure_attribute_mapping = {
@@ -851,6 +872,7 @@ type nonrec measure_value_type =
   | DOUBLE [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
   | BIGINT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mixed_measure_mapping = {

@@ -26,7 +26,11 @@ type nonrec amazon_address = string [@@ocaml.doc ""]
 
 type nonrec customer_address = string [@@ocaml.doc ""]
 
-type nonrec address_family = IPv6 [@ocaml.doc ""] | IPv4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec address_family =
+  | IPv6 [@ocaml.doc ""]
+  | IPv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec virtual_interface_state =
   | Unknown [@ocaml.doc ""]
@@ -39,6 +43,7 @@ type nonrec virtual_interface_state =
   | Pending [@ocaml.doc ""]
   | Verifying [@ocaml.doc ""]
   | Confirming [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec router_config = string [@@ocaml.doc ""]
@@ -73,9 +78,14 @@ type nonrec bgp_peer_state =
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Verifying [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec bgp_status = Unknown [@ocaml.doc ""] | Down [@ocaml.doc ""] | Up [@ocaml.doc ""]
+type nonrec bgp_status =
+  | Unknown [@ocaml.doc ""]
+  | Down [@ocaml.doc ""]
+  | Up [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_device_v2 = string [@@ocaml.doc ""]
@@ -428,6 +438,7 @@ type nonrec lag_state =
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Requested [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_device = string [@@ocaml.doc ""]
@@ -444,6 +455,7 @@ type nonrec connection_state =
   | Pending [@ocaml.doc ""]
   | Requested [@ocaml.doc ""]
   | Ordering [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_name = string [@@ocaml.doc ""]
@@ -454,6 +466,7 @@ type nonrec has_logical_redundancy =
   | No [@ocaml.doc ""]
   | Yes [@ocaml.doc ""]
   | Unknown [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provider_name = string [@@ocaml.doc ""]
@@ -656,6 +669,7 @@ type nonrec direct_connect_gateway_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_change_error = string [@@ocaml.doc ""]
@@ -707,11 +721,15 @@ type nonrec direct_connect_gateway_association_state =
   | Disassociating [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec gateway_identifier = string [@@ocaml.doc ""]
 
-type nonrec gateway_type = TransitGateway [@ocaml.doc ""] | VirtualPrivateGateway [@ocaml.doc ""]
+type nonrec gateway_type =
+  | TransitGateway [@ocaml.doc ""]
+  | VirtualPrivateGateway [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec associated_gateway = {
@@ -1052,7 +1070,10 @@ type nonrec locations = { locations : location_list option [@ocaml.doc "The loca
 
 type nonrec loa_content = bytes [@@ocaml.doc ""]
 
-type nonrec loa_content_type = PDF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec loa_content_type =
+  | PDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec loa = {
   loa_content_type : loa_content_type option;
@@ -1114,6 +1135,7 @@ type nonrec interconnect_state =
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Requested [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec interconnect = {
@@ -1260,11 +1282,13 @@ type nonrec direct_connect_gateway_attachment_state =
   | Detaching [@ocaml.doc ""]
   | Attached [@ocaml.doc ""]
   | Attaching [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec direct_connect_gateway_attachment_type =
   | PrivateVirtualInterface [@ocaml.doc ""]
   | TransitVirtualInterface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec direct_connect_gateway_attachment = {
@@ -1358,6 +1382,7 @@ type nonrec direct_connect_gateway_association_proposal_state =
   | Deleted [@ocaml.doc ""]
   | Accepted [@ocaml.doc ""]
   | Requested [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec direct_connect_gateway_association_proposal = {
@@ -1435,6 +1460,7 @@ type nonrec nni_partner_type =
   | NonPartner [@ocaml.doc ""]
   | V2 [@ocaml.doc ""]
   | V1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_customer_metadata_response = {

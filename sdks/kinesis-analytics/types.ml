@@ -66,7 +66,11 @@ type nonrec kinesis_firehose_input_update = {
   "When updating application input configuration, provides information about an Amazon Kinesis \
    Firehose delivery stream as the streaming source."]
 
-type nonrec record_format_type = CSV [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec record_format_type =
+  | CSV [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec record_row_path = string [@@ocaml.doc ""]
 
@@ -494,6 +498,7 @@ type nonrec input_starting_position =
   | LAST_STOPPED_POINT [@ocaml.doc ""]
   | TRIM_HORIZON [@ocaml.doc ""]
   | NOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec input_starting_position_configuration = {
@@ -786,6 +791,7 @@ type nonrec application_status =
   | STOPPING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_summary = {

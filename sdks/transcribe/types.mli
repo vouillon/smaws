@@ -6,6 +6,7 @@ type nonrec vocabulary_state =
   | FAILED [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vocabulary_name = string [@@ocaml.doc ""]
@@ -128,6 +129,7 @@ type nonrec language_code =
   | AR_SA [@ocaml.doc ""]
   | AR_AE [@ocaml.doc ""]
   | AF_ZA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -192,6 +194,7 @@ type nonrec vocabulary_filter_method =
   | TAG [@ocaml.doc ""]
   | MASK [@ocaml.doc ""]
   | REMOVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vocabularies = vocabulary_info list [@@ocaml.doc ""]
@@ -502,7 +505,11 @@ type nonrec non_talk_time_filter = {
    https://docs.aws.amazon.com/transcribe/latest/dg/tca-categories-batch.html#tca-rules-batch \
    }Rule criteria for post-call categories} for usage examples."]
 
-type nonrec participant_role = CUSTOMER [@ocaml.doc ""] | AGENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec participant_role =
+  | CUSTOMER [@ocaml.doc ""]
+  | AGENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec interruption_filter = {
   negate : boolean_ option;
@@ -536,7 +543,10 @@ type nonrec interruption_filter = {
    https://docs.aws.amazon.com/transcribe/latest/dg/tca-categories-batch.html#tca-rules-batch \
    }Rule criteria for post-call categories} for usage examples."]
 
-type nonrec transcript_filter_type = EXACT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec transcript_filter_type =
+  | EXACT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec non_empty_string = string [@@ocaml.doc ""]
 
@@ -587,6 +597,7 @@ type nonrec sentiment_value =
   | NEUTRAL [@ocaml.doc ""]
   | NEGATIVE [@ocaml.doc ""]
   | POSITIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sentiment_value_list = sentiment_value list [@@ocaml.doc ""]
@@ -642,6 +653,8 @@ type nonrec rule =
       [@ocaml.doc
         "Flag the presence or absence of periods of silence in your Call Analytics transcription \
          output. Refer to for more detail."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A rule is a set of criteria that you can specify to flag an attribute in your Call Analytics \
    output. Rules define a Call Analytics category.\n\n\
@@ -683,7 +696,11 @@ type nonrec tag = {
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
-type nonrec input_type = POST_CALL [@ocaml.doc ""] | REAL_TIME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec input_type =
+  | POST_CALL [@ocaml.doc ""]
+  | REAL_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec category_properties = {
   input_type : input_type option;
@@ -765,7 +782,11 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec type_ = DICTATION [@ocaml.doc ""] | CONVERSATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec type_ =
+  | DICTATION [@ocaml.doc ""]
+  | CONVERSATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec transcription_job_name = string [@@ocaml.doc ""]
 
@@ -774,16 +795,24 @@ type nonrec transcription_job_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec output_location_type =
   | SERVICE_BUCKET [@ocaml.doc ""]
   | CUSTOMER_BUCKET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec redaction_type = PII [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec redaction_type =
+  | PII [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec redaction_output = REDACTED_AND_UNREDACTED [@ocaml.doc ""] | REDACTED [@ocaml.doc ""]
+type nonrec redaction_output =
+  | REDACTED_AND_UNREDACTED [@ocaml.doc ""]
+  | REDACTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pii_entity_type =
@@ -799,6 +828,7 @@ type nonrec pii_entity_type =
   | CREDIT_DEBIT_NUMBER [@ocaml.doc ""]
   | BANK_ROUTING [@ocaml.doc ""]
   | BANK_ACCOUNT_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pii_entity_types = pii_entity_type list [@@ocaml.doc ""]
@@ -870,7 +900,10 @@ type nonrec language_code_item = {
 
 type nonrec language_code_list = language_code_item list [@@ocaml.doc ""]
 
-type nonrec toxicity_category = ALL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec toxicity_category =
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec toxicity_categories = toxicity_category list [@@ocaml.doc ""]
 
@@ -979,6 +1012,7 @@ type nonrec media_format =
   | WAV [@ocaml.doc ""]
   | MP4 [@ocaml.doc ""]
   | MP3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec media = {
@@ -1151,7 +1185,11 @@ type nonrec job_execution_settings = {
 
 type nonrec language_options = language_code list [@@ocaml.doc ""]
 
-type nonrec subtitle_format = SRT [@ocaml.doc ""] | VTT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec subtitle_format =
+  | SRT [@ocaml.doc ""]
+  | VTT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec subtitle_formats = subtitle_format list [@@ocaml.doc ""]
 
@@ -1764,9 +1802,15 @@ type nonrec medical_transcription_setting = {
    alternative transcriptions, and speaker partitioning. You can use that to apply custom \
    vocabularies to your medical transcription job."]
 
-type nonrec medical_content_identification_type = PHI [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec medical_content_identification_type =
+  | PHI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec specialty = PRIMARYCARE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec specialty =
+  | PRIMARYCARE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec medical_transcription_job = {
   tags : tag_list option;
@@ -2014,9 +2058,13 @@ type nonrec medical_scribe_job_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec medical_scribe_language_code = EN_US [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec medical_scribe_language_code =
+  | EN_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec medical_scribe_output = {
   clinical_document_uri : uri; [@ocaml.doc "Holds the Amazon S3 URI for the Clinical Document."]
@@ -2036,6 +2084,7 @@ type nonrec medical_scribe_note_template =
   | BIRP [@ocaml.doc ""]
   | GIRPP [@ocaml.doc ""]
   | HISTORY_AND_PHYSICAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec clinical_note_generation_settings = {
@@ -2122,7 +2171,10 @@ type nonrec medical_scribe_settings = {
 
 type nonrec medical_scribe_channel_id = int [@@ocaml.doc ""]
 
-type nonrec medical_scribe_participant_role = CLINICIAN [@ocaml.doc ""] | PATIENT [@ocaml.doc ""]
+type nonrec medical_scribe_participant_role =
+  | CLINICIAN [@ocaml.doc ""]
+  | PATIENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec medical_scribe_channel_definition = {
@@ -2249,6 +2301,7 @@ type nonrec pronouns =
   | THEY_THEM [@ocaml.doc ""]
   | SHE_HER [@ocaml.doc ""]
   | HE_HIM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec medical_scribe_patient_context = {
@@ -2363,13 +2416,18 @@ type nonrec call_analytics_job_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec call_analytics_feature = GENERATIVE_SUMMARIZATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec call_analytics_feature =
+  | GENERATIVE_SUMMARIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec call_analytics_skipped_reason_code =
   | FAILED_SAFETY_GUIDELINES [@ocaml.doc ""]
   | INSUFFICIENT_CONVERSATION_CONTENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec call_analytics_skipped_feature = {
@@ -3122,15 +3180,20 @@ type nonrec clm_language_code =
   | ES_US [@ocaml.doc ""]
   | HI_IN [@ocaml.doc ""]
   | EN_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec base_model_name = WIDE_BAND [@ocaml.doc ""] | NARROW_BAND [@ocaml.doc ""]
+type nonrec base_model_name =
+  | WIDE_BAND [@ocaml.doc ""]
+  | NARROW_BAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_status =
   | COMPLETED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec input_data_config = {

@@ -3,6 +3,7 @@ type nonrec enrollment_status =
   | PENDING [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_enrollment_configuration_response = {
@@ -101,12 +102,16 @@ type nonrec rule_arn = string [@@ocaml.doc ""]
 
 type nonrec rule_name = string [@@ocaml.doc ""]
 
-type nonrec rule_type = ACCOUNT_RULE [@ocaml.doc ""] | ORGANIZATIONAL_RULE [@ocaml.doc ""]
+type nonrec rule_type =
+  | ACCOUNT_RULE [@ocaml.doc ""]
+  | ORGANIZATIONAL_RULE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_apply_order =
   | AFTER_ACCOUNT_RULES [@ocaml.doc ""]
   | BEFORE_ACCOUNT_RULES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_id = string [@@ocaml.doc ""]
@@ -126,6 +131,7 @@ type nonrec organization_configuration = {
 type nonrec recommended_action_type =
   | UPGRADE_EBS_VOLUME_TYPE [@ocaml.doc ""]
   | SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Recommended action type enumeration"]
 
 type nonrec recommended_action_type_list = recommended_action_type list [@@ocaml.doc ""]
@@ -155,6 +161,7 @@ type nonrec comparison_operator =
   | STRING_EQUALS_IGNORE_CASE [@ocaml.doc ""]
   | STRING_NOT_EQUALS [@ocaml.doc ""]
   | STRING_EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_criteria_value = string [@@ocaml.doc ""]
@@ -268,7 +275,11 @@ type nonrec schedule = {
   "Configuration for scheduling when automation rules should execute, including timing and \
    execution windows."]
 
-type nonrec rule_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_automation_rule_response = {
   last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
@@ -404,6 +415,7 @@ type nonrec tag_resource_request = {
 type nonrec savings_estimation_mode =
   | AFTER_DISCOUNT [@ocaml.doc ""]
   | BEFORE_DISCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec estimated_monthly_savings = {
@@ -425,7 +437,10 @@ type nonrec summary_totals = {
 }
 [@@ocaml.doc "Aggregate totals for automation events, including counts and estimated savings."]
 
-type nonrec summary_dimension_key = EVENT_STATUS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec summary_dimension_key =
+  | EVENT_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec summary_dimension = {
   value : Smaws_Lib.Smithy_api.Types.string_;
@@ -444,6 +459,7 @@ type nonrec step_type =
   | MODIFY_EBS_VOLUME [@ocaml.doc ""]
   | DELETE_EBS_VOLUME [@ocaml.doc ""]
   | CREATE_EBS_SNAPSHOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_status =
@@ -451,6 +467,7 @@ type nonrec step_status =
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_id = string [@@ocaml.doc ""]
@@ -469,6 +486,7 @@ type nonrec event_status =
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_automation_event_response = {
@@ -522,7 +540,10 @@ type nonrec rollback_automation_event_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec resource_type = EBS_VOLUME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_type =
+  | EBS_VOLUME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_id = string [@@ocaml.doc ""]
 
@@ -553,6 +574,8 @@ type nonrec resource_details =
       [@ocaml.doc
         "Detailed configuration information specific to EBS volumes, including volume type, size, \
          IOPS, and throughput settings."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Detailed configuration information for a specific Amazon Web Services resource, with \
    type-specific details."]
@@ -627,6 +650,7 @@ type nonrec recommended_action_filter_name =
   | RESOURCE_TAGS_VALUE [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
   | RESTART_NEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -693,7 +717,10 @@ type nonrec organization_scope = {
 }
 [@@ocaml.doc "Defines the scope for organization-level rules when previewing matching actions."]
 
-type nonrec organization_rule_mode = NONE_ALLOWED [@ocaml.doc ""] | ANY_ALLOWED [@ocaml.doc ""]
+type nonrec organization_rule_mode =
+  | NONE_ALLOWED [@ocaml.doc ""]
+  | ANY_ALLOWED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -813,6 +840,7 @@ type nonrec automation_rule_filter_name =
   | RULE_TYPE [@ocaml.doc ""]
   | ORGANIZATION_CONFIGURATION_RULE_APPLY_ORDER [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter = {
@@ -905,6 +933,7 @@ type nonrec list_automation_rule_preview_request = {
 type nonrec event_type =
   | UPGRADE_EBS_VOLUME_TYPE [@ocaml.doc ""]
   | SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Event type enumeration"]
 
 type nonrec automation_event = {
@@ -953,6 +982,7 @@ type nonrec automation_event_filter_name =
   | RESOURCE_TYPE [@ocaml.doc ""]
   | EVENT_TYPE [@ocaml.doc ""]
   | EVENT_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec automation_event_filter = {

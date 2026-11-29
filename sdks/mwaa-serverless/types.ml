@@ -73,7 +73,11 @@ type nonrec name_string = string [@@ocaml.doc ""]
 
 type nonrec description_string = string [@@ocaml.doc ""]
 
-type nonrec workflow_status = DELETING [@ocaml.doc ""] | READY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec workflow_status =
+  | DELETING [@ocaml.doc ""]
+  | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec workflow_summary = {
   trigger_mode : generic_string option; [@ocaml.doc "The trigger mode for the workflow execution."]
@@ -96,7 +100,11 @@ type nonrec id_string = string [@@ocaml.doc ""]
 
 type nonrec version_id = string [@@ocaml.doc ""]
 
-type nonrec run_type = SCHEDULED [@ocaml.doc ""] | ON_DEMAND [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec run_type =
+  | SCHEDULED [@ocaml.doc ""]
+  | ON_DEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec workflow_run_status =
   | STOPPED [@ocaml.doc ""]
@@ -107,6 +115,7 @@ type nonrec workflow_run_status =
   | RUNNING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec run_detail_summary = {
@@ -194,6 +203,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -251,6 +261,7 @@ type nonrec logging_configuration = {
 
 type nonrec engine_version =
   | ONE [@ocaml.doc "Engine version 1 of Amazon Managed Workflows for Apache Airflow Serverless"]
+  | Unknown_value of int [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec security_group_string = string [@@ocaml.doc ""]
@@ -395,6 +406,7 @@ type nonrec task_instance_status =
   | SCHEDULED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_instance_summary = {
@@ -632,6 +644,7 @@ type nonrec get_workflow_run_request = {
 type nonrec encryption_type =
   | CUSTOMER_MANAGED_KEY [@ocaml.doc ""]
   | AWS_MANAGED_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_configuration = {

@@ -47,6 +47,7 @@ let no_such_entity_error_code_to_yojson (x : no_such_entity_error_code) =
   | ASSESSMENT_RUN_DOES_NOT_EXIST -> `String "ASSESSMENT_RUN_DOES_NOT_EXIST"
   | ASSESSMENT_TEMPLATE_DOES_NOT_EXIST -> `String "ASSESSMENT_TEMPLATE_DOES_NOT_EXIST"
   | ASSESSMENT_TARGET_DOES_NOT_EXIST -> `String "ASSESSMENT_TARGET_DOES_NOT_EXIST"
+  | Unknown_value v -> `String v
 
 let no_such_entity_exception_to_yojson (x : no_such_entity_exception) =
   assoc_to_yojson
@@ -116,6 +117,7 @@ let invalid_input_error_code_to_yojson (x : invalid_input_error_code) =
   | INVALID_ASSESSMENT_RUN_ARN -> `String "INVALID_ASSESSMENT_RUN_ARN"
   | INVALID_ASSESSMENT_TEMPLATE_ARN -> `String "INVALID_ASSESSMENT_TEMPLATE_ARN"
   | INVALID_ASSESSMENT_TARGET_ARN -> `String "INVALID_ASSESSMENT_TARGET_ARN"
+  | Unknown_value v -> `String v
 
 let invalid_input_exception_to_yojson (x : invalid_input_exception) =
   assoc_to_yojson
@@ -142,6 +144,7 @@ let access_denied_error_code_to_yojson (x : access_denied_error_code) =
   | ACCESS_DENIED_TO_ASSESSMENT_RUN -> `String "ACCESS_DENIED_TO_ASSESSMENT_RUN"
   | ACCESS_DENIED_TO_ASSESSMENT_TEMPLATE -> `String "ACCESS_DENIED_TO_ASSESSMENT_TEMPLATE"
   | ACCESS_DENIED_TO_ASSESSMENT_TARGET -> `String "ACCESS_DENIED_TO_ASSESSMENT_TARGET"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -165,6 +168,7 @@ let inspector_event_to_yojson (x : inspector_event) =
   | ASSESSMENT_RUN_STATE_CHANGED -> `String "ASSESSMENT_RUN_STATE_CHANGED"
   | ASSESSMENT_RUN_COMPLETED -> `String "ASSESSMENT_RUN_COMPLETED"
   | ASSESSMENT_RUN_STARTED -> `String "ASSESSMENT_RUN_STARTED"
+  | Unknown_value v -> `String v
 
 let unsubscribe_from_event_request_to_yojson (x : unsubscribe_from_event_request) =
   assoc_to_yojson
@@ -244,6 +248,7 @@ let limit_exceeded_error_code_to_yojson (x : limit_exceeded_error_code) =
   | ASSESSMENT_RUN_LIMIT_EXCEEDED -> `String "ASSESSMENT_RUN_LIMIT_EXCEEDED"
   | ASSESSMENT_TEMPLATE_LIMIT_EXCEEDED -> `String "ASSESSMENT_TEMPLATE_LIMIT_EXCEEDED"
   | ASSESSMENT_TARGET_LIMIT_EXCEEDED -> `String "ASSESSMENT_TARGET_LIMIT_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
   assoc_to_yojson
@@ -257,6 +262,7 @@ let stop_action_to_yojson (x : stop_action) =
   match x with
   | SKIP_EVALUATION -> `String "SKIP_EVALUATION"
   | START_EVALUATION -> `String "START_EVALUATION"
+  | Unknown_value v -> `String v
 
 let stop_assessment_run_request_to_yojson (x : stop_assessment_run_request) =
   assoc_to_yojson
@@ -282,6 +288,7 @@ let invalid_cross_account_role_error_code_to_yojson (x : invalid_cross_account_r
   | ROLE_DOES_NOT_HAVE_CORRECT_POLICY -> `String "ROLE_DOES_NOT_HAVE_CORRECT_POLICY"
   | ROLE_DOES_NOT_EXIST_OR_INVALID_TRUST_RELATIONSHIP ->
       `String "ROLE_DOES_NOT_EXIST_OR_INVALID_TRUST_RELATIONSHIP"
+  | Unknown_value v -> `String v
 
 let invalid_cross_account_role_exception_to_yojson (x : invalid_cross_account_role_exception) =
   assoc_to_yojson
@@ -320,6 +327,7 @@ let severity_to_yojson (x : severity) =
   | HIGH -> `String "High"
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
+  | Unknown_value v -> `String v
 
 let severity_list_to_yojson tree = list_to_yojson severity_to_yojson tree
 
@@ -346,6 +354,7 @@ let scope_type_to_yojson (x : scope_type) =
   match x with
   | RULES_PACKAGE_ARN -> `String "RULES_PACKAGE_ARN"
   | INSTANCE_ID -> `String "INSTANCE_ID"
+  | Unknown_value v -> `String v
 
 let scope_to_yojson (x : scope) =
   assoc_to_yojson
@@ -392,16 +401,20 @@ let resource_group_to_yojson (x : resource_group) =
 let resource_group_list_to_yojson tree = list_to_yojson resource_group_to_yojson tree
 
 let report_type_to_yojson (x : report_type) =
-  match x with FULL -> `String "FULL" | FINDING -> `String "FINDING"
+  match x with
+  | FULL -> `String "FULL"
+  | FINDING -> `String "FINDING"
+  | Unknown_value v -> `String v
 
 let report_status_to_yojson (x : report_status) =
   match x with
   | COMPLETED -> `String "COMPLETED"
   | FAILED -> `String "FAILED"
   | WORK_IN_PROGRESS -> `String "WORK_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let report_file_format_to_yojson (x : report_file_format) =
-  match x with PDF -> `String "PDF" | HTML -> `String "HTML"
+  match x with PDF -> `String "PDF" | HTML -> `String "HTML" | Unknown_value v -> `String v
 
 let failed_item_error_code_to_yojson (x : failed_item_error_code) =
   match x with
@@ -411,6 +424,7 @@ let failed_item_error_code_to_yojson (x : failed_item_error_code) =
   | ITEM_DOES_NOT_EXIST -> `String "ITEM_DOES_NOT_EXIST"
   | DUPLICATE_ARN -> `String "DUPLICATE_ARN"
   | INVALID_ARN -> `String "INVALID_ARN"
+  | Unknown_value v -> `String v
 
 let failed_item_details_to_yojson (x : failed_item_details) =
   assoc_to_yojson
@@ -449,7 +463,10 @@ let private_ip_to_yojson (x : private_ip) =
 let private_ip_addresses_to_yojson tree = list_to_yojson private_ip_to_yojson tree
 
 let preview_status_to_yojson (x : preview_status) =
-  match x with COMPLETED -> `String "COMPLETED" | WORK_IN_PROGRESS -> `String "WORK_IN_PROGRESS"
+  match x with
+  | COMPLETED -> `String "COMPLETED"
+  | WORK_IN_PROGRESS -> `String "WORK_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let preview_generation_in_progress_exception_to_yojson
     (x : preview_generation_in_progress_exception) =
@@ -463,6 +480,7 @@ let agent_health_to_yojson (x : agent_health) =
   | UNKNOWN -> `String "UNKNOWN"
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let agent_version_to_yojson = string_to_yojson
 let operating_system_to_yojson = string_to_yojson
@@ -524,7 +542,9 @@ let network_interface_to_yojson (x : network_interface) =
 let network_interfaces_to_yojson tree = list_to_yojson network_interface_to_yojson tree
 let name_pattern_to_yojson = string_to_yojson
 let message_to_yojson = string_to_yojson
-let locale_to_yojson (x : locale) = match x with EN_US -> `String "EN_US"
+
+let locale_to_yojson (x : locale) =
+  match x with EN_US -> `String "EN_US" | Unknown_value v -> `String v
 
 let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
   assoc_to_yojson [ ("tags", Some (tag_list_to_yojson x.tags)) ]
@@ -698,6 +718,7 @@ let assessment_run_state_to_yojson (x : assessment_run_state) =
   | START_DATA_COLLECTION_IN_PROGRESS -> `String "START_DATA_COLLECTION_IN_PROGRESS"
   | START_DATA_COLLECTION_PENDING -> `String "START_DATA_COLLECTION_PENDING"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let assessment_run_state_list_to_yojson tree = list_to_yojson assessment_run_state_to_yojson tree
 
@@ -732,6 +753,7 @@ let agent_health_code_to_yojson (x : agent_health_code) =
   | SHUTDOWN -> `String "SHUTDOWN"
   | RUNNING -> `String "RUNNING"
   | IDLE -> `String "IDLE"
+  | Unknown_value v -> `String v
 
 let assessment_run_agent_to_yojson (x : assessment_run_agent) =
   assoc_to_yojson
@@ -875,7 +897,9 @@ let describe_resource_groups_request_to_yojson (x : describe_resource_groups_req
   assoc_to_yojson
     [ ("resourceGroupArns", Some (batch_describe_arn_list_to_yojson x.resource_group_arns)) ]
 
-let asset_type_to_yojson (x : asset_type) = match x with EC2_INSTANCE -> `String "ec2-instance"
+let asset_type_to_yojson (x : asset_type) =
+  match x with EC2_INSTANCE -> `String "ec2-instance" | Unknown_value v -> `String v
+
 let ami_id_to_yojson = string_to_yojson
 
 let asset_attributes_to_yojson (x : asset_attributes) =
@@ -1048,6 +1072,7 @@ let assessment_run_notification_sns_status_code_to_yojson
   | ACCESS_DENIED -> `String "ACCESS_DENIED"
   | TOPIC_DOES_NOT_EXIST -> `String "TOPIC_DOES_NOT_EXIST"
   | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let assessment_run_notification_to_yojson (x : assessment_run_notification) =
   assoc_to_yojson

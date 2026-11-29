@@ -11,7 +11,7 @@ let version_labels_to_query path xs =
 
 let validation_severity_to_query path (x : validation_severity) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Warning -> "warning" | Error_ -> "error")
+    (match x with Warning -> "warning" | Error_ -> "error" | Unknown_value v -> v)
 
 let validation_message_string_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -277,14 +277,20 @@ let environment_status_to_query path (x : environment_status) =
     | LinkingFrom -> "LinkingFrom"
     | Updating -> "Updating"
     | Launching -> "Launching"
-    | Aborting -> "Aborting")
+    | Aborting -> "Aborting"
+    | Unknown_value v -> v)
 
 let abortable_operation_in_progress_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
 let environment_health_to_query path (x : environment_health) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Grey -> "Grey" | Red -> "Red" | Yellow -> "Yellow" | Green -> "Green")
+    (match x with
+    | Grey -> "Grey"
+    | Red -> "Red"
+    | Yellow -> "Yellow"
+    | Green -> "Green"
+    | Unknown_value v -> v)
 
 let environment_health_status_to_query path (x : environment_health_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -297,7 +303,8 @@ let environment_health_status_to_query path (x : environment_health_status) =
     | Ok_ -> "Ok"
     | Pending -> "Pending"
     | Unknown -> "Unknown"
-    | NoData -> "NoData")
+    | NoData -> "NoData"
+    | Unknown_value v -> v)
 
 let integer_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -443,7 +450,11 @@ let update_configuration_template_message_to_query path (x : update_configuratio
 
 let configuration_deployment_status_to_query path (x : configuration_deployment_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Failed -> "failed" | Pending -> "pending" | Deployed -> "deployed")
+    (match x with
+    | Failed -> "failed"
+    | Pending -> "pending"
+    | Deployed -> "deployed"
+    | Unknown_value v -> v)
 
 let configuration_settings_description_to_query path (x : configuration_settings_description) =
   List.concat
@@ -497,11 +508,11 @@ let application_version_arn_to_query path v =
 
 let source_type_to_query path (x : source_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Zip -> "Zip" | Git -> "Git")
+    (match x with Zip -> "Zip" | Git -> "Git" | Unknown_value v -> v)
 
 let source_repository_to_query path (x : source_repository) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with S3 -> "S3" | CodeCommit -> "CodeCommit")
+    (match x with S3 -> "S3" | CodeCommit -> "CodeCommit" | Unknown_value v -> v)
 
 let source_location_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -534,7 +545,8 @@ let application_version_status_to_query path (x : application_version_status) =
     | Processing -> "Processing"
     | Failed -> "Failed"
     | Unprocessed -> "Unprocessed"
-    | Processed -> "Processed")
+    | Processed -> "Processed"
+    | Unknown_value v -> v)
 
 let application_version_description_to_query path (x : application_version_description) =
   List.concat
@@ -1101,7 +1113,11 @@ let s3_location_not_in_service_region_exception_to_query path
 
 let environment_info_type_to_query path (x : environment_info_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Analyze -> "analyze" | Bundle -> "bundle" | Tail -> "tail")
+    (match x with
+    | Analyze -> "analyze"
+    | Bundle -> "bundle"
+    | Tail -> "tail"
+    | Unknown_value v -> v)
 
 let ec2_instance_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let message_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1257,7 +1273,8 @@ let platform_status_to_query path (x : platform_status) =
     | Deleting -> "Deleting"
     | Ready -> "Ready"
     | Failed -> "Failed"
-    | Creating -> "Creating")
+    | Creating -> "Creating"
+    | Unknown_value v -> v)
 
 let platform_category_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -1531,7 +1548,8 @@ let action_type_to_query path (x : action_type) =
     (match x with
     | Unknown -> "Unknown"
     | PlatformUpdate -> "PlatformUpdate"
-    | InstanceRefresh -> "InstanceRefresh")
+    | InstanceRefresh -> "InstanceRefresh"
+    | Unknown_value v -> v)
 
 let action_status_to_query path (x : action_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1539,7 +1557,8 @@ let action_status_to_query path (x : action_status) =
     | Unknown -> "Unknown"
     | Running -> "Running"
     | Pending -> "Pending"
-    | Scheduled -> "Scheduled")
+    | Scheduled -> "Scheduled"
+    | Unknown_value v -> v)
 
 let managed_action_to_query path (x : managed_action) =
   List.concat
@@ -1585,11 +1604,16 @@ let failure_type_to_query path (x : failure_type) =
     | RollbackSuccessful -> "RollbackSuccessful"
     | RollbackFailed -> "RollbackFailed"
     | CancellationFailed -> "CancellationFailed"
-    | UpdateCancelled -> "UpdateCancelled")
+    | UpdateCancelled -> "UpdateCancelled"
+    | Unknown_value v -> v)
 
 let action_history_status_to_query path (x : action_history_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Unknown -> "Unknown" | Failed -> "Failed" | Completed -> "Completed")
+    (match x with
+    | Unknown -> "Unknown"
+    | Failed -> "Failed"
+    | Completed -> "Completed"
+    | Unknown_value v -> v)
 
 let managed_action_history_item_to_query path (x : managed_action_history_item) =
   List.concat
@@ -1762,7 +1786,8 @@ let instances_health_attribute_to_query path (x : instances_health_attribute) =
     | ApplicationMetrics -> "ApplicationMetrics"
     | Causes -> "Causes"
     | Color -> "Color"
-    | HealthStatus -> "HealthStatus")
+    | HealthStatus -> "HealthStatus"
+    | Unknown_value v -> v)
 
 let instances_health_attributes_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" instances_health_attribute_to_query
@@ -1823,7 +1848,8 @@ let event_severity_to_query path (x : event_severity) =
     | WARN -> "WARN"
     | INFO -> "INFO"
     | DEBUG -> "DEBUG"
-    | TRACE -> "TRACE")
+    | TRACE -> "TRACE"
+    | Unknown_value v -> v)
 
 let event_message_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let event_date_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.timestamp_iso_field path v
@@ -1940,7 +1966,8 @@ let environment_health_attribute_to_query path (x : environment_health_attribute
     | ApplicationMetrics -> "ApplicationMetrics"
     | Causes -> "Causes"
     | Color -> "Color"
-    | Status -> "Status")
+    | Status -> "Status"
+    | Unknown_value v -> v)
 
 let environment_health_attributes_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
@@ -2253,7 +2280,7 @@ let configuration_option_severity_to_query path v =
 
 let configuration_option_value_type_to_query path (x : configuration_option_value_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with List -> "List" | Scalar -> "Scalar")
+    (match x with List -> "List" | Scalar -> "Scalar" | Unknown_value v -> v)
 
 let configuration_option_possible_value_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2564,7 +2591,8 @@ let compute_type_to_query path (x : compute_type) =
     (match x with
     | BUILD_GENERAL1_LARGE -> "BUILD_GENERAL1_LARGE"
     | BUILD_GENERAL1_MEDIUM -> "BUILD_GENERAL1_MEDIUM"
-    | BUILD_GENERAL1_SMALL -> "BUILD_GENERAL1_SMALL")
+    | BUILD_GENERAL1_SMALL -> "BUILD_GENERAL1_SMALL"
+    | Unknown_value v -> v)
 
 let build_configuration_to_query path (x : build_configuration) =
   List.concat

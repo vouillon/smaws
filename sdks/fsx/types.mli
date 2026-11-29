@@ -75,6 +75,7 @@ type nonrec windows_deployment_type =
   | SINGLE_AZ_2 [@ocaml.doc ""]
   | SINGLE_AZ_1 [@ocaml.doc ""]
   | MULTI_AZ_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dns_name = string [@@ocaml.doc ""]
@@ -86,6 +87,7 @@ type nonrec megabytes_per_second = int [@@ocaml.doc ""]
 type nonrec file_system_maintenance_operation =
   | BACKING_UP [@ocaml.doc ""]
   | PATCHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "An enumeration specifying the currently ongoing maintenance operation."]
 
 type nonrec file_system_maintenance_operations = file_system_maintenance_operation list
@@ -105,6 +107,7 @@ type nonrec alias_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alias = {
@@ -143,6 +146,7 @@ type nonrec windows_access_audit_log_level =
   | FAILURE_ONLY [@ocaml.doc ""]
   | SUCCESS_ONLY [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec windows_audit_log_configuration = {
@@ -185,6 +189,7 @@ type nonrec windows_audit_log_configuration = {
 type nonrec disk_iops_configuration_mode =
   | USER_PROVISIONED [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iops = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -367,6 +372,7 @@ type nonrec volume_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_name = string [@@ocaml.doc ""]
@@ -375,11 +381,16 @@ type nonrec flex_cache_endpoint_type =
   | CACHE [@ocaml.doc ""]
   | ORIGIN [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec junction_path = string [@@ocaml.doc ""]
 
-type nonrec security_style = MIXED [@ocaml.doc ""] | NTFS [@ocaml.doc ""] | UNIX [@ocaml.doc ""]
+type nonrec security_style =
+  | MIXED [@ocaml.doc ""]
+  | NTFS [@ocaml.doc ""]
+  | UNIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_capacity = int [@@ocaml.doc ""]
@@ -393,6 +404,7 @@ type nonrec tiering_policy_name =
   | ALL [@ocaml.doc ""]
   | AUTO [@ocaml.doc ""]
   | SNAPSHOT_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tiering_policy = {
@@ -432,7 +444,11 @@ type nonrec tiering_policy = {
 
 type nonrec uui_d = string [@@ocaml.doc ""]
 
-type nonrec ontap_volume_type = LS [@ocaml.doc ""] | DP [@ocaml.doc ""] | RW [@ocaml.doc ""]
+type nonrec ontap_volume_type =
+  | LS [@ocaml.doc ""]
+  | DP [@ocaml.doc ""]
+  | RW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_policy = string [@@ocaml.doc ""]
@@ -444,6 +460,7 @@ type nonrec autocommit_period_type =
   | DAYS [@ocaml.doc ""]
   | HOURS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec autocommit_period_value = int [@@ocaml.doc ""]
@@ -473,6 +490,7 @@ type nonrec privileged_delete =
   | PERMANENTLY_DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retention_period_type =
@@ -484,6 +502,7 @@ type nonrec retention_period_type =
   | HOURS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
   | SECONDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retention_period_value = int [@@ocaml.doc ""]
@@ -533,7 +552,10 @@ type nonrec snaplock_retention_period = {
    https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/snaplock-retention.html }Working with the \
    retention period in SnapLock}."]
 
-type nonrec snaplock_type = ENTERPRISE [@ocaml.doc ""] | COMPLIANCE [@ocaml.doc ""]
+type nonrec snaplock_type =
+  | ENTERPRISE [@ocaml.doc ""]
+  | COMPLIANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snaplock_configuration = {
@@ -590,7 +612,11 @@ type nonrec snaplock_configuration = {
 }
 [@@ocaml.doc "Specifies the SnapLock configuration for an FSx for ONTAP SnapLock volume."]
 
-type nonrec volume_style = FLEXGROUP [@ocaml.doc ""] | FLEXVOL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec volume_style =
+  | FLEXGROUP [@ocaml.doc ""]
+  | FLEXVOL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec aggregate = string [@@ocaml.doc ""]
 
@@ -730,7 +756,11 @@ type nonrec tags = tag list [@@ocaml.doc ""]
 
 type nonrec volume_id = string [@@ocaml.doc ""]
 
-type nonrec volume_type = OPENZFS [@ocaml.doc ""] | ONTAP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec volume_type =
+  | OPENZFS [@ocaml.doc ""]
+  | ONTAP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
 
@@ -753,6 +783,7 @@ type nonrec administrative_action_type =
   | FILE_SYSTEM_ALIAS_ASSOCIATION [@ocaml.doc ""]
   | STORAGE_OPTIMIZATION [@ocaml.doc ""]
   | FILE_SYSTEM_UPDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Describes the type of administrative action, as follows:\n\n\
   \ \n\
@@ -830,6 +861,7 @@ type nonrec status =
   | PENDING [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_account_id = string [@@ocaml.doc ""]
@@ -839,6 +871,7 @@ type nonrec file_system_type =
   | ONTAP [@ocaml.doc ""]
   | LUSTRE [@ocaml.doc ""]
   | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of Amazon FSx file system."]
 
 type nonrec file_system_lifecycle =
@@ -849,6 +882,7 @@ type nonrec file_system_lifecycle =
   | FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The lifecycle status of the file system."]
 
 type nonrec file_system_failure_details = {
@@ -862,6 +896,7 @@ type nonrec storage_type =
   | INTELLIGENT_TIERING [@ocaml.doc ""]
   | HDD [@ocaml.doc ""]
   | SSD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Specifies the file system's storage type."]
 
 type nonrec subnet_ids = subnet_id list [@@ocaml.doc ""]
@@ -879,6 +914,7 @@ type nonrec data_repository_lifecycle =
   | MISCONFIGURED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive_path = string [@@ocaml.doc ""]
@@ -890,6 +926,7 @@ type nonrec auto_import_policy_type =
   | NEW_CHANGED [@ocaml.doc ""]
   | NEW [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_repository_failure_details = { message : error_message option [@ocaml.doc ""] }
@@ -962,21 +999,31 @@ type nonrec lustre_deployment_type =
   | PERSISTENT_1 [@ocaml.doc ""]
   | SCRATCH_2 [@ocaml.doc ""]
   | SCRATCH_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec per_unit_storage_throughput = int [@@ocaml.doc ""]
 
 type nonrec lustre_file_system_mount_name = string [@@ocaml.doc ""]
 
-type nonrec drive_cache_type = READ [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec drive_cache_type =
+  | READ [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec data_compression_type = LZ4 [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_compression_type =
+  | LZ4 [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec lustre_access_audit_log_level =
   | WARN_ERROR [@ocaml.doc ""]
   | ERROR_ONLY [@ocaml.doc ""]
   | WARN_ONLY [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lustre_log_configuration = {
@@ -1045,6 +1092,7 @@ type nonrec metadata_iops = int [@@ocaml.doc ""]
 type nonrec metadata_configuration_mode =
   | USER_PROVISIONED [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec file_system_lustre_metadata_configuration = {
@@ -1075,6 +1123,7 @@ type nonrec lustre_read_cache_sizing_mode =
   | PROPORTIONAL_TO_THROUGHPUT_CAPACITY [@ocaml.doc ""]
   | USER_PROVISIONED [@ocaml.doc ""]
   | NO_CACHE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lustre_read_cache_configuration = {
@@ -1202,6 +1251,7 @@ type nonrec ontap_deployment_type =
   | SINGLE_AZ_2 [@ocaml.doc ""]
   | SINGLE_AZ_1 [@ocaml.doc ""]
   | MULTI_AZ_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_address_range = string [@@ocaml.doc ""]
@@ -1347,12 +1397,14 @@ type nonrec open_zfs_deployment_type =
   | SINGLE_AZ_HA_1 [@ocaml.doc ""]
   | SINGLE_AZ_2 [@ocaml.doc ""]
   | SINGLE_AZ_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec open_zfs_read_cache_sizing_mode =
   | PROPORTIONAL_TO_THROUGHPUT_CAPACITY [@ocaml.doc ""]
   | USER_PROVISIONED [@ocaml.doc ""]
   | NO_CACHE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec open_zfs_read_cache_configuration = {
@@ -1439,7 +1491,11 @@ type nonrec open_zfs_file_system_configuration = {
 }
 [@@ocaml.doc "The configuration for the Amazon FSx for OpenZFS file system."]
 
-type nonrec network_type = DUAL [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec network_type =
+  | DUAL [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec administrative_action_failure_details = {
   message : error_message option;
@@ -1456,6 +1512,7 @@ type nonrec snapshot_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec total_transfer_bytes = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1472,12 +1529,14 @@ type nonrec open_zfs_data_compression_type =
   | LZ4 [@ocaml.doc ""]
   | ZSTD [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec open_zfs_copy_strategy =
   | INCREMENTAL_COPY [@ocaml.doc ""]
   | FULL_COPY [@ocaml.doc ""]
   | CLONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec open_zfs_origin_snapshot_configuration = {
@@ -1542,7 +1601,11 @@ type nonrec open_zfs_nfs_export = {
 
 type nonrec open_zfs_nfs_exports = open_zfs_nfs_export list [@@ocaml.doc ""]
 
-type nonrec open_zfs_quota_type = GROUP [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec open_zfs_quota_type =
+  | GROUP [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec open_zfs_user_or_group_quota = {
   storage_capacity_quota_gi_b : integer_no_max;
@@ -1856,6 +1919,7 @@ type nonrec volume_ids = volume_id list [@@ocaml.doc ""]
 type nonrec volume_filter_name =
   | STORAGE_VIRTUAL_MACHINE_ID [@ocaml.doc ""]
   | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_filter_value = string [@@ocaml.doc ""]
@@ -2165,6 +2229,7 @@ type nonrec storage_virtual_machine_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_virtual_machine_name = string [@@ocaml.doc ""]
@@ -2174,12 +2239,14 @@ type nonrec storage_virtual_machine_subtype =
   | SYNC_DESTINATION [@ocaml.doc ""]
   | DP_DESTINATION [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_virtual_machine_root_volume_security_style =
   | MIXED [@ocaml.doc ""]
   | NTFS [@ocaml.doc ""]
   | UNIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_virtual_machine = {
@@ -2282,6 +2349,7 @@ type nonrec update_open_zfs_volume_option =
   | DELETE_INTERMEDIATE_DATA [@ocaml.doc ""]
   | DELETE_CLONED_VOLUMES [@ocaml.doc ""]
   | DELETE_INTERMEDIATE_SNAPSHOTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_open_zfs_volume_options = update_open_zfs_volume_option list [@@ocaml.doc ""]
@@ -2710,6 +2778,7 @@ type nonrec service_limit =
   | TOTAL_STORAGE [@ocaml.doc ""]
   | TOTAL_THROUGHPUT_CAPACITY [@ocaml.doc ""]
   | FILE_SYSTEM_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The types of limits on your service utilization. Limits include file system count, total \
    throughput capacity, total storage, and total user-initiated backups. These limits apply for a \
@@ -2746,7 +2815,10 @@ type nonrec file_system_not_found = { message : error_message option [@ocaml.doc
 
 type nonrec file_cache_id = string [@@ocaml.doc ""]
 
-type nonrec file_cache_type = LUSTRE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_cache_type =
+  | LUSTRE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec file_cache_lifecycle =
   | FAILED [@ocaml.doc ""]
@@ -2754,6 +2826,7 @@ type nonrec file_cache_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec file_cache_failure_details = {
@@ -2761,7 +2834,10 @@ type nonrec file_cache_failure_details = {
 }
 [@@ocaml.doc "A structure providing details of any failures that occurred."]
 
-type nonrec file_cache_lustre_deployment_type = CACHE_1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_cache_lustre_deployment_type =
+  | CACHE_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec metadata_storage_capacity = int [@@ocaml.doc ""]
 
@@ -2877,7 +2953,11 @@ type nonrec namespace = string [@@ocaml.doc ""]
 
 type nonrec batch_import_meta_data_on_create = bool [@@ocaml.doc ""]
 
-type nonrec event_type = DELETED [@ocaml.doc ""] | CHANGED [@ocaml.doc ""] | NEW [@ocaml.doc ""]
+type nonrec event_type =
+  | DELETED [@ocaml.doc ""]
+  | CHANGED [@ocaml.doc ""]
+  | NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_types = event_type list [@@ocaml.doc ""]
@@ -2947,7 +3027,10 @@ type nonrec s3_data_repository_configuration = {
 
 type nonrec sub_directories_paths = namespace list [@@ocaml.doc ""]
 
-type nonrec nfs_version = NFS3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec nfs_version =
+  | NFS3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec repository_dns_ips = ip_address list [@@ocaml.doc ""]
 
@@ -3155,7 +3238,10 @@ type nonrec not_service_resource_error = {
   "The resource specified for the tagging operation is not a resource type owned by Amazon FSx. \
    Use the API of the relevant service to perform the operation."]
 
-type nonrec unit_ = DAYS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec unit_ =
+  | DAYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec total_count = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -3197,7 +3283,10 @@ type nonrec storage_virtual_machines = storage_virtual_machine list [@@ocaml.doc
 
 type nonrec storage_virtual_machine_ids = storage_virtual_machine_id list [@@ocaml.doc ""]
 
-type nonrec storage_virtual_machine_filter_name = FILE_SYSTEM_ID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec storage_virtual_machine_filter_name =
+  | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec storage_virtual_machine_filter_value = string [@@ocaml.doc ""]
 
@@ -3245,7 +3334,10 @@ type nonrec snapshots = snapshot list [@@ocaml.doc ""]
 
 type nonrec snapshot_ids = snapshot_id list [@@ocaml.doc ""]
 
-type nonrec snapshot_filter_name = VOLUME_ID [@ocaml.doc ""] | FILE_SYSTEM_ID [@ocaml.doc ""]
+type nonrec snapshot_filter_name =
+  | VOLUME_ID [@ocaml.doc ""]
+  | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_filter_value = string [@@ocaml.doc ""]
@@ -3342,7 +3434,10 @@ type nonrec s3_access_point_vpc_configuration = {
   "If included, Amazon S3 restricts access to this access point to requests from the specified \
    virtual private cloud (VPC)."]
 
-type nonrec open_zfs_file_system_user_type = POSIX [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec open_zfs_file_system_user_type =
+  | POSIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec file_system_ui_d = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -3381,7 +3476,10 @@ type nonrec s3_access_point_open_zfs_configuration = {
 [@@ocaml.doc
   "Describes the FSx for OpenZFS attachment configuration of an S3 access point attachment."]
 
-type nonrec ontap_file_system_user_type = WINDOWS [@ocaml.doc ""] | UNIX [@ocaml.doc ""]
+type nonrec ontap_file_system_user_type =
+  | WINDOWS [@ocaml.doc ""]
+  | UNIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ontap_file_system_user_name = string [@@ocaml.doc ""]
@@ -3433,6 +3531,7 @@ type nonrec s3_access_point_attachments_filter_name =
   | TYPE [@ocaml.doc ""]
   | VOLUME_ID [@ocaml.doc ""]
   | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_access_point_attachments_filter_value = string [@@ocaml.doc ""]
@@ -3459,11 +3558,15 @@ type nonrec s3_access_point_attachment_lifecycle =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_access_point_attachment_name = string [@@ocaml.doc ""]
 
-type nonrec s3_access_point_attachment_type = ONTAP [@ocaml.doc ""] | OPENZFS [@ocaml.doc ""]
+type nonrec s3_access_point_attachment_type =
+  | ONTAP [@ocaml.doc ""]
+  | OPENZFS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_access_point_alias = string [@@ocaml.doc ""]
@@ -3526,6 +3629,7 @@ type nonrec restore_volume_from_snapshot_response = {
 type nonrec restore_open_zfs_volume_option =
   | DELETE_CLONED_VOLUMES [@ocaml.doc ""]
   | DELETE_INTERMEDIATE_SNAPSHOTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec restore_open_zfs_volume_options = restore_open_zfs_volume_option list [@@ocaml.doc ""]
@@ -3548,11 +3652,21 @@ type nonrec restore_volume_from_snapshot_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec resource_type = VOLUME [@ocaml.doc ""] | FILE_SYSTEM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_type =
+  | VOLUME [@ocaml.doc ""]
+  | FILE_SYSTEM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec report_scope = FAILED_FILES_ONLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_scope =
+  | FAILED_FILES_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec report_format = REPORT_CSV_20191124 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_format =
+  | REPORT_CSV_20191124 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec released_capacity = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -3728,7 +3842,11 @@ type nonrec invalid_access_point = {
 }
 [@@ocaml.doc "The access point specified doesn't exist."]
 
-type nonrec input_ontap_volume_type = DP [@ocaml.doc ""] | RW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec input_ontap_volume_type =
+  | DP [@ocaml.doc ""]
+  | RW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec incompatible_region_for_multi_a_z = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
@@ -3745,6 +3863,7 @@ type nonrec filter_name =
   | FILE_SYSTEM_TYPE [@ocaml.doc ""]
   | BACKUP_TYPE [@ocaml.doc ""]
   | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The name for a filter."]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -4110,6 +4229,7 @@ type nonrec data_repository_task_lifecycle =
   | FAILED [@ocaml.doc ""]
   | EXECUTING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_repository_task_type =
@@ -4117,6 +4237,7 @@ type nonrec data_repository_task_type =
   | EVICTION [@ocaml.doc ""]
   | IMPORT [@ocaml.doc ""]
   | EXPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_repository_task_path = string [@@ocaml.doc ""]
@@ -4286,6 +4407,7 @@ type nonrec data_repository_task_filter_name =
   | DATA_REPO_ASSOCIATION_ID [@ocaml.doc ""]
   | TASK_LIFECYCLE [@ocaml.doc ""]
   | FILE_SYSTEM_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_repository_task_filter_value = string [@@ocaml.doc ""]
@@ -4360,6 +4482,7 @@ type nonrec backup_lifecycle =
   | TRANSFERRING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The lifecycle status of the backup.\n\n\
   \ \n\
@@ -4379,6 +4502,7 @@ type nonrec backup_type =
   | AWS_BACKUP [@ocaml.doc ""]
   | USER_INITIATED [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of the backup."]
 
 type nonrec active_directory_backup_attributes = {
@@ -4523,7 +4647,9 @@ type nonrec delete_volume_ontap_configuration = {
    retention period of an FSx for ONTAP SnapLock Enterprise volume when deleting an FSx for ONTAP \
    volume."]
 
-type nonrec delete_open_zfs_volume_option = DELETE_CHILD_VOLUMES_AND_SNAPSHOTS [@ocaml.doc ""]
+type nonrec delete_open_zfs_volume_option =
+  | DELETE_CHILD_VOLUMES_AND_SNAPSHOTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delete_open_zfs_volume_options = delete_open_zfs_volume_option list [@@ocaml.doc ""]
@@ -4658,6 +4784,7 @@ type nonrec delete_file_system_lustre_configuration = {
 
 type nonrec delete_file_system_open_zfs_option =
   | DELETE_CHILD_VOLUMES_AND_SNAPSHOTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delete_file_system_open_zfs_options = delete_file_system_open_zfs_option list
@@ -5137,6 +5264,7 @@ type nonrec active_directory_error_type =
   | WRONG_VPC [@ocaml.doc ""]
   | INCOMPATIBLE_DOMAIN_MODE [@ocaml.doc ""]
   | DOMAIN_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The type of error relating to Microsoft Active Directory. NOT_FOUND means that no directory was \
    found by specifying the given directory. INCOMPATIBLE_MODE means that the directory specified \

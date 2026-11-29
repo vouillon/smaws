@@ -30,6 +30,7 @@ let provider_type_to_yojson (x : provider_type) =
   | GITHUB_ENTERPRISE_SERVER -> `String "GitHubEnterpriseServer"
   | GITHUB -> `String "GitHub"
   | BITBUCKET -> `String "Bitbucket"
+  | Unknown_value v -> `String v
 
 let repository_link_id_to_yojson = string_to_yojson
 let repository_name_to_yojson = string_to_yojson
@@ -37,16 +38,25 @@ let resource_name_to_yojson = string_to_yojson
 let iam_role_arn_to_yojson = string_to_yojson
 
 let sync_configuration_type_to_yojson (x : sync_configuration_type) =
-  match x with CFN_STACK_SYNC -> `String "CFN_STACK_SYNC"
+  match x with CFN_STACK_SYNC -> `String "CFN_STACK_SYNC" | Unknown_value v -> `String v
 
 let publish_deployment_status_to_yojson (x : publish_deployment_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let trigger_resource_update_on_to_yojson (x : trigger_resource_update_on) =
-  match x with FILE_CHANGE -> `String "FILE_CHANGE" | ANY_CHANGE -> `String "ANY_CHANGE"
+  match x with
+  | FILE_CHANGE -> `String "FILE_CHANGE"
+  | ANY_CHANGE -> `String "ANY_CHANGE"
+  | Unknown_value v -> `String v
 
 let pull_request_comment_to_yojson (x : pull_request_comment) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let sync_configuration_to_yojson (x : sync_configuration) =
   assoc_to_yojson
@@ -111,10 +121,15 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let id_to_yojson = string_to_yojson
-let blocker_type_to_yojson (x : blocker_type) = match x with AUTOMATED -> `String "AUTOMATED"
+
+let blocker_type_to_yojson (x : blocker_type) =
+  match x with AUTOMATED -> `String "AUTOMATED" | Unknown_value v -> `String v
 
 let blocker_status_to_yojson (x : blocker_status) =
-  match x with RESOLVED -> `String "RESOLVED" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | RESOLVED -> `String "RESOLVED"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let created_reason_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -290,6 +305,7 @@ let resource_sync_status_to_yojson (x : resource_sync_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | INITIATED -> `String "INITIATED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let event_to_yojson = string_to_yojson
 let external_id_to_yojson = string_to_yojson
@@ -326,6 +342,7 @@ let repository_sync_status_to_yojson (x : repository_sync_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | INITIATED -> `String "INITIATED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let repository_sync_event_to_yojson (x : repository_sync_event) =
   assoc_to_yojson
@@ -455,6 +472,7 @@ let connection_status_to_yojson (x : connection_status) =
   | ERROR -> `String "ERROR"
   | AVAILABLE -> `String "AVAILABLE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let connection_to_yojson (x : connection) =
   assoc_to_yojson

@@ -65,6 +65,7 @@ type nonrec readers_arn_list = string_ list [@@ocaml.doc ""]
 type nonrec global_cluster_member_synchronization_status =
   | PENDING_RESYNC [@ocaml.doc ""]
   | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_cluster_member = {
@@ -93,6 +94,7 @@ type nonrec failover_status =
   | CANCELLING [@ocaml.doc ""]
   | FAILING_OVER [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failover_state = {
@@ -496,6 +498,7 @@ type nonrec source_type =
   | Db_security_group [@ocaml.doc ""]
   | Db_parameter_group [@ocaml.doc ""]
   | Db_instance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
@@ -878,7 +881,10 @@ type nonrec resource_pending_maintenance_actions = {
 type nonrec resource_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc "The specified resource ID was not found."]
 
-type nonrec apply_method = Pending_reboot [@ocaml.doc ""] | Immediate [@ocaml.doc ""]
+type nonrec apply_method =
+  | Pending_reboot [@ocaml.doc ""]
+  | Immediate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {

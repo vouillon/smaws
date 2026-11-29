@@ -13,7 +13,11 @@ type nonrec u_long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
 type nonrec float_ = float [@@ocaml.doc ""]
 
-type nonrec video_color_range = LIMITED [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec video_color_range =
+  | LIMITED [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec video_metadata = {
   color_range : video_color_range option;
@@ -38,6 +42,7 @@ type nonrec video_job_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_bucket = string [@@ocaml.doc ""]
@@ -111,6 +116,7 @@ type nonrec user_status =
   | CREATING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec percent = float [@@ocaml.doc ""]
@@ -260,6 +266,7 @@ type nonrec stream_processor_data_sharing_preference = {
 type nonrec stream_processor_parameter_to_delete =
   | RegionsOfInterest [@ocaml.doc ""]
   | ConnectedHomeMinConfidence [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_processor_parameters_to_delete = stream_processor_parameter_to_delete list
@@ -401,6 +408,7 @@ type nonrec untag_resource_request = {
 type nonrec unsuccessful_face_disassociation_reason =
   | ASSOCIATED_TO_A_DIFFERENT_USER [@ocaml.doc ""]
   | FACE_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsuccessful_face_disassociation_reasons = unsuccessful_face_disassociation_reason list
@@ -423,6 +431,7 @@ type nonrec unsuccessful_face_disassociation_list = unsuccessful_face_disassocia
 type nonrec unsuccessful_face_deletion_reason =
   | FACE_NOT_FOUND [@ocaml.doc ""]
   | ASSOCIATED_TO_AN_EXISTING_USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsuccessful_face_deletion_reasons = unsuccessful_face_deletion_reason list
@@ -444,6 +453,7 @@ type nonrec unsuccessful_face_association_reason =
   | LOW_MATCH_CONFIDENCE [@ocaml.doc ""]
   | ASSOCIATED_TO_A_DIFFERENT_USER [@ocaml.doc ""]
   | FACE_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsuccessful_face_association_reasons = unsuccessful_face_association_reason list
@@ -504,7 +514,11 @@ type nonrec sunglasses = {
   "Indicates whether or not the face is wearing sunglasses, and the confidence level in the \
    determination."]
 
-type nonrec gender_type = Female [@ocaml.doc ""] | Male [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec gender_type =
+  | Female [@ocaml.doc ""]
+  | Male [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec gender = {
   confidence : percent option; [@ocaml.doc "Level of confidence in the prediction."]
@@ -568,6 +582,7 @@ type nonrec emotion_name =
   | ANGRY [@ocaml.doc ""]
   | SAD [@ocaml.doc ""]
   | HAPPY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec emotion = {
@@ -615,6 +630,7 @@ type nonrec landmark_type =
   | Nose [@ocaml.doc ""]
   | EyeRight [@ocaml.doc ""]
   | EyeLeft [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec landmark = {
@@ -776,6 +792,7 @@ type nonrec unsearched_face_reason =
   | EXTREME_POSE [@ocaml.doc ""]
   | EXCEEDS_MAX_FACES [@ocaml.doc ""]
   | FACE_NOT_LARGEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsearched_face_reasons = unsearched_face_reason list [@@ocaml.doc ""]
@@ -799,6 +816,7 @@ type nonrec reason =
   | LOW_BRIGHTNESS [@ocaml.doc ""]
   | EXTREME_POSE [@ocaml.doc ""]
   | EXCEEDS_MAX_FACES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reasons = reason list [@@ocaml.doc ""]
@@ -849,7 +867,11 @@ type nonrec timestamp = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
 type nonrec timecode = string [@@ocaml.doc ""]
 
-type nonrec text_types = WORD [@ocaml.doc ""] | LINE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec text_types =
+  | WORD [@ocaml.doc ""]
+  | LINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec geometry = {
   polygon : polygon option;
@@ -945,6 +967,7 @@ type nonrec technical_cue_type =
   | BLACK_FRAMES [@ocaml.doc ""]
   | END_CREDITS [@ocaml.doc ""]
   | COLOR_BARS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec segment_confidence = float [@@ocaml.doc ""]
@@ -998,6 +1021,7 @@ type nonrec stream_processor_status =
   | RUNNING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
   | STOPPED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec collection_id = string [@@ocaml.doc ""]
@@ -1205,6 +1229,7 @@ type nonrec project_version_status =
   | TRAINING_FAILED [@ocaml.doc ""]
   | TRAINING_COMPLETED [@ocaml.doc ""]
   | TRAINING_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_project_version_response = {
@@ -1452,7 +1477,11 @@ type nonrec start_segment_detection_filters = {
   "Filters applied to the technical cue or shot detection segments. For more information, see \
    [StartSegmentDetection]."]
 
-type nonrec segment_type = SHOT [@ocaml.doc ""] | TECHNICAL_CUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec segment_type =
+  | SHOT [@ocaml.doc ""]
+  | TECHNICAL_CUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec segment_types = segment_type list [@@ocaml.doc ""]
 
@@ -1637,7 +1666,10 @@ type nonrec start_label_detection_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec label_detection_feature_name = GENERAL_LABELS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec label_detection_feature_name =
+  | GENERAL_LABELS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec label_detection_feature_list = label_detection_feature_name list [@@ocaml.doc ""]
 
@@ -1759,7 +1791,11 @@ type nonrec start_face_detection_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec face_attributes = ALL [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec face_attributes =
+  | ALL [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_face_detection_request = {
   job_tag : job_tag option;
@@ -2056,6 +2092,7 @@ type nonrec quality_filter =
   | LOW [@ocaml.doc ""]
   | AUTO [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec search_users_by_image_request = {
@@ -2248,6 +2285,7 @@ type nonrec known_gender_type =
   | Nonbinary [@ocaml.doc ""]
   | Female [@ocaml.doc ""]
   | Male [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "A list of enum string of possible gender values that Celebrity returns."]
 
 type nonrec known_gender = {
@@ -2286,6 +2324,7 @@ type nonrec orientation_correction =
   | ROTATE_180 [@ocaml.doc ""]
   | ROTATE_90 [@ocaml.doc ""]
   | ROTATE_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recognize_celebrities_response = {
@@ -2498,6 +2537,7 @@ type nonrec media_analysis_job_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec media_analysis_job_failure_code =
@@ -2510,6 +2550,7 @@ type nonrec media_analysis_job_failure_code =
   | INVALID_MANIFEST [@ocaml.doc ""]
   | INVALID_S3_OBJECT [@ocaml.doc ""]
   | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec media_analysis_job_failure_details = {
@@ -2822,6 +2863,7 @@ type nonrec attribute =
   | AGE_RANGE [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attributes = attribute list [@@ocaml.doc ""]
@@ -3069,7 +3111,10 @@ type nonrec get_person_tracking_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec person_tracking_sort_by = TIMESTAMP [@ocaml.doc ""] | INDEX [@ocaml.doc ""]
+type nonrec person_tracking_sort_by =
+  | TIMESTAMP [@ocaml.doc ""]
+  | INDEX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_person_tracking_request = {
@@ -3220,10 +3265,16 @@ type nonrec label_detection = {
 
 type nonrec label_detections = label_detection list [@@ocaml.doc ""]
 
-type nonrec label_detection_sort_by = TIMESTAMP [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec label_detection_sort_by =
+  | TIMESTAMP [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec label_detection_aggregate_by = SEGMENTS [@ocaml.doc ""] | TIMESTAMPS [@ocaml.doc ""]
+type nonrec label_detection_aggregate_by =
+  | SEGMENTS [@ocaml.doc ""]
+  | TIMESTAMPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_label_detection_request_metadata = {
@@ -3353,7 +3404,10 @@ type nonrec get_face_search_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec face_search_sort_by = TIMESTAMP [@ocaml.doc ""] | INDEX [@ocaml.doc ""]
+type nonrec face_search_sort_by =
+  | TIMESTAMP [@ocaml.doc ""]
+  | INDEX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_face_search_request = {
@@ -3386,6 +3440,7 @@ type nonrec liveness_session_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec liveness_image_blob = bytes [@@ocaml.doc ""]
@@ -3407,6 +3462,7 @@ type nonrec audit_images = audit_image list [@@ocaml.doc ""]
 type nonrec challenge_type =
   | FACE_MOVEMENT_CHALLENGE [@ocaml.doc ""]
   | FACE_MOVEMENT_AND_LIGHT_CHALLENGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec challenge = {
@@ -3580,12 +3636,16 @@ type nonrec content_moderation_detection = {
 
 type nonrec content_moderation_detections = content_moderation_detection list [@@ocaml.doc ""]
 
-type nonrec content_moderation_sort_by = TIMESTAMP [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec content_moderation_sort_by =
+  | TIMESTAMP [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec content_moderation_aggregate_by =
   | SEGMENTS [@ocaml.doc ""]
   | TIMESTAMPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_content_moderation_request_metadata = {
@@ -3724,7 +3784,10 @@ type nonrec get_celebrity_recognition_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec celebrity_recognition_sort_by = TIMESTAMP [@ocaml.doc ""] | ID [@ocaml.doc ""]
+type nonrec celebrity_recognition_sort_by =
+  | TIMESTAMP [@ocaml.doc ""]
+  | ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_celebrity_recognition_request = {
@@ -3872,12 +3935,14 @@ type nonrec body_part =
   | LEFT_HAND [@ocaml.doc ""]
   | HEAD [@ocaml.doc ""]
   | FACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protective_equipment_type =
   | HEAD_COVER [@ocaml.doc ""]
   | HAND_COVER [@ocaml.doc ""]
   | FACE_COVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec covers_body_part = {
@@ -4091,6 +4156,7 @@ type nonrec flow_definition_arn = string [@@ocaml.doc ""]
 type nonrec content_classifier =
   | FREE_OF_ADULT_CONTENT [@ocaml.doc ""]
   | FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec content_classifiers = content_classifier list [@@ocaml.doc ""]
@@ -4232,6 +4298,7 @@ type nonrec detect_labels_response = {
 type nonrec detect_labels_feature_name =
   | IMAGE_PROPERTIES [@ocaml.doc ""]
   | GENERAL_LABELS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec detect_labels_feature_list = detect_labels_feature_name list [@@ocaml.doc ""]
@@ -4454,6 +4521,7 @@ type nonrec evaluation_result = {
 type nonrec customization_feature =
   | CUSTOM_LABELS [@ocaml.doc ""]
   | CONTENT_MODERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customization_feature_content_moderation_config = {
@@ -4574,9 +4642,14 @@ type nonrec project_status =
   | DELETING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec dataset_type = TEST [@ocaml.doc ""] | TRAIN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dataset_type =
+  | TEST [@ocaml.doc ""]
+  | TRAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dataset_status =
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
@@ -4586,12 +4659,14 @@ type nonrec dataset_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_status_message_code =
   | CLIENT_ERROR [@ocaml.doc ""]
   | SERVICE_ERROR [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_metadata = {
@@ -4613,7 +4688,10 @@ type nonrec dataset_metadata = {
 
 type nonrec dataset_metadata_list = dataset_metadata list [@@ocaml.doc ""]
 
-type nonrec project_auto_update = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec project_auto_update =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project_description = {

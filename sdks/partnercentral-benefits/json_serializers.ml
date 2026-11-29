@@ -8,6 +8,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_error_code_to_yojson (x : validation_exception_error_code) =
   match x with
@@ -21,6 +22,7 @@ let validation_exception_error_code_to_yojson (x : validation_exception_error_co
   | INVALID_STRING_FORMAT -> `String "INVALID_STRING_FORMAT"
   | INVALID_ENUM_VALUE -> `String "INVALID_ENUM_VALUE"
   | REQUIRED_FIELD_MISSING -> `String "REQUIRED_FIELD_MISSING"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -178,6 +180,7 @@ let benefit_application_status_to_yojson (x : benefit_application_status) =
   | ACTION_REQUIRED -> `String "ACTION_REQUIRED"
   | IN_REVIEW -> `String "IN_REVIEW"
   | PENDING_SUBMISSION -> `String "PENDING_SUBMISSION"
+  | Unknown_value v -> `String v
 
 let statuses_to_yojson tree = list_to_yojson benefit_application_status_to_yojson tree
 let status_reason_code_to_yojson = string_to_yojson
@@ -189,6 +192,7 @@ let resource_type_to_yojson (x : resource_type) =
   match x with
   | BENEFIT_ALLOCATION -> `String "BENEFIT_ALLOCATION"
   | OPPORTUNITY -> `String "OPPORTUNITY"
+  | Unknown_value v -> `String v
 
 let recall_benefit_application_output_to_yojson = unit_to_yojson
 
@@ -212,12 +216,19 @@ let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request
   assoc_to_yojson [ ("resourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
 
 let fulfillment_type_to_yojson (x : fulfillment_type) =
-  match x with ACCESS -> `String "ACCESS" | CASH -> `String "CASH" | CREDITS -> `String "CREDITS"
+  match x with
+  | ACCESS -> `String "ACCESS"
+  | CASH -> `String "CASH"
+  | CREDITS -> `String "CREDITS"
+  | Unknown_value v -> `String v
 
 let fulfillment_types_to_yojson tree = list_to_yojson fulfillment_type_to_yojson tree
 
 let benefit_status_to_yojson (x : benefit_status) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let benefit_summary_to_yojson (x : benefit_summary) =
   assoc_to_yojson
@@ -336,6 +347,7 @@ let benefit_allocation_status_to_yojson (x : benefit_allocation_status) =
   | FULFILLED -> `String "FULFILLED"
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let benefit_allocation_name_to_yojson = string_to_yojson
 let benefit_ids_to_yojson tree = list_to_yojson benefit_id_to_yojson tree
@@ -404,6 +416,7 @@ let file_type_to_yojson (x : file_type) =
   | XLSX -> `String "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   | DOCX -> `String "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
   | DOC -> `String "application/msword"
+  | Unknown_value v -> `String v
 
 let file_detail_to_yojson (x : file_detail) =
   assoc_to_yojson
@@ -562,6 +575,7 @@ let currency_code_to_yojson (x : currency_code) =
   | ARS -> `String "ARS"
   | AMD -> `String "AMD"
   | AED -> `String "AED"
+  | Unknown_value v -> `String v
 
 let monetary_value_to_yojson (x : monetary_value) =
   assoc_to_yojson
@@ -633,6 +647,8 @@ let fulfillment_details_to_yojson (x : fulfillment_details) =
       assoc_to_yojson [ ("ConsumableDetails", Some (consumable_details_to_yojson arg)) ]
   | DisbursementDetails arg ->
       assoc_to_yojson [ ("DisbursementDetails", Some (disbursement_details_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "fulfillment_details: Unknown_value has no value to serialise"
 
 let get_benefit_allocation_output_to_yojson (x : get_benefit_allocation_output) =
   assoc_to_yojson

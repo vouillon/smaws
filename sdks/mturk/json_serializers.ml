@@ -16,7 +16,10 @@ let entity_id_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let qualification_type_status_to_yojson (x : qualification_type_status) =
-  match x with Inactive -> `String "Inactive" | Active -> `String "Active"
+  match x with
+  | Inactive -> `String "Inactive"
+  | Active -> `String "Active"
+  | Unknown_value v -> `String v
 
 let long_to_yojson = long_to_yojson
 let boolean__to_yojson = bool_to_yojson
@@ -80,7 +83,11 @@ let request_error_to_yojson (x : request_error) =
 let update_notification_settings_response_to_yojson = unit_to_yojson
 
 let notification_transport_to_yojson (x : notification_transport) =
-  match x with SNS -> `String "SNS" | SQS -> `String "SQS" | Email -> `String "Email"
+  match x with
+  | SNS -> `String "SNS"
+  | SQS -> `String "SQS"
+  | Email -> `String "Email"
+  | Unknown_value v -> `String v
 
 let event_type_to_yojson (x : event_type) =
   match x with
@@ -96,6 +103,7 @@ let event_type_to_yojson (x : event_type) =
   | AssignmentReturned -> `String "AssignmentReturned"
   | AssignmentAbandoned -> `String "AssignmentAbandoned"
   | AssignmentAccepted -> `String "AssignmentAccepted"
+  | Unknown_value v -> `String v
 
 let event_type_list_to_yojson tree = list_to_yojson event_type_to_yojson tree
 
@@ -168,7 +176,10 @@ let send_bonus_request_to_yojson (x : send_bonus_request) =
     ]
 
 let reviewable_hit_status_to_yojson (x : reviewable_hit_status) =
-  match x with Reviewing -> `String "Reviewing" | Reviewable -> `String "Reviewable"
+  match x with
+  | Reviewing -> `String "Reviewing"
+  | Reviewable -> `String "Reviewable"
+  | Unknown_value v -> `String v
 
 let review_result_detail_to_yojson (x : review_result_detail) =
   assoc_to_yojson
@@ -189,6 +200,7 @@ let review_action_status_to_yojson (x : review_action_status) =
   | Failed -> `String "Failed"
   | Succeeded -> `String "Succeeded"
   | Intended -> `String "Intended"
+  | Unknown_value v -> `String v
 
 let review_action_detail_to_yojson (x : review_action_detail) =
   assoc_to_yojson
@@ -213,7 +225,10 @@ let review_report_to_yojson (x : review_report) =
     ]
 
 let review_policy_level_to_yojson (x : review_policy_level) =
-  match x with HIT -> `String "HIT" | Assignment -> `String "Assignment"
+  match x with
+  | HIT -> `String "HIT"
+  | Assignment -> `String "Assignment"
+  | Unknown_value v -> `String v
 
 let review_policy_level_list_to_yojson tree = list_to_yojson review_policy_level_to_yojson tree
 
@@ -265,7 +280,10 @@ let reject_assignment_request_to_yojson (x : reject_assignment_request) =
 let qualification_type_list_to_yojson tree = list_to_yojson qualification_type_to_yojson tree
 
 let qualification_status_to_yojson (x : qualification_status) =
-  match x with Revoked -> `String "Revoked" | Granted -> `String "Granted"
+  match x with
+  | Revoked -> `String "Revoked"
+  | Granted -> `String "Granted"
+  | Unknown_value v -> `String v
 
 let comparator_to_yojson (x : comparator) =
   match x with
@@ -279,6 +297,7 @@ let comparator_to_yojson (x : comparator) =
   | GreaterThan -> `String "GreaterThan"
   | LessThanOrEqualTo -> `String "LessThanOrEqualTo"
   | LessThan -> `String "LessThan"
+  | Unknown_value v -> `String v
 
 let integer_list_to_yojson tree = list_to_yojson integer_to_yojson tree
 let country_parameters_to_yojson = string_to_yojson
@@ -297,6 +316,7 @@ let hit_access_actions_to_yojson (x : hit_access_actions) =
   | DiscoverPreviewAndAccept -> `String "DiscoverPreviewAndAccept"
   | PreviewAndAccept -> `String "PreviewAndAccept"
   | Accept -> `String "Accept"
+  | Unknown_value v -> `String v
 
 let qualification_requirement_to_yojson (x : qualification_requirement) =
   assoc_to_yojson
@@ -340,7 +360,10 @@ let qualification_list_to_yojson tree = list_to_yojson qualification_to_yojson t
 let pagination_token_to_yojson = string_to_yojson
 
 let notify_workers_failure_code_to_yojson (x : notify_workers_failure_code) =
-  match x with HardFailure -> `String "HardFailure" | SoftFailure -> `String "SoftFailure"
+  match x with
+  | HardFailure -> `String "HardFailure"
+  | SoftFailure -> `String "SoftFailure"
+  | Unknown_value v -> `String v
 
 let notify_workers_failure_status_to_yojson (x : notify_workers_failure_status) =
   assoc_to_yojson
@@ -438,6 +461,7 @@ let hit_status_to_yojson (x : hit_status) =
   | Reviewable -> `String "Reviewable"
   | Unassignable -> `String "Unassignable"
   | Assignable -> `String "Assignable"
+  | Unknown_value v -> `String v
 
 let hit_review_status_to_yojson (x : hit_review_status) =
   match x with
@@ -445,6 +469,7 @@ let hit_review_status_to_yojson (x : hit_review_status) =
   | ReviewedAppropriate -> `String "ReviewedAppropriate"
   | MarkedForReview -> `String "MarkedForReview"
   | NotReviewed -> `String "NotReviewed"
+  | Unknown_value v -> `String v
 
 let hi_t_to_yojson (x : hi_t) =
   assoc_to_yojson
@@ -600,6 +625,7 @@ let assignment_status_to_yojson (x : assignment_status) =
   | Rejected -> `String "Rejected"
   | Approved -> `String "Approved"
   | Submitted -> `String "Submitted"
+  | Unknown_value v -> `String v
 
 let assignment_to_yojson (x : assignment) =
   assoc_to_yojson

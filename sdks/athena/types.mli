@@ -7,7 +7,11 @@ type nonrec datum_list = datum list [@@ocaml.doc ""]
 
 type nonrec work_group_name = string [@@ocaml.doc ""]
 
-type nonrec work_group_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec work_group_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec work_group_description_string = string [@@ocaml.doc ""]
 
@@ -65,6 +69,7 @@ type nonrec encryption_option =
   | CSE_KMS [@ocaml.doc ""]
   | SSE_KMS [@ocaml.doc ""]
   | SSE_S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -87,7 +92,10 @@ type nonrec encryption_configuration = {
 
 type nonrec aws_account_id = string [@@ocaml.doc ""]
 
-type nonrec s3_acl_option = BUCKET_OWNER_FULL_CONTROL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec s3_acl_option =
+  | BUCKET_OWNER_FULL_CONTROL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec acl_configuration = {
   s3_acl_option : s3_acl_option;
@@ -223,7 +231,10 @@ type nonrec customer_content_encryption_configuration = {
    Athena. When an Amazon Web Services managed key is used, this value is null. This setting does \
    not apply to Athena SQL workgroups."]
 
-type nonrec authentication_type = DIRECTORY_IDENTITY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec authentication_type =
+  | DIRECTORY_IDENTITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec query_results_s3_access_grants_configuration = {
   authentication_type : authentication_type;
@@ -697,7 +708,9 @@ type nonrec update_notebook_metadata_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec throttle_reason = CONCURRENT_QUERY_LIMIT_EXCEEDED [@ocaml.doc ""]
+type nonrec throttle_reason =
+  | CONCURRENT_QUERY_LIMIT_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The reason for the query throttling, for example, when it exceeds the concurrent query limit."]
 
@@ -709,7 +722,10 @@ type nonrec too_many_requests_exception = {
 
 type nonrec payload = string [@@ocaml.doc ""]
 
-type nonrec notebook_type = IPYNB [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec notebook_type =
+  | IPYNB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec session_id = string [@@ocaml.doc ""]
 
@@ -754,6 +770,7 @@ type nonrec data_catalog_type =
   | HIVE [@ocaml.doc ""]
   | GLUE [@ocaml.doc ""]
   | LAMBDA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_data_catalog_input = {
@@ -885,6 +902,7 @@ type nonrec session_state =
   | IDLE [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec terminate_session_response = {
@@ -996,6 +1014,7 @@ type nonrec calculation_execution_state =
   | QUEUED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_calculation_execution_response = {
@@ -1020,7 +1039,11 @@ type nonrec stop_calculation_execution_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec statement_type = UTILITY [@ocaml.doc ""] | DML [@ocaml.doc ""] | DDL [@ocaml.doc ""]
+type nonrec statement_type =
+  | UTILITY [@ocaml.doc ""]
+  | DML [@ocaml.doc ""]
+  | DDL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_session_response = {
@@ -1300,6 +1323,7 @@ type nonrec column_nullable =
   | UNKNOWN [@ocaml.doc ""]
   | NULLABLE [@ocaml.doc ""]
   | NOT_NULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec column_info = {
@@ -1443,7 +1467,10 @@ type nonrec query_runtime_statistics = {
   "The query execution timeline, statistics on input and output rows and bytes, and the different \
    query stages that form the query execution plan."]
 
-type nonrec query_result_type = DATA_ROWS [@ocaml.doc ""] | DATA_MANIFEST [@ocaml.doc ""]
+type nonrec query_result_type =
+  | DATA_ROWS [@ocaml.doc ""]
+  | DATA_MANIFEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_execution_state =
@@ -1452,6 +1479,7 @@ type nonrec query_execution_state =
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_category = int [@@ocaml.doc ""]
@@ -1980,6 +2008,7 @@ type nonrec executor_type =
   | WORKER [@ocaml.doc ""]
   | GATEWAY [@ocaml.doc ""]
   | COORDINATOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec executor_state =
@@ -1989,6 +2018,7 @@ type nonrec executor_state =
   | REGISTERED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec executors_summary = {
@@ -2125,6 +2155,7 @@ type nonrec data_catalog_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_type =
@@ -2148,6 +2179,7 @@ type nonrec connection_type =
   | POSTGRESQL [@ocaml.doc ""]
   | MYSQL [@ocaml.doc ""]
   | DYNAMODB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_catalog_summary = {
@@ -2221,6 +2253,7 @@ type nonrec capacity_reservation_status =
   | CANCELLING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allocated_dpus_integer = int [@@ocaml.doc ""]
@@ -2229,6 +2262,7 @@ type nonrec capacity_allocation_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_allocation = {

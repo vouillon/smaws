@@ -16,7 +16,7 @@ let account_plan_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PAID" -> PAID
     | `String "FREE" -> FREE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountPlanType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountPlanType")
      : account_plan_type)
     : account_plan_type)
@@ -26,7 +26,7 @@ let account_plan_status_of_yojson (tree : t) path =
     | `String "EXPIRED" -> EXPIRED
     | `String "ACTIVE" -> ACTIVE
     | `String "NOT_STARTED" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountPlanStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountPlanStatus")
      : account_plan_status)
     : account_plan_status)
@@ -35,15 +35,25 @@ let upgrade_account_plan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      account_plan_status =
-       value_for_key account_plan_status_of_yojson "accountPlanStatus" _list path;
-     account_plan_type = value_for_key account_plan_type_of_yojson "accountPlanType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : account_plan_status)
+         account_plan_status_of_yojson "accountPlanStatus" _list path;
+     account_plan_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : account_plan_type)
+         account_plan_type_of_yojson "accountPlanType" _list path;
      account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : upgrade_account_plan_response)
 
 let upgrade_account_plan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ account_plan_type = value_for_key account_plan_type_of_yojson "accountPlanType" _list path }
+  ({
+     account_plan_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : account_plan_type)
+         account_plan_type_of_yojson "accountPlanType" _list path;
+   }
     : upgrade_account_plan_request)
 
 let throttling_exception_of_yojson tree path =
@@ -72,7 +82,7 @@ let generic_double_of_yojson = double_of_yojson
 let currency_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "USD" -> USD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyCode")
      : currency_code)
     : currency_code)
@@ -80,7 +90,10 @@ let currency_code_of_yojson (tree : t) path =
 let monetary_amount_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unit_ = value_for_key currency_code_of_yojson "unit" _list path;
+     unit_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency_code)
+         currency_code_of_yojson "unit" _list path;
      amount = value_for_key_or ~default:0. generic_double_of_yojson "amount" _list path;
    }
     : monetary_amount)
@@ -94,7 +107,7 @@ let match_option_of_yojson (tree : t) path =
     | `String "ENDS_WITH" -> ENDS_WITH
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MatchOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MatchOption")
      : match_option)
     : match_option)
@@ -106,7 +119,7 @@ let activity_reward_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "credit" -> Credit (monetary_amount_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ActivityReward" unknown)
+   | unknown -> Unknown_value unknown
     : activity_reward)
 
 let activity_status_of_yojson (tree : t) path =
@@ -115,7 +128,7 @@ let activity_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "NOT_STARTED" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActivityStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActivityStatus")
      : activity_status)
     : activity_status)
@@ -123,8 +136,14 @@ let activity_status_of_yojson (tree : t) path =
 let activity_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key activity_status_of_yojson "status" _list path;
-     reward = value_for_key activity_reward_of_yojson "reward" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : activity_status)
+         activity_status_of_yojson "status" _list path;
+     reward =
+       value_for_key_or
+         ~default:(Unknown_value "" : activity_reward)
+         activity_reward_of_yojson "reward" _list path;
      title = value_for_key_or ~default:"" generic_string_of_yojson "title" _list path;
      activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
@@ -158,7 +177,7 @@ let language_code_of_yojson (tree : t) path =
     | `String "id-ID" -> ID_ID
     | `String "en-GB" -> EN_GB
     | `String "en-US" -> EN_US
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LanguageCode")
      : language_code)
     : language_code)
@@ -218,7 +237,7 @@ let dimension_of_yojson (tree : t) path =
     | `String "USAGE_TYPE" -> USAGE_TYPE
     | `String "OPERATION" -> OPERATION
     | `String "SERVICE" -> SERVICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Dimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Dimension")
      : dimension)
     : dimension)
@@ -228,7 +247,8 @@ let dimension_values_of_yojson tree path =
   ({
      match_options = value_for_key_or ~default:[] match_options_of_yojson "MatchOptions" _list path;
      values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
-     key = value_for_key dimension_of_yojson "Key" _list path;
+     key =
+       value_for_key_or ~default:(Unknown_value "" : dimension) dimension_of_yojson "Key" _list path;
    }
     : dimension_values)
 
@@ -267,8 +287,13 @@ let get_account_plan_state_response_of_yojson tree path =
          (value_for_key monetary_amount_of_yojson "accountPlanRemainingCredits")
          _list path;
      account_plan_status =
-       value_for_key account_plan_status_of_yojson "accountPlanStatus" _list path;
-     account_plan_type = value_for_key account_plan_type_of_yojson "accountPlanType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : account_plan_status)
+         account_plan_status_of_yojson "accountPlanStatus" _list path;
+     account_plan_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : account_plan_type)
+         account_plan_type_of_yojson "accountPlanType" _list path;
      account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : get_account_plan_state_response)
@@ -300,10 +325,16 @@ let get_account_activity_response_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
             "estimatedTimeToCompleteInMinutes")
          _list path;
-     reward = value_for_key activity_reward_of_yojson "reward" _list path;
+     reward =
+       value_for_key_or
+         ~default:(Unknown_value "" : activity_reward)
+         activity_reward_of_yojson "reward" _list path;
      instructions_url =
        value_for_key_or ~default:"" generic_string_of_yojson "instructionsUrl" _list path;
-     status = value_for_key activity_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : activity_status)
+         activity_status_of_yojson "status" _list path;
      description = value_for_key_or ~default:"" generic_string_of_yojson "description" _list path;
      title = value_for_key_or ~default:"" generic_string_of_yojson "title" _list path;
      activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;

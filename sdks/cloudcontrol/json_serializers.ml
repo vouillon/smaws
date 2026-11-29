@@ -10,6 +10,7 @@ let operation_to_yojson (x : operation) =
   | CREATE -> `String "CREATE"
   | DELETE -> `String "DELETE"
   | UPDATE -> `String "UPDATE"
+  | Unknown_value v -> `String v
 
 let operation_status_to_yojson (x : operation_status) =
   match x with
@@ -19,6 +20,7 @@ let operation_status_to_yojson (x : operation_status) =
   | FAILED -> `String "FAILED"
   | CANCEL_IN_PROGRESS -> `String "CANCEL_IN_PROGRESS"
   | CANCEL_COMPLETE -> `String "CANCEL_COMPLETE"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let properties_to_yojson = string_to_yojson
@@ -42,6 +44,7 @@ let handler_error_code_to_yojson (x : handler_error_code) =
   | SERVICE_TIMEOUT -> `String "ServiceTimeout"
   | NETWORK_FAILURE -> `String "NetworkFailure"
   | INTERNAL_FAILURE -> `String "InternalFailure"
+  | Unknown_value v -> `String v
 
 let progress_event_to_yojson (x : progress_event) =
   assoc_to_yojson

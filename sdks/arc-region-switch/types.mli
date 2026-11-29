@@ -2,6 +2,7 @@ type nonrec workflow_target_action =
   | POST_RECOVERY [@ocaml.doc ""]
   | DEACTIVATE [@ocaml.doc ""]
   | ACTIVATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_name = string [@@ocaml.doc ""]
@@ -26,9 +27,13 @@ type nonrec region_to_run_in =
   | ACTIVE_REGION [@ocaml.doc ""]
   | DEACTIVATING_REGION [@ocaml.doc ""]
   | ACTIVATING_REGION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec lambda_ungraceful_behavior = SKIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lambda_ungraceful_behavior =
+  | SKIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec lambda_ungraceful = {
   behavior : lambda_ungraceful_behavior option;
@@ -77,6 +82,7 @@ type nonrec ec2_ungraceful = {
 type nonrec ec2_asg_capacity_monitoring_approach =
   | AUTOSCALING_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
   | SAMPLED_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_asg_capacity_increase_configuration = {
@@ -108,7 +114,10 @@ type nonrec execution_approval_configuration = {
 
 type nonrec routing_control_arn = string [@@ocaml.doc ""]
 
-type nonrec routing_control_state_change = OFF [@ocaml.doc ""] | ON [@ocaml.doc ""]
+type nonrec routing_control_state_change =
+  | OFF [@ocaml.doc ""]
+  | ON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec arc_routing_control_state = {
@@ -142,9 +151,13 @@ type nonrec arc_routing_control_configuration = {
 type nonrec global_aurora_default_behavior =
   | FAILOVER [@ocaml.doc ""]
   | SWITCHOVER_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec global_aurora_ungraceful_behavior = FAILOVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec global_aurora_ungraceful_behavior =
+  | FAILOVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec global_aurora_ungraceful = {
   ungraceful : global_aurora_ungraceful_behavior option;
@@ -216,6 +229,7 @@ type nonrec ecs_ungraceful = {
 type nonrec ecs_capacity_monitoring_approach =
   | CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
   | SAMPLED_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_capacity_increase_configuration = {
@@ -278,7 +292,9 @@ type nonrec eks_resource_scaling_ungraceful = {
 }
 [@@ocaml.doc "The ungraceful settings for Amazon Web Services EKS resource scaling."]
 
-type nonrec eks_capacity_monitoring_approach = SAMPLED_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
+type nonrec eks_capacity_monitoring_approach =
+  | SAMPLED_MAX_IN_LAST_24_HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec eks_resource_scaling_configuration = {
@@ -334,9 +350,13 @@ type nonrec route53_health_check_configuration = {
 type nonrec document_db_default_behavior =
   | FAILOVER [@ocaml.doc ""]
   | SWITCHOVER_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec document_db_ungraceful_behavior = FAILOVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec document_db_ungraceful_behavior =
+  | FAILOVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec document_db_ungraceful = {
   ungraceful : document_db_ungraceful_behavior option;
@@ -402,7 +422,10 @@ type nonrec rds_create_cross_region_replica_configuration = {
   "Configuration for creating an Amazon RDS cross-Region read replica during post-recovery in a \
    Region switch."]
 
-type nonrec event_source_mapping_action = DISABLE [@ocaml.doc ""] | ENABLE [@ocaml.doc ""]
+type nonrec event_source_mapping_action =
+  | DISABLE [@ocaml.doc ""]
+  | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_source_mapping_arn = string [@@ocaml.doc ""]
@@ -421,7 +444,9 @@ type nonrec event_source_mapping = {
 
 type nonrec region_event_source_mapping_map = (region * event_source_mapping) list [@@ocaml.doc ""]
 
-type nonrec lambda_event_source_mapping_ungraceful_behavior = SKIP [@ocaml.doc ""]
+type nonrec lambda_event_source_mapping_ungraceful_behavior =
+  | SKIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_event_source_mapping_ungraceful = {
@@ -496,10 +521,16 @@ type nonrec aurora_provisioned_scaling_configuration = {
 [@@ocaml.doc
   "Configuration for Amazon Aurora provisioned cluster scaling used in a Region switch plan."]
 
-type nonrec neptune_default_behavior = FAILOVER [@ocaml.doc ""] | SWITCHOVER_ONLY [@ocaml.doc ""]
+type nonrec neptune_default_behavior =
+  | FAILOVER [@ocaml.doc ""]
+  | SWITCHOVER_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec neptune_ungraceful_behavior = FAILOVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec neptune_ungraceful_behavior =
+  | FAILOVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec neptune_ungraceful = {
   ungraceful : neptune_ungraceful_behavior option;
@@ -553,6 +584,7 @@ type nonrec execution_block_type =
   | AURORA [@ocaml.doc ""]
   | EXECUTION_APPROVAL [@ocaml.doc ""]
   | CUSTOM_ACTION_LAMBDA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type execution_block_configuration =
@@ -589,6 +621,8 @@ type execution_block_configuration =
       [@ocaml.doc "An EC2 Auto Scaling group execution block."]
   | CustomActionLambdaConfig of custom_action_lambda_configuration
       [@ocaml.doc "An Amazon Web Services Lambda execution block."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Execution block configurations for a workflow in a Region switch plan. An execution block \
    represents a specific type of action to perform during a Region switch."]
@@ -629,7 +663,10 @@ type nonrec workflow = {
 
 type nonrec workflow_list = workflow list [@@ocaml.doc ""]
 
-type nonrec alarm_type = TRIGGER [@ocaml.doc ""] | APPLICATION_HEALTH [@ocaml.doc ""]
+type nonrec alarm_type =
+  | TRIGGER [@ocaml.doc ""]
+  | APPLICATION_HEALTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec associated_alarm = {
@@ -651,7 +688,11 @@ type nonrec associated_alarm = {
 type nonrec associated_alarm_map = (Smaws_Lib.Smithy_api.Types.string_ * associated_alarm) list
 [@@ocaml.doc ""]
 
-type nonrec alarm_condition = GREEN [@ocaml.doc ""] | RED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec alarm_condition =
+  | GREEN [@ocaml.doc ""]
+  | RED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trigger_condition = {
   condition : alarm_condition;
@@ -699,6 +740,8 @@ type nonrec s3_report_output_configuration = {
 type nonrec report_output_configuration =
   | S3Configuration of s3_report_output_configuration
       [@ocaml.doc "Configuration for delivering reports to an Amazon S3 bucket."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Configuration for report output destinations used in a Region switch plan."]
 
 type nonrec report_output_list = report_output_configuration list [@@ocaml.doc ""]
@@ -715,7 +758,10 @@ type nonrec plan_name = string [@@ocaml.doc ""]
 
 type nonrec region_list = region list [@@ocaml.doc ""]
 
-type nonrec recovery_approach = ACTIVE_PASSIVE [@ocaml.doc ""] | ACTIVE_ACTIVE [@ocaml.doc ""]
+type nonrec recovery_approach =
+  | ACTIVE_PASSIVE [@ocaml.doc ""]
+  | ACTIVE_ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec plan = {
@@ -782,6 +828,7 @@ type nonrec execution_comment = string [@@ocaml.doc ""]
 type nonrec update_plan_execution_step_action =
   | SKIP [@ocaml.doc ""]
   | SWITCH_TO_UNGRACEFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_plan_execution_step_request = {
@@ -816,6 +863,7 @@ type nonrec update_plan_execution_action =
   | PAUSE [@ocaml.doc ""]
   | SWITCH_TO_UNGRACEFUL [@ocaml.doc ""]
   | SWITCH_TO_GRACEFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_plan_execution_request = {
@@ -878,9 +926,13 @@ type nonrec step_status =
   | FAILED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec execution_mode = UNGRACEFUL [@ocaml.doc ""] | GRACEFUL [@ocaml.doc ""]
+type nonrec execution_mode =
+  | UNGRACEFUL [@ocaml.doc ""]
+  | GRACEFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_state = {
@@ -916,6 +968,7 @@ type nonrec execution_action =
   | POST_RECOVERY [@ocaml.doc ""]
   | DEACTIVATE [@ocaml.doc ""]
   | ACTIVATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recovery_execution_id = string [@@ocaml.doc ""]
@@ -962,6 +1015,7 @@ type nonrec route53_health_check_status =
   | UNKNOWN [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route53_health_check_id = string [@@ocaml.doc ""]
@@ -982,7 +1036,10 @@ type nonrec route53_health_check_list = route53_health_check list [@@ocaml.doc "
 
 type nonrec resources = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
 
-type nonrec resource_warning_status = RESOLVED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec resource_warning_status =
+  | RESOLVED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec minimal_workflow = {
@@ -1011,6 +1068,7 @@ type nonrec failed_report_error_code =
   | CONFIGURATION_ERROR [@ocaml.doc ""]
   | INVALID_RESOURCE [@ocaml.doc ""]
   | INSUFFICIENT_PERMISSIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failed_report_output = {
@@ -1026,6 +1084,8 @@ type nonrec report_output =
       [@ocaml.doc "The details about a failed report generation."]
   | S3ReportOutput of s3_report_output
       [@ocaml.doc "Information about a report delivered to Amazon S3."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The output location or cause of a failure in report generation."]
 
 type nonrec region_switch_plan = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -1196,6 +1256,7 @@ type nonrec execution_state =
   | PAUSED_BY_OPERATOR [@ocaml.doc ""]
   | PAUSED_BY_FAILED_STEP [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec duration = string [@@ocaml.doc ""]
@@ -1301,6 +1362,7 @@ type nonrec execution_event_type =
   | EXECUTION_STARTED [@ocaml.doc ""]
   | EXECUTION_PENDING [@ocaml.doc ""]
   | UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_event = {
@@ -1457,6 +1519,7 @@ type nonrec evaluation_status =
   | PENDING_EVALUATION [@ocaml.doc ""]
   | ACTION_REQUIRED [@ocaml.doc ""]
   | PASSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_plan_evaluation_status_response = {
@@ -1550,7 +1613,11 @@ type nonrec cancel_plan_execution_request = {
 
 type nonrec approve_plan_execution_step_response = unit [@@ocaml.doc ""]
 
-type nonrec approval = DECLINE [@ocaml.doc ""] | APPROVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec approval =
+  | DECLINE [@ocaml.doc ""]
+  | APPROVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec approve_plan_execution_step_request = {
   comment : execution_comment option;

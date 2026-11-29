@@ -2,7 +2,10 @@ open Smaws_Lib.Json.SerializeHelpers
 open Types
 
 let character_set_type_to_yojson (x : character_set_type) =
-  match x with NATIONAL -> `String "NATIONAL" | DATABASE -> `String "DATABASE"
+  match x with
+  | NATIONAL -> `String "NATIONAL"
+  | DATABASE -> `String "DATABASE"
+  | Unknown_value v -> `String v
 
 let managed_resource_status_to_yojson (x : managed_resource_status) =
   match x with
@@ -10,6 +13,7 @@ let managed_resource_status_to_yojson (x : managed_resource_status) =
   | DISABLED -> `String "DISABLED"
   | ENABLING -> `String "ENABLING"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let zero_etl_access_to_yojson (x : zero_etl_access) =
   assoc_to_yojson
@@ -22,10 +26,13 @@ let weeks_of_month_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson tree
 
 let wallet_type_to_yojson (x : wallet_type) =
-  match x with INSTANCE -> `String "INSTANCE" | REGIONAL -> `String "REGIONAL"
+  match x with
+  | INSTANCE -> `String "INSTANCE"
+  | REGIONAL -> `String "REGIONAL"
+  | Unknown_value v -> `String v
 
 let vpc_endpoint_type_to_yojson (x : vpc_endpoint_type) =
-  match x with SERVICENETWORK -> `String "SERVICENETWORK"
+  match x with SERVICENETWORK -> `String "SERVICENETWORK" | Unknown_value v -> `String v
 
 let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
@@ -33,6 +40,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -61,6 +69,7 @@ let resource_status_to_yojson (x : resource_status) =
   | PROVISIONING -> `String "PROVISIONING"
   | FAILED -> `String "FAILED"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let update_odb_peering_connection_output_to_yojson (x : update_odb_peering_connection_output) =
   assoc_to_yojson
@@ -147,7 +156,10 @@ let string_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
 let access_to_yojson (x : access) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let policy_document_to_yojson = string_to_yojson
 
@@ -195,6 +207,7 @@ let day_of_week_name_to_yojson (x : day_of_week_name) =
   | WEDNESDAY -> `String "WEDNESDAY"
   | TUESDAY -> `String "TUESDAY"
   | MONDAY -> `String "MONDAY"
+  | Unknown_value v -> `String v
 
 let day_of_week_to_yojson (x : day_of_week) =
   assoc_to_yojson [ ("name", option_to_yojson day_of_week_name_to_yojson x.name) ]
@@ -218,6 +231,7 @@ let month_name_to_yojson (x : month_name) =
   | MARCH -> `String "MARCH"
   | FEBRUARY -> `String "FEBRUARY"
   | JANUARY -> `String "JANUARY"
+  | Unknown_value v -> `String v
 
 let month_to_yojson (x : month) =
   assoc_to_yojson [ ("name", option_to_yojson month_name_to_yojson x.name) ]
@@ -225,12 +239,16 @@ let month_to_yojson (x : month) =
 let months_to_yojson tree = list_to_yojson month_to_yojson tree
 
 let patching_mode_type_to_yojson (x : patching_mode_type) =
-  match x with NONROLLING -> `String "NONROLLING" | ROLLING -> `String "ROLLING"
+  match x with
+  | NONROLLING -> `String "NONROLLING"
+  | ROLLING -> `String "ROLLING"
+  | Unknown_value v -> `String v
 
 let preference_type_to_yojson (x : preference_type) =
   match x with
   | CUSTOM_PREFERENCE -> `String "CUSTOM_PREFERENCE"
   | NO_PREFERENCE -> `String "NO_PREFERENCE"
+  | Unknown_value v -> `String v
 
 let maintenance_window_to_yojson (x : maintenance_window) =
   assoc_to_yojson
@@ -286,6 +304,7 @@ let autonomous_database_resource_status_to_yojson (x : autonomous_database_resou
   | PROVISIONING -> `String "PROVISIONING"
   | FAILED -> `String "FAILED"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let update_autonomous_database_output_to_yojson (x : update_autonomous_database_output) =
   assoc_to_yojson
@@ -307,6 +326,7 @@ let db_workload_to_yojson (x : db_workload) =
   | APEX -> `String "APEX"
   | AJD -> `String "AJD"
   | OLTP -> `String "OLTP"
+  | Unknown_value v -> `String v
 
 let database_tool_to_yojson (x : database_tool) =
   assoc_to_yojson
@@ -327,14 +347,19 @@ let database_edition_to_yojson (x : database_edition) =
   match x with
   | ENTERPRISE_EDITION -> `String "ENTERPRISE_EDITION"
   | STANDARD_EDITION -> `String "STANDARD_EDITION"
+  | Unknown_value v -> `String v
 
 let license_model_to_yojson (x : license_model) =
   match x with
   | LICENSE_INCLUDED -> `String "LICENSE_INCLUDED"
   | BRING_YOUR_OWN_LICENSE -> `String "BRING_YOUR_OWN_LICENSE"
+  | Unknown_value v -> `String v
 
 let autonomous_maintenance_schedule_type_to_yojson (x : autonomous_maintenance_schedule_type) =
-  match x with REGULAR -> `String "REGULAR" | EARLY -> `String "EARLY"
+  match x with
+  | REGULAR -> `String "REGULAR"
+  | EARLY -> `String "EARLY"
+  | Unknown_value v -> `String v
 
 let customer_contact_to_yojson (x : customer_contact) =
   assoc_to_yojson [ ("email", option_to_yojson sensitive_string_to_yojson x.email) ]
@@ -362,6 +387,7 @@ let repeat_cadence_to_yojson (x : repeat_cadence) =
   | MONTHLY -> `String "MONTHLY"
   | WEEKLY -> `String "WEEKLY"
   | ONE_TIME -> `String "ONE_TIME"
+  | Unknown_value v -> `String v
 
 let long_term_backup_schedule_to_yojson (x : long_term_backup_schedule) =
   assoc_to_yojson
@@ -378,13 +404,22 @@ let long_term_backup_schedule_to_yojson (x : long_term_backup_schedule) =
     ]
 
 let open_mode_to_yojson (x : open_mode) =
-  match x with READ_WRITE -> `String "READ_WRITE" | READ_ONLY -> `String "READ_ONLY"
+  match x with
+  | READ_WRITE -> `String "READ_WRITE"
+  | READ_ONLY -> `String "READ_ONLY"
+  | Unknown_value v -> `String v
 
 let permission_level_to_yojson (x : permission_level) =
-  match x with UNRESTRICTED -> `String "UNRESTRICTED" | RESTRICTED -> `String "RESTRICTED"
+  match x with
+  | UNRESTRICTED -> `String "UNRESTRICTED"
+  | RESTRICTED -> `String "RESTRICTED"
+  | Unknown_value v -> `String v
 
 let refreshable_mode_to_yojson (x : refreshable_mode) =
-  match x with MANUAL -> `String "MANUAL" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | MANUAL -> `String "MANUAL"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let resource_pool_summary_to_yojson (x : resource_pool_summary) =
   assoc_to_yojson
@@ -412,9 +447,13 @@ let standby_allowlisted_ips_source_to_yojson (x : standby_allowlisted_ips_source
   | NOT_APPLICABLE -> `String "NOT_APPLICABLE"
   | SEPARATE -> `String "SEPARATE"
   | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let encryption_key_provider_input_to_yojson (x : encryption_key_provider_input) =
-  match x with AWS_KMS -> `String "AWS_KMS" | ORACLE_MANAGED -> `String "ORACLE_MANAGED"
+  match x with
+  | AWS_KMS -> `String "AWS_KMS"
+  | ORACLE_MANAGED -> `String "ORACLE_MANAGED"
+  | Unknown_value v -> `String v
 
 let role_arn_to_yojson = string_to_yojson
 
@@ -423,6 +462,7 @@ let external_id_type_to_yojson (x : external_id_type) =
   | TENANT_OCID -> `String "tenant_ocid"
   | COMPARTMENT_OCID -> `String "compartment_ocid"
   | DATABASE_OCID -> `String "database_ocid"
+  | Unknown_value v -> `String v
 
 let kms_key_id_or_arn_to_yojson = string_to_yojson
 
@@ -439,6 +479,9 @@ let encryption_key_configuration_input_to_yojson (x : encryption_key_configurati
   | AwsEncryptionKey arg ->
       assoc_to_yojson
         [ ("awsEncryptionKey", Some (aws_encryption_key_configuration_input_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "encryption_key_configuration_input: Unknown_value has no value to serialise"
 
 let update_autonomous_database_input_to_yojson (x : update_autonomous_database_input) =
   assoc_to_yojson
@@ -635,7 +678,7 @@ let switchover_autonomous_database_input_to_yojson (x : switchover_autonomous_da
     ]
 
 let supported_aws_integration_to_yojson (x : supported_aws_integration) =
-  match x with KmsTde -> `String "KmsTde"
+  match x with KmsTde -> `String "KmsTde" | Unknown_value v -> `String v
 
 let subscription_error_to_yojson (x : subscription_error) =
   assoc_to_yojson
@@ -669,6 +712,7 @@ let db_node_resource_status_to_yojson (x : db_node_resource_status) =
   | PROVISIONING -> `String "PROVISIONING"
   | FAILED -> `String "FAILED"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let stop_db_node_output_to_yojson (x : stop_db_node_output) =
   assoc_to_yojson
@@ -743,12 +787,14 @@ let source_type_to_yojson (x : source_type) =
   | BACKUP_FROM_ID -> `String "BACKUP_FROM_ID"
   | DATABASE -> `String "DATABASE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let clone_type_to_yojson (x : clone_type) =
   match x with
   | PARTIAL -> `String "PARTIAL"
   | METADATA -> `String "METADATA"
   | FULL -> `String "FULL"
+  | Unknown_value v -> `String v
 
 let database_clone_configuration_to_yojson (x : database_clone_configuration) =
   assoc_to_yojson
@@ -792,7 +838,10 @@ let cross_region_data_guard_configuration_to_yojson (x : cross_region_data_guard
     [ ("sourceAutonomousDatabaseArn", Some (arn_to_yojson x.source_autonomous_database_arn)) ]
 
 let disaster_recovery_type_to_yojson (x : disaster_recovery_type) =
-  match x with BACKUP_BASED -> `String "BACKUP_BASED" | ADG -> `String "ADG"
+  match x with
+  | BACKUP_BASED -> `String "BACKUP_BASED"
+  | ADG -> `String "ADG"
+  | Unknown_value v -> `String v
 
 let cross_region_disaster_recovery_configuration_to_yojson
     (x : cross_region_disaster_recovery_configuration) =
@@ -847,6 +896,8 @@ let source_configuration_to_yojson (x : source_configuration) =
         [ ("restoreFromBackup", Some (restore_from_backup_configuration_to_yojson arg)) ]
   | DatabaseClone arg ->
       assoc_to_yojson [ ("databaseClone", Some (database_clone_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "source_configuration: Unknown_value has no value to serialise"
 
 let shrink_autonomous_database_output_to_yojson (x : shrink_autonomous_database_output) =
   assoc_to_yojson
@@ -870,6 +921,7 @@ let shape_type_to_yojson (x : shape_type) =
   | INTEL_FLEX_X9 -> `String "INTEL_FLEX_X9"
   | INTEL -> `String "INTEL"
   | AMD -> `String "AMD"
+  | Unknown_value v -> `String v
 
 let service_network_endpoint_to_yojson (x : service_network_endpoint) =
   assoc_to_yojson
@@ -918,7 +970,10 @@ let response_tag_map_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_
 let resource_id_list_to_yojson tree = list_to_yojson resource_id_to_yojson tree
 
 let refreshable_status_to_yojson (x : refreshable_status) =
-  match x with NOT_REFRESHING -> `String "NOT_REFRESHING" | REFRESHING -> `String "REFRESHING"
+  match x with
+  | NOT_REFRESHING -> `String "NOT_REFRESHING"
+  | REFRESHING -> `String "REFRESHING"
+  | Unknown_value v -> `String v
 
 let reboot_db_node_output_to_yojson (x : reboot_db_node_output) =
   assoc_to_yojson
@@ -970,6 +1025,7 @@ let operations_insights_status_to_yojson (x : operations_insights_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let okv_encryption_key_configuration_to_yojson (x : okv_encryption_key_configuration) =
   assoc_to_yojson
@@ -1277,7 +1333,7 @@ let list_gi_versions_input_to_yojson (x : list_gi_versions_input) =
     ]
 
 let compute_model_to_yojson (x : compute_model) =
-  match x with OCPU -> `String "OCPU" | ECPU -> `String "ECPU"
+  match x with OCPU -> `String "OCPU" | ECPU -> `String "ECPU" | Unknown_value v -> `String v
 
 let db_system_shape_summary_to_yojson (x : db_system_shape_summary) =
   assoc_to_yojson
@@ -1463,6 +1519,7 @@ let oci_onboarding_status_to_yojson (x : oci_onboarding_status) =
   | PENDING_CUSTOMER_ACTION -> `String "PENDING_CUSTOMER_ACTION"
   | PENDING_LINK_GENERATION -> `String "PENDING_LINK_GENERATION"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let oci_identity_domain_to_yojson (x : oci_identity_domain) =
   assoc_to_yojson
@@ -1485,7 +1542,7 @@ let oci_identity_domain_to_yojson (x : oci_identity_domain) =
     ]
 
 let oci_aws_integration_to_yojson (x : oci_aws_integration) =
-  match x with KmsTde -> `String "KmsTde"
+  match x with KmsTde -> `String "KmsTde" | Unknown_value v -> `String v
 
 let oci_iam_role_to_yojson (x : oci_iam_role) =
   assoc_to_yojson
@@ -1566,9 +1623,13 @@ let objective_to_yojson (x : objective) =
   | BASIC -> `String "BASIC"
   | BALANCED -> `String "BALANCED"
   | AUTO -> `String "AUTO"
+  | Unknown_value v -> `String v
 
 let net_services_architecture_to_yojson (x : net_services_architecture) =
-  match x with SHARED -> `String "SHARED" | DEDICATED -> `String "DEDICATED"
+  match x with
+  | SHARED -> `String "SHARED"
+  | DEDICATED -> `String "DEDICATED"
+  | Unknown_value v -> `String v
 
 let list_odb_peering_connections_output_to_yojson (x : list_odb_peering_connections_output) =
   assoc_to_yojson
@@ -1612,6 +1673,7 @@ let db_server_patching_status_to_yojson (x : db_server_patching_status) =
   | MAINTENANCE_IN_PROGRESS -> `String "MAINTENANCE_IN_PROGRESS"
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let db_server_patching_details_to_yojson (x : db_server_patching_details) =
   assoc_to_yojson
@@ -1695,7 +1757,9 @@ let list_db_servers_input_to_yojson (x : list_db_servers_input) =
     ]
 
 let db_node_maintenance_type_to_yojson (x : db_node_maintenance_type) =
-  match x with VMDB_REBOOT_MIGRATION -> `String "VMDB_REBOOT_MIGRATION"
+  match x with
+  | VMDB_REBOOT_MIGRATION -> `String "VMDB_REBOOT_MIGRATION"
+  | Unknown_value v -> `String v
 
 let db_node_summary_to_yojson (x : db_node_summary) =
   assoc_to_yojson
@@ -1792,7 +1856,7 @@ let data_collection_options_to_yojson (x : data_collection_options) =
     ]
 
 let disk_redundancy_to_yojson (x : disk_redundancy) =
-  match x with NORMAL -> `String "NORMAL" | HIGH -> `String "HIGH"
+  match x with NORMAL -> `String "NORMAL" | HIGH -> `String "HIGH" | Unknown_value v -> `String v
 
 let db_iorm_config_to_yojson (x : db_iorm_config) =
   assoc_to_yojson
@@ -1813,6 +1877,7 @@ let iorm_lifecycle_state_to_yojson (x : iorm_lifecycle_state) =
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
+  | Unknown_value v -> `String v
 
 let exadata_iorm_config_to_yojson (x : exadata_iorm_config) =
   assoc_to_yojson
@@ -1834,6 +1899,7 @@ let iam_role_status_to_yojson (x : iam_role_status) =
   | FAILED -> `String "FAILED"
   | DISASSOCIATING -> `String "DISASSOCIATING"
   | ASSOCIATING -> `String "ASSOCIATING"
+  | Unknown_value v -> `String v
 
 let iam_role_to_yojson (x : iam_role) =
   assoc_to_yojson
@@ -2281,7 +2347,10 @@ let list_autonomous_virtual_machines_input_to_yojson (x : list_autonomous_virtua
     ]
 
 let database_type_to_yojson (x : database_type) =
-  match x with CLONE -> `String "CLONE" | REGULAR -> `String "REGULAR"
+  match x with
+  | CLONE -> `String "CLONE"
+  | REGULAR -> `String "REGULAR"
+  | Unknown_value v -> `String v
 
 let database_connection_string_map_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
@@ -2371,6 +2440,7 @@ let data_safe_status_to_yojson (x : data_safe_status) =
   | DEREGISTERING -> `String "DEREGISTERING"
   | REGISTERED -> `String "REGISTERED"
   | REGISTERING -> `String "REGISTERING"
+  | Unknown_value v -> `String v
 
 let database_management_status_to_yojson (x : database_management_status) =
   match x with
@@ -2380,6 +2450,7 @@ let database_management_status_to_yojson (x : database_management_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let autonomous_database_connection_urls_to_yojson (x : autonomous_database_connection_urls) =
   assoc_to_yojson
@@ -2417,6 +2488,7 @@ let data_guard_role_to_yojson (x : data_guard_role) =
   | DISABLED_STANDBY -> `String "DISABLED_STANDBY"
   | STANDBY -> `String "STANDBY"
   | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let disaster_recovery_configuration_to_yojson (x : disaster_recovery_configuration) =
   assoc_to_yojson
@@ -2440,6 +2512,7 @@ let encryption_key_provider_to_yojson (x : encryption_key_provider) =
   | OKV -> `String "OKV"
   | AWS_KMS -> `String "AWS_KMS"
   | ORACLE_MANAGED -> `String "ORACLE_MANAGED"
+  | Unknown_value v -> `String v
 
 let aws_encryption_key_configuration_to_yojson (x : aws_encryption_key_configuration) =
   assoc_to_yojson
@@ -2460,6 +2533,8 @@ let encryption_key_configuration_to_yojson (x : encryption_key_configuration) =
   | AwsEncryptionKey arg ->
       assoc_to_yojson
         [ ("awsEncryptionKey", Some (aws_encryption_key_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "encryption_key_configuration: Unknown_value has no value to serialise"
 
 let encryption_summary_to_yojson (x : encryption_summary) =
   assoc_to_yojson
@@ -2785,6 +2860,7 @@ let autonomous_database_backup_status_to_yojson (x : autonomous_database_backup_
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let autonomous_database_backup_type_to_yojson (x : autonomous_database_backup_type) =
   match x with
@@ -2794,6 +2870,7 @@ let autonomous_database_backup_type_to_yojson (x : autonomous_database_backup_ty
   | LONGTERM -> `String "LONGTERM"
   | FULL -> `String "FULL"
   | INCREMENTAL -> `String "INCREMENTAL"
+  | Unknown_value v -> `String v
 
 let autonomous_database_backup_summary_to_yojson (x : autonomous_database_backup_summary) =
   assoc_to_yojson
@@ -3405,7 +3482,10 @@ let get_cloud_autonomous_vm_cluster_input_to_yojson (x : get_cloud_autonomous_vm
     ]
 
 let autonomous_database_wallet_status_to_yojson (x : autonomous_database_wallet_status) =
-  match x with UPDATING -> `String "UPDATING" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | UPDATING -> `String "UPDATING"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let autonomous_database_wallet_details_to_yojson (x : autonomous_database_wallet_details) =
   assoc_to_yojson

@@ -4,7 +4,10 @@ open Types
 let wait_time_in_seconds_to_yojson = long_to_yojson
 
 let minimum_healthy_hosts_per_zone_type_to_yojson (x : minimum_healthy_hosts_per_zone_type) =
-  match x with FLEET_PERCENT -> `String "FLEET_PERCENT" | HOST_COUNT -> `String "HOST_COUNT"
+  match x with
+  | FLEET_PERCENT -> `String "FLEET_PERCENT"
+  | HOST_COUNT -> `String "HOST_COUNT"
+  | Unknown_value v -> `String v
 
 let minimum_healthy_hosts_per_zone_value_to_yojson = int_to_yojson
 
@@ -61,6 +64,7 @@ let ec2_tag_filter_type_to_yojson (x : ec2_tag_filter_type) =
   | KEY_AND_VALUE -> `String "KEY_AND_VALUE"
   | VALUE_ONLY -> `String "VALUE_ONLY"
   | KEY_ONLY -> `String "KEY_ONLY"
+  | Unknown_value v -> `String v
 
 let ec2_tag_filter_to_yojson (x : ec2_tag_filter) =
   assoc_to_yojson
@@ -77,6 +81,7 @@ let tag_filter_type_to_yojson (x : tag_filter_type) =
   | KEY_AND_VALUE -> `String "KEY_AND_VALUE"
   | VALUE_ONLY -> `String "VALUE_ONLY"
   | KEY_ONLY -> `String "KEY_ONLY"
+  | Unknown_value v -> `String v
 
 let tag_filter_to_yojson (x : tag_filter) =
   assoc_to_yojson
@@ -107,6 +112,7 @@ let trigger_event_type_to_yojson (x : trigger_event_type) =
   | DEPLOYMENT_FAILURE -> `String "DeploymentFailure"
   | DEPLOYMENT_SUCCESS -> `String "DeploymentSuccess"
   | DEPLOYMENT_START -> `String "DeploymentStart"
+  | Unknown_value v -> `String v
 
 let trigger_event_type_list_to_yojson tree = list_to_yojson trigger_event_type_to_yojson tree
 
@@ -140,6 +146,7 @@ let auto_rollback_event_to_yojson (x : auto_rollback_event) =
   | DEPLOYMENT_STOP_ON_REQUEST -> `String "DEPLOYMENT_STOP_ON_REQUEST"
   | DEPLOYMENT_STOP_ON_ALARM -> `String "DEPLOYMENT_STOP_ON_ALARM"
   | DEPLOYMENT_FAILURE -> `String "DEPLOYMENT_FAILURE"
+  | Unknown_value v -> `String v
 
 let auto_rollback_events_list_to_yojson tree = list_to_yojson auto_rollback_event_to_yojson tree
 
@@ -151,15 +158,22 @@ let auto_rollback_configuration_to_yojson (x : auto_rollback_configuration) =
     ]
 
 let outdated_instances_strategy_to_yojson (x : outdated_instances_strategy) =
-  match x with Ignore -> `String "IGNORE" | Update -> `String "UPDATE"
+  match x with
+  | Ignore -> `String "IGNORE"
+  | Update -> `String "UPDATE"
+  | Unknown_value v -> `String v
 
 let deployment_type_to_yojson (x : deployment_type) =
-  match x with BLUE_GREEN -> `String "BLUE_GREEN" | IN_PLACE -> `String "IN_PLACE"
+  match x with
+  | BLUE_GREEN -> `String "BLUE_GREEN"
+  | IN_PLACE -> `String "IN_PLACE"
+  | Unknown_value v -> `String v
 
 let deployment_option_to_yojson (x : deployment_option) =
   match x with
   | WITHOUT_TRAFFIC_CONTROL -> `String "WITHOUT_TRAFFIC_CONTROL"
   | WITH_TRAFFIC_CONTROL -> `String "WITH_TRAFFIC_CONTROL"
+  | Unknown_value v -> `String v
 
 let deployment_style_to_yojson (x : deployment_style) =
   assoc_to_yojson
@@ -169,7 +183,10 @@ let deployment_style_to_yojson (x : deployment_style) =
     ]
 
 let instance_action_to_yojson (x : instance_action) =
-  match x with KEEP_ALIVE -> `String "KEEP_ALIVE" | TERMINATE -> `String "TERMINATE"
+  match x with
+  | KEEP_ALIVE -> `String "KEEP_ALIVE"
+  | TERMINATE -> `String "TERMINATE"
+  | Unknown_value v -> `String v
 
 let duration_to_yojson = int_to_yojson
 
@@ -185,6 +202,7 @@ let deployment_ready_action_to_yojson (x : deployment_ready_action) =
   match x with
   | STOP_DEPLOYMENT -> `String "STOP_DEPLOYMENT"
   | CONTINUE_DEPLOYMENT -> `String "CONTINUE_DEPLOYMENT"
+  | Unknown_value v -> `String v
 
 let deployment_ready_option_to_yojson (x : deployment_ready_option) =
   assoc_to_yojson
@@ -197,6 +215,7 @@ let green_fleet_provisioning_action_to_yojson (x : green_fleet_provisioning_acti
   match x with
   | COPY_AUTO_SCALING_GROUP -> `String "COPY_AUTO_SCALING_GROUP"
   | DISCOVER_EXISTING -> `String "DISCOVER_EXISTING"
+  | Unknown_value v -> `String v
 
 let green_fleet_provisioning_option_to_yojson (x : green_fleet_provisioning_option) =
   assoc_to_yojson
@@ -471,6 +490,7 @@ let traffic_routing_type_to_yojson (x : traffic_routing_type) =
   | AllAtOnce -> `String "AllAtOnce"
   | TimeBasedLinear -> `String "TimeBasedLinear"
   | TimeBasedCanary -> `String "TimeBasedCanary"
+  | Unknown_value v -> `String v
 
 let percentage_to_yojson = int_to_yojson
 
@@ -516,9 +536,10 @@ let target_status_to_yojson (x : target_status) =
   | SUCCEEDED -> `String "Succeeded"
   | IN_PROGRESS -> `String "InProgress"
   | PENDING -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let target_label_to_yojson (x : target_label) =
-  match x with GREEN -> `String "Green" | BLUE -> `String "Blue"
+  match x with GREEN -> `String "Green" | BLUE -> `String "Blue" | Unknown_value v -> `String v
 
 let target_instances_to_yojson (x : target_instances) =
   assoc_to_yojson
@@ -538,6 +559,7 @@ let target_filter_name_to_yojson (x : target_filter_name) =
   match x with
   | SERVER_INSTANCE_LABEL -> `String "ServerInstanceLabel"
   | TARGET_STATUS -> `String "TargetStatus"
+  | Unknown_value v -> `String v
 
 let target_filters_to_yojson tree =
   map_to_yojson target_filter_name_to_yojson filter_value_list_to_yojson tree
@@ -565,7 +587,10 @@ let tag_limit_exceeded_exception_to_yojson (x : tag_limit_exceeded_exception) =
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let stop_status_to_yojson (x : stop_status) =
-  match x with SUCCEEDED -> `String "Succeeded" | PENDING -> `String "Pending"
+  match x with
+  | SUCCEEDED -> `String "Succeeded"
+  | PENDING -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let stop_deployment_output_to_yojson (x : stop_deployment_output) =
   assoc_to_yojson
@@ -596,7 +621,10 @@ let deployment_already_completed_exception_to_yojson (x : deployment_already_com
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with Descending -> `String "descending" | Ascending -> `String "ascending"
+  match x with
+  | Descending -> `String "descending"
+  | Ascending -> `String "ascending"
+  | Unknown_value v -> `String v
 
 let skip_wait_time_for_instance_termination_input_to_yojson
     (x : skip_wait_time_for_instance_termination_input) =
@@ -616,6 +644,7 @@ let bundle_type_to_yojson (x : bundle_type) =
   | Zip -> `String "zip"
   | TarGZip -> `String "tgz"
   | Tar -> `String "tar"
+  | Unknown_value v -> `String v
 
 let e_tag_to_yojson = string_to_yojson
 
@@ -652,6 +681,7 @@ let revision_location_type_to_yojson (x : revision_location_type) =
   | String -> `String "String"
   | GitHub -> `String "GitHub"
   | S3 -> `String "S3"
+  | Unknown_value v -> `String v
 
 let repository_to_yojson = string_to_yojson
 let commit_id_to_yojson = string_to_yojson
@@ -756,7 +786,10 @@ let related_deployments_to_yojson (x : related_deployments) =
     ]
 
 let registration_status_to_yojson (x : registration_status) =
-  match x with Deregistered -> `String "Deregistered" | Registered -> `String "Registered"
+  match x with
+  | Deregistered -> `String "Deregistered"
+  | Registered -> `String "Registered"
+  | Unknown_value v -> `String v
 
 let iam_session_arn_to_yojson = string_to_yojson
 let iam_user_arn_to_yojson = string_to_yojson
@@ -829,6 +862,7 @@ let lifecycle_event_status_to_yojson (x : lifecycle_event_status) =
   | SUCCEEDED -> `String "Succeeded"
   | IN_PROGRESS -> `String "InProgress"
   | PENDING -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let put_lifecycle_event_hook_execution_status_input_to_yojson
     (x : put_lifecycle_event_hook_execution_status_input) =
@@ -860,7 +894,10 @@ let next_token_to_yojson = string_to_yojson
 let minimum_healthy_hosts_value_to_yojson = int_to_yojson
 
 let minimum_healthy_hosts_type_to_yojson (x : minimum_healthy_hosts_type) =
-  match x with FLEET_PERCENT -> `String "FLEET_PERCENT" | HOST_COUNT -> `String "HOST_COUNT"
+  match x with
+  | FLEET_PERCENT -> `String "FLEET_PERCENT"
+  | HOST_COUNT -> `String "HOST_COUNT"
+  | Unknown_value v -> `String v
 
 let minimum_healthy_hosts_to_yojson (x : minimum_healthy_hosts) =
   assoc_to_yojson
@@ -890,6 +927,7 @@ let list_state_filter_action_to_yojson (x : list_state_filter_action) =
   | Ignore -> `String "ignore"
   | Exclude -> `String "exclude"
   | Include -> `String "include"
+  | Unknown_value v -> `String v
 
 let list_on_premises_instances_output_to_yojson (x : list_on_premises_instances_output) =
   assoc_to_yojson
@@ -950,6 +988,7 @@ let deployment_status_to_yojson (x : deployment_status) =
   | IN_PROGRESS -> `String "InProgress"
   | QUEUED -> `String "Queued"
   | CREATED -> `String "Created"
+  | Unknown_value v -> `String v
 
 let deployment_status_list_to_yojson tree = list_to_yojson deployment_status_to_yojson tree
 
@@ -1022,11 +1061,12 @@ let instance_status_to_yojson (x : instance_status) =
   | SUCCEEDED -> `String "Succeeded"
   | IN_PROGRESS -> `String "InProgress"
   | PENDING -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let instance_status_list_to_yojson tree = list_to_yojson instance_status_to_yojson tree
 
 let instance_type_to_yojson (x : instance_type) =
-  match x with GREEN -> `String "Green" | BLUE -> `String "Blue"
+  match x with GREEN -> `String "Green" | BLUE -> `String "Blue" | Unknown_value v -> `String v
 
 let instance_type_list_to_yojson tree = list_to_yojson instance_type_to_yojson tree
 
@@ -1095,6 +1135,7 @@ let application_revision_sort_by_to_yojson (x : application_revision_sort_by) =
   | LastUsedTime -> `String "lastUsedTime"
   | FirstUsedTime -> `String "firstUsedTime"
   | RegisterTime -> `String "registerTime"
+  | Unknown_value v -> `String v
 
 let list_application_revisions_input_to_yojson (x : list_application_revisions_input) =
   assoc_to_yojson
@@ -1138,6 +1179,7 @@ let lifecycle_error_code_to_yojson (x : lifecycle_error_code) =
   | SCRIPT_NOT_EXECUTABLE -> `String "ScriptNotExecutable"
   | SCRIPT_MISSING -> `String "ScriptMissing"
   | SUCCESS -> `String "Success"
+  | Unknown_value v -> `String v
 
 let diagnostics_to_yojson (x : diagnostics) =
   assoc_to_yojson
@@ -1301,6 +1343,7 @@ let deployment_target_type_to_yojson (x : deployment_target_type) =
   | ECS_TARGET -> `String "ECSTarget"
   | LAMBDA_TARGET -> `String "LambdaTarget"
   | INSTANCE_TARGET -> `String "InstanceTarget"
+  | Unknown_value v -> `String v
 
 let ecs_task_set_identifier_to_yojson = string_to_yojson
 let ecs_task_set_count_to_yojson = long_to_yojson
@@ -1415,6 +1458,7 @@ let error_code_to_yojson (x : error_code) =
   | APPLICATION_MISSING -> `String "APPLICATION_MISSING"
   | ALARM_ACTIVE -> `String "ALARM_ACTIVE"
   | AGENT_ISSUE -> `String "AGENT_ISSUE"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -1446,6 +1490,7 @@ let deployment_creator_to_yojson (x : deployment_creator) =
   | CodeDeployRollback -> `String "codeDeployRollback"
   | Autoscaling -> `String "autoscaling"
   | User -> `String "user"
+  | Unknown_value v -> `String v
 
 let additional_deployment_status_info_to_yojson = string_to_yojson
 
@@ -1454,11 +1499,16 @@ let file_exists_behavior_to_yojson (x : file_exists_behavior) =
   | RETAIN -> `String "RETAIN"
   | OVERWRITE -> `String "OVERWRITE"
   | DISALLOW -> `String "DISALLOW"
+  | Unknown_value v -> `String v
 
 let deployment_status_message_list_to_yojson tree = list_to_yojson error_message_to_yojson tree
 
 let compute_platform_to_yojson (x : compute_platform) =
-  match x with ECS -> `String "ECS" | LAMBDA -> `String "Lambda" | SERVER -> `String "Server"
+  match x with
+  | ECS -> `String "ECS"
+  | LAMBDA -> `String "Lambda"
+  | SERVER -> `String "Server"
+  | Unknown_value v -> `String v
 
 let deployment_info_to_yojson (x : deployment_info) =
   assoc_to_yojson
@@ -1652,7 +1702,10 @@ let deregister_on_premises_instance_input_to_yojson (x : deregister_on_premises_
 let deployments_info_list_to_yojson tree = list_to_yojson deployment_info_to_yojson tree
 
 let deployment_wait_type_to_yojson (x : deployment_wait_type) =
-  match x with TERMINATION_WAIT -> `String "TERMINATION_WAIT" | READY_WAIT -> `String "READY_WAIT"
+  match x with
+  | TERMINATION_WAIT -> `String "TERMINATION_WAIT"
+  | READY_WAIT -> `String "READY_WAIT"
+  | Unknown_value v -> `String v
 
 let deployment_target_list_size_exceeded_exception_to_yojson
     (x : deployment_target_list_size_exceeded_exception) =

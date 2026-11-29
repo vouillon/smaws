@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -35,15 +36,20 @@ let severity_to_yojson (x : severity) =
   | CRITICAL -> `String "CRITICAL"
   | WARNING -> `String "WARNING"
   | INFO -> `String "INFO"
+  | Unknown_value v -> `String v
 
 let filter_name_to_yojson (x : filter_name) =
   match x with
   | TYPE -> `String "TYPE"
   | SEVERITY -> `String "SEVERITY"
   | FEATURE -> `String "FEATURE"
+  | Unknown_value v -> `String v
 
 let match_option_to_yojson (x : match_option) =
-  match x with NOT_EQUALS -> `String "NOT_EQUALS" | EQUALS -> `String "EQUALS"
+  match x with
+  | NOT_EQUALS -> `String "NOT_EQUALS"
+  | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -84,6 +90,7 @@ let action_type_to_yojson (x : action_type) =
   | CREATE_BUDGET -> `String "CREATE_BUDGET"
   | CREATE_ANOMALY_MONITOR -> `String "CREATE_ANOMALY_MONITOR"
   | ADD_ALTERNATE_BILLING_CONTACT -> `String "ADD_ALTERNATE_BILLING_CONTACT"
+  | Unknown_value v -> `String v
 
 let account_id_to_yojson = string_to_yojson
 
@@ -99,6 +106,7 @@ let feature_to_yojson (x : feature) =
   | COST_ANOMALY_DETECTION -> `String "COST_ANOMALY_DETECTION"
   | BUDGETS -> `String "BUDGETS"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let context_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson

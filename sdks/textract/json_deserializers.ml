@@ -18,7 +18,7 @@ let warnings_of_yojson tree path = list_of_yojson warning_of_yojson tree path
 let value_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DATE" -> DATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValueType")
      : value_type)
     : value_type)
@@ -45,7 +45,7 @@ let feature_type_of_yojson (tree : t) path =
     | `String "QUERIES" -> QUERIES
     | `String "FORMS" -> FORMS
     | `String "TABLES" -> TABLES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FeatureType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FeatureType")
      : feature_type)
     : feature_type)
@@ -56,7 +56,7 @@ let auto_update_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AutoUpdate" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoUpdate")
      : auto_update)
     : auto_update)
@@ -468,8 +468,7 @@ let adapter_version_status_of_yojson (tree : t) path =
     | `String "DEPRECATED" -> DEPRECATED
     | `String "AT_RISK" -> AT_RISK
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AdapterVersionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AdapterVersionStatus")
      : adapter_version_status)
     : adapter_version_status)
@@ -574,7 +573,7 @@ let job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobStatus")
      : job_status)
     : job_status)
@@ -676,7 +675,7 @@ let selection_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_SELECTED" -> NOT_SELECTED
     | `String "SELECTED" -> SELECTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SelectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SelectionStatus")
      : selection_status)
     : selection_status)
@@ -871,7 +870,7 @@ let block_type_of_yojson (tree : t) path =
     | `String "LINE" -> LINE
     | `String "PAGE" -> PAGE
     | `String "KEY_VALUE_SET" -> KEY_VALUE_SET
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BlockType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BlockType")
      : block_type)
     : block_type)
@@ -880,7 +879,7 @@ let text_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRINTED" -> PRINTED
     | `String "HANDWRITING" -> HANDWRITING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TextType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TextType")
      : text_type)
     : text_type)
@@ -896,7 +895,7 @@ let relationship_type_of_yojson (tree : t) path =
     | `String "COMPLEX_FEATURES" -> COMPLEX_FEATURES
     | `String "CHILD" -> CHILD
     | `String "VALUE" -> VALUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RelationshipType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RelationshipType")
      : relationship_type)
     : relationship_type)
@@ -924,7 +923,7 @@ let entity_type_of_yojson (tree : t) path =
     | `String "COLUMN_HEADER" -> COLUMN_HEADER
     | `String "VALUE" -> VALUE
     | `String "KEY" -> KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityType")
      : entity_type)
     : entity_type)
@@ -1451,7 +1450,7 @@ let content_classifier_of_yojson (tree : t) path =
     | `String "FreeOfAdultContent" -> FREE_OF_ADULT_CONTENT
     | `String "FreeOfPersonallyIdentifiableInformation" ->
         FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContentClassifier" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContentClassifier")
      : content_classifier)
     : content_classifier)

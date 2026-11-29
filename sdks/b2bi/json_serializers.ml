@@ -9,6 +9,7 @@ let x12_version_to_yojson (x : x12_version) =
   | VERSION_4050 -> `String "VERSION_4050"
   | VERSION_4030 -> `String "VERSION_4030"
   | VERSION_4010 -> `String "VERSION_4010"
+  | Unknown_value v -> `String v
 
 let element_id_to_yojson = string_to_yojson
 
@@ -34,7 +35,10 @@ let x12_element_length_validation_rule_to_yojson (x : x12_element_length_validat
 let element_position_to_yojson = string_to_yojson
 
 let element_requirement_to_yojson (x : element_requirement) =
-  match x with MANDATORY -> `String "MANDATORY" | OPTIONAL -> `String "OPTIONAL"
+  match x with
+  | MANDATORY -> `String "MANDATORY"
+  | OPTIONAL -> `String "OPTIONAL"
+  | Unknown_value v -> `String v
 
 let x12_element_requirement_validation_rule_to_yojson (x : x12_element_requirement_validation_rule)
     =
@@ -58,6 +62,8 @@ let x12_validation_rule_to_yojson (x : x12_validation_rule) =
   | CodeListValidationRule arg ->
       assoc_to_yojson
         [ ("codeListValidationRule", Some (x12_code_list_validation_rule_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "x12_validation_rule: Unknown_value has no value to serialise"
 
 let x12_validation_rules_to_yojson tree = list_to_yojson x12_validation_rule_to_yojson tree
 
@@ -412,14 +418,19 @@ let x12_transaction_set_to_yojson (x : x12_transaction_set) =
   | X12_102 -> `String "X12_102"
   | X12_101 -> `String "X12_101"
   | X12_100 -> `String "X12_100"
+  | Unknown_value v -> `String v
 
 let x12_technical_acknowledgment_to_yojson (x : x12_technical_acknowledgment) =
   match x with
   | GENERATE_ALL_SEGMENTS -> `String "GENERATE_ALL_SEGMENTS"
   | DO_NOT_GENERATE -> `String "DO_NOT_GENERATE"
+  | Unknown_value v -> `String v
 
 let x12_split_by_to_yojson (x : x12_split_by) =
-  match x with TRANSACTION -> `String "TRANSACTION" | NONE -> `String "NONE"
+  match x with
+  | TRANSACTION -> `String "TRANSACTION"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let x12_split_options_to_yojson (x : x12_split_options) =
   assoc_to_yojson [ ("splitBy", Some (x12_split_by_to_yojson x.split_by)) ]
@@ -498,6 +509,7 @@ let x12gs05_time_format_to_yojson (x : x12gs05_time_format) =
   | HHMMSSDD -> `String "HHMMSSDD"
   | HHMMSS -> `String "HHMMSS"
   | HHMM -> `String "HHMM"
+  | Unknown_value v -> `String v
 
 let x12_outbound_edi_headers_to_yojson (x : x12_outbound_edi_headers) =
   assoc_to_yojson
@@ -518,6 +530,7 @@ let x12_functional_acknowledgment_to_yojson (x : x12_functional_acknowledgment) 
       `String "GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP"
   | GENERATE_ALL_SEGMENTS -> `String "GENERATE_ALL_SEGMENTS"
   | DO_NOT_GENERATE -> `String "DO_NOT_GENERATE"
+  | Unknown_value v -> `String v
 
 let x12_acknowledgment_options_to_yojson (x : x12_acknowledgment_options) =
   assoc_to_yojson
@@ -540,9 +553,14 @@ let wrap_format_to_yojson (x : wrap_format) =
   | LINE_LENGTH -> `String "LINE_LENGTH"
   | ONE_LINE -> `String "ONE_LINE"
   | SEGMENT -> `String "SEGMENT"
+  | Unknown_value v -> `String v
 
 let line_terminator_to_yojson (x : line_terminator) =
-  match x with CR -> `String "CR" | LF -> `String "LF" | CRLF -> `String "CRLF"
+  match x with
+  | CR -> `String "CR"
+  | LF -> `String "LF"
+  | CRLF -> `String "CRLF"
+  | Unknown_value v -> `String v
 
 let line_length_to_yojson = int_to_yojson
 
@@ -588,25 +606,37 @@ let resource_arn_to_yojson = string_to_yojson
 let transformer_name_to_yojson = string_to_yojson
 
 let transformer_status_to_yojson (x : transformer_status) =
-  match x with INACTIVE -> `String "inactive" | ACTIVE -> `String "active"
+  match x with
+  | INACTIVE -> `String "inactive"
+  | ACTIVE -> `String "active"
+  | Unknown_value v -> `String v
 
 let created_date_to_yojson = timestamp_iso_8601_to_yojson
 let modified_date_to_yojson = timestamp_iso_8601_to_yojson
 
 let file_format_to_yojson (x : file_format) =
-  match x with NOT_USED -> `String "NOT_USED" | JSON -> `String "JSON" | XML -> `String "XML"
+  match x with
+  | NOT_USED -> `String "NOT_USED"
+  | JSON -> `String "JSON"
+  | XML -> `String "XML"
+  | Unknown_value v -> `String v
 
 let mapping_template_to_yojson = string_to_yojson
 
 let edi_type_to_yojson (x : edi_type) =
   match x with
   | X12Details arg -> assoc_to_yojson [ ("x12Details", Some (x12_details_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "edi_type: Unknown_value has no value to serialise"
 
 let file_location_to_yojson = string_to_yojson
-let from_format_to_yojson (x : from_format) = match x with X12 -> `String "X12"
+
+let from_format_to_yojson (x : from_format) =
+  match x with X12 -> `String "X12" | Unknown_value v -> `String v
 
 let format_options_to_yojson (x : format_options) =
-  match x with X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  match x with
+  | X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "format_options: Unknown_value has no value to serialise"
 
 let advanced_options_to_yojson (x : advanced_options) =
   assoc_to_yojson [ ("x12", option_to_yojson x12_advanced_options_to_yojson x.x12) ]
@@ -620,7 +650,10 @@ let input_conversion_to_yojson (x : input_conversion) =
     ]
 
 let mapping_template_language_to_yojson (x : mapping_template_language) =
-  match x with JSONATA -> `String "JSONATA" | XSLT -> `String "XSLT"
+  match x with
+  | JSONATA -> `String "JSONATA"
+  | XSLT -> `String "XSLT"
+  | Unknown_value v -> `String v
 
 let mapping_to_yojson (x : mapping) =
   assoc_to_yojson
@@ -629,7 +662,8 @@ let mapping_to_yojson (x : mapping) =
       ("templateLanguage", Some (mapping_template_language_to_yojson x.template_language));
     ]
 
-let to_format_to_yojson (x : to_format) = match x with X12 -> `String "X12"
+let to_format_to_yojson (x : to_format) =
+  match x with X12 -> `String "X12" | Unknown_value v -> `String v
 
 let output_conversion_to_yojson (x : output_conversion) =
   assoc_to_yojson
@@ -738,7 +772,10 @@ let phone_to_yojson = string_to_yojson
 let business_name_to_yojson = string_to_yojson
 
 let logging_to_yojson (x : logging) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let log_group_name_to_yojson = string_to_yojson
 
@@ -773,7 +810,10 @@ let capability_id_to_yojson = string_to_yojson
 let partnership_capabilities_to_yojson tree = list_to_yojson capability_id_to_yojson tree
 
 let outbound_edi_options_to_yojson (x : outbound_edi_options) =
-  match x with X12 arg -> assoc_to_yojson [ ("x12", Some (x12_envelope_to_yojson arg)) ]
+  match x with
+  | X12 arg -> assoc_to_yojson [ ("x12", Some (x12_envelope_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "outbound_edi_options: Unknown_value has no value to serialise"
 
 let inbound_edi_options_to_yojson (x : inbound_edi_options) =
   assoc_to_yojson [ ("x12", option_to_yojson x12_inbound_edi_options_to_yojson x.x12) ]
@@ -813,10 +853,15 @@ let update_partnership_request_to_yojson (x : update_partnership_request) =
     ]
 
 let capability_name_to_yojson = string_to_yojson
-let capability_type_to_yojson (x : capability_type) = match x with EDI -> `String "edi"
+
+let capability_type_to_yojson (x : capability_type) =
+  match x with EDI -> `String "edi" | Unknown_value v -> `String v
 
 let capability_direction_to_yojson (x : capability_direction) =
-  match x with OUTBOUND -> `String "OUTBOUND" | INBOUND -> `String "INBOUND"
+  match x with
+  | OUTBOUND -> `String "OUTBOUND"
+  | INBOUND -> `String "INBOUND"
+  | Unknown_value v -> `String v
 
 let s3_location_to_yojson (x : s3_location) =
   assoc_to_yojson
@@ -836,7 +881,10 @@ let edi_configuration_to_yojson (x : edi_configuration) =
     ]
 
 let capability_configuration_to_yojson (x : capability_configuration) =
-  match x with Edi arg -> assoc_to_yojson [ ("edi", Some (edi_configuration_to_yojson arg)) ]
+  match x with
+  | Edi arg -> assoc_to_yojson [ ("edi", Some (edi_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "capability_configuration: Unknown_value has no value to serialise"
 
 let instructions_documents_to_yojson tree = list_to_yojson s3_location_to_yojson tree
 
@@ -900,6 +948,7 @@ let transformer_job_status_to_yojson (x : transformer_job_status) =
   | FAILED -> `String "failed"
   | SUCCEEDED -> `String "succeeded"
   | RUNNING -> `String "running"
+  | Unknown_value v -> `String v
 
 let transformer_job_id_to_yojson = string_to_yojson
 
@@ -951,13 +1000,15 @@ let test_conversion_response_to_yojson (x : test_conversion_response) =
     ]
 
 let conversion_source_format_to_yojson (x : conversion_source_format) =
-  match x with XML -> `String "XML" | JSON -> `String "JSON"
+  match x with XML -> `String "XML" | JSON -> `String "JSON" | Unknown_value v -> `String v
 
 let input_file_source_to_yojson (x : input_file_source) =
   match x with
   | FileContent arg ->
       assoc_to_yojson
         [ ("fileContent", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "input_file_source: Unknown_value has no value to serialise"
 
 let conversion_source_to_yojson (x : conversion_source) =
   assoc_to_yojson
@@ -967,14 +1018,19 @@ let conversion_source_to_yojson (x : conversion_source) =
     ]
 
 let conversion_target_format_to_yojson (x : conversion_target_format) =
-  match x with X12 -> `String "X12"
+  match x with X12 -> `String "X12" | Unknown_value v -> `String v
 
 let conversion_target_format_details_to_yojson (x : conversion_target_format_details) =
-  match x with X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  match x with
+  | X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "conversion_target_format_details: Unknown_value has no value to serialise"
 
 let output_sample_file_source_to_yojson (x : output_sample_file_source) =
   match x with
   | FileLocation arg -> assoc_to_yojson [ ("fileLocation", Some (s3_location_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "output_sample_file_source: Unknown_value has no value to serialise"
 
 let conversion_target_to_yojson (x : conversion_target) =
   assoc_to_yojson
@@ -993,7 +1049,10 @@ let test_conversion_request_to_yojson (x : test_conversion_request) =
     ]
 
 let template_details_to_yojson (x : template_details) =
-  match x with X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  match x with
+  | X12 arg -> assoc_to_yojson [ ("x12", Some (x12_details_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "template_details: Unknown_value has no value to serialise"
 
 let tag_value_to_yojson = string_to_yojson
 
@@ -1059,7 +1118,10 @@ let page_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 
 let mapping_type_to_yojson (x : mapping_type) =
-  match x with XSLT -> `String "XSLT" | JSONATA -> `String "JSONATA"
+  match x with
+  | XSLT -> `String "XSLT"
+  | JSONATA -> `String "JSONATA"
+  | Unknown_value v -> `String v
 
 let list_transformers_response_to_yojson (x : list_transformers_response) =
   assoc_to_yojson

@@ -1,4 +1,7 @@
-type nonrec update_type = MigrationTaskStateUpdated [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec update_type =
+  | MigrationTaskStateUpdated [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
@@ -25,6 +28,7 @@ type nonrec status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_detail = string [@@ocaml.doc ""]
@@ -90,6 +94,7 @@ type nonrec resource_attribute_type =
   | MAC_ADDRESS [@ocaml.doc ""]
   | IPV6_ADDRESS [@ocaml.doc ""]
   | IPV4_ADDRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_attribute = {
@@ -223,6 +228,7 @@ type nonrec application_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_application_state_request = {

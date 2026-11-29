@@ -83,6 +83,7 @@ type nonrec workspaces_pool_state =
   | RUNNING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -132,6 +133,7 @@ type nonrec workspaces_pool_error_code =
   | IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION [@ocaml.doc ""]
   | IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION [@ocaml.doc ""]
   | IAM_SERVICE_ROLE_IS_MISSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -144,7 +146,10 @@ type nonrec workspaces_pool_error = {
 
 type nonrec workspaces_pool_errors = workspaces_pool_error list [@@ocaml.doc ""]
 
-type nonrec application_settings_status_enum = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec application_settings_status_enum =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec settings_group = string [@@ocaml.doc ""]
@@ -194,7 +199,10 @@ type nonrec timeout_settings = {
 }
 [@@ocaml.doc "Describes the timeout settings for a pool of WorkSpaces."]
 
-type nonrec pools_running_mode = ALWAYS_ON [@ocaml.doc ""] | AUTO_STOP [@ocaml.doc ""]
+type nonrec pools_running_mode =
+  | ALWAYS_ON [@ocaml.doc ""]
+  | AUTO_STOP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspaces_pool = {
@@ -516,6 +524,7 @@ type nonrec account_link_status_enum =
   | LINK_NOT_FOUND [@ocaml.doc ""]
   | LINKING_FAILED [@ocaml.doc ""]
   | LINKED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_link = {
@@ -572,6 +581,7 @@ type nonrec workspace_directory_state =
   | DEREGISTERING [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
   | REGISTERING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec register_workspace_directory_result = {
@@ -585,7 +595,11 @@ type nonrec subnet_id = string [@@ocaml.doc ""]
 
 type nonrec subnet_ids = subnet_id list [@@ocaml.doc ""]
 
-type nonrec tenancy = SHARED [@ocaml.doc ""] | DEDICATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tenancy =
+  | SHARED [@ocaml.doc ""]
+  | DEDICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tag_key = string [@@ocaml.doc ""]
 
@@ -607,6 +621,7 @@ type nonrec user_identity_type =
   | AWS_IAM_IDENTITY_CENTER [@ocaml.doc ""]
   | AWS_DIRECTORY_SERVICE [@ocaml.doc ""]
   | CUSTOMER_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec microsoft_entra_config_tenant_id = string [@@ocaml.doc ""]
@@ -620,7 +635,11 @@ type nonrec microsoft_entra_config = {
 }
 [@@ocaml.doc "Specifies the configurations of the Microsoft Entra."]
 
-type nonrec workspace_type = POOLS [@ocaml.doc ""] | PERSONAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec workspace_type =
+  | POOLS [@ocaml.doc ""]
+  | PERSONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec domain_name = string [@@ocaml.doc ""]
 
@@ -719,7 +738,10 @@ type nonrec reboot_workspaces_request = {
 
 type nonrec modify_workspace_state_result = unit [@@ocaml.doc ""]
 
-type nonrec target_workspace_state = ADMIN_MAINTENANCE [@ocaml.doc ""] | AVAILABLE [@ocaml.doc ""]
+type nonrec target_workspace_state =
+  | ADMIN_MAINTENANCE [@ocaml.doc ""]
+  | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_workspace_state_request = {
@@ -743,6 +765,7 @@ type nonrec running_mode =
   | MANUAL [@ocaml.doc ""]
   | ALWAYS_ON [@ocaml.doc ""]
   | AUTO_STOP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec running_mode_auto_stop_timeout_in_minutes = int [@@ocaml.doc ""]
@@ -775,9 +798,14 @@ type nonrec compute =
   | PERFORMANCE [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
   | VALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec protocol = WSP [@ocaml.doc ""] | PCOIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec protocol =
+  | WSP [@ocaml.doc ""]
+  | PCOIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec protocol_list = protocol list [@@ocaml.doc ""]
 
@@ -796,18 +824,21 @@ type nonrec operating_system_name =
   | UBUNTU_20_04 [@ocaml.doc ""]
   | UBUNTU_18_04 [@ocaml.doc ""]
   | AMAZON_LINUX_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aga_mode_for_work_space_enum =
   | INHERITED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED_AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aga_preferred_protocol_for_work_space =
   | INHERITED [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
   | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_accelerator_for_work_space = {
@@ -872,7 +903,10 @@ type nonrec workspace_properties = {
 }
 [@@ocaml.doc "Describes a WorkSpace."]
 
-type nonrec data_replication = PRIMARY_AS_SOURCE [@ocaml.doc ""] | NO_REPLICATION [@ocaml.doc ""]
+type nonrec data_replication =
+  | PRIMARY_AS_SOURCE [@ocaml.doc ""]
+  | NO_REPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_workspace_properties_request = {
@@ -936,9 +970,16 @@ type nonrec invalid_parameter_combination_exception = {
 
 type nonrec modify_workspace_access_properties_result = unit [@@ocaml.doc ""]
 
-type nonrec access_property_value = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_property_value =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec access_endpoint_type = STREAMING_WSP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_endpoint_type =
+  | STREAMING_WSP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec alphanumeric_dash_underscore_non_empty_string = string [@@ocaml.doc ""]
 
@@ -952,7 +993,10 @@ type nonrec access_endpoint = {
 
 type nonrec access_endpoint_list = access_endpoint list [@@ocaml.doc ""]
 
-type nonrec internet_fallback_protocol = PCOIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec internet_fallback_protocol =
+  | PCOIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec internet_fallback_protocol_list = internet_fallback_protocol list [@@ocaml.doc ""]
 
@@ -1009,6 +1053,7 @@ type nonrec modify_streaming_properties_result = unit [@@ocaml.doc ""]
 type nonrec streaming_experience_preferred_protocol_enum =
   | UDP [@ocaml.doc ""]
   | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_setting_action_enum =
@@ -1016,9 +1061,13 @@ type nonrec user_setting_action_enum =
   | PRINTING_TO_LOCAL_DEVICE [@ocaml.doc ""]
   | CLIPBOARD_COPY_TO_LOCAL_DEVICE [@ocaml.doc ""]
   | CLIPBOARD_COPY_FROM_LOCAL_DEVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec user_setting_permission_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec user_setting_permission_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec maximum_length = int [@@ocaml.doc ""]
@@ -1034,9 +1083,15 @@ type nonrec user_setting = {
 
 type nonrec user_settings = user_setting list [@@ocaml.doc ""]
 
-type nonrec storage_connector_type_enum = HOME_FOLDER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec storage_connector_type_enum =
+  | HOME_FOLDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec storage_connector_status_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec storage_connector_status_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_connector = {
@@ -1049,10 +1104,16 @@ type nonrec storage_connector = {
 
 type nonrec storage_connectors = storage_connector list [@@ocaml.doc ""]
 
-type nonrec aga_mode_for_directory_enum = DISABLED [@ocaml.doc ""] | ENABLED_AUTO [@ocaml.doc ""]
+type nonrec aga_mode_for_directory_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED_AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec aga_preferred_protocol_for_directory = NONE [@ocaml.doc ""] | TCP [@ocaml.doc ""]
+type nonrec aga_preferred_protocol_for_directory =
+  | NONE [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_accelerator_for_directory = {
@@ -1084,7 +1145,11 @@ type nonrec modify_streaming_properties_request = {
 
 type nonrec modify_selfservice_permissions_result = unit [@@ocaml.doc ""]
 
-type nonrec reconnect_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec reconnect_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec selfservice_permissions = {
   rebuild_workspace : reconnect_enum option;
@@ -1120,6 +1185,7 @@ type nonrec saml_status_enum =
   | ENABLED_WITH_DIRECTORY_LOGIN_FALLBACK [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec saml_user_access_url = string [@@ocaml.doc ""]
@@ -1158,6 +1224,7 @@ type nonrec saml_properties = {
 type nonrec deletable_saml_property =
   | SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME [@ocaml.doc ""]
   | SAML_PROPERTIES_USER_ACCESS_URL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deletable_saml_properties_list = deletable_saml_property list [@@ocaml.doc ""]
@@ -1182,6 +1249,7 @@ type nonrec modify_endpoint_encryption_mode_response = unit [@@ocaml.doc ""]
 type nonrec endpoint_encryption_mode =
   | FIPS_VALIDATED [@ocaml.doc ""]
   | STANDARD_TLS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_endpoint_encryption_mode_request = {
@@ -1195,7 +1263,11 @@ type nonrec modify_endpoint_encryption_mode_request = {
 
 type nonrec modify_client_properties_result = unit [@@ocaml.doc ""]
 
-type nonrec log_upload_enum = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_upload_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec client_properties = {
   log_upload_enabled : log_upload_enum option;
@@ -1225,6 +1297,7 @@ type nonrec modify_certificate_based_auth_properties_result = unit [@@ocaml.doc 
 type nonrec certificate_based_auth_status_enum =
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_authority_arn = string [@@ocaml.doc ""]
@@ -1243,6 +1316,7 @@ type nonrec certificate_based_auth_properties = {
 
 type nonrec deletable_certificate_based_auth_property =
   | CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deletable_certificate_based_auth_properties_list =
@@ -1266,7 +1340,10 @@ type nonrec modify_account_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec dedicated_tenancy_support_enum = ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dedicated_tenancy_support_enum =
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dedicated_tenancy_management_cidr_range = string [@@ocaml.doc ""]
 
@@ -1376,6 +1453,7 @@ type nonrec workspace_image_ingestion_process =
   | BYOL_GRAPHICSPRO [@ocaml.doc ""]
   | BYOL_GRAPHICS [@ocaml.doc ""]
   | BYOL_REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspace_image_name = string [@@ocaml.doc ""]
@@ -1385,6 +1463,7 @@ type nonrec workspace_image_description = string [@@ocaml.doc ""]
 type nonrec application =
   | Microsoft_Office_2019 [@ocaml.doc ""]
   | Microsoft_Office_2016 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_list = application list [@@ocaml.doc ""]
@@ -1437,6 +1516,7 @@ type nonrec custom_workspace_image_import_state =
   | PROCESSING_SOURCE_IMAGE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_custom_workspace_image_result = {
@@ -1450,12 +1530,14 @@ type nonrec image_compute_type =
   | GRAPHICS_G6 [@ocaml.doc ""]
   | GRAPHICS_G4DN [@ocaml.doc ""]
   | BASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_image_protocol =
   | BYOP [@ocaml.doc ""]
   | DCV [@ocaml.doc ""]
   | PCOIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_import_task_id = string [@@ocaml.doc ""]
@@ -1469,13 +1551,22 @@ type nonrec image_source_identifier =
   | Ec2ImportTaskId of ec2_import_task_id
       [@ocaml.doc
         "The EC2 import task ID to import the image from the Amazon EC2 VM import process."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Describes the image import source."]
 
 type nonrec infrastructure_configuration_arn = string [@@ocaml.doc ""]
 
-type nonrec platform = WINDOWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec platform =
+  | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec os_version = Windows_11 [@ocaml.doc ""] | Windows_10 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec os_version =
+  | Windows_11 [@ocaml.doc ""]
+  | Windows_10 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec import_custom_workspace_image_request = {
   tags : tag_list option;
@@ -1759,7 +1850,10 @@ type nonrec resource_in_use_exception = {
 }
 [@@ocaml.doc "The specified resource is currently in use."]
 
-type nonrec work_space_associated_resource_type = APPLICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec work_space_associated_resource_type =
+  | APPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec association_state =
   | REMOVED [@ocaml.doc ""]
@@ -1771,6 +1865,7 @@ type nonrec association_state =
   | PENDING_UNINSTALL [@ocaml.doc ""]
   | PENDING_INSTALL_DEPLOYMENT [@ocaml.doc ""]
   | PENDING_INSTALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec association_error_code =
@@ -1780,6 +1875,7 @@ type nonrec association_error_code =
   | UNSUPPORTED_OPERATING_SYSTEM [@ocaml.doc ""]
   | INSUFFICIENT_MEMORY [@ocaml.doc ""]
   | INSUFFICIENT_DISKSPACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string2048 = string [@@ocaml.doc ""]
@@ -1842,9 +1938,15 @@ type nonrec disassociate_connection_alias_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec authentication_type = SAML [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec authentication_type =
+  | SAML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec session_connection_state = NOT_CONNECTED [@ocaml.doc ""] | CONNECTED [@ocaml.doc ""]
+type nonrec session_connection_state =
+  | NOT_CONNECTED [@ocaml.doc ""]
+  | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec session_instance_id = string [@@ocaml.doc ""]
@@ -1922,7 +2024,10 @@ type nonrec describe_workspaces_pools_result = {
 
 type nonrec workspaces_pool_ids = workspaces_pool_id list [@@ocaml.doc ""]
 
-type nonrec describe_workspaces_pools_filter_name = POOLNAME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec describe_workspaces_pools_filter_name =
+  | POOLNAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec describe_workspaces_pools_filter_value = string [@@ocaml.doc ""]
 
@@ -1934,6 +2039,7 @@ type nonrec describe_workspaces_pools_filter_operator =
   | CONTAINS [@ocaml.doc ""]
   | NOTEQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_workspaces_pools_filter = {
@@ -1988,6 +2094,7 @@ type nonrec connection_state =
   | UNKNOWN [@ocaml.doc ""]
   | DISCONNECTED [@ocaml.doc ""]
   | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspace_connection_status = {
@@ -2051,6 +2158,7 @@ type nonrec workspace_state =
   | IMPAIRED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspace_error_code = string [@@ocaml.doc ""]
@@ -2066,12 +2174,14 @@ type nonrec modification_resource_enum =
   | COMPUTE_TYPE [@ocaml.doc ""]
   | USER_VOLUME [@ocaml.doc ""]
   | ROOT_VOLUME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modification_state_enum =
   | UPDATE_FAILED [@ocaml.doc ""]
   | UPDATE_IN_PROGRESS [@ocaml.doc ""]
   | UPDATE_INITIATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modification_state = {
@@ -2087,6 +2197,7 @@ type nonrec region = string [@@ocaml.doc ""]
 type nonrec standby_workspace_relationship_type =
   | STANDBY [@ocaml.doc ""]
   | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec related_workspace_properties = {
@@ -2243,7 +2354,10 @@ type nonrec describe_workspaces_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec operating_system_type = LINUX [@ocaml.doc ""] | WINDOWS [@ocaml.doc ""]
+type nonrec operating_system_type =
+  | LINUX [@ocaml.doc ""]
+  | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operating_system = {
@@ -2255,9 +2369,13 @@ type nonrec workspace_image_state =
   | ERROR [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec workspace_image_required_tenancy = DEDICATED [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec workspace_image_required_tenancy =
+  | DEDICATED [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workspace_image_error_code = string [@@ocaml.doc ""]
@@ -2325,6 +2443,7 @@ type nonrec workspace_image_error_detail_code =
   | PCOIP_AGENT_INSTALLED [@ocaml.doc ""]
   | OFFICE_INSTALLED [@ocaml.doc ""]
   | OUTDATED_POWERSHELL_VERSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_details = {
@@ -2385,7 +2504,11 @@ type nonrec describe_workspace_images_result = {
 
 type nonrec workspace_image_id_list = workspace_image_id list [@@ocaml.doc ""]
 
-type nonrec image_type = SHARED [@ocaml.doc ""] | OWNED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec image_type =
+  | SHARED [@ocaml.doc ""]
+  | OWNED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec describe_workspace_images_request = {
   max_results : limit option; [@ocaml.doc "The maximum number of items to return."]
@@ -2448,6 +2571,7 @@ type nonrec workspace_directory_type =
   | CUSTOMER_MANAGED [@ocaml.doc ""]
   | AD_CONNECTOR [@ocaml.doc ""]
   | SIMPLE_AD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_workspace_creation_properties = {
@@ -2588,6 +2712,7 @@ type nonrec workspace_directory_name_list = workspace_directory_name list [@@oca
 type nonrec describe_workspace_directories_filter_name =
   | WORKSPACE_TYPE [@ocaml.doc ""]
   | USER_IDENTITY_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_workspace_directories_filter_value = string [@@ocaml.doc ""]
@@ -2642,9 +2767,14 @@ type nonrec workspace_bundle_state =
   | ERROR [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec bundle_type = STANDBY [@ocaml.doc ""] | REGULAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec bundle_type =
+  | STANDBY [@ocaml.doc ""]
+  | REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec workspace_bundle = {
   bundle_type : bundle_type option; [@ocaml.doc "The type of WorkSpace bundle."]
@@ -2765,7 +2895,10 @@ type nonrec describe_ip_groups_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec image_associated_resource_type = APPLICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec image_associated_resource_type =
+  | APPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec image_resource_association = {
   state_reason : association_state_reason option;
@@ -2881,6 +3014,7 @@ type nonrec connection_alias_state =
   | DELETING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec association_status =
@@ -2889,6 +3023,7 @@ type nonrec association_status =
   | ASSOCIATED_WITH_SHARED_ACCOUNT [@ocaml.doc ""]
   | ASSOCIATED_WITH_OWNER_ACCOUNT [@ocaml.doc ""]
   | NOT_ASSOCIATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_identifier = string [@@ocaml.doc ""]
@@ -3040,7 +3175,10 @@ type nonrec describe_client_branding_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec bundle_associated_resource_type = APPLICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec bundle_associated_resource_type =
+  | APPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec bundle_resource_association = {
   state_reason : association_state_reason option;
@@ -3078,6 +3216,7 @@ type nonrec describe_bundle_associations_request = {
 type nonrec work_space_application_license_type =
   | UNLICENSED [@ocaml.doc ""]
   | LICENSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec work_space_application_owner = string [@@ocaml.doc ""]
@@ -3087,6 +3226,7 @@ type nonrec work_space_application_state =
   | AVAILABLE [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compute_list = compute list [@@ocaml.doc ""]
@@ -3147,6 +3287,7 @@ type nonrec application_associated_resource_type =
   | IMAGE [@ocaml.doc ""]
   | BUNDLE [@ocaml.doc ""]
   | WORKSPACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_resource_association = {
@@ -3199,11 +3340,13 @@ type nonrec dedicated_tenancy_modification_state_enum =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dedicated_tenancy_support_result_enum =
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_modification = {
@@ -3252,6 +3395,7 @@ type nonrec describe_account_modifications_request = {
 type nonrec dedicated_tenancy_account_type =
   | TARGET_ACCOUNT [@ocaml.doc ""]
   | SOURCE_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_account_result = {
@@ -3366,6 +3510,7 @@ type nonrec client_device_type =
   | DEVICE_TYPE_ANDROID [@ocaml.doc ""]
   | DEVICE_TYPE_OSX [@ocaml.doc ""]
   | DEVICE_TYPE_WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_device_type_list = client_device_type list [@@ocaml.doc ""]

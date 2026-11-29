@@ -28,7 +28,11 @@ type nonrec internal_error_exception = { message : error_message option [@ocaml.
 [@@ocaml.doc
   "An error on the server occurred during the processing of your request. Try again later."]
 
-type nonrec time_unit = MONTHLY [@ocaml.doc ""] | DAILY [@ocaml.doc ""] | HOURLY [@ocaml.doc ""]
+type nonrec time_unit =
+  | MONTHLY [@ocaml.doc ""]
+  | DAILY [@ocaml.doc ""]
+  | HOURLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The length of time covered by the report."]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -61,6 +65,7 @@ type nonrec schema_element =
   | MANUAL_DISCOUNT_COMPATIBILITY [@ocaml.doc ""]
   | SPLIT_COST_ALLOCATION_DATA [@ocaml.doc ""]
   | RESOURCES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Whether or not Amazon Web Services includes resource IDs in the report."]
 
 type nonrec schema_element_list = schema_element list [@@ocaml.doc ""]
@@ -72,6 +77,7 @@ type nonrec s3_bucket = string [@@ocaml.doc ""]
 type nonrec report_versioning =
   | OVERWRITE_REPORT [@ocaml.doc ""]
   | CREATE_NEW_REPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec last_delivery = string [@@ocaml.doc ""]
@@ -80,6 +86,7 @@ type nonrec last_status =
   | ERROR_NO_BUCKET [@ocaml.doc ""]
   | ERROR_PERMISSIONS [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_status = {
@@ -98,13 +105,17 @@ type nonrec report_limit_reached_exception = { message : error_message option [@
   "This account already has five reports defined. To define a new report, you must delete an \
    existing report."]
 
-type nonrec report_format = Parquet [@ocaml.doc ""] | CSV [@ocaml.doc ""]
+type nonrec report_format =
+  | Parquet [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The format that Amazon Web Services saves the report in."]
 
 type nonrec compression_format =
   | Parquet [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
   | ZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The compression format that Amazon Web Services uses for the report."]
 
 type nonrec aws_region =
@@ -136,12 +147,14 @@ type nonrec aws_region =
   | MUMBAI [@ocaml.doc ""]
   | HONG_KONG [@ocaml.doc ""]
   | CAPE_TOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The region of the S3 bucket that Amazon Web Services delivers the report into."]
 
 type nonrec additional_artifact =
   | ATHENA [@ocaml.doc ""]
   | QUICKSIGHT [@ocaml.doc ""]
   | REDSHIFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The types of manifest that you want Amazon Web Services to create for this report."]
 
 type nonrec additional_artifact_list = additional_artifact list [@@ocaml.doc ""]

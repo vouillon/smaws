@@ -3,6 +3,7 @@ type nonrec validation_exception_type =
   | ExpiredIterator [@ocaml.doc ""]
   | TrimmedDataAccess [@ocaml.doc ""]
   | InvalidFormat [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception = {
@@ -41,6 +42,7 @@ type nonrec stream_view_type =
   | NEW_AND_OLD_IMAGES [@ocaml.doc ""]
   | OLD_IMAGE [@ocaml.doc ""]
   | NEW_IMAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_status =
@@ -48,6 +50,7 @@ type nonrec stream_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_arn = string [@@ocaml.doc ""]
@@ -76,6 +79,7 @@ type nonrec shard_iterator_type =
   | AT_SEQUENCE_NUMBER [@ocaml.doc ""]
   | LATEST [@ocaml.doc ""]
   | TRIM_HORIZON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shard_iterator = string [@@ocaml.doc ""]
@@ -86,7 +90,10 @@ type nonrec shard_id = string [@@ocaml.doc ""]
 
 type nonrec shard_id_list = shard_id list [@@ocaml.doc ""]
 
-type nonrec shard_filter_type = CHILD_SHARDS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec shard_filter_type =
+  | CHILD_SHARDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec shard_filter = {
   shard_id : shard_id option;
@@ -141,7 +148,11 @@ type nonrec resource_not_found_exception = {
 
 type nonrec date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec origin_type = TTL [@ocaml.doc ""] | REPLICATION [@ocaml.doc ""] | USER [@ocaml.doc ""]
+type nonrec origin_type =
+  | TTL [@ocaml.doc ""]
+  | REPLICATION [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec keyspaces_metadata = {
@@ -241,6 +252,8 @@ and keyspaces_cell_value =
   | BigintT of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc "A 64-bit signed integer value."]
   | AsciiT of Smaws_Lib.Smithy_api.Types.string_
       [@ocaml.doc "A value of ASCII text type, containing US-ASCII characters."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the value of a cell in an Amazon Keyspaces table, supporting various data types with \
    type-specific fields."]
@@ -462,7 +475,10 @@ type nonrec get_shard_iterator_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec iterator_position = BEHIND_TIP [@ocaml.doc ""] | AT_TIP [@ocaml.doc ""]
+type nonrec iterator_position =
+  | BEHIND_TIP [@ocaml.doc ""]
+  | AT_TIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iterator_description = {

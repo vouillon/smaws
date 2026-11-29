@@ -302,7 +302,7 @@ let status_type_of_yojson (tree : t) path =
     | `String "InProgress" -> InProgress
     | `String "Failed" -> Failed
     | `String "InSync" -> InSync
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StatusType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatusType")
      : status_type)
     : status_type)
@@ -601,8 +601,7 @@ let filter_name_string_type_of_yojson (tree : t) path =
     | `String "tag-key" -> Tag_key
     | `String "name" -> Name
     | `String "description" -> Description
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FilterNameStringType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterNameStringType")
      : filter_name_string_type)
     : filter_name_string_type)
@@ -627,7 +626,7 @@ let sort_order_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "desc" -> Desc
     | `String "asc" -> Asc
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrderType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrderType")
      : sort_order_type)
     : sort_order_type)
@@ -638,7 +637,7 @@ let sort_by_type_of_yojson (tree : t) path =
     | `String "last-changed-date" -> Last_changed_date
     | `String "last-accessed-date" -> Last_accessed_date
     | `String "created-date" -> Created_date
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortByType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortByType")
      : sort_by_type)
     : sort_by_type)

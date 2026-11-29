@@ -1,6 +1,9 @@
 type nonrec voice_message_origination_identity = string [@@ocaml.doc ""]
 
-type nonrec voice_message_body_text_type = TEXT [@ocaml.doc ""] | SSML [@ocaml.doc ""]
+type nonrec voice_message_body_text_type =
+  | TEXT [@ocaml.doc ""]
+  | SSML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec voice_message_body = string [@@ocaml.doc ""]
@@ -65,6 +68,7 @@ type nonrec voice_id =
   | VITORIA [@ocaml.doc ""]
   | ZEINA [@ocaml.doc ""]
   | ZHIYU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec voice_id_list = voice_id list [@@ocaml.doc ""]
@@ -75,6 +79,7 @@ type nonrec verification_status =
   | PENDING [@ocaml.doc ""]
   | VERIFIED [@ocaml.doc ""]
   | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verify_destination_number_result = {
@@ -149,6 +154,7 @@ type nonrec validation_exception_reason =
   | VOICE_CAPABILITY_NOT_AVAILABLE [@ocaml.doc ""]
   | UNSPECIFIED_PARAMETER_NOT_SUPPORTED [@ocaml.doc ""]
   | OTHER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -195,6 +201,7 @@ type nonrec resource_type =
   | POLICY [@ocaml.doc ""]
   | MESSAGE [@ocaml.doc ""]
   | RCS_AGENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -257,6 +264,7 @@ type nonrec conflict_exception_reason =
   | DESTINATION_PHONE_NUMBER_BLOCKED_BY_PROTECT_NUMBER_OVERRIDE [@ocaml.doc ""]
   | RCS_AGENT_ALREADY_ASSOCIATED_TO_REGISTRATION_TYPE [@ocaml.doc ""]
   | NOTIFY_CONFIGURATION_NOT_ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conflict_exception = {
@@ -275,6 +283,7 @@ type nonrec conflict_exception = {
 type nonrec access_denied_exception_reason =
   | INSUFFICIENT_ACCOUNT_REPUTATION [@ocaml.doc ""]
   | ACCOUNT_DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -317,6 +326,7 @@ type nonrec verified_destination_number_id_list = verified_destination_number_id
 type nonrec verified_destination_number_filter_name =
   | STATUS [@ocaml.doc ""]
   | RCS_AGENT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -337,13 +347,20 @@ type nonrec verified_destination_number_filter_list = verified_destination_numbe
 
 type nonrec verification_message_origination_identity = string [@@ocaml.doc ""]
 
-type nonrec verification_channel = TEXT [@ocaml.doc ""] | VOICE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec verification_channel =
+  | TEXT [@ocaml.doc ""]
+  | VOICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sender_id = string [@@ocaml.doc ""]
 
 type nonrec iso_country_code = string [@@ocaml.doc ""]
 
-type nonrec message_type = TRANSACTIONAL [@ocaml.doc ""] | PROMOTIONAL [@ocaml.doc ""]
+type nonrec message_type =
+  | TRANSACTIONAL [@ocaml.doc ""]
+  | PROMOTIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec message_type_list = message_type list [@@ocaml.doc ""]
@@ -391,6 +408,7 @@ type nonrec rcs_agent_status =
   | PARTIAL [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec opt_out_list_name = string [@@ocaml.doc ""]
@@ -543,6 +561,7 @@ type nonrec number_capability =
   | VOICE [@ocaml.doc ""]
   | MMS [@ocaml.doc ""]
   | RCS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protect_status =
@@ -550,6 +569,7 @@ type nonrec protect_status =
   | BLOCK [@ocaml.doc ""]
   | MONITOR [@ocaml.doc ""]
   | FILTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protect_configuration_country_rule_set_information = {
@@ -598,6 +618,7 @@ type nonrec pool_status =
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_pool_result = {
@@ -679,6 +700,7 @@ type nonrec number_status =
   | ASSOCIATING [@ocaml.doc ""]
   | DISASSOCIATING [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec number_capability_list = number_capability list [@@ocaml.doc ""]
@@ -689,6 +711,7 @@ type nonrec number_type =
   | TOLL_FREE [@ocaml.doc ""]
   | TEN_DLC [@ocaml.doc ""]
   | SIMULATOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_phone_number_result = {
@@ -781,7 +804,10 @@ type nonrec notify_configuration_id = string [@@ocaml.doc ""]
 
 type nonrec notify_configuration_display_name = string [@@ocaml.doc ""]
 
-type nonrec notify_configuration_use_case = CODE_VERIFICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec notify_configuration_use_case =
+  | CODE_VERIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec notify_template_id = string [@@ocaml.doc ""]
 
@@ -789,7 +815,10 @@ type nonrec iso_country_code_list = iso_country_code list [@@ocaml.doc ""]
 
 type nonrec notify_enabled_channels_list = number_capability list [@@ocaml.doc ""]
 
-type nonrec notify_configuration_tier = BASIC [@ocaml.doc ""] | ADVANCED [@ocaml.doc ""]
+type nonrec notify_configuration_tier =
+  | BASIC [@ocaml.doc ""]
+  | ADVANCED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tier_upgrade_status =
@@ -797,6 +826,7 @@ type nonrec tier_upgrade_status =
   | PENDING_UPGRADE [@ocaml.doc ""]
   | ADVANCED [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_configuration_status =
@@ -804,6 +834,7 @@ type nonrec notify_configuration_status =
   | ACTIVE [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
   | REQUIRES_VERIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_notify_configuration_result = {
@@ -934,6 +965,7 @@ type nonrec event_type =
   | RCS_TTL_EXPIRED [@ocaml.doc ""]
   | RCS_PROTECT_BLOCKED [@ocaml.doc ""]
   | RCS_FALLEN_BACK_TO_SMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type_list = event_type list [@@ocaml.doc ""]
@@ -1081,6 +1113,7 @@ type nonrec testing_agent_status =
   | CREATED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec testing_agent_information = {
@@ -1096,9 +1129,13 @@ type nonrec template_variable_type =
   | STRING [@ocaml.doc ""]
   | INTEGER [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec template_variable_source = CUSTOMER [@ocaml.doc ""] | SYSTEM [@ocaml.doc ""]
+type nonrec template_variable_source =
+  | CUSTOMER [@ocaml.doc ""]
+  | SYSTEM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec template_variable_metadata = {
@@ -1186,6 +1223,7 @@ type nonrec service_quota_exceeded_exception_reason =
   | VERIFIED_DESTINATION_NUMBERS_PER_ACCOUNT [@ocaml.doc ""]
   | VERIFICATION_ATTEMPTS_PER_DAY [@ocaml.doc ""]
   | PROTECT_CONFIGURATIONS_PER_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_quota_exceeded_exception = {
@@ -1201,12 +1239,14 @@ type nonrec registration_association_behavior =
   | ASSOCIATE_BEFORE_SUBMIT [@ocaml.doc ""]
   | ASSOCIATE_ON_APPROVAL [@ocaml.doc ""]
   | ASSOCIATE_AFTER_COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_disassociation_behavior =
   | DISASSOCIATE_ALL_CLOSES_REGISTRATION [@ocaml.doc ""]
   | DISASSOCIATE_ALL_ALLOWS_DELETE_REGISTRATION [@ocaml.doc ""]
   | DELETE_REGISTRATION_DISASSOCIATES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_association = {
@@ -1258,6 +1298,7 @@ type nonrec registration_version_status =
   | REVOKED [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | REQUIRES_OFFLINE_REVIEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_version_status_history = {
@@ -1359,6 +1400,7 @@ type nonrec spend_limit_name =
   | MEDIA_MESSAGE_MONTHLY_SPEND_LIMIT [@ocaml.doc ""]
   | NOTIFY_MESSAGE_MONTHLY_SPEND_LIMIT [@ocaml.doc ""]
   | RCS_MESSAGE_MONTHLY_SPEND_LIMIT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spend_limit = {
@@ -1571,6 +1613,7 @@ type nonrec sender_id_filter_name =
   | MESSAGE_TYPE [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sender_id_filter = {
@@ -1655,6 +1698,7 @@ type nonrec destination_country_parameter_value = string [@@ocaml.doc ""]
 type nonrec destination_country_parameter_key =
   | IN_TEMPLATE_ID [@ocaml.doc ""]
   | IN_ENTITY_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec destination_country_parameters =
@@ -1896,6 +1940,8 @@ type nonrec rcs_suggested_action =
       [@ocaml.doc "A suggested action that opens a URL in the user's browser or a webview."]
   | Reply of rcs_reply_action
       [@ocaml.doc "A suggested reply that sends predefined text and postback data when tapped."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A suggested action displayed to the RCS message recipient. Can be a reply, open URL, dial \
    phone, show location, request location, or create calendar event."]
@@ -1985,6 +2031,8 @@ type nonrec rcs_content =
         "A file message containing a media file (image, video, audio, or PDF) with an optional \
          thumbnail."]
   | TextMessage of rcs_text_message [@ocaml.doc "A plain text RCS message."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The message body of an RCS message. Exactly one content type must be specified."]
 
 type nonrec rcs_suggested_action_list = rcs_suggested_action list [@@ocaml.doc ""]
@@ -2007,7 +2055,11 @@ type nonrec rcs_time_to_live = int [@@ocaml.doc ""]
 
 type nonrec rcs_message_traffic_type = string [@@ocaml.doc ""]
 
-type nonrec rcs_fallback_channel = SMS [@ocaml.doc ""] | MMS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rcs_fallback_channel =
+  | SMS [@ocaml.doc ""]
+  | MMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rcs_fallback_message_body = string [@@ocaml.doc ""]
 
@@ -2260,6 +2312,7 @@ type nonrec language_code =
   | PT_BR [@ocaml.doc ""]
   | ZH_CN [@ocaml.doc ""]
   | ZH_TW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec send_destination_number_verification_code_request = {
@@ -2328,6 +2381,7 @@ type nonrec requestable_number_type =
   | TOLL_FREE [@ocaml.doc ""]
   | TEN_DLC [@ocaml.doc ""]
   | SIMULATOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_sender_id_result = {
@@ -2620,7 +2674,9 @@ type nonrec registration_version_information = {
 type nonrec registration_version_information_list = registration_version_information list
 [@@ocaml.doc ""]
 
-type nonrec registration_version_filter_name = REGISTRATION_VERSION_STATUS [@ocaml.doc ""]
+type nonrec registration_version_filter_name =
+  | REGISTRATION_VERSION_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_version_filter = {
@@ -2639,6 +2695,7 @@ type nonrec registration_type_list = registration_type list [@@ocaml.doc ""]
 type nonrec registration_type_filter_name =
   | SUPPORTED_ASSOCIATION_RESOURCE_TYPE [@ocaml.doc ""]
   | SUPPORTED_ASSOCIATION_ISO_COUNTRY_CODE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_type_filter = {
@@ -2688,6 +2745,7 @@ type nonrec registration_status =
   | REQUIRES_UPDATES [@ocaml.doc ""]
   | CLOSED [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_section_display_hints = {
@@ -2758,6 +2816,7 @@ type nonrec registration_id_list = registration_id_or_arn list [@@ocaml.doc ""]
 type nonrec registration_filter_name =
   | REGISTRATION_TYPE [@ocaml.doc ""]
   | REGISTRATION_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_filter = {
@@ -2817,12 +2876,14 @@ type nonrec field_type =
   | SELECT [@ocaml.doc ""]
   | TEXT [@ocaml.doc ""]
   | ATTACHMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field_requirement =
   | REQUIRED [@ocaml.doc ""]
   | CONDITIONAL [@ocaml.doc ""]
   | OPTIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_field_definition = {
@@ -2850,9 +2911,13 @@ type nonrec attachment_status =
   | UPLOAD_COMPLETE [@ocaml.doc ""]
   | UPLOAD_FAILED [@ocaml.doc ""]
   | DELETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec attachment_upload_error_reason = INTERNAL_ERROR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec attachment_upload_error_reason =
+  | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec registration_attachments_information = {
   attachment_url : Smaws_Lib.Smithy_api.Types.string_ option;
@@ -2882,7 +2947,9 @@ type nonrec registration_attachments_information_list = registration_attachments
 
 type nonrec registration_attachment_id_list = registration_id_or_arn list [@@ocaml.doc ""]
 
-type nonrec registration_attachment_filter_name = ATTACHMENT_STATUS [@ocaml.doc ""]
+type nonrec registration_attachment_filter_name =
+  | ATTACHMENT_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_attachment_filter = {
@@ -2919,6 +2986,7 @@ type nonrec registration_association_metadata_list = registration_association_me
 type nonrec registration_association_filter_name =
   | RESOURCE_TYPE [@ocaml.doc ""]
   | ISO_COUNTRY_CODE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_association_filter = {
@@ -2983,6 +3051,7 @@ type nonrec rcs_agent_filter_name =
   | OPT_OUT_LIST_NAME [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
   | TWO_WAY_CHANNEL_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rcs_agent_filter = {
@@ -3050,6 +3119,7 @@ type nonrec put_registration_field_value_request = {
 type nonrec protect_configuration_rule_override_action =
   | ALLOW [@ocaml.doc ""]
   | BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_protect_configuration_rule_set_number_override_result = {
@@ -3124,7 +3194,10 @@ type nonrec put_opted_out_number_request = {
 
 type nonrec message_id = string [@@ocaml.doc ""]
 
-type nonrec message_feedback_status = RECEIVED [@ocaml.doc ""] | FAILED [@ocaml.doc ""]
+type nonrec message_feedback_status =
+  | RECEIVED [@ocaml.doc ""]
+  | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_message_feedback_result = {
@@ -3147,6 +3220,7 @@ type nonrec keyword_action =
   | AUTOMATIC_RESPONSE [@ocaml.doc ""]
   | OPT_OUT [@ocaml.doc ""]
   | OPT_IN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_keyword_result = {
@@ -3218,6 +3292,7 @@ type nonrec protect_configuration_rule_set_number_override_filter_name =
   | EXPIRES_AFTER [@ocaml.doc ""]
   | CREATED_BEFORE [@ocaml.doc ""]
   | CREATED_AFTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protect_configuration_rule_set_number_override_filter_item = {
@@ -3257,6 +3332,7 @@ type nonrec protect_configuration_id_list = protect_configuration_id_or_arn list
 type nonrec protect_configuration_filter_name =
   | ACCOUNT_DEFAULT [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protect_configuration_filter = {
@@ -3271,6 +3347,7 @@ type nonrec protect_configuration_filter_list = protect_configuration_filter lis
 type nonrec pool_origination_identities_filter_name =
   | ISO_COUNTRY_CODE [@ocaml.doc ""]
   | NUMBER_CAPABILITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pool_origination_identities_filter = {
@@ -3342,6 +3419,7 @@ type nonrec pool_filter_name =
   | SHARED_ROUTES_ENABLED [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
   | TWO_WAY_CHANNEL_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pool_filter = {
@@ -3745,7 +3823,11 @@ type nonrec describe_sender_ids_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec owner = SELF [@ocaml.doc ""] | SHARED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec owner =
+  | SELF [@ocaml.doc ""]
+  | SHARED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec describe_sender_ids_request = {
   owner : owner option;
@@ -4021,12 +4103,14 @@ type nonrec country_launch_status =
   | PARTIAL [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec carrier_status =
   | PENDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec carrier_status_information = {
@@ -4072,7 +4156,9 @@ type nonrec describe_rcs_agent_country_launch_status_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec country_launch_status_filter_name = COUNTRY_LAUNCH_STATUS [@ocaml.doc ""]
+type nonrec country_launch_status_filter_name =
+  | COUNTRY_LAUNCH_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec country_launch_status_filter = {
@@ -4245,6 +4331,7 @@ type nonrec phone_number_filter_name =
   | OPT_OUT_LIST_NAME [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
   | TWO_WAY_CHANNEL_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec phone_number_filter = {
@@ -4360,7 +4447,10 @@ type nonrec describe_opted_out_numbers_result = {
 
 type nonrec opted_out_number_list = phone_number list [@@ocaml.doc ""]
 
-type nonrec opted_out_filter_name = END_USER_OPTED_OUT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec opted_out_filter_name =
+  | END_USER_OPTED_OUT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec opted_out_filter = {
   values : filter_value_list; [@ocaml.doc "An array of values to filter for."]
@@ -4394,11 +4484,17 @@ type nonrec describe_opted_out_numbers_request = {
 
 type nonrec notify_template_version = int [@@ocaml.doc ""]
 
-type nonrec notify_template_type = OTP_VERIFICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec notify_template_type =
+  | OTP_VERIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec notify_configuration_tier_list = notify_configuration_tier list [@@ocaml.doc ""]
 
-type nonrec notify_template_status = ACTIVE [@ocaml.doc ""] | INACTIVE [@ocaml.doc ""]
+type nonrec notify_template_status =
+  | ACTIVE [@ocaml.doc ""]
+  | INACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_language_code = string [@@ocaml.doc ""]
@@ -4449,6 +4545,7 @@ type nonrec notify_template_filter_name =
   | SUPPORTED_COUNTRIES [@ocaml.doc ""]
   | LANGUAGE_CODE [@ocaml.doc ""]
   | SUPPORTED_VOICE_IDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_template_filter = {
@@ -4535,6 +4632,7 @@ type nonrec notify_configuration_filter_name =
   | STATUS [@ocaml.doc ""]
   | DELETION_PROTECTION_ENABLED [@ocaml.doc ""]
   | TIER_UPGRADE_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_configuration_filter = {
@@ -4585,7 +4683,10 @@ type nonrec describe_keywords_result = {
 
 type nonrec keyword_list = keyword list [@@ocaml.doc ""]
 
-type nonrec keyword_filter_name = KEYWORD_ACTION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec keyword_filter_name =
+  | KEYWORD_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec keyword_filter = {
   values : filter_value_list; [@ocaml.doc "An array values to filter for."]
@@ -4665,6 +4766,7 @@ type nonrec configuration_set_filter_name =
   | DEFAULT_SENDER_ID [@ocaml.doc ""]
   | DEFAULT_MESSAGE_FEEDBACK_ENABLED [@ocaml.doc ""]
   | PROTECT_CONFIGURATION_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_set_filter = {
@@ -4700,6 +4802,7 @@ type nonrec account_limit_name =
   | REGISTRATIONS [@ocaml.doc ""]
   | REGISTRATION_ATTACHMENTS [@ocaml.doc ""]
   | VERIFIED_DESTINATION_NUMBERS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_limit = {
@@ -4736,6 +4839,7 @@ type nonrec describe_account_limits_request = {
 type nonrec account_attribute_name =
   | ACCOUNT_TIER [@ocaml.doc ""]
   | DEFAULT_PROTECT_CONFIGURATION_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_attribute = {
@@ -5897,6 +6001,7 @@ type nonrec phone_number_type =
   | LANDLINE [@ocaml.doc ""]
   | OTHER [@ocaml.doc ""]
   | INVALID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec carrier_lookup_result = {

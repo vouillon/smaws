@@ -64,7 +64,7 @@ let service_action_name_to_yojson = string_to_yojson
 let service_action_description_to_yojson = string_to_yojson
 
 let service_action_definition_type_to_yojson (x : service_action_definition_type) =
-  match x with SsmAutomation -> `String "SSM_AUTOMATION"
+  match x with SsmAutomation -> `String "SSM_AUTOMATION" | Unknown_value v -> `String v
 
 let service_action_summary_to_yojson (x : service_action_summary) =
   assoc_to_yojson
@@ -83,6 +83,7 @@ let service_action_definition_key_to_yojson (x : service_action_definition_key) 
   | AssumeRole -> `String "AssumeRole"
   | Version -> `String "Version"
   | Name -> `String "Name"
+  | Unknown_value v -> `String v
 
 let service_action_definition_map_to_yojson tree =
   map_to_yojson service_action_definition_key_to_yojson service_action_definition_value_to_yojson
@@ -129,6 +130,7 @@ let stack_set_operation_type_to_yojson (x : stack_set_operation_type) =
   | DELETE -> `String "DELETE"
   | UPDATE -> `String "UPDATE"
   | CREATE -> `String "CREATE"
+  | Unknown_value v -> `String v
 
 let update_provisioning_preferences_to_yojson (x : update_provisioning_preferences) =
   assoc_to_yojson
@@ -175,12 +177,16 @@ let provisioning_artifact_type_to_yojson (x : provisioning_artifact_type) =
   | MARKETPLACE_CAR -> `String "MARKETPLACE_CAR"
   | MARKETPLACE_AMI -> `String "MARKETPLACE_AMI"
   | CLOUD_FORMATION_TEMPLATE -> `String "CLOUD_FORMATION_TEMPLATE"
+  | Unknown_value v -> `String v
 
 let creation_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let provisioning_artifact_active_to_yojson = bool_to_yojson
 
 let provisioning_artifact_guidance_to_yojson (x : provisioning_artifact_guidance) =
-  match x with DEPRECATED -> `String "DEPRECATED" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | DEPRECATED -> `String "DEPRECATED"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let source_revision_to_yojson = string_to_yojson
 
@@ -209,6 +215,7 @@ let status_to_yojson (x : status) =
   | FAILED -> `String "FAILED"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let update_provisioning_artifact_output_to_yojson (x : update_provisioning_artifact_output) =
   assoc_to_yojson
@@ -236,7 +243,10 @@ let update_provisioning_artifact_input_to_yojson (x : update_provisioning_artifa
 let property_value_to_yojson = string_to_yojson
 
 let property_key_to_yojson (x : property_key) =
-  match x with LaunchRole -> `String "LAUNCH_ROLE" | Owner -> `String "OWNER"
+  match x with
+  | LaunchRole -> `String "LAUNCH_ROLE"
+  | Owner -> `String "OWNER"
+  | Unknown_value v -> `String v
 
 let provisioned_product_properties_to_yojson tree =
   map_to_yojson property_key_to_yojson property_value_to_yojson tree
@@ -248,6 +258,7 @@ let record_status_to_yojson (x : record_status) =
   | IN_PROGRESS_IN_ERROR -> `String "IN_PROGRESS_IN_ERROR"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let update_provisioned_product_properties_output_to_yojson
     (x : update_provisioned_product_properties_output) =
@@ -373,6 +384,7 @@ let product_type_to_yojson (x : product_type) =
   | TERRAFORM_OPEN_SOURCE -> `String "TERRAFORM_OPEN_SOURCE"
   | MARKETPLACE -> `String "MARKETPLACE"
   | CLOUD_FORMATION_TEMPLATE -> `String "CLOUD_FORMATION_TEMPLATE"
+  | Unknown_value v -> `String v
 
 let product_view_distributor_to_yojson = string_to_yojson
 let has_default_path_to_yojson = bool_to_yojson
@@ -398,7 +410,10 @@ let product_view_summary_to_yojson (x : product_view_summary) =
     ]
 
 let resource_ar_n_to_yojson = string_to_yojson
-let source_type_to_yojson (x : source_type) = match x with CODESTAR -> `String "CODESTAR"
+
+let source_type_to_yojson (x : source_type) =
+  match x with CODESTAR -> `String "CODESTAR" | Unknown_value v -> `String v
+
 let code_star_connection_arn_to_yojson = string_to_yojson
 let repository_to_yojson = string_to_yojson
 let repository_branch_to_yojson = string_to_yojson
@@ -419,7 +434,10 @@ let source_connection_parameters_to_yojson (x : source_connection_parameters) =
 let last_sync_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let last_sync_status_to_yojson (x : last_sync_status) =
-  match x with FAILED -> `String "FAILED" | SUCCEEDED -> `String "SUCCEEDED"
+  match x with
+  | FAILED -> `String "FAILED"
+  | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let last_sync_status_message_to_yojson = string_to_yojson
 let last_successful_sync_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -497,6 +515,7 @@ let share_status_to_yojson (x : share_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let update_portfolio_share_output_to_yojson (x : update_portfolio_share_output) =
   assoc_to_yojson
@@ -510,6 +529,7 @@ let organization_node_type_to_yojson (x : organization_node_type) =
   | ACCOUNT -> `String "ACCOUNT"
   | ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT"
   | ORGANIZATION -> `String "ORGANIZATION"
+  | Unknown_value v -> `String v
 
 let organization_node_value_to_yojson = string_to_yojson
 
@@ -658,6 +678,7 @@ let stack_instance_status_to_yojson (x : stack_instance_status) =
   | INOPERABLE -> `String "INOPERABLE"
   | OUTDATED -> `String "OUTDATED"
   | CURRENT -> `String "CURRENT"
+  | Unknown_value v -> `String v
 
 let stack_instance_to_yojson (x : stack_instance) =
   assoc_to_yojson
@@ -672,7 +693,7 @@ let stack_instances_to_yojson tree = list_to_yojson stack_instance_to_yojson tre
 let provisioning_artifact_property_value_to_yojson = string_to_yojson
 
 let provisioning_artifact_property_name_to_yojson (x : provisioning_artifact_property_name) =
-  match x with Id -> `String "Id"
+  match x with Id -> `String "Id" | Unknown_value v -> `String v
 
 let source_provisioning_artifact_properties_map_to_yojson tree =
   map_to_yojson provisioning_artifact_property_name_to_yojson
@@ -682,7 +703,10 @@ let source_provisioning_artifact_properties_to_yojson tree =
   list_to_yojson source_provisioning_artifact_properties_map_to_yojson tree
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let sort_field_to_yojson = string_to_yojson
 let namespaces_to_yojson tree = list_to_yojson account_id_to_yojson tree
@@ -729,6 +753,7 @@ let service_action_association_error_code_to_yojson (x : service_action_associat
   | LimitExceededException -> `String "LIMIT_EXCEEDED"
   | InternalFailure -> `String "INTERNAL_FAILURE"
   | DuplicateResourceException -> `String "DUPLICATE_RESOURCE"
+  | Unknown_value v -> `String v
 
 let search_provisioned_products_page_size_to_yojson = int_to_yojson
 
@@ -739,6 +764,7 @@ let provisioned_product_status_to_yojson (x : provisioned_product_status) =
   | TAINTED -> `String "TAINTED"
   | UNDER_CHANGE -> `String "UNDER_CHANGE"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let provisioned_product_status_message_to_yojson = string_to_yojson
 let physical_id_to_yojson = string_to_yojson
@@ -785,7 +811,11 @@ let search_provisioned_products_output_to_yojson (x : search_provisioned_product
     ]
 
 let access_level_filter_key_to_yojson (x : access_level_filter_key) =
-  match x with USER -> `String "User" | ROLE -> `String "Role" | ACCOUNT -> `String "Account"
+  match x with
+  | USER -> `String "User"
+  | ROLE -> `String "Role"
+  | ACCOUNT -> `String "Account"
+  | Unknown_value v -> `String v
 
 let access_level_filter_value_to_yojson = string_to_yojson
 
@@ -802,7 +832,7 @@ let provisioned_product_view_filter_values_to_yojson tree =
   list_to_yojson provisioned_product_view_filter_value_to_yojson tree
 
 let provisioned_product_view_filter_by_to_yojson (x : provisioned_product_view_filter_by) =
-  match x with SearchQuery -> `String "SearchQuery"
+  match x with SearchQuery -> `String "SearchQuery" | Unknown_value v -> `String v
 
 let provisioned_product_filters_to_yojson tree =
   map_to_yojson provisioned_product_view_filter_by_to_yojson
@@ -861,6 +891,7 @@ let product_view_filter_by_to_yojson (x : product_view_filter_by) =
   | ProductType -> `String "ProductType"
   | Owner -> `String "Owner"
   | FullTextSearch -> `String "FullTextSearch"
+  | Unknown_value v -> `String v
 
 let product_view_filters_to_yojson tree =
   map_to_yojson product_view_filter_by_to_yojson product_view_filter_values_to_yojson tree
@@ -872,6 +903,7 @@ let product_view_sort_by_to_yojson (x : product_view_sort_by) =
   | CreationDate -> `String "CreationDate"
   | VersionCount -> `String "VersionCount"
   | Title -> `String "Title"
+  | Unknown_value v -> `String v
 
 let search_products_input_to_yojson (x : search_products_input) =
   assoc_to_yojson
@@ -894,7 +926,9 @@ let search_products_as_admin_output_to_yojson (x : search_products_as_admin_outp
     ]
 
 let page_size_to_yojson = int_to_yojson
-let product_source_to_yojson (x : product_source) = match x with ACCOUNT -> `String "ACCOUNT"
+
+let product_source_to_yojson (x : product_source) =
+  match x with ACCOUNT -> `String "ACCOUNT" | Unknown_value v -> `String v
 
 let search_products_as_admin_input_to_yojson (x : search_products_as_admin_input) =
   assoc_to_yojson
@@ -920,6 +954,7 @@ let resource_attribute_to_yojson (x : resource_attribute) =
   | CREATIONPOLICY -> `String "CREATIONPOLICY"
   | METADATA -> `String "METADATA"
   | PROPERTIES -> `String "PROPERTIES"
+  | Unknown_value v -> `String v
 
 let scope_to_yojson tree = list_to_yojson resource_attribute_to_yojson tree
 let provisioned_product_id_to_yojson = string_to_yojson
@@ -974,6 +1009,7 @@ let requires_recreation_to_yojson (x : requires_recreation) =
   | ALWAYS -> `String "ALWAYS"
   | CONDITIONALLY -> `String "CONDITIONALLY"
   | NEVER -> `String "NEVER"
+  | Unknown_value v -> `String v
 
 let resource_target_definition_to_yojson (x : resource_target_definition) =
   assoc_to_yojson
@@ -1006,7 +1042,11 @@ let resource_detail_to_yojson (x : resource_detail) =
 let resource_details_to_yojson tree = list_to_yojson resource_detail_to_yojson tree
 
 let change_action_to_yojson (x : change_action) =
-  match x with REMOVE -> `String "REMOVE" | MODIFY -> `String "MODIFY" | ADD -> `String "ADD"
+  match x with
+  | REMOVE -> `String "REMOVE"
+  | MODIFY -> `String "MODIFY"
+  | ADD -> `String "ADD"
+  | Unknown_value v -> `String v
 
 let logical_resource_id_to_yojson = string_to_yojson
 let physical_resource_id_to_yojson = string_to_yojson
@@ -1017,9 +1057,13 @@ let replacement_to_yojson (x : replacement) =
   | CONDITIONAL -> `String "CONDITIONAL"
   | FALSE -> `String "FALSE"
   | TRUE -> `String "TRUE"
+  | Unknown_value v -> `String v
 
 let evaluation_type_to_yojson (x : evaluation_type) =
-  match x with DYNAMIC -> `String "DYNAMIC" | STATIC -> `String "STATIC"
+  match x with
+  | DYNAMIC -> `String "DYNAMIC"
+  | STATIC -> `String "STATIC"
+  | Unknown_value v -> `String v
 
 let causing_entity_to_yojson = string_to_yojson
 
@@ -1053,6 +1097,7 @@ let portfolio_share_type_to_yojson (x : portfolio_share_type) =
   | AWS_ORGANIZATIONS -> `String "AWS_ORGANIZATIONS"
   | AWS_SERVICECATALOG -> `String "AWS_SERVICECATALOG"
   | IMPORTED -> `String "IMPORTED"
+  | Unknown_value v -> `String v
 
 let reject_portfolio_share_input_to_yojson (x : reject_portfolio_share_input) =
   assoc_to_yojson
@@ -1214,7 +1259,7 @@ let provisioning_artifact_details_to_yojson tree =
 let provisioned_product_plan_name_to_yojson = string_to_yojson
 
 let provisioned_product_plan_type_to_yojson (x : provisioned_product_plan_type) =
-  match x with CLOUDFORMATION -> `String "CLOUDFORMATION"
+  match x with CLOUDFORMATION -> `String "CLOUDFORMATION" | Unknown_value v -> `String v
 
 let provisioned_product_plan_summary_to_yojson (x : provisioned_product_plan_summary) =
   assoc_to_yojson
@@ -1239,6 +1284,7 @@ let provisioned_product_plan_status_to_yojson (x : provisioned_product_plan_stat
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_SUCCESS -> `String "CREATE_SUCCESS"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let notification_arn_to_yojson = string_to_yojson
 let notification_arns_to_yojson tree = list_to_yojson notification_arn_to_yojson tree
@@ -1294,7 +1340,10 @@ let product_arn_to_yojson = string_to_yojson
 let principal_ar_n_to_yojson = string_to_yojson
 
 let principal_type_to_yojson (x : principal_type) =
-  match x with IAM_PATTERN -> `String "IAM_PATTERN" | IAM -> `String "IAM"
+  match x with
+  | IAM_PATTERN -> `String "IAM_PATTERN"
+  | IAM -> `String "IAM"
+  | Unknown_value v -> `String v
 
 let principal_to_yojson (x : principal) =
   assoc_to_yojson
@@ -1311,6 +1360,7 @@ let describe_portfolio_share_type_to_yojson (x : describe_portfolio_share_type) 
   | ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT"
   | ORGANIZATION -> `String "ORGANIZATION"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let boolean__to_yojson = bool_to_yojson
 
@@ -1333,7 +1383,10 @@ let notify_update_provisioned_product_engine_workflow_result_output_to_yojson = 
 let engine_workflow_token_to_yojson = string_to_yojson
 
 let engine_workflow_status_to_yojson (x : engine_workflow_status) =
-  match x with FAILED -> `String "FAILED" | SUCCEEDED -> `String "SUCCEEDED"
+  match x with
+  | FAILED -> `String "FAILED"
+  | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let engine_workflow_failure_reason_to_yojson = string_to_yojson
 
@@ -1779,6 +1832,7 @@ let access_status_to_yojson (x : access_status) =
   | DISABLED -> `String "DISABLED"
   | UNDER_CHANGE -> `String "UNDER_CHANGE"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let get_aws_organizations_access_status_output_to_yojson
     (x : get_aws_organizations_access_status_output) =
@@ -2176,6 +2230,7 @@ let copy_product_status_to_yojson (x : copy_product_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let describe_copy_product_status_output_to_yojson (x : describe_copy_product_status_output) =
   assoc_to_yojson
@@ -2446,7 +2501,9 @@ let create_constraint_input_to_yojson (x : create_constraint_input) =
 let copy_product_output_to_yojson (x : copy_product_output) =
   assoc_to_yojson [ ("CopyProductToken", option_to_yojson id_to_yojson x.copy_product_token) ]
 
-let copy_option_to_yojson (x : copy_option) = match x with CopyTags -> `String "CopyTags"
+let copy_option_to_yojson (x : copy_option) =
+  match x with CopyTags -> `String "CopyTags" | Unknown_value v -> `String v
+
 let copy_options_to_yojson tree = list_to_yojson copy_option_to_yojson tree
 
 let copy_product_input_to_yojson (x : copy_product_input) =

@@ -45,7 +45,7 @@ let service_namespace_of_yojson (tree : t) path =
     | `String "ec2" -> EC2
     | `String "ecs" -> ECS
     | `String "autoscaling" -> AUTOSCALING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceNamespace" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceNamespace")
      : service_namespace)
     : service_namespace)
@@ -62,7 +62,7 @@ let scalable_dimension_of_yojson (tree : t) path =
     | `String "ec2:spot-fleet-request:TargetCapacity" -> EC2SpotFleetRequestTargetCapacity
     | `String "ecs:service:DesiredCount" -> ECSServiceDesiredCount
     | `String "autoscaling:autoScalingGroup:DesiredCapacity" -> AutoScalingGroupDesiredCapacity
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalableDimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalableDimension")
      : scalable_dimension)
     : scalable_dimension)
@@ -84,7 +84,7 @@ let scaling_metric_type_of_yojson (tree : t) path =
     | `String "ASGAverageNetworkOut" -> ASGAverageNetworkOut
     | `String "ASGAverageNetworkIn" -> ASGAverageNetworkIn
     | `String "ASGAverageCPUUtilization" -> ASGAverageCPUUtilization
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalingMetricType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingMetricType")
      : scaling_metric_type)
     : scaling_metric_type)
@@ -97,7 +97,9 @@ let predefined_scaling_metric_specification_of_yojson tree path =
      resource_label =
        option_of_yojson (value_for_key resource_label_of_yojson "ResourceLabel") _list path;
      predefined_scaling_metric_type =
-       value_for_key scaling_metric_type_of_yojson "PredefinedScalingMetricType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : scaling_metric_type)
+         scaling_metric_type_of_yojson "PredefinedScalingMetricType" _list path;
    }
     : predefined_scaling_metric_specification)
 
@@ -123,7 +125,7 @@ let metric_statistic_of_yojson (tree : t) path =
     | `String "Maximum" -> Maximum
     | `String "Minimum" -> Minimum
     | `String "Average" -> Average
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricStatistic")
      : metric_statistic)
     : metric_statistic)
@@ -134,7 +136,10 @@ let customized_scaling_metric_specification_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = option_of_yojson (value_for_key metric_unit_of_yojson "Unit") _list path;
-     statistic = value_for_key metric_statistic_of_yojson "Statistic" _list path;
+     statistic =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_statistic)
+         metric_statistic_of_yojson "Statistic" _list path;
      dimensions =
        option_of_yojson (value_for_key metric_dimensions_of_yojson "Dimensions") _list path;
      namespace = value_for_key_or ~default:"" metric_namespace_of_yojson "Namespace" _list path;
@@ -180,7 +185,7 @@ let load_metric_type_of_yojson (tree : t) path =
     | `String "ASGTotalNetworkOut" -> ASGTotalNetworkOut
     | `String "ASGTotalNetworkIn" -> ASGTotalNetworkIn
     | `String "ASGTotalCPUUtilization" -> ASGTotalCPUUtilization
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LoadMetricType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LoadMetricType")
      : load_metric_type)
     : load_metric_type)
@@ -191,7 +196,9 @@ let predefined_load_metric_specification_of_yojson tree path =
      resource_label =
        option_of_yojson (value_for_key resource_label_of_yojson "ResourceLabel") _list path;
      predefined_load_metric_type =
-       value_for_key load_metric_type_of_yojson "PredefinedLoadMetricType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : load_metric_type)
+         load_metric_type_of_yojson "PredefinedLoadMetricType" _list path;
    }
     : predefined_load_metric_specification)
 
@@ -199,7 +206,10 @@ let customized_load_metric_specification_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = option_of_yojson (value_for_key metric_unit_of_yojson "Unit") _list path;
-     statistic = value_for_key metric_statistic_of_yojson "Statistic" _list path;
+     statistic =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_statistic)
+         metric_statistic_of_yojson "Statistic" _list path;
      dimensions =
        option_of_yojson (value_for_key metric_dimensions_of_yojson "Dimensions") _list path;
      namespace = value_for_key_or ~default:"" metric_namespace_of_yojson "Namespace" _list path;
@@ -214,9 +224,7 @@ let predictive_scaling_max_capacity_behavior_of_yojson (tree : t) path =
     | `String "SetMaxCapacityAboveForecastCapacity" -> SetMaxCapacityAboveForecastCapacity
     | `String "SetMaxCapacityToForecastCapacity" -> SetMaxCapacityToForecastCapacity
     | `String "SetForecastCapacityToMaxCapacity" -> SetForecastCapacityToMaxCapacity
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "PredictiveScalingMaxCapacityBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PredictiveScalingMaxCapacityBehavior")
      : predictive_scaling_max_capacity_behavior)
     : predictive_scaling_max_capacity_behavior)
@@ -225,8 +233,7 @@ let predictive_scaling_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "ForecastOnly" -> ForecastOnly
     | `String "ForecastAndScale" -> ForecastAndScale
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PredictiveScalingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PredictiveScalingMode")
      : predictive_scaling_mode)
     : predictive_scaling_mode)
@@ -235,8 +242,7 @@ let scaling_policy_update_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "ReplaceExternalPolicies" -> ReplaceExternalPolicies
     | `String "KeepExternalPolicies" -> KeepExternalPolicies
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScalingPolicyUpdateBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingPolicyUpdateBehavior")
      : scaling_policy_update_behavior)
     : scaling_policy_update_behavior)
@@ -286,10 +292,16 @@ let scaling_instruction_of_yojson tree path =
          "TargetTrackingConfigurations" _list path;
      max_capacity = value_for_key_or ~default:0 resource_capacity_of_yojson "MaxCapacity" _list path;
      min_capacity = value_for_key_or ~default:0 resource_capacity_of_yojson "MinCapacity" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : scaling_instruction)
 
@@ -334,7 +346,7 @@ let scaling_status_code_of_yojson (tree : t) path =
     | `String "Active" -> Active
     | `String "PartiallyActive" -> PartiallyActive
     | `String "Inactive" -> Inactive
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalingStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingStatusCode")
      : scaling_status_code)
     : scaling_status_code)
@@ -344,7 +356,7 @@ let policy_name_of_yojson = string_of_yojson
 let policy_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TargetTrackingScaling" -> TargetTrackingScaling
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyType")
      : policy_type)
     : policy_type)
@@ -356,7 +368,10 @@ let scaling_policy_of_yojson tree path =
        option_of_yojson
          (value_for_key target_tracking_configuration_of_yojson "TargetTrackingConfiguration")
          _list path;
-     policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "PolicyType" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "PolicyName" _list path;
    }
     : scaling_policy)
@@ -373,8 +388,7 @@ let scaling_plan_status_code_of_yojson (tree : t) path =
     | `String "CreationInProgress" -> CreationInProgress
     | `String "ActiveWithProblems" -> ActiveWithProblems
     | `String "Active" -> Active
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScalingPlanStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingPlanStatusCode")
      : scaling_plan_status_code)
     : scaling_plan_status_code)
@@ -388,7 +402,10 @@ let scaling_plan_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_type_of_yojson "StatusStartTime") _list path;
      status_message =
        option_of_yojson (value_for_key xml_string_of_yojson "StatusMessage") _list path;
-     status_code = value_for_key scaling_plan_status_code_of_yojson "StatusCode" _list path;
+     status_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : scaling_plan_status_code)
+         scaling_plan_status_code_of_yojson "StatusCode" _list path;
      scaling_instructions =
        value_for_key_or ~default:[] scaling_instructions_of_yojson "ScalingInstructions" _list path;
      application_source =
@@ -410,13 +427,21 @@ let scaling_plan_resource_of_yojson tree path =
      scaling_status_message =
        option_of_yojson (value_for_key xml_string_of_yojson "ScalingStatusMessage") _list path;
      scaling_status_code =
-       value_for_key scaling_status_code_of_yojson "ScalingStatusCode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : scaling_status_code)
+         scaling_status_code_of_yojson "ScalingStatusCode" _list path;
      scaling_policies =
        option_of_yojson (value_for_key scaling_policies_of_yojson "ScalingPolicies") _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      scaling_plan_version =
        value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
      scaling_plan_name =
@@ -462,7 +487,7 @@ let forecast_data_type_of_yojson (tree : t) path =
     | `String "ScheduledActionMinCapacity" -> ScheduledActionMinCapacity
     | `String "LoadForecast" -> LoadForecast
     | `String "CapacityForecast" -> CapacityForecast
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ForecastDataType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ForecastDataType")
      : forecast_data_type)
     : forecast_data_type)
@@ -478,10 +503,19 @@ let get_scaling_plan_resource_forecast_data_request_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_type_of_yojson "StartTime" _list path;
-     forecast_data_type = value_for_key forecast_data_type_of_yojson "ForecastDataType" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     forecast_data_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : forecast_data_type)
+         forecast_data_type_of_yojson "ForecastDataType" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id = value_for_key_or ~default:"" xml_string_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      scaling_plan_version =
        value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
      scaling_plan_name =

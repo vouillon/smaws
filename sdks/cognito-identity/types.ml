@@ -143,7 +143,10 @@ type nonrec untag_resource_input = {
 
 type nonrec identity_id = string [@@ocaml.doc ""]
 
-type nonrec error_code = INTERNAL_SERVER_ERROR [@ocaml.doc ""] | ACCESS_DENIED [@ocaml.doc ""]
+type nonrec error_code =
+  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
+  | ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unprocessed_identity_id = {
@@ -237,11 +240,16 @@ type nonrec role_type = string [@@ocaml.doc ""]
 
 type nonrec roles_map = (role_type * arn_string) list [@@ocaml.doc ""]
 
-type nonrec role_mapping_type = RULES [@ocaml.doc ""] | TOKEN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec role_mapping_type =
+  | RULES [@ocaml.doc ""]
+  | TOKEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ambiguous_role_resolution_type =
   | DENY [@ocaml.doc ""]
   | AUTHENTICATED_ROLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec claim_name = string [@@ocaml.doc ""]
@@ -251,6 +259,7 @@ type nonrec mapping_rule_match_type =
   | STARTS_WITH [@ocaml.doc ""]
   | CONTAINS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec claim_value = string [@@ocaml.doc ""]

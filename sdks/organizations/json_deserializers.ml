@@ -8,8 +8,7 @@ let responsibility_transfer_id_of_yojson = string_of_yojson
 let responsibility_transfer_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BILLING" -> BILLING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResponsibilityTransferType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResponsibilityTransferType")
      : responsibility_transfer_type)
     : responsibility_transfer_type)
@@ -22,8 +21,7 @@ let responsibility_transfer_status_of_yojson (tree : t) path =
     | `String "CANCELED" -> CANCELED
     | `String "DECLINED" -> DECLINED
     | `String "REQUESTED" -> REQUESTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResponsibilityTransferStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResponsibilityTransferStatus")
      : responsibility_transfer_status)
     : responsibility_transfer_status)
@@ -154,8 +152,7 @@ let invalid_input_exception_reason_of_yojson (tree : t) path =
     | `String "INVALID_SYNTAX_POLICY_ID" -> INVALID_SYNTAX_POLICY
     | `String "INVALID_SYNTAX_ORGANIZATION_ARN" -> INVALID_SYNTAX_ORGANIZATION
     | `String "INVALID_PARTY_TYPE_TARGET" -> INVALID_PARTY_TYPE_TARGET
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InvalidInputExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvalidInputExceptionReason")
      : invalid_input_exception_reason)
     : invalid_input_exception_reason)
@@ -235,8 +232,7 @@ let constraint_violation_exception_reason_of_yojson (tree : t) path =
     | `String "OU_NUMBER_LIMIT_EXCEEDED" -> OU_NUMBER_LIMIT_EXCEEDED
     | `String "HANDSHAKE_RATE_LIMIT_EXCEEDED" -> HANDSHAKE_RATE_LIMIT_EXCEEDED
     | `String "ACCOUNT_NUMBER_LIMIT_EXCEEDED" -> ACCOUNT_NUMBER_LIMIT_EXCEEDED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConstraintViolationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConstraintViolationExceptionReason")
      : constraint_violation_exception_reason)
     : constraint_violation_exception_reason)
@@ -282,7 +278,7 @@ let policy_type_of_yojson (tree : t) path =
     | `String "TAG_POLICY" -> TAG_POLICY
     | `String "RESOURCE_CONTROL_POLICY" -> RESOURCE_CONTROL_POLICY
     | `String "SERVICE_CONTROL_POLICY" -> SERVICE_CONTROL_POLICY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyType")
      : policy_type)
     : policy_type)
@@ -451,7 +447,7 @@ let target_type_of_yojson (tree : t) path =
     | `String "ROOT" -> ROOT
     | `String "ORGANIZATIONAL_UNIT" -> ORGANIZATIONAL_UNIT
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetType")
      : target_type)
     : target_type)
@@ -493,7 +489,7 @@ let policy_type_status_of_yojson (tree : t) path =
     | `String "PENDING_DISABLE" -> PENDING_DISABLE
     | `String "PENDING_ENABLE" -> PENDING_ENABLE
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyTypeStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyTypeStatus")
      : policy_type_status)
     : policy_type_status)
@@ -655,7 +651,7 @@ let parent_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ORGANIZATIONAL_UNIT" -> ORGANIZATIONAL_UNIT
     | `String "ROOT" -> ROOT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParentType")
      : parent_type)
     : parent_type)
@@ -694,8 +690,7 @@ let organization_feature_set_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONSOLIDATED_BILLING" -> CONSOLIDATED_BILLING
     | `String "ALL" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OrganizationFeatureSet" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrganizationFeatureSet")
      : organization_feature_set)
     : organization_feature_set)
@@ -808,7 +803,10 @@ let list_policies_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filter = value_for_key policy_type_of_yojson "Filter" _list path;
+     filter =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "Filter" _list path;
    }
     : list_policies_request)
 
@@ -825,7 +823,10 @@ let list_policies_for_target_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filter = value_for_key policy_type_of_yojson "Filter" _list path;
+     filter =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "Filter" _list path;
      target_id = value_for_key_or ~default:"" policy_target_id_of_yojson "TargetId" _list path;
    }
     : list_policies_for_target_request)
@@ -870,7 +871,10 @@ let list_outbound_responsibility_transfers_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     type_ = value_for_key responsibility_transfer_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : responsibility_transfer_type)
+         responsibility_transfer_type_of_yojson "Type" _list path;
    }
     : list_outbound_responsibility_transfers_request)
 
@@ -911,7 +915,10 @@ let list_inbound_responsibility_transfers_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      id = option_of_yojson (value_for_key responsibility_transfer_id_of_yojson "Id") _list path;
-     type_ = value_for_key responsibility_transfer_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : responsibility_transfer_type)
+         responsibility_transfer_type_of_yojson "Type" _list path;
    }
     : list_inbound_responsibility_transfers_request)
 
@@ -923,7 +930,7 @@ let handshake_party_type_of_yojson (tree : t) path =
     | `String "EMAIL" -> EMAIL
     | `String "ORGANIZATION" -> ORGANIZATION
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HandshakePartyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakePartyType")
      : handshake_party_type)
     : handshake_party_type)
@@ -931,7 +938,10 @@ let handshake_party_type_of_yojson (tree : t) path =
 let handshake_party_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key handshake_party_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : handshake_party_type)
+         handshake_party_type_of_yojson "Type" _list path;
      id = value_for_key_or ~default:"" handshake_party_id_of_yojson "Id" _list path;
    }
     : handshake_party)
@@ -946,7 +956,7 @@ let handshake_state_of_yojson (tree : t) path =
     | `String "CANCELED" -> CANCELED
     | `String "OPEN" -> OPEN
     | `String "REQUESTED" -> REQUESTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HandshakeState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakeState")
      : handshake_state)
     : handshake_state)
@@ -958,7 +968,7 @@ let action_type_of_yojson (tree : t) path =
     | `String "APPROVE_ALL_FEATURES" -> APPROVE_ALL_FEATURES
     | `String "ENABLE_ALL_FEATURES" -> ENABLE_ALL_FEATURES
     | `String "INVITE" -> INVITE_ACCOUNT_TO_ORGANIZATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionType")
      : action_type)
     : action_type)
@@ -981,8 +991,7 @@ let handshake_resource_type_of_yojson (tree : t) path =
     | `String "ORGANIZATION_FEATURE_SET" -> ORGANIZATION_FEATURE_SET
     | `String "ORGANIZATION" -> ORGANIZATION
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "HandshakeResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakeResourceType")
      : handshake_resource_type)
     : handshake_resource_type)
@@ -1074,7 +1083,7 @@ let effective_policy_type_of_yojson (tree : t) path =
     | `String "AISERVICES_OPT_OUT_POLICY" -> AISERVICES_OPT_OUT_POLICY
     | `String "BACKUP_POLICY" -> BACKUP_POLICY
     | `String "TAG_POLICY" -> TAG_POLICY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EffectivePolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EffectivePolicyType")
      : effective_policy_type)
     : effective_policy_type)
@@ -1121,7 +1130,10 @@ let list_effective_policy_validation_errors_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     policy_type = value_for_key effective_policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : effective_policy_type)
+         effective_policy_type_of_yojson "PolicyType" _list path;
      account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : list_effective_policy_validation_errors_request)
@@ -1173,7 +1185,7 @@ let account_status_of_yojson (tree : t) path =
     | `String "PENDING_CLOSURE" -> PENDING_CLOSURE
     | `String "SUSPENDED" -> SUSPENDED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountStatus")
      : account_status)
     : account_status)
@@ -1185,7 +1197,7 @@ let account_state_of_yojson (tree : t) path =
     | `String "SUSPENDED" -> SUSPENDED
     | `String "ACTIVE" -> ACTIVE
     | `String "PENDING_ACTIVATION" -> PENDING_ACTIVATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountState")
      : account_state)
     : account_state)
@@ -1194,7 +1206,7 @@ let account_joined_method_of_yojson (tree : t) path =
   ((match tree with
     | `String "CREATED" -> CREATED
     | `String "INVITED" -> INVITED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountJoinedMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountJoinedMethod")
      : account_joined_method)
     : account_joined_method)
@@ -1249,7 +1261,7 @@ let create_account_state_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CreateAccountState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CreateAccountState")
      : create_account_state)
     : create_account_state)
@@ -1272,8 +1284,7 @@ let create_account_failure_reason_of_yojson (tree : t) path =
     | `String "INVALID_ADDRESS" -> INVALID_ADDRESS
     | `String "EMAIL_ALREADY_EXISTS" -> EMAIL_ALREADY_EXISTS
     | `String "ACCOUNT_LIMIT_EXCEEDED" -> ACCOUNT_LIMIT_EXCEEDED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CreateAccountFailureReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CreateAccountFailureReason")
      : create_account_failure_reason)
     : create_account_failure_reason)
@@ -1329,7 +1340,7 @@ let child_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ORGANIZATIONAL_UNIT" -> ORGANIZATIONAL_UNIT
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChildType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChildType")
      : child_type)
     : child_type)
@@ -1357,7 +1368,10 @@ let list_children_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     child_type = value_for_key child_type_of_yojson "ChildType" _list path;
+     child_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_type)
+         child_type_of_yojson "ChildType" _list path;
      parent_id = value_for_key_or ~default:"" parent_id_of_yojson "ParentId" _list path;
    }
     : list_children_request)
@@ -1396,7 +1410,10 @@ let list_accounts_with_invalid_effective_policy_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     policy_type = value_for_key effective_policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : effective_policy_type)
+         effective_policy_type_of_yojson "PolicyType" _list path;
    }
     : list_accounts_with_invalid_effective_policy_request)
 
@@ -1482,8 +1499,14 @@ let invite_organization_to_transfer_responsibility_request_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "StartTimestamp" _list path;
      notes = option_of_yojson (value_for_key handshake_notes_of_yojson "Notes") _list path;
-     target = value_for_key handshake_party_of_yojson "Target" _list path;
-     type_ = value_for_key responsibility_transfer_type_of_yojson "Type" _list path;
+     target =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : handshake_party_type); id = "" } : handshake_party)
+         handshake_party_of_yojson "Target" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : responsibility_transfer_type)
+         responsibility_transfer_type_of_yojson "Type" _list path;
    }
     : invite_organization_to_transfer_responsibility_request)
 
@@ -1507,10 +1530,7 @@ let handshake_constraint_violation_exception_reason_of_yojson (tree : t) path =
     | `String "ALREADY_IN_AN_ORGANIZATION" -> ALREADY_IN_AN_ORGANIZATION
     | `String "HANDSHAKE_RATE_LIMIT_EXCEEDED" -> HANDSHAKE_RATE_LIMIT_EXCEEDED
     | `String "ACCOUNT_NUMBER_LIMIT_EXCEEDED" -> ACCOUNT_NUMBER_LIMIT_EXCEEDED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "HandshakeConstraintViolationExceptionReason"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandshakeConstraintViolationExceptionReason")
      : handshake_constraint_violation_exception_reason)
     : handshake_constraint_violation_exception_reason)
@@ -1541,7 +1561,10 @@ let invite_account_to_organization_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      notes = option_of_yojson (value_for_key handshake_notes_of_yojson "Notes") _list path;
-     target = value_for_key handshake_party_of_yojson "Target" _list path;
+     target =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : handshake_party_type); id = "" } : handshake_party)
+         handshake_party_of_yojson "Target" _list path;
    }
     : invite_account_to_organization_request)
 
@@ -1564,8 +1587,7 @@ let iam_user_access_to_billing_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IAMUserAccessToBilling" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IAMUserAccessToBilling")
      : iam_user_access_to_billing)
     : iam_user_access_to_billing)
@@ -1588,7 +1610,10 @@ let enable_policy_type_response_of_yojson tree path =
 let enable_policy_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "PolicyType" _list path;
      root_id = value_for_key_or ~default:"" root_id_of_yojson "RootId" _list path;
    }
     : enable_policy_type_request)
@@ -1636,7 +1661,10 @@ let disable_policy_type_response_of_yojson tree path =
 let disable_policy_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "PolicyType" _list path;
      root_id = value_for_key_or ~default:"" root_id_of_yojson "RootId" _list path;
    }
     : disable_policy_type_request)
@@ -1739,7 +1767,10 @@ let describe_effective_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_id = option_of_yojson (value_for_key policy_target_id_of_yojson "TargetId") _list path;
-     policy_type = value_for_key effective_policy_type_of_yojson "PolicyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : effective_policy_type)
+         effective_policy_type_of_yojson "PolicyType" _list path;
    }
     : describe_effective_policy_request)
 
@@ -1819,7 +1850,10 @@ let create_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     type_ = value_for_key policy_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "Name" _list path;
      description =
        value_for_key_or ~default:"" policy_description_of_yojson "Description" _list path;
@@ -1871,10 +1905,7 @@ let access_denied_for_dependency_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE" ->
         ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AccessDeniedForDependencyExceptionReason"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedForDependencyExceptionReason")
      : access_denied_for_dependency_exception_reason)
     : access_denied_for_dependency_exception_reason)

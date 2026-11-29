@@ -7,7 +7,7 @@ let workgroup_status_of_yojson (tree : t) path =
     | `String "AVAILABLE" -> AVAILABLE
     | `String "MODIFYING" -> MODIFYING
     | `String "DELETING" -> DELETING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WorkgroupStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkgroupStatus")
      : workgroup_status)
     : workgroup_status)
@@ -114,8 +114,7 @@ let performance_target_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PerformanceTargetStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PerformanceTargetStatus")
      : performance_target_status)
     : performance_target_status)
@@ -263,7 +262,7 @@ let usage_limit_usage_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "serverless-compute" -> SERVERLESS_COMPUTE
     | `String "cross-region-datasharing" -> CROSS_REGION_DATASHARING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UsageLimitUsageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UsageLimitUsageType")
      : usage_limit_usage_type)
     : usage_limit_usage_type)
@@ -273,7 +272,7 @@ let usage_limit_period_of_yojson (tree : t) path =
     | `String "daily" -> DAILY
     | `String "weekly" -> WEEKLY
     | `String "monthly" -> MONTHLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UsageLimitPeriod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UsageLimitPeriod")
      : usage_limit_period)
     : usage_limit_period)
@@ -283,8 +282,7 @@ let usage_limit_breach_action_of_yojson (tree : t) path =
     | `String "log" -> LOG
     | `String "emit-metric" -> EMIT_METRIC
     | `String "deactivate" -> DEACTIVATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UsageLimitBreachAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UsageLimitBreachAction")
      : usage_limit_breach_action)
     : usage_limit_breach_action)
@@ -502,7 +500,7 @@ let snapshot_status_of_yojson (tree : t) path =
     | `String "CANCELLED" -> CANCELLED
     | `String "FAILED" -> FAILED
     | `String "COPYING" -> COPYING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotStatus")
      : snapshot_status)
     : snapshot_status)
@@ -716,7 +714,7 @@ let schedule_of_yojson (tree : t) path =
    | "cron" -> Cron (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
    | "at" ->
        At (Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Schedule" unknown)
+   | unknown -> Unknown_value unknown
     : schedule)
 
 let next_invocations_list_of_yojson tree path =
@@ -728,7 +726,7 @@ let state_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACTIVE" -> ACTIVE
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "State" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "State")
      : state)
     : state)
@@ -767,7 +765,7 @@ let target_action_of_yojson (tree : t) path =
   (match key with
    | "createSnapshot" ->
        CreateSnapshot (create_snapshot_schedule_action_parameters_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "TargetAction" unknown)
+   | unknown -> Unknown_value unknown
     : target_action)
 
 let scheduled_action_response_of_yojson tree path =
@@ -858,7 +856,7 @@ let log_export_of_yojson (tree : t) path =
     | `String "useractivitylog" -> USER_ACTIVITY_LOG
     | `String "userlog" -> USER_LOG
     | `String "connectionlog" -> CONNECTION_LOG
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogExport" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogExport")
      : log_export)
     : log_export)
@@ -870,7 +868,7 @@ let namespace_status_of_yojson (tree : t) path =
     | `String "AVAILABLE" -> AVAILABLE
     | `String "MODIFYING" -> MODIFYING
     | `String "DELETING" -> DELETING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NamespaceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NamespaceStatus")
      : namespace_status)
     : namespace_status)
@@ -1020,8 +1018,7 @@ let lakehouse_registration_of_yojson (tree : t) path =
   ((match tree with
     | `String "Register" -> REGISTER
     | `String "Deregister" -> DEREGISTER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LakehouseRegistration" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LakehouseRegistration")
      : lakehouse_registration)
     : lakehouse_registration)
@@ -1032,8 +1029,7 @@ let lakehouse_idc_registration_of_yojson (tree : t) path =
   ((match tree with
     | `String "Associate" -> ASSOCIATE
     | `String "Disassociate" -> DISASSOCIATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LakehouseIdcRegistration" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LakehouseIdcRegistration")
      : lakehouse_idc_registration)
     : lakehouse_idc_registration)
@@ -1543,7 +1539,7 @@ let offering_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL_UPFRONT" -> ALL_UPFRONT
     | `String "NO_UPFRONT" -> NO_UPFRONT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OfferingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OfferingType")
      : offering_type)
     : offering_type)
@@ -1917,8 +1913,7 @@ let managed_workgroup_status_of_yojson (tree : t) path =
     | `String "MODIFYING" -> MODIFYING
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ManagedWorkgroupStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ManagedWorkgroupStatus")
      : managed_workgroup_status)
     : managed_workgroup_status)
@@ -2787,7 +2782,10 @@ let create_usage_limit_request_of_yojson tree path =
      amount =
        value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "amount"
          _list path;
-     usage_type = value_for_key usage_limit_usage_type_of_yojson "usageType" _list path;
+     usage_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : usage_limit_usage_type)
+         usage_limit_usage_type_of_yojson "usageType" _list path;
      resource_arn =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "resourceArn" _list path;
@@ -2888,8 +2886,14 @@ let create_scheduled_action_request_of_yojson tree path =
      namespace_name =
        value_for_key_or ~default:"" namespace_name_of_yojson "namespaceName" _list path;
      role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "roleArn" _list path;
-     schedule = value_for_key schedule_of_yojson "schedule" _list path;
-     target_action = value_for_key target_action_of_yojson "targetAction" _list path;
+     schedule =
+       value_for_key_or
+         ~default:(Unknown_value "" : schedule)
+         schedule_of_yojson "schedule" _list path;
+     target_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_action)
+         target_action_of_yojson "targetAction" _list path;
      scheduled_action_name =
        value_for_key_or ~default:"" scheduled_action_name_of_yojson "scheduledActionName" _list path;
    }

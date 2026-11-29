@@ -102,7 +102,7 @@ let last_modified_date_to_yojson = timestamp_epoch_seconds_to_yojson
 let creation_date_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let pull_request_status_enum_to_yojson (x : pull_request_status_enum) =
-  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN"
+  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN" | Unknown_value v -> `String v
 
 let arn_to_yojson = string_to_yojson
 let reference_name_to_yojson = string_to_yojson
@@ -114,6 +114,7 @@ let merge_option_type_enum_to_yojson (x : merge_option_type_enum) =
   | THREE_WAY_MERGE -> `String "THREE_WAY_MERGE"
   | SQUASH_MERGE -> `String "SQUASH_MERGE"
   | FAST_FORWARD_MERGE -> `String "FAST_FORWARD_MERGE"
+  | Unknown_value v -> `String v
 
 let merge_metadata_to_yojson (x : merge_metadata) =
   assoc_to_yojson
@@ -252,7 +253,10 @@ let invalid_description_exception_to_yojson (x : invalid_description_exception) 
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let approval_state_to_yojson (x : approval_state) =
-  match x with REVOKE -> `String "REVOKE" | APPROVE -> `String "APPROVE"
+  match x with
+  | REVOKE -> `String "REVOKE"
+  | APPROVE -> `String "APPROVE"
+  | Unknown_value v -> `String v
 
 let update_pull_request_approval_state_input_to_yojson
     (x : update_pull_request_approval_state_input) =
@@ -570,6 +574,7 @@ let repository_trigger_event_enum_to_yojson (x : repository_trigger_event_enum) 
   | CREATE_REFERENCE -> `String "createReference"
   | UPDATE_REFERENCE -> `String "updateReference"
   | ALL -> `String "all"
+  | Unknown_value v -> `String v
 
 let repository_trigger_event_list_to_yojson tree =
   list_to_yojson repository_trigger_event_enum_to_yojson tree
@@ -684,6 +689,7 @@ let file_mode_type_enum_to_yojson (x : file_mode_type_enum) =
   | SYMLINK -> `String "SYMLINK"
   | NORMAL -> `String "NORMAL"
   | EXECUTABLE -> `String "EXECUTABLE"
+  | Unknown_value v -> `String v
 
 let symbolic_link_to_yojson (x : symbolic_link) =
   assoc_to_yojson
@@ -726,6 +732,7 @@ let sort_by_enum_to_yojson (x : sort_by_enum) =
   match x with
   | MODIFIED_DATE -> `String "lastModifiedDate"
   | REPOSITORY_NAME -> `String "repositoryName"
+  | Unknown_value v -> `String v
 
 let set_file_mode_entry_to_yojson (x : set_file_mode_entry) =
   assoc_to_yojson
@@ -830,6 +837,7 @@ let replacement_type_enum_to_yojson (x : replacement_type_enum) =
   | KEEP_DESTINATION -> `String "KEEP_DESTINATION"
   | KEEP_SOURCE -> `String "KEEP_SOURCE"
   | KEEP_BASE -> `String "KEEP_BASE"
+  | Unknown_value v -> `String v
 
 let replacement_content_required_exception_to_yojson (x : replacement_content_required_exception) =
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
@@ -848,7 +856,10 @@ let replace_content_entry_to_yojson (x : replace_content_entry) =
 let replace_content_entries_to_yojson tree = list_to_yojson replace_content_entry_to_yojson tree
 
 let relative_file_version_enum_to_yojson (x : relative_file_version_enum) =
-  match x with AFTER -> `String "AFTER" | BEFORE -> `String "BEFORE"
+  match x with
+  | AFTER -> `String "AFTER"
+  | BEFORE -> `String "BEFORE"
+  | Unknown_value v -> `String v
 
 let reference_type_not_supported_exception_to_yojson (x : reference_type_not_supported_exception) =
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
@@ -1050,6 +1061,7 @@ let pull_request_event_type_to_yojson (x : pull_request_event_type) =
   | PULL_REQUEST_SOURCE_REFERENCE_UPDATED -> `String "PULL_REQUEST_SOURCE_REFERENCE_UPDATED"
   | PULL_REQUEST_STATUS_CHANGED -> `String "PULL_REQUEST_STATUS_CHANGED"
   | PULL_REQUEST_CREATED -> `String "PULL_REQUEST_CREATED"
+  | Unknown_value v -> `String v
 
 let event_date_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -1079,7 +1091,10 @@ let approval_state_changed_event_metadata_to_yojson (x : approval_state_changed_
     ]
 
 let override_status_to_yojson (x : override_status) =
-  match x with REVOKE -> `String "REVOKE" | OVERRIDE -> `String "OVERRIDE"
+  match x with
+  | REVOKE -> `String "REVOKE"
+  | OVERRIDE -> `String "OVERRIDE"
+  | Unknown_value v -> `String v
 
 let approval_rule_overridden_event_metadata_to_yojson (x : approval_rule_overridden_event_metadata)
     =
@@ -1263,7 +1278,10 @@ let invalid_override_status_exception_to_yojson (x : invalid_override_status_exc
 let overridden_to_yojson = bool_to_yojson
 
 let order_enum_to_yojson (x : order_enum) =
-  match x with DESCENDING -> `String "descending" | ASCENDING -> `String "ascending"
+  match x with
+  | DESCENDING -> `String "descending"
+  | ASCENDING -> `String "ascending"
+  | Unknown_value v -> `String v
 
 let operation_not_allowed_exception_to_yojson (x : operation_not_allowed_exception) =
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
@@ -1274,6 +1292,7 @@ let object_type_enum_to_yojson (x : object_type_enum) =
   | GIT_LINK -> `String "GIT_LINK"
   | DIRECTORY -> `String "DIRECTORY"
   | FILE -> `String "FILE"
+  | Unknown_value v -> `String v
 
 let object_types_to_yojson (x : object_types) =
   assoc_to_yojson
@@ -1313,7 +1332,10 @@ let merge_pull_request_by_three_way_output_to_yojson (x : merge_pull_request_by_
   assoc_to_yojson [ ("pullRequest", option_to_yojson pull_request_to_yojson x.pull_request) ]
 
 let conflict_detail_level_type_enum_to_yojson (x : conflict_detail_level_type_enum) =
-  match x with LINE_LEVEL -> `String "LINE_LEVEL" | FILE_LEVEL -> `String "FILE_LEVEL"
+  match x with
+  | LINE_LEVEL -> `String "LINE_LEVEL"
+  | FILE_LEVEL -> `String "FILE_LEVEL"
+  | Unknown_value v -> `String v
 
 let conflict_resolution_strategy_type_enum_to_yojson (x : conflict_resolution_strategy_type_enum) =
   match x with
@@ -1321,6 +1343,7 @@ let conflict_resolution_strategy_type_enum_to_yojson (x : conflict_resolution_st
   | ACCEPT_DESTINATION -> `String "ACCEPT_DESTINATION"
   | ACCEPT_SOURCE -> `String "ACCEPT_SOURCE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let keep_empty_folders_to_yojson = bool_to_yojson
 
@@ -1430,7 +1453,11 @@ let merge_option_required_exception_to_yojson (x : merge_option_required_excepti
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let change_type_enum_to_yojson (x : change_type_enum) =
-  match x with DELETED -> `String "D" | MODIFIED -> `String "M" | ADDED -> `String "A"
+  match x with
+  | DELETED -> `String "D"
+  | MODIFIED -> `String "M"
+  | ADDED -> `String "A"
+  | Unknown_value v -> `String v
 
 let merge_operations_to_yojson (x : merge_operations) =
   assoc_to_yojson
@@ -2536,6 +2563,7 @@ let batch_get_repositories_error_code_enum_to_yojson (x : batch_get_repositories
   | ENCRYPTION_KEY_ACCESS_DENIED_EXCEPTION -> `String "EncryptionKeyAccessDeniedException"
   | ENCRYPTION_INTEGRITY_CHECKS_FAILED_EXCEPTION ->
       `String "EncryptionIntegrityChecksFailedException"
+  | Unknown_value v -> `String v
 
 let batch_get_repositories_error_to_yojson (x : batch_get_repositories_error) =
   assoc_to_yojson

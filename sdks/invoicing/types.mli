@@ -15,6 +15,7 @@ type nonrec validation_exception_reason =
   | MAX_INVOICE_UNITS_EXCEEDED [@ocaml.doc ""]
   | MAX_ACCOUNTS_EXCEEDED [@ocaml.doc ""]
   | NON_MEMBERS_PRESENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec basic_string = string [@@ocaml.doc ""]
@@ -63,6 +64,7 @@ type nonrec procurement_portal_preference_status =
   | TEST_INITIALIZATION_FAILED [@ocaml.doc ""]
   | TEST_INITIALIZED [@ocaml.doc ""]
   | PENDING_VERIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec basic_string_without_space = string [@@ocaml.doc ""]
@@ -191,9 +193,15 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec buyer_domain = NetworkID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec buyer_domain =
+  | NetworkID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec supplier_domain = NetworkID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec supplier_domain =
+  | NetworkID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec test_env_preference_input = {
   procurement_portal_instance_endpoint : basic_string_without_space option;
@@ -255,7 +263,10 @@ type nonrec taxes_breakdown = {
 }
 [@@ocaml.doc "The details of the taxes."]
 
-type nonrec tax_authority_status = CANCELLED [@ocaml.doc ""] | ISSUED [@ocaml.doc ""]
+type nonrec tax_authority_status =
+  | CANCELLED [@ocaml.doc ""]
+  | ISSUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_resource_response = unit [@@ocaml.doc ""]
@@ -281,6 +292,7 @@ type nonrec supplemental_document_type =
   | PAYMENT_RECEIPT [@ocaml.doc ""]
   | TAX_E_INVOICE [@ocaml.doc ""]
   | GOVERNMENT_INVOICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_without_new_line = string [@@ocaml.doc ""]
@@ -306,6 +318,7 @@ type nonrec receiver_role =
   | BUYER [@ocaml.doc ""]
   | RESELLER [@ocaml.doc ""]
   | SELLER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec receiver_address = {
@@ -350,6 +363,7 @@ type nonrec einvoice_delivery_document_type =
   | AWS_MARKETPLACE_INVOICE [@ocaml.doc ""]
   | AWS_CLOUD_CREDIT_MEMO [@ocaml.doc ""]
   | AWS_CLOUD_INVOICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec einvoice_delivery_document_types = einvoice_delivery_document_type list [@@ocaml.doc ""]
@@ -357,16 +371,21 @@ type nonrec einvoice_delivery_document_types = einvoice_delivery_document_type l
 type nonrec einvoice_delivery_attachment_type =
   | RFP_PDF [@ocaml.doc ""]
   | INVOICE_PDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec einvoice_delivery_attachment_types = einvoice_delivery_attachment_type list
 [@@ocaml.doc ""]
 
-type nonrec protocol = CXML [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec protocol =
+  | CXML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec purchase_order_data_source_type =
   | PURCHASE_ORDER_NOT_REQUIRED [@ocaml.doc ""]
   | ASSOCIATED_PURCHASE_ORDER_REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec purchase_order_data_source = {
@@ -382,6 +401,7 @@ type nonrec purchase_order_data_sources = purchase_order_data_source list [@@oca
 type nonrec connection_testing_method =
   | TEST_ENV_REPLAY_TEST [@ocaml.doc ""]
   | PROD_ENV_DOLLAR_TEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec einvoice_delivery_preference = {
@@ -468,7 +488,10 @@ type nonrec invoice_profile = {
 
 type nonrec profile_list = invoice_profile list [@@ocaml.doc ""]
 
-type nonrec procurement_portal_name = COUPA [@ocaml.doc ""] | SAP_BUSINESS_NETWORK [@ocaml.doc ""]
+type nonrec procurement_portal_name =
+  | COUPA [@ocaml.doc ""]
+  | SAP_BUSINESS_NETWORK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec procurement_portal_preference_summary = {
@@ -722,7 +745,10 @@ type nonrec list_invoice_units_request = {
 
 type nonrec bill_source_account_list = account_id_string list [@@ocaml.doc ""]
 
-type nonrec billing_entity = AWS_MARKETPLACE [@ocaml.doc ""] | AWS [@ocaml.doc ""]
+type nonrec billing_entity =
+  | AWS_MARKETPLACE [@ocaml.doc ""]
+  | AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity = {
@@ -741,22 +767,30 @@ type nonrec billing_period = {
 }
 [@@ocaml.doc "The billing period for which you want to retrieve invoice-related documents."]
 
-type nonrec invoice_frequency = RECURRING [@ocaml.doc ""] | ONE_TIME [@ocaml.doc ""]
+type nonrec invoice_frequency =
+  | RECURRING [@ocaml.doc ""]
+  | ONE_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec bill_type =
   | REFUND [@ocaml.doc ""]
   | PURCHASE [@ocaml.doc ""]
   | ANNIVERSARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invoice_type =
   | PAYMENT_RECEIPT [@ocaml.doc ""]
   | CREDIT_MEMO [@ocaml.doc ""]
   | INVOICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec einvoice_delivery_status = NOT_DELIVERED [@ocaml.doc ""] | DELIVERED [@ocaml.doc ""]
+type nonrec einvoice_delivery_status =
+  | NOT_DELIVERED [@ocaml.doc ""]
+  | DELIVERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec currency_code = string [@@ocaml.doc ""]
@@ -877,6 +911,7 @@ type nonrec list_invoice_summaries_response = {
 type nonrec list_invoice_summaries_resource_type =
   | INVOICE_ID [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invoice_summaries_selector = {

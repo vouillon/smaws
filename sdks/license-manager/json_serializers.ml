@@ -84,6 +84,7 @@ let report_type_to_yojson (x : report_type) =
   | LICENSE_ASSET_GROUP_USAGE_REPORT -> `String "LicenseAssetGroupUsageReport"
   | LICENSE_CONFIGURATION_USAGE_REPORT -> `String "LicenseConfigurationUsageReport"
   | LICENSE_CONFIGURATION_SUMMARY_REPORT -> `String "LicenseConfigurationSummaryReport"
+  | Unknown_value v -> `String v
 
 let report_type_list_to_yojson tree = list_to_yojson report_type_to_yojson tree
 let arn_to_yojson = string_to_yojson
@@ -107,6 +108,7 @@ let report_frequency_type_to_yojson (x : report_frequency_type) =
   | MONTH -> `String "MONTH"
   | WEEK -> `String "WEEK"
   | DAY -> `String "DAY"
+  | Unknown_value v -> `String v
 
 let report_frequency_to_yojson (x : report_frequency) =
   assoc_to_yojson
@@ -140,7 +142,10 @@ let resource_limit_exceeded_exception_to_yojson (x : resource_limit_exceeded_exc
 let update_license_configuration_response_to_yojson = unit_to_yojson
 
 let license_configuration_status_to_yojson (x : license_configuration_status) =
-  match x with DISABLED -> `String "DISABLED" | AVAILABLE -> `String "AVAILABLE"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let box_long_to_yojson = long_to_yojson
 
@@ -313,6 +318,7 @@ let license_asset_group_status_to_yojson (x : license_asset_group_status) =
   | DELETED -> `String "DELETED"
   | DISABLED -> `String "DISABLED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_license_asset_group_request_to_yojson (x : update_license_asset_group_request) =
   assoc_to_yojson
@@ -344,7 +350,9 @@ let unsupported_digital_signature_method_exception_to_yojson
     (x : unsupported_digital_signature_method_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson message_to_yojson x.message) ]
 
-let token_type_to_yojson (x : token_type) = match x with REFRESH_TOKEN -> `String "REFRESH_TOKEN"
+let token_type_to_yojson (x : token_type) =
+  match x with REFRESH_TOKEN -> `String "REFRESH_TOKEN" | Unknown_value v -> `String v
+
 let token_string_to_yojson = string_to_yojson
 let iso8601_date_time_to_yojson = string_to_yojson
 let max_size3_string_list_to_yojson tree = list_to_yojson string__to_yojson tree
@@ -418,6 +426,7 @@ let resource_type_to_yojson (x : resource_type) =
   | EC2_AMI -> `String "EC2_AMI"
   | EC2_HOST -> `String "EC2_HOST"
   | EC2_INSTANCE -> `String "EC2_INSTANCE"
+  | Unknown_value v -> `String v
 
 let resource_inventory_to_yojson (x : resource_inventory) =
   assoc_to_yojson
@@ -460,7 +469,11 @@ let report_generator_to_yojson (x : report_generator) =
 let report_generator_list_to_yojson tree = list_to_yojson report_generator_to_yojson tree
 
 let renew_type_to_yojson (x : renew_type) =
-  match x with MONTHLY -> `String "Monthly" | WEEKLY -> `String "Weekly" | NONE -> `String "None"
+  match x with
+  | MONTHLY -> `String "Monthly"
+  | WEEKLY -> `String "Weekly"
+  | NONE -> `String "None"
+  | Unknown_value v -> `String v
 
 let grant_status_to_yojson (x : grant_status) =
   match x with
@@ -473,6 +486,7 @@ let grant_status_to_yojson (x : grant_status) =
   | REJECTED -> `String "REJECTED"
   | PENDING_ACCEPT -> `String "PENDING_ACCEPT"
   | PENDING_WORKFLOW -> `String "PENDING_WORKFLOW"
+  | Unknown_value v -> `String v
 
 let reject_grant_response_to_yojson (x : reject_grant_response) =
   assoc_to_yojson
@@ -504,6 +518,7 @@ let received_status_to_yojson (x : received_status) =
   | REJECTED -> `String "REJECTED"
   | PENDING_ACCEPT -> `String "PENDING_ACCEPT"
   | PENDING_WORKFLOW -> `String "PENDING_WORKFLOW"
+  | Unknown_value v -> `String v
 
 let allowed_operation_to_yojson (x : allowed_operation) =
   match x with
@@ -514,6 +529,7 @@ let allowed_operation_to_yojson (x : allowed_operation) =
   | CHECKOUT_BORROW_LICENSE -> `String "CheckoutBorrowLicense"
   | CHECKOUT_LICENSE -> `String "CheckoutLicense"
   | CREATE_GRANT -> `String "CreateGrant"
+  | Unknown_value v -> `String v
 
 let allowed_operation_list_to_yojson tree = list_to_yojson allowed_operation_to_yojson tree
 
@@ -533,7 +549,7 @@ let provisional_configuration_to_yojson (x : provisional_configuration) =
     [ ("MaxTimeToLiveInMinutes", Some (box_integer_to_yojson x.max_time_to_live_in_minutes)) ]
 
 let product_code_type_to_yojson (x : product_code_type) =
-  match x with MARKETPLACE -> `String "marketplace"
+  match x with MARKETPLACE -> `String "marketplace" | Unknown_value v -> `String v
 
 let product_code_id_to_yojson = string_to_yojson
 
@@ -551,6 +567,7 @@ let activation_override_behavior_to_yojson (x : activation_override_behavior) =
   match x with
   | ALL_GRANTS_PERMITTED_BY_ISSUER -> `String "ALL_GRANTS_PERMITTED_BY_ISSUER"
   | DISTRIBUTED_GRANTS_ONLY -> `String "DISTRIBUTED_GRANTS_ONLY"
+  | Unknown_value v -> `String v
 
 let options_to_yojson (x : options) =
   assoc_to_yojson
@@ -672,6 +689,7 @@ let inventory_filter_condition_to_yojson (x : inventory_filter_condition) =
   | BEGINS_WITH -> `String "BEGINS_WITH"
   | NOT_EQUALS -> `String "NOT_EQUALS"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let inventory_filter_to_yojson (x : inventory_filter) =
   assoc_to_yojson
@@ -715,6 +733,7 @@ let license_status_to_yojson (x : license_status) =
   | DEACTIVATED -> `String "DEACTIVATED"
   | PENDING_AVAILABLE -> `String "PENDING_AVAILABLE"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let datetime_range_to_yojson (x : datetime_range) =
   assoc_to_yojson
@@ -752,6 +771,7 @@ let entitlement_unit_to_yojson (x : entitlement_unit) =
   | SECONDS -> `String "Seconds"
   | NONE -> `String "None"
   | COUNT -> `String "Count"
+  | Unknown_value v -> `String v
 
 let entitlement_to_yojson (x : entitlement) =
   assoc_to_yojson
@@ -992,6 +1012,7 @@ let license_conversion_task_status_to_yojson (x : license_conversion_task_status
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let license_conversion_task_to_yojson (x : license_conversion_task) =
   assoc_to_yojson
@@ -1034,6 +1055,7 @@ let license_counting_type_to_yojson (x : license_counting_type) =
   | CORE -> `String "Core"
   | INSTANCE -> `String "Instance"
   | VCPU -> `String "vCPU"
+  | Unknown_value v -> `String v
 
 let consumed_license_summary_to_yojson (x : consumed_license_summary) =
   assoc_to_yojson
@@ -1323,6 +1345,7 @@ let entitlement_data_unit_to_yojson (x : entitlement_data_unit) =
   | SECONDS -> `String "Seconds"
   | NONE -> `String "None"
   | COUNT -> `String "Count"
+  | Unknown_value v -> `String v
 
 let entitlement_usage_to_yojson (x : entitlement_usage) =
   assoc_to_yojson
@@ -1342,7 +1365,10 @@ let license_usage_to_yojson (x : license_usage) =
     ]
 
 let license_deletion_status_to_yojson (x : license_deletion_status) =
-  match x with DELETED -> `String "DELETED" | PENDING_DELETE -> `String "PENDING_DELETE"
+  match x with
+  | DELETED -> `String "DELETED"
+  | PENDING_DELETE -> `String "PENDING_DELETE"
+  | Unknown_value v -> `String v
 
 let issuer_to_yojson (x : issuer) =
   assoc_to_yojson
@@ -1520,7 +1546,7 @@ let entitlement_data_to_yojson (x : entitlement_data) =
 let entitlement_data_list_to_yojson tree = list_to_yojson entitlement_data_to_yojson tree
 
 let digital_signature_method_to_yojson (x : digital_signature_method) =
-  match x with JWT_PS384 -> `String "JWT_PS384"
+  match x with JWT_PS384 -> `String "JWT_PS384" | Unknown_value v -> `String v
 
 let delete_token_response_to_yojson = unit_to_yojson
 
@@ -1794,7 +1820,10 @@ let create_grant_request_to_yojson (x : create_grant_request) =
     ]
 
 let checkout_type_to_yojson (x : checkout_type) =
-  match x with PERPETUAL -> `String "PERPETUAL" | PROVISIONAL -> `String "PROVISIONAL"
+  match x with
+  | PERPETUAL -> `String "PERPETUAL"
+  | PROVISIONAL -> `String "PROVISIONAL"
+  | Unknown_value v -> `String v
 
 let checkout_license_response_to_yojson (x : checkout_license_response) =
   assoc_to_yojson

@@ -4,7 +4,7 @@ open Types
 let untag_resource_response_to_yojson = unit_to_yojson
 
 let service_type_to_yojson (x : service_type) =
-  match x with DOCDB -> `String "DOCDB" | RDS -> `String "RDS"
+  match x with DOCDB -> `String "DOCDB" | RDS -> `String "RDS" | Unknown_value v -> `String v
 
 let amazon_resource_name_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
@@ -30,7 +30,10 @@ let internal_service_error_to_yojson (x : internal_service_error) =
   assoc_to_yojson [ ("Message", option_to_yojson error_string_to_yojson x.message) ]
 
 let text_format_to_yojson (x : text_format) =
-  match x with MARKDOWN -> `String "MARKDOWN" | PLAIN_TEXT -> `String "PLAIN_TEXT"
+  match x with
+  | MARKDOWN -> `String "MARKDOWN"
+  | PLAIN_TEXT -> `String "PLAIN_TEXT"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let tag_resource_response_to_yojson = unit_to_yojson
@@ -52,7 +55,11 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
 let string__to_yojson = string_to_yojson
 
 let severity_to_yojson (x : severity) =
-  match x with HIGH -> `String "HIGH" | MEDIUM -> `String "MEDIUM" | LOW -> `String "LOW"
+  match x with
+  | HIGH -> `String "HIGH"
+  | MEDIUM -> `String "MEDIUM"
+  | LOW -> `String "LOW"
+  | Unknown_value v -> `String v
 
 let sanitized_string_to_yojson = string_to_yojson
 let sanitized_string_list_to_yojson tree = list_to_yojson sanitized_string_to_yojson tree
@@ -103,7 +110,10 @@ let recommendation_list_to_yojson tree = list_to_yojson recommendation_to_yojson
 let recommendation_id_list_to_yojson tree = list_to_yojson string__to_yojson tree
 
 let period_alignment_to_yojson (x : period_alignment) =
-  match x with START_TIME -> `String "START_TIME" | END_TIME -> `String "END_TIME"
+  match x with
+  | START_TIME -> `String "START_TIME"
+  | END_TIME -> `String "END_TIME"
+  | Unknown_value v -> `String v
 
 let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
   assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
@@ -122,6 +132,7 @@ let analysis_status_to_yojson (x : analysis_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | RUNNING -> `String "RUNNING"
+  | Unknown_value v -> `String v
 
 let analysis_report_summary_to_yojson (x : analysis_report_summary) =
   assoc_to_yojson
@@ -244,6 +255,7 @@ let fine_grained_action_to_yojson (x : fine_grained_action) =
   | GET_RESOURCE_METRICS -> `String "GetResourceMetrics"
   | GET_DIMENSION_KEY_DETAILS -> `String "GetDimensionKeyDetails"
   | DESCRIBE_DIMENSION_KEYS -> `String "DescribeDimensionKeys"
+  | Unknown_value v -> `String v
 
 let authorized_actions_list_to_yojson tree = list_to_yojson fine_grained_action_to_yojson tree
 
@@ -336,6 +348,7 @@ let feature_status_to_yojson (x : feature_status) =
   | UNSUPPORTED -> `String "UNSUPPORTED"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let feature_metadata_to_yojson (x : feature_metadata) =
   assoc_to_yojson [ ("Status", option_to_yojson feature_status_to_yojson x.status) ]
@@ -358,7 +371,10 @@ let get_resource_metadata_request_to_yojson (x : get_resource_metadata_request) 
     ]
 
 let context_type_to_yojson (x : context_type) =
-  match x with CONTEXTUAL -> `String "CONTEXTUAL" | CAUSAL -> `String "CAUSAL"
+  match x with
+  | CONTEXTUAL -> `String "CONTEXTUAL"
+  | CAUSAL -> `String "CAUSAL"
+  | Unknown_value v -> `String v
 
 let descriptive_string_to_yojson = string_to_yojson
 
@@ -420,7 +436,8 @@ let get_performance_analysis_report_response_to_yojson
   assoc_to_yojson
     [ ("AnalysisReport", option_to_yojson analysis_report_to_yojson x.analysis_report) ]
 
-let accept_language_to_yojson (x : accept_language) = match x with EN_US -> `String "EN_US"
+let accept_language_to_yojson (x : accept_language) =
+  match x with EN_US -> `String "EN_US" | Unknown_value v -> `String v
 
 let get_performance_analysis_report_request_to_yojson (x : get_performance_analysis_report_request)
     =
@@ -438,6 +455,7 @@ let detail_status_to_yojson (x : detail_status) =
   | UNAVAILABLE -> `String "UNAVAILABLE"
   | PROCESSING -> `String "PROCESSING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let dimension_key_detail_to_yojson (x : dimension_key_detail) =
   assoc_to_yojson

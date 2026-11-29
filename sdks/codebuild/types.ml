@@ -11,12 +11,14 @@ type nonrec webhook_status =
   | ACTIVE [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec webhook_scope_type =
   | GITLAB_GROUP [@ocaml.doc ""]
   | GITHUB_GLOBAL [@ocaml.doc ""]
   | GITHUB_ORGANIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec webhook_filter_type =
@@ -31,6 +33,7 @@ type nonrec webhook_filter_type =
   | HEAD_REF [@ocaml.doc ""]
   | BASE_REF [@ocaml.doc ""]
   | EVENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -119,6 +122,7 @@ type nonrec webhook_build_type =
   | RUNNER_BUILDKITE_BUILD [@ocaml.doc ""]
   | BUILD_BATCH [@ocaml.doc ""]
   | BUILD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec non_empty_string = string [@@ocaml.doc ""]
@@ -150,6 +154,7 @@ type nonrec pull_request_build_comment_approval =
   | FORK_PULL_REQUESTS [@ocaml.doc ""]
   | ALL_PULL_REQUESTS [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pull_request_build_approver_role =
@@ -167,6 +172,7 @@ type nonrec pull_request_build_approver_role =
   | GITHUB_WRITE [@ocaml.doc ""]
   | GITHUB_TRIAGE [@ocaml.doc ""]
   | GITHUB_READ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pull_request_build_approver_roles = pull_request_build_approver_role list
@@ -329,12 +335,23 @@ type nonrec invalid_input_exception = { message : string_ option [@ocaml.doc ""]
 
 type nonrec report_group_name = string [@@ocaml.doc ""]
 
-type nonrec report_type = CODE_COVERAGE [@ocaml.doc ""] | TEST [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec report_export_config_type = NO_EXPORT [@ocaml.doc ""] | S3 [@ocaml.doc ""]
+type nonrec report_type =
+  | CODE_COVERAGE [@ocaml.doc ""]
+  | TEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec report_packaging_type = NONE [@ocaml.doc ""] | ZIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_export_config_type =
+  | NO_EXPORT [@ocaml.doc ""]
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec report_packaging_type =
+  | NONE [@ocaml.doc ""]
+  | ZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_report_export_config = {
   encryption_disabled : wrapper_boolean option;
@@ -385,7 +402,10 @@ type nonrec tag = {
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
-type nonrec report_group_status_type = DELETING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec report_group_status_type =
+  | DELETING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_group = {
@@ -444,7 +464,10 @@ type nonrec update_report_group_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec project_visibility_type = PRIVATE [@ocaml.doc ""] | PUBLIC_READ [@ocaml.doc ""]
+type nonrec project_visibility_type =
+  | PRIVATE [@ocaml.doc ""]
+  | PUBLIC_READ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the visibility of the project's builds. Possible values are:\n\n\
   \ \n\
@@ -482,6 +505,7 @@ type nonrec source_type =
   | GITHUB [@ocaml.doc ""]
   | CODEPIPELINE [@ocaml.doc ""]
   | CODECOMMIT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec git_clone_depth = int [@@ocaml.doc ""]
@@ -496,6 +520,7 @@ type nonrec source_auth_type =
   | SECRETS_MANAGER [@ocaml.doc ""]
   | CODECONNECTIONS [@ocaml.doc ""]
   | OAUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_auth = {
@@ -683,16 +708,26 @@ type nonrec artifacts_type =
   | NO_ARTIFACTS [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
   | CODEPIPELINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec artifact_namespace = BUILD_ID [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec artifact_namespace =
+  | BUILD_ID [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec artifact_packaging = ZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec artifact_packaging =
+  | ZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec bucket_owner_access =
   | FULL [@ocaml.doc ""]
   | READ_ONLY [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the bucket owner's access for objects that another account uploads to their Amazon S3 \
    bucket. By default, only the account that uploads the objects to the bucket has access to these \
@@ -823,13 +858,18 @@ type nonrec project_artifacts = {
 
 type nonrec project_artifacts_list = project_artifacts list [@@ocaml.doc ""]
 
-type nonrec cache_type = LOCAL [@ocaml.doc ""] | S3 [@ocaml.doc ""] | NO_CACHE [@ocaml.doc ""]
+type nonrec cache_type =
+  | LOCAL [@ocaml.doc ""]
+  | S3 [@ocaml.doc ""]
+  | NO_CACHE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cache_mode =
   | LOCAL_CUSTOM_CACHE [@ocaml.doc ""]
   | LOCAL_SOURCE_CACHE [@ocaml.doc ""]
   | LOCAL_DOCKER_LAYER_CACHE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project_cache_modes = cache_mode list [@@ocaml.doc ""]
@@ -897,6 +937,7 @@ type nonrec environment_type =
   | LINUX_GPU_CONTAINER [@ocaml.doc ""]
   | LINUX_CONTAINER [@ocaml.doc ""]
   | WINDOWS_CONTAINER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compute_type =
@@ -912,9 +953,14 @@ type nonrec compute_type =
   | BUILD_GENERAL1_LARGE [@ocaml.doc ""]
   | BUILD_GENERAL1_MEDIUM [@ocaml.doc ""]
   | BUILD_GENERAL1_SMALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec machine_type = NVME [@ocaml.doc ""] | GENERAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec machine_type =
+  | NVME [@ocaml.doc ""]
+  | GENERAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec compute_configuration = {
   instance_type : non_empty_string option;
@@ -944,6 +990,7 @@ type nonrec environment_variable_type =
   | SECRETS_MANAGER [@ocaml.doc ""]
   | PARAMETER_STORE [@ocaml.doc ""]
   | PLAINTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_variable = {
@@ -980,7 +1027,10 @@ type nonrec environment_variable = {
 
 type nonrec environment_variables = environment_variable list [@@ocaml.doc ""]
 
-type nonrec credential_provider_type = SECRETS_MANAGER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec credential_provider_type =
+  | SECRETS_MANAGER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec registry_credential = {
   credential_provider : credential_provider_type;
@@ -1003,7 +1053,10 @@ type nonrec registry_credential = {
    https://docs.aws.amazon.com/codebuild/latest/userguide/sample-private-registry.html }Private \
    Registry with Secrets Manager Sample for CodeBuild}."]
 
-type nonrec image_pull_credentials_type = SERVICE_ROLE [@ocaml.doc ""] | CODEBUILD [@ocaml.doc ""]
+type nonrec image_pull_credentials_type =
+  | SERVICE_ROLE [@ocaml.doc ""]
+  | CODEBUILD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec docker_server_status = {
@@ -1040,6 +1093,7 @@ type nonrec host_kernel =
   | LINUX_KERNEL_LATEST [@ocaml.doc ""]
   | LINUX_KERNEL_6 [@ocaml.doc ""]
   | LINUX_KERNEL_4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project_environment = {
@@ -1180,7 +1234,10 @@ type nonrec project_badge = {
 }
 [@@ocaml.doc "Information about the build badge for the build project."]
 
-type nonrec logs_config_status_type = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec logs_config_status_type =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_logs_config = {
@@ -1237,7 +1294,10 @@ type nonrec logs_config = {
   "Information about logs for a build project. These can be logs in CloudWatch Logs, built in a \
    specified S3 bucket, or both."]
 
-type nonrec file_system_type = EFS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_system_type =
+  | EFS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec project_file_system_location = {
   mount_options : string_ option;
@@ -1303,6 +1363,7 @@ type nonrec batch_restrictions = {
 type nonrec batch_report_mode_type =
   | REPORT_AGGREGATED_BATCH [@ocaml.doc ""]
   | REPORT_INDIVIDUAL_BUILDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project_build_batch_config = {
@@ -1562,6 +1623,7 @@ type nonrec fleet_status_code =
   | ROTATING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_context_code =
@@ -1570,6 +1632,7 @@ type nonrec fleet_context_code =
   | ACTION_REQUIRED [@ocaml.doc ""]
   | UPDATE_FAILED [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_status = {
@@ -1595,9 +1658,15 @@ type nonrec fleet_status = {
 
 type nonrec fleet_capacity = int [@@ocaml.doc ""]
 
-type nonrec fleet_scaling_type = TARGET_TRACKING_SCALING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_scaling_type =
+  | TARGET_TRACKING_SCALING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec fleet_scaling_metric_type = FLEET_UTILIZATION_RATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_scaling_metric_type =
+  | FLEET_UTILIZATION_RATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_tracking_scaling_configuration = {
   target_value : wrapper_double option;
@@ -1623,15 +1692,28 @@ type nonrec scaling_configuration_output = {
 }
 [@@ocaml.doc "The scaling configuration output of a compute fleet."]
 
-type nonrec fleet_overflow_behavior = ON_DEMAND [@ocaml.doc ""] | QUEUE [@ocaml.doc ""]
+type nonrec fleet_overflow_behavior =
+  | ON_DEMAND [@ocaml.doc ""]
+  | QUEUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec fleet_proxy_rule_behavior = DENY_ALL [@ocaml.doc ""] | ALLOW_ALL [@ocaml.doc ""]
+type nonrec fleet_proxy_rule_behavior =
+  | DENY_ALL [@ocaml.doc ""]
+  | ALLOW_ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec fleet_proxy_rule_type = IP [@ocaml.doc ""] | DOMAIN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_proxy_rule_type =
+  | IP [@ocaml.doc ""]
+  | DOMAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec fleet_proxy_rule_effect_type = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec fleet_proxy_rule_effect_type =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_proxy_rule_entities = string_ list [@@ocaml.doc ""]
@@ -2008,6 +2090,7 @@ type nonrec status_type =
   | FAULT [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec phase_context = {
@@ -2166,6 +2249,7 @@ type nonrec build_phase_type =
   | PROVISIONING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec build_phase = {
@@ -2428,6 +2512,7 @@ type nonrec build_batch_phase_type =
   | IN_PROGRESS [@ocaml.doc ""]
   | DOWNLOAD_BATCHSPEC [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec build_batch_phase = {
@@ -2679,7 +2764,10 @@ type nonrec account_suspended_exception = { message : string_ option [@ocaml.doc
 
 type nonrec sensitive_non_empty_string = string [@@ocaml.doc ""]
 
-type nonrec command_type = SHELL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec command_type =
+  | SHELL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec command_execution = {
   sandbox_arn : non_empty_string option; [@ocaml.doc "A {!type-command_execution.sandbox_arn}."]
@@ -3079,6 +3167,7 @@ type nonrec server_type =
   | GITHUB_ENTERPRISE [@ocaml.doc ""]
   | BITBUCKET [@ocaml.doc ""]
   | GITHUB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auth_type =
@@ -3087,6 +3176,7 @@ type nonrec auth_type =
   | PERSONAL_ACCESS_TOKEN [@ocaml.doc ""]
   | BASIC_AUTH [@ocaml.doc ""]
   | OAUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_credentials_info = {
@@ -3108,10 +3198,16 @@ type nonrec source_credentials_info = {
 
 type nonrec source_credentials_infos = source_credentials_info list [@@ocaml.doc ""]
 
-type nonrec sort_order_type = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec sort_order_type =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec shared_resource_sort_by_type = MODIFIED_TIME [@ocaml.doc ""] | ARN [@ocaml.doc ""]
+type nonrec shared_resource_sort_by_type =
+  | MODIFIED_TIME [@ocaml.doc ""]
+  | ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sandboxes = sandbox list [@@ocaml.doc ""]
@@ -3134,6 +3230,7 @@ type nonrec retry_build_input = {
 type nonrec retry_build_batch_type =
   | RETRY_FAILED_BUILDS [@ocaml.doc ""]
   | RETRY_ALL_BUILDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retry_build_batch_output = { build_batch : build_batch option [@ocaml.doc ""] }
@@ -3163,6 +3260,7 @@ type nonrec report_status_type =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | GENERATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec percentage = float [@@ocaml.doc ""]
@@ -3258,12 +3356,14 @@ type nonrec report_group_trend_field_type =
   | TOTAL [@ocaml.doc ""]
   | DURATION [@ocaml.doc ""]
   | PASS_RATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_group_sort_by_type =
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATED_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_group_arns = non_empty_string list [@@ocaml.doc ""]
@@ -3279,6 +3379,7 @@ type nonrec report_filter = {
 type nonrec report_code_coverage_sort_by_type =
   | FILE_PATH [@ocaml.doc ""]
   | LINE_COVERAGE_PERCENTAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_arns = non_empty_string list [@@ocaml.doc ""]
@@ -3312,6 +3413,7 @@ type nonrec project_sort_by_type =
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATED_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project_names = non_empty_string list [@@ocaml.doc ""]
@@ -3323,6 +3425,7 @@ type nonrec platform_type =
   | UBUNTU [@ocaml.doc ""]
   | AMAZON_LINUX [@ocaml.doc ""]
   | DEBIAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec page_size = int [@@ocaml.doc ""]
@@ -3644,6 +3747,7 @@ type nonrec fleet_sort_by_type =
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATED_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_fleets_input = {
@@ -3689,6 +3793,7 @@ type nonrec language_type =
   | NODE_JS [@ocaml.doc ""]
   | PYTHON [@ocaml.doc ""]
   | JAVA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_versions = string_ list [@@ocaml.doc ""]

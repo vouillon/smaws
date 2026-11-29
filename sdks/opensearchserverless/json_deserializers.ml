@@ -17,7 +17,7 @@ let vpc_endpoint_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "ACTIVE" -> ACTIVE
     | `String "FAILED" -> FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VpcEndpointStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VpcEndpointStatus")
      : vpc_endpoint_status)
     : vpc_endpoint_status)
@@ -97,8 +97,7 @@ let serverless_vector_acceleration_status_of_yojson (tree : t) path =
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
     | `String "ALLOWED" -> ALLOWED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ServerlessVectorAccelerationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServerlessVectorAccelerationStatus")
      : serverless_vector_acceleration_status)
     : serverless_vector_acceleration_status)
@@ -107,8 +106,9 @@ let vector_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      serverless_vector_acceleration =
-       value_for_key serverless_vector_acceleration_status_of_yojson "ServerlessVectorAcceleration"
-         _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : serverless_vector_acceleration_status)
+         serverless_vector_acceleration_status_of_yojson "ServerlessVectorAcceleration" _list path;
    }
     : vector_options)
 
@@ -194,7 +194,7 @@ let security_policy_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "encryption" -> Encryption
     | `String "network" -> Network
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SecurityPolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SecurityPolicyType")
      : security_policy_type)
     : security_policy_type)
@@ -249,7 +249,10 @@ let update_security_policy_request_of_yojson tree path =
      policy_version =
        value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key security_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_policy_type)
+         security_policy_type_of_yojson "type" _list path;
    }
     : update_security_policy_request)
 
@@ -294,7 +297,7 @@ let security_config_type_of_yojson (tree : t) path =
     | `String "saml" -> Saml
     | `String "iamidentitycenter" -> Iamidentitycenter
     | `String "iamfederation" -> Iamfederation
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SecurityConfigType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SecurityConfigType")
      : security_config_type)
     : security_config_type)
@@ -328,8 +331,7 @@ let iam_identity_center_user_attribute_of_yojson (tree : t) path =
     | `String "UserId" -> UserId
     | `String "UserName" -> UserName
     | `String "Email" -> Email
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IamIdentityCenterUserAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IamIdentityCenterUserAttribute")
      : iam_identity_center_user_attribute)
     : iam_identity_center_user_attribute)
@@ -338,8 +340,7 @@ let iam_identity_center_group_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "GroupId" -> GroupId
     | `String "GroupName" -> GroupName
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IamIdentityCenterGroupAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IamIdentityCenterGroupAttribute")
      : iam_identity_center_group_attribute)
     : iam_identity_center_group_attribute)
@@ -469,7 +470,7 @@ let update_security_config_request_of_yojson tree path =
 let lifecycle_policy_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "retention" -> Retention
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LifecyclePolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LifecyclePolicyType")
      : lifecycle_policy_type)
     : lifecycle_policy_type)
@@ -518,7 +519,10 @@ let update_lifecycle_policy_request_of_yojson tree path =
      policy_version =
        value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : update_lifecycle_policy_request)
 
@@ -549,7 +553,7 @@ let collection_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "FAILED" -> FAILED
     | `String "UPDATE_FAILED" -> UPDATE_FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CollectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CollectionStatus")
      : collection_status)
     : collection_status)
@@ -559,7 +563,7 @@ let collection_type_of_yojson (tree : t) path =
     | `String "SEARCH" -> SEARCH
     | `String "TIMESERIES" -> TIMESERIES
     | `String "VECTORSEARCH" -> VECTORSEARCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CollectionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CollectionType")
      : collection_type)
     : collection_type)
@@ -568,7 +572,7 @@ let deletion_protection_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeletionProtection" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeletionProtection")
      : deletion_protection)
     : deletion_protection)
@@ -670,8 +674,7 @@ let serverless_generation_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLASSIC" -> CLASSIC
     | `String "NEXTGEN" -> NEXTGEN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ServerlessGeneration" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServerlessGeneration")
      : serverless_generation)
     : serverless_generation)
@@ -778,7 +781,7 @@ let update_account_settings_request_of_yojson tree path =
 let access_policy_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "data" -> Data
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccessPolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessPolicyType")
      : access_policy_type)
     : access_policy_type)
@@ -827,7 +830,10 @@ let update_access_policy_request_of_yojson tree path =
      policy_version =
        value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key access_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_policy_type)
+         access_policy_type_of_yojson "type" _list path;
    }
     : update_access_policy_request)
 
@@ -875,7 +881,7 @@ let standby_replicas_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StandbyReplicas" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StandbyReplicas")
      : standby_replicas)
     : standby_replicas)
@@ -954,7 +960,7 @@ let security_config_stats_of_yojson tree path =
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "index" -> Index
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -1054,7 +1060,10 @@ let create_security_policy_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key security_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_policy_type)
+         security_policy_type_of_yojson "type" _list path;
    }
     : create_security_policy_request)
 
@@ -1076,7 +1085,10 @@ let create_lifecycle_policy_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : create_lifecycle_policy_request)
 
@@ -1139,7 +1151,10 @@ let lifecycle_policy_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : lifecycle_policy_identifier)
 
@@ -1216,7 +1231,10 @@ let lifecycle_policy_resource_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource = value_for_key_or ~default:"" resource_name_of_yojson "resource" _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : lifecycle_policy_resource_identifier)
 
@@ -1237,7 +1255,7 @@ let autoscaling_status_of_yojson (tree : t) path =
     | `String "ACTION_SCALING_UP" -> ACTION_SCALING_UP
     | `String "ACTION_SCALING_DOWN" -> ACTION_SCALING_DOWN
     | `String "NO_ACTION" -> NO_ACTION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AutoscalingStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoscalingStatus")
      : autoscaling_status)
     : autoscaling_status)
@@ -1537,7 +1555,10 @@ let list_security_policies_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
          _list path;
      resource = option_of_yojson (value_for_key resource_filter_of_yojson "resource") _list path;
-     type_ = value_for_key security_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_policy_type)
+         security_policy_type_of_yojson "type" _list path;
    }
     : list_security_policies_request)
 
@@ -1566,7 +1587,10 @@ let list_security_configs_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
          _list path;
-     type_ = value_for_key security_config_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_config_type)
+         security_config_type_of_yojson "type" _list path;
    }
     : list_security_configs_request)
 
@@ -1625,7 +1649,10 @@ let list_lifecycle_policies_request_of_yojson tree path =
          _list path;
      resources =
        option_of_yojson (value_for_key lifecycle_resource_filter_of_yojson "resources") _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : list_lifecycle_policies_request)
 
@@ -1801,7 +1828,10 @@ let list_access_policies_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
          _list path;
      resource = option_of_yojson (value_for_key resource_filter_of_yojson "resource") _list path;
-     type_ = value_for_key access_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_policy_type)
+         access_policy_type_of_yojson "type" _list path;
    }
     : list_access_policies_request)
 
@@ -1819,7 +1849,10 @@ let get_security_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key security_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_policy_type)
+         security_policy_type_of_yojson "type" _list path;
    }
     : get_security_policy_request)
 
@@ -1867,7 +1900,10 @@ let get_access_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key access_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_policy_type)
+         access_policy_type_of_yojson "type" _list path;
    }
     : get_access_policy_request)
 
@@ -1921,7 +1957,10 @@ let delete_security_policy_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key security_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_policy_type)
+         security_policy_type_of_yojson "type" _list path;
    }
     : delete_security_policy_request)
 
@@ -1946,7 +1985,10 @@ let delete_lifecycle_policy_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : lifecycle_policy_type)
+         lifecycle_policy_type_of_yojson "type" _list path;
    }
     : delete_lifecycle_policy_request)
 
@@ -2014,7 +2056,10 @@ let delete_access_policy_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key access_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_policy_type)
+         access_policy_type_of_yojson "type" _list path;
    }
     : delete_access_policy_request)
 
@@ -2096,7 +2141,10 @@ let create_security_config_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key config_description_of_yojson "description") _list path;
      name = value_for_key_or ~default:"" config_name_of_yojson "name" _list path;
-     type_ = value_for_key security_config_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : security_config_type)
+         security_config_type_of_yojson "type" _list path;
    }
     : create_security_config_request)
 
@@ -2247,7 +2295,10 @@ let create_collection_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     standby_replicas = value_for_key standby_replicas_of_yojson "standbyReplicas" _list path;
+     standby_replicas =
+       value_for_key_or
+         ~default:(Unknown_value "" : standby_replicas)
+         standby_replicas_of_yojson "standbyReplicas" _list path;
      name = value_for_key_or ~default:"" collection_group_name_of_yojson "name" _list path;
    }
     : create_collection_group_request)
@@ -2270,6 +2321,9 @@ let create_access_policy_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
      name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
-     type_ = value_for_key access_policy_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_policy_type)
+         access_policy_type_of_yojson "type" _list path;
    }
     : create_access_policy_request)

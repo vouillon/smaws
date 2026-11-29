@@ -24,6 +24,7 @@ let web_authn_factor_configuration_type_to_yojson (x : web_authn_factor_configur
   match x with
   | MULTI_FACTOR_WITH_USER_VERIFICATION -> `String "MULTI_FACTOR_WITH_USER_VERIFICATION"
   | SINGLE_FACTOR -> `String "SINGLE_FACTOR"
+  | Unknown_value v -> `String v
 
 let web_authn_credentials_query_limit_type_to_yojson = int_to_yojson
 
@@ -60,7 +61,10 @@ let web_authn_credential_description_list_type_to_yojson tree =
 let relying_party_id_type_to_yojson = string_to_yojson
 
 let user_verification_type_to_yojson (x : user_verification_type) =
-  match x with PREFERRED -> `String "preferred" | REQUIRED -> `String "required"
+  match x with
+  | PREFERRED -> `String "preferred"
+  | REQUIRED -> `String "required"
+  | Unknown_value v -> `String v
 
 let web_authn_configuration_type_to_yojson (x : web_authn_configuration_type) =
   assoc_to_yojson
@@ -145,7 +149,10 @@ let alias_exists_exception_to_yojson (x : alias_exists_exception) =
   assoc_to_yojson [ ("message", option_to_yojson message_type_to_yojson x.message) ]
 
 let verify_software_token_response_type_to_yojson (x : verify_software_token_response_type) =
-  match x with ERROR -> `String "ERROR" | SUCCESS -> `String "SUCCESS"
+  match x with
+  | ERROR -> `String "ERROR"
+  | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let session_type_to_yojson = string_to_yojson
 
@@ -178,7 +185,10 @@ let enable_software_token_mfa_exception_to_yojson (x : enable_software_token_mfa
   assoc_to_yojson [ ("message", option_to_yojson message_type_to_yojson x.message) ]
 
 let verified_attribute_type_to_yojson (x : verified_attribute_type) =
-  match x with EMAIL -> `String "email" | PHONE_NUMBER -> `String "phone_number"
+  match x with
+  | EMAIL -> `String "email"
+  | PHONE_NUMBER -> `String "phone_number"
+  | Unknown_value v -> `String v
 
 let verified_attributes_list_type_to_yojson tree =
   list_to_yojson verified_attribute_type_to_yojson tree
@@ -193,6 +203,7 @@ let default_email_option_type_to_yojson (x : default_email_option_type) =
   match x with
   | CONFIRM_WITH_CODE -> `String "CONFIRM_WITH_CODE"
   | CONFIRM_WITH_LINK -> `String "CONFIRM_WITH_LINK"
+  | Unknown_value v -> `String v
 
 let verification_message_template_type_to_yojson (x : verification_message_template_type) =
   assoc_to_yojson
@@ -232,9 +243,10 @@ let user_status_type_to_yojson (x : user_status_type) =
   | ARCHIVED -> `String "ARCHIVED"
   | CONFIRMED -> `String "CONFIRMED"
   | UNCONFIRMED -> `String "UNCONFIRMED"
+  | Unknown_value v -> `String v
 
 let delivery_medium_type_to_yojson (x : delivery_medium_type) =
-  match x with EMAIL -> `String "EMAIL" | SMS -> `String "SMS"
+  match x with EMAIL -> `String "EMAIL" | SMS -> `String "SMS" | Unknown_value v -> `String v
 
 let mfa_option_type_to_yojson (x : mfa_option_type) =
   assoc_to_yojson
@@ -266,7 +278,10 @@ let username_configuration_type_to_yojson (x : username_configuration_type) =
   assoc_to_yojson [ ("CaseSensitive", Some (wrapped_boolean_type_to_yojson x.case_sensitive)) ]
 
 let username_attribute_type_to_yojson (x : username_attribute_type) =
-  match x with EMAIL -> `String "email" | PHONE_NUMBER -> `String "phone_number"
+  match x with
+  | EMAIL -> `String "email"
+  | PHONE_NUMBER -> `String "phone_number"
+  | Unknown_value v -> `String v
 
 let username_attributes_list_type_to_yojson tree =
   list_to_yojson username_attribute_type_to_yojson tree
@@ -298,6 +313,7 @@ let auth_factor_type_to_yojson (x : auth_factor_type) =
   | SMS_OTP -> `String "SMS_OTP"
   | EMAIL_OTP -> `String "EMAIL_OTP"
   | PASSWORD -> `String "PASSWORD"
+  | Unknown_value v -> `String v
 
 let allowed_first_auth_factors_list_type_to_yojson tree =
   list_to_yojson auth_factor_type_to_yojson tree
@@ -318,13 +334,20 @@ let user_pool_policy_type_to_yojson (x : user_pool_policy_type) =
     ]
 
 let deletion_protection_type_to_yojson (x : deletion_protection_type) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let arn_type_to_yojson = string_to_yojson
 
 let pre_token_generation_lambda_version_type_to_yojson
     (x : pre_token_generation_lambda_version_type) =
-  match x with V3_0 -> `String "V3_0" | V2_0 -> `String "V2_0" | V1_0 -> `String "V1_0"
+  match x with
+  | V3_0 -> `String "V3_0"
+  | V2_0 -> `String "V2_0"
+  | V1_0 -> `String "V1_0"
+  | Unknown_value v -> `String v
 
 let pre_token_generation_version_config_type_to_yojson
     (x : pre_token_generation_version_config_type) =
@@ -335,7 +358,7 @@ let pre_token_generation_version_config_type_to_yojson
     ]
 
 let custom_sms_sender_lambda_version_type_to_yojson (x : custom_sms_sender_lambda_version_type) =
-  match x with V1_0 -> `String "V1_0"
+  match x with V1_0 -> `String "V1_0" | Unknown_value v -> `String v
 
 let custom_sms_lambda_version_config_type_to_yojson (x : custom_sms_lambda_version_config_type) =
   assoc_to_yojson
@@ -346,7 +369,7 @@ let custom_sms_lambda_version_config_type_to_yojson (x : custom_sms_lambda_versi
 
 let custom_email_sender_lambda_version_type_to_yojson (x : custom_email_sender_lambda_version_type)
     =
-  match x with V1_0 -> `String "V1_0"
+  match x with V1_0 -> `String "V1_0" | Unknown_value v -> `String v
 
 let custom_email_lambda_version_config_type_to_yojson (x : custom_email_lambda_version_config_type)
     =
@@ -357,7 +380,7 @@ let custom_email_lambda_version_config_type_to_yojson (x : custom_email_lambda_v
     ]
 
 let inbound_federation_lambda_version_type_to_yojson (x : inbound_federation_lambda_version_type) =
-  match x with V1_0 -> `String "V1_0"
+  match x with V1_0 -> `String "V1_0" | Unknown_value v -> `String v
 
 let inbound_federation_lambda_type_to_yojson (x : inbound_federation_lambda_type) =
   assoc_to_yojson
@@ -393,7 +416,10 @@ let lambda_config_type_to_yojson (x : lambda_config_type) =
     ]
 
 let status_type_to_yojson (x : status_type) =
-  match x with Disabled -> `String "Disabled" | Enabled -> `String "Enabled"
+  match x with
+  | Disabled -> `String "Disabled"
+  | Enabled -> `String "Enabled"
+  | Unknown_value v -> `String v
 
 let custom_attribute_name_type_to_yojson = string_to_yojson
 
@@ -403,6 +429,7 @@ let attribute_data_type_to_yojson (x : attribute_data_type) =
   | DATETIME -> `String "DateTime"
   | NUMBER -> `String "Number"
   | STRING -> `String "String"
+  | Unknown_value v -> `String v
 
 let number_attribute_constraints_type_to_yojson (x : number_attribute_constraints_type) =
   assoc_to_yojson
@@ -441,6 +468,7 @@ let alias_attribute_type_to_yojson (x : alias_attribute_type) =
   | PREFERRED_USERNAME -> `String "preferred_username"
   | EMAIL -> `String "email"
   | PHONE_NUMBER -> `String "phone_number"
+  | Unknown_value v -> `String v
 
 let alias_attributes_list_type_to_yojson tree = list_to_yojson alias_attribute_type_to_yojson tree
 
@@ -456,7 +484,11 @@ let user_attribute_update_settings_type_to_yojson (x : user_attribute_update_set
     ]
 
 let user_pool_mfa_type_to_yojson (x : user_pool_mfa_type) =
-  match x with OPTIONAL -> `String "OPTIONAL" | ON -> `String "ON" | OFF -> `String "OFF"
+  match x with
+  | OPTIONAL -> `String "OPTIONAL"
+  | ON -> `String "ON"
+  | OFF -> `String "OFF"
+  | Unknown_value v -> `String v
 
 let device_configuration_type_to_yojson (x : device_configuration_type) =
   assoc_to_yojson
@@ -471,7 +503,10 @@ let integer_type_to_yojson = int_to_yojson
 let email_address_type_to_yojson = string_to_yojson
 
 let email_sending_account_type_to_yojson (x : email_sending_account_type) =
-  match x with DEVELOPER -> `String "DEVELOPER" | COGNITO_DEFAULT -> `String "COGNITO_DEFAULT"
+  match x with
+  | DEVELOPER -> `String "DEVELOPER"
+  | COGNITO_DEFAULT -> `String "COGNITO_DEFAULT"
+  | Unknown_value v -> `String v
 
 let ses_configuration_set_to_yojson = string_to_yojson
 
@@ -528,10 +563,17 @@ let admin_create_user_config_type_to_yojson (x : admin_create_user_config_type) 
     ]
 
 let advanced_security_mode_type_to_yojson (x : advanced_security_mode_type) =
-  match x with ENFORCED -> `String "ENFORCED" | AUDIT -> `String "AUDIT" | OFF -> `String "OFF"
+  match x with
+  | ENFORCED -> `String "ENFORCED"
+  | AUDIT -> `String "AUDIT"
+  | OFF -> `String "OFF"
+  | Unknown_value v -> `String v
 
 let advanced_security_enabled_mode_type_to_yojson (x : advanced_security_enabled_mode_type) =
-  match x with ENFORCED -> `String "ENFORCED" | AUDIT -> `String "AUDIT"
+  match x with
+  | ENFORCED -> `String "ENFORCED"
+  | AUDIT -> `String "AUDIT"
+  | Unknown_value v -> `String v
 
 let advanced_security_additional_flows_type_to_yojson (x : advanced_security_additional_flows_type)
     =
@@ -557,6 +599,7 @@ let recovery_option_name_type_to_yojson (x : recovery_option_name_type) =
   | ADMIN_ONLY -> `String "admin_only"
   | VERIFIED_PHONE_NUMBER -> `String "verified_phone_number"
   | VERIFIED_EMAIL -> `String "verified_email"
+  | Unknown_value v -> `String v
 
 let recovery_option_type_to_yojson (x : recovery_option_type) =
   assoc_to_yojson
@@ -579,11 +622,13 @@ let user_pool_tier_type_to_yojson (x : user_pool_tier_type) =
   | PLUS -> `String "PLUS"
   | ESSENTIALS -> `String "ESSENTIALS"
   | LITE -> `String "LITE"
+  | Unknown_value v -> `String v
 
 let encryption_key_type_to_yojson (x : encryption_key_type) =
   match x with
   | CUSTOMER_MANAGED_KEY -> `String "CUSTOMER_MANAGED_KEY"
   | AWS_OWNED_KEY -> `String "AWS_OWNED_KEY"
+  | Unknown_value v -> `String v
 
 let encryption_key_arn_type_to_yojson = string_to_yojson
 
@@ -595,7 +640,10 @@ let key_configuration_type_to_yojson (x : key_configuration_type) =
     ]
 
 let issuer_type_to_yojson (x : issuer_type) =
-  match x with UPDATED -> `String "UPDATED" | ORIGINAL -> `String "ORIGINAL"
+  match x with
+  | UPDATED -> `String "UPDATED"
+  | ORIGINAL -> `String "ORIGINAL"
+  | Unknown_value v -> `String v
 
 let issuer_configuration_type_to_yojson (x : issuer_configuration_type) =
   assoc_to_yojson [ ("Type", option_to_yojson issuer_type_to_yojson x.type_) ]
@@ -673,9 +721,13 @@ let replica_status_type_to_yojson (x : replica_status_type) =
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let replica_role_type_to_yojson (x : replica_role_type) =
-  match x with SECONDARY -> `String "SECONDARY" | PRIMARY -> `String "PRIMARY"
+  match x with
+  | SECONDARY -> `String "SECONDARY"
+  | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let user_pool_replica_type_to_yojson (x : user_pool_replica_type) =
   assoc_to_yojson
@@ -717,6 +769,7 @@ let time_units_type_to_yojson (x : time_units_type) =
   | HOURS -> `String "hours"
   | MINUTES -> `String "minutes"
   | SECONDS -> `String "seconds"
+  | Unknown_value v -> `String v
 
 let token_validity_units_type_to_yojson (x : token_validity_units_type) =
   assoc_to_yojson
@@ -742,6 +795,7 @@ let explicit_auth_flows_type_to_yojson (x : explicit_auth_flows_type) =
   | USER_PASSWORD_AUTH -> `String "USER_PASSWORD_AUTH"
   | CUSTOM_AUTH_FLOW_ONLY -> `String "CUSTOM_AUTH_FLOW_ONLY"
   | ADMIN_NO_SRP_AUTH -> `String "ADMIN_NO_SRP_AUTH"
+  | Unknown_value v -> `String v
 
 let explicit_auth_flows_list_type_to_yojson tree =
   list_to_yojson explicit_auth_flows_type_to_yojson tree
@@ -760,6 +814,7 @@ let o_auth_flow_type_to_yojson (x : o_auth_flow_type) =
   | Client_credentials -> `String "client_credentials"
   | Implicit -> `String "implicit"
   | Code -> `String "code"
+  | Unknown_value v -> `String v
 
 let o_auth_flows_type_to_yojson tree = list_to_yojson o_auth_flow_type_to_yojson tree
 let scope_type_to_yojson = string_to_yojson
@@ -777,12 +832,18 @@ let analytics_configuration_type_to_yojson (x : analytics_configuration_type) =
     ]
 
 let prevent_user_existence_error_types_to_yojson (x : prevent_user_existence_error_types) =
-  match x with ENABLED -> `String "ENABLED" | LEGACY -> `String "LEGACY"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | LEGACY -> `String "LEGACY"
+  | Unknown_value v -> `String v
 
 let auth_session_validity_type_to_yojson = int_to_yojson
 
 let feature_type_to_yojson (x : feature_type) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let retry_grace_period_seconds_type_to_yojson = int_to_yojson
 
@@ -873,6 +934,7 @@ let user_import_job_status_type_to_yojson (x : user_import_job_status_type) =
   | InProgress -> `String "InProgress"
   | Pending -> `String "Pending"
   | Created -> `String "Created"
+  | Unknown_value v -> `String v
 
 let long_type_to_yojson = long_to_yojson
 let completion_message_type_to_yojson = string_to_yojson
@@ -959,7 +1021,10 @@ let update_user_pool_replica_response_to_yojson (x : update_user_pool_replica_re
     [ ("UserPoolReplica", option_to_yojson user_pool_replica_type_to_yojson x.user_pool_replica) ]
 
 let update_replica_status_type_to_yojson (x : update_replica_status_type) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_user_pool_replica_request_to_yojson (x : update_user_pool_replica_request) =
   assoc_to_yojson
@@ -996,6 +1061,7 @@ let security_policy_type_to_yojson (x : security_policy_type) =
   | TLS_V1_3_2025 -> `String "TLS_V1_3_2025"
   | TLS_V1_2_2021 -> `String "TLS_V1_2_2021"
   | TLS_V1 -> `String "TLS_V1"
+  | Unknown_value v -> `String v
 
 let custom_domain_config_type_to_yojson (x : custom_domain_config_type) =
   assoc_to_yojson
@@ -1130,10 +1196,12 @@ let code_delivery_failure_exception_to_yojson (x : code_delivery_failure_excepti
 
 let terms_id_type_to_yojson = string_to_yojson
 let terms_name_type_to_yojson = string_to_yojson
-let terms_source_type_to_yojson (x : terms_source_type) = match x with LINK -> `String "LINK"
+
+let terms_source_type_to_yojson (x : terms_source_type) =
+  match x with LINK -> `String "LINK" | Unknown_value v -> `String v
 
 let terms_enforcement_type_to_yojson (x : terms_enforcement_type) =
-  match x with NONE -> `String "NONE"
+  match x with NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let link_url_type_to_yojson = string_to_yojson
 let language_id_type_to_yojson = string_to_yojson
@@ -1209,7 +1277,8 @@ let update_resource_server_request_to_yojson (x : update_resource_server_request
       ("UserPoolId", Some (user_pool_id_type_to_yojson x.user_pool_id));
     ]
 
-let limit_class_to_yojson (x : limit_class) = match x with API_CATEGORY -> `String "API_CATEGORY"
+let limit_class_to_yojson (x : limit_class) =
+  match x with API_CATEGORY -> `String "API_CATEGORY" | Unknown_value v -> `String v
 
 let string_to_string_map_type_to_yojson tree =
   map_to_yojson string_type_to_yojson string_type_to_yojson tree
@@ -1262,9 +1331,14 @@ let asset_category_type_to_yojson (x : asset_category_type) =
   | EMAIL_GRAPHIC -> `String "EMAIL_GRAPHIC"
   | FAVICON_SVG -> `String "FAVICON_SVG"
   | FAVICON_ICO -> `String "FAVICON_ICO"
+  | Unknown_value v -> `String v
 
 let color_scheme_mode_type_to_yojson (x : color_scheme_mode_type) =
-  match x with DYNAMIC -> `String "DYNAMIC" | DARK -> `String "DARK" | LIGHT -> `String "LIGHT"
+  match x with
+  | DYNAMIC -> `String "DYNAMIC"
+  | DARK -> `String "DARK"
+  | LIGHT -> `String "LIGHT"
+  | Unknown_value v -> `String v
 
 let asset_extension_type_to_yojson (x : asset_extension_type) =
   match x with
@@ -1273,6 +1347,7 @@ let asset_extension_type_to_yojson (x : asset_extension_type) =
   | PNG -> `String "PNG"
   | JPEG -> `String "JPEG"
   | ICO -> `String "ICO"
+  | Unknown_value v -> `String v
 
 let asset_bytes_type_to_yojson = blob_to_yojson
 let resource_id_type_to_yojson = string_to_yojson
@@ -1330,6 +1405,7 @@ let identity_provider_type_type_to_yojson (x : identity_provider_type_type) =
   | Google -> `String "Google"
   | Facebook -> `String "Facebook"
   | SAML -> `String "SAML"
+  | Unknown_value v -> `String v
 
 let provider_details_type_to_yojson tree =
   map_to_yojson string_type_to_yojson string_type_to_yojson tree
@@ -1406,7 +1482,10 @@ let update_device_status_response_to_yojson = unit_to_yojson
 let device_key_type_to_yojson = string_to_yojson
 
 let device_remembered_status_type_to_yojson (x : device_remembered_status_type) =
-  match x with NOT_REMEMBERED -> `String "not_remembered" | REMEMBERED -> `String "remembered"
+  match x with
+  | NOT_REMEMBERED -> `String "not_remembered"
+  | REMEMBERED -> `String "remembered"
+  | Unknown_value v -> `String v
 
 let update_device_status_request_to_yojson (x : update_device_status_request) =
   assoc_to_yojson
@@ -1421,7 +1500,10 @@ let update_auth_event_feedback_response_to_yojson = unit_to_yojson
 let event_id_type_to_yojson = string_to_yojson
 
 let feedback_value_type_to_yojson (x : feedback_value_type) =
-  match x with INVALID -> `String "Invalid" | VALID -> `String "Valid"
+  match x with
+  | INVALID -> `String "Invalid"
+  | VALID -> `String "Valid"
+  | Unknown_value v -> `String v
 
 let update_auth_event_feedback_request_to_yojson (x : update_auth_event_feedback_request) =
   assoc_to_yojson
@@ -1676,12 +1758,16 @@ let event_filter_type_to_yojson (x : event_filter_type) =
   | SIGN_UP -> `String "SIGN_UP"
   | PASSWORD_CHANGE -> `String "PASSWORD_CHANGE"
   | SIGN_IN -> `String "SIGN_IN"
+  | Unknown_value v -> `String v
 
 let event_filters_type_to_yojson tree = list_to_yojson event_filter_type_to_yojson tree
 
 let compromised_credentials_event_action_type_to_yojson
     (x : compromised_credentials_event_action_type) =
-  match x with NO_ACTION -> `String "NO_ACTION" | BLOCK -> `String "BLOCK"
+  match x with
+  | NO_ACTION -> `String "NO_ACTION"
+  | BLOCK -> `String "BLOCK"
+  | Unknown_value v -> `String v
 
 let compromised_credentials_actions_type_to_yojson (x : compromised_credentials_actions_type) =
   assoc_to_yojson
@@ -1725,6 +1811,7 @@ let account_takeover_event_action_type_to_yojson (x : account_takeover_event_act
   | MFA_REQUIRED -> `String "MFA_REQUIRED"
   | MFA_IF_CONFIGURED -> `String "MFA_IF_CONFIGURED"
   | BLOCK -> `String "BLOCK"
+  | Unknown_value v -> `String v
 
 let account_takeover_action_type_to_yojson (x : account_takeover_action_type) =
   assoc_to_yojson
@@ -1799,12 +1886,13 @@ let set_risk_configuration_request_to_yojson (x : set_risk_configuration_request
     ]
 
 let log_level_to_yojson (x : log_level) =
-  match x with INFO -> `String "INFO" | ERROR -> `String "ERROR"
+  match x with INFO -> `String "INFO" | ERROR -> `String "ERROR" | Unknown_value v -> `String v
 
 let event_source_name_to_yojson (x : event_source_name) =
   match x with
   | USER_AUTH_EVENTS -> `String "userAuthEvents"
   | USER_NOTIFICATION -> `String "userNotification"
+  | Unknown_value v -> `String v
 
 let cloud_watch_logs_configuration_type_to_yojson (x : cloud_watch_logs_configuration_type) =
   assoc_to_yojson [ ("LogGroupArn", option_to_yojson arn_type_to_yojson x.log_group_arn) ]
@@ -1864,13 +1952,18 @@ let search_pagination_token_type_to_yojson = string_to_yojson
 let s3_bucket_type_to_yojson = string_to_yojson
 
 let risk_level_type_to_yojson (x : risk_level_type) =
-  match x with High -> `String "High" | Medium -> `String "Medium" | Low -> `String "Low"
+  match x with
+  | High -> `String "High"
+  | Medium -> `String "Medium"
+  | Low -> `String "Low"
+  | Unknown_value v -> `String v
 
 let risk_decision_type_to_yojson (x : risk_decision_type) =
   match x with
   | Block -> `String "Block"
   | AccountTakeover -> `String "AccountTakeover"
   | NoRisk -> `String "NoRisk"
+  | Unknown_value v -> `String v
 
 let revoke_token_response_to_yojson = unit_to_yojson
 
@@ -1900,6 +1993,7 @@ let challenge_name_type_to_yojson (x : challenge_name_type) =
   | SOFTWARE_TOKEN_MFA -> `String "SOFTWARE_TOKEN_MFA"
   | EMAIL_OTP -> `String "EMAIL_OTP"
   | SMS_MFA -> `String "SMS_MFA"
+  | Unknown_value v -> `String v
 
 let challenge_parameters_type_to_yojson tree =
   map_to_yojson string_type_to_yojson string_type_to_yojson tree
@@ -2008,7 +2102,10 @@ let pagination_key_type_to_yojson = string_to_yojson
 let pagination_key_to_yojson = string_to_yojson
 
 let message_action_type_to_yojson (x : message_action_type) =
-  match x with SUPPRESS -> `String "SUPPRESS" | RESEND -> `String "RESEND"
+  match x with
+  | SUPPRESS -> `String "SUPPRESS"
+  | RESEND -> `String "RESEND"
+  | Unknown_value v -> `String v
 
 let managed_login_branding_exists_exception_to_yojson (x : managed_login_branding_exists_exception)
     =
@@ -2282,6 +2379,7 @@ let auth_flow_type_to_yojson (x : auth_flow_type) =
   | REFRESH_TOKEN -> `String "REFRESH_TOKEN"
   | REFRESH_TOKEN_AUTH -> `String "REFRESH_TOKEN_AUTH"
   | USER_SRP_AUTH -> `String "USER_SRP_AUTH"
+  | Unknown_value v -> `String v
 
 let auth_parameters_type_to_yojson tree =
   map_to_yojson string_type_to_yojson string_type_to_yojson tree
@@ -2510,6 +2608,7 @@ let event_type_to_yojson (x : event_type) =
   | ForgotPassword -> `String "ForgotPassword"
   | SignUp -> `String "SignUp"
   | SignIn -> `String "SignIn"
+  | Unknown_value v -> `String v
 
 let event_risk_type_to_yojson (x : event_risk_type) =
   assoc_to_yojson
@@ -2525,6 +2624,7 @@ let event_response_type_to_yojson (x : event_response_type) =
   | InProgress -> `String "InProgress"
   | Fail -> `String "Fail"
   | Pass -> `String "Pass"
+  | Unknown_value v -> `String v
 
 let event_feedback_type_to_yojson (x : event_feedback_type) =
   assoc_to_yojson
@@ -2556,6 +2656,7 @@ let domain_status_type_to_yojson (x : domain_status_type) =
   | UPDATING -> `String "UPDATING"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let aws_account_id_type_to_yojson = string_to_yojson
 
@@ -3100,10 +3201,16 @@ let change_password_request_to_yojson (x : change_password_request) =
     ]
 
 let challenge_name_to_yojson (x : challenge_name) =
-  match x with Mfa -> `String "Mfa" | Password -> `String "Password"
+  match x with
+  | Mfa -> `String "Mfa"
+  | Password -> `String "Password"
+  | Unknown_value v -> `String v
 
 let challenge_response_to_yojson (x : challenge_response) =
-  match x with Failure -> `String "Failure" | Success -> `String "Success"
+  match x with
+  | Failure -> `String "Failure"
+  | Success -> `String "Success"
+  | Unknown_value v -> `String v
 
 let challenge_response_type_to_yojson (x : challenge_response_type) =
   assoc_to_yojson

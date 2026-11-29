@@ -88,6 +88,7 @@ type nonrec upload_type =
   | WEB_APP [@ocaml.doc ""]
   | IOS_APP [@ocaml.doc ""]
   | ANDROID_APP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec upload_status =
@@ -95,6 +96,7 @@ type nonrec upload_status =
   | SUCCEEDED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | INITIALIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sensitive_ur_l = string [@@ocaml.doc ""]
@@ -105,7 +107,11 @@ type nonrec content_type = string [@@ocaml.doc ""]
 
 type nonrec message = string [@@ocaml.doc ""]
 
-type nonrec upload_category = PRIVATE [@ocaml.doc ""] | CURATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec upload_category =
+  | PRIVATE [@ocaml.doc ""]
+  | CURATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec upload = {
   category : upload_category option;
@@ -341,7 +347,10 @@ type nonrec update_project_request = {
 }
 [@@ocaml.doc "Represents a request to the update project operation."]
 
-type nonrec network_profile_type = PRIVATE [@ocaml.doc ""] | CURATED [@ocaml.doc ""]
+type nonrec network_profile_type =
+  | PRIVATE [@ocaml.doc ""]
+  | CURATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -474,7 +483,11 @@ type nonrec update_instance_profile_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec device_pool_type = PRIVATE [@ocaml.doc ""] | CURATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec device_pool_type =
+  | PRIVATE [@ocaml.doc ""]
+  | CURATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec device_attribute =
   | AVAILABILITY [@ocaml.doc ""]
@@ -490,6 +503,7 @@ type nonrec device_attribute =
   | FORM_FACTOR [@ocaml.doc ""]
   | PLATFORM [@ocaml.doc ""]
   | ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_operator =
@@ -501,6 +515,7 @@ type nonrec rule_operator =
   | LESS_THAN_OR_EQUALS [@ocaml.doc ""]
   | LESS_THAN [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule = {
@@ -621,6 +636,7 @@ type nonrec instance_status =
   | AVAILABLE [@ocaml.doc ""]
   | PREPARING [@ocaml.doc ""]
   | IN_USE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_instance = {
@@ -683,9 +699,17 @@ type nonrec problem_detail = {
 }
 [@@ocaml.doc "Information about a problem detail."]
 
-type nonrec device_form_factor = TABLET [@ocaml.doc ""] | PHONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec device_form_factor =
+  | TABLET [@ocaml.doc ""]
+  | PHONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec device_platform = IOS [@ocaml.doc ""] | ANDROID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec device_platform =
+  | IOS [@ocaml.doc ""]
+  | ANDROID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec double = float [@@ocaml.doc ""]
 
@@ -715,6 +739,7 @@ type nonrec device_availability =
   | AVAILABLE [@ocaml.doc ""]
   | BUSY [@ocaml.doc ""]
   | TEMPORARY_NOT_AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device = {
@@ -765,6 +790,7 @@ type nonrec execution_result =
   | WARNED [@ocaml.doc ""]
   | PASSED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec problem = {
@@ -831,6 +857,7 @@ type nonrec test_type =
   | APPIUM_JAVA_TESTNG [@ocaml.doc ""]
   | APPIUM_JAVA_JUNIT [@ocaml.doc ""]
   | BUILTIN_FUZZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_status =
@@ -843,6 +870,7 @@ type nonrec execution_status =
   | PENDING_DEVICE [@ocaml.doc ""]
   | PENDING_CONCURRNECY [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec counters = {
@@ -917,6 +945,7 @@ type nonrec test_grid_session_status =
   | ERRORED [@ocaml.doc ""]
   | CLOSED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec test_grid_session = {
@@ -939,6 +968,7 @@ type nonrec test_grid_session_artifact_type =
   | SELENIUM_LOG [@ocaml.doc ""]
   | VIDEO [@ocaml.doc ""]
   | UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sensitive_string = string [@@ocaml.doc ""]
@@ -956,7 +986,10 @@ type nonrec test_grid_session_artifact = {
 
 type nonrec test_grid_session_artifacts = test_grid_session_artifact list [@@ocaml.doc ""]
 
-type nonrec test_grid_session_artifact_category = LOG [@ocaml.doc ""] | VIDEO [@ocaml.doc ""]
+type nonrec test_grid_session_artifact_category =
+  | LOG [@ocaml.doc ""]
+  | VIDEO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec test_grid_session_action = {
@@ -1056,7 +1089,11 @@ type nonrec suite = {
 
 type nonrec suites = suite list [@@ocaml.doc ""]
 
-type nonrec billing_method = UNMETERED [@ocaml.doc ""] | METERED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec billing_method =
+  | UNMETERED [@ocaml.doc ""]
+  | METERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec device_proxy_host = string [@@ocaml.doc ""]
 
@@ -1072,6 +1109,7 @@ type nonrec device_proxy = {
 type nonrec execution_result_code =
   | VPC_ENDPOINT_SETUP_FAILED [@ocaml.doc ""]
   | PARSING_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec radios = {
@@ -1140,6 +1178,7 @@ type nonrec device_filter_attribute =
   | OS_VERSION [@ocaml.doc ""]
   | PLATFORM [@ocaml.doc ""]
   | ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_filter_values = string_ list [@@ocaml.doc ""]
@@ -1331,6 +1370,7 @@ type nonrec interaction_mode =
   | VIDEO_ONLY [@ocaml.doc ""]
   | NO_VIDEO [@ocaml.doc ""]
   | INTERACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remote_access_endpoints = {
@@ -1708,6 +1748,7 @@ type nonrec sample_type =
   | THREADS [@ocaml.doc ""]
   | MEMORY [@ocaml.doc ""]
   | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sample = {
@@ -1744,13 +1785,20 @@ type nonrec offering_transaction_type =
   | SYSTEM [@ocaml.doc ""]
   | RENEW [@ocaml.doc ""]
   | PURCHASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec offering_identifier = string [@@ocaml.doc ""]
 
-type nonrec offering_type = RECURRING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec offering_type =
+  | RECURRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec currency_code = USD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency_code =
+  | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec monetary_amount = {
   currency_code : currency_code option;
@@ -1759,7 +1807,10 @@ type nonrec monetary_amount = {
 }
 [@@ocaml.doc "A number that represents the monetary amount for an offering or transaction."]
 
-type nonrec recurring_charge_frequency = MONTHLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recurring_charge_frequency =
+  | MONTHLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recurring_charge = {
   frequency : recurring_charge_frequency option;
@@ -2425,6 +2476,7 @@ type nonrec artifact_type =
   | DEVICE_LOG [@ocaml.doc ""]
   | SCREENSHOT [@ocaml.doc ""]
   | UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec artifact = {
@@ -2466,6 +2518,7 @@ type nonrec artifact_category =
   | LOG [@ocaml.doc ""]
   | FILE [@ocaml.doc ""]
   | SCREENSHOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_artifacts_request = {

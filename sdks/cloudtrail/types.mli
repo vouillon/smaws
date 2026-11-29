@@ -457,6 +457,7 @@ type nonrec event_data_store_status =
   | PENDING_DELETION [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec selector_name = string [@@ocaml.doc ""]
@@ -550,6 +551,7 @@ type nonrec event_data_store_kms_key_id = string [@@ocaml.doc ""]
 type nonrec billing_mode =
   | FIXED_RETENTION_PRICING [@ocaml.doc ""]
   | EXTENDABLE_RETENTION_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec federation_status =
@@ -557,6 +559,7 @@ type nonrec federation_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec federation_role_arn = string [@@ocaml.doc ""]
@@ -746,9 +749,16 @@ type nonrec dashboard_arn = string [@@ocaml.doc ""]
 
 type nonrec dashboard_name = string [@@ocaml.doc ""]
 
-type nonrec dashboard_type = CUSTOM [@ocaml.doc ""] | MANAGED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dashboard_type =
+  | CUSTOM [@ocaml.doc ""]
+  | MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec refresh_schedule_frequency_unit = DAYS [@ocaml.doc ""] | HOURS [@ocaml.doc ""]
+type nonrec refresh_schedule_frequency_unit =
+  | DAYS [@ocaml.doc ""]
+  | HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec refresh_schedule_frequency_value = int [@@ocaml.doc ""]
@@ -773,7 +783,10 @@ type nonrec refresh_schedule_frequency = {
   \  For a custom dashboard, you can schedule a refresh for every 1, 6, 12, or 24 hours, or every \
    day."]
 
-type nonrec refresh_schedule_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec refresh_schedule_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec time_of_day = string [@@ocaml.doc ""]
@@ -881,7 +894,10 @@ type nonrec channel_name = string [@@ocaml.doc ""]
 
 type nonrec source = string [@@ocaml.doc ""]
 
-type nonrec destination_type = AWS_SERVICE [@ocaml.doc ""] | EVENT_DATA_STORE [@ocaml.doc ""]
+type nonrec destination_type =
+  | AWS_SERVICE [@ocaml.doc ""]
+  | EVENT_DATA_STORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec location = string [@@ocaml.doc ""]
@@ -948,7 +964,11 @@ type nonrec channel_already_exists_exception = {
 
 type nonrec uui_d = string [@@ocaml.doc ""]
 
-type nonrec type_ = RequestContext [@ocaml.doc ""] | TagContext [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec type_ =
+  | RequestContext [@ocaml.doc ""]
+  | TagContext [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trail_info = {
   home_region : string_ option;
@@ -1036,6 +1056,7 @@ type nonrec template =
   | USER_ACTIONS [@ocaml.doc ""]
   | RESOURCE_ACCESS [@ocaml.doc ""]
   | API_ACTIVITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the type of the aggregation templates in the aggregation configuration. Valid values \
    include API_ACTIVITY, RESOURCE_ACCESS and USER_ACTIONS."]
@@ -1102,6 +1123,7 @@ type nonrec import_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1314,7 +1336,10 @@ type nonrec start_dashboard_refresh_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec source_event_category = Data [@ocaml.doc ""] | Management [@ocaml.doc ""]
+type nonrec source_event_category =
+  | Data [@ocaml.doc ""]
+  | Management [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_event_categories = source_event_category list [@@ocaml.doc ""]
@@ -1586,6 +1611,7 @@ type nonrec read_write_type =
   | All [@ocaml.doc ""]
   | WriteOnly [@ocaml.doc ""]
   | ReadOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_status =
@@ -1595,6 +1621,7 @@ type nonrec query_status =
   | FINISHED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -1707,6 +1734,7 @@ type nonrec put_resource_policy_request = {
 type nonrec insight_type =
   | ApiErrorRateInsight [@ocaml.doc ""]
   | ApiCallRateInsight [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec insight_selector = {
@@ -1993,7 +2021,11 @@ type nonrec put_event_selectors_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec max_event_size = Large [@ocaml.doc ""] | Standard [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec max_event_size =
+  | Large [@ocaml.doc ""]
+  | Standard [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec operator_target_list_member = string [@@ocaml.doc ""]
 
@@ -2012,7 +2044,10 @@ type nonrec context_key_selector = {
 
 type nonrec context_key_selectors = context_key_selector list [@@ocaml.doc ""]
 
-type nonrec event_category_aggregation = Data [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec event_category_aggregation =
+  | Data [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec aggregation_configuration = {
   event_category : event_category_aggregation;
@@ -2152,6 +2187,7 @@ type nonrec lookup_attribute_key =
   | READ_ONLY [@ocaml.doc ""]
   | EVENT_NAME [@ocaml.doc ""]
   | EVENT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lookup_attribute_value = string [@@ocaml.doc ""]
@@ -2170,7 +2206,9 @@ type nonrec lookup_attribute = {
 
 type nonrec lookup_attributes_list = lookup_attribute list [@@ocaml.doc ""]
 
-type nonrec event_category = Insight [@ocaml.doc ""]
+type nonrec event_category =
+  | Insight [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the event category for which aggregation configuration is enabled. Valid value is \
    Data."]
@@ -2423,6 +2461,7 @@ type nonrec insights_metric_period = int [@@ocaml.doc ""]
 type nonrec insights_metric_data_type =
   | NON_ZERO_DATA [@ocaml.doc ""]
   | FILL_WITH_ZEROS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec insights_metric_max_results = int [@@ocaml.doc ""]
@@ -2486,7 +2525,10 @@ type nonrec list_insights_metric_data_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_insights_data_type = INSIGHTS_EVENTS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec list_insights_data_type =
+  | INSIGHTS_EVENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_insights_data_response = {
   next_token : pagination_token option;
@@ -2509,6 +2551,7 @@ type nonrec list_insights_data_dimension_key =
   | EVENT_SOURCE [@ocaml.doc ""]
   | EVENT_NAME [@ocaml.doc ""]
   | EVENT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_insights_data_dimensions =
@@ -2583,6 +2626,7 @@ type nonrec import_failure_status =
   | SUCCEEDED [@ocaml.doc ""]
   | RETRY [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_failure_list_item = {
@@ -3122,6 +3166,7 @@ type nonrec dashboard_status =
   | UPDATING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_dashboard_response = {
@@ -3331,6 +3376,7 @@ type nonrec delivery_status =
   | FAILED_SIGNING_FILE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_query_response = {

@@ -148,7 +148,7 @@ let error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "InternalServerError" -> INTERNAL_SERVER_ERROR
     | `String "AccessDenied" -> ACCESS_DENIED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCode")
      : error_code)
     : error_code)
@@ -259,7 +259,7 @@ let role_mapping_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Rules" -> RULES
     | `String "Token" -> TOKEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RoleMappingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RoleMappingType")
      : role_mapping_type)
     : role_mapping_type)
@@ -268,8 +268,7 @@ let ambiguous_role_resolution_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Deny" -> DENY
     | `String "AuthenticatedRole" -> AUTHENTICATED_ROLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AmbiguousRoleResolutionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AmbiguousRoleResolutionType")
      : ambiguous_role_resolution_type)
     : ambiguous_role_resolution_type)
@@ -282,8 +281,7 @@ let mapping_rule_match_type_of_yojson (tree : t) path =
     | `String "StartsWith" -> STARTS_WITH
     | `String "Contains" -> CONTAINS
     | `String "Equals" -> EQUALS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MappingRuleMatchType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MappingRuleMatchType")
      : mapping_rule_match_type)
     : mapping_rule_match_type)
@@ -295,7 +293,10 @@ let mapping_rule_of_yojson tree path =
   ({
      role_ar_n = value_for_key_or ~default:"" arn_string_of_yojson "RoleARN" _list path;
      value = value_for_key_or ~default:"" claim_value_of_yojson "Value" _list path;
-     match_type = value_for_key mapping_rule_match_type_of_yojson "MatchType" _list path;
+     match_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : mapping_rule_match_type)
+         mapping_rule_match_type_of_yojson "MatchType" _list path;
      claim = value_for_key_or ~default:"" claim_name_of_yojson "Claim" _list path;
    }
     : mapping_rule)
@@ -318,7 +319,10 @@ let role_mapping_of_yojson tree path =
        option_of_yojson
          (value_for_key ambiguous_role_resolution_type_of_yojson "AmbiguousRoleResolution")
          _list path;
-     type_ = value_for_key role_mapping_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : role_mapping_type)
+         role_mapping_type_of_yojson "Type" _list path;
    }
     : role_mapping)
 

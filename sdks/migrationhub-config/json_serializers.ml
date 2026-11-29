@@ -12,7 +12,9 @@ let throttling_exception_to_yojson (x : throttling_exception) =
       ("Message", Some (error_message_to_yojson x.message));
     ]
 
-let target_type_to_yojson (x : target_type) = match x with ACCOUNT -> `String "ACCOUNT"
+let target_type_to_yojson (x : target_type) =
+  match x with ACCOUNT -> `String "ACCOUNT" | Unknown_value v -> `String v
+
 let target_id_to_yojson = string_to_yojson
 
 let target_to_yojson (x : target) =

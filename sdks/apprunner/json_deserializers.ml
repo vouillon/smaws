@@ -28,8 +28,7 @@ let vpc_ingress_connection_status_of_yojson (tree : t) path =
     | `String "PENDING_UPDATE" -> PENDING_UPDATE
     | `String "PENDING_CREATION" -> PENDING_CREATION
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "VpcIngressConnectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VpcIngressConnectionStatus")
      : vpc_ingress_connection_status)
     : vpc_ingress_connection_status)
@@ -97,7 +96,7 @@ let vpc_connector_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VpcConnectorStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VpcConnectorStatus")
      : vpc_connector_status)
     : vpc_connector_status)
@@ -192,7 +191,7 @@ let service_status_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "RUNNING" -> RUNNING
     | `String "CREATE_FAILED" -> CREATE_FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceStatus")
      : service_status)
     : service_status)
@@ -200,8 +199,7 @@ let service_status_of_yojson (tree : t) path =
 let source_code_version_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BRANCH" -> BRANCH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SourceCodeVersionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SourceCodeVersionType")
      : source_code_version_type)
     : source_code_version_type)
@@ -210,7 +208,10 @@ let source_code_version_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
-     type_ = value_for_key source_code_version_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : source_code_version_type)
+         source_code_version_type_of_yojson "Type" _list path;
    }
     : source_code_version)
 
@@ -218,7 +219,7 @@ let configuration_source_of_yojson (tree : t) path =
   ((match tree with
     | `String "API" -> API
     | `String "REPOSITORY" -> REPOSITORY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConfigurationSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConfigurationSource")
      : configuration_source)
     : configuration_source)
@@ -238,7 +239,7 @@ let runtime_of_yojson (tree : t) path =
     | `String "NODEJS_14" -> NODEJS_14
     | `String "NODEJS_12" -> NODEJS_12
     | `String "PYTHON_3" -> PYTHON_3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Runtime" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Runtime")
      : runtime)
     : runtime)
@@ -275,7 +276,8 @@ let code_configuration_values_of_yojson tree path =
        option_of_yojson (value_for_key start_command_of_yojson "StartCommand") _list path;
      build_command =
        option_of_yojson (value_for_key build_command_of_yojson "BuildCommand") _list path;
-     runtime = value_for_key runtime_of_yojson "Runtime" _list path;
+     runtime =
+       value_for_key_or ~default:(Unknown_value "" : runtime) runtime_of_yojson "Runtime" _list path;
    }
     : code_configuration_values)
 
@@ -287,7 +289,9 @@ let code_configuration_of_yojson tree path =
          (value_for_key code_configuration_values_of_yojson "CodeConfigurationValues")
          _list path;
      configuration_source =
-       value_for_key configuration_source_of_yojson "ConfigurationSource" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : configuration_source)
+         configuration_source_of_yojson "ConfigurationSource" _list path;
    }
     : code_configuration)
 
@@ -301,7 +305,11 @@ let code_repository_of_yojson tree path =
      code_configuration =
        option_of_yojson (value_for_key code_configuration_of_yojson "CodeConfiguration") _list path;
      source_code_version =
-       value_for_key source_code_version_of_yojson "SourceCodeVersion" _list path;
+       value_for_key_or
+         ~default:
+           ({ value = ""; type_ = (Unknown_value "" : source_code_version_type) }
+             : source_code_version)
+         source_code_version_of_yojson "SourceCodeVersion" _list path;
      repository_url = value_for_key_or ~default:"" string__of_yojson "RepositoryUrl" _list path;
    }
     : code_repository)
@@ -329,7 +337,7 @@ let image_repository_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ECR_PUBLIC" -> ECR_PUBLIC
     | `String "ECR" -> ECR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageRepositoryType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageRepositoryType")
      : image_repository_type)
     : image_repository_type)
@@ -338,7 +346,9 @@ let image_repository_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      image_repository_type =
-       value_for_key image_repository_type_of_yojson "ImageRepositoryType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : image_repository_type)
+         image_repository_type_of_yojson "ImageRepositoryType" _list path;
      image_configuration =
        option_of_yojson
          (value_for_key image_configuration_of_yojson "ImageConfiguration")
@@ -403,7 +413,7 @@ let health_check_protocol_of_yojson (tree : t) path =
   ((match tree with
     | `String "HTTP" -> HTTP
     | `String "TCP" -> TCP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthCheckProtocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthCheckProtocol")
      : health_check_protocol)
     : health_check_protocol)
@@ -440,8 +450,7 @@ let auto_scaling_configuration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutoScalingConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoScalingConfigurationStatus")
      : auto_scaling_configuration_status)
     : auto_scaling_configuration_status)
@@ -481,7 +490,7 @@ let egress_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VPC" -> VPC
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EgressType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EgressType")
      : egress_type)
     : egress_type)
@@ -511,7 +520,7 @@ let ip_address_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUAL_STACK" -> DUAL_STACK
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpAddressType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpAddressType")
      : ip_address_type)
     : ip_address_type)
@@ -594,7 +603,10 @@ let service_of_yojson tree path =
             }
              : source_configuration)
          source_configuration_of_yojson "SourceConfiguration" _list path;
-     status = value_for_key service_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_status)
+         service_status_of_yojson "Status" _list path;
      deleted_at = option_of_yojson (value_for_key timestamp_of_yojson "DeletedAt") _list path;
      updated_at =
        value_for_key_or
@@ -618,7 +630,52 @@ let update_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = value_for_key_or ~default:"" uui_d_of_yojson "OperationId" _list path;
-     service = value_for_key service_of_yojson "Service" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
    }
     : update_service_response)
 
@@ -748,14 +805,20 @@ let untag_resource_request_of_yojson tree path =
 let tracing_vendor_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWSXRAY" -> AWSXRAY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TracingVendor" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TracingVendor")
      : tracing_vendor)
     : tracing_vendor)
 
 let trace_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ vendor = value_for_key tracing_vendor_of_yojson "Vendor" _list path } : trace_configuration)
+  ({
+     vendor =
+       value_for_key_or
+         ~default:(Unknown_value "" : tracing_vendor)
+         tracing_vendor_of_yojson "Vendor" _list path;
+   }
+    : trace_configuration)
 
 let tag_value_of_yojson = string_of_yojson
 
@@ -825,7 +888,52 @@ let resume_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = option_of_yojson (value_for_key uui_d_of_yojson "OperationId") _list path;
-     service = value_for_key service_of_yojson "Service" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
    }
     : resume_service_response)
 
@@ -841,7 +949,7 @@ let provider_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BITBUCKET" -> BITBUCKET
     | `String "GITHUB" -> GITHUB
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProviderType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProviderType")
      : provider_type)
     : provider_type)
@@ -850,7 +958,52 @@ let pause_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = option_of_yojson (value_for_key uui_d_of_yojson "OperationId") _list path;
-     service = value_for_key service_of_yojson "Service" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
    }
     : pause_service_response)
 
@@ -870,7 +1023,7 @@ let operation_type_of_yojson (tree : t) path =
     | `String "PAUSE_SERVICE" -> PAUSE_SERVICE
     | `String "CREATE_SERVICE" -> CREATE_SERVICE
     | `String "START_DEPLOYMENT" -> START_DEPLOYMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationType")
      : operation_type)
     : operation_type)
@@ -884,7 +1037,7 @@ let operation_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationStatus")
      : operation_status)
     : operation_status)
@@ -933,8 +1086,7 @@ let observability_configuration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ObservabilityConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ObservabilityConfigurationStatus")
      : observability_configuration_status)
     : observability_configuration_status)
@@ -1127,7 +1279,7 @@ let connection_status_of_yojson (tree : t) path =
     | `String "ERROR" -> ERROR
     | `String "AVAILABLE" -> AVAILABLE
     | `String "PENDING_HANDSHAKE" -> PENDING_HANDSHAKE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionStatus")
      : connection_status)
     : connection_status)
@@ -1200,8 +1352,7 @@ let certificate_validation_record_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "PENDING_VALIDATION" -> PENDING_VALIDATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CertificateValidationRecordStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateValidationRecordStatus")
      : certificate_validation_record_status)
     : certificate_validation_record_status)
@@ -1231,8 +1382,7 @@ let custom_domain_association_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATE_FAILED" -> CREATE_FAILED
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomDomainAssociationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomDomainAssociationStatus")
      : custom_domain_association_status)
     : custom_domain_association_status)
@@ -1240,7 +1390,10 @@ let custom_domain_association_status_of_yojson (tree : t) path =
 let custom_domain_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key custom_domain_association_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : custom_domain_association_status)
+         custom_domain_association_status_of_yojson "Status" _list path;
      certificate_validation_records =
        option_of_yojson
          (value_for_key certificate_validation_record_list_of_yojson "CertificateValidationRecords")
@@ -1256,7 +1409,17 @@ let disassociate_custom_domain_response_of_yojson tree path =
   ({
      vpc_dns_targets =
        value_for_key_or ~default:[] vpc_dns_target_list_of_yojson "VpcDNSTargets" _list path;
-     custom_domain = value_for_key custom_domain_of_yojson "CustomDomain" _list path;
+     custom_domain =
+       value_for_key_or
+         ~default:
+           ({
+              status = (Unknown_value "" : custom_domain_association_status);
+              certificate_validation_records = None;
+              enable_www_subdomain = false;
+              domain_name = "";
+            }
+             : custom_domain)
+         custom_domain_of_yojson "CustomDomain" _list path;
      service_arn =
        value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
      dns_target = value_for_key_or ~default:"" string__of_yojson "DNSTarget" _list path;
@@ -1334,7 +1497,55 @@ let describe_vpc_connector_request_of_yojson tree path =
 
 let describe_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service = value_for_key service_of_yojson "Service" _list path } : describe_service_response)
+  ({
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
+   }
+    : describe_service_response)
 
 let describe_service_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1503,7 +1714,52 @@ let delete_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = value_for_key_or ~default:"" uui_d_of_yojson "OperationId" _list path;
-     service = value_for_key service_of_yojson "Service" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
    }
     : delete_service_response)
 
@@ -1683,7 +1939,52 @@ let create_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = value_for_key_or ~default:"" uui_d_of_yojson "OperationId" _list path;
-     service = value_for_key service_of_yojson "Service" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              observability_configuration = None;
+              network_configuration =
+                ({
+                   ip_address_type = None;
+                   ingress_configuration = None;
+                   egress_configuration = None;
+                 }
+                  : network_configuration);
+              auto_scaling_configuration_summary =
+                ({
+                   is_default = None;
+                   has_associated_service = None;
+                   created_at = None;
+                   status = None;
+                   auto_scaling_configuration_revision = Some 0;
+                   auto_scaling_configuration_name = None;
+                   auto_scaling_configuration_arn = None;
+                 }
+                  : auto_scaling_configuration_summary);
+              health_check_configuration = None;
+              encryption_configuration = None;
+              instance_configuration =
+                ({ instance_role_arn = None; memory = None; cpu = None } : instance_configuration);
+              source_configuration =
+                ({
+                   authentication_configuration = None;
+                   auto_deployments_enabled = None;
+                   image_repository = None;
+                   code_repository = None;
+                 }
+                  : source_configuration);
+              status = (Unknown_value "" : service_status);
+              deleted_at = None;
+              updated_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              service_url = None;
+              service_arn = "";
+              service_id = "";
+              service_name = "";
+            }
+             : service)
+         service_of_yojson "Service" _list path;
    }
     : create_service_response)
 
@@ -1787,7 +2088,10 @@ let create_connection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     provider_type = value_for_key provider_type_of_yojson "ProviderType" _list path;
+     provider_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider_type)
+         provider_type_of_yojson "ProviderType" _list path;
      connection_name =
        value_for_key_or ~default:"" connection_name_of_yojson "ConnectionName" _list path;
    }
@@ -1843,7 +2147,17 @@ let associate_custom_domain_response_of_yojson tree path =
   ({
      vpc_dns_targets =
        value_for_key_or ~default:[] vpc_dns_target_list_of_yojson "VpcDNSTargets" _list path;
-     custom_domain = value_for_key custom_domain_of_yojson "CustomDomain" _list path;
+     custom_domain =
+       value_for_key_or
+         ~default:
+           ({
+              status = (Unknown_value "" : custom_domain_association_status);
+              certificate_validation_records = None;
+              enable_www_subdomain = false;
+              domain_name = "";
+            }
+             : custom_domain)
+         custom_domain_of_yojson "CustomDomain" _list path;
      service_arn =
        value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
      dns_target = value_for_key_or ~default:"" string__of_yojson "DNSTarget" _list path;

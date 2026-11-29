@@ -224,6 +224,7 @@ let status_type_to_yojson (x : status_type) =
   | InProgress -> `String "InProgress"
   | Failed -> `String "Failed"
   | InSync -> `String "InSync"
+  | Unknown_value v -> `String v
 
 let status_message_type_to_yojson = string_to_yojson
 let last_accessed_date_type_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -434,6 +435,7 @@ let filter_name_string_type_to_yojson (x : filter_name_string_type) =
   | Tag_key -> `String "tag-key"
   | Name -> `String "name"
   | Description -> `String "description"
+  | Unknown_value v -> `String v
 
 let filter_value_string_type_to_yojson = string_to_yojson
 
@@ -450,7 +452,7 @@ let filter_to_yojson (x : filter) =
 let filters_list_type_to_yojson tree = list_to_yojson filter_to_yojson tree
 
 let sort_order_type_to_yojson (x : sort_order_type) =
-  match x with Desc -> `String "desc" | Asc -> `String "asc"
+  match x with Desc -> `String "desc" | Asc -> `String "asc" | Unknown_value v -> `String v
 
 let sort_by_type_to_yojson (x : sort_by_type) =
   match x with
@@ -458,6 +460,7 @@ let sort_by_type_to_yojson (x : sort_by_type) =
   | Last_changed_date -> `String "last-changed-date"
   | Last_accessed_date -> `String "last-accessed-date"
   | Created_date -> `String "created-date"
+  | Unknown_value v -> `String v
 
 let list_secrets_request_to_yojson (x : list_secrets_request) =
   assoc_to_yojson

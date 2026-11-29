@@ -8,6 +8,7 @@ let network_type_to_yojson (x : network_type) =
   | DUAL_STACK -> `String "dual_stack"
   | IPV6 -> `String "ipv6"
   | IPV4 -> `String "ipv4"
+  | Unknown_value v -> `String v
 
 let network_type_list_to_yojson tree = list_to_yojson network_type_to_yojson tree
 
@@ -166,12 +167,13 @@ let sse_status_to_yojson (x : sse_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let sse_description_to_yojson (x : sse_description) =
   assoc_to_yojson [ ("Status", option_to_yojson sse_status_to_yojson x.status) ]
 
 let cluster_endpoint_encryption_type_to_yojson (x : cluster_endpoint_encryption_type) =
-  match x with TLS -> `String "TLS" | NONE -> `String "NONE"
+  match x with TLS -> `String "TLS" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let cluster_to_yojson (x : cluster) =
   assoc_to_yojson
@@ -283,6 +285,7 @@ let source_type_to_yojson (x : source_type) =
   | SUBNET_GROUP -> `String "SUBNET_GROUP"
   | PARAMETER_GROUP -> `String "PARAMETER_GROUP"
   | CLUSTER -> `String "CLUSTER"
+  | Unknown_value v -> `String v
 
 let service_quota_exceeded_exception_to_yojson = unit_to_yojson
 let sse_enabled_to_yojson = bool_to_yojson
@@ -304,7 +307,10 @@ let node_not_found_fault_to_yojson (x : node_not_found_fault) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let parameter_type_to_yojson (x : parameter_type) =
-  match x with NODE_TYPE_SPECIFIC -> `String "NODE_TYPE_SPECIFIC" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | NODE_TYPE_SPECIFIC -> `String "NODE_TYPE_SPECIFIC"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let node_type_specific_value_to_yojson (x : node_type_specific_value) =
   assoc_to_yojson
@@ -321,9 +327,13 @@ let is_modifiable_to_yojson (x : is_modifiable) =
   | CONDITIONAL -> `String "CONDITIONAL"
   | FALSE -> `String "FALSE"
   | TRUE -> `String "TRUE"
+  | Unknown_value v -> `String v
 
 let change_type_to_yojson (x : change_type) =
-  match x with REQUIRES_REBOOT -> `String "REQUIRES_REBOOT" | IMMEDIATE -> `String "IMMEDIATE"
+  match x with
+  | REQUIRES_REBOOT -> `String "REQUIRES_REBOOT"
+  | IMMEDIATE -> `String "IMMEDIATE"
+  | Unknown_value v -> `String v
 
 let parameter_to_yojson (x : parameter) =
   assoc_to_yojson

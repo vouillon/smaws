@@ -6,6 +6,7 @@ type nonrec usage_record_result_status =
   | DUPLICATE_RECORD [@ocaml.doc ""]
   | CUSTOMER_NOT_SUBSCRIBED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]

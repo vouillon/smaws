@@ -16,7 +16,7 @@ let byoip_cidr_state_of_yojson (tree : t) path =
     | `String "PENDING_ADVERTISING" -> PENDING_ADVERTISING
     | `String "READY" -> READY
     | `String "PENDING_PROVISIONING" -> PENDING_PROVISIONING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ByoipCidrState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ByoipCidrState")
      : byoip_cidr_state)
     : byoip_cidr_state)
@@ -95,7 +95,7 @@ let protocol_of_yojson (tree : t) path =
   ((match tree with
     | `String "UDP" -> UDP
     | `String "TCP" -> TCP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Protocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Protocol")
      : protocol)
     : protocol)
@@ -104,7 +104,7 @@ let client_affinity_of_yojson (tree : t) path =
   ((match tree with
     | `String "SOURCE_IP" -> SOURCE_IP
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClientAffinity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientAffinity")
      : client_affinity)
     : client_affinity)
@@ -159,7 +159,7 @@ let health_state_of_yojson (tree : t) path =
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
     | `String "INITIAL" -> INITIAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthState")
      : health_state)
     : health_state)
@@ -192,7 +192,7 @@ let health_check_protocol_of_yojson (tree : t) path =
     | `String "HTTPS" -> HTTPS
     | `String "HTTP" -> HTTP
     | `String "TCP" -> TCP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HealthCheckProtocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HealthCheckProtocol")
      : health_check_protocol)
     : health_check_protocol)
@@ -338,7 +338,7 @@ let ip_address_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUAL_STACK" -> DUAL_STACK
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpAddressType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpAddressType")
      : ip_address_type)
     : ip_address_type)
@@ -350,7 +350,7 @@ let ip_address_family_of_yojson (tree : t) path =
   ((match tree with
     | `String "IPv6" -> IPv6
     | `String "IPv4" -> IPv4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpAddressFamily" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpAddressFamily")
      : ip_address_family)
     : ip_address_family)
@@ -371,8 +371,7 @@ let custom_routing_accelerator_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "DEPLOYED" -> DEPLOYED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomRoutingAcceleratorStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomRoutingAcceleratorStatus")
      : custom_routing_accelerator_status)
     : custom_routing_accelerator_status)
@@ -534,7 +533,7 @@ let accelerator_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "DEPLOYED" -> DEPLOYED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AcceleratorStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AcceleratorStatus")
      : accelerator_status)
     : accelerator_status)
@@ -745,8 +744,7 @@ let custom_routing_protocol_of_yojson (tree : t) path =
   ((match tree with
     | `String "UDP" -> UDP
     | `String "TCP" -> TCP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomRoutingProtocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomRoutingProtocol")
      : custom_routing_protocol)
     : custom_routing_protocol)
@@ -758,9 +756,7 @@ let custom_routing_destination_traffic_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "CustomRoutingDestinationTrafficState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomRoutingDestinationTrafficState")
      : custom_routing_destination_traffic_state)
     : custom_routing_destination_traffic_state)
@@ -1386,7 +1382,10 @@ let create_listener_request_of_yojson tree path =
        value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      client_affinity =
        option_of_yojson (value_for_key client_affinity_of_yojson "ClientAffinity") _list path;
-     protocol = value_for_key protocol_of_yojson "Protocol" _list path;
+     protocol =
+       value_for_key_or
+         ~default:(Unknown_value "" : protocol)
+         protocol_of_yojson "Protocol" _list path;
      port_ranges = value_for_key_or ~default:[] port_ranges_of_yojson "PortRanges" _list path;
      accelerator_arn =
        value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;

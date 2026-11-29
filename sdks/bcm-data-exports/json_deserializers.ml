@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -78,7 +77,7 @@ let s3_output_type_of_yojson (tree : t) path =
     | `String "REDSHIFT" -> REDSHIFT
     | `String "ATHENA" -> ATHENA
     | `String "CUSTOM" -> CUSTOM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "S3OutputType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3OutputType")
      : s3_output_type)
     : s3_output_type)
@@ -87,7 +86,7 @@ let format_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "PARQUET" -> PARQUET
     | `String "TEXT_OR_CSV" -> TEXT_OR_CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FormatOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FormatOption")
      : format_option)
     : format_option)
@@ -96,7 +95,7 @@ let compression_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "PARQUET" -> PARQUET
     | `String "GZIP" -> GZIP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CompressionOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CompressionOption")
      : compression_option)
     : compression_option)
@@ -105,7 +104,7 @@ let overwrite_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "OVERWRITE_REPORT" -> OVERWRITE_REPORT
     | `String "CREATE_NEW_REPORT" -> CREATE_NEW_REPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OverwriteOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OverwriteOption")
      : overwrite_option)
     : overwrite_option)
@@ -113,10 +112,22 @@ let overwrite_option_of_yojson (tree : t) path =
 let s3_output_configurations_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     overwrite = value_for_key overwrite_option_of_yojson "Overwrite" _list path;
-     compression = value_for_key compression_option_of_yojson "Compression" _list path;
-     format = value_for_key format_option_of_yojson "Format" _list path;
-     output_type = value_for_key s3_output_type_of_yojson "OutputType" _list path;
+     overwrite =
+       value_for_key_or
+         ~default:(Unknown_value "" : overwrite_option)
+         overwrite_option_of_yojson "Overwrite" _list path;
+     compression =
+       value_for_key_or
+         ~default:(Unknown_value "" : compression_option)
+         compression_option_of_yojson "Compression" _list path;
+     format =
+       value_for_key_or
+         ~default:(Unknown_value "" : format_option)
+         format_option_of_yojson "Format" _list path;
+     output_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : s3_output_type)
+         s3_output_type_of_yojson "OutputType" _list path;
    }
     : s3_output_configurations)
 
@@ -124,7 +135,16 @@ let s3_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      s3_output_configurations =
-       value_for_key s3_output_configurations_of_yojson "S3OutputConfigurations" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              overwrite = (Unknown_value "" : overwrite_option);
+              compression = (Unknown_value "" : compression_option);
+              format = (Unknown_value "" : format_option);
+              output_type = (Unknown_value "" : s3_output_type);
+            }
+             : s3_output_configurations)
+         s3_output_configurations_of_yojson "S3OutputConfigurations" _list path;
      s3_region = value_for_key_or ~default:"" generic_string_of_yojson "S3Region" _list path;
      s3_prefix = value_for_key_or ~default:"" generic_string_of_yojson "S3Prefix" _list path;
      s3_bucket_owner =
@@ -135,28 +155,77 @@ let s3_destination_of_yojson tree path =
 
 let destination_configurations_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_destination = value_for_key s3_destination_of_yojson "S3Destination" _list path }
+  ({
+     s3_destination =
+       value_for_key_or
+         ~default:
+           ({
+              s3_output_configurations =
+                ({
+                   overwrite = (Unknown_value "" : overwrite_option);
+                   compression = (Unknown_value "" : compression_option);
+                   format = (Unknown_value "" : format_option);
+                   output_type = (Unknown_value "" : s3_output_type);
+                 }
+                  : s3_output_configurations);
+              s3_region = "";
+              s3_prefix = "";
+              s3_bucket_owner = None;
+              s3_bucket = "";
+            }
+             : s3_destination)
+         s3_destination_of_yojson "S3Destination" _list path;
+   }
     : destination_configurations)
 
 let frequency_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "SYNCHRONOUS" -> SYNCHRONOUS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FrequencyOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FrequencyOption")
      : frequency_option)
     : frequency_option)
 
 let refresh_cadence_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ frequency = value_for_key frequency_option_of_yojson "Frequency" _list path }
+  ({
+     frequency =
+       value_for_key_or
+         ~default:(Unknown_value "" : frequency_option)
+         frequency_option_of_yojson "Frequency" _list path;
+   }
     : refresh_cadence)
 
 let export__of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     refresh_cadence = value_for_key refresh_cadence_of_yojson "RefreshCadence" _list path;
+     refresh_cadence =
+       value_for_key_or
+         ~default:({ frequency = (Unknown_value "" : frequency_option) } : refresh_cadence)
+         refresh_cadence_of_yojson "RefreshCadence" _list path;
      destination_configurations =
-       value_for_key destination_configurations_of_yojson "DestinationConfigurations" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              s3_destination =
+                ({
+                   s3_output_configurations =
+                     ({
+                        overwrite = (Unknown_value "" : overwrite_option);
+                        compression = (Unknown_value "" : compression_option);
+                        format = (Unknown_value "" : format_option);
+                        output_type = (Unknown_value "" : s3_output_type);
+                      }
+                       : s3_output_configurations);
+                   s3_region = "";
+                   s3_prefix = "";
+                   s3_bucket_owner = None;
+                   s3_bucket = "";
+                 }
+                  : s3_destination);
+            }
+             : destination_configurations)
+         destination_configurations_of_yojson "DestinationConfigurations" _list path;
      data_query =
        value_for_key_or
          ~default:({ table_configurations = None; query_statement = "" } : data_query)
@@ -171,7 +240,39 @@ let export__of_yojson tree path =
 let update_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     export_ = value_for_key export__of_yojson "Export" _list path;
+     export_ =
+       value_for_key_or
+         ~default:
+           ({
+              refresh_cadence =
+                ({ frequency = (Unknown_value "" : frequency_option) } : refresh_cadence);
+              destination_configurations =
+                ({
+                   s3_destination =
+                     ({
+                        s3_output_configurations =
+                          ({
+                             overwrite = (Unknown_value "" : overwrite_option);
+                             compression = (Unknown_value "" : compression_option);
+                             format = (Unknown_value "" : format_option);
+                             output_type = (Unknown_value "" : s3_output_type);
+                           }
+                            : s3_output_configurations);
+                        s3_region = "";
+                        s3_prefix = "";
+                        s3_bucket_owner = None;
+                        s3_bucket = "";
+                      }
+                       : s3_destination);
+                 }
+                  : destination_configurations);
+              data_query = ({ table_configurations = None; query_statement = "" } : data_query);
+              description = None;
+              name = "";
+              export_arn = None;
+            }
+             : export_)
+         export__of_yojson "Export" _list path;
      export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path;
    }
     : update_export_request)
@@ -332,7 +433,7 @@ let export_status_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExportStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportStatusCode")
      : export_status_code)
     : export_status_code)
@@ -342,8 +443,7 @@ let execution_status_reason_of_yojson (tree : t) path =
     | `String "INTERNAL_FAILURE" -> INTERNAL_FAILURE
     | `String "BILL_OWNER_CHANGED" -> BILL_OWNER_CHANGED
     | `String "INSUFFICIENT_PERMISSION" -> INSUFFICIENT_PERMISSION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExecutionStatusReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatusReason")
      : execution_status_reason)
     : execution_status_reason)
@@ -420,7 +520,7 @@ let execution_status_code_of_yojson (tree : t) path =
     | `String "QUERY_IN_PROCESS" -> QUERY_IN_PROCESS
     | `String "QUERY_QUEUED" -> QUERY_QUEUED
     | `String "INITIATION_IN_PROCESS" -> INITIATION_IN_PROCESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatusCode")
      : execution_status_code)
     : execution_status_code)
@@ -576,6 +676,38 @@ let create_export_request_of_yojson tree path =
   ({
      resource_tags =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     export_ = value_for_key export__of_yojson "Export" _list path;
+     export_ =
+       value_for_key_or
+         ~default:
+           ({
+              refresh_cadence =
+                ({ frequency = (Unknown_value "" : frequency_option) } : refresh_cadence);
+              destination_configurations =
+                ({
+                   s3_destination =
+                     ({
+                        s3_output_configurations =
+                          ({
+                             overwrite = (Unknown_value "" : overwrite_option);
+                             compression = (Unknown_value "" : compression_option);
+                             format = (Unknown_value "" : format_option);
+                             output_type = (Unknown_value "" : s3_output_type);
+                           }
+                            : s3_output_configurations);
+                        s3_region = "";
+                        s3_prefix = "";
+                        s3_bucket_owner = None;
+                        s3_bucket = "";
+                      }
+                       : s3_destination);
+                 }
+                  : destination_configurations);
+              data_query = ({ table_configurations = None; query_statement = "" } : data_query);
+              description = None;
+              name = "";
+              export_arn = None;
+            }
+             : export_)
+         export__of_yojson "Export" _list path;
    }
     : create_export_request)

@@ -9,6 +9,7 @@ let vocabulary_state_to_yojson (x : vocabulary_state) =
   | FAILED -> `String "FAILED"
   | READY -> `String "READY"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let vocabulary_name_to_yojson = string_to_yojson
 
@@ -131,6 +132,7 @@ let language_code_to_yojson (x : language_code) =
   | AR_SA -> `String "ar-SA"
   | AR_AE -> `String "ar-AE"
   | AF_ZA -> `String "af-ZA"
+  | Unknown_value v -> `String v
 
 let date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -157,7 +159,11 @@ let vocabulary_filter_info_to_yojson (x : vocabulary_filter_info) =
 let vocabulary_filters_to_yojson tree = list_to_yojson vocabulary_filter_info_to_yojson tree
 
 let vocabulary_filter_method_to_yojson (x : vocabulary_filter_method) =
-  match x with TAG -> `String "tag" | MASK -> `String "mask" | REMOVE -> `String "remove"
+  match x with
+  | TAG -> `String "tag"
+  | MASK -> `String "mask"
+  | REMOVE -> `String "remove"
+  | Unknown_value v -> `String v
 
 let vocabularies_to_yojson tree = list_to_yojson vocabulary_info_to_yojson tree
 let uri_to_yojson = string_to_yojson
@@ -274,7 +280,10 @@ let non_talk_time_filter_to_yojson (x : non_talk_time_filter) =
     ]
 
 let participant_role_to_yojson (x : participant_role) =
-  match x with CUSTOMER -> `String "CUSTOMER" | AGENT -> `String "AGENT"
+  match x with
+  | CUSTOMER -> `String "CUSTOMER"
+  | AGENT -> `String "AGENT"
+  | Unknown_value v -> `String v
 
 let interruption_filter_to_yojson (x : interruption_filter) =
   assoc_to_yojson
@@ -287,7 +296,7 @@ let interruption_filter_to_yojson (x : interruption_filter) =
     ]
 
 let transcript_filter_type_to_yojson (x : transcript_filter_type) =
-  match x with EXACT -> `String "EXACT"
+  match x with EXACT -> `String "EXACT" | Unknown_value v -> `String v
 
 let non_empty_string_to_yojson = string_to_yojson
 let string_target_list_to_yojson tree = list_to_yojson non_empty_string_to_yojson tree
@@ -309,6 +318,7 @@ let sentiment_value_to_yojson (x : sentiment_value) =
   | NEUTRAL -> `String "NEUTRAL"
   | NEGATIVE -> `String "NEGATIVE"
   | POSITIVE -> `String "POSITIVE"
+  | Unknown_value v -> `String v
 
 let sentiment_value_list_to_yojson tree = list_to_yojson sentiment_value_to_yojson tree
 
@@ -332,6 +342,7 @@ let rule_to_yojson (x : rule) =
       assoc_to_yojson [ ("InterruptionFilter", Some (interruption_filter_to_yojson arg)) ]
   | NonTalkTimeFilter arg ->
       assoc_to_yojson [ ("NonTalkTimeFilter", Some (non_talk_time_filter_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "rule: Unknown_value has no value to serialise"
 
 let rule_list_to_yojson tree = list_to_yojson rule_to_yojson tree
 let tag_key_to_yojson = string_to_yojson
@@ -344,7 +355,10 @@ let tag_to_yojson (x : tag) =
 let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
 
 let input_type_to_yojson (x : input_type) =
-  match x with POST_CALL -> `String "POST_CALL" | REAL_TIME -> `String "REAL_TIME"
+  match x with
+  | POST_CALL -> `String "POST_CALL"
+  | REAL_TIME -> `String "REAL_TIME"
+  | Unknown_value v -> `String v
 
 let category_properties_to_yojson (x : category_properties) =
   assoc_to_yojson
@@ -382,7 +396,10 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     ]
 
 let type__to_yojson (x : type_) =
-  match x with DICTATION -> `String "DICTATION" | CONVERSATION -> `String "CONVERSATION"
+  match x with
+  | DICTATION -> `String "DICTATION"
+  | CONVERSATION -> `String "CONVERSATION"
+  | Unknown_value v -> `String v
 
 let transcription_job_name_to_yojson = string_to_yojson
 
@@ -392,18 +409,22 @@ let transcription_job_status_to_yojson (x : transcription_job_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let output_location_type_to_yojson (x : output_location_type) =
   match x with
   | SERVICE_BUCKET -> `String "SERVICE_BUCKET"
   | CUSTOMER_BUCKET -> `String "CUSTOMER_BUCKET"
+  | Unknown_value v -> `String v
 
-let redaction_type_to_yojson (x : redaction_type) = match x with PII -> `String "PII"
+let redaction_type_to_yojson (x : redaction_type) =
+  match x with PII -> `String "PII" | Unknown_value v -> `String v
 
 let redaction_output_to_yojson (x : redaction_output) =
   match x with
   | REDACTED_AND_UNREDACTED -> `String "redacted_and_unredacted"
   | REDACTED -> `String "redacted"
+  | Unknown_value v -> `String v
 
 let pii_entity_type_to_yojson (x : pii_entity_type) =
   match x with
@@ -419,6 +440,7 @@ let pii_entity_type_to_yojson (x : pii_entity_type) =
   | CREDIT_DEBIT_NUMBER -> `String "CREDIT_DEBIT_NUMBER"
   | BANK_ROUTING -> `String "BANK_ROUTING"
   | BANK_ACCOUNT_NUMBER -> `String "BANK_ACCOUNT_NUMBER"
+  | Unknown_value v -> `String v
 
 let pii_entity_types_to_yojson tree = list_to_yojson pii_entity_type_to_yojson tree
 
@@ -447,7 +469,10 @@ let language_code_item_to_yojson (x : language_code_item) =
     ]
 
 let language_code_list_to_yojson tree = list_to_yojson language_code_item_to_yojson tree
-let toxicity_category_to_yojson (x : toxicity_category) = match x with ALL -> `String "ALL"
+
+let toxicity_category_to_yojson (x : toxicity_category) =
+  match x with ALL -> `String "ALL" | Unknown_value v -> `String v
+
 let toxicity_categories_to_yojson tree = list_to_yojson toxicity_category_to_yojson tree
 
 let toxicity_detection_settings_to_yojson (x : toxicity_detection_settings) =
@@ -495,6 +520,7 @@ let media_format_to_yojson (x : media_format) =
   | WAV -> `String "wav"
   | MP4 -> `String "mp4"
   | MP3 -> `String "mp3"
+  | Unknown_value v -> `String v
 
 let media_to_yojson (x : media) =
   assoc_to_yojson
@@ -538,7 +564,7 @@ let job_execution_settings_to_yojson (x : job_execution_settings) =
 let language_options_to_yojson tree = list_to_yojson language_code_to_yojson tree
 
 let subtitle_format_to_yojson (x : subtitle_format) =
-  match x with SRT -> `String "srt" | VTT -> `String "vtt"
+  match x with SRT -> `String "srt" | VTT -> `String "vtt" | Unknown_value v -> `String v
 
 let subtitle_formats_to_yojson tree = list_to_yojson subtitle_format_to_yojson tree
 let subtitle_file_uris_to_yojson tree = list_to_yojson uri_to_yojson tree
@@ -677,9 +703,10 @@ let medical_transcription_setting_to_yojson (x : medical_transcription_setting) 
     ]
 
 let medical_content_identification_type_to_yojson (x : medical_content_identification_type) =
-  match x with PHI -> `String "PHI"
+  match x with PHI -> `String "PHI" | Unknown_value v -> `String v
 
-let specialty_to_yojson (x : specialty) = match x with PRIMARYCARE -> `String "PRIMARYCARE"
+let specialty_to_yojson (x : specialty) =
+  match x with PRIMARYCARE -> `String "PRIMARYCARE" | Unknown_value v -> `String v
 
 let medical_transcription_job_to_yojson (x : medical_transcription_job) =
   assoc_to_yojson
@@ -747,9 +774,10 @@ let medical_scribe_job_status_to_yojson (x : medical_scribe_job_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let medical_scribe_language_code_to_yojson (x : medical_scribe_language_code) =
-  match x with EN_US -> `String "en-US"
+  match x with EN_US -> `String "en-US" | Unknown_value v -> `String v
 
 let medical_scribe_output_to_yojson (x : medical_scribe_output) =
   assoc_to_yojson
@@ -767,6 +795,7 @@ let medical_scribe_note_template_to_yojson (x : medical_scribe_note_template) =
   | BIRP -> `String "BIRP"
   | GIRPP -> `String "GIRPP"
   | HISTORY_AND_PHYSICAL -> `String "HISTORY_AND_PHYSICAL"
+  | Unknown_value v -> `String v
 
 let clinical_note_generation_settings_to_yojson (x : clinical_note_generation_settings) =
   assoc_to_yojson
@@ -791,7 +820,10 @@ let medical_scribe_settings_to_yojson (x : medical_scribe_settings) =
 let medical_scribe_channel_id_to_yojson = int_to_yojson
 
 let medical_scribe_participant_role_to_yojson (x : medical_scribe_participant_role) =
-  match x with CLINICIAN -> `String "CLINICIAN" | PATIENT -> `String "PATIENT"
+  match x with
+  | CLINICIAN -> `String "CLINICIAN"
+  | PATIENT -> `String "PATIENT"
+  | Unknown_value v -> `String v
 
 let medical_scribe_channel_definition_to_yojson (x : medical_scribe_channel_definition) =
   assoc_to_yojson
@@ -836,6 +868,7 @@ let pronouns_to_yojson (x : pronouns) =
   | THEY_THEM -> `String "THEY_THEM"
   | SHE_HER -> `String "SHE_HER"
   | HE_HIM -> `String "HE_HIM"
+  | Unknown_value v -> `String v
 
 let medical_scribe_patient_context_to_yojson (x : medical_scribe_patient_context) =
   assoc_to_yojson [ ("Pronouns", option_to_yojson pronouns_to_yojson x.pronouns) ]
@@ -873,14 +906,18 @@ let call_analytics_job_status_to_yojson (x : call_analytics_job_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let call_analytics_feature_to_yojson (x : call_analytics_feature) =
-  match x with GENERATIVE_SUMMARIZATION -> `String "GENERATIVE_SUMMARIZATION"
+  match x with
+  | GENERATIVE_SUMMARIZATION -> `String "GENERATIVE_SUMMARIZATION"
+  | Unknown_value v -> `String v
 
 let call_analytics_skipped_reason_code_to_yojson (x : call_analytics_skipped_reason_code) =
   match x with
   | FAILED_SAFETY_GUIDELINES -> `String "FAILED_SAFETY_GUIDELINES"
   | INSUFFICIENT_CONVERSATION_CONTENT -> `String "INSUFFICIENT_CONVERSATION_CONTENT"
+  | Unknown_value v -> `String v
 
 let call_analytics_skipped_feature_to_yojson (x : call_analytics_skipped_feature) =
   assoc_to_yojson
@@ -1142,15 +1179,20 @@ let clm_language_code_to_yojson (x : clm_language_code) =
   | ES_US -> `String "es-US"
   | HI_IN -> `String "hi-IN"
   | EN_US -> `String "en-US"
+  | Unknown_value v -> `String v
 
 let base_model_name_to_yojson (x : base_model_name) =
-  match x with WIDE_BAND -> `String "WideBand" | NARROW_BAND -> `String "NarrowBand"
+  match x with
+  | WIDE_BAND -> `String "WideBand"
+  | NARROW_BAND -> `String "NarrowBand"
+  | Unknown_value v -> `String v
 
 let model_status_to_yojson (x : model_status) =
   match x with
   | COMPLETED -> `String "COMPLETED"
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let input_data_config_to_yojson (x : input_data_config) =
   assoc_to_yojson

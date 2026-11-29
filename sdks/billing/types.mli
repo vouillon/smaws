@@ -7,6 +7,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field_name = string [@@ocaml.doc ""]
@@ -48,7 +49,10 @@ type nonrec billing_view_name = string [@@ocaml.doc ""]
 
 type nonrec billing_view_description = string [@@ocaml.doc ""]
 
-type nonrec dimension = LINKED_ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dimension =
+  | LINKED_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dimension_values = {
   values : values;
@@ -197,7 +201,10 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec search_option = STARTS_WITH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec search_option =
+  | STARTS_WITH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec search_value = string [@@ocaml.doc ""]
 
@@ -263,6 +270,7 @@ type nonrec billing_view_type =
   | CUSTOM [@ocaml.doc ""]
   | BILLING_GROUP [@ocaml.doc ""]
   | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_view_status =
@@ -270,6 +278,7 @@ type nonrec billing_view_status =
   | CREATING [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_view_status_reason =
@@ -281,6 +290,7 @@ type nonrec billing_view_status_reason =
   | SOURCE_VIEW_ACCESS_DENIED [@ocaml.doc ""]
   | SOURCE_VIEW_UPDATING [@ocaml.doc ""]
   | SOURCE_VIEW_UNHEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_view_status_reasons = billing_view_status_reason list [@@ocaml.doc ""]

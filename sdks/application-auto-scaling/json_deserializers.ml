@@ -91,7 +91,7 @@ let metric_type_of_yojson (tree : t) path =
     | `String "ALBRequestCountPerTarget" -> ALBRequestCountPerTarget
     | `String "DynamoDBWriteCapacityUtilization" -> DynamoDBWriteCapacityUtilization
     | `String "DynamoDBReadCapacityUtilization" -> DynamoDBReadCapacityUtilization
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MetricType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricType")
      : metric_type)
     : metric_type)
@@ -103,7 +103,10 @@ let predefined_metric_specification_of_yojson tree path =
   ({
      resource_label =
        option_of_yojson (value_for_key resource_label_of_yojson "ResourceLabel") _list path;
-     predefined_metric_type = value_for_key metric_type_of_yojson "PredefinedMetricType" _list path;
+     predefined_metric_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_type)
+         metric_type_of_yojson "PredefinedMetricType" _list path;
    }
     : predefined_metric_specification)
 
@@ -129,7 +132,7 @@ let metric_statistic_of_yojson (tree : t) path =
     | `String "Maximum" -> Maximum
     | `String "Minimum" -> Minimum
     | `String "Average" -> Average
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricStatistic")
      : metric_statistic)
     : metric_statistic)
@@ -293,7 +296,7 @@ let adjustment_type_of_yojson (tree : t) path =
     | `String "ExactCapacity" -> ExactCapacity
     | `String "PercentChangeInCapacity" -> PercentChangeInCapacity
     | `String "ChangeInCapacity" -> ChangeInCapacity
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AdjustmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AdjustmentType")
      : adjustment_type)
     : adjustment_type)
@@ -320,8 +323,7 @@ let metric_aggregation_type_of_yojson (tree : t) path =
     | `String "Maximum" -> Maximum
     | `String "Minimum" -> Minimum
     | `String "Average" -> Average
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MetricAggregationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricAggregationType")
      : metric_aggregation_type)
     : metric_aggregation_type)
@@ -362,7 +364,7 @@ let service_namespace_of_yojson (tree : t) path =
     | `String "ec2" -> EC2
     | `String "elasticmapreduce" -> EMR
     | `String "ecs" -> ECS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceNamespace" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceNamespace")
      : service_namespace)
     : service_namespace)
@@ -401,7 +403,7 @@ let scalable_dimension_of_yojson (tree : t) path =
     | `String "elasticmapreduce:instancegroup:InstanceCount" -> EMRInstanceGroupInstanceCount
     | `String "ec2:spot-fleet-request:TargetCapacity" -> EC2SpotFleetRequestTargetCapacity
     | `String "ecs:service:DesiredCount" -> ECSServiceDesiredCount
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalableDimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalableDimension")
      : scalable_dimension)
     : scalable_dimension)
@@ -438,7 +440,10 @@ let scheduled_action_of_yojson tree path =
      timezone =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "Timezone") _list path;
      schedule = value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "Schedule" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      scheduled_action_ar_n =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ScheduledActionARN" _list
          path;
@@ -455,7 +460,7 @@ let policy_type_of_yojson (tree : t) path =
     | `String "PredictiveScaling" -> PredictiveScaling
     | `String "TargetTrackingScaling" -> TargetTrackingScaling
     | `String "StepScaling" -> StepScaling
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyType")
      : policy_type)
     : policy_type)
@@ -620,8 +625,7 @@ let predictive_scaling_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "ForecastAndScale" -> ForecastAndScale
     | `String "ForecastOnly" -> ForecastOnly
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PredictiveScalingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PredictiveScalingMode")
      : predictive_scaling_mode)
     : predictive_scaling_mode)
@@ -632,10 +636,7 @@ let predictive_scaling_max_capacity_breach_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "IncreaseMaxCapacity" -> IncreaseMaxCapacity
     | `String "HonorMaxCapacity" -> HonorMaxCapacity
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "PredictiveScalingMaxCapacityBreachBehavior"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PredictiveScalingMaxCapacityBreachBehavior")
      : predictive_scaling_max_capacity_breach_behavior)
     : predictive_scaling_max_capacity_breach_behavior)
@@ -699,11 +700,20 @@ let scaling_policy_of_yojson tree path =
        option_of_yojson
          (value_for_key step_scaling_policy_configuration_of_yojson "StepScalingPolicyConfiguration")
          _list path;
-     policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "PolicyType" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "PolicyName" _list path;
      policy_ar_n =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "PolicyARN" _list path;
@@ -720,8 +730,7 @@ let scaling_activity_status_code_of_yojson (tree : t) path =
     | `String "Successful" -> Successful
     | `String "InProgress" -> InProgress
     | `String "Pending" -> Pending
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScalingActivityStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingActivityStatusCode")
      : scaling_activity_status_code)
     : scaling_activity_status_code)
@@ -749,7 +758,10 @@ let scaling_activity_of_yojson tree path =
      details = option_of_yojson (value_for_key xml_string_of_yojson "Details") _list path;
      status_message =
        option_of_yojson (value_for_key xml_string_of_yojson "StatusMessage") _list path;
-     status_code = value_for_key scaling_activity_status_code_of_yojson "StatusCode" _list path;
+     status_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : scaling_activity_status_code)
+         scaling_activity_status_code_of_yojson "StatusCode" _list path;
      end_time = option_of_yojson (value_for_key timestamp_type_of_yojson "EndTime") _list path;
      start_time =
        value_for_key_or
@@ -757,10 +769,16 @@ let scaling_activity_of_yojson tree path =
          timestamp_type_of_yojson "StartTime" _list path;
      cause = value_for_key_or ~default:"" xml_string_of_yojson "Cause" _list path;
      description = value_for_key_or ~default:"" xml_string_of_yojson "Description" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      activity_id = value_for_key_or ~default:"" resource_id_of_yojson "ActivityId" _list path;
    }
     : scaling_activity)
@@ -783,10 +801,16 @@ let scalable_target_of_yojson tree path =
        option_of_yojson (value_for_key resource_capacity_of_yojson "PredictedCapacity") _list path;
      max_capacity = value_for_key_or ~default:0 resource_capacity_of_yojson "MaxCapacity" _list path;
      min_capacity = value_for_key_or ~default:0 resource_capacity_of_yojson "MinCapacity" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : scalable_target)
 
@@ -815,10 +839,16 @@ let register_scalable_target_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_capacity_of_yojson "MaxCapacity") _list path;
      min_capacity =
        option_of_yojson (value_for_key resource_capacity_of_yojson "MinCapacity") _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : register_scalable_target_request)
 
@@ -850,7 +880,10 @@ let put_scheduled_action_request_of_yojson tree path =
          _list path;
      end_time = option_of_yojson (value_for_key timestamp_type_of_yojson "EndTime") _list path;
      start_time = option_of_yojson (value_for_key timestamp_type_of_yojson "StartTime") _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
      scheduled_action_name =
@@ -859,7 +892,10 @@ let put_scheduled_action_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "Timezone") _list path;
      schedule =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "Schedule") _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : put_scheduled_action_request)
 
@@ -895,10 +931,16 @@ let put_scaling_policy_request_of_yojson tree path =
          (value_for_key step_scaling_policy_configuration_of_yojson "StepScalingPolicyConfiguration")
          _list path;
      policy_type = option_of_yojson (value_for_key policy_type_of_yojson "PolicyType") _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "PolicyName" _list path;
    }
     : put_scaling_policy_request)
@@ -997,10 +1039,16 @@ let get_predictive_scaling_forecast_request_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_type_of_yojson "StartTime" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "PolicyName" _list path;
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : get_predictive_scaling_forecast_request)
 
@@ -1022,7 +1070,10 @@ let describe_scheduled_actions_request_of_yojson tree path =
        option_of_yojson (value_for_key scalable_dimension_of_yojson "ScalableDimension") _list path;
      resource_id =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "ResourceId") _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      scheduled_action_names =
        option_of_yojson
          (value_for_key resource_ids_max_len1600_of_yojson "ScheduledActionNames")
@@ -1048,7 +1099,10 @@ let describe_scaling_policies_request_of_yojson tree path =
        option_of_yojson (value_for_key scalable_dimension_of_yojson "ScalableDimension") _list path;
      resource_id =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "ResourceId") _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      policy_names =
        option_of_yojson (value_for_key resource_ids_max_len1600_of_yojson "PolicyNames") _list path;
    }
@@ -1076,7 +1130,10 @@ let describe_scaling_activities_request_of_yojson tree path =
        option_of_yojson (value_for_key scalable_dimension_of_yojson "ScalableDimension") _list path;
      resource_id =
        option_of_yojson (value_for_key resource_id_max_len1600_of_yojson "ResourceId") _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : describe_scaling_activities_request)
 
@@ -1098,7 +1155,10 @@ let describe_scalable_targets_request_of_yojson tree path =
        option_of_yojson (value_for_key scalable_dimension_of_yojson "ScalableDimension") _list path;
      resource_ids =
        option_of_yojson (value_for_key resource_ids_max_len1600_of_yojson "ResourceIds") _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : describe_scalable_targets_request)
 
@@ -1109,10 +1169,16 @@ let deregister_scalable_target_response_of_yojson tree path =
 let deregister_scalable_target_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : deregister_scalable_target_request)
 
@@ -1123,13 +1189,19 @@ let delete_scheduled_action_response_of_yojson tree path =
 let delete_scheduled_action_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
      scheduled_action_name =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ScheduledActionName" _list
          path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
    }
     : delete_scheduled_action_request)
 
@@ -1140,10 +1212,16 @@ let delete_scaling_policy_response_of_yojson tree path =
 let delete_scaling_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scalable_dimension = value_for_key scalable_dimension_of_yojson "ScalableDimension" _list path;
+     scalable_dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : scalable_dimension)
+         scalable_dimension_of_yojson "ScalableDimension" _list path;
      resource_id =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "ResourceId" _list path;
-     service_namespace = value_for_key service_namespace_of_yojson "ServiceNamespace" _list path;
+     service_namespace =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_namespace)
+         service_namespace_of_yojson "ServiceNamespace" _list path;
      policy_name =
        value_for_key_or ~default:"" resource_id_max_len1600_of_yojson "PolicyName" _list path;
    }

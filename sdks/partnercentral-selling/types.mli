@@ -1,10 +1,15 @@
 type nonrec website_url = string [@@ocaml.doc ""]
 
-type nonrec visibility = LIMITED [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec visibility =
+  | LIMITED [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec validation_exception_reason =
   | BUSINESS_VALIDATION_FAILED [@ocaml.doc ""]
   | REQUEST_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_error_code =
@@ -18,6 +23,7 @@ type nonrec validation_exception_error_code =
   | INVALID_STRING_FORMAT [@ocaml.doc ""]
   | INVALID_ENUM_VALUE [@ocaml.doc ""]
   | REQUIRED_FIELD_MISSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_error = {
@@ -98,11 +104,16 @@ type nonrec primary_need_from_aws =
   | CO_SELL_COMPETITIVE_INFORMATION [@ocaml.doc ""]
   | CO_SELL_BUSINESS_PRESENTATION [@ocaml.doc ""]
   | CO_SELL_ARCHITECTURAL_VALIDATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec primary_needs_from_aws = primary_need_from_aws list [@@ocaml.doc ""]
 
-type nonrec national_security = NO [@ocaml.doc ""] | YES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec national_security =
+  | NO [@ocaml.doc ""]
+  | YES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec industry =
   | OTHER [@ocaml.doc ""]
@@ -133,6 +144,7 @@ type nonrec industry =
   | AUTOMOTIVE [@ocaml.doc ""]
   | AGRICULTURE [@ocaml.doc ""]
   | AEROSPACE_SATELLITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec name = string [@@ocaml.doc ""]
@@ -391,6 +403,7 @@ type nonrec country_code =
   | AX [@ocaml.doc ""]
   | AF [@ocaml.doc ""]
   | US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec address = {
@@ -494,6 +507,7 @@ type nonrec delivery_model =
   | MANAGED_SERVICES [@ocaml.doc ""]
   | BYOL_OR_AMI [@ocaml.doc ""]
   | SAAS_OR_PAAS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_models = delivery_model list [@@ocaml.doc ""]
@@ -669,9 +683,13 @@ type nonrec currency_code =
   | GBP [@ocaml.doc ""]
   | EUR [@ocaml.doc ""]
   | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec payment_frequency = MONTHLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec payment_frequency =
+  | MONTHLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec estimation_url = string [@@ocaml.doc ""]
 
@@ -710,7 +728,9 @@ type nonrec expected_customer_spend = {
 
 type nonrec expected_customer_spend_list = expected_customer_spend list [@@ocaml.doc ""]
 
-type nonrec expected_contract_duration_term = MONTHS [@ocaml.doc ""]
+type nonrec expected_contract_duration_term =
+  | MONTHS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The unit of measurement for the contract duration value. Currently accepts only [Months]."]
 
@@ -740,6 +760,7 @@ type nonrec sales_activity =
   | CONDUCTED_POC_DEMO [@ocaml.doc ""]
   | CUSTOMER_HAS_SHOWN_INTEREST [@ocaml.doc ""]
   | INITIALIZED_DISCUSSIONS_WITH_CUSTOMER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sales_activities = sales_activity list [@@ocaml.doc ""]
@@ -756,9 +777,13 @@ type nonrec competitor_name =
   | CO_LOCATION [@ocaml.doc ""]
   | ON_PREM [@ocaml.doc ""]
   | ORACLE_CLOUD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec aws_partition = AWS_EUSC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec aws_partition =
+  | AWS_EUSC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec project = {
   aws_partition : aws_partition option;
@@ -870,9 +895,13 @@ type nonrec opportunity_type =
   | EXPANSION [@ocaml.doc ""]
   | FLAT_RENEWAL [@ocaml.doc ""]
   | NET_NEW_BUSINESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec marketing_source = NONE [@ocaml.doc ""] | MARKETING_ACTIVITY [@ocaml.doc ""]
+type nonrec marketing_source =
+  | NONE [@ocaml.doc ""]
+  | MARKETING_ACTIVITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec channel =
@@ -889,11 +918,16 @@ type nonrec channel =
   | DISPLAY [@ocaml.doc ""]
   | CONTENT_SYNDICATION [@ocaml.doc ""]
   | AWS_MARKETING_CENTRAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec channels = channel list [@@ocaml.doc ""]
 
-type nonrec aws_funding_used = NO [@ocaml.doc ""] | YES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec aws_funding_used =
+  | NO [@ocaml.doc ""]
+  | YES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec marketing = {
   aws_funding_used : aws_funding_used option;
@@ -937,6 +971,7 @@ type nonrec revenue_model =
   | SUBSCRIPTION [@ocaml.doc ""]
   | PAY_AS_YOU_GO [@ocaml.doc ""]
   | CONTRACT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monetary_value = {
@@ -979,6 +1014,7 @@ type nonrec stage =
   | TECHNICAL_VALIDATION [@ocaml.doc ""]
   | QUALIFIED [@ocaml.doc ""]
   | PROSPECT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec closed_lost_reason =
@@ -1001,6 +1037,7 @@ type nonrec closed_lost_reason =
   | LEGAL_TAX_REGULATORY [@ocaml.doc ""]
   | DELAY_CANCELLATION_OF_PROJECT [@ocaml.doc ""]
   | CUSTOMER_DEFICIENCY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec review_status =
@@ -1010,6 +1047,7 @@ type nonrec review_status =
   | IN_REVIEW [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
   | PENDING_SUBMISSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_steps_history = {
@@ -1233,6 +1271,7 @@ type nonrec conflict_exception = {
 
 type nonrec access_denied_exception_error_code =
   | INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -1282,6 +1321,7 @@ type nonrec market_segment =
   | MEDIUM [@ocaml.doc ""]
   | LARGE [@ocaml.doc ""]
   | ENTERPRISE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lead_customer = {
@@ -1429,6 +1469,7 @@ type nonrec engagement_context_type =
   | PROSPECTING_RESULT [@ocaml.doc ""]
   | LEAD [@ocaml.doc ""]
   | CUSTOMER_PROJECT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec engagement_customer = {
@@ -1615,6 +1656,8 @@ type nonrec update_engagement_context_payload =
       [@ocaml.doc
         "Contains updated information about a lead when the context type is \"Lead\". This field \
          is present only when updating a lead context within the engagement."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the updated payload of an engagement context. The structure of this payload varies \
    based on the context type being updated."]
@@ -1682,6 +1725,7 @@ type nonrec task_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_statuses = task_status list [@@ocaml.doc ""]
@@ -1727,7 +1771,10 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sales_involvement_type = CO_SELL [@ocaml.doc ""] | FOR_VISIBILITY_ONLY [@ocaml.doc ""]
+type nonrec sales_involvement_type =
+  | CO_SELL [@ocaml.doc ""]
+  | FOR_VISIBILITY_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec submit_opportunity_request = {
@@ -1796,6 +1843,7 @@ type nonrec prospecting_task_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The current execution state of a prospecting task. A task transitions from [PENDING] to \
    [IN_PROGRESS] when processing begins, and then to either [COMPLETED] or [FAILED] when \
@@ -1893,6 +1941,7 @@ type nonrec reason_code =
   | ENGAGEMENT_ACCESS_DENIED [@ocaml.doc ""]
   | INVITATION_VALIDATION_FAILED [@ocaml.doc ""]
   | INVITATION_ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec context_identifier = string [@@ocaml.doc ""]
@@ -2081,9 +2130,16 @@ type nonrec start_engagement_by_accepting_invitation_task_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_by = CREATED_DATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_by =
+  | CREATED_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_object = {
   sort_order : sort_order option;
@@ -2099,6 +2155,7 @@ type nonrec solution_status =
   | DRAFT [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec solution_sort_name =
@@ -2107,6 +2164,7 @@ type nonrec solution_sort_name =
   | STATUS [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
   | IDENTIFIER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec solution_sort = {
@@ -2193,7 +2251,10 @@ type nonrec sender_contact = {
 
 type nonrec sender_contact_list = sender_contact list [@@ocaml.doc ""]
 
-type nonrec resource_type = OPPORTUNITY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_type =
+  | OPPORTUNITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_template_name = string [@@ocaml.doc ""]
 
@@ -2372,7 +2433,10 @@ type nonrec opportunity_summary_view = {
   "Provides a comprehensive view of an opportunity summary, including lifecycle information, team \
    details, opportunity type, primary needs from AWS, and associated project information."]
 
-type nonrec opportunity_origin = PARTNER_REFERRAL [@ocaml.doc ""] | AWS_REFERRAL [@ocaml.doc ""]
+type nonrec opportunity_origin =
+  | PARTNER_REFERRAL [@ocaml.doc ""]
+  | AWS_REFERRAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_closed_lost_reason =
@@ -2424,6 +2488,7 @@ type nonrec aws_closed_lost_reason =
   | COMPANY_ACQUIRED_DISSOLVED [@ocaml.doc ""]
   | BUSINESS_ASSOCIATE_AGREEMENT [@ocaml.doc ""]
   | ADMINISTRATIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_opportunity_stage =
@@ -2451,6 +2516,7 @@ type nonrec aws_opportunity_stage =
   | PROSPECT [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec profile_next_steps_history = {
@@ -2506,6 +2572,7 @@ type nonrec aws_member_business_title =
   | WWPSPDM [@ocaml.doc ""]
   | AWS_ACCOUNT_OWNER [@ocaml.doc ""]
   | AWS_SALES_REP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_team_member = {
@@ -2524,7 +2591,11 @@ type nonrec aws_team_member = {
 
 type nonrec aws_opportunity_team_members_list = aws_team_member list [@@ocaml.doc ""]
 
-type nonrec engagement_score = LOW [@ocaml.doc ""] | MEDIUM [@ocaml.doc ""] | HIGH [@ocaml.doc ""]
+type nonrec engagement_score =
+  | LOW [@ocaml.doc ""]
+  | MEDIUM [@ocaml.doc ""]
+  | HIGH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monetary_amount = string [@@ocaml.doc ""]
@@ -2652,6 +2723,7 @@ type nonrec involvement_type_change_reason =
   | CUSTOMER_REQUESTED [@ocaml.doc ""]
   | CHANGE_IN_DEAL_INFORMATION [@ocaml.doc ""]
   | EXPANSION_OPPORTUNITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_opportunity_related_entities = {
@@ -2729,13 +2801,18 @@ type nonrec resource_snapshot_payload =
       [@ocaml.doc "Provides a comprehensive view of AwsOpportunitySummaryFullView template."]
   | OpportunitySummary of opportunity_summary_view
       [@ocaml.doc "An object that contains an [opportunity]'s subset of fields."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the payload of a resource snapshot. This structure is designed to accommodate \
    different types of resource snapshots, currently supporting opportunity summaries."]
 
 type nonrec resource_snapshot_job_arn = string [@@ocaml.doc ""]
 
-type nonrec resource_snapshot_job_status = STOPPED [@ocaml.doc ""] | RUNNING [@ocaml.doc ""]
+type nonrec resource_snapshot_job_status =
+  | STOPPED [@ocaml.doc ""]
+  | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_snapshot_job_summary = {
@@ -2776,6 +2853,7 @@ type nonrec related_entity_type =
   | AWS_MARKETPLACE_OFFERS [@ocaml.doc ""]
   | AWS_PRODUCTS [@ocaml.doc ""]
   | SOLUTIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rejection_reason_string = string [@@ocaml.doc ""]
@@ -2813,6 +2891,7 @@ type nonrec receiver_responsibility =
   | HARDWARE_PARTNER [@ocaml.doc ""]
   | RESELLER [@ocaml.doc ""]
   | DISTRIBUTOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec receiver_responsibility_list = receiver_responsibility list [@@ocaml.doc ""]
@@ -2838,6 +2917,8 @@ type nonrec receiver =
       [@ocaml.doc
         "Specifies the AWS account of the partner who received the Engagement Invitation. This \
          field is used to track the invitation recipient within the AWS ecosystem."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the entity that received the Engagement Invitation, including account and company \
    details. This field is essential for tracking the partner who is being invited to collaborate."]
@@ -2899,6 +2980,7 @@ type nonrec prospecting_from_engagement_task_sort_name =
   | FailedEngagementCount [@ocaml.doc ""]
   | TaskName [@ocaml.doc ""]
   | StartTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The fields available for sorting results from [ListProspectingFromEngagementTasks]. Valid \
    values are [StartTime], {!type-task_name}, and [FailedEngagementCount]."]
@@ -3088,12 +3170,18 @@ type nonrec payload =
         "Specifies the details of the opportunity invitation within the Engagement Invitation \
          payload. This data helps partners understand the context, scope, and expected involvement \
          for the opportunity from AWS."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains the data payload associated with the Engagement Invitation. This payload includes \
    essential details related to the AWS opportunity and is used by partners to evaluate whether to \
    accept or reject the engagement."]
 
-type nonrec participant_type = RECEIVER [@ocaml.doc ""] | SENDER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec participant_type =
+  | RECEIVER [@ocaml.doc ""]
+  | SENDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec page_size = int [@@ocaml.doc ""]
 
@@ -3253,6 +3341,7 @@ type nonrec opportunity_sort_name =
   | CUSTOMER_COMPANY_NAME [@ocaml.doc ""]
   | IDENTIFIER [@ocaml.doc ""]
   | LAST_MODIFIEDDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec opportunity_sort = {
@@ -3265,7 +3354,9 @@ type nonrec opportunity_identifiers = opportunity_identifier list [@@ocaml.doc "
 
 type nonrec opportunity_from_engagement_task = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec opportunity_engagement_invitation_sort_name = INVITATION_DATE [@ocaml.doc ""]
+type nonrec opportunity_engagement_invitation_sort_name =
+  | INVITATION_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec opportunity_engagement_invitation_sort = {
@@ -3288,7 +3379,10 @@ type nonrec member_page_size = int [@@ocaml.doc ""]
 
 type nonrec member_company_name = string [@@ocaml.doc ""]
 
-type nonrec list_tasks_sort_name = START_TIME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec list_tasks_sort_name =
+  | START_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_tasks_sort_base = {
   sort_by : list_tasks_sort_name;
@@ -3738,7 +3832,10 @@ type nonrec list_engagements_response = {
 
 type nonrec aws_account_list = aws_account list [@@ocaml.doc ""]
 
-type nonrec engagement_sort_name = CreatedDate [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec engagement_sort_name =
+  | CreatedDate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec engagement_sort = {
   sort_by : engagement_sort_name; [@ocaml.doc "The field by which to sort the results."]
@@ -3902,6 +3999,7 @@ type nonrec list_engagement_members_request = {
 type nonrec engagement_invitation_payload_type =
   | LEAD_INVITATION [@ocaml.doc ""]
   | OPPORTUNITY_INVITATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invitation_status =
@@ -3909,6 +4007,7 @@ type nonrec invitation_status =
   | REJECTED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | ACCEPTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec engagement_invitation_summary = {
@@ -4595,6 +4694,8 @@ type nonrec engagement_context_payload =
         "Contains detailed information about a customer project when the context type is \
          \"CustomerProject\". This field is present only when the Type in EngagementContextDetails \
          is set to \"CustomerProject\"."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the payload of an Engagement context. The structure of this payload varies based on \
    the context type specified in the EngagementContextDetails."]

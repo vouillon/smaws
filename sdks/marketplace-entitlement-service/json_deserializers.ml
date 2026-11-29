@@ -74,8 +74,7 @@ let get_entitlement_filter_name_of_yojson (tree : t) path =
     | `String "CUSTOMER_AWS_ACCOUNT_ID" -> CUSTOMER_AWS_ACCOUNT_ID
     | `String "DIMENSION" -> DIMENSION
     | `String "CUSTOMER_IDENTIFIER" -> CUSTOMER_IDENTIFIER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GetEntitlementFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GetEntitlementFilterName")
      : get_entitlement_filter_name)
     : get_entitlement_filter_name)

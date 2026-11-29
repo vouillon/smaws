@@ -10,12 +10,17 @@ type nonrec validation_exception = { message : generic_string [@ocaml.doc ""] }
 
 type nonrec account_id = string [@@ocaml.doc ""]
 
-type nonrec account_plan_type = PAID [@ocaml.doc ""] | FREE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec account_plan_type =
+  | PAID [@ocaml.doc ""]
+  | FREE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec account_plan_status =
   | EXPIRED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec upgrade_account_plan_response = {
@@ -50,7 +55,10 @@ type nonrec next_page_token = string [@@ocaml.doc ""]
 
 type nonrec generic_double = float [@@ocaml.doc ""]
 
-type nonrec currency_code = USD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency_code =
+  | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec monetary_amount = {
   unit_ : currency_code; [@ocaml.doc "The unit that the monetary amount is given in."]
@@ -66,6 +74,7 @@ type nonrec match_option =
   | ENDS_WITH [@ocaml.doc ""]
   | STARTS_WITH [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_options = match_option list [@@ocaml.doc ""]
@@ -74,6 +83,8 @@ type nonrec activity_id = string [@@ocaml.doc ""]
 
 type nonrec activity_reward =
   | Credit of monetary_amount [@ocaml.doc "The credits gained by activity rewards."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The summary of the rewards granted as a result of activities completed."]
 
 type nonrec activity_status =
@@ -81,6 +92,7 @@ type nonrec activity_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec activity_summary = {
@@ -118,6 +130,7 @@ type nonrec language_code =
   | ID_ID [@ocaml.doc ""]
   | EN_GB [@ocaml.doc ""]
   | EN_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_account_activities_request = {
@@ -190,6 +203,7 @@ type nonrec dimension =
   | USAGE_TYPE [@ocaml.doc ""]
   | OPERATION [@ocaml.doc ""]
   | SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dimension_values = {

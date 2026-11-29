@@ -28,6 +28,7 @@ type nonrec stream_view_type =
   | NEW_AND_OLD_IMAGES [@ocaml.doc ""]
   | OLD_IMAGE [@ocaml.doc ""]
   | NEW_IMAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_status =
@@ -35,6 +36,7 @@ type nonrec stream_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -94,6 +96,8 @@ type attribute_value =
          for mathematical operations."]
   | S of string_attribute_value
       [@ocaml.doc "An attribute of type String. For example:\n\n  [\"S\": \"Hello\"]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents the data for an attribute.\n\n\
   \ Each attribute value is described as a name-value pair. The name is the data type, and the \
@@ -160,7 +164,11 @@ type nonrec stream_list = stream list [@@ocaml.doc ""]
 
 type nonrec key_schema_attribute_name = string [@@ocaml.doc ""]
 
-type nonrec key_type = RANGE [@ocaml.doc ""] | HASH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_type =
+  | RANGE [@ocaml.doc ""]
+  | HASH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec key_schema_element = {
   key_type : key_type;
@@ -266,11 +274,15 @@ type nonrec shard_iterator_type =
   | AT_SEQUENCE_NUMBER [@ocaml.doc ""]
   | LATEST [@ocaml.doc ""]
   | TRIM_HORIZON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shard_iterator = string [@@ocaml.doc ""]
 
-type nonrec shard_filter_type = CHILD_SHARDS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec shard_filter_type =
+  | CHILD_SHARDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec shard_filter = {
   shard_id : shard_id option;
@@ -296,6 +308,7 @@ type nonrec operation_type =
   | REMOVE [@ocaml.doc ""]
   | MODIFY [@ocaml.doc ""]
   | INSERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec identity = {

@@ -14,6 +14,7 @@ type nonrec snapshot_state =
   | Error_ [@ocaml.doc ""]
   | Completed [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -34,7 +35,11 @@ type nonrec tag = {
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
-type nonrec storage_tier = Standard [@ocaml.doc ""] | Archive [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec storage_tier =
+  | Standard [@ocaml.doc ""]
+  | Archive [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec millisecond_date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
@@ -50,6 +55,7 @@ type nonrec tiering_operation_status =
   | Archival_failed [@ocaml.doc ""]
   | Archival_completed [@ocaml.doc ""]
   | Archival_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_tier_status = {
@@ -85,7 +91,11 @@ type nonrec snapshot_tier_status = {
 
 type nonrec snapshot_tier_status_set = snapshot_tier_status list [@@ocaml.doc ""]
 
-type nonrec scope = REGIONAL [@ocaml.doc ""] | AVAILABILITY_ZONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scope =
+  | REGIONAL [@ocaml.doc ""]
+  | AVAILABILITY_ZONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pre_shared_key = string [@@ocaml.doc ""]
 
@@ -106,6 +116,7 @@ type nonrec asn_association_state =
   | Failed_association [@ocaml.doc ""]
   | Failed_disassociation [@ocaml.doc ""]
   | Disassociated [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec asn_association = {
@@ -129,6 +140,7 @@ type nonrec byoip_cidr_state =
   | Failed_deprovision [@ocaml.doc ""]
   | Deprovisioned [@ocaml.doc ""]
   | Advertised [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec byoip_cidr = {
@@ -207,12 +219,14 @@ type nonrec week_day =
   | Tuesday [@ocaml.doc ""]
   | Monday [@ocaml.doc ""]
   | Sunday [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpn_tunnel_provisioning_status =
   | Failed [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec phase1_encryption_algorithms_request_list_value = {
@@ -456,16 +470,23 @@ type nonrec vpn_tunnel_log_options = {
 }
 [@@ocaml.doc "Options for logging VPN tunnel activity."]
 
-type nonrec vpn_tunnel_bandwidth = Large [@ocaml.doc ""] | Standard [@ocaml.doc ""]
+type nonrec vpn_tunnel_bandwidth =
+  | Large [@ocaml.doc ""]
+  | Standard [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec vpn_static_route_source = Static [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpn_static_route_source =
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec vpn_state =
   | Deleted [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpn_static_route = {
@@ -478,17 +499,24 @@ type nonrec vpn_static_route = {
 
 type nonrec vpn_static_route_list = vpn_static_route list [@@ocaml.doc ""]
 
-type nonrec vpn_protocol = Openvpn [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpn_protocol =
+  | Openvpn [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec gateway_type = Ipsec_1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec gateway_type =
+  | Ipsec_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attachment_status =
   | Detached [@ocaml.doc ""]
   | Detaching [@ocaml.doc ""]
   | Attached [@ocaml.doc ""]
   | Attaching [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_attachment = {
@@ -523,10 +551,16 @@ type nonrec vpn_gateway_id = string [@@ocaml.doc ""]
 
 type nonrec vpn_gateway_id_string_list = vpn_gateway_id list [@@ocaml.doc ""]
 
-type nonrec vpn_ecmp_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec vpn_ecmp_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec tunnel_inside_ip_version = Ipv6 [@ocaml.doc ""] | Ipv4 [@ocaml.doc ""]
+type nonrec tunnel_inside_ip_version =
+  | Ipv6 [@ocaml.doc ""]
+  | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_attachment_id = string [@@ocaml.doc ""]
@@ -731,11 +765,16 @@ type nonrec gateway_association_state =
   | Associating [@ocaml.doc ""]
   | Not_associated [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec telemetry_status = DOWN [@ocaml.doc ""] | UP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec telemetry_status =
+  | DOWN [@ocaml.doc ""]
+  | UP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec vgw_telemetry = {
   certificate_arn : string_ option;
@@ -821,7 +860,10 @@ type nonrec vpn_connection_device_type_id = string [@@ocaml.doc ""]
 
 type nonrec vpn_connection_device_sample_configuration = string [@@ocaml.doc ""]
 
-type nonrec vpn_concentrator_type = Ipsec_1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpn_concentrator_type =
+  | Ipsec_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec vpn_concentrator = {
   tags : tag_list option; [@ocaml.doc "Any tags assigned to the VPN concentrator."]
@@ -841,9 +883,16 @@ type nonrec vpn_concentrator_id = string [@@ocaml.doc ""]
 
 type nonrec vpn_concentrator_id_string_list = vpn_concentrator_id list [@@ocaml.doc ""]
 
-type nonrec vpc_tenancy = Default [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpc_tenancy =
+  | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec vpc_state = Available [@ocaml.doc ""] | Pending [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vpc_state =
+  | Available [@ocaml.doc ""]
+  | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipv6_cidr_block = {
   ipv6_cidr_block : string_ option; [@ocaml.doc "The IPv6 CIDR block."]
@@ -892,6 +941,7 @@ type nonrec vpc_peering_connection_state_reason_code =
   | Active [@ocaml.doc ""]
   | Pending_acceptance [@ocaml.doc ""]
   | Initiating_request [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_peering_connection_state_reason = {
@@ -928,7 +978,11 @@ type nonrec vpc_peering_connection_id = string [@@ocaml.doc ""]
 
 type nonrec vpc_peering_connection_id_list = vpc_peering_connection_id list [@@ocaml.doc ""]
 
-type nonrec tenancy = Host [@ocaml.doc ""] | Dedicated [@ocaml.doc ""] | Default [@ocaml.doc ""]
+type nonrec tenancy =
+  | Host [@ocaml.doc ""]
+  | Dedicated [@ocaml.doc ""]
+  | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_cidr_block_state_code =
@@ -938,6 +992,7 @@ type nonrec vpc_cidr_block_state_code =
   | Disassociating [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_cidr_block_state = {
@@ -947,10 +1002,17 @@ type nonrec vpc_cidr_block_state = {
 }
 [@@ocaml.doc "Describes the state of a CIDR block."]
 
-type nonrec ipv6_address_attribute = Private [@ocaml.doc ""] | Public [@ocaml.doc ""]
+type nonrec ipv6_address_attribute =
+  | Private [@ocaml.doc ""]
+  | Public [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ip_source = None_ [@ocaml.doc ""] | Byoip [@ocaml.doc ""] | Amazon [@ocaml.doc ""]
+type nonrec ip_source =
+  | None_ [@ocaml.doc ""]
+  | Byoip [@ocaml.doc ""]
+  | Amazon [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_ipv6_cidr_block_association = {
@@ -995,7 +1057,10 @@ type nonrec vpc_id = string [@@ocaml.doc ""]
 
 type nonrec vpc_encryption_control_id = string [@@ocaml.doc ""]
 
-type nonrec vpc_encryption_control_mode = Enforce [@ocaml.doc ""] | Monitor [@ocaml.doc ""]
+type nonrec vpc_encryption_control_mode =
+  | Enforce [@ocaml.doc ""]
+  | Monitor [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_encryption_control_state =
@@ -1008,6 +1073,7 @@ type nonrec vpc_encryption_control_state =
   | Enforce_failed [@ocaml.doc ""]
   | Monitor_in_progress [@ocaml.doc ""]
   | Enforce_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_encryption_control_exclusion_state =
@@ -1015,6 +1081,7 @@ type nonrec vpc_encryption_control_exclusion_state =
   | Disabling [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_encryption_control_exclusion = {
@@ -1080,6 +1147,7 @@ type nonrec block_public_access_mode =
   | Block_ingress [@ocaml.doc ""]
   | Block_bidirectional [@ocaml.doc ""]
   | Off [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec block_public_access_states = {
@@ -1131,6 +1199,7 @@ type nonrec vpc_endpoint_type =
   | GatewayLoadBalancer [@ocaml.doc ""]
   | Gateway [@ocaml.doc ""]
   | Interface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_id = string [@@ocaml.doc ""]
@@ -1147,6 +1216,7 @@ type nonrec state =
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | PendingAcceptance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec value_string_list = string_ list [@@ocaml.doc ""]
@@ -1163,6 +1233,7 @@ type nonrec ip_address_type =
   | Ipv6 [@ocaml.doc ""]
   | Dualstack [@ocaml.doc ""]
   | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dns_record_ip_type =
@@ -1170,6 +1241,7 @@ type nonrec dns_record_ip_type =
   | Ipv6 [@ocaml.doc ""]
   | Dualstack [@ocaml.doc ""]
   | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec private_dns_specified_domain_set = string_ list [@@ocaml.doc ""]
@@ -1229,11 +1301,15 @@ type nonrec service_network_arn = string [@@ocaml.doc ""]
 
 type nonrec resource_configuration_arn = string [@@ocaml.doc ""]
 
-type nonrec payer_responsibility_scope = VpcEndpointCharges [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec payer_responsibility_scope =
+  | VpcEndpointCharges [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec payer_responsibility_type =
   | VpcEndpointServiceAccount [@ocaml.doc ""]
   | VpcEndpointAccount [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec payer_responsibility_entry = {
@@ -1388,6 +1464,7 @@ type nonrec vpc_encryption_control_id_list = vpc_encryption_control_id list [@@o
 type nonrec vpc_encryption_control_exclusion_state_input =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_encryption_control_configuration = {
@@ -1441,20 +1518,26 @@ type nonrec vpc_block_public_access_state =
   | Update_complete [@ocaml.doc ""]
   | Update_in_progress [@ocaml.doc ""]
   | Default_state [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec internet_gateway_block_mode =
   | Block_ingress [@ocaml.doc ""]
   | Block_bidirectional [@ocaml.doc ""]
   | Off [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec managed_by = Declarative_policy [@ocaml.doc ""] | Account [@ocaml.doc ""]
+type nonrec managed_by =
+  | Declarative_policy [@ocaml.doc ""]
+  | Account [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_block_public_access_exclusions_allowed =
   | Not_allowed [@ocaml.doc ""]
   | Allowed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_block_public_access_options = {
@@ -1506,6 +1589,7 @@ type nonrec vpc_block_public_access_exclusion_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_block_public_access_exclusion_id = string [@@ocaml.doc ""]
@@ -1513,6 +1597,7 @@ type nonrec vpc_block_public_access_exclusion_id = string [@@ocaml.doc ""]
 type nonrec internet_gateway_exclusion_mode =
   | Allow_egress [@ocaml.doc ""]
   | Allow_bidirectional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_arn = string [@@ocaml.doc ""]
@@ -1560,6 +1645,7 @@ type nonrec vpc_attribute_name =
   | EnableNetworkAddressUsageMetrics [@ocaml.doc ""]
   | EnableDnsHostnames [@ocaml.doc ""]
   | EnableDnsSupport [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_type =
@@ -1570,12 +1656,14 @@ type nonrec volume_type =
   | Io2 [@ocaml.doc ""]
   | Io1 [@ocaml.doc ""]
   | Standard [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_status_name =
   | Initialization_state [@ocaml.doc ""]
   | Io_performance [@ocaml.doc ""]
   | Io_enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_status_action = {
@@ -1626,6 +1714,7 @@ type nonrec volume_status_info_status =
   | Insufficient_data [@ocaml.doc ""]
   | Impaired [@ocaml.doc ""]
   | Ok_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_status_info = {
@@ -1648,6 +1737,7 @@ type nonrec initialization_type =
   | Volume_copy [@ocaml.doc ""]
   | Provisioned_rate [@ocaml.doc ""]
   | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec initialization_status_details = {
@@ -1724,6 +1814,7 @@ type nonrec volume_state =
   | In_use [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_recycle_bin_info = {
@@ -1762,6 +1853,7 @@ type nonrec volume_modification_state =
   | Completed [@ocaml.doc ""]
   | Optimizing [@ocaml.doc ""]
   | Modifying [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_modification = {
@@ -1794,7 +1886,11 @@ type nonrec volume_modification = {
 
 type nonrec volume_modification_list = volume_modification list [@@ocaml.doc ""]
 
-type nonrec sse_type = None_ [@ocaml.doc ""] | Sse_kms [@ocaml.doc ""] | Sse_ebs [@ocaml.doc ""]
+type nonrec sse_type =
+  | None_ [@ocaml.doc ""]
+  | Sse_kms [@ocaml.doc ""]
+  | Sse_ebs [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_attachment_state =
@@ -1803,6 +1899,7 @@ type nonrec volume_attachment_state =
   | Detaching [@ocaml.doc ""]
   | Attached [@ocaml.doc ""]
   | Attaching [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec volume_attachment = {
@@ -1898,10 +1995,16 @@ type nonrec volume_id_string_list = volume_id list [@@ocaml.doc ""]
 type nonrec volume_detail = { size : long [@ocaml.doc "The size of the volume, in GiB."] }
 [@@ocaml.doc "Describes an EBS volume."]
 
-type nonrec volume_attribute_name = ProductCodes [@ocaml.doc ""] | AutoEnableIO [@ocaml.doc ""]
+type nonrec volume_attribute_name =
+  | ProductCodes [@ocaml.doc ""]
+  | AutoEnableIO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec virtualization_type = Paravirtual [@ocaml.doc ""] | Hvm [@ocaml.doc ""]
+type nonrec virtualization_type =
+  | Paravirtual [@ocaml.doc ""]
+  | Hvm [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec virtualization_type_set = virtualization_type list [@@ocaml.doc ""]
@@ -1912,15 +2015,23 @@ type nonrec version_string_list = string_ list [@@ocaml.doc ""]
 
 type nonrec version_description = string [@@ocaml.doc ""]
 
-type nonrec trust_provider_type = Device [@ocaml.doc ""] | User [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec trust_provider_type =
+  | Device [@ocaml.doc ""]
+  | User [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec user_trust_provider_type = Oidc [@ocaml.doc ""] | Iam_identity_center [@ocaml.doc ""]
+type nonrec user_trust_provider_type =
+  | Oidc [@ocaml.doc ""]
+  | Iam_identity_center [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_trust_provider_type =
   | Jumpcloud [@ocaml.doc ""]
   | Crowdstrike [@ocaml.doc ""]
   | Jamf [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_secret_type = string [@@ocaml.doc ""]
@@ -2036,6 +2147,7 @@ type nonrec verified_access_sse_specification_request = {
 type nonrec verified_access_log_delivery_status_code =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verified_access_log_delivery_status = {
@@ -2221,6 +2333,7 @@ type nonrec verified_access_endpoint_type =
   | Rds [@ocaml.doc ""]
   | Network_interface [@ocaml.doc ""]
   | Load_balancer [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verified_access_endpoint_id = string [@@ocaml.doc ""]
@@ -2245,6 +2358,7 @@ type nonrec verified_access_endpoint_status_code =
   | Updating [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verified_access_endpoint_status = {
@@ -2258,6 +2372,7 @@ type nonrec verified_access_endpoint_protocol =
   | Tcp [@ocaml.doc ""]
   | Https [@ocaml.doc ""]
   | Http [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verified_access_endpoint_port_number = int [@@ocaml.doc ""]
@@ -2296,7 +2411,10 @@ type nonrec verified_access_endpoint_load_balancer_options = {
   "Describes a load balancer when creating an Amazon Web Services Verified Access endpoint using \
    the [load-balancer] type."]
 
-type nonrec verified_access_endpoint_attachment_type = Vpc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec verified_access_endpoint_attachment_type =
+  | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec security_group_id_list = security_group_id list [@@ocaml.doc ""]
 
@@ -2374,7 +2492,10 @@ type nonrec verified_access_endpoint_list = verified_access_endpoint list [@@oca
 
 type nonrec verified_access_endpoint_id_list = verified_access_endpoint_id list [@@ocaml.doc ""]
 
-type nonrec verification_method = Dns_token [@ocaml.doc ""] | Remarks_x509 [@ocaml.doc ""]
+type nonrec verification_method =
+  | Dns_token [@ocaml.doc ""]
+  | Remarks_x509 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_error = {
@@ -2513,6 +2634,7 @@ type nonrec usage_class_type =
   | Capacity_block [@ocaml.doc ""]
   | On_demand [@ocaml.doc ""]
   | Spot [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec usage_class_type_list = usage_class_type list [@@ocaml.doc ""]
@@ -2693,9 +2815,13 @@ type nonrec interruptible_capacity_reservation_allocation_status =
   | Updating [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec interruption_type = Adhoc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec interruption_type =
+  | Adhoc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_interruptible_capacity_reservation_allocation_result = {
   interruption_type : interruption_type option;
@@ -2732,7 +2858,10 @@ type nonrec update_interruptible_capacity_reservation_allocation_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec capacity_manager_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec capacity_manager_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_capacity_manager_organizations_access_result = {
@@ -2770,6 +2899,7 @@ type nonrec capacity_manager_monitored_tag_key_status =
   | DEACTIVATING [@ocaml.doc ""]
   | ACTIVATED [@ocaml.doc ""]
   | ACTIVATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_manager_monitored_tag_key = {
@@ -2848,6 +2978,7 @@ type nonrec unsuccessful_instance_credit_specification_error_code =
   | INCORRECT_INSTANCE_STATE [@ocaml.doc ""]
   | INSTANCE_NOT_FOUND [@ocaml.doc ""]
   | INVALID_INSTANCE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsuccessful_instance_credit_specification_item_error = {
@@ -2877,6 +3008,7 @@ type nonrec monitoring_state =
   | Enabled [@ocaml.doc ""]
   | Disabling [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitoring = {
@@ -2933,6 +3065,7 @@ type nonrec unlimited_supported_instance_family =
   | T3a [@ocaml.doc ""]
   | T3 [@ocaml.doc ""]
   | T2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nat_gateway_id = string [@@ocaml.doc ""]
@@ -2944,6 +3077,7 @@ type nonrec nat_gateway_address_status =
   | ASSOCIATING [@ocaml.doc ""]
   | UNASSIGNING [@ocaml.doc ""]
   | ASSIGNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_name = string [@@ocaml.doc ""]
@@ -3046,7 +3180,11 @@ type nonrec unassign_ipv6_addresses_request = {
 
 type nonrec trunk_interface_association_id = string [@@ocaml.doc ""]
 
-type nonrec interface_protocol_type = GRE [@ocaml.doc ""] | VLAN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec interface_protocol_type =
+  | GRE [@ocaml.doc ""]
+  | VLAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trunk_interface_association = {
   tags : tag_list option; [@ocaml.doc "The tags for the trunk interface association."]
@@ -3067,18 +3205,34 @@ type nonrec trunk_interface_association_list = trunk_interface_association list 
 type nonrec trunk_interface_association_id_list = trunk_interface_association_id list
 [@@ocaml.doc ""]
 
-type nonrec transport_protocol = Udp [@ocaml.doc ""] | Tcp [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec transport_protocol =
+  | Udp [@ocaml.doc ""]
+  | Tcp [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec dns_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dns_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec security_group_referencing_support_value =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ipv6_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipv6_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec appliance_mode_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec appliance_mode_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_vpc_attachment_options = {
@@ -3112,6 +3266,7 @@ type nonrec transit_gateway_attachment_state =
   | PendingAcceptance [@ocaml.doc ""]
   | InitiatingRequest [@ocaml.doc ""]
   | Initiating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_vpc_attachment = {
@@ -3142,9 +3297,13 @@ type nonrec transit_gateway_state =
   | Modifying [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec transit_gateway_route_type = Propagated [@ocaml.doc ""] | Static [@ocaml.doc ""]
+type nonrec transit_gateway_route_type =
+  | Propagated [@ocaml.doc ""]
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_route_table_state =
@@ -3152,6 +3311,7 @@ type nonrec transit_gateway_route_table_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_route_table_route = {
@@ -3179,6 +3339,7 @@ type nonrec transit_gateway_attachment_resource_type =
   | Vpn_concentrator [@ocaml.doc ""]
   | Vpn [@ocaml.doc ""]
   | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_propagation_state =
@@ -3186,6 +3347,7 @@ type nonrec transit_gateway_propagation_state =
   | Disabling [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_route_table_announcement_id = string [@@ocaml.doc ""]
@@ -3235,6 +3397,7 @@ type nonrec transit_gateway_association_state =
   | Disassociating [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_route_table_association = {
@@ -3258,6 +3421,7 @@ type nonrec transit_gateway_route_table_announcement_state =
   | Failing [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_id = string [@@ocaml.doc ""]
@@ -3265,6 +3429,7 @@ type nonrec transit_gateway_id = string [@@ocaml.doc ""]
 type nonrec transit_gateway_route_table_announcement_direction =
   | Incoming [@ocaml.doc ""]
   | Outgoing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_route_table_announcement = {
@@ -3305,6 +3470,7 @@ type nonrec transit_gateway_route_state =
   | Blackhole [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec prefix_list_resource_id = string [@@ocaml.doc ""]
@@ -3340,19 +3506,25 @@ type nonrec transit_gateway_route_list = transit_gateway_route list [@@ocaml.doc
 type nonrec auto_accept_shared_attachments_value =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_route_table_association_value =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_route_table_propagation_value =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec multicast_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec multicast_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_cidr_block_string_list = string_ list [@@ocaml.doc ""]
@@ -3415,6 +3587,7 @@ type nonrec transit_gateway_prefix_list_reference_state =
   | Modifying [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_prefix_list_attachment = {
@@ -3449,6 +3622,7 @@ type nonrec transit_gateway_policy_table_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_policy_table_id = string [@@ocaml.doc ""]
@@ -3526,7 +3700,10 @@ type nonrec transit_gateway_policy_table_association_list =
   transit_gateway_policy_table_association list
 [@@ocaml.doc ""]
 
-type nonrec dynamic_routing_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec dynamic_routing_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_peering_attachment_options = {
@@ -3584,6 +3761,7 @@ type nonrec encryption_state_value =
   | Disabling [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_support = {
@@ -3657,7 +3835,11 @@ type nonrec transit_gateway_multicast_registered_group_members = {
 }
 [@@ocaml.doc "Describes the registered transit gateway multicast group members."]
 
-type nonrec membership_type = Igmp [@ocaml.doc ""] | Static [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec membership_type =
+  | Igmp [@ocaml.doc ""]
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec transit_gateway_multicast_group = {
   source_type : membership_type option; [@ocaml.doc "The source type."]
@@ -3690,17 +3872,25 @@ type nonrec transit_gateway_multicast_domain_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec igmpv2_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec igmpv2_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec static_sources_support_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec static_sources_support_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_accept_shared_associations_value =
   | Disable [@ocaml.doc ""]
   | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_multicast_domain_options = {
@@ -3755,6 +3945,7 @@ type nonrec transit_gateway_mulitcast_domain_association_state =
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
   | PendingAcceptance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_association = {
@@ -3826,6 +4017,7 @@ type nonrec transit_gateway_metering_policy_state =
   | Pending [@ocaml.doc ""]
   | Deleted [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_metering_policy_rule = {
@@ -3877,12 +4069,14 @@ type nonrec transit_gateway_metering_policy_id_string_list = transit_gateway_met
 type nonrec transit_gateway_metering_policy_entry_state =
   | Deleted [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_metering_payer_type =
   | Transit_gateway_owner [@ocaml.doc ""]
   | Destination_attachment_owner [@ocaml.doc ""]
   | Source_attachment_owner [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_metering_policy_entry = {
@@ -3933,15 +4127,23 @@ type nonrec transit_gateway_connect_peer_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_connect_peer_id = string [@@ocaml.doc ""]
 
 type nonrec inside_cidr_blocks_string_list = string_ list [@@ocaml.doc ""]
 
-type nonrec protocol_value = Gre [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec protocol_value =
+  | Gre [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec bgp_status = Down [@ocaml.doc ""] | Up [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec bgp_status =
+  | Down [@ocaml.doc ""]
+  | Up [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec transit_gateway_attachment_bgp_configuration = {
   bgp_status : bgp_status option; [@ocaml.doc "The BGP status."]
@@ -4051,6 +4253,7 @@ type nonrec transit_gateway_attachment_status_type =
   | Rejected [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Pending_acceptance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_client_vpn_attachment = {
@@ -4127,9 +4330,17 @@ type nonrec transit_gateway_association = {
 
 type nonrec transit_association_gateway_id = string [@@ocaml.doc ""]
 
-type nonrec transfer_type = Standard [@ocaml.doc ""] | Time_based [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec transfer_type =
+  | Standard [@ocaml.doc ""]
+  | Time_based [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec traffic_type = ALL [@ocaml.doc ""] | REJECT [@ocaml.doc ""] | ACCEPT [@ocaml.doc ""]
+type nonrec traffic_type =
+  | ALL [@ocaml.doc ""]
+  | REJECT [@ocaml.doc ""]
+  | ACCEPT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec traffic_mirroring_max_results = int [@@ocaml.doc ""]
@@ -4138,6 +4349,7 @@ type nonrec traffic_mirror_target_type =
   | Gateway_load_balancer_endpoint [@ocaml.doc ""]
   | Network_load_balancer [@ocaml.doc ""]
   | Network_interface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec traffic_mirror_target = {
@@ -4199,11 +4411,15 @@ type nonrec traffic_mirror_session_field =
   | Virtual_network_id [@ocaml.doc ""]
   | Description [@ocaml.doc ""]
   | Packet_length [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec traffic_mirror_session_field_list = traffic_mirror_session_field list [@@ocaml.doc ""]
 
-type nonrec traffic_mirror_rule_action = Reject [@ocaml.doc ""] | Accept [@ocaml.doc ""]
+type nonrec traffic_mirror_rule_action =
+  | Reject [@ocaml.doc ""]
+  | Accept [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec traffic_mirror_port_range_request = {
@@ -4227,12 +4443,19 @@ type nonrec traffic_mirror_port_range = {
 }
 [@@ocaml.doc "Describes the Traffic Mirror port range."]
 
-type nonrec traffic_mirror_network_service = Amazon_dns [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec traffic_mirror_network_service =
+  | Amazon_dns [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec traffic_mirror_network_service_list = traffic_mirror_network_service list
 [@@ocaml.doc ""]
 
-type nonrec traffic_direction = Egress [@ocaml.doc ""] | Ingress [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec traffic_direction =
+  | Egress [@ocaml.doc ""]
+  | Ingress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec traffic_mirror_filter_rule = {
   tags : tag_list option; [@ocaml.doc "Tags on Traffic Mirroring filter rules."]
@@ -4288,6 +4511,7 @@ type nonrec traffic_mirror_filter_rule_field =
   | Protocol [@ocaml.doc ""]
   | Source_port_range [@ocaml.doc ""]
   | Destination_port_range [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec traffic_mirror_filter_rule_field_list = traffic_mirror_filter_rule_field list
@@ -4301,9 +4525,13 @@ type nonrec traffic_ip_address_type =
   | Dual_stack [@ocaml.doc ""]
   | Ipv6 [@ocaml.doc ""]
   | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec tpm_support_values = V2_0 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tpm_support_values =
+  | V2_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec total_neuron_memory = int [@@ocaml.doc ""]
 
@@ -4335,7 +4563,11 @@ type nonrec total_local_storage_g_b = {
 }
 [@@ocaml.doc "The minimum and maximum amount of total local storage, in GB."]
 
-type nonrec token_state = Expired [@ocaml.doc ""] | Valid [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec token_state =
+  | Expired [@ocaml.doc ""]
+  | Valid [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_statement_request = {
   resource_types : value_string_list option; [@ocaml.doc "The resource types."]
@@ -4371,6 +4603,7 @@ type nonrec instance_state_name =
   | Shutting_down [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_state = {
@@ -4438,6 +4671,7 @@ type nonrec client_vpn_connection_status_code =
   | Terminating [@ocaml.doc ""]
   | Failed_to_terminate [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_connection_status = {
@@ -4484,7 +4718,10 @@ type nonrec terminate_client_vpn_connections_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec target_storage_tier = Archive [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_storage_tier =
+  | Archive [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec reservation_value = {
   remaining_upfront_value : string_ option;
@@ -4526,6 +4763,7 @@ type nonrec association_status_code =
   | Association_failed [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec association_status = {
@@ -4592,6 +4830,7 @@ type nonrec target_capacity_unit_type =
   | UNITS [@ocaml.doc ""]
   | MEMORY_MIB [@ocaml.doc ""]
   | VCPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_target_capacity_type =
@@ -4599,6 +4838,7 @@ type nonrec default_target_capacity_type =
   | CAPACITY_BLOCK [@ocaml.doc ""]
   | ON_DEMAND [@ocaml.doc ""]
   | SPOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_capacity_specification_request = {
@@ -4667,6 +4907,7 @@ type nonrec taggable_resource_type =
   | Auto_scaling_group [@ocaml.doc ""]
   | Instance [@ocaml.doc ""]
   | Network_interface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec taggable_resource_id = string [@@ocaml.doc ""]
@@ -4781,6 +5022,7 @@ type nonrec resource_type =
   | Customer_gateway [@ocaml.doc ""]
   | Client_vpn_endpoint [@ocaml.doc ""]
   | Capacity_reservation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_specification = {
@@ -4855,7 +5097,10 @@ type nonrec supported_region_detail = {
 
 type nonrec supported_region_set = supported_region_detail list [@@ocaml.doc ""]
 
-type nonrec service_connectivity_type = Ipv6 [@ocaml.doc ""] | Ipv4 [@ocaml.doc ""]
+type nonrec service_connectivity_type =
+  | Ipv6 [@ocaml.doc ""]
+  | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_ip_address_types = service_connectivity_type list [@@ocaml.doc ""]
@@ -4865,6 +5110,7 @@ type nonrec supported_in_region = bool [@@ocaml.doc ""]
 type nonrec supported_additional_processor_feature =
   | NESTED_VIRTUALIZATION [@ocaml.doc ""]
   | AMD_SEV_SNP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_additional_processor_feature_list =
@@ -4877,6 +5123,7 @@ type nonrec summary_status =
   | Insufficient_data [@ocaml.doc ""]
   | Impaired [@ocaml.doc ""]
   | Ok_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec successful_queued_purchase_deletion = {
@@ -4898,9 +5145,15 @@ type nonrec successful_instance_credit_specification_set =
   successful_instance_credit_specification_item list
 [@@ocaml.doc ""]
 
-type nonrec metric_type = Aggregate_latency [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec metric_type =
+  | Aggregate_latency [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec statistic_type = P50 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec statistic_type =
+  | P50 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec period_type =
   | One_week [@ocaml.doc ""]
@@ -4909,6 +5162,7 @@ type nonrec period_type =
   | One_hour [@ocaml.doc ""]
   | Fifteen_minutes [@ocaml.doc ""]
   | Five_minutes [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subscription = {
@@ -4934,6 +5188,7 @@ type nonrec subnet_state =
   | Unavailable [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec coip_pool_id = string [@@ocaml.doc ""]
@@ -4947,6 +5202,7 @@ type nonrec subnet_cidr_block_state_code =
   | Disassociating [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_cidr_block_state = {
@@ -4977,7 +5233,10 @@ type nonrec subnet_ipv6_cidr_block_association = {
 type nonrec subnet_ipv6_cidr_block_association_set = subnet_ipv6_cidr_block_association list
 [@@ocaml.doc ""]
 
-type nonrec hostname_type = Resource_name [@ocaml.doc ""] | Ip_name [@ocaml.doc ""]
+type nonrec hostname_type =
+  | Resource_name [@ocaml.doc ""]
+  | Ip_name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec private_dns_name_options_on_launch = {
@@ -5091,7 +5350,10 @@ type nonrec subnet_configuration = {
 
 type nonrec subnet_configurations_list = subnet_configuration list [@@ocaml.doc ""]
 
-type nonrec subnet_cidr_reservation_type = Explicit [@ocaml.doc ""] | Prefix [@ocaml.doc ""]
+type nonrec subnet_cidr_reservation_type =
+  | Explicit [@ocaml.doc ""]
+  | Prefix [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_cidr_reservation_id = string [@@ocaml.doc ""]
@@ -5216,14 +5478,19 @@ type nonrec status_type =
   | Insufficient_data [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Passed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec status_name = Reachability [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec status_name =
+  | Reachability [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec status =
   | InClassic [@ocaml.doc ""]
   | InVpc [@ocaml.doc ""]
   | MoveInProgress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_reason = {
@@ -5279,6 +5546,7 @@ type nonrec analysis_status =
   | Failed [@ocaml.doc ""]
   | Succeeded [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port_range = {
@@ -5652,6 +5920,7 @@ type nonrec findings_found =
   | Unknown [@ocaml.doc ""]
   | False [@ocaml.doc ""]
   | True [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_insights_access_scope_analysis = {
@@ -5784,10 +6053,17 @@ type nonrec stale_security_group = {
 
 type nonrec stale_security_group_set = stale_security_group list [@@ocaml.doc ""]
 
-type nonrec sql_server_license_usage = Waived [@ocaml.doc ""] | Full [@ocaml.doc ""]
+type nonrec sql_server_license_usage =
+  | Waived [@ocaml.doc ""]
+  | Full [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec spread_level = Rack [@ocaml.doc ""] | Host [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec spread_level =
+  | Rack [@ocaml.doc ""]
+  | Host [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec instance_type =
   | Hpc8a_96xlarge [@ocaml.doc ""]
@@ -7002,6 +7278,7 @@ type nonrec instance_type =
   | A1_xlarge [@ocaml.doc ""]
   | A1_large [@ocaml.doc ""]
   | A1_medium [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ri_product_description =
@@ -7009,6 +7286,7 @@ type nonrec ri_product_description =
   | Windows [@ocaml.doc ""]
   | Linux_UNIX_Amazon_VPC_ [@ocaml.doc ""]
   | Linux_UNIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_price = {
@@ -7092,11 +7370,13 @@ type nonrec spot_allocation_strategy =
   | CAPACITY_OPTIMIZED [@ocaml.doc ""]
   | DIVERSIFIED [@ocaml.doc ""]
   | LOWEST_PRICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_replacement_strategy =
   | LAUNCH_BEFORE_TERMINATE [@ocaml.doc ""]
   | LAUNCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_spot_capacity_rebalance_request = {
@@ -7143,6 +7423,7 @@ type nonrec spot_instance_interruption_behavior =
   | Terminate [@ocaml.doc ""]
   | Stop [@ocaml.doc ""]
   | Hibernate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_options_request = {
@@ -7362,13 +7643,17 @@ type nonrec spot_options = {
 }
 [@@ocaml.doc "Describes the configuration of Spot Instances in an EC2 Fleet."]
 
-type nonrec spot_instance_type = Persistent [@ocaml.doc ""] | One_time [@ocaml.doc ""]
+type nonrec spot_instance_type =
+  | Persistent [@ocaml.doc ""]
+  | One_time [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_interruption_behavior =
   | Terminate [@ocaml.doc ""]
   | Stop [@ocaml.doc ""]
   | Hibernate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_market_options = {
@@ -7420,6 +7705,7 @@ type nonrec spot_market_options = {
 type nonrec replacement_strategy =
   | LAUNCH_BEFORE_TERMINATE [@ocaml.doc ""]
   | LAUNCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_capacity_rebalance = {
@@ -7489,6 +7775,7 @@ type nonrec spot_instance_state =
   | Closed [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Open [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sensitive_user_data = string [@@ocaml.doc ""]
@@ -8070,6 +8357,7 @@ type nonrec activity_status =
   | PENDING_TERMINATION [@ocaml.doc ""]
   | PENDING_FULFILLMENT [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allocation_strategy =
@@ -8078,16 +8366,19 @@ type nonrec allocation_strategy =
   | CAPACITY_OPTIMIZED [@ocaml.doc ""]
   | DIVERSIFIED [@ocaml.doc ""]
   | LOWEST_PRICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec on_demand_allocation_strategy =
   | PRIORITIZED [@ocaml.doc ""]
   | LOWEST_PRICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec excess_capacity_termination_policy =
   | DEFAULT [@ocaml.doc ""]
   | NO_TERMINATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_id = string [@@ocaml.doc ""]
@@ -8116,6 +8407,7 @@ type nonrec cpu_manufacturer =
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | INTEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cpu_manufacturer_set = cpu_manufacturer list [@@ocaml.doc ""]
@@ -8136,7 +8428,10 @@ type nonrec excluded_instance_type = string [@@ocaml.doc ""]
 
 type nonrec excluded_instance_type_set = excluded_instance_type list [@@ocaml.doc ""]
 
-type nonrec instance_generation = PREVIOUS [@ocaml.doc ""] | CURRENT [@ocaml.doc ""]
+type nonrec instance_generation =
+  | PREVIOUS [@ocaml.doc ""]
+  | CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_generation_set = instance_generation list [@@ocaml.doc ""]
@@ -8145,12 +8440,14 @@ type nonrec bare_metal =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec burstable_performance =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_count = {
@@ -8169,9 +8466,14 @@ type nonrec local_storage =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec local_storage_type = SSD [@ocaml.doc ""] | HDD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec local_storage_type =
+  | SSD [@ocaml.doc ""]
+  | HDD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec local_storage_type_set = local_storage_type list [@@ocaml.doc ""]
 
@@ -8195,6 +8497,7 @@ type nonrec accelerator_type =
   | INFERENCE [@ocaml.doc ""]
   | FPGA [@ocaml.doc ""]
   | GPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_type_set = accelerator_type list [@@ocaml.doc ""]
@@ -8219,6 +8522,7 @@ type nonrec accelerator_manufacturer =
   | NVIDIA [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_manufacturer_set = accelerator_manufacturer list [@@ocaml.doc ""]
@@ -8243,6 +8547,7 @@ type nonrec accelerator_name =
   | K520 [@ocaml.doc ""]
   | INFERENTIA [@ocaml.doc ""]
   | A100 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_name_set = accelerator_name list [@@ocaml.doc ""]
@@ -8822,6 +9127,7 @@ type nonrec fleet_type =
   | INSTANT [@ocaml.doc ""]
   | MAINTAIN [@ocaml.doc ""]
   | REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec classic_load_balancer = {
@@ -9073,6 +9379,7 @@ type nonrec batch_state =
   | CANCELLED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_fleet_request_config = {
@@ -9095,7 +9402,10 @@ type nonrec spot_fleet_request_config = {
 
 type nonrec spot_fleet_request_config_set = spot_fleet_request_config list [@@ocaml.doc ""]
 
-type nonrec datafeed_subscription_state = Inactive [@ocaml.doc ""] | Active [@ocaml.doc ""]
+type nonrec datafeed_subscription_state =
+  | Inactive [@ocaml.doc ""]
+  | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_datafeed_subscription = {
@@ -9171,6 +9481,7 @@ type nonrec snapshot_return_codes =
   | ERROR_MISSING_PERMISSIONS [@ocaml.doc ""]
   | WARN_SKIPPED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_recycle_bin_info = {
@@ -9188,7 +9499,10 @@ type nonrec snapshot_recycle_bin_info = {
 
 type nonrec snapshot_recycle_bin_info_list = snapshot_recycle_bin_info list [@@ocaml.doc ""]
 
-type nonrec snapshot_location_enum = LOCAL [@ocaml.doc ""] | REGIONAL [@ocaml.doc ""]
+type nonrec snapshot_location_enum =
+  | LOCAL [@ocaml.doc ""]
+  | REGIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_completion_duration_minutes_response = int [@@ocaml.doc ""]
@@ -9319,11 +9633,13 @@ type nonrec snapshot_block_public_access_state =
   | Unblocked [@ocaml.doc ""]
   | Block_new_sharing [@ocaml.doc ""]
   | Block_all_sharing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_attribute_name =
   | CreateVolumePermission [@ocaml.doc ""]
   | ProductCodes [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec slot_start_time_range_request = {
@@ -9346,12 +9662,17 @@ type nonrec slot_date_time_range_request = {
   "Describes the time period for a Scheduled Instance to start its first schedule. The time period \
    must span less than one day."]
 
-type nonrec shutdown_behavior = Terminate [@ocaml.doc ""] | Stop [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec shutdown_behavior =
+  | Terminate [@ocaml.doc ""]
+  | Stop [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_type =
   | GatewayLoadBalancer [@ocaml.doc ""]
   | Gateway [@ocaml.doc ""]
   | Interface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_type_detail = {
@@ -9367,6 +9688,7 @@ type nonrec service_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_managed =
@@ -9374,6 +9696,7 @@ type nonrec service_managed =
   | Rnat [@ocaml.doc ""]
   | Nlb [@ocaml.doc ""]
   | Alb [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_link_virtual_interface_id = string [@@ocaml.doc ""]
@@ -9385,6 +9708,7 @@ type nonrec service_link_virtual_interface_configuration_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_link_virtual_interface = {
@@ -9437,12 +9761,16 @@ type nonrec private_dns_details = {
 
 type nonrec private_dns_details_set = private_dns_details list [@@ocaml.doc ""]
 
-type nonrec payer_responsibility = ServiceOwner [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec payer_responsibility =
+  | ServiceOwner [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dns_name_state =
   | Failed [@ocaml.doc ""]
   | Verified [@ocaml.doc ""]
   | PendingVerification [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_detail = {
@@ -9564,7 +9892,10 @@ type nonrec send_diagnostic_interrupt_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec self_service_portal = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec self_service_portal =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec security_group_vpc_association_state =
@@ -9574,6 +9905,7 @@ type nonrec security_group_vpc_association_state =
   | Association_failed [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec security_group_vpc_association = {
@@ -9759,13 +10091,17 @@ type nonrec secondary_subnet_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_subnet_id = string [@@ocaml.doc ""]
 
 type nonrec secondary_network_id = string [@@ocaml.doc ""]
 
-type nonrec secondary_network_type = Rdma [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec secondary_network_type =
+  | Rdma [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec secondary_subnet_cidr_association_id = string [@@ocaml.doc ""]
 
@@ -9776,6 +10112,7 @@ type nonrec secondary_subnet_cidr_block_association_state =
   | Association_failed [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_subnet_ipv4_cidr_block_association = {
@@ -9829,6 +10166,7 @@ type nonrec secondary_network_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_network_cidr_association_id = string [@@ocaml.doc ""]
@@ -9840,6 +10178,7 @@ type nonrec secondary_network_cidr_block_association_state =
   | Association_failed [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_network_ipv4_cidr_block_association = {
@@ -9877,9 +10216,15 @@ type nonrec secondary_network_list = secondary_network list [@@ocaml.doc ""]
 
 type nonrec secondary_network_id_list = secondary_network_id list [@@ocaml.doc ""]
 
-type nonrec secondary_interface_type = SECONDARY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec secondary_interface_type =
+  | SECONDARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec secondary_interface_status = In_use [@ocaml.doc ""] | Available [@ocaml.doc ""]
+type nonrec secondary_interface_status =
+  | In_use [@ocaml.doc ""]
+  | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_interface_private_ip_address_specification_request = {
@@ -10064,7 +10409,10 @@ type nonrec search_transit_gateway_multicast_groups_request = {
 
 type nonrec local_gateway_virtual_interface_group_id = string [@@ocaml.doc ""]
 
-type nonrec local_gateway_route_type = Propagated [@ocaml.doc ""] | Static [@ocaml.doc ""]
+type nonrec local_gateway_route_type =
+  | Propagated [@ocaml.doc ""]
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec local_gateway_route_state =
@@ -10073,6 +10421,7 @@ type nonrec local_gateway_route_state =
   | Blackhole [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec local_gateway_routetable_id = string [@@ocaml.doc ""]
@@ -10403,7 +10752,10 @@ type nonrec scheduled_instance_availability = {
 type nonrec scheduled_instance_availability_set = scheduled_instance_availability list
 [@@ocaml.doc ""]
 
-type nonrec schedule = HOURLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec schedule =
+  | HOURLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_object_tag = {
   value : string_ option;
@@ -10576,6 +10928,7 @@ type nonrec market_type =
   | Interruptible_capacity_reservation [@ocaml.doc ""]
   | Capacity_block [@ocaml.doc ""]
   | Spot [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_market_options_request = {
@@ -10592,12 +10945,16 @@ type nonrec credit_specification_request = {
 }
 [@@ocaml.doc "The credit option for CPU usage of a T instance."]
 
-type nonrec amd_sev_snp_specification = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec amd_sev_snp_specification =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nested_virtualization_specification =
   | Disabled [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cpu_options_request = {
@@ -10626,6 +10983,7 @@ type nonrec capacity_reservation_preference =
   | None_ [@ocaml.doc ""]
   | Open [@ocaml.doc ""]
   | Capacity_reservations_only [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_target = {
@@ -10698,16 +11056,28 @@ type nonrec license_configuration_request = {
 
 type nonrec license_specification_list_request = license_configuration_request list [@@ocaml.doc ""]
 
-type nonrec http_tokens_state = Required [@ocaml.doc ""] | Optional [@ocaml.doc ""]
+type nonrec http_tokens_state =
+  | Required [@ocaml.doc ""]
+  | Optional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_metadata_endpoint_state = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_metadata_endpoint_state =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_metadata_protocol_state = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_metadata_protocol_state =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_metadata_tags_state = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_metadata_tags_state =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_options_request = {
@@ -10781,7 +11151,10 @@ type nonrec private_dns_name_options_request = {
 }
 [@@ocaml.doc "Describes the options for instance hostnames."]
 
-type nonrec instance_auto_recovery_state = Default [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_auto_recovery_state =
+  | Default [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_maintenance_options_request = {
@@ -10798,6 +11171,7 @@ type nonrec instance_bandwidth_weighting =
   | EBS_1 [@ocaml.doc ""]
   | VPC_1 [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_network_performance_options_request = {
@@ -11103,6 +11477,7 @@ type nonrec architecture_values =
   | Arm64 [@ocaml.doc ""]
   | X86_64 [@ocaml.doc ""]
   | I386 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_instance_block_device = {
@@ -11138,7 +11513,11 @@ type nonrec instance_block_device_mapping = {
 
 type nonrec instance_block_device_mapping_list = instance_block_device_mapping list [@@ocaml.doc ""]
 
-type nonrec hypervisor_type = Xen [@ocaml.doc ""] | Ovm [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec hypervisor_type =
+  | Xen [@ocaml.doc ""]
+  | Ovm [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec iam_instance_profile = {
   id : string_ option; [@ocaml.doc "The ID of the instance profile."]
@@ -11151,6 +11530,7 @@ type nonrec instance_lifecycle_type =
   | Capacity_block [@ocaml.doc ""]
   | Scheduled [@ocaml.doc ""]
   | Spot [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec elastic_gpu_id = string [@@ocaml.doc ""]
@@ -11272,6 +11652,7 @@ type nonrec network_interface_status =
   | Attaching [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_ipv4_prefix = {
@@ -11359,7 +11740,11 @@ type nonrec instance_network_interface = {
 
 type nonrec instance_network_interface_list = instance_network_interface list [@@ocaml.doc ""]
 
-type nonrec device_type = Instance_store [@ocaml.doc ""] | Ebs [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec device_type =
+  | Instance_store [@ocaml.doc ""]
+  | Ebs [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cpu_options = {
   nested_virtualization : nested_virtualization_specification option;
@@ -11424,7 +11809,10 @@ type nonrec license_configuration = {
 
 type nonrec license_list = license_configuration list [@@ocaml.doc ""]
 
-type nonrec instance_metadata_options_state = Applied [@ocaml.doc ""] | Pending [@ocaml.doc ""]
+type nonrec instance_metadata_options_state =
+  | Applied [@ocaml.doc ""]
+  | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_options_response = {
@@ -11475,6 +11863,7 @@ type nonrec boot_mode_values =
   | Uefi_preferred [@ocaml.doc ""]
   | Uefi [@ocaml.doc ""]
   | Legacy_bios [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec private_dns_name_options_response = {
@@ -11488,7 +11877,10 @@ type nonrec private_dns_name_options_response = {
 }
 [@@ocaml.doc "Describes the options for instance hostnames."]
 
-type nonrec instance_reboot_migration_state = Default [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_reboot_migration_state =
+  | Default [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_maintenance_options = {
@@ -11512,7 +11904,10 @@ type nonrec instance_maintenance_options = {
 }
 [@@ocaml.doc "The maintenance options for the instance."]
 
-type nonrec instance_boot_mode_values = Uefi [@ocaml.doc ""] | Legacy_bios [@ocaml.doc ""]
+type nonrec instance_boot_mode_values =
+  | Uefi [@ocaml.doc ""]
+  | Legacy_bios [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_network_performance_options = {
@@ -11572,7 +11967,10 @@ type nonrec instance_secondary_interface = {
 
 type nonrec instance_secondary_interface_list = instance_secondary_interface list [@@ocaml.doc ""]
 
-type nonrec product_code_values = Marketplace [@ocaml.doc ""] | Devpay [@ocaml.doc ""]
+type nonrec product_code_values =
+  | Marketplace [@ocaml.doc ""]
+  | Devpay [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec product_code = {
@@ -11583,7 +11981,10 @@ type nonrec product_code = {
 
 type nonrec product_code_list = product_code list [@@ocaml.doc ""]
 
-type nonrec platform_values = Windows [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec platform_values =
+  | Windows [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec instance = {
   public_ip_address : string_ option;
@@ -11772,7 +12173,11 @@ type nonrec reservation = {
   "Describes a launch request for one or more instances, and includes owner, requester, and \
    security group information that applies to all instances in the launch request."]
 
-type nonrec rule_action = Deny [@ocaml.doc ""] | Allow [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_action =
+  | Deny [@ocaml.doc ""]
+  | Allow [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec route_table_association_state_code =
   | Failed [@ocaml.doc ""]
@@ -11780,6 +12185,7 @@ type nonrec route_table_association_state_code =
   | Disassociating [@ocaml.doc ""]
   | Associated [@ocaml.doc ""]
   | Associating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_table_association_state = {
@@ -11821,12 +12227,14 @@ type nonrec route_origin =
   | EnableVgwRoutePropagation [@ocaml.doc ""]
   | CreateRoute [@ocaml.doc ""]
   | CreateRouteTable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_state =
   | Filtered [@ocaml.doc ""]
   | Blackhole [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec core_network_arn = string [@@ocaml.doc ""]
@@ -11905,6 +12313,7 @@ type nonrec route_server_state =
   | MODIFYING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_persist_routes_state =
@@ -11914,6 +12323,7 @@ type nonrec route_server_persist_routes_state =
   | RESETTING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boxed_long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -11967,7 +12377,10 @@ type nonrec route_server = {
 
 type nonrec route_servers_list = route_server list [@@ocaml.doc ""]
 
-type nonrec route_server_route_status = IN_FIB [@ocaml.doc ""] | IN_RIB [@ocaml.doc ""]
+type nonrec route_server_route_status =
+  | IN_FIB [@ocaml.doc ""]
+  | IN_RIB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_endpoint_id = string [@@ocaml.doc ""]
@@ -11977,6 +12390,7 @@ type nonrec route_server_peer_id = string [@@ocaml.doc ""]
 type nonrec route_server_route_installation_status =
   | REJECTED [@ocaml.doc ""]
   | INSTALLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_route_installation_detail = {
@@ -12029,6 +12443,7 @@ type nonrec route_server_propagation_state =
   | DELETING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_propagation = {
@@ -12050,6 +12465,7 @@ type nonrec route_server_persist_routes_action =
   | RESET [@ocaml.doc ""]
   | DISABLE [@ocaml.doc ""]
   | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_peer_state =
@@ -12059,9 +12475,13 @@ type nonrec route_server_peer_state =
   | DELETING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec route_server_peer_liveness_mode = BGP_KEEPALIVE [@ocaml.doc ""] | BFD [@ocaml.doc ""]
+type nonrec route_server_peer_liveness_mode =
+  | BGP_KEEPALIVE [@ocaml.doc ""]
+  | BFD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_bgp_options = {
@@ -12086,7 +12506,11 @@ type nonrec route_server_bgp_options = {
 }
 [@@ocaml.doc "The BGP configuration options for a route server peer."]
 
-type nonrec route_server_bgp_state = DOWN [@ocaml.doc ""] | UP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec route_server_bgp_state =
+  | DOWN [@ocaml.doc ""]
+  | UP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec route_server_bgp_status = {
   status : route_server_bgp_state option;
@@ -12096,7 +12520,11 @@ type nonrec route_server_bgp_status = {
 }
 [@@ocaml.doc "The current status of a BGP session."]
 
-type nonrec route_server_bfd_state = DOWN [@ocaml.doc ""] | UP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec route_server_bfd_state =
+  | DOWN [@ocaml.doc ""]
+  | UP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec route_server_bfd_status = {
   status : route_server_bfd_state option; [@ocaml.doc "The operational status of the BFD session."]
@@ -12156,6 +12584,7 @@ type nonrec route_server_endpoint_state =
   | DELETING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_endpoint = {
@@ -12211,6 +12640,7 @@ type nonrec route_server_association_state =
   | DISASSOCIATING [@ocaml.doc ""]
   | ASSOCIATED [@ocaml.doc ""]
   | ASSOCIATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route_server_association = {
@@ -12227,7 +12657,10 @@ type nonrec route_server_associations_list = route_server_association list [@@oc
 
 type nonrec route_gateway_id = string [@@ocaml.doc ""]
 
-type nonrec root_device_type = Instance_store [@ocaml.doc ""] | Ebs [@ocaml.doc ""]
+type nonrec root_device_type =
+  | Instance_store [@ocaml.doc ""]
+  | Ebs [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec root_device_type_list = root_device_type list [@@ocaml.doc ""]
@@ -12364,6 +12797,7 @@ type nonrec client_vpn_authorization_rule_status_code =
   | Failed [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Authorizing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_authorization_rule_status = {
@@ -12512,6 +12946,7 @@ type nonrec prefix_list_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_prefix_list = {
@@ -12945,26 +13380,31 @@ type nonrec launch_template_hibernation_options = {
 type nonrec launch_template_instance_metadata_options_state =
   | Applied [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_http_tokens_state =
   | Required [@ocaml.doc ""]
   | Optional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_instance_metadata_endpoint_state =
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_instance_metadata_protocol_ipv6 =
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_instance_metadata_tags_state =
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_instance_metadata_options = {
@@ -13036,6 +13476,7 @@ type nonrec launch_template_private_dns_name_options = {
 type nonrec launch_template_auto_recovery_state =
   | Disabled [@ocaml.doc ""]
   | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_template_instance_maintenance_options = {
@@ -13198,6 +13639,7 @@ type nonrec launch_template_error_code =
   | LAUNCH_TEMPLATE_NAME_DOES_NOT_EXIST [@ocaml.doc ""]
   | LAUNCH_TEMPLATE_ID_MALFORMED [@ocaml.doc ""]
   | LAUNCH_TEMPLATE_ID_DOES_NOT_EXIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec response_error = {
@@ -13213,11 +13655,13 @@ type nonrec image_reference_resource_type =
   | SSM_PARAMETER [@ocaml.doc ""]
   | EC2_LAUNCH_TEMPLATE [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_reference_option_name =
   | VERSION_DEPTH [@ocaml.doc ""]
   | STATE_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_type_option_value = string [@@ocaml.doc ""]
@@ -13309,6 +13753,7 @@ type nonrec instance_attribute_name =
   | Ramdisk [@ocaml.doc ""]
   | Kernel [@ocaml.doc ""]
   | InstanceType [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reset_instance_attribute_request = {
@@ -13325,7 +13770,10 @@ type nonrec reset_instance_attribute_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec reset_image_attribute_name = LaunchPermission [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec reset_image_attribute_name =
+  | LaunchPermission [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec reset_image_attribute_request = {
   dry_run : boolean_ option;
@@ -13347,7 +13795,10 @@ type nonrec reset_fpga_image_attribute_result = {
 
 type nonrec fpga_image_id = string [@@ocaml.doc ""]
 
-type nonrec reset_fpga_image_attribute_name = LoadPermission [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec reset_fpga_image_attribute_name =
+  | LoadPermission [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec reset_fpga_image_attribute_request = {
   attribute : reset_fpga_image_attribute_name option; [@ocaml.doc "The attribute."]
@@ -13401,7 +13852,10 @@ type nonrec reset_address_attribute_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec address_attribute_name = Domain_name [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec address_attribute_name =
+  | Domain_name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec reset_address_attribute_request = {
   dry_run : boolean_ option;
@@ -13421,9 +13875,15 @@ type nonrec reserved_instances_id = {
 
 type nonrec reserved_intances_ids = reserved_instances_id list [@@ocaml.doc ""]
 
-type nonrec currency_code_values = USD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency_code_values =
+  | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec offering_class_type = CONVERTIBLE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec offering_class_type =
+  | CONVERTIBLE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec offering_type_values =
@@ -13433,6 +13893,7 @@ type nonrec offering_type_values =
   | Light_Utilization [@ocaml.doc ""]
   | Medium_Utilization [@ocaml.doc ""]
   | Heavy_Utilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pricing_detail = {
@@ -13443,7 +13904,10 @@ type nonrec pricing_detail = {
 
 type nonrec pricing_details_list = pricing_detail list [@@ocaml.doc ""]
 
-type nonrec recurring_charge_frequency = Hourly [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recurring_charge_frequency =
+  | Hourly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recurring_charge = {
   frequency : recurring_charge_frequency option;
@@ -13572,6 +14036,7 @@ type nonrec listing_state =
   | Cancelled [@ocaml.doc ""]
   | Sold [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_count = {
@@ -13613,6 +14078,7 @@ type nonrec listing_status =
   | Cancelled [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_instances_listing = {
@@ -13651,6 +14117,7 @@ type nonrec reserved_instance_state =
   | Payment_failed [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Payment_pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_instances = {
@@ -13719,7 +14186,9 @@ type nonrec reserved_instance_limit_price = {
 
 type nonrec reserved_instance_id_set = reservation_id list [@@ocaml.doc ""]
 
-type nonrec fleet_reservation_type = INTERRUPTIBLE_CAPACITY_RESERVATION [@ocaml.doc ""]
+type nonrec fleet_reservation_type =
+  | INTERRUPTIBLE_CAPACITY_RESERVATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reservation_type_list_request = fleet_reservation_type list [@@ocaml.doc ""]
@@ -13749,7 +14218,10 @@ type nonrec reserved_capacity_options = {
   "Defines EC2 Fleet preferences for utilizing reserved capacity when DefaultTargetCapacityType is \
    set to [reserved-capacity]."]
 
-type nonrec reservation_type = ODCR [@ocaml.doc ""] | CAPACITY_BLOCK [@ocaml.doc ""]
+type nonrec reservation_type =
+  | ODCR [@ocaml.doc ""]
+  | CAPACITY_BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reservation_state =
@@ -13764,6 +14236,7 @@ type nonrec reservation_state =
   | CANCELLED [@ocaml.doc ""]
   | EXPIRED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reservation_list = reservation list [@@ocaml.doc ""]
@@ -13787,6 +14260,7 @@ type nonrec capacity_reservation_instance_platform =
   | SUSE_LINUX [@ocaml.doc ""]
   | RED_HAT_ENTERPRISE_LINUX [@ocaml.doc ""]
   | LINUX_UNIX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec double_with_constraints = float [@@ocaml.doc ""]
@@ -13838,7 +14312,10 @@ type nonrec reservation_fleet_instance_specification_list =
   reservation_fleet_instance_specification list
 [@@ocaml.doc ""]
 
-type nonrec reservation_end_date_type = UNLIMITED [@ocaml.doc ""] | LIMITED [@ocaml.doc ""]
+type nonrec reservation_end_date_type =
+  | UNLIMITED [@ocaml.doc ""]
+  | LIMITED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_spot_launch_specification_security_group_list = string_ list [@@ocaml.doc ""]
@@ -15191,13 +15668,18 @@ type nonrec request_filter_port_range = {
 }
 [@@ocaml.doc "Describes a port range."]
 
-type nonrec report_status_type = Impaired [@ocaml.doc ""] | Ok_ [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_status_type =
+  | Impaired [@ocaml.doc ""]
+  | Ok_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec report_state =
   | Error_ [@ocaml.doc ""]
   | Complete [@ocaml.doc ""]
   | Cancelled [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_instance_status_request_description = string [@@ocaml.doc ""]
@@ -15212,6 +15694,7 @@ type nonrec report_instance_reason_codes =
   | Not_accepting_credentials [@ocaml.doc ""]
   | Unresponsive [@ocaml.doc ""]
   | Instance_stuck_in_state [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reason_codes_list = report_instance_reason_codes list [@@ocaml.doc ""]
@@ -15362,6 +15845,7 @@ type nonrec replace_root_volume_task_state =
   | Failing [@ocaml.doc ""]
   | In_progress [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replace_root_volume_task = {
@@ -15608,6 +16092,7 @@ type nonrec iam_instance_profile_association_state =
   | DISASSOCIATING [@ocaml.doc ""]
   | ASSOCIATED [@ocaml.doc ""]
   | ASSOCIATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_instance_profile_association = {
@@ -15871,6 +16356,7 @@ type nonrec ha_status =
   | Standby [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Processing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registered_instance = {
@@ -16013,7 +16499,10 @@ type nonrec billing_product_list = string_ list [@@ocaml.doc ""]
 
 type nonrec image_uefi_data_request = string [@@ocaml.doc ""]
 
-type nonrec imds_support_values = V2_0 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec imds_support_values =
+  | V2_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec image_name_request = string [@@ocaml.doc ""]
 
@@ -16170,7 +16659,10 @@ type nonrec region = {
 
 type nonrec region_list = region list [@@ocaml.doc ""]
 
-type nonrec reboot_migration_support = SUPPORTED [@ocaml.doc ""] | UNSUPPORTED [@ocaml.doc ""]
+type nonrec reboot_migration_support =
+  | SUPPORTED [@ocaml.doc ""]
+  | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reboot_instances_request = {
@@ -16197,6 +16689,7 @@ type nonrec payment_option =
   | NO_UPFRONT [@ocaml.doc ""]
   | PARTIAL_UPFRONT [@ocaml.doc ""]
   | ALL_UPFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec purchase = {
@@ -16330,7 +16823,10 @@ type nonrec purchase_host_reservation_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec capacity_reservation_tenancy = Dedicated [@ocaml.doc ""] | Default [@ocaml.doc ""]
+type nonrec capacity_reservation_tenancy =
+  | Dedicated [@ocaml.doc ""]
+  | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_state =
@@ -16347,11 +16843,19 @@ type nonrec capacity_reservation_state =
   | Cancelled [@ocaml.doc ""]
   | Expired [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec end_date_type = Limited [@ocaml.doc ""] | Unlimited [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec end_date_type =
+  | Limited [@ocaml.doc ""]
+  | Unlimited [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec instance_match_criteria = Targeted [@ocaml.doc ""] | Open [@ocaml.doc ""]
+type nonrec instance_match_criteria =
+  | Targeted [@ocaml.doc ""]
+  | Open [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec outpost_arn = string [@@ocaml.doc ""]
@@ -16362,6 +16866,7 @@ type nonrec allocation_type =
   | Cancelling [@ocaml.doc ""]
   | Future [@ocaml.doc ""]
   | Used [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_allocation_metadata_entry = {
@@ -16391,7 +16896,10 @@ type nonrec capacity_allocation = {
 
 type nonrec capacity_allocations = capacity_allocation list [@@ocaml.doc ""]
 
-type nonrec capacity_reservation_type = CAPACITY_BLOCK [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec capacity_reservation_type =
+  | CAPACITY_BLOCK [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_i_d = string [@@ocaml.doc ""]
@@ -16412,6 +16920,7 @@ type nonrec capacity_reservation_commitment_info = {
 type nonrec capacity_reservation_delivery_preference =
   | INCREMENTAL [@ocaml.doc ""]
   | FIXED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_block_id = string [@@ocaml.doc ""]
@@ -16601,6 +17110,7 @@ type nonrec capacity_block_resource_state =
   | Unavailable [@ocaml.doc ""]
   | Expired [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_block = {
@@ -16658,6 +17168,7 @@ type nonrec capacity_block_extension_status =
   | PAYMENT_SUCCEEDED [@ocaml.doc ""]
   | PAYMENT_FAILED [@ocaml.doc ""]
   | PAYMENT_PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_block_extension = {
@@ -16761,6 +17272,7 @@ type nonrec public_ip_dns_option =
   | Public_ipv6_dns_name [@ocaml.doc ""]
   | Public_ipv4_dns_name [@ocaml.doc ""]
   | Public_dual_stack_dns_name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec public_ip_dns_name_options = {
@@ -16843,11 +17355,13 @@ type nonrec ipam_pool_cidr_state =
   | Failed_provision [@ocaml.doc ""]
   | Provisioned [@ocaml.doc ""]
   | Pending_provision [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_pool_cidr_failure_code =
   | Limit_exceeded [@ocaml.doc ""]
   | Cidr_not_available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_pool_cidr_failure_reason = {
@@ -16947,6 +17461,7 @@ type nonrec asn_state =
   | Failed_provision [@ocaml.doc ""]
   | Failed_deprovision [@ocaml.doc ""]
   | Deprovisioned [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec byoasn = {
@@ -17044,7 +17559,11 @@ type nonrec provision_byoip_cidr_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec protocol = Udp [@ocaml.doc ""] | Tcp [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec protocol =
+  | Udp [@ocaml.doc ""]
+  | Tcp [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec protocol_list = protocol list [@@ocaml.doc ""]
 
@@ -17060,6 +17579,7 @@ type nonrec architecture_type =
   | Arm64 [@ocaml.doc ""]
   | X86_64 [@ocaml.doc ""]
   | I386 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec architecture_type_list = architecture_type list [@@ocaml.doc ""]
@@ -17090,6 +17610,7 @@ type nonrec principal_type =
   | OrganizationUnit [@ocaml.doc ""]
   | Service [@ocaml.doc ""]
   | All [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec id_format = {
@@ -17170,6 +17691,7 @@ type nonrec placement_strategy =
   | Partition [@ocaml.doc ""]
   | Spread [@ocaml.doc ""]
   | Cluster [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_response = {
@@ -17184,6 +17706,7 @@ type nonrec placement_group_strategy =
   | Spread [@ocaml.doc ""]
   | Partition [@ocaml.doc ""]
   | Cluster [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_group_strategy_list = placement_group_strategy list [@@ocaml.doc ""]
@@ -17193,6 +17716,7 @@ type nonrec placement_group_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_group_name_with_resolver = string [@@ocaml.doc ""]
@@ -17227,9 +17751,16 @@ type nonrec placement_group_info = {
 
 type nonrec placement_group_id_string_list = placement_group_id list [@@ocaml.doc ""]
 
-type nonrec phc_support = SUPPORTED [@ocaml.doc ""] | UNSUPPORTED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec phc_support =
+  | SUPPORTED [@ocaml.doc ""]
+  | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec permission_group = All [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec permission_group =
+  | All [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec period = int [@@ocaml.doc ""]
 
@@ -17333,11 +17864,16 @@ type nonrec partition_load_frequency =
   | WEEKLY [@ocaml.doc ""]
   | DAILY [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec owner_string_list = string_ list [@@ocaml.doc ""]
 
-type nonrec output_format = PARQUET [@ocaml.doc ""] | CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec output_format =
+  | PARQUET [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec local_gateway_virtual_interface_id = string [@@ocaml.doc ""]
 
@@ -17368,15 +17904,21 @@ type nonrec organizational_unit_arn_string_list = string_ list [@@ocaml.doc ""]
 
 type nonrec organization_arn_string_list = string_ list [@@ocaml.doc ""]
 
-type nonrec operation_type = Remove [@ocaml.doc ""] | Add [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec operation_type =
+  | Remove [@ocaml.doc ""]
+  | Add [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fleet_on_demand_allocation_strategy =
   | PRIORITIZED [@ocaml.doc ""]
   | LOWEST_PRICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_capacity_reservation_usage_strategy =
   | USE_CAPACITY_RESERVATIONS_FIRST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_options_request = {
@@ -17525,7 +18067,10 @@ type nonrec nitro_tpm_supported_version_type = string [@@ocaml.doc ""]
 type nonrec nitro_tpm_supported_versions_list = nitro_tpm_supported_version_type list
 [@@ocaml.doc ""]
 
-type nonrec nitro_tpm_support = SUPPORTED [@ocaml.doc ""] | UNSUPPORTED [@ocaml.doc ""]
+type nonrec nitro_tpm_support =
+  | SUPPORTED [@ocaml.doc ""]
+  | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nitro_tpm_info = {
@@ -17534,7 +18079,10 @@ type nonrec nitro_tpm_info = {
 }
 [@@ocaml.doc "Describes the supported NitroTPM versions for the instance type."]
 
-type nonrec nitro_enclaves_support = SUPPORTED [@ocaml.doc ""] | UNSUPPORTED [@ocaml.doc ""]
+type nonrec nitro_enclaves_support =
+  | SUPPORTED [@ocaml.doc ""]
+  | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -17617,6 +18165,7 @@ type nonrec network_interface_type =
   | Efa [@ocaml.doc ""]
   | NatGateway [@ocaml.doc ""]
   | Interface [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_association = {
@@ -17660,6 +18209,7 @@ type nonrec network_interface_permission_state_code =
   | Revoking [@ocaml.doc ""]
   | Granted [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_permission_state = {
@@ -17671,6 +18221,7 @@ type nonrec network_interface_permission_state = {
 type nonrec interface_permission_type =
   | EIP_ASSOCIATE [@ocaml.doc ""]
   | INSTANCE_ATTACH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_permission = {
@@ -17901,6 +18452,7 @@ type nonrec network_interface_creation_type =
   | Branch [@ocaml.doc ""]
   | Efa_only [@ocaml.doc ""]
   | Efa [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_attribute =
@@ -17909,6 +18461,7 @@ type nonrec network_interface_attribute =
   | SourceDestCheck [@ocaml.doc ""]
   | GroupSet [@ocaml.doc ""]
   | Description [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_attachment_id = string [@@ocaml.doc ""]
@@ -18056,6 +18609,7 @@ type nonrec ena_support =
   | Required [@ocaml.doc ""]
   | Supported [@ocaml.doc ""]
   | Unsupported [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec efa_supported_flag = bool [@@ocaml.doc ""]
@@ -18076,11 +18630,15 @@ type nonrec bandwidth_weighting_type =
   | EBS_1 [@ocaml.doc ""]
   | VPC_1 [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec bandwidth_weighting_type_list = bandwidth_weighting_type list [@@ocaml.doc ""]
 
-type nonrec flexible_ena_queues_support = SUPPORTED [@ocaml.doc ""] | UNSUPPORTED [@ocaml.doc ""]
+type nonrec flexible_ena_queues_support =
+  | SUPPORTED [@ocaml.doc ""]
+  | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_tcp_established_timeout = int [@@ocaml.doc ""]
@@ -18219,19 +18777,37 @@ type nonrec nat_gateway_state =
   | AVAILABLE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec connectivity_type = PUBLIC [@ocaml.doc ""] | PRIVATE [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec availability_mode = REGIONAL [@ocaml.doc ""] | ZONAL [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec auto_scaling_ips_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec connectivity_type =
+  | PUBLIC [@ocaml.doc ""]
+  | PRIVATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec auto_provision_zones_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec availability_mode =
+  | REGIONAL [@ocaml.doc ""]
+  | ZONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec nat_gateway_appliance_type = NETWORK_FIREWALL_PROXY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auto_scaling_ips_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec auto_provision_zones_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec nat_gateway_appliance_type =
+  | NETWORK_FIREWALL_PROXY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec nat_gateway_appliance_state =
   | DETACH_FAILED [@ocaml.doc ""]
@@ -18240,12 +18816,14 @@ type nonrec nat_gateway_appliance_state =
   | DETACHING [@ocaml.doc ""]
   | ATTACHED [@ocaml.doc ""]
   | ATTACHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nat_gateway_appliance_modify_state =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nat_gateway_attached_appliance = {
@@ -18373,7 +18951,10 @@ type nonrec nat_gateway_list = nat_gateway list [@@ocaml.doc ""]
 
 type nonrec nat_gateway_id_string_list = nat_gateway_id list [@@ocaml.doc ""]
 
-type nonrec move_status = RestoringToClassic [@ocaml.doc ""] | MovingToVpc [@ocaml.doc ""]
+type nonrec move_status =
+  | RestoringToClassic [@ocaml.doc ""]
+  | MovingToVpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec moving_address_status = {
@@ -19498,7 +20079,10 @@ type nonrec modify_transit_gateway_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec encryption_support_option_value = Disable [@ocaml.doc ""] | Enable [@ocaml.doc ""]
+type nonrec encryption_support_option_value =
+  | Disable [@ocaml.doc ""]
+  | Enable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_transit_gateway_options = {
@@ -20093,7 +20677,10 @@ type nonrec modify_network_interface_attribute_request = {
 }
 [@@ocaml.doc "Contains the parameters for ModifyNetworkInterfaceAttribute."]
 
-type nonrec managed_resource_default_visibility = Visible [@ocaml.doc ""] | Hidden [@ocaml.doc ""]
+type nonrec managed_resource_default_visibility =
+  | Visible [@ocaml.doc ""]
+  | Hidden [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_resource_visibility_settings = {
@@ -20245,7 +20832,11 @@ type nonrec modify_launch_template_request = {
 
 type nonrec ipam_scope_id = string [@@ocaml.doc ""]
 
-type nonrec ipam_scope_type = Private [@ocaml.doc ""] | Public [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipam_scope_type =
+  | Private [@ocaml.doc ""]
+  | Public [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipam_scope_state =
   | Restore_in_progress [@ocaml.doc ""]
@@ -20260,9 +20851,13 @@ type nonrec ipam_scope_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ipam_scope_external_authority_type = Infoblox [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipam_scope_external_authority_type =
+  | Infoblox [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipam_scope_external_authority_configuration = {
   external_resource_identifier : string_ option;
@@ -20392,15 +20987,23 @@ type nonrec ipam_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_resource_discovery_id = string [@@ocaml.doc ""]
 
 type nonrec ipam_resource_discovery_association_id = string [@@ocaml.doc ""]
 
-type nonrec ipam_tier = Advanced [@ocaml.doc ""] | Free [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipam_tier =
+  | Advanced [@ocaml.doc ""]
+  | Free [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec ipam_metered_account = Resource_owner [@ocaml.doc ""] | Ipam_owner [@ocaml.doc ""]
+type nonrec ipam_metered_account =
+  | Resource_owner [@ocaml.doc ""]
+  | Ipam_owner [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam = {
@@ -20487,6 +21090,7 @@ type nonrec ipam_resource_discovery_state =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_organizational_unit_exclusion = {
@@ -20659,6 +21263,7 @@ type nonrec ipam_resource_type =
   | Eip [@ocaml.doc ""]
   | Subnet [@ocaml.doc ""]
   | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_resource_tag = {
@@ -20683,18 +21288,21 @@ type nonrec ipam_compliance_status =
   | Unmanaged [@ocaml.doc ""]
   | Noncompliant [@ocaml.doc ""]
   | Compliant [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_management_state =
   | Ignored [@ocaml.doc ""]
   | Unmanaged [@ocaml.doc ""]
   | Managed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_overlap_status =
   | Ignored [@ocaml.doc ""]
   | Nonoverlapping [@ocaml.doc ""]
   | Overlapping [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_resource_cidr = {
@@ -20832,6 +21440,7 @@ type nonrec ipam_prefix_list_resolver_target_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_target = {
@@ -20912,7 +21521,11 @@ type nonrec modify_ipam_prefix_list_resolver_target_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec address_family = Ipv6 [@ocaml.doc ""] | Ipv4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec address_family =
+  | Ipv6 [@ocaml.doc ""]
+  | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_state =
   | Restore_in_progress [@ocaml.doc ""]
@@ -20927,12 +21540,14 @@ type nonrec ipam_prefix_list_resolver_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_version_creation_status =
   | Failure [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver = {
@@ -20986,12 +21601,14 @@ type nonrec ipam_prefix_list_resolver_rule_type =
   | Ipam_pool_cidr [@ocaml.doc ""]
   | Ipam_resource_cidr [@ocaml.doc ""]
   | Static_cidr [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_rule_condition_operation =
   | Subnet_of [@ocaml.doc ""]
   | Not_equals [@ocaml.doc ""]
   | Equals [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_rule_condition_request = {
@@ -21148,17 +21765,27 @@ type nonrec ipam_pool_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_netmask_length = int [@@ocaml.doc ""]
 
-type nonrec ipam_pool_aws_service = Global_services [@ocaml.doc ""] | Ec2 [@ocaml.doc ""]
+type nonrec ipam_pool_aws_service =
+  | Global_services [@ocaml.doc ""]
+  | Ec2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ipam_pool_public_ip_source = Byoip [@ocaml.doc ""] | Amazon [@ocaml.doc ""]
+type nonrec ipam_pool_public_ip_source =
+  | Byoip [@ocaml.doc ""]
+  | Amazon [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ipam_pool_source_resource_type = Vpc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipam_pool_source_resource_type =
+  | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipam_pool_source_resource = {
   resource_owner : string_ option; [@ocaml.doc "The source resource owner."]
@@ -21337,6 +21964,7 @@ type nonrec ipam_pool_allocation_resource_type =
   | Ec2_public_ipv4_pool [@ocaml.doc ""]
   | Vpc [@ocaml.doc ""]
   | Ipam_pool [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_pool_allocation = {
@@ -21386,6 +22014,7 @@ type nonrec ipam_policy_resource_type =
   | Rds [@ocaml.doc ""]
   | Eip [@ocaml.doc ""]
   | Alb [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_policy_allocation_rule = {
@@ -21478,9 +22107,14 @@ type nonrec host_tenancy =
   | Host [@ocaml.doc ""]
   | Dedicated [@ocaml.doc ""]
   | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec affinity = Host [@ocaml.doc ""] | Default [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec affinity =
+  | Host [@ocaml.doc ""]
+  | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec modify_instance_placement_request = {
   host_id : dedicated_host_id option;
@@ -21619,6 +22253,7 @@ type nonrec metadata_default_http_tokens_state =
   | No_preference [@ocaml.doc ""]
   | Required [@ocaml.doc ""]
   | Optional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boxed_integer = int [@@ocaml.doc ""]
@@ -21627,18 +22262,21 @@ type nonrec default_instance_metadata_endpoint_state =
   | No_preference [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_instance_metadata_tags_state =
   | No_preference [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_http_tokens_enforced_state =
   | No_preference [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_instance_metadata_defaults_request = {
@@ -21770,6 +22408,7 @@ type nonrec instance_event_window_state =
   | Active [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_event_window = {
@@ -21839,6 +22478,7 @@ type nonrec event_code =
   | System_maintenance [@ocaml.doc ""]
   | System_reboot [@ocaml.doc ""]
   | Instance_reboot [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_status_event = {
@@ -22277,11 +22917,23 @@ type nonrec modify_hosts_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec host_recovery = Off [@ocaml.doc ""] | On [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec host_recovery =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec host_maintenance = Off [@ocaml.doc ""] | On [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec host_maintenance =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec auto_placement = Off [@ocaml.doc ""] | On [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auto_placement =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec modify_hosts_request = {
   auto_placement : auto_placement option;
@@ -22344,6 +22996,7 @@ type nonrec fpga_image_attribute_name =
   | LoadPermission [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
   | Description [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec load_permission_request = {
@@ -22399,6 +23052,7 @@ type nonrec modify_fleet_result = {
 type nonrec fleet_excess_capacity_termination_policy =
   | TERMINATION [@ocaml.doc ""]
   | NO_TERMINATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_launch_template_specification_request = {
@@ -23023,6 +23677,7 @@ type nonrec modify_capacity_reservation_fleet_request = {
 type nonrec modify_availability_zone_opt_in_status =
   | Not_opted_in [@ocaml.doc ""]
   | Opted_in [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_availability_zone_group_result = {
@@ -23069,12 +23724,14 @@ type nonrec account_vpc_encryption_control_state =
   | Transitions_partially_successful [@ocaml.doc ""]
   | Transitions_in_progress [@ocaml.doc ""]
   | Default_state [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_vpc_encryption_control_mode =
   | Attempt_enforce [@ocaml.doc ""]
   | Attempt_monitor [@ocaml.doc ""]
   | Unmanaged [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_vpc_encryption_control_exclusions = {
@@ -23223,6 +23880,7 @@ type nonrec metric =
   | RESERVATION_MAX_SIZE_VCPU [@ocaml.doc ""]
   | RESERVATION_TOTAL_CAPACITY_HRS_INST [@ocaml.doc ""]
   | RESERVATION_TOTAL_CAPACITY_HRS_VCPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_value = {
@@ -23256,7 +23914,10 @@ type nonrec metric_point = {
 
 type nonrec metric_points = metric_point list [@@ocaml.doc ""]
 
-type nonrec capacity_tenancy = DEDICATED [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec capacity_tenancy =
+  | DEDICATED [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_manager_tag_dimension = {
@@ -23431,6 +24092,7 @@ type nonrec maintenance_details = {
 type nonrec mac_system_integrity_protection_setting_status =
   | Disabled [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mac_system_integrity_protection_configuration_request = {
@@ -23478,6 +24140,7 @@ type nonrec mac_os_version_string_list = string_ list [@@ocaml.doc ""]
 type nonrec mac_modification_task_type =
   | VolumeOwnershipDelegation [@ocaml.doc ""]
   | SIPModification [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mac_modification_task_state =
@@ -23485,6 +24148,7 @@ type nonrec mac_modification_task_state =
   | Inprogress [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Successful [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mac_modification_task_id = string [@@ocaml.doc ""]
@@ -23526,6 +24190,7 @@ type nonrec log_destination_type =
   | Kinesis_data_firehose [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
   | Cloud_watch_logs [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lock_state =
@@ -23533,6 +24198,7 @@ type nonrec lock_state =
   | Compliance_cooloff [@ocaml.doc ""]
   | Governance [@ocaml.doc ""]
   | Compliance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cool_off_period_response_hours = int [@@ocaml.doc ""]
@@ -23621,7 +24287,11 @@ type nonrec lock_snapshot_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec lock_mode = Governance [@ocaml.doc ""] | Compliance [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lock_mode =
+  | Governance [@ocaml.doc ""]
+  | Compliance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cool_off_period_request_hours = int [@@ocaml.doc ""]
 
@@ -23684,6 +24354,7 @@ type nonrec location_type =
   | Availability_zone_id [@ocaml.doc ""]
   | Availability_zone [@ocaml.doc ""]
   | Region [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec location = string [@@ocaml.doc ""]
@@ -23693,6 +24364,7 @@ type nonrec local_gateway_virtual_interface_configuration_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec local_gateway_virtual_interface = {
@@ -23731,6 +24403,7 @@ type nonrec local_gateway_virtual_interface_group_configuration_state =
   | Available [@ocaml.doc ""]
   | Incomplete [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec local_gateway_virtual_interface_group = {
@@ -23840,6 +24513,7 @@ type nonrec local_gateway_route_table_virtual_interface_group_association_id_set
 type nonrec local_gateway_route_table_mode =
   | Coip [@ocaml.doc ""]
   | Direct_vpc_routing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec local_gateway_route_table = {
@@ -24156,7 +24830,11 @@ type nonrec launch_template_and_overrides_response = {
 }
 [@@ocaml.doc "Describes a launch template and overrides."]
 
-type nonrec key_type = Ed25519 [@ocaml.doc ""] | Rsa [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_type =
+  | Ed25519 [@ocaml.doc ""]
+  | Rsa [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec key_pair_info = {
   key_fingerprint : string_ option;
@@ -24211,7 +24889,11 @@ type nonrec key_pair = {
 
 type nonrec key_name_string_list = key_pair_name list [@@ocaml.doc ""]
 
-type nonrec key_format = Ppk [@ocaml.doc ""] | Pem [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_format =
+  | Ppk [@ocaml.doc ""]
+  | Pem [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ipv6_pool = {
   tags : tag_list option; [@ocaml.doc "Any tags for the address pool."]
@@ -24257,11 +24939,13 @@ type nonrec ipam_resource_discovery_association_state =
   | ASSOCIATE_FAILED [@ocaml.doc ""]
   | ASSOCIATE_COMPLETE [@ocaml.doc ""]
   | ASSOCIATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_associated_resource_discovery_status =
   | NOT_FOUND [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_resource_discovery_association = {
@@ -24324,6 +25008,7 @@ type nonrec ipam_resource_cidr_ip_source =
   | None_ [@ocaml.doc ""]
   | Byoip [@ocaml.doc ""]
   | Amazon [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_public_address_type =
@@ -24334,6 +25019,7 @@ type nonrec ipam_public_address_type =
   | AMAZON_OWNED_EIP [@ocaml.doc ""]
   | SERVICE_MANAGED_BYOIP [@ocaml.doc ""]
   | SERVICE_MANAGED_IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_public_address_tag = {
@@ -24369,11 +25055,13 @@ type nonrec ipam_public_address_aws_service =
   | REDSHIFT [@ocaml.doc ""]
   | DMS [@ocaml.doc ""]
   | NAT_GATEWAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_public_address_association_status =
   | DISASSOCIATED [@ocaml.doc ""]
   | ASSOCIATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_prefix_list_resolver_version = {
@@ -24554,6 +25242,7 @@ type nonrec ipam_policy_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_policy = {
@@ -24594,6 +25283,7 @@ type nonrec ipam_policy_organization_target_set = ipam_policy_organization_targe
 type nonrec ipam_policy_managed_by =
   | Delegated_administrator_for_ipam [@ocaml.doc ""]
   | Account [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_policy_document_set = ipam_policy_document list [@@ocaml.doc ""]
@@ -24601,6 +25291,7 @@ type nonrec ipam_policy_document_set = ipam_policy_document list [@@ocaml.doc ""
 type nonrec ipam_network_interface_attachment_status =
   | In_use [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_max_results = int [@@ocaml.doc ""]
@@ -24612,6 +25303,7 @@ type nonrec ipam_external_resource_verification_token_state =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_external_resource_verification_token = {
@@ -24642,6 +25334,7 @@ type nonrec ipam_discovery_failure_code =
   | Unauthorized_failure [@ocaml.doc ""]
   | Throttling_failure [@ocaml.doc ""]
   | Assume_role_failure [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_discovery_failure_reason = {
@@ -24786,6 +25479,7 @@ type nonrec ipam_address_history_resource_type =
   | Subnet [@ocaml.doc ""]
   | Vpc [@ocaml.doc ""]
   | Eip [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipam_address_history_record = {
@@ -24917,7 +25611,10 @@ type nonrec free_tier_eligible_flag = bool [@@ocaml.doc ""]
 
 type nonrec bare_metal_flag = bool [@@ocaml.doc ""]
 
-type nonrec instance_type_hypervisor = XEN [@ocaml.doc ""] | NITRO [@ocaml.doc ""]
+type nonrec instance_type_hypervisor =
+  | XEN [@ocaml.doc ""]
+  | NITRO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_storage_flag = bool [@@ocaml.doc ""]
@@ -24926,7 +25623,11 @@ type nonrec disk_size = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
 type nonrec disk_count = int [@@ocaml.doc ""]
 
-type nonrec disk_type = Ssd [@ocaml.doc ""] | Hdd [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec disk_type =
+  | Ssd [@ocaml.doc ""]
+  | Hdd [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec disk_info = {
   type_ : disk_type option; [@ocaml.doc "The type of disk."]
@@ -24941,11 +25642,13 @@ type nonrec ephemeral_nvme_support =
   | REQUIRED [@ocaml.doc ""]
   | SUPPORTED [@ocaml.doc ""]
   | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_storage_encryption_support =
   | Required [@ocaml.doc ""]
   | Unsupported [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_storage_info = {
@@ -24963,9 +25666,13 @@ type nonrec ebs_optimized_support =
   | Default [@ocaml.doc ""]
   | Supported [@ocaml.doc ""]
   | Unsupported [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ebs_encryption_support = Supported [@ocaml.doc ""] | Unsupported [@ocaml.doc ""]
+type nonrec ebs_encryption_support =
+  | Supported [@ocaml.doc ""]
+  | Unsupported [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec baseline_bandwidth_in_mbps = int [@@ocaml.doc ""]
@@ -24998,9 +25705,13 @@ type nonrec ebs_nvme_support =
   | REQUIRED [@ocaml.doc ""]
   | SUPPORTED [@ocaml.doc ""]
   | UNSUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec attachment_limit_type = DEDICATED [@ocaml.doc ""] | SHARED [@ocaml.doc ""]
+type nonrec attachment_limit_type =
+  | DEDICATED [@ocaml.doc ""]
+  | SHARED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_card_index = int [@@ocaml.doc ""]
@@ -25181,7 +25892,11 @@ type nonrec dedicated_host_flag = bool [@@ocaml.doc ""]
 
 type nonrec auto_recovery_flag = bool [@@ocaml.doc ""]
 
-type nonrec boot_mode_type = Uefi [@ocaml.doc ""] | Legacy_bios [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec boot_mode_type =
+  | Uefi [@ocaml.doc ""]
+  | Legacy_bios [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec boot_mode_type_list = boot_mode_type list [@@ocaml.doc ""]
 
@@ -25405,7 +26120,10 @@ type nonrec instance_requirements_with_metadata_request = {
   \ If you specify {!type-instance_requirements_with_metadata_request}, you can't specify \
    {!type-instance_types}."]
 
-type nonrec http_tokens_enforced_state = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec http_tokens_enforced_state =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_defaults_response = {
@@ -25451,6 +26169,7 @@ type nonrec instance_lifecycle =
   | INTERRUPTIBLE_CAPACITY_RESERVATION [@ocaml.doc ""]
   | ON_DEMAND [@ocaml.doc ""]
   | SPOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_state =
@@ -25462,6 +26181,7 @@ type nonrec image_state =
   | Invalid [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_watermark = {
@@ -25550,12 +26270,14 @@ type nonrec instance_id_for_resolver = string [@@ocaml.doc ""]
 type nonrec instance_health_status =
   | UNHEALTHY_STATUS [@ocaml.doc ""]
   | HEALTHY_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_environment =
   | Microsoft [@ocaml.doc ""]
   | Vmware [@ocaml.doc ""]
   | Citrix [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_export_details = {
@@ -25629,6 +26351,7 @@ type nonrec ec2_instance_connect_endpoint_state =
   | Create_failed [@ocaml.doc ""]
   | Create_complete [@ocaml.doc ""]
   | Create_in_progress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_connect_endpoint_dns_names = {
@@ -25763,11 +26486,16 @@ type nonrec ingestion_status =
   | INGESTION_FAILED [@ocaml.doc ""]
   | INGESTION_COMPLETE [@ocaml.doc ""]
   | INITIAL_INGESTION_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec include_unsupported_in_region = bool [@@ocaml.doc ""]
 
-type nonrec disk_image_format = VHD [@ocaml.doc ""] | RAW [@ocaml.doc ""] | VMDK [@ocaml.doc ""]
+type nonrec disk_image_format =
+  | VHD [@ocaml.doc ""]
+  | RAW [@ocaml.doc ""]
+  | VMDK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_manifest_url = string [@@ocaml.doc ""]
@@ -25839,6 +26567,7 @@ type nonrec conversion_task_state =
   | Cancelled [@ocaml.doc ""]
   | Cancelling [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conversion_task = {
@@ -26419,6 +27148,7 @@ type nonrec image_type_values =
   | Ramdisk [@ocaml.doc ""]
   | Kernel [@ocaml.doc ""]
   | Machine [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_reference = {
@@ -26638,10 +27368,15 @@ type nonrec image_criterion = {
 
 type nonrec image_criterion_list = image_criterion list [@@ocaml.doc ""]
 
-type nonrec image_block_public_access_enabled_state = Block_new_sharing [@ocaml.doc ""]
+type nonrec image_block_public_access_enabled_state =
+  | Block_new_sharing [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_block_public_access_disabled_state = Unblocked [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec image_block_public_access_disabled_state =
+  | Unblocked [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec image_attribute_name =
   | DeregistrationProtection [@ocaml.doc ""]
@@ -26657,6 +27392,7 @@ type nonrec image_attribute_name =
   | Ramdisk [@ocaml.doc ""]
   | Kernel [@ocaml.doc ""]
   | Description [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_attribute = {
@@ -26822,14 +27558,22 @@ type nonrec allocation_state =
   | Permanent_failure [@ocaml.doc ""]
   | Under_assessment [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec allows_multiple_instance_types = Off [@ocaml.doc ""] | On [@ocaml.doc ""]
+type nonrec allows_multiple_instance_types =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec asset_id = string [@@ocaml.doc ""]
 
-type nonrec amd_sev_snp = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec amd_sev_snp =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec host_cpu_options = {
   amd_sev_snp : amd_sev_snp option;
@@ -26982,6 +27726,7 @@ type nonrec event_type =
   | ERROR [@ocaml.doc ""]
   | BATCH_CHANGE [@ocaml.doc ""]
   | INSTANCE_CHANGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec history_record = {
@@ -27006,6 +27751,7 @@ type nonrec fleet_event_type =
   | SERVICE_ERROR [@ocaml.doc ""]
   | FLEET_CHANGE [@ocaml.doc ""]
   | INSTANCE_CHANGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec history_record_entry = {
@@ -27041,6 +27787,7 @@ type nonrec group_by =
   | ACCOUNT_ID [@ocaml.doc ""]
   | AVAILABILITY_ZONE_ID [@ocaml.doc ""]
   | RESOURCE_REGION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_by_set = group_by list [@@ocaml.doc ""]
@@ -28391,10 +29138,17 @@ type nonrec get_instance_types_from_instance_requirements_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ek_pub_key_type = ECC_SEC_P384 [@ocaml.doc ""] | RSA_2048 [@ocaml.doc ""]
+type nonrec ek_pub_key_type =
+  | ECC_SEC_P384 [@ocaml.doc ""]
+  | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ek_pub_key_format = Tpmt [@ocaml.doc ""] | Der [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ek_pub_key_format =
+  | Tpmt [@ocaml.doc ""]
+  | Der [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ek_pub_key_value = string [@@ocaml.doc ""]
 
@@ -28924,9 +29678,14 @@ type nonrec filter_by_dimension =
   | ACCOUNT_ID [@ocaml.doc ""]
   | AVAILABILITY_ZONE_ID [@ocaml.doc ""]
   | RESOURCE_REGION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec comparison = IN [@ocaml.doc ""] | EQUALS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec comparison =
+  | IN [@ocaml.doc ""]
+  | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec condition_value = string [@@ocaml.doc ""]
 
@@ -29304,6 +30063,7 @@ type nonrec fpga_image_state_code =
   | Available [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fpga_image_state = {
@@ -29358,9 +30118,13 @@ type nonrec flow_logs_resource_type =
   | NetworkInterface [@ocaml.doc ""]
   | Subnet [@ocaml.doc ""]
   | VPC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec destination_file_format = Parquet [@ocaml.doc ""] | Plain_text [@ocaml.doc ""]
+type nonrec destination_file_format =
+  | Parquet [@ocaml.doc ""]
+  | Plain_text [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec destination_options_response = {
@@ -29434,6 +30198,7 @@ type nonrec fleet_state_code =
   | DELETED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_activity_status =
@@ -29441,6 +30206,7 @@ type nonrec fleet_activity_status =
   | PENDING_TERMINATION [@ocaml.doc ""]
   | PENDING_FULFILLMENT [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_launch_template_overrides_list = fleet_launch_template_overrides list
@@ -29594,11 +30360,17 @@ type nonrec fleet_data = {
 
 type nonrec fleet_set = fleet_data list [@@ocaml.doc ""]
 
-type nonrec fleet_instance_match_criteria = Open [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_instance_match_criteria =
+  | Open [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fleet_id_set = fleet_id list [@@ocaml.doc ""]
 
-type nonrec fleet_capacity_reservation_tenancy = Default [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_capacity_reservation_tenancy =
+  | Default [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fleet_capacity_reservation = {
   priority : integer_with_constraints option;
@@ -29671,6 +30443,7 @@ type nonrec fast_snapshot_restore_state_code =
   | Enabled [@ocaml.doc ""]
   | Optimizing [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fast_launch_state_code =
@@ -29680,6 +30453,7 @@ type nonrec fast_launch_state_code =
   | Enabled [@ocaml.doc ""]
   | Enabling_failed [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fast_launch_snapshot_configuration_response = {
@@ -29702,7 +30476,10 @@ type nonrec fast_launch_snapshot_configuration_request = {
   "Configuration settings for creating and managing pre-provisioned snapshots for a Windows fast \
    launch enabled AMI."]
 
-type nonrec fast_launch_resource_type = SNAPSHOT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fast_launch_resource_type =
+  | SNAPSHOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fast_launch_launch_template_specification_response = {
   version : string_ option;
@@ -29738,6 +30515,7 @@ type nonrec delete_queued_reserved_instances_error_code =
   | UNEXPECTED_ERROR [@ocaml.doc ""]
   | RESERVED_INSTANCES_NOT_IN_QUEUED_STATE [@ocaml.doc ""]
   | RESERVED_INSTANCES_ID_INVALID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delete_queued_reserved_instances_error = {
@@ -29843,7 +30621,10 @@ type nonrec export_transit_gateway_routes_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec container_format = Ova [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec container_format =
+  | Ova [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec export_to_s3_task_specification = {
   s3_prefix : string_ option;
@@ -29889,6 +30670,7 @@ type nonrec export_task_state =
   | Cancelled [@ocaml.doc ""]
   | Cancelling [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_task_s3_location_request = {
@@ -30010,6 +30792,7 @@ type nonrec export_client_vpn_client_configuration_request = {
 type nonrec client_certificate_revocation_list_status_code =
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_certificate_revocation_list_status = {
@@ -30047,6 +30830,7 @@ type nonrec client_vpn_endpoint_status_code =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending_associate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_endpoint_status = {
@@ -30067,7 +30851,10 @@ type nonrec client_vpn_endpoint_status = {
 }
 [@@ocaml.doc "Describes the state of a Client VPN endpoint."]
 
-type nonrec associated_network_type = Vpc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec associated_network_type =
+  | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec associated_target_network = {
   network_type : associated_network_type option; [@ocaml.doc "The target network type."]
@@ -30083,6 +30870,7 @@ type nonrec client_vpn_authentication_type =
   | Federated_authentication [@ocaml.doc ""]
   | Directory_service_authentication [@ocaml.doc ""]
   | Certificate_authentication [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec directory_service_authentication = {
@@ -30130,6 +30918,7 @@ type nonrec connection_log_response_options = {
 type nonrec client_vpn_endpoint_attribute_status_code =
   | Applied [@ocaml.doc ""]
   | Applying [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_endpoint_attribute_status = {
@@ -30175,6 +30964,7 @@ type nonrec endpoint_ip_address_type =
   | Dual_stack [@ocaml.doc ""]
   | Ipv6 [@ocaml.doc ""]
   | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_endpoint = {
@@ -30802,6 +31592,7 @@ type nonrec enable_aws_network_performance_metric_subscription_request = {
 type nonrec allowed_images_settings_enabled_state =
   | Audit_mode [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec enable_allowed_images_settings_result = {
@@ -30829,6 +31620,7 @@ type nonrec address_transfer_status =
   | Accepted [@ocaml.doc ""]
   | Disabled [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec address_transfer = {
@@ -30871,7 +31663,11 @@ type nonrec enable_address_transfer_request = {
 
 type nonrec elastic_ip_association_id = string [@@ocaml.doc ""]
 
-type nonrec elastic_gpu_status = Impaired [@ocaml.doc ""] | Ok_ [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec elastic_gpu_status =
+  | Impaired [@ocaml.doc ""]
+  | Ok_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec elastic_gpu_health = {
   status : elastic_gpu_status option; [@ocaml.doc "The health status."]
@@ -30880,7 +31676,10 @@ type nonrec elastic_gpu_health = {
   "Amazon Elastic Graphics reached end of life on January 8, 2024.\n\n\
   \  Describes the status of an Elastic Graphics accelerator."]
 
-type nonrec elastic_gpu_state = Attached [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec elastic_gpu_state =
+  | Attached [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec elastic_gpus = {
   tags : tag_list option; [@ocaml.doc "The tags assigned to the Elastic Graphics accelerator."]
@@ -30921,7 +31720,11 @@ type nonrec egress_only_internet_gateway_list = egress_only_internet_gateway lis
 type nonrec egress_only_internet_gateway_id_list = egress_only_internet_gateway_id list
 [@@ocaml.doc ""]
 
-type nonrec domain_type = Standard [@ocaml.doc ""] | Vpc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec domain_type =
+  | Standard [@ocaml.doc ""]
+  | Vpc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec disassociate_vpc_cidr_block_result = {
   vpc_id : string_ option; [@ocaml.doc "The ID of the VPC."]
@@ -31679,7 +32482,10 @@ type nonrec disable_aws_network_performance_metric_subscription_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec allowed_images_settings_disabled_state = Disabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec allowed_images_settings_disabled_state =
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec disable_allowed_images_settings_result = {
   allowed_images_settings_state : allowed_images_settings_disabled_state option;
@@ -32319,9 +33125,15 @@ type nonrec describe_vpc_endpoint_connections_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec connection_notification_type = Topic [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec connection_notification_type =
+  | Topic [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec connection_notification_state = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec connection_notification_state =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_notification = {
@@ -38749,6 +39561,7 @@ type nonrec client_vpn_route_status_code =
   | Failed [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_vpn_route_status = {
@@ -39040,6 +39853,7 @@ type nonrec carrier_gateway_state =
   | Deleting [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec carrier_gateway = {
@@ -39269,6 +40083,7 @@ type nonrec capacity_reservation_fleet_state =
   | ACTIVE [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_fleet = {
@@ -39388,6 +40203,7 @@ type nonrec capacity_reservation_cancellation_quote_state =
   | Expired [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_configuration = {
@@ -39397,7 +40213,10 @@ type nonrec capacity_reservation_configuration = {
 }
 [@@ocaml.doc "Describes the configuration of a Capacity Reservation."]
 
-type nonrec apply_cancellation_charges = COMMITMENT_WIND_DOWN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec apply_cancellation_charges =
+  | COMMITMENT_WIND_DOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cancellation_terms = {
   charge_end_date : millisecond_date_time option;
@@ -39493,6 +40312,7 @@ type nonrec capacity_reservation_billing_request_status =
   | Rejected [@ocaml.doc ""]
   | Accepted [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_info = {
@@ -39545,6 +40365,7 @@ type nonrec describe_capacity_reservation_billing_requests_request_max_results =
 type nonrec caller_role =
   | Unused_reservation_billing_owner [@ocaml.doc ""]
   | Odcr_owner [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_capacity_reservation_billing_requests_request = {
@@ -39591,6 +40412,7 @@ type nonrec capacity_manager_data_export_status =
   | DELIVERED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_manager_data_export_response = {
@@ -39712,6 +40534,7 @@ type nonrec capacity_block_interconnect_status =
   | Insufficient_data [@ocaml.doc ""]
   | Impaired [@ocaml.doc ""]
   | Ok_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_status = {
@@ -40034,6 +40857,7 @@ type nonrec bundle_task_state =
   | Bundling [@ocaml.doc ""]
   | Waiting_for_shutdown [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec bundle_task_error = {
@@ -40121,6 +40945,7 @@ type nonrec availability_zone_opt_in_status =
   | Not_opted_in [@ocaml.doc ""]
   | Opted_in [@ocaml.doc ""]
   | Opt_in_not_required [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_message = {
@@ -40153,6 +40978,7 @@ type nonrec availability_zone_state =
   | Impaired [@ocaml.doc ""]
   | Information [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone = {
@@ -40447,6 +41273,7 @@ type nonrec describe_account_attributes_result = {
 type nonrec account_attribute_name =
   | Default_vpc [@ocaml.doc ""]
   | Supported_platforms [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_attribute_name_string_list = account_attribute_name list [@@ocaml.doc ""]
@@ -42119,6 +42946,7 @@ type nonrec delete_fleet_error_code =
   | FLEET_NOT_IN_DELETABLE_STATE [@ocaml.doc ""]
   | FLEET_ID_MALFORMED [@ocaml.doc ""]
   | FLEET_ID_DOES_NOT_EXIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delete_fleet_error = {
@@ -43805,7 +44633,10 @@ type nonrec create_snapshots_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec copy_tags_from_source = Volume [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec copy_tags_from_source =
+  | Volume [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec create_snapshots_request = {
   location : snapshot_location_enum option;
@@ -47107,6 +47938,7 @@ type nonrec cancel_spot_instance_request_state =
   | Closed [@ocaml.doc ""]
   | Open [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cancelled_spot_instance_request = {
@@ -47153,6 +47985,7 @@ type nonrec cancel_batch_error_code =
   | FLEET_REQUEST_NOT_IN_CANCELLABLE_STATE [@ocaml.doc ""]
   | FLEET_REQUEST_ID_MALFORMED [@ocaml.doc ""]
   | FLEET_REQUEST_ID_DOES_NOT_EXIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cancel_spot_fleet_requests_error = {

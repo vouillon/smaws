@@ -13,7 +13,11 @@ type nonrec retraining_frequency = string [@@ocaml.doc ""]
 
 type nonrec lookback_window = string [@@ocaml.doc ""]
 
-type nonrec model_promote_mode = MANUAL [@ocaml.doc ""] | MANAGED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_promote_mode =
+  | MANUAL [@ocaml.doc ""]
+  | MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_retraining_scheduler_request = {
   promote_mode : model_promote_mode option;
@@ -157,6 +161,7 @@ type nonrec data_upload_frequency =
   | PT15M [@ocaml.doc ""]
   | PT10M [@ocaml.doc ""]
   | PT5M [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_s3_input_configuration = {
@@ -337,6 +342,7 @@ type nonrec target_sampling_rate =
   | PT10S [@ocaml.doc ""]
   | PT5S [@ocaml.doc ""]
   | PT1S [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -375,6 +381,7 @@ type nonrec retraining_scheduler_status =
   | STOPPING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_retraining_scheduler_response = {
@@ -402,6 +409,7 @@ type nonrec inference_scheduler_status =
   | STOPPING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_inference_scheduler_response = {
@@ -430,6 +438,7 @@ type nonrec stop_inference_scheduler_request = {
 type nonrec statistical_issue_status =
   | NO_ISSUE_DETECTED [@ocaml.doc ""]
   | POTENTIAL_ISSUE_DETECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_retraining_scheduler_response = {
@@ -477,6 +486,7 @@ type nonrec ingestion_job_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_data_ingestion_job_response = {
@@ -591,6 +601,7 @@ type nonrec monotonicity =
   | STATIC [@ocaml.doc ""]
   | INCREASING [@ocaml.doc ""]
   | DECREASING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monotonic_values = {
@@ -732,18 +743,21 @@ type nonrec model_version_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_version_source_type =
   | IMPORT [@ocaml.doc ""]
   | RETRAINING [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_quality =
   | POOR_QUALITY_DETECTED [@ocaml.doc ""]
   | CANNOT_DETERMINE_QUALITY [@ocaml.doc ""]
   | QUALITY_THRESHOLD_MET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_version_summary = {
@@ -785,6 +799,7 @@ type nonrec model_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_summary = {
@@ -1017,6 +1032,7 @@ type nonrec label_rating =
   | NEUTRAL [@ocaml.doc ""]
   | NO_ANOMALY [@ocaml.doc ""]
   | ANOMALY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec equipment = string [@@ocaml.doc ""]
@@ -1104,7 +1120,10 @@ type nonrec list_label_groups_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec latest_inference_result = NORMAL [@ocaml.doc ""] | ANOMALOUS [@ocaml.doc ""]
+type nonrec latest_inference_result =
+  | NORMAL [@ocaml.doc ""]
+  | ANOMALOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_scheduler_summary = {
@@ -1180,6 +1199,7 @@ type nonrec inference_execution_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_execution_summary = {
@@ -1331,6 +1351,7 @@ type nonrec dataset_status =
   | ACTIVE [@ocaml.doc ""]
   | INGESTION_IN_PROGRESS [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_summary = {
@@ -1453,6 +1474,7 @@ type nonrec inference_data_import_strategy =
   | OVERWRITE [@ocaml.doc ""]
   | ADD_WHEN_EMPTY [@ocaml.doc ""]
   | NO_IMPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_model_version_response = {
@@ -1627,6 +1649,7 @@ type nonrec auto_promotion_result =
   | RETRAINING_INTERNAL_ERROR [@ocaml.doc ""]
   | MODEL_NOT_PROMOTED [@ocaml.doc ""]
   | MODEL_PROMOTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_promotion_result_reason = string [@@ocaml.doc ""]

@@ -147,7 +147,8 @@ let status_code_to_query path (x : status_code) =
     | FORBIDDEN -> "Forbidden"
     | PARTIAL_DATA -> "PartialData"
     | INTERNAL_ERROR -> "InternalError"
-    | COMPLETE -> "Complete")
+    | COMPLETE -> "Complete"
+    | Unknown_value v -> v)
 
 let statistic_to_query path (x : statistic) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -156,7 +157,8 @@ let statistic_to_query path (x : statistic) =
     | Minimum -> "Minimum"
     | Sum -> "Sum"
     | Average -> "Average"
-    | SampleCount -> "SampleCount")
+    | SampleCount -> "SampleCount"
+    | Unknown_value v -> v)
 
 let statistics_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" statistic_to_query path xs
@@ -172,7 +174,11 @@ let statistic_set_to_query path (x : statistic_set) =
 
 let state_value_to_query path (x : state_value) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with INSUFFICIENT_DATA -> "INSUFFICIENT_DATA" | ALARM -> "ALARM" | OK -> "OK")
+    (match x with
+    | INSUFFICIENT_DATA -> "INSUFFICIENT_DATA"
+    | ALARM -> "ALARM"
+    | OK -> "OK"
+    | Unknown_value v -> v)
 
 let state_reason_data_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let state_reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -214,7 +220,8 @@ let standard_unit_to_query path (x : standard_unit) =
     | Bytes -> "Bytes"
     | Milliseconds -> "Milliseconds"
     | Microseconds -> "Microseconds"
-    | Seconds -> "Seconds")
+    | Seconds -> "Seconds"
+    | Unknown_value v -> v)
 
 let sliding_window_to_query path _x = []
 let size_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.long_field path v
@@ -349,7 +356,8 @@ let scan_by_to_query path (x : scan_by) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | TIMESTAMP_ASCENDING -> "TimestampAscending"
-    | TIMESTAMP_DESCENDING -> "TimestampDescending")
+    | TIMESTAMP_DESCENDING -> "TimestampDescending"
+    | Unknown_value v -> v)
 
 let rule_to_query path (x : rule) =
   List.concat [ schedule_to_query (List.append path [ "Schedule" ]) x.schedule ]
@@ -371,7 +379,8 @@ let resource_conflict_to_query path (x : resource_conflict) =
 let recovery_period_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
 let recently_active_to_query path (x : recently_active) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with PT3H -> "PT3H")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with PT3H -> "PT3H" | Unknown_value v -> v)
 
 let range_to_query path (x : range) =
   List.concat
@@ -417,7 +426,8 @@ let metric_stream_output_format_to_query path (x : metric_stream_output_format) 
     (match x with
     | OPEN_TELEMETRY_1_0 -> "opentelemetry1.0"
     | OPEN_TELEMETRY_0_7 -> "opentelemetry0.7"
-    | JSON -> "json")
+    | JSON -> "json"
+    | Unknown_value v -> v)
 
 let metric_stream_statistics_metric_to_query path (x : metric_stream_statistics_metric) =
   List.concat
@@ -607,7 +617,8 @@ let comparison_operator_to_query path (x : comparison_operator) =
     | LessThanOrEqualToThreshold -> "LessThanOrEqualToThreshold"
     | LessThanThreshold -> "LessThanThreshold"
     | GreaterThanThreshold -> "GreaterThanThreshold"
-    | GreaterThanOrEqualToThreshold -> "GreaterThanOrEqualToThreshold")
+    | GreaterThanOrEqualToThreshold -> "GreaterThanOrEqualToThreshold"
+    | Unknown_value v -> v)
 
 let evaluate_low_sample_count_percentile_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -673,6 +684,8 @@ let evaluation_window_to_query path (x : evaluation_window) =
   match x with
   | SlidingWindow v -> sliding_window_to_query (List.append path [ "SlidingWindow" ]) v
   | WallClockWindow v -> wall_clock_window_to_query (List.append path [ "WallClockWindow" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "evaluation_window: Unknown_value has no value to serialise"
 
 let pending_period_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -691,6 +704,8 @@ let alarm_prom_ql_criteria_to_query path (x : alarm_prom_ql_criteria) =
 let evaluation_criteria_to_query path (x : evaluation_criteria) =
   match x with
   | PromQLCriteria v -> alarm_prom_ql_criteria_to_query (List.append path [ "PromQLCriteria" ]) v
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "evaluation_criteria: Unknown_value has no value to serialise"
 
 let evaluation_interval_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -1113,7 +1128,7 @@ let output_format_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.strin
 
 let o_tel_enrichment_status_to_query path (x : o_tel_enrichment_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with STOPPED -> "Stopped" | RUNNING -> "Running")
+    (match x with STOPPED -> "Stopped" | RUNNING -> "Running" | Unknown_value v -> v)
 
 let next_token_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let mute_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1203,7 +1218,8 @@ let evaluation_state_to_query path (x : evaluation_state) =
     (match x with
     | EVALUATION_ERROR -> "EVALUATION_ERROR"
     | EVALUATION_FAILURE -> "EVALUATION_FAILURE"
-    | PARTIAL_DATA -> "PARTIAL_DATA")
+    | PARTIAL_DATA -> "PARTIAL_DATA"
+    | Unknown_value v -> v)
 
 let metric_alarm_to_query path (x : metric_alarm) =
   List.concat
@@ -1595,7 +1611,11 @@ let arn_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field pa
 
 let alarm_mute_rule_status_to_query path (x : alarm_mute_rule_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with EXPIRED -> "EXPIRED" | ACTIVE -> "ACTIVE" | SCHEDULED -> "SCHEDULED")
+    (match x with
+    | EXPIRED -> "EXPIRED"
+    | ACTIVE -> "ACTIVE"
+    | SCHEDULED -> "SCHEDULED"
+    | Unknown_value v -> v)
 
 let alarm_mute_rule_summary_to_query path (x : alarm_mute_rule_summary) =
   List.concat
@@ -1809,7 +1829,8 @@ let history_item_type_to_query path (x : history_item_type) =
     | AlarmContributorStateUpdate -> "AlarmContributorStateUpdate"
     | Action -> "Action"
     | StateUpdate -> "StateUpdate"
-    | ConfigurationUpdate -> "ConfigurationUpdate")
+    | ConfigurationUpdate -> "ConfigurationUpdate"
+    | Unknown_value v -> v)
 
 let history_data_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -2183,7 +2204,8 @@ let anomaly_detector_state_value_to_query path (x : anomaly_detector_state_value
     (match x with
     | TRAINED -> "TRAINED"
     | TRAINED_INSUFFICIENT_DATA -> "TRAINED_INSUFFICIENT_DATA"
-    | PENDING_TRAINING -> "PENDING_TRAINING")
+    | PENDING_TRAINING -> "PENDING_TRAINING"
+    | Unknown_value v -> v)
 
 let anomaly_detector_to_query path (x : anomaly_detector) =
   List.concat
@@ -2237,7 +2259,10 @@ let describe_anomaly_detectors_output_to_query path (x : describe_anomaly_detect
 
 let anomaly_detector_type_to_query path (x : anomaly_detector_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with METRIC_MATH -> "METRIC_MATH" | SINGLE_METRIC -> "SINGLE_METRIC")
+    (match x with
+    | METRIC_MATH -> "METRIC_MATH"
+    | SINGLE_METRIC -> "SINGLE_METRIC"
+    | Unknown_value v -> v)
 
 let anomaly_detector_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" anomaly_detector_type_to_query path
@@ -2301,7 +2326,8 @@ let actions_suppressed_by_to_query path (x : actions_suppressed_by) =
     (match x with
     | Alarm -> "Alarm"
     | ExtensionPeriod -> "ExtensionPeriod"
-    | WaitPeriod -> "WaitPeriod")
+    | WaitPeriod -> "WaitPeriod"
+    | Unknown_value v -> v)
 
 let actions_suppressed_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2397,7 +2423,8 @@ let alarm_type_to_query path (x : alarm_type) =
     (match x with
     | LogAlarm -> "LogAlarm"
     | MetricAlarm -> "MetricAlarm"
-    | CompositeAlarm -> "CompositeAlarm")
+    | CompositeAlarm -> "CompositeAlarm"
+    | Unknown_value v -> v)
 
 let alarm_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" alarm_type_to_query path xs

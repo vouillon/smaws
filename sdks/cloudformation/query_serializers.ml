@@ -20,7 +20,8 @@ let warning_type_to_query path (x : warning_type) =
     | EXCLUDED_PROPERTIES -> "EXCLUDED_PROPERTIES"
     | MUTUALLY_EXCLUSIVE_TYPES -> "MUTUALLY_EXCLUSIVE_TYPES"
     | UNSUPPORTED_PROPERTIES -> "UNSUPPORTED_PROPERTIES"
-    | MUTUALLY_EXCLUSIVE_PROPERTIES -> "MUTUALLY_EXCLUSIVE_PROPERTIES")
+    | MUTUALLY_EXCLUSIVE_PROPERTIES -> "MUTUALLY_EXCLUSIVE_PROPERTIES"
+    | Unknown_value v -> v)
 
 let property_path_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let required_property_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -61,11 +62,11 @@ let warning_details_to_query path xs =
 
 let visibility_to_query path (x : visibility) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PRIVATE -> "PRIVATE" | PUBLIC -> "PUBLIC")
+    (match x with PRIVATE -> "PRIVATE" | PUBLIC -> "PUBLIC" | Unknown_value v -> v)
 
 let version_bump_to_query path (x : version_bump) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with MINOR -> "MINOR" | MAJOR -> "MAJOR")
+    (match x with MINOR -> "MINOR" | MAJOR -> "MAJOR" | Unknown_value v -> v)
 
 let version_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let value_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -75,7 +76,7 @@ let validation_status_reason_to_query path v =
 
 let validation_status_to_query path (x : validation_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SKIPPED -> "SKIPPED" | FAILED -> "FAILED")
+    (match x with SKIPPED -> "SKIPPED" | FAILED -> "FAILED" | Unknown_value v -> v)
 
 let validation_path_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let validation_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -109,7 +110,8 @@ let capability_to_query path (x : capability) =
     (match x with
     | CAPABILITY_AUTO_EXPAND -> "CAPABILITY_AUTO_EXPAND"
     | CAPABILITY_NAMED_IAM -> "CAPABILITY_NAMED_IAM"
-    | CAPABILITY_IAM -> "CAPABILITY_IAM")
+    | CAPABILITY_IAM -> "CAPABILITY_IAM"
+    | Unknown_value v -> v)
 
 let capabilities_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" capability_to_query path xs
@@ -229,7 +231,7 @@ let tags_to_query path xs =
 
 let region_concurrency_type_to_query path (x : region_concurrency_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PARALLEL -> "PARALLEL" | SEQUENTIAL -> "SEQUENTIAL")
+    (match x with PARALLEL -> "PARALLEL" | SEQUENTIAL -> "SEQUENTIAL" | Unknown_value v -> v)
 
 let region_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -251,7 +253,8 @@ let concurrency_mode_to_query path (x : concurrency_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | SOFT_FAILURE_TOLERANCE -> "SOFT_FAILURE_TOLERANCE"
-    | STRICT_FAILURE_TOLERANCE -> "STRICT_FAILURE_TOLERANCE")
+    | STRICT_FAILURE_TOLERANCE -> "STRICT_FAILURE_TOLERANCE"
+    | Unknown_value v -> v)
 
 let stack_set_operation_preferences_to_query path (x : stack_set_operation_preferences) =
   List.concat
@@ -305,7 +308,8 @@ let account_filter_type_to_query path (x : account_filter_type) =
     | UNION -> "UNION"
     | DIFFERENCE -> "DIFFERENCE"
     | INTERSECTION -> "INTERSECTION"
-    | NONE -> "NONE")
+    | NONE -> "NONE"
+    | Unknown_value v -> v)
 
 let deployment_targets_to_query path (x : deployment_targets) =
   List.concat
@@ -327,7 +331,10 @@ let deployment_targets_to_query path (x : deployment_targets) =
 
 let permission_models_to_query path (x : permission_models) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SELF_MANAGED -> "SELF_MANAGED" | SERVICE_MANAGED -> "SERVICE_MANAGED")
+    (match x with
+    | SELF_MANAGED -> "SELF_MANAGED"
+    | SERVICE_MANAGED -> "SERVICE_MANAGED"
+    | Unknown_value v -> v)
 
 let auto_deployment_nullable_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -359,7 +366,7 @@ let auto_deployment_to_query path (x : auto_deployment) =
 
 let call_as_to_query path (x : call_as) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DELEGATED_ADMIN -> "DELEGATED_ADMIN" | SELF -> "SELF")
+    (match x with DELEGATED_ADMIN -> "DELEGATED_ADMIN" | SELF -> "SELF" | Unknown_value v -> v)
 
 let managed_execution_nullable_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -588,7 +595,7 @@ let retain_except_on_create_to_query path v =
 
 let deployment_config_mode_to_query path (x : deployment_config_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with EXPRESS -> "EXPRESS" | STANDARD -> "STANDARD")
+    (match x with EXPRESS -> "EXPRESS" | STANDARD -> "STANDARD" | Unknown_value v -> v)
 
 let deployment_config_to_query path (x : deployment_config) =
   List.concat
@@ -734,12 +741,12 @@ let refresh_all_resources_to_query path v = Smaws_Lib.Protocols.AwsQuery.Seriali
 
 let generated_template_deletion_policy_to_query path (x : generated_template_deletion_policy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with RETAIN -> "RETAIN" | DELETE -> "DELETE")
+    (match x with RETAIN -> "RETAIN" | DELETE -> "DELETE" | Unknown_value v -> v)
 
 let generated_template_update_replace_policy_to_query path
     (x : generated_template_update_replace_policy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with RETAIN -> "RETAIN" | DELETE -> "DELETE")
+    (match x with RETAIN -> "RETAIN" | DELETE -> "DELETE" | Unknown_value v -> v)
 
 let template_configuration_to_query path (x : template_configuration) =
   List.concat
@@ -815,7 +822,11 @@ let type_configuration_arn_to_query path v =
 
 let third_party_type_to_query path (x : third_party_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with HOOK -> "HOOK" | MODULE -> "MODULE" | RESOURCE -> "RESOURCE")
+    (match x with
+    | HOOK -> "HOOK"
+    | MODULE -> "MODULE"
+    | RESOURCE -> "RESOURCE"
+    | Unknown_value v -> v)
 
 let type_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -846,7 +857,11 @@ let unprocessed_type_configurations_to_query path xs =
 
 let registry_type_to_query path (x : registry_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with HOOK -> "HOOK" | MODULE -> "MODULE" | RESOURCE -> "RESOURCE")
+    (match x with
+    | HOOK -> "HOOK"
+    | MODULE -> "MODULE"
+    | RESOURCE -> "RESOURCE"
+    | Unknown_value v -> v)
 
 let type_version_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let is_default_version_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -895,7 +910,8 @@ let type_tests_status_to_query path (x : type_tests_status) =
     | NOT_TESTED -> "NOT_TESTED"
     | IN_PROGRESS -> "IN_PROGRESS"
     | FAILED -> "FAILED"
-    | PASSED -> "PASSED")
+    | PASSED -> "PASSED"
+    | Unknown_value v -> v)
 
 let publisher_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -904,7 +920,8 @@ let identity_provider_to_query path (x : identity_provider) =
     (match x with
     | Bitbucket -> "Bitbucket"
     | GitHub -> "GitHub"
-    | AWS_Marketplace -> "AWS_Marketplace")
+    | AWS_Marketplace -> "AWS_Marketplace"
+    | Unknown_value v -> v)
 
 let publisher_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let is_activated_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -975,7 +992,8 @@ let category_to_query path (x : category) =
     | AWS_TYPES -> "AWS_TYPES"
     | THIRD_PARTY -> "THIRD_PARTY"
     | ACTIVATED -> "ACTIVATED"
-    | REGISTERED -> "REGISTERED")
+    | REGISTERED -> "REGISTERED"
+    | Unknown_value v -> v)
 
 let type_filters_to_query path (x : type_filters) =
   List.concat
@@ -1110,7 +1128,8 @@ let generated_template_status_to_query path (x : generated_template_status) =
     | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
     | DELETE_PENDING -> "DELETE_PENDING"
     | UPDATE_PENDING -> "UPDATE_PENDING"
-    | CREATE_PENDING -> "CREATE_PENDING")
+    | CREATE_PENDING -> "CREATE_PENDING"
+    | Unknown_value v -> v)
 
 let template_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1154,7 +1173,7 @@ let template_summaries_to_query path xs =
 
 let template_stage_to_query path (x : template_stage) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Processed -> "Processed" | Original -> "Original")
+    (match x with Processed -> "Processed" | Original -> "Original" | Unknown_value v -> v)
 
 let resources_succeeded_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let resources_failed_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -1180,7 +1199,7 @@ let template_progress_to_query path (x : template_progress) =
 
 let template_format_to_query path (x : template_format) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with YAML -> "YAML" | JSON -> "JSON")
+    (match x with YAML -> "YAML" | JSON -> "JSON" | Unknown_value v -> v)
 
 let template_description_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1302,7 +1321,8 @@ let stack_status_to_query path (x : stack_status) =
     | ROLLBACK_IN_PROGRESS -> "ROLLBACK_IN_PROGRESS"
     | CREATE_COMPLETE -> "CREATE_COMPLETE"
     | CREATE_FAILED -> "CREATE_FAILED"
-    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS")
+    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let stack_status_reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let output_key_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1335,7 +1355,8 @@ let stack_drift_status_to_query path (x : stack_drift_status) =
     | NOT_CHECKED -> "NOT_CHECKED"
     | UNKNOWN -> "UNKNOWN"
     | IN_SYNC -> "IN_SYNC"
-    | DRIFTED -> "DRIFTED")
+    | DRIFTED -> "DRIFTED"
+    | Unknown_value v -> v)
 
 let stack_drift_information_to_query path (x : stack_drift_information) =
   List.concat
@@ -1348,13 +1369,17 @@ let stack_drift_information_to_query path (x : stack_drift_information) =
 
 let deletion_mode_to_query path (x : deletion_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FORCE_DELETE_STACK -> "FORCE_DELETE_STACK" | STANDARD -> "STANDARD")
+    (match x with
+    | FORCE_DELETE_STACK -> "FORCE_DELETE_STACK"
+    | STANDARD -> "STANDARD"
+    | Unknown_value v -> v)
 
 let detailed_status_to_query path (x : detailed_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | VALIDATION_FAILED -> "VALIDATION_FAILED"
-    | CONFIGURATION_COMPLETE -> "CONFIGURATION_COMPLETE")
+    | CONFIGURATION_COMPLETE -> "CONFIGURATION_COMPLETE"
+    | Unknown_value v -> v)
 
 let operation_type_to_query path (x : operation_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1364,7 +1389,8 @@ let operation_type_to_query path (x : operation_type) =
     | CONTINUE_ROLLBACK -> "CONTINUE_ROLLBACK"
     | DELETE_STACK -> "DELETE_STACK"
     | UPDATE_STACK -> "UPDATE_STACK"
-    | CREATE_STACK -> "CREATE_STACK")
+    | CREATE_STACK -> "CREATE_STACK"
+    | Unknown_value v -> v)
 
 let operation_entry_to_query path (x : operation_entry) =
   List.concat
@@ -1519,7 +1545,7 @@ let stack_set_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string
 
 let stack_set_status_to_query path (x : stack_set_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DELETED -> "DELETED" | ACTIVE -> "ACTIVE")
+    (match x with DELETED -> "DELETED" | ACTIVE -> "ACTIVE" | Unknown_value v -> v)
 
 let stack_set_summary_to_query path (x : stack_set_summary) =
   List.concat
@@ -1562,7 +1588,8 @@ let stack_set_operation_action_to_query path (x : stack_set_operation_action) =
     | DETECT_DRIFT -> "DETECT_DRIFT"
     | DELETE -> "DELETE"
     | UPDATE -> "UPDATE"
-    | CREATE -> "CREATE")
+    | CREATE -> "CREATE"
+    | Unknown_value v -> v)
 
 let stack_set_operation_status_to_query path (x : stack_set_operation_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1572,7 +1599,8 @@ let stack_set_operation_status_to_query path (x : stack_set_operation_status) =
     | STOPPING -> "STOPPING"
     | FAILED -> "FAILED"
     | SUCCEEDED -> "SUCCEEDED"
-    | RUNNING -> "RUNNING")
+    | RUNNING -> "RUNNING"
+    | Unknown_value v -> v)
 
 let stack_set_operation_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1631,13 +1659,18 @@ let stack_set_operation_result_status_to_query path (x : stack_set_operation_res
     | FAILED -> "FAILED"
     | SUCCEEDED -> "SUCCEEDED"
     | RUNNING -> "RUNNING"
-    | PENDING -> "PENDING")
+    | PENDING -> "PENDING"
+    | Unknown_value v -> v)
 
 let reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let account_gate_status_to_query path (x : account_gate_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SKIPPED -> "SKIPPED" | FAILED -> "FAILED" | SUCCEEDED -> "SUCCEEDED")
+    (match x with
+    | SKIPPED -> "SKIPPED"
+    | FAILED -> "FAILED"
+    | SUCCEEDED -> "SUCCEEDED"
+    | Unknown_value v -> v)
 
 let account_gate_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1685,7 +1718,11 @@ let retain_stacks_nullable_to_query path v =
 
 let stack_set_drift_status_to_query path (x : stack_set_drift_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with NOT_CHECKED -> "NOT_CHECKED" | IN_SYNC -> "IN_SYNC" | DRIFTED -> "DRIFTED")
+    (match x with
+    | NOT_CHECKED -> "NOT_CHECKED"
+    | IN_SYNC -> "IN_SYNC"
+    | DRIFTED -> "DRIFTED"
+    | Unknown_value v -> v)
 
 let stack_set_drift_detection_status_to_query path (x : stack_set_drift_detection_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1694,7 +1731,8 @@ let stack_set_drift_detection_status_to_query path (x : stack_set_drift_detectio
     | IN_PROGRESS -> "IN_PROGRESS"
     | PARTIAL_SUCCESS -> "PARTIAL_SUCCESS"
     | FAILED -> "FAILED"
-    | COMPLETED -> "COMPLETED")
+    | COMPLETED -> "COMPLETED"
+    | Unknown_value v -> v)
 
 let drifted_stack_instances_count_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -1913,7 +1951,8 @@ let resource_status_to_query path (x : resource_status) =
     | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
     | CREATE_COMPLETE -> "CREATE_COMPLETE"
     | CREATE_FAILED -> "CREATE_FAILED"
-    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS")
+    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let resource_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1926,7 +1965,8 @@ let stack_resource_drift_status_to_query path (x : stack_resource_drift_status) 
     | NOT_CHECKED -> "NOT_CHECKED"
     | DELETED -> "DELETED"
     | MODIFIED -> "MODIFIED"
-    | IN_SYNC -> "IN_SYNC")
+    | IN_SYNC -> "IN_SYNC"
+    | Unknown_value v -> v)
 
 let stack_resource_drift_information_to_query path (x : stack_resource_drift_information) =
   List.concat
@@ -2046,7 +2086,11 @@ let property_value_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.stri
 
 let difference_type_to_query path (x : difference_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with NOT_EQUAL -> "NOT_EQUAL" | REMOVE -> "REMOVE" | ADD -> "ADD")
+    (match x with
+    | NOT_EQUAL -> "NOT_EQUAL"
+    | REMOVE -> "REMOVE"
+    | ADD -> "ADD"
+    | Unknown_value v -> v)
 
 let property_difference_to_query path (x : property_difference) =
   List.concat
@@ -2161,7 +2205,8 @@ let stack_refactor_execution_status_to_query path (x : stack_refactor_execution_
     | EXECUTE_IN_PROGRESS -> "EXECUTE_IN_PROGRESS"
     | OBSOLETE -> "OBSOLETE"
     | AVAILABLE -> "AVAILABLE"
-    | UNAVAILABLE -> "UNAVAILABLE")
+    | UNAVAILABLE -> "UNAVAILABLE"
+    | Unknown_value v -> v)
 
 let execution_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2174,7 +2219,8 @@ let stack_refactor_status_to_query path (x : stack_refactor_status) =
     | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
     | CREATE_FAILED -> "CREATE_FAILED"
     | CREATE_COMPLETE -> "CREATE_COMPLETE"
-    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS")
+    | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let stack_refactor_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2224,15 +2270,15 @@ let stack_refactor_execution_status_filter_to_query path xs =
 
 let stack_refactor_detection_to_query path (x : stack_refactor_detection) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with MANUAL -> "MANUAL" | AUTO -> "AUTO")
+    (match x with MANUAL -> "MANUAL" | AUTO -> "AUTO" | Unknown_value v -> v)
 
 let stack_refactor_action_type_to_query path (x : stack_refactor_action_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with CREATE -> "CREATE" | MOVE -> "MOVE")
+    (match x with CREATE -> "CREATE" | MOVE -> "MOVE" | Unknown_value v -> v)
 
 let stack_refactor_action_entity_to_query path (x : stack_refactor_action_entity) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with STACK -> "STACK" | RESOURCE -> "RESOURCE")
+    (match x with STACK -> "STACK" | RESOURCE -> "RESOURCE" | Unknown_value v -> v)
 
 let detection_reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -2300,7 +2346,11 @@ let stack_not_found_exception_to_query path (x : stack_not_found_exception) =
 
 let stack_instance_status_to_query path (x : stack_instance_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with INOPERABLE -> "INOPERABLE" | OUTDATED -> "OUTDATED" | CURRENT -> "CURRENT")
+    (match x with
+    | INOPERABLE -> "INOPERABLE"
+    | OUTDATED -> "OUTDATED"
+    | CURRENT -> "CURRENT"
+    | Unknown_value v -> v)
 
 let stack_instance_detailed_status_to_query path (x : stack_instance_detailed_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -2312,7 +2362,8 @@ let stack_instance_detailed_status_to_query path (x : stack_instance_detailed_st
     | FAILED -> "FAILED"
     | SUCCEEDED -> "SUCCEEDED"
     | RUNNING -> "RUNNING"
-    | PENDING -> "PENDING")
+    | PENDING -> "PENDING"
+    | Unknown_value v -> v)
 
 let stack_instance_comprehensive_status_to_query path (x : stack_instance_comprehensive_status) =
   List.concat
@@ -2399,7 +2450,8 @@ let stack_instance_filter_name_to_query path (x : stack_instance_filter_name) =
     (match x with
     | DRIFT_STATUS -> "DRIFT_STATUS"
     | LAST_OPERATION_ID -> "LAST_OPERATION_ID"
-    | DETAILED_STATUS -> "DETAILED_STATUS")
+    | DETAILED_STATUS -> "DETAILED_STATUS"
+    | Unknown_value v -> v)
 
 let stack_instance_filter_values_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2481,19 +2533,20 @@ let hook_status_to_query path (x : hook_status) =
     | HOOK_FAILED -> "HOOK_FAILED"
     | HOOK_COMPLETE_FAILED -> "HOOK_COMPLETE_FAILED"
     | HOOK_COMPLETE_SUCCEEDED -> "HOOK_COMPLETE_SUCCEEDED"
-    | HOOK_IN_PROGRESS -> "HOOK_IN_PROGRESS")
+    | HOOK_IN_PROGRESS -> "HOOK_IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let hook_status_reason_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let hook_invocation_point_to_query path (x : hook_invocation_point) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PRE_PROVISION -> "PRE_PROVISION")
+    (match x with PRE_PROVISION -> "PRE_PROVISION" | Unknown_value v -> v)
 
 let hook_invocation_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let hook_failure_mode_to_query path (x : hook_failure_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with WARN -> "WARN" | FAIL -> "FAIL")
+    (match x with WARN -> "WARN" | FAIL -> "FAIL" | Unknown_value v -> v)
 
 let stack_event_to_query path (x : stack_event) =
   List.concat
@@ -2560,7 +2613,8 @@ let stack_drift_detection_status_to_query path (x : stack_drift_detection_status
     (match x with
     | DETECTION_COMPLETE -> "DETECTION_COMPLETE"
     | DETECTION_FAILED -> "DETECTION_FAILED"
-    | DETECTION_IN_PROGRESS -> "DETECTION_IN_PROGRESS")
+    | DETECTION_IN_PROGRESS -> "DETECTION_IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let stack_drift_detection_id_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2587,7 +2641,7 @@ let resource_signal_unique_id_to_query path v =
 
 let resource_signal_status_to_query path (x : resource_signal_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILURE -> "FAILURE" | SUCCESS -> "SUCCESS")
+    (match x with FAILURE -> "FAILURE" | SUCCESS -> "SUCCESS" | Unknown_value v -> v)
 
 let signal_resource_input_to_query path (x : signal_resource_input) =
   List.concat
@@ -2665,7 +2719,8 @@ let resource_attribute_to_query path (x : resource_attribute) =
     | UpdatePolicy -> "UpdatePolicy"
     | CreationPolicy -> "CreationPolicy"
     | Metadata -> "Metadata"
-    | Properties -> "Properties")
+    | Properties -> "Properties"
+    | Unknown_value v -> v)
 
 let scope_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" resource_attribute_to_query path xs
@@ -2716,7 +2771,7 @@ let scanned_resource_identifiers_to_query path xs =
 
 let scan_type_to_query path (x : scan_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PARTIAL -> "PARTIAL" | FULL -> "FULL")
+    (match x with PARTIAL -> "PARTIAL" | FULL -> "FULL" | Unknown_value v -> v)
 
 let s3_url_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -2783,7 +2838,11 @@ let property_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.strin
 
 let requires_recreation_to_query path (x : requires_recreation) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Always -> "Always" | Conditionally -> "Conditionally" | Never -> "Never")
+    (match x with
+    | Always -> "Always"
+    | Conditionally -> "Conditionally"
+    | Never -> "Never"
+    | Unknown_value v -> v)
 
 let resource_property_path_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2795,10 +2854,12 @@ let before_value_from_to_query path (x : before_value_from) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | ACTUAL_STATE -> "ACTUAL_STATE"
-    | PREVIOUS_DEPLOYMENT_STATE -> "PREVIOUS_DEPLOYMENT_STATE")
+    | PREVIOUS_DEPLOYMENT_STATE -> "PREVIOUS_DEPLOYMENT_STATE"
+    | Unknown_value v -> v)
 
 let after_value_from_to_query path (x : after_value_from) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with TEMPLATE -> "TEMPLATE")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with TEMPLATE -> "TEMPLATE" | Unknown_value v -> v)
 
 let resource_drift_previous_value_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2826,7 +2887,8 @@ let attribute_change_type_to_query path (x : attribute_change_type) =
     | SyncWithActual -> "SyncWithActual"
     | Modify -> "Modify"
     | Remove -> "Remove"
-    | Add -> "Add")
+    | Add -> "Add"
+    | Unknown_value v -> v)
 
 let resource_target_definition_to_query path (x : resource_target_definition) =
   List.concat
@@ -2872,7 +2934,8 @@ let resource_scan_status_to_query path (x : resource_scan_status) =
     | EXPIRED -> "EXPIRED"
     | COMPLETE -> "COMPLETE"
     | FAILED -> "FAILED"
-    | IN_PROGRESS -> "IN_PROGRESS")
+    | IN_PROGRESS -> "IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let resource_scan_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2953,7 +3016,8 @@ let drift_ignored_reason_to_query path (x : drift_ignored_reason) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | WRITE_ONLY_PROPERTY -> "WRITE_ONLY_PROPERTY"
-    | MANAGED_BY_AWS -> "MANAGED_BY_AWS")
+    | MANAGED_BY_AWS -> "MANAGED_BY_AWS"
+    | Unknown_value v -> v)
 
 let resource_drift_ignored_attribute_to_query path (x : resource_drift_ignored_attribute) =
   List.concat
@@ -2976,7 +3040,8 @@ let generated_template_resource_status_to_query path (x : generated_template_res
     | COMPLETE -> "COMPLETE"
     | FAILED -> "FAILED"
     | IN_PROGRESS -> "IN_PROGRESS"
-    | PENDING -> "PENDING")
+    | PENDING -> "PENDING"
+    | Unknown_value v -> v)
 
 let resource_detail_to_query path (x : resource_detail) =
   List.concat
@@ -3008,7 +3073,7 @@ let resource_details_to_query path xs =
 
 let evaluation_type_to_query path (x : evaluation_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Dynamic -> "Dynamic" | Static -> "Static")
+    (match x with Dynamic -> "Dynamic" | Static -> "Static" | Unknown_value v -> v)
 
 let change_source_to_query path (x : change_source) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -3018,7 +3083,8 @@ let change_source_to_query path (x : change_source) =
     | DirectModification -> "DirectModification"
     | ResourceAttribute -> "ResourceAttribute"
     | ParameterReference -> "ParameterReference"
-    | ResourceReference -> "ResourceReference")
+    | ResourceReference -> "ResourceReference"
+    | Unknown_value v -> v)
 
 let causing_entity_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -3051,7 +3117,8 @@ let policy_action_to_query path (x : policy_action) =
     | ReplaceAndDelete -> "ReplaceAndDelete"
     | Snapshot -> "Snapshot"
     | Retain -> "Retain"
-    | Delete -> "Delete")
+    | Delete -> "Delete"
+    | Unknown_value v -> v)
 
 let change_action_to_query path (x : change_action) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -3061,11 +3128,16 @@ let change_action_to_query path (x : change_action) =
     | Import -> "Import"
     | Remove -> "Remove"
     | Modify -> "Modify"
-    | Add -> "Add")
+    | Add -> "Add"
+    | Unknown_value v -> v)
 
 let replacement_to_query path (x : replacement) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Conditional -> "Conditional" | False -> "False" | True -> "True")
+    (match x with
+    | Conditional -> "Conditional"
+    | False -> "False"
+    | True -> "True"
+    | Unknown_value v -> v)
 
 let before_context_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let after_context_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -3166,7 +3238,11 @@ let registration_token_list_to_query path xs =
 
 let registration_status_to_query path (x : registration_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILED -> "FAILED" | IN_PROGRESS -> "IN_PROGRESS" | COMPLETE -> "COMPLETE")
+    (match x with
+    | FAILED -> "FAILED"
+    | IN_PROGRESS -> "IN_PROGRESS"
+    | COMPLETE -> "COMPLETE"
+    | Unknown_value v -> v)
 
 let register_type_output_to_query path (x : register_type_output) =
   List.concat
@@ -3238,7 +3314,8 @@ let operation_status_to_query path (x : operation_status) =
     | FAILED -> "FAILED"
     | SUCCESS -> "SUCCESS"
     | IN_PROGRESS -> "IN_PROGRESS"
-    | PENDING -> "PENDING")
+    | PENDING -> "PENDING"
+    | Unknown_value v -> v)
 
 let handler_error_code_to_query path (x : handler_error_code) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -3261,7 +3338,8 @@ let handler_error_code_to_query path (x : handler_error_code) =
     | InvalidCredentials -> "InvalidCredentials"
     | AccessDenied -> "AccessDenied"
     | InvalidRequest -> "InvalidRequest"
-    | NotUpdatable -> "NotUpdatable")
+    | NotUpdatable -> "NotUpdatable"
+    | Unknown_value v -> v)
 
 let record_handler_progress_input_to_query path (x : record_handler_progress_input) =
   List.concat
@@ -3304,7 +3382,7 @@ let invalid_state_transition_exception_to_query path (x : invalid_state_transiti
 
 let publisher_status_to_query path (x : publisher_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with UNVERIFIED -> "UNVERIFIED" | VERIFIED -> "VERIFIED")
+    (match x with UNVERIFIED -> "UNVERIFIED" | VERIFIED -> "VERIFIED" | Unknown_value v -> v)
 
 let publisher_profile_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -3338,7 +3416,8 @@ let provisioning_type_to_query path (x : provisioning_type) =
     (match x with
     | FULLY_MUTABLE -> "FULLY_MUTABLE"
     | IMMUTABLE -> "IMMUTABLE"
-    | NON_PROVISIONABLE -> "NON_PROVISIONABLE")
+    | NON_PROVISIONABLE -> "NON_PROVISIONABLE"
+    | Unknown_value v -> v)
 
 let parameter_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let allowed_value_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -3386,13 +3465,14 @@ let organization_status_to_query path (x : organization_status) =
     (match x with
     | DISABLED_PERMANENTLY -> "DISABLED_PERMANENTLY"
     | DISABLED -> "DISABLED"
-    | ENABLED -> "ENABLED")
+    | ENABLED -> "ENABLED"
+    | Unknown_value v -> v)
 
 let optional_secure_url_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let operation_result_filter_name_to_query path (x : operation_result_filter_name) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with OPERATION_RESULT_STATUS -> "OPERATION_RESULT_STATUS")
+    (match x with OPERATION_RESULT_STATUS -> "OPERATION_RESULT_STATUS" | Unknown_value v -> v)
 
 let operation_result_filter_values_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -3414,7 +3494,11 @@ let operation_result_filters_to_query path xs =
 
 let beacon_stack_operation_status_to_query path (x : beacon_stack_operation_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILED -> "FAILED" | SUCCEEDED -> "SUCCEEDED" | IN_PROGRESS -> "IN_PROGRESS")
+    (match x with
+    | FAILED -> "FAILED"
+    | SUCCEEDED -> "SUCCEEDED"
+    | IN_PROGRESS -> "IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let event_type_to_query path (x : event_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -3423,7 +3507,8 @@ let event_type_to_query path (x : event_type) =
     | PROVISIONING_ERROR -> "PROVISIONING_ERROR"
     | VALIDATION_ERROR -> "VALIDATION_ERROR"
     | PROGRESS_EVENT -> "PROGRESS_EVENT"
-    | STACK_EVENT -> "STACK_EVENT")
+    | STACK_EVENT -> "STACK_EVENT"
+    | Unknown_value v -> v)
 
 let operation_event_to_query path (x : operation_event) =
   List.concat
@@ -3517,11 +3602,19 @@ let operation_events_to_query path xs =
 
 let on_stack_failure_to_query path (x : on_stack_failure) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DELETE -> "DELETE" | ROLLBACK -> "ROLLBACK" | DO_NOTHING -> "DO_NOTHING")
+    (match x with
+    | DELETE -> "DELETE"
+    | ROLLBACK -> "ROLLBACK"
+    | DO_NOTHING -> "DO_NOTHING"
+    | Unknown_value v -> v)
 
 let on_failure_to_query path (x : on_failure) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DELETE -> "DELETE" | ROLLBACK -> "ROLLBACK" | DO_NOTHING -> "DO_NOTHING")
+    (match x with
+    | DELETE -> "DELETE"
+    | ROLLBACK -> "ROLLBACK"
+    | DO_NOTHING -> "DO_NOTHING"
+    | Unknown_value v -> v)
 
 let next_token_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -3549,7 +3642,7 @@ let list_types_output_to_query path (x : list_types_output) =
 
 let deprecated_status_to_query path (x : deprecated_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with DEPRECATED -> "DEPRECATED" | LIVE -> "LIVE")
+    (match x with DEPRECATED -> "DEPRECATED" | LIVE -> "LIVE" | Unknown_value v -> v)
 
 let list_types_input_to_query path (x : list_types_input) =
   List.concat
@@ -4045,7 +4138,8 @@ let list_hook_results_target_type_to_query path (x : list_hook_results_target_ty
     | CLOUD_CONTROL -> "CLOUD_CONTROL"
     | RESOURCE -> "RESOURCE"
     | STACK -> "STACK"
-    | CHANGE_SET -> "CHANGE_SET")
+    | CHANGE_SET -> "CHANGE_SET"
+    | Unknown_value v -> v)
 
 let hook_result_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let hook_type_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -4223,7 +4317,8 @@ let execution_status_to_query path (x : execution_status) =
     | EXECUTE_COMPLETE -> "EXECUTE_COMPLETE"
     | EXECUTE_IN_PROGRESS -> "EXECUTE_IN_PROGRESS"
     | AVAILABLE -> "AVAILABLE"
-    | UNAVAILABLE -> "UNAVAILABLE")
+    | UNAVAILABLE -> "UNAVAILABLE"
+    | Unknown_value v -> v)
 
 let change_set_status_to_query path (x : change_set_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -4235,7 +4330,8 @@ let change_set_status_to_query path (x : change_set_status) =
     | DELETE_PENDING -> "DELETE_PENDING"
     | CREATE_COMPLETE -> "CREATE_COMPLETE"
     | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
-    | CREATE_PENDING -> "CREATE_PENDING")
+    | CREATE_PENDING -> "CREATE_PENDING"
+    | Unknown_value v -> v)
 
 let change_set_status_reason_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -4368,7 +4464,8 @@ let hook_target_type_name_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let hook_target_type_to_query path (x : hook_target_type) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with RESOURCE -> "RESOURCE")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with RESOURCE -> "RESOURCE" | Unknown_value v -> v)
 
 let hook_target_id_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -4378,7 +4475,8 @@ let hook_target_action_to_query path (x : hook_target_action) =
     | IMPORT -> "IMPORT"
     | DELETE -> "DELETE"
     | UPDATE -> "UPDATE"
-    | CREATE -> "CREATE")
+    | CREATE -> "CREATE"
+    | Unknown_value v -> v)
 
 let hook_target_to_query path (x : hook_target) =
   List.concat
@@ -4503,7 +4601,11 @@ let annotation_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.str
 
 let annotation_status_to_query path (x : annotation_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SKIPPED -> "SKIPPED" | FAILED -> "FAILED" | PASSED -> "PASSED")
+    (match x with
+    | SKIPPED -> "SKIPPED"
+    | FAILED -> "FAILED"
+    | PASSED -> "PASSED"
+    | Unknown_value v -> v)
 
 let annotation_remediation_link_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -4515,7 +4617,8 @@ let annotation_severity_level_to_query path (x : annotation_severity_level) =
     | HIGH -> "HIGH"
     | MEDIUM -> "MEDIUM"
     | LOW -> "LOW"
-    | INFORMATIONAL -> "INFORMATIONAL")
+    | INFORMATIONAL -> "INFORMATIONAL"
+    | Unknown_value v -> v)
 
 let annotation_to_query path (x : annotation) =
   List.concat
@@ -5262,7 +5365,8 @@ let describe_events_input_to_query path (x : describe_events_input) =
     ]
 
 let change_type_to_query path (x : change_type) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with Resource -> "Resource")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with Resource -> "Resource" | Unknown_value v -> v)
 
 let change_to_query path (x : change) =
   List.concat
@@ -5283,7 +5387,7 @@ let changes_to_query path xs =
 
 let deployment_mode_to_query path (x : deployment_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REVERT_DRIFT -> "REVERT_DRIFT")
+    (match x with REVERT_DRIFT -> "REVERT_DRIFT" | Unknown_value v -> v)
 
 let describe_change_set_output_to_query path (x : describe_change_set_output) =
   List.concat
@@ -5436,7 +5540,11 @@ let change_set_hooks_to_query path xs =
 
 let change_set_hooks_status_to_query path (x : change_set_hooks_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with UNAVAILABLE -> "UNAVAILABLE" | PLANNED -> "PLANNED" | PLANNING -> "PLANNING")
+    (match x with
+    | UNAVAILABLE -> "UNAVAILABLE"
+    | PLANNED -> "PLANNED"
+    | PLANNING -> "PLANNING"
+    | Unknown_value v -> v)
 
 let describe_change_set_hooks_output_to_query path (x : describe_change_set_hooks_output) =
   List.concat
@@ -5879,7 +5987,11 @@ let create_change_set_output_to_query path (x : create_change_set_output) =
 
 let change_set_type_to_query path (x : change_set_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IMPORT -> "IMPORT" | UPDATE -> "UPDATE" | CREATE -> "CREATE")
+    (match x with
+    | IMPORT -> "IMPORT"
+    | UPDATE -> "UPDATE"
+    | CREATE -> "CREATE"
+    | Unknown_value v -> v)
 
 let create_change_set_input_to_query path (x : create_change_set_input) =
   List.concat

@@ -7,6 +7,7 @@ let enrollment_status_to_yojson (x : enrollment_status) =
   | PENDING -> `String "Pending"
   | INACTIVE -> `String "Inactive"
   | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let update_enrollment_configuration_response_to_yojson
     (x : update_enrollment_configuration_response) =
@@ -108,11 +109,13 @@ let rule_type_to_yojson (x : rule_type) =
   match x with
   | ACCOUNT_RULE -> `String "AccountRule"
   | ORGANIZATIONAL_RULE -> `String "OrganizationRule"
+  | Unknown_value v -> `String v
 
 let rule_apply_order_to_yojson (x : rule_apply_order) =
   match x with
   | AFTER_ACCOUNT_RULES -> `String "AfterAccountRules"
   | BEFORE_ACCOUNT_RULES -> `String "BeforeAccountRules"
+  | Unknown_value v -> `String v
 
 let account_id_to_yojson = string_to_yojson
 let organization_configuration_account_ids_to_yojson tree = list_to_yojson account_id_to_yojson tree
@@ -128,6 +131,7 @@ let recommended_action_type_to_yojson (x : recommended_action_type) =
   match x with
   | UPGRADE_EBS_VOLUME_TYPE -> `String "UpgradeEbsVolumeType"
   | SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME -> `String "SnapshotAndDeleteUnattachedEbsVolume"
+  | Unknown_value v -> `String v
 
 let recommended_action_type_list_to_yojson tree =
   list_to_yojson recommended_action_type_to_yojson tree
@@ -158,6 +162,7 @@ let comparison_operator_to_yojson (x : comparison_operator) =
   | STRING_EQUALS_IGNORE_CASE -> `String "StringEqualsIgnoreCase"
   | STRING_NOT_EQUALS -> `String "StringNotEquals"
   | STRING_EQUALS -> `String "StringEquals"
+  | Unknown_value v -> `String v
 
 let string_criteria_value_to_yojson = string_to_yojson
 let string_criteria_values_to_yojson tree = list_to_yojson string_criteria_value_to_yojson tree
@@ -241,7 +246,10 @@ let schedule_to_yojson (x : schedule) =
     ]
 
 let rule_status_to_yojson (x : rule_status) =
-  match x with INACTIVE -> `String "Inactive" | ACTIVE -> `String "Active"
+  match x with
+  | INACTIVE -> `String "Inactive"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let update_automation_rule_response_to_yojson (x : update_automation_rule_response) =
   assoc_to_yojson
@@ -349,6 +357,7 @@ let savings_estimation_mode_to_yojson (x : savings_estimation_mode) =
   match x with
   | AFTER_DISCOUNT -> `String "AfterDiscount"
   | BEFORE_DISCOUNT -> `String "BeforeDiscount"
+  | Unknown_value v -> `String v
 
 let estimated_monthly_savings_to_yojson (x : estimated_monthly_savings) =
   assoc_to_yojson
@@ -372,7 +381,7 @@ let summary_totals_to_yojson (x : summary_totals) =
     ]
 
 let summary_dimension_key_to_yojson (x : summary_dimension_key) =
-  match x with EVENT_STATUS -> `String "EventStatus"
+  match x with EVENT_STATUS -> `String "EventStatus" | Unknown_value v -> `String v
 
 let summary_dimension_to_yojson (x : summary_dimension) =
   assoc_to_yojson
@@ -392,6 +401,7 @@ let step_type_to_yojson (x : step_type) =
   | MODIFY_EBS_VOLUME -> `String "ModifyEbsVolume"
   | DELETE_EBS_VOLUME -> `String "DeleteEbsVolume"
   | CREATE_EBS_SNAPSHOT -> `String "CreateEbsSnapshot"
+  | Unknown_value v -> `String v
 
 let step_status_to_yojson (x : step_status) =
   match x with
@@ -399,6 +409,7 @@ let step_status_to_yojson (x : step_status) =
   | COMPLETE -> `String "Complete"
   | IN_PROGRESS -> `String "InProgress"
   | READY -> `String "Ready"
+  | Unknown_value v -> `String v
 
 let step_id_to_yojson = string_to_yojson
 let recommended_action_id_to_yojson = string_to_yojson
@@ -415,6 +426,7 @@ let event_status_to_yojson (x : event_status) =
   | COMPLETE -> `String "Complete"
   | IN_PROGRESS -> `String "InProgress"
   | READY -> `String "Ready"
+  | Unknown_value v -> `String v
 
 let start_automation_event_response_to_yojson (x : start_automation_event_response) =
   assoc_to_yojson
@@ -469,7 +481,9 @@ let rollback_automation_event_request_to_yojson (x : rollback_automation_event_r
       ("eventId", Some (event_id_to_yojson x.event_id));
     ]
 
-let resource_type_to_yojson (x : resource_type) = match x with EBS_VOLUME -> `String "EbsVolume"
+let resource_type_to_yojson (x : resource_type) =
+  match x with EBS_VOLUME -> `String "EbsVolume" | Unknown_value v -> `String v
+
 let resource_id_to_yojson = string_to_yojson
 
 let ebs_volume_configuration_to_yojson (x : ebs_volume_configuration) =
@@ -488,7 +502,10 @@ let ebs_volume_to_yojson (x : ebs_volume) =
     [ ("configuration", option_to_yojson ebs_volume_configuration_to_yojson x.configuration) ]
 
 let resource_details_to_yojson (x : resource_details) =
-  match x with EbsVolume arg -> assoc_to_yojson [ ("ebsVolume", Some (ebs_volume_to_yojson arg)) ]
+  match x with
+  | EbsVolume arg -> assoc_to_yojson [ ("ebsVolume", Some (ebs_volume_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "resource_details: Unknown_value has no value to serialise"
 
 let resource_arn_to_yojson = string_to_yojson
 
@@ -557,6 +574,7 @@ let recommended_action_filter_name_to_yojson (x : recommended_action_filter_name
   | RESOURCE_TAGS_VALUE -> `String "ResourceTagsValue"
   | ACCOUNT_ID -> `String "AccountId"
   | RESTART_NEEDED -> `String "RestartNeeded"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -622,7 +640,10 @@ let organization_scope_to_yojson (x : organization_scope) =
     ]
 
 let organization_rule_mode_to_yojson (x : organization_rule_mode) =
-  match x with NONE_ALLOWED -> `String "NoneAllowed" | ANY_ALLOWED -> `String "AnyAllowed"
+  match x with
+  | NONE_ALLOWED -> `String "NoneAllowed"
+  | ANY_ALLOWED -> `String "AnyAllowed"
+  | Unknown_value v -> `String v
 
 let next_token_to_yojson = string_to_yojson
 
@@ -712,6 +733,7 @@ let automation_rule_filter_name_to_yojson (x : automation_rule_filter_name) =
   | RULE_TYPE -> `String "RuleType"
   | ORGANIZATION_CONFIGURATION_RULE_APPLY_ORDER -> `String "OrganizationConfigurationRuleApplyOrder"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let filter_to_yojson (x : filter) =
   assoc_to_yojson
@@ -778,6 +800,7 @@ let event_type_to_yojson (x : event_type) =
   match x with
   | UPGRADE_EBS_VOLUME_TYPE -> `String "UpgradeEbsVolumeType"
   | SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME -> `String "SnapshotAndDeleteUnattachedEbsVolume"
+  | Unknown_value v -> `String v
 
 let automation_event_to_yojson (x : automation_event) =
   assoc_to_yojson
@@ -824,6 +847,7 @@ let automation_event_filter_name_to_yojson (x : automation_event_filter_name) =
   | RESOURCE_TYPE -> `String "ResourceType"
   | EVENT_TYPE -> `String "EventType"
   | EVENT_STATUS -> `String "EventStatus"
+  | Unknown_value v -> `String v
 
 let automation_event_filter_to_yojson (x : automation_event_filter) =
   assoc_to_yojson

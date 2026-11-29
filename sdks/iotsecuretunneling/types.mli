@@ -21,7 +21,11 @@ type nonrec tunnel_id = string [@@ocaml.doc ""]
 
 type nonrec tunnel_arn = string [@@ocaml.doc ""]
 
-type nonrec tunnel_status = CLOSED [@ocaml.doc ""] | OPEN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tunnel_status =
+  | CLOSED [@ocaml.doc ""]
+  | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
 
@@ -40,7 +44,10 @@ type nonrec tunnel_summary = {
 
 type nonrec tunnel_summary_list = tunnel_summary list [@@ocaml.doc ""]
 
-type nonrec connection_status = DISCONNECTED [@ocaml.doc ""] | CONNECTED [@ocaml.doc ""]
+type nonrec connection_status =
+  | DISCONNECTED [@ocaml.doc ""]
+  | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_state = {
@@ -140,6 +147,7 @@ type nonrec client_mode =
   | ALL [@ocaml.doc ""]
   | DESTINATION [@ocaml.doc ""]
   | SOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rotate_tunnel_access_token_request = {

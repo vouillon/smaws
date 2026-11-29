@@ -28,7 +28,7 @@ let schema_value_of_yojson = string_of_yojson
 let dimension_value_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VARCHAR" -> VARCHAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DimensionValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DimensionValueType")
      : dimension_value_type)
     : dimension_value_type)
@@ -56,7 +56,7 @@ let measure_value_type_of_yojson (tree : t) path =
     | `String "VARCHAR" -> VARCHAR
     | `String "BIGINT" -> BIGINT
     | `String "DOUBLE" -> DOUBLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MeasureValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MeasureValueType")
      : measure_value_type)
     : measure_value_type)
@@ -69,7 +69,7 @@ let time_unit_of_yojson (tree : t) path =
     | `String "MICROSECONDS" -> MICROSECONDS
     | `String "SECONDS" -> SECONDS
     | `String "MILLISECONDS" -> MILLISECONDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TimeUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimeUnit")
      : time_unit)
     : time_unit)
@@ -79,7 +79,10 @@ let record_version_of_yojson = long_of_yojson
 let measure_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key measure_value_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : measure_value_type)
+         measure_value_type_of_yojson "Type" _list path;
      value = value_for_key_or ~default:"" string_value2048_of_yojson "Value" _list path;
      name = value_for_key_or ~default:"" schema_name_of_yojson "Name" _list path;
    }
@@ -180,7 +183,7 @@ let table_status_of_yojson (tree : t) path =
     | `String "RESTORING" -> RESTORING
     | `String "DELETING" -> DELETING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TableStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TableStatus")
      : table_status)
     : table_status)
@@ -209,7 +212,7 @@ let s3_encryption_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "SSE_KMS" -> SSE_KMS
     | `String "SSE_S3" -> SSE_S3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "S3EncryptionOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3EncryptionOption")
      : s3_encryption_option)
     : s3_encryption_option)
@@ -251,7 +254,7 @@ let partition_key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MEASURE" -> MEASURE
     | `String "DIMENSION" -> DIMENSION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PartitionKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PartitionKeyType")
      : partition_key_type)
     : partition_key_type)
@@ -260,8 +263,7 @@ let partition_key_enforcement_level_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPTIONAL" -> OPTIONAL
     | `String "REQUIRED" -> REQUIRED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PartitionKeyEnforcementLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PartitionKeyEnforcementLevel")
      : partition_key_enforcement_level)
     : partition_key_enforcement_level)
@@ -274,7 +276,10 @@ let partition_key_of_yojson tree path =
          (value_for_key partition_key_enforcement_level_of_yojson "EnforcementInRecord")
          _list path;
      name = option_of_yojson (value_for_key schema_name_of_yojson "Name") _list path;
-     type_ = value_for_key partition_key_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : partition_key_type)
+         partition_key_type_of_yojson "Type" _list path;
    }
     : partition_key)
 
@@ -485,7 +490,7 @@ let batch_load_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "CREATED" -> CREATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BatchLoadStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchLoadStatus")
      : batch_load_status)
     : batch_load_status)
@@ -603,7 +608,7 @@ let csv_configuration_of_yojson tree path =
 let batch_load_data_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "CSV" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BatchLoadDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchLoadDataFormat")
      : batch_load_data_format)
     : batch_load_data_format)
@@ -611,7 +616,10 @@ let batch_load_data_format_of_yojson (tree : t) path =
 let data_source_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     data_format = value_for_key batch_load_data_format_of_yojson "DataFormat" _list path;
+     data_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : batch_load_data_format)
+         batch_load_data_format_of_yojson "DataFormat" _list path;
      csv_configuration =
        option_of_yojson (value_for_key csv_configuration_of_yojson "CsvConfiguration") _list path;
      data_source_s3_configuration =
@@ -677,8 +685,7 @@ let scalar_measure_value_type_of_yojson (tree : t) path =
     | `String "BOOLEAN" -> BOOLEAN
     | `String "BIGINT" -> BIGINT
     | `String "DOUBLE" -> DOUBLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScalarMeasureValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalarMeasureValueType")
      : scalar_measure_value_type)
     : scalar_measure_value_type)
@@ -720,7 +727,10 @@ let mixed_measure_mapping_of_yojson tree path =
          (value_for_key multi_measure_attribute_mapping_list_of_yojson
             "MultiMeasureAttributeMappings")
          _list path;
-     measure_value_type = value_for_key measure_value_type_of_yojson "MeasureValueType" _list path;
+     measure_value_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : measure_value_type)
+         measure_value_type_of_yojson "MeasureValueType" _list path;
      target_measure_name =
        option_of_yojson (value_for_key schema_name_of_yojson "TargetMeasureName") _list path;
      source_column =
@@ -924,7 +934,16 @@ let create_batch_load_task_request_of_yojson tree path =
          ~default:({ report_s3_configuration = None } : report_configuration)
          report_configuration_of_yojson "ReportConfiguration" _list path;
      data_source_configuration =
-       value_for_key data_source_configuration_of_yojson "DataSourceConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              data_format = (Unknown_value "" : batch_load_data_format);
+              csv_configuration = None;
+              data_source_s3_configuration =
+                ({ object_key_prefix = None; bucket_name = "" } : data_source_s3_configuration);
+            }
+             : data_source_configuration)
+         data_source_configuration_of_yojson "DataSourceConfiguration" _list path;
      data_model_configuration =
        option_of_yojson
          (value_for_key data_model_configuration_of_yojson "DataModelConfiguration")

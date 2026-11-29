@@ -487,6 +487,7 @@ type nonrec status_type =
   | InProgress [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | InSync [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_message_type = string [@@ocaml.doc ""]
@@ -905,6 +906,7 @@ type nonrec filter_name_string_type =
   | Tag_key [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
   | Description [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value_string_type = string [@@ocaml.doc ""]
@@ -935,13 +937,18 @@ type nonrec filter = {
 
 type nonrec filters_list_type = filter list [@@ocaml.doc ""]
 
-type nonrec sort_order_type = Desc [@ocaml.doc ""] | Asc [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order_type =
+  | Desc [@ocaml.doc ""]
+  | Asc [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_by_type =
   | Name [@ocaml.doc ""]
   | Last_changed_date [@ocaml.doc ""]
   | Last_accessed_date [@ocaml.doc ""]
   | Created_date [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_secrets_request = {

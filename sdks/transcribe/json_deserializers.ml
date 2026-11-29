@@ -9,7 +9,7 @@ let vocabulary_state_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "READY" -> READY
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VocabularyState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VocabularyState")
      : vocabulary_state)
     : vocabulary_state)
@@ -135,7 +135,7 @@ let language_code_of_yojson (tree : t) path =
     | `String "ar-SA" -> AR_SA
     | `String "ar-AE" -> AR_AE
     | `String "af-ZA" -> AF_ZA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LanguageCode")
      : language_code)
     : language_code)
@@ -180,8 +180,7 @@ let vocabulary_filter_method_of_yojson (tree : t) path =
     | `String "tag" -> TAG
     | `String "mask" -> MASK
     | `String "remove" -> REMOVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "VocabularyFilterMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VocabularyFilterMethod")
      : vocabulary_filter_method)
     : vocabulary_filter_method)
@@ -217,7 +216,10 @@ let update_vocabulary_request_of_yojson tree path =
      vocabulary_file_uri =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFileUri") _list path;
      phrases = option_of_yojson (value_for_key phrases_of_yojson "Phrases") _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      vocabulary_name =
        value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
    }
@@ -300,7 +302,10 @@ let update_medical_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vocabulary_file_uri = value_for_key_or ~default:"" uri_of_yojson "VocabularyFileUri" _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      vocabulary_name =
        value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
    }
@@ -354,7 +359,7 @@ let participant_role_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER" -> CUSTOMER
     | `String "AGENT" -> AGENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParticipantRole" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParticipantRole")
      : participant_role)
     : participant_role)
@@ -377,8 +382,7 @@ let interruption_filter_of_yojson tree path =
 let transcript_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXACT" -> EXACT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TranscriptFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TranscriptFilterType")
      : transcript_filter_type)
     : transcript_filter_type)
@@ -398,7 +402,9 @@ let transcript_filter_of_yojson tree path =
      absolute_time_range =
        option_of_yojson (value_for_key absolute_time_range_of_yojson "AbsoluteTimeRange") _list path;
      transcript_filter_type =
-       value_for_key transcript_filter_type_of_yojson "TranscriptFilterType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : transcript_filter_type)
+         transcript_filter_type_of_yojson "TranscriptFilterType" _list path;
    }
     : transcript_filter)
 
@@ -408,7 +414,7 @@ let sentiment_value_of_yojson (tree : t) path =
     | `String "NEUTRAL" -> NEUTRAL
     | `String "NEGATIVE" -> NEGATIVE
     | `String "POSITIVE" -> POSITIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SentimentValue" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SentimentValue")
      : sentiment_value)
     : sentiment_value)
@@ -437,7 +443,7 @@ let rule_of_yojson (tree : t) path =
    | "TranscriptFilter" -> TranscriptFilter (transcript_filter_of_yojson value_ path)
    | "InterruptionFilter" -> InterruptionFilter (interruption_filter_of_yojson value_ path)
    | "NonTalkTimeFilter" -> NonTalkTimeFilter (non_talk_time_filter_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Rule" unknown)
+   | unknown -> Unknown_value unknown
     : rule)
 
 let rule_list_of_yojson tree path = list_of_yojson rule_of_yojson tree path
@@ -458,7 +464,7 @@ let input_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "POST_CALL" -> POST_CALL
     | `String "REAL_TIME" -> REAL_TIME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InputType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InputType")
      : input_type)
     : input_type)
@@ -515,7 +521,7 @@ let type__of_yojson (tree : t) path =
   ((match tree with
     | `String "DICTATION" -> DICTATION
     | `String "CONVERSATION" -> CONVERSATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Type" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Type")
      : type_)
     : type_)
@@ -528,8 +534,7 @@ let transcription_job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "QUEUED" -> QUEUED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TranscriptionJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TranscriptionJobStatus")
      : transcription_job_status)
     : transcription_job_status)
@@ -538,7 +543,7 @@ let output_location_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SERVICE_BUCKET" -> SERVICE_BUCKET
     | `String "CUSTOMER_BUCKET" -> CUSTOMER_BUCKET
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OutputLocationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OutputLocationType")
      : output_location_type)
     : output_location_type)
@@ -546,7 +551,7 @@ let output_location_type_of_yojson (tree : t) path =
 let redaction_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PII" -> PII
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RedactionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RedactionType")
      : redaction_type)
     : redaction_type)
@@ -555,7 +560,7 @@ let redaction_output_of_yojson (tree : t) path =
   ((match tree with
     | `String "redacted_and_unredacted" -> REDACTED_AND_UNREDACTED
     | `String "redacted" -> REDACTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RedactionOutput" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RedactionOutput")
      : redaction_output)
     : redaction_output)
@@ -574,7 +579,7 @@ let pii_entity_type_of_yojson (tree : t) path =
     | `String "CREDIT_DEBIT_NUMBER" -> CREDIT_DEBIT_NUMBER
     | `String "BANK_ROUTING" -> BANK_ROUTING
     | `String "BANK_ACCOUNT_NUMBER" -> BANK_ACCOUNT_NUMBER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PiiEntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PiiEntityType")
      : pii_entity_type)
     : pii_entity_type)
@@ -586,8 +591,14 @@ let content_redaction_of_yojson tree path =
   ({
      pii_entity_types =
        option_of_yojson (value_for_key pii_entity_types_of_yojson "PiiEntityTypes") _list path;
-     redaction_output = value_for_key redaction_output_of_yojson "RedactionOutput" _list path;
-     redaction_type = value_for_key redaction_type_of_yojson "RedactionType" _list path;
+     redaction_output =
+       value_for_key_or
+         ~default:(Unknown_value "" : redaction_output)
+         redaction_output_of_yojson "RedactionOutput" _list path;
+     redaction_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : redaction_type)
+         redaction_type_of_yojson "RedactionType" _list path;
    }
     : content_redaction)
 
@@ -619,7 +630,7 @@ let language_code_list_of_yojson tree path = list_of_yojson language_code_item_o
 let toxicity_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ToxicityCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ToxicityCategory")
      : toxicity_category)
     : toxicity_category)
@@ -694,7 +705,7 @@ let media_format_of_yojson (tree : t) path =
     | `String "wav" -> WAV
     | `String "mp4" -> MP4
     | `String "mp3" -> MP3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MediaFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MediaFormat")
      : media_format)
     : media_format)
@@ -765,7 +776,7 @@ let subtitle_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "srt" -> SRT
     | `String "vtt" -> VTT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubtitleFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubtitleFormat")
      : subtitle_format)
     : subtitle_format)
@@ -983,8 +994,7 @@ let medical_transcription_setting_of_yojson tree path =
 let medical_content_identification_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PHI" -> PHI
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MedicalContentIdentificationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MedicalContentIdentificationType")
      : medical_content_identification_type)
     : medical_content_identification_type)
@@ -992,7 +1002,7 @@ let medical_content_identification_type_of_yojson (tree : t) path =
 let specialty_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIMARYCARE" -> PRIMARYCARE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Specialty" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Specialty")
      : specialty)
     : specialty)
@@ -1052,8 +1062,11 @@ let start_medical_transcription_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     type_ = value_for_key type__of_yojson "Type" _list path;
-     specialty = value_for_key specialty_of_yojson "Specialty" _list path;
+     type_ = value_for_key_or ~default:(Unknown_value "" : type_) type__of_yojson "Type" _list path;
+     specialty =
+       value_for_key_or
+         ~default:(Unknown_value "" : specialty)
+         specialty_of_yojson "Specialty" _list path;
      content_identification_type =
        option_of_yojson
          (value_for_key medical_content_identification_type_of_yojson "ContentIdentificationType")
@@ -1080,7 +1093,10 @@ let start_medical_transcription_job_request_of_yojson tree path =
        option_of_yojson
          (value_for_key medical_media_sample_rate_hertz_of_yojson "MediaSampleRateHertz")
          _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      medical_transcription_job_name =
        value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalTranscriptionJobName"
          _list path;
@@ -1093,8 +1109,7 @@ let medical_scribe_job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "QUEUED" -> QUEUED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MedicalScribeJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MedicalScribeJobStatus")
      : medical_scribe_job_status)
     : medical_scribe_job_status)
@@ -1102,8 +1117,7 @@ let medical_scribe_job_status_of_yojson (tree : t) path =
 let medical_scribe_language_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "en-US" -> EN_US
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MedicalScribeLanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MedicalScribeLanguageCode")
      : medical_scribe_language_code)
     : medical_scribe_language_code)
@@ -1126,8 +1140,7 @@ let medical_scribe_note_template_of_yojson (tree : t) path =
     | `String "BIRP" -> BIRP
     | `String "GIRPP" -> GIRPP
     | `String "HISTORY_AND_PHYSICAL" -> HISTORY_AND_PHYSICAL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MedicalScribeNoteTemplate" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MedicalScribeNoteTemplate")
      : medical_scribe_note_template)
     : medical_scribe_note_template)
@@ -1174,8 +1187,7 @@ let medical_scribe_participant_role_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLINICIAN" -> CLINICIAN
     | `String "PATIENT" -> PATIENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MedicalScribeParticipantRole" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MedicalScribeParticipantRole")
      : medical_scribe_participant_role)
     : medical_scribe_participant_role)
@@ -1184,7 +1196,9 @@ let medical_scribe_channel_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      participant_role =
-       value_for_key medical_scribe_participant_role_of_yojson "ParticipantRole" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : medical_scribe_participant_role)
+         medical_scribe_participant_role_of_yojson "ParticipantRole" _list path;
      channel_id =
        value_for_key_or ~default:0 medical_scribe_channel_id_of_yojson "ChannelId" _list path;
    }
@@ -1248,7 +1262,7 @@ let pronouns_of_yojson (tree : t) path =
     | `String "THEY_THEM" -> THEY_THEM
     | `String "SHE_HER" -> SHE_HER
     | `String "HE_HIM" -> HE_HIM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Pronouns" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Pronouns")
      : pronouns)
     : pronouns)
@@ -1322,8 +1336,7 @@ let call_analytics_job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "QUEUED" -> QUEUED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CallAnalyticsJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CallAnalyticsJobStatus")
      : call_analytics_job_status)
     : call_analytics_job_status)
@@ -1331,8 +1344,7 @@ let call_analytics_job_status_of_yojson (tree : t) path =
 let call_analytics_feature_of_yojson (tree : t) path =
   ((match tree with
     | `String "GENERATIVE_SUMMARIZATION" -> GENERATIVE_SUMMARIZATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CallAnalyticsFeature" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CallAnalyticsFeature")
      : call_analytics_feature)
     : call_analytics_feature)
@@ -1341,8 +1353,7 @@ let call_analytics_skipped_reason_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "FAILED_SAFETY_GUIDELINES" -> FAILED_SAFETY_GUIDELINES
     | `String "INSUFFICIENT_CONVERSATION_CONTENT" -> INSUFFICIENT_CONVERSATION_CONTENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CallAnalyticsSkippedReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CallAnalyticsSkippedReasonCode")
      : call_analytics_skipped_reason_code)
     : call_analytics_skipped_reason_code)
@@ -1739,7 +1750,7 @@ let clm_language_code_of_yojson (tree : t) path =
     | `String "es-US" -> ES_US
     | `String "hi-IN" -> HI_IN
     | `String "en-US" -> EN_US
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CLMLanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CLMLanguageCode")
      : clm_language_code)
     : clm_language_code)
@@ -1748,7 +1759,7 @@ let base_model_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "WideBand" -> WIDE_BAND
     | `String "NarrowBand" -> NARROW_BAND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BaseModelName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BaseModelName")
      : base_model_name)
     : base_model_name)
@@ -1758,7 +1769,7 @@ let model_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelStatus")
      : model_status)
     : model_status)
@@ -2172,7 +2183,10 @@ let create_vocabulary_filter_request_of_yojson tree path =
      vocabulary_filter_file_uri =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFilterFileUri") _list path;
      words = option_of_yojson (value_for_key words_of_yojson "Words") _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      vocabulary_filter_name =
        value_for_key_or ~default:"" vocabulary_filter_name_of_yojson "VocabularyFilterName" _list
          path;
@@ -2206,7 +2220,10 @@ let create_vocabulary_request_of_yojson tree path =
      vocabulary_file_uri =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFileUri") _list path;
      phrases = option_of_yojson (value_for_key phrases_of_yojson "Phrases") _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      vocabulary_name =
        value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
    }
@@ -2233,7 +2250,10 @@ let create_medical_vocabulary_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      vocabulary_file_uri = value_for_key_or ~default:"" uri_of_yojson "VocabularyFileUri" _list path;
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      vocabulary_name =
        value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
    }
@@ -2264,8 +2284,14 @@ let create_language_model_request_of_yojson tree path =
              : input_data_config)
          input_data_config_of_yojson "InputDataConfig" _list path;
      model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
-     base_model_name = value_for_key base_model_name_of_yojson "BaseModelName" _list path;
-     language_code = value_for_key clm_language_code_of_yojson "LanguageCode" _list path;
+     base_model_name =
+       value_for_key_or
+         ~default:(Unknown_value "" : base_model_name)
+         base_model_name_of_yojson "BaseModelName" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : clm_language_code)
+         clm_language_code_of_yojson "LanguageCode" _list path;
    }
     : create_language_model_request)
 

@@ -66,7 +66,7 @@ let compression_format_of_yojson (tree : t) path =
     | `String "ZIP" -> ZIP
     | `String "GZIP" -> GZIP
     | `String "UNCOMPRESSED" -> UNCOMPRESSED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CompressionFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CompressionFormat")
      : compression_format)
     : compression_format)
@@ -74,7 +74,7 @@ let compression_format_of_yojson (tree : t) path =
 let no_encryption_config_of_yojson (tree : t) path =
   ((match tree with
     | `String "NoEncryption" -> NoEncryption
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NoEncryptionConfig" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NoEncryptionConfig")
      : no_encryption_config)
     : no_encryption_config)
@@ -149,7 +149,7 @@ let processor_type_of_yojson (tree : t) path =
     | `String "CloudWatchLogProcessing" -> CloudWatchLogProcessing
     | `String "Decompression" -> Decompression
     | `String "RecordDeAggregation" -> RecordDeAggregation
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProcessorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProcessorType")
      : processor_type)
     : processor_type)
@@ -167,8 +167,7 @@ let processor_parameter_name_of_yojson (tree : t) path =
     | `String "MetadataExtractionQuery" -> METADATA_EXTRACTION_QUERY
     | `String "NumberOfRetries" -> LAMBDA_NUMBER_OF_RETRIES
     | `String "LambdaArn" -> LAMBDA_ARN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProcessorParameterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProcessorParameterName")
      : processor_parameter_name)
     : processor_parameter_name)
@@ -180,7 +179,10 @@ let processor_parameter_of_yojson tree path =
   ({
      parameter_value =
        value_for_key_or ~default:"" processor_parameter_value_of_yojson "ParameterValue" _list path;
-     parameter_name = value_for_key processor_parameter_name_of_yojson "ParameterName" _list path;
+     parameter_name =
+       value_for_key_or
+         ~default:(Unknown_value "" : processor_parameter_name)
+         processor_parameter_name_of_yojson "ParameterName" _list path;
    }
     : processor_parameter)
 
@@ -192,7 +194,10 @@ let processor_of_yojson tree path =
   ({
      parameters =
        option_of_yojson (value_for_key processor_parameter_list_of_yojson "Parameters") _list path;
-     type_ = value_for_key processor_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : processor_type)
+         processor_type_of_yojson "Type" _list path;
    }
     : processor)
 
@@ -210,7 +215,7 @@ let s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "Enabled" -> Enabled
     | `String "Disabled" -> Disabled
-    | `String value -> raise (deserialize_unknown_enum_value_error path "S3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3BackupMode")
      : s3_backup_mode)
     : s3_backup_mode)
@@ -305,7 +310,7 @@ let parquet_compression_of_yojson (tree : t) path =
     | `String "SNAPPY" -> SNAPPY
     | `String "GZIP" -> GZIP
     | `String "UNCOMPRESSED" -> UNCOMPRESSED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParquetCompression" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParquetCompression")
      : parquet_compression)
     : parquet_compression)
@@ -316,8 +321,7 @@ let parquet_writer_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "V2" -> V2
     | `String "V1" -> V1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ParquetWriterVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParquetWriterVersion")
      : parquet_writer_version)
     : parquet_writer_version)
@@ -353,7 +357,7 @@ let orc_compression_of_yojson (tree : t) path =
     | `String "SNAPPY" -> SNAPPY
     | `String "ZLIB" -> ZLIB
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OrcCompression" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrcCompression")
      : orc_compression)
     : orc_compression)
@@ -365,7 +369,7 @@ let orc_format_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "V0_12" -> V0_12
     | `String "V0_11" -> V0_11
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OrcFormatVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrcFormatVersion")
      : orc_format_version)
     : orc_format_version)
@@ -535,8 +539,7 @@ let redshift_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "Enabled" -> Enabled
     | `String "Disabled" -> Disabled
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RedshiftS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RedshiftS3BackupMode")
      : redshift_s3_backup_mode)
     : redshift_s3_backup_mode)
@@ -596,8 +599,7 @@ let elasticsearch_index_rotation_period_of_yojson (tree : t) path =
     | `String "OneDay" -> OneDay
     | `String "OneHour" -> OneHour
     | `String "NoRotation" -> NoRotation
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ElasticsearchIndexRotationPeriod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ElasticsearchIndexRotationPeriod")
      : elasticsearch_index_rotation_period)
     : elasticsearch_index_rotation_period)
@@ -635,8 +637,7 @@ let default_document_id_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "NO_DOCUMENT_ID" -> NO_DOCUMENT_ID
     | `String "FIREHOSE_DEFAULT" -> FIREHOSE_DEFAULT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DefaultDocumentIdFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DefaultDocumentIdFormat")
      : default_document_id_format)
     : default_document_id_format)
@@ -645,7 +646,9 @@ let document_id_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_document_id_format =
-       value_for_key default_document_id_format_of_yojson "DefaultDocumentIdFormat" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : default_document_id_format)
+         default_document_id_format_of_yojson "DefaultDocumentIdFormat" _list path;
    }
     : document_id_options)
 
@@ -702,10 +705,7 @@ let amazonopensearchservice_index_rotation_period_of_yojson (tree : t) path =
     | `String "OneDay" -> OneDay
     | `String "OneHour" -> OneHour
     | `String "NoRotation" -> NoRotation
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AmazonopensearchserviceIndexRotationPeriod"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AmazonopensearchserviceIndexRotationPeriod")
      : amazonopensearchservice_index_rotation_period)
     : amazonopensearchservice_index_rotation_period)
@@ -795,7 +795,7 @@ let hec_endpoint_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Event" -> Event
     | `String "Raw" -> Raw
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HECEndpointType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HECEndpointType")
      : hec_endpoint_type)
     : hec_endpoint_type)
@@ -818,7 +818,7 @@ let splunk_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllEvents" -> AllEvents
     | `String "FailedEventsOnly" -> FailedEventsOnly
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SplunkS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SplunkS3BackupMode")
      : splunk_s3_backup_mode)
     : splunk_s3_backup_mode)
@@ -910,7 +910,7 @@ let content_encoding_of_yojson (tree : t) path =
   ((match tree with
     | `String "GZIP" -> GZIP
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContentEncoding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContentEncoding")
      : content_encoding)
     : content_encoding)
@@ -961,8 +961,7 @@ let http_endpoint_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllData" -> AllData
     | `String "FailedDataOnly" -> FailedDataOnly
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "HttpEndpointS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HttpEndpointS3BackupMode")
      : http_endpoint_s3_backup_mode)
     : http_endpoint_s3_backup_mode)
@@ -1098,8 +1097,7 @@ let snowflake_data_loading_option_of_yojson (tree : t) path =
     | `String "VARIANT_CONTENT_AND_METADATA_MAPPING" -> VARIANT_CONTENT_AND_METADATA_MAPPING
     | `String "VARIANT_CONTENT_MAPPING" -> VARIANT_CONTENT_MAPPING
     | `String "JSON_MAPPING" -> JSON_MAPPING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SnowflakeDataLoadingOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnowflakeDataLoadingOption")
      : snowflake_data_loading_option)
     : snowflake_data_loading_option)
@@ -1122,8 +1120,7 @@ let snowflake_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllData" -> AllData
     | `String "FailedDataOnly" -> FailedDataOnly
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SnowflakeS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnowflakeS3BackupMode")
      : snowflake_s3_backup_mode)
     : snowflake_s3_backup_mode)
@@ -1259,7 +1256,7 @@ let iceberg_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllData" -> AllData
     | `String "FailedDataOnly" -> FailedDataOnly
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IcebergS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IcebergS3BackupMode")
      : iceberg_s3_backup_mode)
     : iceberg_s3_backup_mode)
@@ -1491,7 +1488,7 @@ let key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER_MANAGED_CMK" -> CUSTOMER_MANAGED_CMK
     | `String "AWS_OWNED_CMK" -> AWS_OWNED_CMK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyType")
      : key_type)
     : key_type)
@@ -1499,7 +1496,10 @@ let key_type_of_yojson (tree : t) path =
 let delivery_stream_encryption_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     key_type = value_for_key key_type_of_yojson "KeyType" _list path;
+     key_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_type)
+         key_type_of_yojson "KeyType" _list path;
      key_ar_n =
        option_of_yojson (value_for_key awskms_key_arn_for_ss_e_of_yojson "KeyARN") _list path;
    }
@@ -1541,7 +1541,10 @@ let s3_destination_description_of_yojson tree path =
            ({ kms_encryption_config = None; no_encryption_config = None }
              : encryption_configuration)
          encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
-     compression_format = value_for_key compression_format_of_yojson "CompressionFormat" _list path;
+     compression_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : compression_format)
+         compression_format_of_yojson "CompressionFormat" _list path;
      buffering_hints =
        value_for_key_or
          ~default:({ interval_in_seconds = None; size_in_m_bs = None } : buffering_hints)
@@ -1633,7 +1636,10 @@ let splunk_destination_configuration_of_yojson tree path =
             "HECAcknowledgmentTimeoutInSeconds")
          _list path;
      hec_token = option_of_yojson (value_for_key hec_token_of_yojson "HECToken") _list path;
-     hec_endpoint_type = value_for_key hec_endpoint_type_of_yojson "HECEndpointType" _list path;
+     hec_endpoint_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : hec_endpoint_type)
+         hec_endpoint_type_of_yojson "HECEndpointType" _list path;
      hec_endpoint = value_for_key_or ~default:"" hec_endpoint_of_yojson "HECEndpoint" _list path;
    }
     : splunk_destination_configuration)
@@ -1670,7 +1676,7 @@ let connectivity_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIVATE" -> PRIVATE
     | `String "PUBLIC" -> PUBLIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Connectivity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Connectivity")
      : connectivity)
     : connectivity)
@@ -1678,7 +1684,10 @@ let connectivity_of_yojson (tree : t) path =
 let authentication_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     connectivity = value_for_key connectivity_of_yojson "Connectivity" _list path;
+     connectivity =
+       value_for_key_or
+         ~default:(Unknown_value "" : connectivity)
+         connectivity_of_yojson "Connectivity" _list path;
      role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : authentication_configuration)
@@ -1708,7 +1717,7 @@ let database_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PostgreSQL" -> PostgreSQL
     | `String "MySQL" -> MySQL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatabaseType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatabaseType")
      : database_type)
     : database_type)
@@ -1720,7 +1729,7 @@ let ssl_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "Enabled" -> Enabled
     | `String "Disabled" -> Disabled
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SSLMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SSLMode")
      : ssl_mode)
     : ssl_mode)
@@ -1786,7 +1795,7 @@ let snapshot_requested_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "FIREHOSE" -> FIREHOSE
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotRequestedBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotRequestedBy")
      : snapshot_requested_by)
     : snapshot_requested_by)
@@ -1796,7 +1805,7 @@ let snapshot_status_of_yojson (tree : t) path =
     | `String "SUSPENDED" -> SUSPENDED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotStatus")
      : snapshot_status)
     : snapshot_status)
@@ -1821,8 +1830,7 @@ let delivery_stream_failure_type_of_yojson (tree : t) path =
     | `String "VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED" ->
         VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED
     | `String "VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND" -> VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliveryStreamFailureType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryStreamFailureType")
      : delivery_stream_failure_type)
     : delivery_stream_failure_type)
@@ -1831,7 +1839,10 @@ let failure_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      details = value_for_key_or ~default:"" non_empty_string_of_yojson "Details" _list path;
-     type_ = value_for_key delivery_stream_failure_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : delivery_stream_failure_type)
+         delivery_stream_failure_type_of_yojson "Type" _list path;
    }
     : failure_description)
 
@@ -1842,8 +1853,14 @@ let database_snapshot_info_of_yojson tree path =
        option_of_yojson
          (value_for_key failure_description_of_yojson "FailureDescription")
          _list path;
-     status = value_for_key snapshot_status_of_yojson "Status" _list path;
-     requested_by = value_for_key snapshot_requested_by_of_yojson "RequestedBy" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : snapshot_status)
+         snapshot_status_of_yojson "Status" _list path;
+     requested_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : snapshot_requested_by)
+         snapshot_requested_by_of_yojson "RequestedBy" _list path;
      request_timestamp =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -2102,7 +2119,23 @@ let redshift_destination_description_of_yojson tree path =
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_destination_description =
-       value_for_key s3_destination_description_of_yojson "S3DestinationDescription" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration =
+                ({ kms_encryption_config = None; no_encryption_config = None }
+                  : encryption_configuration);
+              compression_format = (Unknown_value "" : compression_format);
+              buffering_hints =
+                ({ interval_in_seconds = None; size_in_m_bs = None } : buffering_hints);
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_description)
+         s3_destination_description_of_yojson "S3DestinationDescription" _list path;
      retry_options =
        option_of_yojson (value_for_key redshift_retry_options_of_yojson "RetryOptions") _list path;
      username = option_of_yojson (value_for_key username_of_yojson "Username") _list path;
@@ -2251,7 +2284,11 @@ let msk_source_configuration_of_yojson tree path =
      read_from_timestamp =
        option_of_yojson (value_for_key read_from_timestamp_of_yojson "ReadFromTimestamp") _list path;
      authentication_configuration =
-       value_for_key authentication_configuration_of_yojson "AuthenticationConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({ connectivity = (Unknown_value "" : connectivity); role_ar_n = "" }
+             : authentication_configuration)
+         authentication_configuration_of_yojson "AuthenticationConfiguration" _list path;
      topic_name = value_for_key_or ~default:"" topic_name_of_yojson "TopicName" _list path;
      msk_cluster_ar_n =
        value_for_key_or ~default:"" msk_cluster_ar_n_of_yojson "MSKClusterARN" _list path;
@@ -2310,7 +2347,7 @@ let delivery_stream_type_of_yojson (tree : t) path =
     | `String "MSKAsSource" -> MSKAsSource
     | `String "KinesisStreamAsSource" -> KinesisStreamAsSource
     | `String "DirectPut" -> DirectPut
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeliveryStreamType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryStreamType")
      : delivery_stream_type)
     : delivery_stream_type)
@@ -2553,8 +2590,7 @@ let delivery_stream_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING_FAILED" -> CREATING_FAILED
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliveryStreamStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryStreamStatus")
      : delivery_stream_status)
     : delivery_stream_status)
@@ -2567,8 +2603,7 @@ let delivery_stream_encryption_status_of_yojson (tree : t) path =
     | `String "ENABLING_FAILED" -> ENABLING_FAILED
     | `String "ENABLING" -> ENABLING
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliveryStreamEncryptionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryStreamEncryptionStatus")
      : delivery_stream_encryption_status)
     : delivery_stream_encryption_status)
@@ -2627,7 +2662,10 @@ let extended_s3_destination_description_of_yojson tree path =
            ({ kms_encryption_config = None; no_encryption_config = None }
              : encryption_configuration)
          encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
-     compression_format = value_for_key compression_format_of_yojson "CompressionFormat" _list path;
+     compression_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : compression_format)
+         compression_format_of_yojson "CompressionFormat" _list path;
      buffering_hints =
        value_for_key_or
          ~default:({ interval_in_seconds = None; size_in_m_bs = None } : buffering_hints)
@@ -2644,8 +2682,7 @@ let elasticsearch_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllDocuments" -> AllDocuments
     | `String "FailedDocumentsOnly" -> FailedDocumentsOnly
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ElasticsearchS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ElasticsearchS3BackupMode")
      : elasticsearch_s3_backup_mode)
     : elasticsearch_s3_backup_mode)
@@ -2705,9 +2742,7 @@ let amazonopensearchservice_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllDocuments" -> AllDocuments
     | `String "FailedDocumentsOnly" -> FailedDocumentsOnly
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AmazonopensearchserviceS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AmazonopensearchserviceS3BackupMode")
      : amazonopensearchservice_s3_backup_mode)
     : amazonopensearchservice_s3_backup_mode)
@@ -2774,9 +2809,7 @@ let amazon_open_search_serverless_s3_backup_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AllDocuments" -> AllDocuments
     | `String "FailedDocumentsOnly" -> FailedDocumentsOnly
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AmazonOpenSearchServerlessS3BackupMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AmazonOpenSearchServerlessS3BackupMode")
      : amazon_open_search_serverless_s3_backup_mode)
     : amazon_open_search_serverless_s3_backup_mode)
@@ -2897,7 +2930,9 @@ let delivery_stream_description_of_yojson tree path =
      version_id =
        value_for_key_or ~default:"" delivery_stream_version_id_of_yojson "VersionId" _list path;
      delivery_stream_type =
-       value_for_key delivery_stream_type_of_yojson "DeliveryStreamType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : delivery_stream_type)
+         delivery_stream_type_of_yojson "DeliveryStreamType" _list path;
      delivery_stream_encryption_configuration =
        option_of_yojson
          (value_for_key delivery_stream_encryption_configuration_of_yojson
@@ -2908,7 +2943,9 @@ let delivery_stream_description_of_yojson tree path =
          (value_for_key failure_description_of_yojson "FailureDescription")
          _list path;
      delivery_stream_status =
-       value_for_key delivery_stream_status_of_yojson "DeliveryStreamStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : delivery_stream_status)
+         delivery_stream_status_of_yojson "DeliveryStreamStatus" _list path;
      delivery_stream_ar_n =
        value_for_key_or ~default:"" delivery_stream_ar_n_of_yojson "DeliveryStreamARN" _list path;
      delivery_stream_name =
@@ -2920,7 +2957,24 @@ let describe_delivery_stream_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delivery_stream_description =
-       value_for_key delivery_stream_description_of_yojson "DeliveryStreamDescription" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              has_more_destinations = false;
+              destinations = [];
+              source = None;
+              last_update_timestamp = None;
+              create_timestamp = None;
+              version_id = "";
+              delivery_stream_type = (Unknown_value "" : delivery_stream_type);
+              delivery_stream_encryption_configuration = None;
+              failure_description = None;
+              delivery_stream_status = (Unknown_value "" : delivery_stream_status);
+              delivery_stream_ar_n = "";
+              delivery_stream_name = "";
+            }
+             : delivery_stream_description)
+         delivery_stream_description_of_yojson "DeliveryStreamDescription" _list path;
    }
     : describe_delivery_stream_output)
 
@@ -3240,7 +3294,10 @@ let database_source_configuration_of_yojson tree path =
      ssl_mode = option_of_yojson (value_for_key ssl_mode_of_yojson "SSLMode") _list path;
      port = value_for_key_or ~default:0 database_port_of_yojson "Port" _list path;
      endpoint = value_for_key_or ~default:"" database_endpoint_of_yojson "Endpoint" _list path;
-     type_ = value_for_key database_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : database_type)
+         database_type_of_yojson "Type" _list path;
    }
     : database_source_configuration)
 

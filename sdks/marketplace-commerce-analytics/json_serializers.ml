@@ -5,6 +5,7 @@ let support_data_set_type_to_yojson (x : support_data_set_type) =
   match x with
   | Test_customer_support_contacts_data -> `String "test_customer_support_contacts_data"
   | Customer_support_contacts_data -> `String "customer_support_contacts_data"
+  | Unknown_value v -> `String v
 
 let data_set_request_id_to_yojson = string_to_yojson
 
@@ -81,6 +82,7 @@ let data_set_type_to_yojson (x : data_set_type) =
   | CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS -> `String "customer_subscriber_annual_subscriptions"
   | CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS ->
       `String "customer_subscriber_hourly_monthly_subscriptions"
+  | Unknown_value v -> `String v
 
 let data_set_publication_date_to_yojson = timestamp_epoch_seconds_to_yojson
 

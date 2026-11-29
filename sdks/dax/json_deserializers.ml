@@ -8,7 +8,7 @@ let network_type_of_yojson (tree : t) path =
     | `String "dual_stack" -> DUAL_STACK
     | `String "ipv6" -> IPV6
     | `String "ipv4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -235,7 +235,7 @@ let sse_status_of_yojson (tree : t) path =
     | `String "DISABLING" -> DISABLING
     | `String "ENABLED" -> ENABLED
     | `String "ENABLING" -> ENABLING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SSEStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SSEStatus")
      : sse_status)
     : sse_status)
@@ -249,8 +249,7 @@ let cluster_endpoint_encryption_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TLS" -> TLS
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClusterEndpointEncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterEndpointEncryptionType")
      : cluster_endpoint_encryption_type)
     : cluster_endpoint_encryption_type)
@@ -409,7 +408,7 @@ let source_type_of_yojson (tree : t) path =
     | `String "SUBNET_GROUP" -> SUBNET_GROUP
     | `String "PARAMETER_GROUP" -> PARAMETER_GROUP
     | `String "CLUSTER" -> CLUSTER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SourceType")
      : source_type)
     : source_type)
@@ -447,7 +446,7 @@ let parameter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "NODE_TYPE_SPECIFIC" -> NODE_TYPE_SPECIFIC
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParameterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParameterType")
      : parameter_type)
     : parameter_type)
@@ -468,7 +467,7 @@ let is_modifiable_of_yojson (tree : t) path =
     | `String "CONDITIONAL" -> CONDITIONAL
     | `String "FALSE" -> FALSE
     | `String "TRUE" -> TRUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IsModifiable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IsModifiable")
      : is_modifiable)
     : is_modifiable)
@@ -477,7 +476,7 @@ let change_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "REQUIRES_REBOOT" -> REQUIRES_REBOOT
     | `String "IMMEDIATE" -> IMMEDIATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChangeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChangeType")
      : change_type)
     : change_type)

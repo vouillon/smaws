@@ -23,6 +23,7 @@ let visibility_type_to_yojson (x : visibility_type) =
   | SHARED -> `String "SHARED"
   | PRIVATE -> `String "PRIVATE"
   | PUBLIC -> `String "PUBLIC"
+  | Unknown_value v -> `String v
 
 let username_to_yojson = string_to_yojson
 
@@ -32,6 +33,7 @@ let authentication_type_to_yojson (x : authentication_type) =
   | USERPOOL -> `String "USERPOOL"
   | SAML -> `String "SAML"
   | API -> `String "API"
+  | Unknown_value v -> `String v
 
 let boolean__to_yojson = bool_to_yojson
 
@@ -53,6 +55,7 @@ let user_stack_association_error_code_to_yojson (x : user_stack_association_erro
   | DIRECTORY_NOT_FOUND -> `String "DIRECTORY_NOT_FOUND"
   | USER_NAME_NOT_FOUND -> `String "USER_NAME_NOT_FOUND"
   | STACK_NOT_FOUND -> `String "STACK_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let user_stack_association_error_to_yojson (x : user_stack_association_error) =
   assoc_to_yojson
@@ -76,9 +79,13 @@ let action_to_yojson (x : action) =
   | FILE_UPLOAD -> `String "FILE_UPLOAD"
   | CLIPBOARD_COPY_TO_LOCAL_DEVICE -> `String "CLIPBOARD_COPY_TO_LOCAL_DEVICE"
   | CLIPBOARD_COPY_FROM_LOCAL_DEVICE -> `String "CLIPBOARD_COPY_FROM_LOCAL_DEVICE"
+  | Unknown_value v -> `String v
 
 let permission_to_yojson (x : permission) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let user_setting_to_yojson (x : user_setting) =
   assoc_to_yojson
@@ -114,6 +121,7 @@ let user_control_mode_to_yojson (x : user_control_mode) =
   | DISABLED -> `String "DISABLED"
   | VIEW_STOP -> `String "VIEW_STOP"
   | VIEW_ONLY -> `String "VIEW_ONLY"
+  | Unknown_value v -> `String v
 
 let usb_device_filter_string_to_yojson = string_to_yojson
 
@@ -121,13 +129,14 @@ let usb_device_filter_strings_to_yojson tree =
   list_to_yojson usb_device_filter_string_to_yojson tree
 
 let usage_report_schedule_to_yojson (x : usage_report_schedule) =
-  match x with DAILY -> `String "DAILY"
+  match x with DAILY -> `String "DAILY" | Unknown_value v -> `String v
 
 let usage_report_execution_error_code_to_yojson (x : usage_report_execution_error_code) =
   match x with
   | INTERNAL_SERVICE_ERROR -> `String "INTERNAL_SERVICE_ERROR"
   | ACCESS_DENIED -> `String "ACCESS_DENIED"
   | RESOURCE_NOT_FOUND -> `String "RESOURCE_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let last_report_generation_execution_error_to_yojson (x : last_report_generation_execution_error) =
   assoc_to_yojson
@@ -167,7 +176,10 @@ let url_redirection_config_to_yojson (x : url_redirection_config) =
 let name_to_yojson = string_to_yojson
 
 let theme_state_to_yojson (x : theme_state) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let theme_title_text_to_yojson = string_to_yojson
 
@@ -177,6 +189,7 @@ let theme_styling_to_yojson (x : theme_styling) =
   | PINK -> `String "PINK"
   | BLUE -> `String "BLUE"
   | LIGHT_BLUE -> `String "LIGHT_BLUE"
+  | Unknown_value v -> `String v
 
 let theme_footer_link_display_name_to_yojson = string_to_yojson
 let theme_footer_link_ur_l_to_yojson = string_to_yojson
@@ -217,7 +230,7 @@ let s3_location_to_yojson (x : s3_location) =
     ]
 
 let theme_attribute_to_yojson (x : theme_attribute) =
-  match x with FOOTER_LINKS -> `String "FOOTER_LINKS"
+  match x with FOOTER_LINKS -> `String "FOOTER_LINKS" | Unknown_value v -> `String v
 
 let theme_attributes_to_yojson tree = list_to_yojson theme_attribute_to_yojson tree
 
@@ -261,6 +274,7 @@ let storage_connector_type_to_yojson (x : storage_connector_type) =
   | ONE_DRIVE -> `String "ONE_DRIVE"
   | GOOGLE_DRIVE -> `String "GOOGLE_DRIVE"
   | HOMEFOLDERS -> `String "HOMEFOLDERS"
+  | Unknown_value v -> `String v
 
 let resource_identifier_to_yojson = string_to_yojson
 let domain_to_yojson = string_to_yojson
@@ -284,6 +298,7 @@ let stack_error_code_to_yojson (x : stack_error_code) =
   match x with
   | INTERNAL_SERVICE_ERROR -> `String "INTERNAL_SERVICE_ERROR"
   | STORAGE_CONNECTOR_ERROR -> `String "STORAGE_CONNECTOR_ERROR"
+  | Unknown_value v -> `String v
 
 let stack_error_to_yojson (x : stack_error) =
   assoc_to_yojson
@@ -304,7 +319,7 @@ let application_settings_response_to_yojson (x : application_settings_response) 
     ]
 
 let access_endpoint_type_to_yojson (x : access_endpoint_type) =
-  match x with STREAMING -> `String "STREAMING"
+  match x with STREAMING -> `String "STREAMING" | Unknown_value v -> `String v
 
 let access_endpoint_to_yojson (x : access_endpoint) =
   assoc_to_yojson
@@ -318,7 +333,7 @@ let embed_host_domain_to_yojson = string_to_yojson
 let embed_host_domains_to_yojson tree = list_to_yojson embed_host_domain_to_yojson tree
 
 let preferred_protocol_to_yojson (x : preferred_protocol) =
-  match x with UDP -> `String "UDP" | TCP -> `String "TCP"
+  match x with UDP -> `String "UDP" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let streaming_experience_settings_to_yojson (x : streaming_experience_settings) =
   assoc_to_yojson
@@ -333,6 +348,7 @@ let agent_action_to_yojson (x : agent_action) =
   | FORWARD_MCP_TOOLS -> `String "FORWARD_MCP_TOOLS"
   | COMPUTER_INPUT -> `String "COMPUTER_INPUT"
   | COMPUTER_VISION -> `String "COMPUTER_VISION"
+  | Unknown_value v -> `String v
 
 let agent_access_setting_to_yojson (x : agent_access_setting) =
   assoc_to_yojson
@@ -345,10 +361,10 @@ let agent_access_setting_list_to_yojson tree = list_to_yojson agent_access_setti
 let s3_bucket_arn_to_yojson = string_to_yojson
 
 let screen_resolution_to_yojson (x : screen_resolution) =
-  match x with W_1280xH_720 -> `String "W_1280xH_720"
+  match x with W_1280xH_720 -> `String "W_1280xH_720" | Unknown_value v -> `String v
 
 let screen_image_format_to_yojson (x : screen_image_format) =
-  match x with JPEG -> `String "JPEG" | PNG -> `String "PNG"
+  match x with JPEG -> `String "JPEG" | PNG -> `String "PNG" | Unknown_value v -> `String v
 
 let agent_access_config_to_yojson (x : agent_access_config) =
   assoc_to_yojson
@@ -407,6 +423,7 @@ let stack_attribute_to_yojson (x : stack_attribute) =
   | STORAGE_CONNECTOR_GOOGLE_DRIVE -> `String "STORAGE_CONNECTOR_GOOGLE_DRIVE"
   | STORAGE_CONNECTOR_HOMEFOLDERS -> `String "STORAGE_CONNECTOR_HOMEFOLDERS"
   | STORAGE_CONNECTORS -> `String "STORAGE_CONNECTORS"
+  | Unknown_value v -> `String v
 
 let stack_attributes_to_yojson tree = list_to_yojson stack_attribute_to_yojson tree
 
@@ -486,6 +503,7 @@ let fleet_type_to_yojson (x : fleet_type) =
   | ELASTIC -> `String "ELASTIC"
   | ON_DEMAND -> `String "ON_DEMAND"
   | ALWAYS_ON -> `String "ALWAYS_ON"
+  | Unknown_value v -> `String v
 
 let compute_capacity_status_to_yojson (x : compute_capacity_status) =
   assoc_to_yojson
@@ -511,6 +529,7 @@ let fleet_state_to_yojson (x : fleet_state) =
   | STOPPING -> `String "STOPPING"
   | RUNNING -> `String "RUNNING"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let fleet_error_code_to_yojson (x : fleet_error_code) =
   match x with
@@ -551,6 +570,7 @@ let fleet_error_code_to_yojson (x : fleet_error_code) =
       `String "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION"
   | IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION ->
       `String "IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"
+  | Unknown_value v -> `String v
 
 let fleet_error_to_yojson (x : fleet_error) =
   assoc_to_yojson
@@ -573,7 +593,7 @@ let domain_join_info_to_yojson (x : domain_join_info) =
     ]
 
 let stream_view_to_yojson (x : stream_view) =
-  match x with DESKTOP -> `String "DESKTOP" | APP -> `String "APP"
+  match x with DESKTOP -> `String "DESKTOP" | APP -> `String "APP" | Unknown_value v -> `String v
 
 let platform_type_to_yojson (x : platform_type) =
   match x with
@@ -586,6 +606,7 @@ let platform_type_to_yojson (x : platform_type) =
   | WINDOWS_SERVER_2019 -> `String "WINDOWS_SERVER_2019"
   | WINDOWS_SERVER_2016 -> `String "WINDOWS_SERVER_2016"
   | WINDOWS -> `String "WINDOWS"
+  | Unknown_value v -> `String v
 
 let fleet_to_yojson (x : fleet) =
   assoc_to_yojson
@@ -644,6 +665,7 @@ let fleet_attribute_to_yojson (x : fleet_attribute) =
   | DOMAIN_JOIN_INFO -> `String "DOMAIN_JOIN_INFO"
   | VPC_CONFIGURATION_SECURITY_GROUP_IDS -> `String "VPC_CONFIGURATION_SECURITY_GROUP_IDS"
   | VPC_CONFIGURATION -> `String "VPC_CONFIGURATION"
+  | Unknown_value v -> `String v
 
 let fleet_attributes_to_yojson tree = list_to_yojson fleet_attribute_to_yojson tree
 
@@ -685,7 +707,10 @@ let request_limit_exceeded_exception_to_yojson (x : request_limit_exceeded_excep
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let app_visibility_to_yojson (x : app_visibility) =
-  match x with ASSOCIATED -> `String "ASSOCIATED" | ALL -> `String "ALL"
+  match x with
+  | ASSOCIATED -> `String "ASSOCIATED"
+  | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let entitlement_attribute_to_yojson (x : entitlement_attribute) =
   assoc_to_yojson
@@ -739,6 +764,7 @@ let certificate_based_auth_status_to_yojson (x : certificate_based_auth_status) 
   | ENABLED_NO_DIRECTORY_LOGIN_FALLBACK -> `String "ENABLED_NO_DIRECTORY_LOGIN_FALLBACK"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let certificate_based_auth_properties_to_yojson (x : certificate_based_auth_properties) =
   assoc_to_yojson
@@ -811,6 +837,7 @@ let application_attribute_to_yojson (x : application_attribute) =
   match x with
   | WORKING_DIRECTORY -> `String "WORKING_DIRECTORY"
   | LAUNCH_PARAMETERS -> `String "LAUNCH_PARAMETERS"
+  | Unknown_value v -> `String v
 
 let application_attributes_to_yojson tree = list_to_yojson application_attribute_to_yojson tree
 
@@ -830,7 +857,7 @@ let update_application_request_to_yojson (x : update_application_request) =
     ]
 
 let app_block_builder_platform_type_to_yojson (x : app_block_builder_platform_type) =
-  match x with WINDOWS_SERVER_2019 -> `String "WINDOWS_SERVER_2019"
+  match x with WINDOWS_SERVER_2019 -> `String "WINDOWS_SERVER_2019" | Unknown_value v -> `String v
 
 let app_block_builder_state_to_yojson (x : app_block_builder_state) =
   match x with
@@ -838,6 +865,7 @@ let app_block_builder_state_to_yojson (x : app_block_builder_state) =
   | STOPPING -> `String "STOPPING"
   | RUNNING -> `String "RUNNING"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let resource_error_to_yojson (x : resource_error) =
   assoc_to_yojson
@@ -851,7 +879,7 @@ let resource_errors_to_yojson tree = list_to_yojson resource_error_to_yojson tre
 
 let app_block_builder_state_change_reason_code_to_yojson
     (x : app_block_builder_state_change_reason_code) =
-  match x with INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  match x with INTERNAL_ERROR -> `String "INTERNAL_ERROR" | Unknown_value v -> `String v
 
 let app_block_builder_state_change_reason_to_yojson (x : app_block_builder_state_change_reason) =
   assoc_to_yojson
@@ -892,6 +920,7 @@ let app_block_builder_attribute_to_yojson (x : app_block_builder_attribute) =
   | VPC_CONFIGURATION_SECURITY_GROUP_IDS -> `String "VPC_CONFIGURATION_SECURITY_GROUP_IDS"
   | ACCESS_ENDPOINTS -> `String "ACCESS_ENDPOINTS"
   | IAM_ROLE_ARN -> `String "IAM_ROLE_ARN"
+  | Unknown_value v -> `String v
 
 let app_block_builder_attributes_to_yojson tree =
   list_to_yojson app_block_builder_attribute_to_yojson tree
@@ -952,11 +981,13 @@ let image_builder_state_to_yojson (x : image_builder_state) =
   | RUNNING -> `String "RUNNING"
   | UPDATING_AGENT -> `String "UPDATING_AGENT"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let image_builder_state_change_reason_code_to_yojson (x : image_builder_state_change_reason_code) =
   match x with
   | IMAGE_UNAVAILABLE -> `String "IMAGE_UNAVAILABLE"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let image_builder_state_change_reason_to_yojson (x : image_builder_state_change_reason) =
   assoc_to_yojson
@@ -976,7 +1007,7 @@ let network_access_configuration_to_yojson (x : network_access_configuration) =
 let appstream_agent_version_to_yojson = string_to_yojson
 
 let latest_appstream_agent_version_to_yojson (x : latest_appstream_agent_version) =
-  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE"
+  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE" | Unknown_value v -> `String v
 
 let image_builder_to_yojson (x : image_builder) =
   assoc_to_yojson
@@ -1072,6 +1103,7 @@ let software_deployment_status_to_yojson (x : software_deployment_status) =
   | INSTALLED -> `String "INSTALLED"
   | PENDING_INSTALLATION -> `String "PENDING_INSTALLATION"
   | STAGED_FOR_INSTALLATION -> `String "STAGED_FOR_INSTALLATION"
+  | Unknown_value v -> `String v
 
 let error_details_to_yojson (x : error_details) =
   assoc_to_yojson
@@ -1107,15 +1139,20 @@ let session_state_to_yojson (x : session_state) =
   | EXPIRED -> `String "EXPIRED"
   | PENDING -> `String "PENDING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let session_connection_state_to_yojson (x : session_connection_state) =
-  match x with NOT_CONNECTED -> `String "NOT_CONNECTED" | CONNECTED -> `String "CONNECTED"
+  match x with
+  | NOT_CONNECTED -> `String "NOT_CONNECTED"
+  | CONNECTED -> `String "CONNECTED"
+  | Unknown_value v -> `String v
 
 let instance_drain_status_to_yojson (x : instance_drain_status) =
   match x with
   | NOT_APPLICABLE -> `String "NOT_APPLICABLE"
   | DRAINING -> `String "DRAINING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let session_to_yojson (x : session) =
   assoc_to_yojson
@@ -1173,6 +1210,7 @@ let export_image_task_state_to_yojson (x : export_image_task_state) =
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | EXPORTING -> `String "EXPORTING"
+  | Unknown_value v -> `String v
 
 let export_image_task_to_yojson (x : export_image_task) =
   assoc_to_yojson
@@ -1471,6 +1509,7 @@ let image_state_to_yojson (x : image_state) =
   | FAILED -> `String "FAILED"
   | AVAILABLE -> `String "AVAILABLE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let image_state_change_reason_code_to_yojson (x : image_state_change_reason_code) =
   match x with
@@ -1479,6 +1518,7 @@ let image_state_change_reason_code_to_yojson (x : image_state_change_reason_code
   | IMAGE_COPY_FAILURE -> `String "IMAGE_COPY_FAILURE"
   | IMAGE_BUILDER_NOT_AVAILABLE -> `String "IMAGE_BUILDER_NOT_AVAILABLE"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let image_state_change_reason_to_yojson (x : image_state_change_reason) =
   assoc_to_yojson
@@ -1490,13 +1530,20 @@ let image_state_change_reason_to_yojson (x : image_state_change_reason) =
 let applications_to_yojson tree = list_to_yojson application_to_yojson tree
 
 let dynamic_app_providers_enabled_to_yojson (x : dynamic_app_providers_enabled) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let image_shared_with_others_to_yojson (x : image_shared_with_others) =
-  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE"
+  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE" | Unknown_value v -> `String v
 
 let image_type_to_yojson (x : image_type) =
-  match x with BYOL -> `String "BYOL" | NATIVE -> `String "NATIVE" | CUSTOM -> `String "CUSTOM"
+  match x with
+  | BYOL -> `String "BYOL"
+  | NATIVE -> `String "NATIVE"
+  | CUSTOM -> `String "CUSTOM"
+  | Unknown_value v -> `String v
 
 let image_to_yojson (x : image) =
   assoc_to_yojson
@@ -1724,10 +1771,16 @@ let describe_application_fleet_associations_request_to_yojson
     ]
 
 let packaging_type_to_yojson (x : packaging_type) =
-  match x with APPSTREAM2 -> `String "APPSTREAM2" | CUSTOM -> `String "CUSTOM"
+  match x with
+  | APPSTREAM2 -> `String "APPSTREAM2"
+  | CUSTOM -> `String "CUSTOM"
+  | Unknown_value v -> `String v
 
 let app_block_state_to_yojson (x : app_block_state) =
-  match x with ACTIVE -> `String "ACTIVE" | INACTIVE -> `String "INACTIVE"
+  match x with
+  | ACTIVE -> `String "ACTIVE"
+  | INACTIVE -> `String "INACTIVE"
+  | Unknown_value v -> `String v
 
 let app_block_to_yojson (x : app_block) =
   assoc_to_yojson
@@ -1887,7 +1940,10 @@ let delete_app_block_request_to_yojson (x : delete_app_block_request) =
 let create_user_result_to_yojson = unit_to_yojson
 
 let message_action_to_yojson (x : message_action) =
-  match x with RESEND -> `String "RESEND" | SUPPRESS -> `String "SUPPRESS"
+  match x with
+  | RESEND -> `String "RESEND"
+  | SUPPRESS -> `String "SUPPRESS"
+  | Unknown_value v -> `String v
 
 let create_user_request_to_yojson (x : create_user_request) =
   assoc_to_yojson
@@ -1997,6 +2053,7 @@ let agent_software_version_to_yojson (x : agent_software_version) =
   match x with
   | ALWAYS_LATEST -> `String "ALWAYS_LATEST"
   | CURRENT_LATEST -> `String "CURRENT_LATEST"
+  | Unknown_value v -> `String v
 
 let app_name_to_yojson = string_to_yojson
 let app_display_name_to_yojson = string_to_yojson

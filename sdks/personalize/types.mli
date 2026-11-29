@@ -288,7 +288,10 @@ type nonrec update_campaign_response = {
 
 type nonrec ranking_influence_weight = float [@@ocaml.doc ""]
 
-type nonrec ranking_influence_type = FRESHNESS [@ocaml.doc ""] | POPULARITY [@ocaml.doc ""]
+type nonrec ranking_influence_type =
+  | FRESHNESS [@ocaml.doc ""]
+  | POPULARITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ranking_influence = (ranking_influence_type * ranking_influence_weight) list
@@ -386,12 +389,17 @@ type nonrec tuned_hpo_params = {
 
 type nonrec tunable = bool [@@ocaml.doc ""]
 
-type nonrec training_type = MANUAL [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec training_type =
+  | MANUAL [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec training_mode =
   | AUTOTRAIN [@ocaml.doc ""]
   | UPDATE [@ocaml.doc ""]
   | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_input_mode = string [@@ocaml.doc ""]
@@ -667,6 +675,7 @@ type nonrec objective_sensitivity =
   | HIGH [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec optimization_objective = {
@@ -896,7 +905,11 @@ type nonrec solution = {
    https://docs.aws.amazon.com/personalize/latest/dg/cloning-solution.html }clone the solution} \
    with the Amazon Personalize console or create a new one."]
 
-type nonrec domain = VIDEO_ON_DEMAND [@ocaml.doc ""] | ECOMMERCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec domain =
+  | VIDEO_ON_DEMAND [@ocaml.doc ""]
+  | ECOMMERCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dataset_schema_summary = {
   domain : domain option;
@@ -1030,7 +1043,10 @@ type nonrec recipes = recipe_summary list [@@ocaml.doc ""]
 
 type nonrec recipe_type = string [@@ocaml.doc ""]
 
-type nonrec recipe_provider = SERVICE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recipe_provider =
+  | SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
 
@@ -1376,7 +1392,11 @@ type nonrec list_datasets_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec import_mode = INCREMENTAL [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec import_mode =
+  | INCREMENTAL [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dataset_import_job_summary = {
   import_mode : import_mode option;
@@ -1662,6 +1682,7 @@ type nonrec list_batch_segment_jobs_request = {
 type nonrec batch_inference_job_mode =
   | THEME_GENERATION [@ocaml.doc ""]
   | BATCH_INFERENCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_inference_job_summary = {
@@ -1717,7 +1738,11 @@ type nonrec list_batch_inference_jobs_request = {
 
 type nonrec integer = int [@@ocaml.doc ""]
 
-type nonrec ingestion_mode = ALL [@ocaml.doc ""] | PUT [@ocaml.doc ""] | BULK [@ocaml.doc ""]
+type nonrec ingestion_mode =
+  | ALL [@ocaml.doc ""]
+  | PUT [@ocaml.doc ""]
+  | BULK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_solution_metrics_response = {

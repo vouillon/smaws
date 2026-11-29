@@ -10,7 +10,7 @@ let day_of_week_of_yojson (tree : t) path =
     | `String "WED" -> WED
     | `String "TUE" -> TUE
     | `String "MON" -> MON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DayOfWeek" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DayOfWeek")
      : day_of_week)
     : day_of_week)
@@ -33,7 +33,10 @@ let weekly_setting_of_yojson tree path =
        value_for_key_or
          ~default:({ minute_of_hour = 0; hour_of_day = 0 } : hand_off_time)
          hand_off_time_of_yojson "HandOffTime" _list path;
-     day_of_week = value_for_key day_of_week_of_yojson "DayOfWeek" _list path;
+     day_of_week =
+       value_for_key_or
+         ~default:(Unknown_value "" : day_of_week)
+         day_of_week_of_yojson "DayOfWeek" _list path;
    }
     : weekly_setting)
 
@@ -45,8 +48,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "FIELD_VALIDATION_FAILED" -> FIELD_VALIDATION_FAILED
     | `String "CANNOT_PARSE" -> CANNOT_PARSE
     | `String "UNKNOWN_OPERATION" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -448,7 +450,7 @@ let shift_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "OVERRIDDEN" -> OVERRIDDEN
     | `String "REGULAR" -> REGULAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShiftType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShiftType")
      : shift_type)
     : shift_type)
@@ -752,7 +754,7 @@ let contact_type_of_yojson (tree : t) path =
     | `String "ONCALL_SCHEDULE" -> ONCALL_SCHEDULE
     | `String "ESCALATION" -> ESCALATION
     | `String "PERSONAL" -> PERSONAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContactType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContactType")
      : contact_type)
     : contact_type)
@@ -761,7 +763,10 @@ let resolution_contact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      stage_index = option_of_yojson (value_for_key stage_index_of_yojson "StageIndex") _list path;
-     type_ = value_for_key contact_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : contact_type)
+         contact_type_of_yojson "Type" _list path;
      contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path;
    }
     : resolution_contact)
@@ -792,7 +797,7 @@ let receipt_type_of_yojson (tree : t) path =
     | `String "READ" -> READ
     | `String "ERROR" -> ERROR
     | `String "DELIVERED" -> DELIVERED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReceiptType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReceiptType")
      : receipt_type)
     : receipt_type)
@@ -807,7 +812,10 @@ let receipt_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          date_time_of_yojson "ReceiptTime" _list path;
      receipt_info = option_of_yojson (value_for_key receipt_info_of_yojson "ReceiptInfo") _list path;
-     receipt_type = value_for_key receipt_type_of_yojson "ReceiptType" _list path;
+     receipt_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : receipt_type)
+         receipt_type_of_yojson "ReceiptType" _list path;
      contact_channel_arn =
        option_of_yojson (value_for_key ssm_contacts_arn_of_yojson "ContactChannelArn") _list path;
    }
@@ -871,7 +879,10 @@ let contact_alias_of_yojson = string_of_yojson
 let contact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key contact_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : contact_type)
+         contact_type_of_yojson "Type" _list path;
      display_name = option_of_yojson (value_for_key contact_name_of_yojson "DisplayName") _list path;
      alias = value_for_key_or ~default:"" contact_alias_of_yojson "Alias" _list path;
      contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path;
@@ -904,7 +915,7 @@ let channel_type_of_yojson (tree : t) path =
     | `String "EMAIL" -> EMAIL
     | `String "VOICE" -> VOICE
     | `String "SMS" -> SMS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChannelType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChannelType")
      : channel_type)
     : channel_type)
@@ -913,7 +924,7 @@ let activation_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_ACTIVATED" -> NOT_ACTIVATED
     | `String "ACTIVATED" -> ACTIVATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActivationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActivationStatus")
      : activation_status)
     : activation_status)
@@ -921,7 +932,10 @@ let activation_status_of_yojson (tree : t) path =
 let contact_channel_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activation_status = value_for_key activation_status_of_yojson "ActivationStatus" _list path;
+     activation_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : activation_status)
+         activation_status_of_yojson "ActivationStatus" _list path;
      delivery_address =
        value_for_key_or
          ~default:({ simple_address = None } : contact_channel_address)
@@ -1034,7 +1048,10 @@ let get_contact_channel_result_of_yojson tree path =
        value_for_key_or
          ~default:({ simple_address = None } : contact_channel_address)
          contact_channel_address_of_yojson "DeliveryAddress" _list path;
-     type_ = value_for_key channel_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : channel_type)
+         channel_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" channel_name_of_yojson "Name" _list path;
      contact_channel_arn =
        value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelArn" _list path;
@@ -1057,7 +1074,10 @@ let get_contact_result_of_yojson tree path =
        value_for_key_or
          ~default:({ rotation_ids = None; stages = None } : plan)
          plan_of_yojson "Plan" _list path;
-     type_ = value_for_key contact_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : contact_type)
+         contact_type_of_yojson "Type" _list path;
      display_name = option_of_yojson (value_for_key contact_name_of_yojson "DisplayName") _list path;
      alias = value_for_key_or ~default:"" contact_alias_of_yojson "Alias" _list path;
      contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path;
@@ -1263,7 +1283,10 @@ let create_contact_channel_request_of_yojson tree path =
        value_for_key_or
          ~default:({ simple_address = None } : contact_channel_address)
          contact_channel_address_of_yojson "DeliveryAddress" _list path;
-     type_ = value_for_key channel_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : channel_type)
+         channel_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" channel_name_of_yojson "Name" _list path;
      contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
    }
@@ -1284,7 +1307,10 @@ let create_contact_request_of_yojson tree path =
        value_for_key_or
          ~default:({ rotation_ids = None; stages = None } : plan)
          plan_of_yojson "Plan" _list path;
-     type_ = value_for_key contact_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : contact_type)
+         contact_type_of_yojson "Type" _list path;
      display_name = option_of_yojson (value_for_key contact_name_of_yojson "DisplayName") _list path;
      alias = value_for_key_or ~default:"" contact_alias_of_yojson "Alias" _list path;
    }
@@ -1314,7 +1340,7 @@ let accept_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "READ" -> READ
     | `String "DELIVERED" -> DELIVERED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AcceptType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AcceptType")
      : accept_type)
     : accept_type)
@@ -1325,8 +1351,7 @@ let accept_code_validation_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENFORCE" -> ENFORCE
     | `String "IGNORE" -> IGNORE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AcceptCodeValidation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AcceptCodeValidation")
      : accept_code_validation)
     : accept_code_validation)
@@ -1340,7 +1365,10 @@ let accept_page_request_of_yojson tree path =
          _list path;
      accept_code = value_for_key_or ~default:"" accept_code_of_yojson "AcceptCode" _list path;
      note = option_of_yojson (value_for_key receipt_info_of_yojson "Note") _list path;
-     accept_type = value_for_key accept_type_of_yojson "AcceptType" _list path;
+     accept_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : accept_type)
+         accept_type_of_yojson "AcceptType" _list path;
      contact_channel_id =
        option_of_yojson (value_for_key ssm_contacts_arn_of_yojson "ContactChannelId") _list path;
      page_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "PageId" _list path;

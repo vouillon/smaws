@@ -32,6 +32,7 @@ type nonrec statement_status_string =
   | FINISHED [@ocaml.doc ""]
   | ABORTED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec statement_string = string [@@ocaml.doc ""]
@@ -85,6 +86,7 @@ type nonrec status_string =
   | ABORTED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec statement_string_list = statement_string list [@@ocaml.doc ""]
@@ -110,7 +112,11 @@ type nonrec sql_parameter = {
 
 type nonrec sql_parameters_list = sql_parameter list [@@ocaml.doc ""]
 
-type nonrec result_format_string = JSON [@ocaml.doc ""] | CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec result_format_string =
+  | JSON [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec statement_data = {
   session_id : uui_d option; [@ocaml.doc "The session identifier of the query."]
@@ -160,6 +166,8 @@ type nonrec field =
   | LongValue of boxed_long [@ocaml.doc "A value of the long data type."]
   | BooleanValue of boxed_boolean [@ocaml.doc "A value of the Boolean data type."]
   | IsNull of boxed_boolean [@ocaml.doc "A value that indicates whether the data is NULL."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A data value in a column."]
 
 type nonrec field_list = field list [@@ocaml.doc ""]
@@ -443,6 +451,8 @@ type nonrec list_databases_request = {
 
 type nonrec query_records =
   | CSVRecords of string_ [@ocaml.doc "The results of the SQL statement in CSV format."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The results of the SQL statement."]
 
 type nonrec formatted_sql_records = query_records list [@@ocaml.doc ""]

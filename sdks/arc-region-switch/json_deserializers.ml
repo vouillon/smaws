@@ -6,8 +6,7 @@ let workflow_target_action_of_yojson (tree : t) path =
     | `String "postRecovery" -> POST_RECOVERY
     | `String "deactivate" -> DEACTIVATE
     | `String "activate" -> ACTIVATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkflowTargetAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowTargetAction")
      : workflow_target_action)
     : workflow_target_action)
@@ -37,7 +36,7 @@ let region_to_run_in_of_yojson (tree : t) path =
     | `String "activeRegion" -> ACTIVE_REGION
     | `String "deactivatingRegion" -> DEACTIVATING_REGION
     | `String "activatingRegion" -> ACTIVATING_REGION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RegionToRunIn" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RegionToRunIn")
      : region_to_run_in)
     : region_to_run_in)
@@ -45,8 +44,7 @@ let region_to_run_in_of_yojson (tree : t) path =
 let lambda_ungraceful_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "skip" -> SKIP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaUngracefulBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaUngracefulBehavior")
      : lambda_ungraceful_behavior)
     : lambda_ungraceful_behavior)
@@ -67,7 +65,10 @@ let custom_action_lambda_configuration_of_yojson tree path =
   ({
      ungraceful =
        option_of_yojson (value_for_key lambda_ungraceful_of_yojson "ungraceful") _list path;
-     region_to_run = value_for_key region_to_run_in_of_yojson "regionToRun" _list path;
+     region_to_run =
+       value_for_key_or
+         ~default:(Unknown_value "" : region_to_run_in)
+         region_to_run_in_of_yojson "regionToRun" _list path;
      retry_interval_minutes =
        value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.float__of_yojson
          "retryIntervalMinutes" _list path;
@@ -109,8 +110,7 @@ let ec2_asg_capacity_monitoring_approach_of_yojson (tree : t) path =
   ((match tree with
     | `String "autoscalingMaxInLast24Hours" -> AUTOSCALING_MAX_IN_LAST_24_HOURS
     | `String "sampledMaxInLast24Hours" -> SAMPLED_MAX_IN_LAST_24_HOURS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "Ec2AsgCapacityMonitoringApproach" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Ec2AsgCapacityMonitoringApproach")
      : ec2_asg_capacity_monitoring_approach)
     : ec2_asg_capacity_monitoring_approach)
@@ -155,8 +155,7 @@ let routing_control_state_change_of_yojson (tree : t) path =
   ((match tree with
     | `String "Off" -> OFF
     | `String "On" -> ON
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RoutingControlStateChange" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RoutingControlStateChange")
      : routing_control_state_change)
     : routing_control_state_change)
@@ -164,7 +163,10 @@ let routing_control_state_change_of_yojson (tree : t) path =
 let arc_routing_control_state_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state = value_for_key routing_control_state_change_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : routing_control_state_change)
+         routing_control_state_change_of_yojson "state" _list path;
      routing_control_arn =
        value_for_key_or ~default:"" routing_control_arn_of_yojson "routingControlArn" _list path;
    }
@@ -200,8 +202,7 @@ let global_aurora_default_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
     | `String "switchoverOnly" -> SWITCHOVER_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GlobalAuroraDefaultBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GlobalAuroraDefaultBehavior")
      : global_aurora_default_behavior)
     : global_aurora_default_behavior)
@@ -209,8 +210,7 @@ let global_aurora_default_behavior_of_yojson (tree : t) path =
 let global_aurora_ungraceful_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GlobalAuroraUngracefulBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GlobalAuroraUngracefulBehavior")
      : global_aurora_ungraceful_behavior)
     : global_aurora_ungraceful_behavior)
@@ -305,8 +305,7 @@ let ecs_capacity_monitoring_approach_of_yojson (tree : t) path =
   ((match tree with
     | `String "containerInsightsMaxInLast24Hours" -> CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS
     | `String "sampledMaxInLast24Hours" -> SAMPLED_MAX_IN_LAST_24_HOURS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EcsCapacityMonitoringApproach" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EcsCapacityMonitoringApproach")
      : ecs_capacity_monitoring_approach)
     : ecs_capacity_monitoring_approach)
@@ -401,8 +400,7 @@ let eks_resource_scaling_ungraceful_of_yojson tree path =
 let eks_capacity_monitoring_approach_of_yojson (tree : t) path =
   ((match tree with
     | `String "sampledMaxInLast24Hours" -> SAMPLED_MAX_IN_LAST_24_HOURS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EksCapacityMonitoringApproach" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EksCapacityMonitoringApproach")
      : eks_capacity_monitoring_approach)
     : eks_capacity_monitoring_approach)
@@ -485,8 +483,7 @@ let document_db_default_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
     | `String "switchoverOnly" -> SWITCHOVER_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DocumentDbDefaultBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DocumentDbDefaultBehavior")
      : document_db_default_behavior)
     : document_db_default_behavior)
@@ -494,8 +491,7 @@ let document_db_default_behavior_of_yojson (tree : t) path =
 let document_db_ungraceful_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DocumentDbUngracefulBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DocumentDbUngracefulBehavior")
      : document_db_ungraceful_behavior)
     : document_db_ungraceful_behavior)
@@ -589,8 +585,7 @@ let event_source_mapping_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "disable" -> DISABLE
     | `String "enable" -> ENABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EventSourceMappingAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventSourceMappingAction")
      : event_source_mapping_action)
     : event_source_mapping_action)
@@ -616,10 +611,7 @@ let region_event_source_mapping_map_of_yojson tree path =
 let lambda_event_source_mapping_ungraceful_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "skip" -> SKIP
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "LambdaEventSourceMappingUngracefulBehavior"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaEventSourceMappingUngracefulBehavior")
      : lambda_event_source_mapping_ungraceful_behavior)
     : lambda_event_source_mapping_ungraceful_behavior)
@@ -645,7 +637,10 @@ let lambda_event_source_mapping_configuration_of_yojson tree path =
      region_event_source_mappings =
        value_for_key_or ~default:[] region_event_source_mapping_map_of_yojson
          "regionEventSourceMappings" _list path;
-     action = value_for_key event_source_mapping_action_of_yojson "action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : event_source_mapping_action)
+         event_source_mapping_action_of_yojson "action" _list path;
      timeout_minutes =
        Some
          (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
@@ -716,8 +711,7 @@ let neptune_default_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
     | `String "switchoverOnly" -> SWITCHOVER_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NeptuneDefaultBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NeptuneDefaultBehavior")
      : neptune_default_behavior)
     : neptune_default_behavior)
@@ -725,8 +719,7 @@ let neptune_default_behavior_of_yojson (tree : t) path =
 let neptune_ungraceful_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "failover" -> FAILOVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NeptuneUngracefulBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NeptuneUngracefulBehavior")
      : neptune_ungraceful_behavior)
     : neptune_ungraceful_behavior)
@@ -794,7 +787,7 @@ let execution_block_type_of_yojson (tree : t) path =
     | `String "AuroraGlobalDatabase" -> AURORA
     | `String "ManualApproval" -> EXECUTION_APPROVAL
     | `String "CustomActionLambda" -> CUSTOM_ACTION_LAMBDA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionBlockType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionBlockType")
      : execution_block_type)
     : execution_block_type)
@@ -837,8 +830,7 @@ let rec execution_block_configuration_of_yojson (tree : t) path =
        Ec2AsgCapacityIncreaseConfig (ec2_asg_capacity_increase_configuration_of_yojson value_ path)
    | "customActionLambdaConfig" ->
        CustomActionLambdaConfig (custom_action_lambda_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ExecutionBlockConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : execution_block_configuration)
 
 and parallel_execution_block_configuration_of_yojson tree path =
@@ -850,10 +842,13 @@ and step_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_block_type =
-       value_for_key execution_block_type_of_yojson "executionBlockType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_block_type)
+         execution_block_type_of_yojson "executionBlockType" _list path;
      execution_block_configuration =
-       value_for_key execution_block_configuration_of_yojson "executionBlockConfiguration" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_block_configuration)
+         execution_block_configuration_of_yojson "executionBlockConfiguration" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
@@ -875,7 +870,9 @@ let workflow_of_yojson tree path =
      workflow_target_region =
        option_of_yojson (value_for_key region_of_yojson "workflowTargetRegion") _list path;
      workflow_target_action =
-       value_for_key workflow_target_action_of_yojson "workflowTargetAction" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : workflow_target_action)
+         workflow_target_action_of_yojson "workflowTargetAction" _list path;
      steps = option_of_yojson (value_for_key steps_of_yojson "steps") _list path;
    }
     : workflow)
@@ -886,7 +883,7 @@ let alarm_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "trigger" -> TRIGGER
     | `String "applicationHealth" -> APPLICATION_HEALTH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AlarmType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AlarmType")
      : alarm_type)
     : alarm_type)
@@ -894,7 +891,10 @@ let alarm_type_of_yojson (tree : t) path =
 let associated_alarm_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     alarm_type = value_for_key alarm_type_of_yojson "alarmType" _list path;
+     alarm_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : alarm_type)
+         alarm_type_of_yojson "alarmType" _list path;
      resource_identifier =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "resourceIdentifier" _list path;
@@ -915,7 +915,7 @@ let alarm_condition_of_yojson (tree : t) path =
   ((match tree with
     | `String "green" -> GREEN
     | `String "red" -> RED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AlarmCondition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AlarmCondition")
      : alarm_condition)
     : alarm_condition)
@@ -923,7 +923,10 @@ let alarm_condition_of_yojson (tree : t) path =
 let trigger_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     condition = value_for_key alarm_condition_of_yojson "condition" _list path;
+     condition =
+       value_for_key_or
+         ~default:(Unknown_value "" : alarm_condition)
+         alarm_condition_of_yojson "condition" _list path;
      associated_alarm_name =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "associatedAlarmName" _list path;
@@ -941,7 +944,10 @@ let trigger_of_yojson tree path =
          "minDelayMinutesBetweenExecutions" _list path;
      conditions =
        value_for_key_or ~default:[] trigger_condition_list_of_yojson "conditions" _list path;
-     action = value_for_key workflow_target_action_of_yojson "action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : workflow_target_action)
+         workflow_target_action_of_yojson "action" _list path;
      target_region = value_for_key_or ~default:"" region_of_yojson "targetRegion" _list path;
      description =
        option_of_yojson
@@ -968,8 +974,7 @@ let report_output_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "s3Configuration" -> S3Configuration (s3_report_output_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ReportOutputConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : report_output_configuration)
 
 let report_output_list_of_yojson tree path =
@@ -990,7 +995,7 @@ let recovery_approach_of_yojson (tree : t) path =
   ((match tree with
     | `String "activePassive" -> ACTIVE_PASSIVE
     | `String "activeActive" -> ACTIVE_ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RecoveryApproach" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecoveryApproach")
      : recovery_approach)
     : recovery_approach)
@@ -1009,7 +1014,10 @@ let plan_of_yojson tree path =
          _list path;
      owner = value_for_key_or ~default:"" account_id_of_yojson "owner" _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
-     recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
+     recovery_approach =
+       value_for_key_or
+         ~default:(Unknown_value "" : recovery_approach)
+         recovery_approach_of_yojson "recoveryApproach" _list path;
      regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
      name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
      report_configuration =
@@ -1075,8 +1083,7 @@ let update_plan_execution_step_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "skip" -> SKIP
     | `String "switchToUngraceful" -> SWITCH_TO_UNGRACEFUL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UpdatePlanExecutionStepAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdatePlanExecutionStepAction")
      : update_plan_execution_step_action)
     : update_plan_execution_step_action)
@@ -1085,7 +1092,9 @@ let update_plan_execution_step_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      action_to_take =
-       value_for_key update_plan_execution_step_action_of_yojson "actionToTake" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : update_plan_execution_step_action)
+         update_plan_execution_step_action_of_yojson "actionToTake" _list path;
      step_name =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "stepName" _list path;
@@ -1123,8 +1132,7 @@ let update_plan_execution_action_of_yojson (tree : t) path =
     | `String "pause" -> PAUSE
     | `String "switchToUngraceful" -> SWITCH_TO_UNGRACEFUL
     | `String "switchToGraceful" -> SWITCH_TO_GRACEFUL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UpdatePlanExecutionAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdatePlanExecutionAction")
      : update_plan_execution_action)
     : update_plan_execution_action)
@@ -1133,7 +1141,10 @@ let update_plan_execution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
-     action = value_for_key update_plan_execution_action_of_yojson "action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : update_plan_execution_action)
+         update_plan_execution_action_of_yojson "action" _list path;
      execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
      plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
@@ -1197,7 +1208,7 @@ let step_status_of_yojson (tree : t) path =
     | `String "failed" -> FAILED
     | `String "running" -> RUNNING
     | `String "notStarted" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StepStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepStatus")
      : step_status)
     : step_status)
@@ -1206,7 +1217,7 @@ let execution_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "ungraceful" -> UNGRACEFUL
     | `String "graceful" -> GRACEFUL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionMode")
      : execution_mode)
     : execution_mode)
@@ -1257,7 +1268,7 @@ let execution_action_of_yojson (tree : t) path =
     | `String "postRecovery" -> POST_RECOVERY
     | `String "deactivate" -> DEACTIVATE
     | `String "activate" -> ACTIVATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionAction")
      : execution_action)
     : execution_action)
@@ -1277,7 +1288,10 @@ let start_plan_execution_request_of_yojson tree path =
          _list path;
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
      mode = option_of_yojson (value_for_key execution_mode_of_yojson "mode") _list path;
-     action = value_for_key execution_action_of_yojson "action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_action)
+         execution_action_of_yojson "action" _list path;
      target_region =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "targetRegion" _list path;
@@ -1309,8 +1323,7 @@ let route53_health_check_status_of_yojson (tree : t) path =
     | `String "unknown" -> UNKNOWN
     | `String "unhealthy" -> UNHEALTHY
     | `String "healthy" -> HEALTHY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "Route53HealthCheckStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Route53HealthCheckStatus")
      : route53_health_check_status)
     : route53_health_check_status)
@@ -1342,8 +1355,7 @@ let resource_warning_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "resolved" -> RESOLVED
     | `String "active" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResourceWarningStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceWarningStatus")
      : resource_warning_status)
     : resource_warning_status)
@@ -1372,7 +1384,10 @@ let resource_warning_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "warningUpdatedTime" _list path;
-     warning_status = value_for_key resource_warning_status_of_yojson "warningStatus" _list path;
+     warning_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_warning_status)
+         resource_warning_status_of_yojson "warningStatus" _list path;
      resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "resourceArn") _list path;
      step_name = option_of_yojson (value_for_key step_name_of_yojson "stepName") _list path;
      version =
@@ -1387,8 +1402,7 @@ let failed_report_error_code_of_yojson (tree : t) path =
     | `String "configurationError" -> CONFIGURATION_ERROR
     | `String "invalidResource" -> INVALID_RESOURCE
     | `String "insufficientPermissions" -> INSUFFICIENT_PERMISSIONS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FailedReportErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailedReportErrorCode")
      : failed_report_error_code)
     : failed_report_error_code)
@@ -1410,7 +1424,7 @@ let report_output_of_yojson (tree : t) path =
   (match key with
    | "failedReportOutput" -> FailedReportOutput (failed_report_output_of_yojson value_ path)
    | "s3ReportOutput" -> S3ReportOutput (s3_report_output_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ReportOutput" unknown)
+   | unknown -> Unknown_value unknown
     : report_output)
 
 let plan_warnings_of_yojson tree path = list_of_yojson resource_warning_of_yojson tree path
@@ -1443,7 +1457,10 @@ let abbreviated_plan_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "version")
          _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
-     recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
+     recovery_approach =
+       value_for_key_or
+         ~default:(Unknown_value "" : recovery_approach)
+         recovery_approach_of_yojson "recoveryApproach" _list path;
      regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
      name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
      owner = value_for_key_or ~default:"" account_id_of_yojson "owner" _list path;
@@ -1558,7 +1575,7 @@ let execution_state_of_yojson (tree : t) path =
     | `String "pausedByOperator" -> PAUSED_BY_OPERATOR
     | `String "pausedByFailedStep" -> PAUSED_BY_FAILED_STEP
     | `String "inProgress" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionState")
      : execution_state)
     : execution_state)
@@ -1578,9 +1595,18 @@ let abbreviated_execution_of_yojson tree path =
      execution_region =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "executionRegion" _list path;
-     execution_action = value_for_key execution_action_of_yojson "executionAction" _list path;
-     execution_state = value_for_key execution_state_of_yojson "executionState" _list path;
-     mode = value_for_key execution_mode_of_yojson "mode" _list path;
+     execution_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_action)
+         execution_action_of_yojson "executionAction" _list path;
+     execution_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_state)
+         execution_state_of_yojson "executionState" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_mode)
+         execution_mode_of_yojson "mode" _list path;
      end_time =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -1673,7 +1699,7 @@ let execution_event_type_of_yojson (tree : t) path =
     | `String "executionStarted" -> EXECUTION_STARTED
     | `String "executionPending" -> EXECUTION_PENDING
     | `String "unknown" -> UNKNOWN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionEventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionEventType")
      : execution_event_type)
     : execution_event_type)
@@ -1802,9 +1828,18 @@ let get_plan_execution_response_of_yojson tree path =
      execution_region =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "executionRegion" _list path;
-     execution_action = value_for_key execution_action_of_yojson "executionAction" _list path;
-     execution_state = value_for_key execution_state_of_yojson "executionState" _list path;
-     mode = value_for_key execution_mode_of_yojson "mode" _list path;
+     execution_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_action)
+         execution_action_of_yojson "executionAction" _list path;
+     execution_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_state)
+         execution_state_of_yojson "executionState" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_mode)
+         execution_mode_of_yojson "mode" _list path;
      end_time =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -1855,7 +1890,7 @@ let evaluation_status_of_yojson (tree : t) path =
     | `String "pendingEvaluation" -> PENDING_EVALUATION
     | `String "actionRequired" -> ACTION_REQUIRED
     | `String "passed" -> PASSED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EvaluationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EvaluationStatus")
      : evaluation_status)
     : evaluation_status)
@@ -1909,7 +1944,10 @@ let create_plan_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
-     recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
+     recovery_approach =
+       value_for_key_or
+         ~default:(Unknown_value "" : recovery_approach)
+         recovery_approach_of_yojson "recoveryApproach" _list path;
      regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
      name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
      report_configuration =
@@ -1954,7 +1992,7 @@ let approval_of_yojson (tree : t) path =
   ((match tree with
     | `String "decline" -> DECLINE
     | `String "approve" -> APPROVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Approval" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Approval")
      : approval)
     : approval)
@@ -1963,7 +2001,10 @@ let approve_plan_execution_step_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
-     approval = value_for_key approval_of_yojson "approval" _list path;
+     approval =
+       value_for_key_or
+         ~default:(Unknown_value "" : approval)
+         approval_of_yojson "approval" _list path;
      step_name = value_for_key_or ~default:"" step_name_of_yojson "stepName" _list path;
      execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
      plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;

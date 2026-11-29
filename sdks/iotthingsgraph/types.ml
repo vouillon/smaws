@@ -8,6 +8,7 @@ type nonrec upload_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec upload_id = string [@@ocaml.doc ""]
@@ -20,7 +21,10 @@ type nonrec upload_entity_definitions_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec definition_language = GRAPHQL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec definition_language =
+  | GRAPHQL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec definition_text = string [@@ocaml.doc ""]
 
@@ -162,9 +166,13 @@ type nonrec system_instance_deployment_status =
   | DEPLOY_IN_PROGRESS [@ocaml.doc ""]
   | BOOTSTRAP [@ocaml.doc ""]
   | NOT_DEPLOYED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec deployment_target = CLOUD [@ocaml.doc ""] | GREENGRASS [@ocaml.doc ""]
+type nonrec deployment_target =
+  | CLOUD [@ocaml.doc ""]
+  | GREENGRASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_name = string [@@ocaml.doc ""]
@@ -247,7 +255,10 @@ type nonrec tag_resource_request = {
 
 type nonrec system_template_summaries = system_template_summary list [@@ocaml.doc ""]
 
-type nonrec system_template_filter_name = FLOW_TEMPLATE_ID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec system_template_filter_name =
+  | FLOW_TEMPLATE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec system_template_filter_value = string [@@ocaml.doc ""]
 
@@ -281,6 +292,7 @@ type nonrec system_instance_filter_name =
   | GREENGRASS_GROUP_NAME [@ocaml.doc ""]
   | STATUS [@ocaml.doc ""]
   | SYSTEM_TEMPLATE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec system_instance_filter_value = string [@@ocaml.doc ""]
@@ -455,7 +467,10 @@ type nonrec search_flow_templates_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec flow_template_filter_name = DEVICE_MODEL_ID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec flow_template_filter_name =
+  | DEVICE_MODEL_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec flow_template_filter_value = string [@@ocaml.doc ""]
 
@@ -492,6 +507,7 @@ type nonrec flow_execution_status =
   | SUCCEEDED [@ocaml.doc ""]
   | ABORTED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec flow_execution_summary = {
@@ -548,6 +564,7 @@ type nonrec entity_type =
   | DEVICE_MODEL [@ocaml.doc ""]
   | SERVICE [@ocaml.doc ""]
   | DEVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_description = {
@@ -578,6 +595,7 @@ type nonrec entity_filter_name =
   | SEMANTIC_TYPE_PATH [@ocaml.doc ""]
   | NAMESPACE [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_filter_value = string [@@ocaml.doc ""]
@@ -628,13 +646,16 @@ type nonrec search_entities_request = {
 
 type nonrec namespace_name = string [@@ocaml.doc ""]
 
-type nonrec namespace_deletion_status_error_codes = VALIDATION_FAILED [@ocaml.doc ""]
+type nonrec namespace_deletion_status_error_codes =
+  | VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec namespace_deletion_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
@@ -674,6 +695,7 @@ type nonrec flow_execution_event_type =
   | EXECUTION_ABORTED [@ocaml.doc ""]
   | EXECUTION_FAILED [@ocaml.doc ""]
   | EXECUTION_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec flow_execution_message_payload = string [@@ocaml.doc ""]

@@ -27,7 +27,8 @@ let option_state_to_query path (x : option_state) =
     | FailedToValidate -> "FailedToValidate"
     | Active -> "Active"
     | Processing -> "Processing"
-    | RequiresIndexDocuments -> "RequiresIndexDocuments")
+    | RequiresIndexDocuments -> "RequiresIndexDocuments"
+    | Unknown_value v -> v)
 
 let boolean__to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
@@ -141,7 +142,8 @@ let partition_instance_type_to_query path (x : partition_instance_type) =
     | Search_m2_2xlarge -> "search.m2.2xlarge"
     | Search_m2_xlarge -> "search.m2.xlarge"
     | Search_m1_large -> "search.m1.large"
-    | Search_m1_small -> "search.m1.small")
+    | Search_m1_small -> "search.m1.small"
+    | Unknown_value v -> v)
 
 let scaling_parameters_to_query path (x : scaling_parameters) =
   List.concat
@@ -183,7 +185,8 @@ let tls_security_policy_to_query path (x : tls_security_policy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | POLICY_MIN_TLS_1_2_2019_07 -> "Policy-Min-TLS-1-2-2019-07"
-    | POLICY_MIN_TLS_1_0_2019_07 -> "Policy-Min-TLS-1-0-2019-07")
+    | POLICY_MIN_TLS_1_0_2019_07 -> "Policy-Min-TLS-1-0-2019-07"
+    | Unknown_value v -> v)
 
 let domain_endpoint_options_to_query path (x : domain_endpoint_options) =
   List.concat
@@ -312,7 +315,7 @@ let standard_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.strin
 
 let suggester_fuzzy_matching_to_query path (x : suggester_fuzzy_matching) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with High -> "high" | Low -> "low" | None_ -> "none")
+    (match x with High -> "high" | Low -> "low" | None_ -> "none" | Unknown_value v -> v)
 
 let string__to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -533,7 +536,8 @@ let index_field_type_to_query path (x : index_field_type) =
     | Text -> "text"
     | Literal -> "literal"
     | Double -> "double"
-    | Int -> "int")
+    | Int -> "int"
+    | Unknown_value v -> v)
 
 let dynamic_field_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let double_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.float_field path v
@@ -916,11 +920,17 @@ let analysis_scheme_language_to_query path (x : analysis_scheme_language) =
     | Cs -> "cs"
     | Ca -> "ca"
     | Bg -> "bg"
-    | Ar -> "ar")
+    | Ar -> "ar"
+    | Unknown_value v -> v)
 
 let algorithmic_stemming_to_query path (x : algorithmic_stemming) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Full -> "full" | Light -> "light" | Minimal -> "minimal" | None_ -> "none")
+    (match x with
+    | Full -> "full"
+    | Light -> "light"
+    | Minimal -> "minimal"
+    | None_ -> "none"
+    | Unknown_value v -> v)
 
 let analysis_options_to_query path (x : analysis_options) =
   List.concat

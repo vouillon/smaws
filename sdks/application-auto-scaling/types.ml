@@ -84,6 +84,7 @@ type nonrec metric_type =
   | ALBRequestCountPerTarget [@ocaml.doc ""]
   | DynamoDBWriteCapacityUtilization [@ocaml.doc ""]
   | DynamoDBReadCapacityUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_label = string [@@ocaml.doc ""]
@@ -153,6 +154,7 @@ type nonrec metric_statistic =
   | Maximum [@ocaml.doc ""]
   | Minimum [@ocaml.doc ""]
   | Average [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_unit = string [@@ocaml.doc ""]
@@ -433,6 +435,7 @@ type nonrec adjustment_type =
   | ExactCapacity [@ocaml.doc ""]
   | PercentChangeInCapacity [@ocaml.doc ""]
   | ChangeInCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scaling_adjustment = int [@@ocaml.doc ""]
@@ -488,6 +491,7 @@ type nonrec metric_aggregation_type =
   | Maximum [@ocaml.doc ""]
   | Minimum [@ocaml.doc ""]
   | Average [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_scaling_policy_configuration = {
@@ -546,6 +550,7 @@ type nonrec service_namespace =
   | EC2 [@ocaml.doc ""]
   | EMR [@ocaml.doc ""]
   | ECS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_action_name = string [@@ocaml.doc ""]
@@ -577,6 +582,7 @@ type nonrec scalable_dimension =
   | EMRInstanceGroupInstanceCount [@ocaml.doc ""]
   | EC2SpotFleetRequestTargetCapacity [@ocaml.doc ""]
   | ECSServiceDesiredCount [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_capacity = int [@@ocaml.doc ""]
@@ -743,6 +749,7 @@ type nonrec policy_type =
   | PredictiveScaling [@ocaml.doc ""]
   | TargetTrackingScaling [@ocaml.doc ""]
   | StepScaling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_metric_type = string [@@ocaml.doc ""]
@@ -945,6 +952,7 @@ type nonrec predictive_scaling_metric_specifications = predictive_scaling_metric
 type nonrec predictive_scaling_mode =
   | ForecastAndScale [@ocaml.doc ""]
   | ForecastOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_scheduling_buffer_time = int [@@ocaml.doc ""]
@@ -952,6 +960,7 @@ type nonrec predictive_scaling_scheduling_buffer_time = int [@@ocaml.doc ""]
 type nonrec predictive_scaling_max_capacity_breach_behavior =
   | IncreaseMaxCapacity [@ocaml.doc ""]
   | HonorMaxCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_max_capacity_buffer = int [@@ocaml.doc ""]
@@ -1132,6 +1141,7 @@ type nonrec scaling_activity_status_code =
   | Successful [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec not_scaled_reason = {

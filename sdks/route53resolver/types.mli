@@ -11,6 +11,7 @@ type nonrec validation =
   | USE_LOCAL_RESOURCE_SETTING [@ocaml.doc ""]
   | DISABLE [@ocaml.doc ""]
   | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_id = string [@@ocaml.doc ""]
@@ -26,6 +27,7 @@ type nonrec resolver_rule_status =
   | Updating [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
   | Complete [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_message = string [@@ocaml.doc ""]
@@ -35,6 +37,7 @@ type nonrec rule_type_option =
   | Recursive [@ocaml.doc ""]
   | System [@ocaml.doc ""]
   | Forward [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec name = string [@@ocaml.doc ""]
@@ -45,7 +48,11 @@ type nonrec port = int [@@ocaml.doc ""]
 
 type nonrec ipv6 = string [@@ocaml.doc ""]
 
-type nonrec protocol = DOHFIPS [@ocaml.doc ""] | DO53 [@ocaml.doc ""] | DOH [@ocaml.doc ""]
+type nonrec protocol =
+  | DOHFIPS [@ocaml.doc ""]
+  | DO53 [@ocaml.doc ""]
+  | DOH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec server_name_indication = string [@@ocaml.doc ""]
@@ -77,6 +84,7 @@ type nonrec share_status =
   | SharedByMe [@ocaml.doc ""]
   | SharedWithMe [@ocaml.doc ""]
   | NotShared [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rfc3339_time_string = string [@@ocaml.doc ""]
@@ -260,6 +268,7 @@ type nonrec resolver_endpoint_direction =
   | InboundDelegation [@ocaml.doc ""]
   | Outbound [@ocaml.doc ""]
   | Inbound [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_address_count = int [@@ocaml.doc ""]
@@ -271,6 +280,7 @@ type nonrec resolver_endpoint_status =
   | Updating [@ocaml.doc ""]
   | Operational [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec outpost_arn = string [@@ocaml.doc ""]
@@ -281,6 +291,7 @@ type nonrec resolver_endpoint_type =
   | DUALSTACK [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protocol_list = protocol list [@@ocaml.doc ""]
@@ -510,6 +521,7 @@ type nonrec resolver_dnssec_validation_status =
   | Disabling [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_dnssec_config = {
@@ -559,6 +571,7 @@ type nonrec resolver_autodefined_reverse_status =
   | Disabling [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Enabling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_config = {
@@ -591,6 +604,7 @@ type nonrec autodefined_reverse_flag =
   | USE_LOCAL_RESOURCE_SETTING [@ocaml.doc ""]
   | DISABLE [@ocaml.doc ""]
   | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_resolver_config_request = {
@@ -627,6 +641,7 @@ type nonrec outpost_resolver_status =
   | UPDATING [@ocaml.doc ""]
   | OPERATIONAL [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec outpost_resolver_status_message = string [@@ocaml.doc ""]
@@ -687,24 +702,33 @@ type nonrec conflict_exception = { message : exception_message option [@ocaml.do
 
 type nonrec priority = int [@@ocaml.doc ""]
 
-type nonrec action = ALERT [@ocaml.doc ""] | BLOCK [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec action =
+  | ALERT [@ocaml.doc ""]
+  | BLOCK [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec block_response =
   | OVERRIDE [@ocaml.doc ""]
   | NXDOMAIN [@ocaml.doc ""]
   | NODATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec block_override_domain = string [@@ocaml.doc ""]
 
-type nonrec block_override_dns_type = CNAME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec block_override_dns_type =
+  | CNAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec unsigned = int [@@ocaml.doc ""]
 
 type nonrec firewall_domain_redirection_action =
   | TRUST_REDIRECTION_DOMAIN [@ocaml.doc ""]
   | INSPECT_REDIRECTION_DOMAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec qtype = string [@@ocaml.doc ""]
@@ -713,12 +737,14 @@ type nonrec dns_threat_protection =
   | DICTIONARY_DGA [@ocaml.doc ""]
   | DNS_TUNNELING [@ocaml.doc ""]
   | DGA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confidence_threshold =
   | HIGH [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The confidence threshold for a DNS Firewall Advanced rule. One of:\n\n\
   \ \n\
@@ -1088,7 +1114,10 @@ type nonrec update_firewall_rule_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec mutation_protection_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec mutation_protection_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_principle = string [@@ocaml.doc ""]
@@ -1097,6 +1126,7 @@ type nonrec firewall_rule_group_association_status =
   | UPDATING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec firewall_rule_group_association = {
@@ -1292,6 +1322,7 @@ type nonrec firewall_domain_list_status =
   | IMPORTING [@ocaml.doc ""]
   | COMPLETE_IMPORT_FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_firewall_domains_response = {
@@ -1309,6 +1340,7 @@ type nonrec firewall_domain_update_operation =
   | REPLACE [@ocaml.doc ""]
   | REMOVE [@ocaml.doc ""]
   | ADD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec firewall_domain_name = string [@@ocaml.doc ""]
@@ -1341,6 +1373,7 @@ type nonrec firewall_fail_open_status =
   | USE_LOCAL_RESOURCE_SETTING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec firewall_config = {
@@ -1492,7 +1525,11 @@ type nonrec subscription_info = {
 
 type nonrec subnet_id = string [@@ocaml.doc ""]
 
-type nonrec sort_order = Descending [@ocaml.doc ""] | Ascending [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | Descending [@ocaml.doc ""]
+  | Ascending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_by_key = string [@@ocaml.doc ""]
 
@@ -1814,6 +1851,7 @@ type nonrec resolver_rule_association_status =
   | Deleting [@ocaml.doc ""]
   | Complete [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_rule_association = {
@@ -1906,6 +1944,7 @@ type nonrec resolver_query_log_config_status =
   | Deleting [@ocaml.doc ""]
   | Created [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_query_log_config_name = string [@@ocaml.doc ""]
@@ -2067,6 +2106,7 @@ type nonrec resolver_query_log_config_association_status =
   | ActionNeeded [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_query_log_config_association_error =
@@ -2074,6 +2114,7 @@ type nonrec resolver_query_log_config_association_error =
   | AccessDenied [@ocaml.doc ""]
   | DestinationNotFound [@ocaml.doc ""]
   | None_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolver_query_log_config_association_error_message = string [@@ocaml.doc ""]
@@ -2291,6 +2332,7 @@ type nonrec ip_address_status =
   | FailedCreationInsufficientEC2CapacityInOutpost [@ocaml.doc ""]
   | FailedCreation [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_address_response = {
@@ -2750,7 +2792,11 @@ type nonrec list_firewall_domains_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec domain_list_type = CONTENT [@ocaml.doc ""] | THREAT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec domain_list_type =
+  | CONTENT [@ocaml.doc ""]
+  | THREAT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec category = string [@@ocaml.doc ""]
 
@@ -2862,7 +2908,10 @@ type nonrec import_firewall_domains_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec firewall_domain_import_operation = REPLACE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec firewall_domain_import_operation =
+  | REPLACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec domain_list_file_url = string [@@ocaml.doc ""]
 
@@ -3052,6 +3101,7 @@ type nonrec firewall_rule_group_status =
   | UPDATING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec firewall_rule_group = {

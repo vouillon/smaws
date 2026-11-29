@@ -101,6 +101,7 @@ let error_code_to_yojson (x : error_code) =
   match x with
   | INTERNAL_SERVER_ERROR -> `String "InternalServerError"
   | ACCESS_DENIED -> `String "AccessDenied"
+  | Unknown_value v -> `String v
 
 let unprocessed_identity_id_to_yojson (x : unprocessed_identity_id) =
   assoc_to_yojson
@@ -182,10 +183,13 @@ let role_type_to_yojson = string_to_yojson
 let roles_map_to_yojson tree = map_to_yojson role_type_to_yojson arn_string_to_yojson tree
 
 let role_mapping_type_to_yojson (x : role_mapping_type) =
-  match x with RULES -> `String "Rules" | TOKEN -> `String "Token"
+  match x with RULES -> `String "Rules" | TOKEN -> `String "Token" | Unknown_value v -> `String v
 
 let ambiguous_role_resolution_type_to_yojson (x : ambiguous_role_resolution_type) =
-  match x with DENY -> `String "Deny" | AUTHENTICATED_ROLE -> `String "AuthenticatedRole"
+  match x with
+  | DENY -> `String "Deny"
+  | AUTHENTICATED_ROLE -> `String "AuthenticatedRole"
+  | Unknown_value v -> `String v
 
 let claim_name_to_yojson = string_to_yojson
 
@@ -195,6 +199,7 @@ let mapping_rule_match_type_to_yojson (x : mapping_rule_match_type) =
   | STARTS_WITH -> `String "StartsWith"
   | CONTAINS -> `String "Contains"
   | EQUALS -> `String "Equals"
+  | Unknown_value v -> `String v
 
 let claim_value_to_yojson = string_to_yojson
 

@@ -32,6 +32,7 @@ type nonrec oversize_handling =
   | NO_MATCH [@ocaml.doc ""]
   | MATCH [@ocaml.doc ""]
   | CONTINUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec body = {
@@ -95,13 +96,18 @@ type nonrec json_match_pattern = {
    against the rule inspection criteria. This is used with the {!type-field_to_match} option \
    {!type-json_body}."]
 
-type nonrec json_match_scope = VALUE [@ocaml.doc ""] | KEY [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec json_match_scope =
+  | VALUE [@ocaml.doc ""]
+  | KEY [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec body_parsing_fallback_behavior =
   | EVALUATE_AS_STRING [@ocaml.doc ""]
   | NO_MATCH [@ocaml.doc ""]
   | MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec json_body = {
@@ -189,7 +195,11 @@ type nonrec header_match_pattern = {
   \ Example JSON: [\"MatchPattern\": { \"ExcludedHeaders\": \\[ \"KeyToExclude1\", \
    \"KeyToExclude2\" \\] }]"]
 
-type nonrec map_match_scope = VALUE [@ocaml.doc ""] | KEY [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec map_match_scope =
+  | VALUE [@ocaml.doc ""]
+  | KEY [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec headers = {
@@ -311,7 +321,11 @@ type nonrec header_order = {
    as the field to match component in its inspection. WAF separates the header names in the string \
    using colons and no added spaces, for example [host:user-agent:accept:authorization:referer]."]
 
-type nonrec fallback_behavior = NO_MATCH [@ocaml.doc ""] | MATCH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fallback_behavior =
+  | NO_MATCH [@ocaml.doc ""]
+  | MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ja3_fingerprint = {
   fallback_behavior : fallback_behavior;
@@ -579,6 +593,7 @@ type nonrec text_transformation_type =
   | HTML_ENTITY_DECODE [@ocaml.doc ""]
   | COMPRESS_WHITE_SPACE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec text_transformation = {
@@ -771,6 +786,7 @@ type nonrec positional_constraint =
   | ENDS_WITH [@ocaml.doc ""]
   | STARTS_WITH [@ocaml.doc ""]
   | EXACTLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec byte_match_statement = {
@@ -861,7 +877,11 @@ type nonrec byte_match_statement = {
    with ASCII characters. In the WAF console and the developer guide, this is called a string \
    match statement."]
 
-type nonrec sensitivity_level = HIGH [@ocaml.doc ""] | LOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sensitivity_level =
+  | HIGH [@ocaml.doc ""]
+  | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sqli_match_statement = {
   sensitivity_level : sensitivity_level option;
@@ -899,6 +919,7 @@ type nonrec comparison_operator =
   | LE [@ocaml.doc ""]
   | NE [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec size = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1185,6 +1206,7 @@ type nonrec country_code =
   | AL [@ocaml.doc ""]
   | AX [@ocaml.doc ""]
   | AF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec country_codes = country_code list [@@ocaml.doc ""]
@@ -1456,6 +1478,7 @@ type nonrec forwarded_ip_position =
   | ANY [@ocaml.doc ""]
   | LAST [@ocaml.doc ""]
   | FIRST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_set_forwarded_ip_config = {
@@ -1556,6 +1579,7 @@ type nonrec rate_based_statement_aggregate_key_type =
   | CUSTOM_KEYS [@ocaml.doc ""]
   | FORWARDED_IP [@ocaml.doc ""]
   | IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rate_limit_header = {
@@ -1784,7 +1808,11 @@ type nonrec version_key_string = string [@@ocaml.doc ""]
 
 type nonrec login_path_string = string [@@ocaml.doc ""]
 
-type nonrec payload_type = FORM_ENCODED [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec payload_type =
+  | FORM_ENCODED [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec field_identifier = string [@@ocaml.doc ""]
 
@@ -1830,7 +1858,11 @@ type nonrec password_field = {
   \ This data type is used in the {!type-request_inspection} and {!type-request_inspection_acf_p} \
    data types."]
 
-type nonrec inspection_level = TARGETED [@ocaml.doc ""] | COMMON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec inspection_level =
+  | TARGETED [@ocaml.doc ""]
+  | COMMON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec enable_machine_learning = bool [@@ocaml.doc ""]
 
@@ -2331,12 +2363,17 @@ type nonrec aws_managed_rules_acfp_rule_set = {
    https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list }Amazon Web \
    Services Managed Rules rule groups list} in the {i WAF Developer Guide}."]
 
-type nonrec usage_of_action = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec usage_of_action =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sensitivity_to_act =
   | HIGH [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec regex_pattern_string = string [@@ocaml.doc ""]
@@ -2556,7 +2593,11 @@ type nonrec managed_rule_group_config = {
 
 type nonrec managed_rule_group_configs = managed_rule_group_config list [@@ocaml.doc ""]
 
-type nonrec label_match_scope = NAMESPACE [@ocaml.doc ""] | LABEL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec label_match_scope =
+  | NAMESPACE [@ocaml.doc ""]
+  | LABEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec label_match_key = string [@@ocaml.doc ""]
 
@@ -3259,6 +3300,7 @@ type nonrec field_to_protect_type =
   | SINGLE_QUERY_ARGUMENT [@ocaml.doc ""]
   | SINGLE_COOKIE [@ocaml.doc ""]
   | SINGLE_HEADER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field_to_protect_key_name = string [@@ocaml.doc ""]
@@ -3277,7 +3319,10 @@ type nonrec field_to_protect = {
   "Specifies a field type and keys to protect in stored web request data. This is part of the data \
    protection configuration for a web ACL."]
 
-type nonrec data_protection_action = HASH [@ocaml.doc ""] | SUBSTITUTION [@ocaml.doc ""]
+type nonrec data_protection_action =
+  | HASH [@ocaml.doc ""]
+  | SUBSTITUTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_protection = {
@@ -3385,6 +3430,7 @@ type nonrec response_content_type =
   | APPLICATION_JSON [@ocaml.doc ""]
   | TEXT_HTML [@ocaml.doc ""]
   | TEXT_PLAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec response_content = string [@@ocaml.doc ""]
@@ -3418,6 +3464,7 @@ type nonrec size_inspection_limit =
   | KB_48 [@ocaml.doc ""]
   | KB_32 [@ocaml.doc ""]
   | KB_16 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_body_associated_resource_type_config = {
@@ -3448,6 +3495,7 @@ type nonrec associated_resource_type =
   | COGNITO_USER_POOL [@ocaml.doc ""]
   | API_GATEWAY [@ocaml.doc ""]
   | CLOUDFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_body =
@@ -3479,7 +3527,10 @@ type nonrec association_config = {
    Pricing}.\n\n\
   \  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
 
-type nonrec low_reputation_mode = ALWAYS_ON [@ocaml.doc ""] | ACTIVE_UNDER_DDOS [@ocaml.doc ""]
+type nonrec low_reputation_mode =
+  | ALWAYS_ON [@ocaml.doc ""]
+  | ACTIVE_UNDER_DDOS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec on_source_d_do_s_protection_config = {
@@ -3527,13 +3578,17 @@ type nonrec blockchain_chain =
   | BASE_SEPOLIA [@ocaml.doc ""]
   | SOLANA [@ocaml.doc ""]
   | BASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec wallet_address = string [@@ocaml.doc ""]
 
 type nonrec price_amount = string [@@ocaml.doc ""]
 
-type nonrec crypto_currency = USDC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec crypto_currency =
+  | USDC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec price = {
   currency : crypto_currency;
@@ -3585,7 +3640,11 @@ type nonrec crypto_config = {
   "The cryptocurrency payment configuration for AI bot monetization. Contains the list of \
    blockchain payment networks where you receive payments."]
 
-type nonrec currency_mode = TEST [@ocaml.doc ""] | REAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency_mode =
+  | TEST [@ocaml.doc ""]
+  | REAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec monetization_config = {
   currency_mode : currency_mode option;
@@ -3937,6 +3996,7 @@ type nonrec parameter_exception_field =
   | REGEX_PATTERN_SET [@ocaml.doc ""]
   | RULE_GROUP [@ocaml.doc ""]
   | WEB_ACL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter_exception_parameter = string [@@ocaml.doc ""]
@@ -4057,7 +4117,11 @@ type nonrec update_web_acl_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec scope = REGIONAL [@ocaml.doc ""] | CLOUDFRONT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scope =
+  | REGIONAL [@ocaml.doc ""]
+  | CLOUDFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_web_acl_request = {
   monetization_config : monetization_config option;
@@ -4466,6 +4530,7 @@ type nonrec time_window = {
 type nonrec time_series_statistic_type =
   | PAYMENT_TRAFFIC [@ocaml.doc ""]
   | DATE_HISTOGRAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -4554,7 +4619,11 @@ type nonrec source_statistics = {
 
 type nonrec source_statistics_list = source_statistics list [@@ocaml.doc ""]
 
-type nonrec sort_order = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec solve_timestamp = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -4565,6 +4634,7 @@ type nonrec settlement_status =
   | FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | SETTLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec settlement_sort_by =
@@ -4572,11 +4642,15 @@ type nonrec settlement_sort_by =
   | NAME [@ocaml.doc ""]
   | AMOUNT [@ocaml.doc ""]
   | TIMESTAMP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec settlement_filter_string = string [@@ocaml.doc ""]
 
-type nonrec currency = USDC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency =
+  | USDC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec settlement_id_string = string [@@ocaml.doc ""]
 
@@ -4701,6 +4775,7 @@ type nonrec failure_reason =
   | TOKEN_INVALID [@ocaml.doc ""]
   | TOKEN_EXPIRED [@ocaml.doc ""]
   | TOKEN_MISSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec captcha_response = {
@@ -4957,6 +5032,7 @@ type nonrec resource_type =
   | APPSYNC [@ocaml.doc ""]
   | API_GATEWAY [@ocaml.doc ""]
   | APPLICATION_LOAD_BALANCER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_arns = resource_arn list [@@ocaml.doc ""]
@@ -5022,7 +5098,11 @@ type nonrec regex_pattern_set = {
 
 type nonrec redacted_fields = field_to_match list [@@ocaml.doc ""]
 
-type nonrec ip_address_version = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_version =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rate_based_statement_managed_keys_ip_set = {
   addresses : ip_addresses option; [@ocaml.doc "The IP addresses that are currently blocked."]
@@ -5045,12 +5125,14 @@ type nonrec rate_based_statement_managed_keys_ip_set = {
 type nonrec ranking_statistic_type =
   | TOP_PATHS_BY_REVENUE [@ocaml.doc ""]
   | TOP_SOURCES_BY_REVENUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ranking_sort_by =
   | NAME [@ocaml.doc ""]
   | PERCENTAGE [@ocaml.doc ""]
   | REVENUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_permission_policy_response = unit [@@ocaml.doc ""]
@@ -5133,9 +5215,16 @@ type nonrec put_managed_rule_set_versions_request = {
 
 type nonrec log_destination_configs = resource_arn list [@@ocaml.doc ""]
 
-type nonrec filter_behavior = DROP [@ocaml.doc ""] | KEEP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec filter_behavior =
+  | DROP [@ocaml.doc ""]
+  | KEEP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec filter_requirement = MEETS_ANY [@ocaml.doc ""] | MEETS_ALL [@ocaml.doc ""]
+type nonrec filter_requirement =
+  | MEETS_ANY [@ocaml.doc ""]
+  | MEETS_ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_value =
@@ -5146,6 +5235,7 @@ type nonrec action_value =
   | COUNT [@ocaml.doc ""]
   | BLOCK [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_condition = {
@@ -5211,12 +5301,16 @@ type nonrec logging_filter = {
   \ You can filter on the rule action and on the web request labels that were applied by matching \
    rules during web ACL evaluation."]
 
-type nonrec log_type = WAF_LOGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_type =
+  | WAF_LOGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec log_scope =
   | CLOUDWATCH_TELEMETRY_RULE_MANAGED [@ocaml.doc ""]
   | SECURITY_LAKE [@ocaml.doc ""]
   | CUSTOMER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec logging_configuration = {
@@ -5375,7 +5469,11 @@ type nonrec product_description = string [@@ocaml.doc ""]
 
 type nonrec population_size = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec platform = ANDROID [@ocaml.doc ""] | IOS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec platform =
+  | ANDROID [@ocaml.doc ""]
+  | IOS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec filter_source = {
   bot_name : filter_string option;
@@ -6264,6 +6362,7 @@ type nonrec interval_type =
   | HOURLY [@ocaml.doc ""]
   | FIVE_MINUTELY [@ocaml.doc ""]
   | MINUTELY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_set = {
@@ -6321,6 +6420,7 @@ type nonrec group_by_type =
   | INTENT [@ocaml.doc ""]
   | CATEGORY [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_web_acl_response = {

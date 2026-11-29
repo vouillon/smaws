@@ -13,7 +13,10 @@ let warning_to_yojson (x : warning) =
     ]
 
 let warnings_to_yojson tree = list_to_yojson warning_to_yojson tree
-let value_type_to_yojson (x : value_type) = match x with DATE -> `String "DATE"
+
+let value_type_to_yojson (x : value_type) =
+  match x with DATE -> `String "DATE" | Unknown_value v -> `String v
+
 let string__to_yojson = string_to_yojson
 
 let validation_exception_to_yojson (x : validation_exception) =
@@ -35,11 +38,15 @@ let feature_type_to_yojson (x : feature_type) =
   | QUERIES -> `String "QUERIES"
   | FORMS -> `String "FORMS"
   | TABLES -> `String "TABLES"
+  | Unknown_value v -> `String v
 
 let feature_types_to_yojson tree = list_to_yojson feature_type_to_yojson tree
 
 let auto_update_to_yojson (x : auto_update) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let update_adapter_response_to_yojson (x : update_adapter_response) =
   assoc_to_yojson
@@ -342,6 +349,7 @@ let adapter_version_status_to_yojson (x : adapter_version_status) =
   | DEPRECATED -> `String "DEPRECATED"
   | AT_RISK -> `String "AT_RISK"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let adapter_version_status_message_to_yojson = string_to_yojson
 
@@ -421,6 +429,7 @@ let job_status_to_yojson (x : job_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let page_list_to_yojson tree = list_to_yojson u_integer_to_yojson tree
 
@@ -495,7 +504,10 @@ let page_classification_to_yojson (x : page_classification) =
     ]
 
 let selection_status_to_yojson (x : selection_status) =
-  match x with NOT_SELECTED -> `String "NOT_SELECTED" | SELECTED -> `String "SELECTED"
+  match x with
+  | NOT_SELECTED -> `String "NOT_SELECTED"
+  | SELECTED -> `String "SELECTED"
+  | Unknown_value v -> `String v
 
 let float__to_yojson = float_to_yojson
 
@@ -652,9 +664,13 @@ let block_type_to_yojson (x : block_type) =
   | LINE -> `String "LINE"
   | PAGE -> `String "PAGE"
   | KEY_VALUE_SET -> `String "KEY_VALUE_SET"
+  | Unknown_value v -> `String v
 
 let text_type_to_yojson (x : text_type) =
-  match x with PRINTED -> `String "PRINTED" | HANDWRITING -> `String "HANDWRITING"
+  match x with
+  | PRINTED -> `String "PRINTED"
+  | HANDWRITING -> `String "HANDWRITING"
+  | Unknown_value v -> `String v
 
 let relationship_type_to_yojson (x : relationship_type) =
   match x with
@@ -667,6 +683,7 @@ let relationship_type_to_yojson (x : relationship_type) =
   | COMPLEX_FEATURES -> `String "COMPLEX_FEATURES"
   | CHILD -> `String "CHILD"
   | VALUE -> `String "VALUE"
+  | Unknown_value v -> `String v
 
 let id_list_to_yojson tree = list_to_yojson non_empty_string_to_yojson tree
 
@@ -690,6 +707,7 @@ let entity_type_to_yojson (x : entity_type) =
   | COLUMN_HEADER -> `String "COLUMN_HEADER"
   | VALUE -> `String "VALUE"
   | KEY -> `String "KEY"
+  | Unknown_value v -> `String v
 
 let entity_types_to_yojson tree = list_to_yojson entity_type_to_yojson tree
 
@@ -1073,6 +1091,7 @@ let content_classifier_to_yojson (x : content_classifier) =
   match x with
   | FREE_OF_ADULT_CONTENT -> `String "FreeOfAdultContent"
   | FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION -> `String "FreeOfPersonallyIdentifiableInformation"
+  | Unknown_value v -> `String v
 
 let content_classifiers_to_yojson tree = list_to_yojson content_classifier_to_yojson tree
 

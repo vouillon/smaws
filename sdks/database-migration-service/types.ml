@@ -16,6 +16,7 @@ type nonrec version_status =
   | UNSUPPORTED [@ocaml.doc ""]
   | OUTDATED [@ocaml.doc ""]
   | UP_TO_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exception_message = string [@@ocaml.doc ""]
@@ -56,6 +57,7 @@ type nonrec tlog_access_mode =
   | PreferTlog [@ocaml.doc ""]
   | PreferBackup [@ocaml.doc ""]
   | BackupOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_optional = int [@@ocaml.doc ""]
@@ -143,12 +145,14 @@ type nonrec kms_key_not_accessible_fault = { message : exception_message option 
 type nonrec target_db_type =
   | MULTIPLE_DATABASES [@ocaml.doc ""]
   | SPECIFIC_DATABASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec table_preparation_mode =
   | DROP_TABLES_ON_TARGET [@ocaml.doc ""]
   | TRUNCATE [@ocaml.doc ""]
   | DO_NOTHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_data_setting = {
@@ -345,6 +349,7 @@ type nonrec dms_ssl_mode_value =
   | VERIFY_CA [@ocaml.doc ""]
   | REQUIRE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sybase_ase_data_provider_settings = {
@@ -366,7 +371,10 @@ type nonrec sybase_ase_data_provider_settings = {
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
 
-type nonrec replication_endpoint_type_value = TARGET [@ocaml.doc ""] | SOURCE [@ocaml.doc ""]
+type nonrec replication_endpoint_type_value =
+  | TARGET [@ocaml.doc ""]
+  | SOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_endpoint_type = {
@@ -437,6 +445,7 @@ type nonrec migration_type_value =
   | FULL_LOAD_AND_CDC [@ocaml.doc ""]
   | CDC [@ocaml.doc ""]
   | FULL_LOAD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -968,6 +977,7 @@ type nonrec start_replication_task_type_value =
   | RELOAD_TARGET [@ocaml.doc ""]
   | RESUME_PROCESSING [@ocaml.doc ""]
   | START_REPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_replication_task_response = {
@@ -1221,6 +1231,7 @@ type nonrec start_replication_migration_type_value =
   | START_REPLICATION [@ocaml.doc ""]
   | RESUME_PROCESSING [@ocaml.doc ""]
   | RELOAD_TARGET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_replication_message = {
@@ -1328,7 +1339,11 @@ type nonrec start_metadata_model_import_response = {
 
 type nonrec migration_project_identifier = string [@@ocaml.doc ""]
 
-type nonrec origin_type_value = TARGET [@ocaml.doc ""] | SOURCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec origin_type_value =
+  | TARGET [@ocaml.doc ""]
+  | SOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_metadata_model_import_message = {
   refresh : boolean_ option;
@@ -1383,6 +1398,8 @@ type nonrec start_metadata_model_creation_response = {
 
 type nonrec metadata_model_properties =
   | StatementProperties of statement_properties [@ocaml.doc "The properties of the statement."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The properties of metadata model in JSON format. This object is a Union. Only one member of \
    this object can be specified or returned."]
@@ -1459,12 +1476,19 @@ type nonrec invalid_operation_fault = { message : exception_message option [@oca
 type nonrec ssl_security_protocol_value =
   | SSL_ENCRYPTION [@ocaml.doc ""]
   | PLAINTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sql_server_authentication_method = Kerberos [@ocaml.doc ""] | Password [@ocaml.doc ""]
+type nonrec sql_server_authentication_method =
+  | Kerberos [@ocaml.doc ""]
+  | Password [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec source_type = Replication_instance [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec source_type =
+  | Replication_instance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec source_ids_list = string_ list [@@ocaml.doc ""]
 
@@ -1537,6 +1561,8 @@ type nonrec default_error_details = { message : string_ option [@ocaml.doc "The 
 
 type nonrec error_details =
   | DefaultErrorDetails of default_error_details [@ocaml.doc "Error information about a project."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Provides error information about a project."]
 
 type nonrec export_sql_details = {
@@ -1600,6 +1626,7 @@ type nonrec safeguard_policy =
   | SHARED_AUTOMATIC_TRUNCATION [@ocaml.doc ""]
   | EXCLUSIVE_AUTOMATIC_TRUNCATION [@ocaml.doc ""]
   | RELY_ON_SQL_SERVER_REPLICATION_AGENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sns_no_authorization_fault = { message : exception_message option [@ocaml.doc ""] }
@@ -1618,20 +1645,35 @@ type nonrec sc_application_attributes = {
 }
 [@@ocaml.doc "Provides information that defines a schema conversion application."]
 
-type nonrec compression_type_value = GZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec encryption_mode_value = SSE_KMS [@ocaml.doc ""] | SSE_S3 [@ocaml.doc ""]
+type nonrec compression_type_value =
+  | GZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec data_format_value = PARQUET [@ocaml.doc ""] | CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encryption_mode_value =
+  | SSE_KMS [@ocaml.doc ""]
+  | SSE_S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec data_format_value =
+  | PARQUET [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec encoding_type_value =
   | RLE_DICTIONARY [@ocaml.doc ""]
   | PLAIN_DICTIONARY [@ocaml.doc ""]
   | PLAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec parquet_version_value = PARQUET_2_0 [@ocaml.doc ""] | PARQUET_1_0 [@ocaml.doc ""]
+type nonrec parquet_version_value =
+  | PARQUET_2_0 [@ocaml.doc ""]
+  | PARQUET_1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date_partition_sequence_value =
@@ -1640,6 +1682,7 @@ type nonrec date_partition_sequence_value =
   | YYYYMM [@ocaml.doc ""]
   | YYYYMMDDHH [@ocaml.doc ""]
   | YYYYMMDD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec date_partition_delimiter_value =
@@ -1647,6 +1690,7 @@ type nonrec date_partition_delimiter_value =
   | DASH [@ocaml.doc ""]
   | UNDERSCORE [@ocaml.doc ""]
   | SLASH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec canned_acl_for_objects_value =
@@ -1658,6 +1702,7 @@ type nonrec canned_acl_for_objects_value =
   | PUBLIC_READ [@ocaml.doc ""]
   | PRIVATE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_settings = {
@@ -2475,7 +2520,10 @@ type nonrec reload_tables_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec reload_option_value = VALIDATE_ONLY [@ocaml.doc ""] | DATA_RELOAD [@ocaml.doc ""]
+type nonrec reload_option_value =
+  | VALIDATE_ONLY [@ocaml.doc ""]
+  | DATA_RELOAD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reload_tables_message = {
@@ -2511,12 +2559,17 @@ type nonrec reload_replication_tables_message = {
 }
 [@@ocaml.doc ""]
 
-type nonrec release_status_values = PROD [@ocaml.doc ""] | BETA [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec release_status_values =
+  | PROD [@ocaml.doc ""]
+  | BETA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec refresh_schemas_status_type_value =
   | REFRESHING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec refresh_schemas_status = {
@@ -2740,6 +2793,7 @@ type nonrec redis_auth_type_value =
   | AUTH_TOKEN [@ocaml.doc ""]
   | AUTH_ROLE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec redis_settings = {
@@ -2940,17 +2994,26 @@ type nonrec plugin_name_value =
   | PGLOGICAL [@ocaml.doc ""]
   | TEST_DECODING [@ocaml.doc ""]
   | NO_PREFERENCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_varchar_mapping_type =
   | NCLOB [@ocaml.doc ""]
   | CLOB [@ocaml.doc ""]
   | WSTRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec database_mode = BABELFISH [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec database_mode =
+  | BABELFISH [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec postgre_sql_authentication_method = IAM [@ocaml.doc ""] | Password [@ocaml.doc ""]
+type nonrec postgre_sql_authentication_method =
+  | IAM [@ocaml.doc ""]
+  | Password [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec postgre_sql_settings = {
@@ -3153,9 +3216,13 @@ type nonrec char_length_semantics =
   | BYTE [@ocaml.doc ""]
   | CHAR [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec oracle_authentication_method = Kerberos [@ocaml.doc ""] | Password [@ocaml.doc ""]
+type nonrec oracle_authentication_method =
+  | Kerberos [@ocaml.doc ""]
+  | Password [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec oracle_settings = {
@@ -3481,7 +3548,11 @@ type nonrec oracle_data_provider_settings = {
 }
 [@@ocaml.doc "Provides information that defines an Oracle data provider."]
 
-type nonrec nesting_level_value = ONE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec nesting_level_value =
+  | ONE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec neptune_settings = {
   iam_auth_enabled : boolean_optional option;
@@ -3541,7 +3612,10 @@ type nonrec my_sql_data_provider_settings = {
 }
 [@@ocaml.doc "Provides information that defines a MySQL data provider."]
 
-type nonrec my_sql_authentication_method = IAM [@ocaml.doc ""] | Password [@ocaml.doc ""]
+type nonrec my_sql_authentication_method =
+  | IAM [@ocaml.doc ""]
+  | Password [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec my_sql_settings = {
@@ -3650,12 +3724,17 @@ type nonrec move_replication_task_message = {
 }
 [@@ocaml.doc ""]
 
-type nonrec auth_type_value = PASSWORD [@ocaml.doc ""] | NO [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auth_type_value =
+  | PASSWORD [@ocaml.doc ""]
+  | NO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec auth_mechanism_value =
   | SCRAM_SHA_1 [@ocaml.doc ""]
   | MONGODB_CR [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mongo_db_settings = {
@@ -4235,7 +4314,10 @@ type nonrec dms_transfer_settings = {
 }
 [@@ocaml.doc "The settings in JSON format for the DMS Transfer type source endpoint."]
 
-type nonrec message_format_value = JSON_UNFORMATTED [@ocaml.doc ""] | JSON [@ocaml.doc ""]
+type nonrec message_format_value =
+  | JSON_UNFORMATTED [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kinesis_settings = {
@@ -4299,14 +4381,19 @@ type nonrec kafka_security_protocol =
   | SSL_ENCRYPTION [@ocaml.doc ""]
   | SSL_AUTHENTICATION [@ocaml.doc ""]
   | PLAINTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec kafka_sasl_mechanism = PLAIN [@ocaml.doc ""] | SCRAM_SHA_512 [@ocaml.doc ""]
+type nonrec kafka_sasl_mechanism =
+  | PLAIN [@ocaml.doc ""]
+  | SCRAM_SHA_512 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kafka_ssl_endpoint_identification_algorithm =
   | HTTPS [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kafka_settings = {
@@ -5195,6 +5282,8 @@ type nonrec data_provider_settings =
   | MySqlSettings of my_sql_data_provider_settings [@ocaml.doc ""]
   | PostgreSqlSettings of postgre_sql_data_provider_settings [@ocaml.doc ""]
   | RedshiftSettings of redshift_data_provider_settings [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Provides information that defines a data provider."]
 
 type nonrec data_provider = {
@@ -5542,7 +5631,11 @@ type nonrec export_metadata_model_assessment_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec assessment_report_type = CSV [@ocaml.doc ""] | PDF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec assessment_report_type =
+  | CSV [@ocaml.doc ""]
+  | PDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec assessment_report_types_list = assessment_report_type list [@@ocaml.doc ""]
 
@@ -5628,6 +5721,7 @@ type nonrec endpoint_setting_type_value =
   | INTEGER [@ocaml.doc ""]
   | BOOLEAN [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_setting_enum_values = string_ list [@@ocaml.doc ""]
@@ -6798,7 +6892,10 @@ type nonrec describe_fleet_advisor_databases_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec collector_status = ACTIVE [@ocaml.doc ""] | UNREGISTERED [@ocaml.doc ""]
+type nonrec collector_status =
+  | ACTIVE [@ocaml.doc ""]
+  | UNREGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec collector_health_check = {

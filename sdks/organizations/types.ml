@@ -4,7 +4,10 @@ type nonrec responsibility_transfer_name = string [@@ocaml.doc ""]
 
 type nonrec responsibility_transfer_id = string [@@ocaml.doc ""]
 
-type nonrec responsibility_transfer_type = BILLING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec responsibility_transfer_type =
+  | BILLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec responsibility_transfer_status =
   | WITHDRAWN [@ocaml.doc ""]
@@ -13,6 +16,7 @@ type nonrec responsibility_transfer_status =
   | CANCELED [@ocaml.doc ""]
   | DECLINED [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_id = string [@@ocaml.doc ""]
@@ -136,6 +140,7 @@ type nonrec invalid_input_exception_reason =
   | INVALID_SYNTAX_POLICY [@ocaml.doc ""]
   | INVALID_SYNTAX_ORGANIZATION [@ocaml.doc ""]
   | INVALID_PARTY_TYPE_TARGET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_input_exception = {
@@ -240,6 +245,7 @@ type nonrec constraint_violation_exception_reason =
   | OU_NUMBER_LIMIT_EXCEEDED [@ocaml.doc ""]
   | HANDSHAKE_RATE_LIMIT_EXCEEDED [@ocaml.doc ""]
   | ACCOUNT_NUMBER_LIMIT_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec constraint_violation_exception = {
@@ -409,6 +415,7 @@ type nonrec policy_type =
   | TAG_POLICY [@ocaml.doc ""]
   | RESOURCE_CONTROL_POLICY [@ocaml.doc ""]
   | SERVICE_CONTROL_POLICY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_managed_policy = bool [@@ocaml.doc ""]
@@ -644,6 +651,7 @@ type nonrec target_type =
   | ROOT [@ocaml.doc ""]
   | ORGANIZATIONAL_UNIT [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_name = string [@@ocaml.doc ""]
@@ -704,6 +712,7 @@ type nonrec policy_type_status =
   | PENDING_DISABLE [@ocaml.doc ""]
   | PENDING_ENABLE [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_type_summary = {
@@ -930,7 +939,10 @@ type nonrec path_to_error = string [@@ocaml.doc ""]
 
 type nonrec parent_id = string [@@ocaml.doc ""]
 
-type nonrec parent_type = ORGANIZATIONAL_UNIT [@ocaml.doc ""] | ROOT [@ocaml.doc ""]
+type nonrec parent_type =
+  | ORGANIZATIONAL_UNIT [@ocaml.doc ""]
+  | ROOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parent = {
@@ -974,7 +986,10 @@ type nonrec organization_not_empty_exception = {
 
 type nonrec organization_id = string [@@ocaml.doc ""]
 
-type nonrec organization_feature_set = CONSOLIDATED_BILLING [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec organization_feature_set =
+  | CONSOLIDATED_BILLING [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_arn = string [@@ocaml.doc ""]
@@ -1483,6 +1498,7 @@ type nonrec handshake_party_type =
   | EMAIL [@ocaml.doc ""]
   | ORGANIZATION [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec handshake_party = {
@@ -1504,6 +1520,7 @@ type nonrec handshake_state =
   | CANCELED [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_type =
@@ -1512,6 +1529,7 @@ type nonrec action_type =
   | APPROVE_ALL_FEATURES [@ocaml.doc ""]
   | ENABLE_ALL_FEATURES [@ocaml.doc ""]
   | INVITE_ACCOUNT_TO_ORGANIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec handshake_resource_value = string [@@ocaml.doc ""]
@@ -1531,6 +1549,7 @@ type nonrec handshake_resource_type =
   | ORGANIZATION_FEATURE_SET [@ocaml.doc ""]
   | ORGANIZATION [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type handshake_resource = {
@@ -1707,6 +1726,7 @@ type nonrec effective_policy_type =
   | AISERVICES_OPT_OUT_POLICY [@ocaml.doc ""]
   | BACKUP_POLICY [@ocaml.doc ""]
   | TAG_POLICY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_code = string [@@ocaml.doc ""]
@@ -1903,6 +1923,7 @@ type nonrec account_status =
   | PENDING_CLOSURE [@ocaml.doc ""]
   | SUSPENDED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_state =
@@ -1911,9 +1932,13 @@ type nonrec account_state =
   | SUSPENDED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING_ACTIVATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec account_joined_method = CREATED [@ocaml.doc ""] | INVITED [@ocaml.doc ""]
+type nonrec account_joined_method =
+  | CREATED [@ocaml.doc ""]
+  | INVITED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delegated_administrator = {
@@ -1996,6 +2021,7 @@ type nonrec create_account_state =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec create_account_failure_reason =
@@ -2014,6 +2040,7 @@ type nonrec create_account_failure_reason =
   | INVALID_ADDRESS [@ocaml.doc ""]
   | EMAIL_ALREADY_EXISTS [@ocaml.doc ""]
   | ACCOUNT_LIMIT_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec create_account_status = {
@@ -2120,7 +2147,10 @@ type nonrec list_create_account_status_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec child_type = ORGANIZATIONAL_UNIT [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""]
+type nonrec child_type =
+  | ORGANIZATIONAL_UNIT [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec child = {
@@ -2506,6 +2536,7 @@ type nonrec handshake_constraint_violation_exception_reason =
   | ALREADY_IN_AN_ORGANIZATION [@ocaml.doc ""]
   | HANDSHAKE_RATE_LIMIT_EXCEEDED [@ocaml.doc ""]
   | ACCOUNT_NUMBER_LIMIT_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec handshake_constraint_violation_exception = {
@@ -2620,7 +2651,10 @@ type nonrec invalid_handshake_transition_exception = {
   "You can't perform the operation on the handshake in its current state. For example, you can't \
    cancel a handshake that was already accepted or accept a handshake that was already declined."]
 
-type nonrec iam_user_access_to_billing = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec iam_user_access_to_billing =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec handshake_not_found_exception = { message : exception_message option [@ocaml.doc ""] }
@@ -3154,6 +3188,7 @@ type nonrec already_in_organization_exception = {
 
 type nonrec access_denied_for_dependency_exception_reason =
   | ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_for_dependency_exception = {

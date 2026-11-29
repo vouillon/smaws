@@ -135,8 +135,7 @@ let update_cost_category_definition_response_of_yojson tree path =
 let cost_category_rule_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "CostCategoryExpression.v1" -> CostCategoryExpressionV1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostCategoryRuleVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategoryRuleVersion")
      : cost_category_rule_version)
     : cost_category_rule_version)
@@ -180,7 +179,7 @@ let dimension_of_yojson (tree : t) path =
     | `String "LINKED_ACCOUNT" -> LINKED_ACCOUNT
     | `String "INSTANCE_TYPE" -> INSTANCE_TYPE
     | `String "AZ" -> AZ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Dimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Dimension")
      : dimension)
     : dimension)
@@ -195,7 +194,7 @@ let match_option_of_yojson (tree : t) path =
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "ABSENT" -> ABSENT
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MatchOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MatchOption")
      : match_option)
     : match_option)
@@ -256,9 +255,7 @@ let cost_category_inherited_value_dimension_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "TAG" -> TAG
     | `String "LINKED_ACCOUNT_NAME" -> LINKED_ACCOUNT_NAME
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "CostCategoryInheritedValueDimensionName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategoryInheritedValueDimensionName")
      : cost_category_inherited_value_dimension_name)
     : cost_category_inherited_value_dimension_name)
@@ -279,8 +276,7 @@ let cost_category_rule_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "INHERITED_VALUE" -> INHERITED_VALUE
     | `String "REGULAR" -> REGULAR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostCategoryRuleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategoryRuleType")
      : cost_category_rule_type)
     : cost_category_rule_type)
@@ -309,8 +305,7 @@ let cost_category_split_charge_method_of_yojson (tree : t) path =
     | `String "EVEN" -> EVEN
     | `String "PROPORTIONAL" -> PROPORTIONAL
     | `String "FIXED" -> FIXED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostCategorySplitChargeMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategorySplitChargeMethod")
      : cost_category_split_charge_method)
     : cost_category_split_charge_method)
@@ -318,10 +313,7 @@ let cost_category_split_charge_method_of_yojson (tree : t) path =
 let cost_category_split_charge_rule_parameter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALLOCATION_PERCENTAGES" -> ALLOCATION_PERCENTAGES
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "CostCategorySplitChargeRuleParameterType"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategorySplitChargeRuleParameterType")
      : cost_category_split_charge_rule_parameter_type)
     : cost_category_split_charge_rule_parameter_type)
@@ -336,7 +328,9 @@ let cost_category_split_charge_rule_parameter_of_yojson tree path =
        value_for_key_or ~default:[] cost_category_split_charge_rule_parameter_values_list_of_yojson
          "Values" _list path;
      type_ =
-       value_for_key cost_category_split_charge_rule_parameter_type_of_yojson "Type" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_category_split_charge_rule_parameter_type)
+         cost_category_split_charge_rule_parameter_type_of_yojson "Type" _list path;
    }
     : cost_category_split_charge_rule_parameter)
 
@@ -350,7 +344,10 @@ let cost_category_split_charge_rule_of_yojson tree path =
        option_of_yojson
          (value_for_key cost_category_split_charge_rule_parameters_list_of_yojson "Parameters")
          _list path;
-     method_ = value_for_key cost_category_split_charge_method_of_yojson "Method" _list path;
+     method_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_category_split_charge_method)
+         cost_category_split_charge_method_of_yojson "Method" _list path;
      targets =
        value_for_key_or ~default:[] cost_category_split_charge_rule_targets_list_of_yojson "Targets"
          _list path;
@@ -371,7 +368,10 @@ let update_cost_category_definition_request_of_yojson tree path =
      default_value =
        option_of_yojson (value_for_key cost_category_value_of_yojson "DefaultValue") _list path;
      rules = value_for_key_or ~default:[] cost_category_rules_list_of_yojson "Rules" _list path;
-     rule_version = value_for_key cost_category_rule_version_of_yojson "RuleVersion" _list path;
+     rule_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_category_rule_version)
+         cost_category_rule_version_of_yojson "RuleVersion" _list path;
      effective_start =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveStart") _list path;
      cost_category_arn = value_for_key_or ~default:"" arn_of_yojson "CostCategoryArn" _list path;
@@ -424,8 +424,7 @@ let cost_allocation_tag_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostAllocationTagStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostAllocationTagStatus")
      : cost_allocation_tag_status)
     : cost_allocation_tag_status)
@@ -433,7 +432,10 @@ let cost_allocation_tag_status_of_yojson (tree : t) path =
 let cost_allocation_tag_status_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key cost_allocation_tag_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_allocation_tag_status)
+         cost_allocation_tag_status_of_yojson "Status" _list path;
      tag_key = value_for_key_or ~default:"" tag_key_of_yojson "TagKey" _list path;
    }
     : cost_allocation_tag_status_entry)
@@ -465,8 +467,7 @@ let anomaly_subscription_frequency_of_yojson (tree : t) path =
     | `String "WEEKLY" -> WEEKLY
     | `String "IMMEDIATE" -> IMMEDIATE
     | `String "DAILY" -> DAILY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AnomalySubscriptionFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnomalySubscriptionFrequency")
      : anomaly_subscription_frequency)
     : anomaly_subscription_frequency)
@@ -478,7 +479,7 @@ let subscriber_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SNS" -> SNS
     | `String "EMAIL" -> EMAIL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubscriberType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubscriberType")
      : subscriber_type)
     : subscriber_type)
@@ -487,7 +488,7 @@ let subscriber_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DECLINED" -> DECLINED
     | `String "CONFIRMED" -> CONFIRMED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubscriberStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubscriberStatus")
      : subscriber_status)
     : subscriber_status)
@@ -582,7 +583,7 @@ let numeric_operator_of_yojson (tree : t) path =
     | `String "LESS_THAN_OR_EQUAL" -> LESS_THAN_OR_EQUAL
     | `String "GREATER_THAN_OR_EQUAL" -> GREATER_THAN_OR_EQUAL
     | `String "EQUAL" -> EQUAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NumericOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NumericOperator")
      : numeric_operator)
     : numeric_operator)
@@ -594,7 +595,10 @@ let total_impact_filter_of_yojson tree path =
   ({
      end_value = Some (value_for_key_or ~default:0. generic_double_of_yojson "EndValue" _list path);
      start_value = value_for_key_or ~default:0. generic_double_of_yojson "StartValue" _list path;
-     numeric_operator = value_for_key numeric_operator_of_yojson "NumericOperator" _list path;
+     numeric_operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : numeric_operator)
+         numeric_operator_of_yojson "NumericOperator" _list path;
    }
     : total_impact_filter)
 
@@ -622,7 +626,7 @@ let term_in_years_of_yojson (tree : t) path =
   ((match tree with
     | `String "THREE_YEARS" -> THREE_YEARS
     | `String "ONE_YEAR" -> ONE_YEAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TermInYears" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TermInYears")
      : term_in_years)
     : term_in_years)
@@ -756,7 +760,7 @@ let platform_difference_of_yojson (tree : t) path =
     | `String "STORAGE_INTERFACE" -> STORAGE_INTERFACE
     | `String "NETWORK_INTERFACE" -> NETWORK_INTERFACE
     | `String "HYPERVISOR" -> HYPERVISOR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PlatformDifference" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PlatformDifference")
      : platform_difference)
     : platform_difference)
@@ -829,8 +833,7 @@ let supported_savings_plans_type_of_yojson (tree : t) path =
     | `String "SAGEMAKER_SP" -> SAGEMAKER_SP
     | `String "EC2_INSTANCE_SP" -> EC2_INSTANCE_SP
     | `String "COMPUTE_SP" -> COMPUTE_SP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SupportedSavingsPlansType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SupportedSavingsPlansType")
      : supported_savings_plans_type)
     : supported_savings_plans_type)
@@ -870,8 +873,7 @@ let cost_allocation_tag_backfill_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "PROCESSING" -> PROCESSING
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostAllocationTagBackfillStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostAllocationTagBackfillStatus")
      : cost_allocation_tag_backfill_status)
     : cost_allocation_tag_backfill_status)
@@ -934,7 +936,7 @@ let account_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "LINKED" -> LINKED
     | `String "PAYER" -> PAYER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountScope")
      : account_scope)
     : account_scope)
@@ -946,7 +948,7 @@ let analysis_type_of_yojson (tree : t) path =
     | `String "TARGET_AVERAGE_COVERAGE" -> TARGET_AVERAGE_COVERAGE
     | `String "CUSTOM_COMMITMENT" -> CUSTOM_COMMITMENT
     | `String "MAX_SAVINGS" -> MAX_SAVINGS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AnalysisType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnalysisType")
      : analysis_type)
     : analysis_type)
@@ -959,7 +961,7 @@ let payment_option_of_yojson (tree : t) path =
     | `String "ALL_UPFRONT" -> ALL_UPFRONT
     | `String "PARTIAL_UPFRONT" -> PARTIAL_UPFRONT
     | `String "NO_UPFRONT" -> NO_UPFRONT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PaymentOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PaymentOption")
      : payment_option)
     : payment_option)
@@ -1013,7 +1015,10 @@ let savings_plans_purchase_analysis_configuration_of_yojson tree path =
          _list path;
      savings_plans_to_add =
        value_for_key_or ~default:[] savings_plans_to_add_of_yojson "SavingsPlansToAdd" _list path;
-     analysis_type = value_for_key analysis_type_of_yojson "AnalysisType" _list path;
+     analysis_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : analysis_type)
+         analysis_type_of_yojson "AnalysisType" _list path;
      account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
      account_scope =
        option_of_yojson (value_for_key account_scope_of_yojson "AccountScope") _list path;
@@ -1048,7 +1053,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESCENDING" -> DESCENDING
     | `String "ASCENDING" -> ASCENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -1069,7 +1074,7 @@ let offering_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONVERTIBLE" -> CONVERTIBLE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OfferingClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OfferingClass")
      : offering_class)
     : offering_class)
@@ -1336,8 +1341,7 @@ let lookback_period_in_days_of_yojson (tree : t) path =
     | `String "SIXTY_DAYS" -> SIXTY_DAYS
     | `String "THIRTY_DAYS" -> THIRTY_DAYS
     | `String "SEVEN_DAYS" -> SEVEN_DAYS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LookbackPeriodInDays" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LookbackPeriodInDays")
      : lookback_period_in_days)
     : lookback_period_in_days)
@@ -1472,8 +1476,7 @@ let savings_plans_data_type_of_yojson (tree : t) path =
     | `String "AMORTIZED_COMMITMENT" -> AMORTIZED_COMMITMENT
     | `String "UTILIZATION" -> UTILIZATION
     | `String "ATTRIBUTES" -> ATTRIBUTES
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SavingsPlansDataType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SavingsPlansDataType")
      : savings_plans_data_type)
     : savings_plans_data_type)
@@ -1536,7 +1539,7 @@ let rightsizing_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MODIFY" -> MODIFY
     | `String "TERMINATE" -> TERMINATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RightsizingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RightsizingType")
      : rightsizing_type)
     : rightsizing_type)
@@ -1637,7 +1640,7 @@ let finding_reason_code_of_yojson (tree : t) path =
     | `String "MEMORY_OVER_PROVISIONED" -> MEMORY_OVER_PROVISIONED
     | `String "CPU_UNDER_PROVISIONED" -> CPU_UNDER_PROVISIONED
     | `String "CPU_OVER_PROVISIONED" -> CPU_OVER_PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FindingReasonCode")
      : finding_reason_code)
     : finding_reason_code)
@@ -1675,8 +1678,7 @@ let recommendation_target_of_yojson (tree : t) path =
   ((match tree with
     | `String "CROSS_INSTANCE_FAMILY" -> CROSS_INSTANCE_FAMILY
     | `String "SAME_INSTANCE_FAMILY" -> SAME_INSTANCE_FAMILY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecommendationTarget" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendationTarget")
      : recommendation_target)
     : recommendation_target)
@@ -1687,7 +1689,9 @@ let rightsizing_recommendation_configuration_of_yojson tree path =
      benefits_considered =
        value_for_key_or ~default:false generic_boolean_of_yojson "BenefitsConsidered" _list path;
      recommendation_target =
-       value_for_key recommendation_target_of_yojson "RecommendationTarget" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : recommendation_target)
+         recommendation_target_of_yojson "RecommendationTarget" _list path;
    }
     : rightsizing_recommendation_configuration)
 
@@ -2240,7 +2244,7 @@ let anomaly_feedback_type_of_yojson (tree : t) path =
     | `String "PLANNED_ACTIVITY" -> PLANNED_ACTIVITY
     | `String "NO" -> NO
     | `String "YES" -> YES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AnomalyFeedbackType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnomalyFeedbackType")
      : anomaly_feedback_type)
     : anomaly_feedback_type)
@@ -2248,7 +2252,10 @@ let anomaly_feedback_type_of_yojson (tree : t) path =
 let provide_anomaly_feedback_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     feedback = value_for_key anomaly_feedback_type_of_yojson "Feedback" _list path;
+     feedback =
+       value_for_key_or
+         ~default:(Unknown_value "" : anomaly_feedback_type)
+         anomaly_feedback_type_of_yojson "Feedback" _list path;
      anomaly_id = value_for_key_or ~default:"" generic_string_of_yojson "AnomalyId" _list path;
    }
     : provide_anomaly_feedback_request)
@@ -2263,7 +2270,7 @@ let monitor_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOM" -> CUSTOM
     | `String "DIMENSIONAL" -> DIMENSIONAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MonitorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MonitorType")
      : monitor_type)
     : monitor_type)
@@ -2274,7 +2281,7 @@ let monitor_dimension_of_yojson (tree : t) path =
     | `String "TAG" -> TAG
     | `String "LINKED_ACCOUNT" -> LINKED_ACCOUNT
     | `String "SERVICE" -> SERVICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MonitorDimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MonitorDimension")
      : monitor_dimension)
     : monitor_dimension)
@@ -2290,7 +2297,7 @@ let metric_of_yojson (tree : t) path =
     | `String "AMORTIZED_COST" -> AMORTIZED_COST
     | `String "UNBLENDED_COST" -> UNBLENDED_COST
     | `String "BLENDED_COST" -> BLENDED_COST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Metric" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Metric")
      : metric)
     : metric)
@@ -2315,7 +2322,7 @@ let generation_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "PROCESSING" -> PROCESSING
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GenerationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GenerationStatus")
      : generation_status)
     : generation_status)
@@ -2418,8 +2425,7 @@ let list_cost_category_resource_associations_request_of_yojson tree path =
 let cost_category_status_component_of_yojson (tree : t) path =
   ((match tree with
     | `String "COST_EXPLORER" -> COST_EXPLORER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostCategoryStatusComponent" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategoryStatusComponent")
      : cost_category_status_component)
     : cost_category_status_component)
@@ -2428,7 +2434,7 @@ let cost_category_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "APPLIED" -> APPLIED
     | `String "PROCESSING" -> PROCESSING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CostCategoryStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostCategoryStatus")
      : cost_category_status)
     : cost_category_status)
@@ -2507,8 +2513,7 @@ let cost_allocation_tag_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "UserDefined" -> USER_DEFINED
     | `String "AWSGenerated" -> AWS_GENERATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CostAllocationTagType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CostAllocationTagType")
      : cost_allocation_tag_type)
     : cost_allocation_tag_type)
@@ -2520,8 +2525,14 @@ let cost_allocation_tag_of_yojson tree path =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "LastUsedDate") _list path;
      last_updated_date =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "LastUpdatedDate") _list path;
-     status = value_for_key cost_allocation_tag_status_of_yojson "Status" _list path;
-     type_ = value_for_key cost_allocation_tag_type_of_yojson "Type" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_allocation_tag_status)
+         cost_allocation_tag_status_of_yojson "Status" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_allocation_tag_type)
+         cost_allocation_tag_type_of_yojson "Type" _list path;
      tag_key = value_for_key_or ~default:"" tag_key_of_yojson "TagKey" _list path;
    }
     : cost_allocation_tag)
@@ -2589,7 +2600,7 @@ let analysis_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "PROCESSING" -> PROCESSING
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AnalysisStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnalysisStatus")
      : analysis_status)
     : analysis_status)
@@ -2601,7 +2612,7 @@ let error_code_of_yojson (tree : t) path =
     | `String "INVALID_SAVINGS_PLANS_TO_ADD" -> INVALID_SAVINGS_PLANS_TO_ADD
     | `String "INTERNAL_FAILURE" -> INTERNAL_FAILURE
     | `String "NO_USAGE_FOUND" -> NO_USAGE_FOUND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCode")
      : error_code)
     : error_code)
@@ -2686,7 +2697,7 @@ let group_definition_type_of_yojson (tree : t) path =
     | `String "COST_CATEGORY" -> COST_CATEGORY
     | `String "TAG" -> TAG
     | `String "DIMENSION" -> DIMENSION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GroupDefinitionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GroupDefinitionType")
      : group_definition_type)
     : group_definition_type)
@@ -2708,7 +2719,7 @@ let granularity_of_yojson (tree : t) path =
     | `String "HOURLY" -> HOURLY
     | `String "MONTHLY" -> MONTHLY
     | `String "DAILY" -> DAILY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Granularity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Granularity")
      : granularity)
     : granularity)
@@ -2755,8 +2766,12 @@ let get_usage_forecast_request_of_yojson tree path =
      billing_view_arn =
        option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
      filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = value_for_key granularity_of_yojson "Granularity" _list path;
-     metric = value_for_key metric_of_yojson "Metric" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity)
+         granularity_of_yojson "Granularity" _list path;
+     metric =
+       value_for_key_or ~default:(Unknown_value "" : metric) metric_of_yojson "Metric" _list path;
      time_period =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : date_interval)
@@ -2902,17 +2917,27 @@ let get_savings_plans_purchase_recommendation_request_of_yojson tree path =
   ({
      filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
      lookback_period_in_days =
-       value_for_key lookback_period_in_days_of_yojson "LookbackPeriodInDays" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : lookback_period_in_days)
+         lookback_period_in_days_of_yojson "LookbackPeriodInDays" _list path;
      page_size =
        option_of_yojson (value_for_key recommendations_page_size_of_yojson "PageSize") _list path;
      next_page_token =
        option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
      account_scope =
        option_of_yojson (value_for_key account_scope_of_yojson "AccountScope") _list path;
-     payment_option = value_for_key payment_option_of_yojson "PaymentOption" _list path;
-     term_in_years = value_for_key term_in_years_of_yojson "TermInYears" _list path;
+     payment_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : payment_option)
+         payment_option_of_yojson "PaymentOption" _list path;
+     term_in_years =
+       value_for_key_or
+         ~default:(Unknown_value "" : term_in_years)
+         term_in_years_of_yojson "TermInYears" _list path;
      savings_plans_type =
-       value_for_key supported_savings_plans_type_of_yojson "SavingsPlansType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : supported_savings_plans_type)
+         supported_savings_plans_type_of_yojson "SavingsPlansType" _list path;
    }
     : get_savings_plans_purchase_recommendation_request)
 
@@ -3147,7 +3172,7 @@ let context_of_yojson (tree : t) path =
     | `String "SAVINGS_PLANS" -> SAVINGS_PLANS
     | `String "RESERVATIONS" -> RESERVATIONS
     | `String "COST_AND_USAGE" -> COST_AND_USAGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Context" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Context")
      : context)
     : context)
@@ -3163,7 +3188,10 @@ let get_dimension_values_request_of_yojson tree path =
      sort_by = option_of_yojson (value_for_key sort_definitions_of_yojson "SortBy") _list path;
      filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
      context = option_of_yojson (value_for_key context_of_yojson "Context") _list path;
-     dimension = value_for_key dimension_of_yojson "Dimension" _list path;
+     dimension =
+       value_for_key_or
+         ~default:(Unknown_value "" : dimension)
+         dimension_of_yojson "Dimension" _list path;
      time_period =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : date_interval)
@@ -3194,8 +3222,12 @@ let get_cost_forecast_request_of_yojson tree path =
      billing_view_arn =
        option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
      filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = value_for_key granularity_of_yojson "Granularity" _list path;
-     metric = value_for_key metric_of_yojson "Metric" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity)
+         granularity_of_yojson "Granularity" _list path;
+     metric =
+       value_for_key_or ~default:(Unknown_value "" : metric) metric_of_yojson "Metric" _list path;
      time_period =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : date_interval)
@@ -3365,7 +3397,10 @@ let get_cost_and_usage_with_resources_request_of_yojson tree path =
             }
              : expression)
          expression_of_yojson "Filter" _list path;
-     granularity = value_for_key granularity_of_yojson "Granularity" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity)
+         granularity_of_yojson "Granularity" _list path;
      time_period =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : date_interval)
@@ -3399,7 +3434,10 @@ let get_cost_and_usage_request_of_yojson tree path =
      group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
      metrics = value_for_key_or ~default:[] metric_names_of_yojson "Metrics" _list path;
      filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = value_for_key granularity_of_yojson "Granularity" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity)
+         granularity_of_yojson "Granularity" _list path;
      time_period =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : date_interval)
@@ -3485,7 +3523,10 @@ let get_commitment_purchase_analysis_response_of_yojson tree path =
      analysis_details =
        option_of_yojson (value_for_key analysis_details_of_yojson "AnalysisDetails") _list path;
      error_code = option_of_yojson (value_for_key error_code_of_yojson "ErrorCode") _list path;
-     analysis_status = value_for_key analysis_status_of_yojson "AnalysisStatus" _list path;
+     analysis_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : analysis_status)
+         analysis_status_of_yojson "AnalysisStatus" _list path;
      analysis_id = value_for_key_or ~default:"" analysis_id_of_yojson "AnalysisId" _list path;
      analysis_started_time =
        value_for_key_or ~default:"" zoned_date_time_of_yojson "AnalysisStartedTime" _list path;
@@ -3529,8 +3570,7 @@ let approximation_dimension_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOURCE" -> RESOURCE
     | `String "SERVICE" -> SERVICE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ApproximationDimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApproximationDimension")
      : approximation_dimension)
     : approximation_dimension)
@@ -3539,9 +3579,14 @@ let get_approximate_usage_records_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      approximation_dimension =
-       value_for_key approximation_dimension_of_yojson "ApproximationDimension" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : approximation_dimension)
+         approximation_dimension_of_yojson "ApproximationDimension" _list path;
      services = option_of_yojson (value_for_key usage_services_of_yojson "Services") _list path;
-     granularity = value_for_key granularity_of_yojson "Granularity" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity)
+         granularity_of_yojson "Granularity" _list path;
    }
     : get_approximate_usage_records_request)
 
@@ -3552,7 +3597,10 @@ let anomaly_subscription_of_yojson tree path =
        option_of_yojson (value_for_key expression_of_yojson "ThresholdExpression") _list path;
      subscription_name =
        value_for_key_or ~default:"" generic_string_of_yojson "SubscriptionName" _list path;
-     frequency = value_for_key anomaly_subscription_frequency_of_yojson "Frequency" _list path;
+     frequency =
+       value_for_key_or
+         ~default:(Unknown_value "" : anomaly_subscription_frequency)
+         anomaly_subscription_frequency_of_yojson "Frequency" _list path;
      threshold =
        option_of_yojson
          (value_for_key nullable_non_negative_double_of_yojson "Threshold")
@@ -3603,7 +3651,10 @@ let anomaly_monitor_of_yojson tree path =
        option_of_yojson (value_for_key expression_of_yojson "MonitorSpecification") _list path;
      monitor_dimension =
        option_of_yojson (value_for_key monitor_dimension_of_yojson "MonitorDimension") _list path;
-     monitor_type = value_for_key monitor_type_of_yojson "MonitorType" _list path;
+     monitor_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : monitor_type)
+         monitor_type_of_yojson "MonitorType" _list path;
      last_evaluated_date =
        option_of_yojson (value_for_key year_month_day_of_yojson "LastEvaluatedDate") _list path;
      last_updated_date =
@@ -3730,7 +3781,10 @@ let cost_category_of_yojson tree path =
          (value_for_key cost_category_split_charge_rules_list_of_yojson "SplitChargeRules")
          _list path;
      rules = value_for_key_or ~default:[] cost_category_rules_list_of_yojson "Rules" _list path;
-     rule_version = value_for_key cost_category_rule_version_of_yojson "RuleVersion" _list path;
+     rule_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_category_rule_version)
+         cost_category_rule_version_of_yojson "RuleVersion" _list path;
      name = value_for_key_or ~default:"" cost_category_name_of_yojson "Name" _list path;
      effective_end =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveEnd") _list path;
@@ -3813,7 +3867,10 @@ let create_cost_category_definition_request_of_yojson tree path =
      default_value =
        option_of_yojson (value_for_key cost_category_value_of_yojson "DefaultValue") _list path;
      rules = value_for_key_or ~default:[] cost_category_rules_list_of_yojson "Rules" _list path;
-     rule_version = value_for_key cost_category_rule_version_of_yojson "RuleVersion" _list path;
+     rule_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : cost_category_rule_version)
+         cost_category_rule_version_of_yojson "RuleVersion" _list path;
      effective_start =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveStart") _list path;
      name = value_for_key_or ~default:"" cost_category_name_of_yojson "Name" _list path;
@@ -3834,7 +3891,20 @@ let create_anomaly_subscription_request_of_yojson tree path =
      resource_tags =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
      anomaly_subscription =
-       value_for_key anomaly_subscription_of_yojson "AnomalySubscription" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              threshold_expression = None;
+              subscription_name = "";
+              frequency = (Unknown_value "" : anomaly_subscription_frequency);
+              threshold = None;
+              subscribers = [];
+              monitor_arn_list = [];
+              account_id = None;
+              subscription_arn = None;
+            }
+             : anomaly_subscription)
+         anomaly_subscription_of_yojson "AnomalySubscription" _list path;
    }
     : create_anomaly_subscription_request)
 
@@ -3848,6 +3918,21 @@ let create_anomaly_monitor_request_of_yojson tree path =
   ({
      resource_tags =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     anomaly_monitor = value_for_key anomaly_monitor_of_yojson "AnomalyMonitor" _list path;
+     anomaly_monitor =
+       value_for_key_or
+         ~default:
+           ({
+              dimensional_value_count = Some 0;
+              monitor_specification = None;
+              monitor_dimension = None;
+              monitor_type = (Unknown_value "" : monitor_type);
+              last_evaluated_date = None;
+              last_updated_date = None;
+              creation_date = None;
+              monitor_name = "";
+              monitor_arn = None;
+            }
+             : anomaly_monitor)
+         anomaly_monitor_of_yojson "AnomalyMonitor" _list path;
    }
     : create_anomaly_monitor_request)

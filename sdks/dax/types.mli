@@ -4,6 +4,7 @@ type nonrec network_type =
   | DUAL_STACK [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_type_list = network_type list [@@ocaml.doc ""]
@@ -214,6 +215,7 @@ type nonrec sse_status =
   | DISABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sse_description = {
@@ -227,7 +229,10 @@ type nonrec sse_description = {
 }
 [@@ocaml.doc "The description of the server-side encryption status on the specified DAX cluster."]
 
-type nonrec cluster_endpoint_encryption_type = TLS [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec cluster_endpoint_encryption_type =
+  | TLS [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster = {
@@ -407,6 +412,7 @@ type nonrec source_type =
   | SUBNET_GROUP [@ocaml.doc ""]
   | PARAMETER_GROUP [@ocaml.doc ""]
   | CLUSTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_quota_exceeded_exception = unit [@@ocaml.doc ""]
@@ -437,7 +443,10 @@ type nonrec reboot_node_request = {
 type nonrec node_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc "None of the nodes in the cluster have the given node ID."]
 
-type nonrec parameter_type = NODE_TYPE_SPECIFIC [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec parameter_type =
+  | NODE_TYPE_SPECIFIC [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_type_specific_value = {
@@ -452,9 +461,13 @@ type nonrec is_modifiable =
   | CONDITIONAL [@ocaml.doc ""]
   | FALSE [@ocaml.doc ""]
   | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec change_type = REQUIRES_REBOOT [@ocaml.doc ""] | IMMEDIATE [@ocaml.doc ""]
+type nonrec change_type =
+  | REQUIRES_REBOOT [@ocaml.doc ""]
+  | IMMEDIATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {

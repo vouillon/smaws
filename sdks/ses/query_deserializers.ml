@@ -120,7 +120,7 @@ let verification_status_of_xml i =
    | "Failed" -> Failed
    | "Success" -> Success
    | "Pending" -> Pending
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : verification_status)
 
 let identity_verification_attributes_of_xml i =
@@ -145,7 +145,8 @@ let identity_verification_attributes_of_xml i =
   ({
      verification_token = ( ! ) r_verification_token;
      verification_status =
-       Smaws_Lib.Xml.Parse.required "VerificationStatus" (( ! ) r_verification_status) i;
+       Stdlib.Option.value (( ! ) r_verification_status)
+         ~default:(Unknown_value "" : verification_status);
    }
     : identity_verification_attributes)
 
@@ -270,8 +271,7 @@ let enabled_of_xml i =
 
 let tls_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Optional" -> Optional | "Require" -> Require | _ -> failwith "unknown enum value"
-    : tls_policy)
+  (match s with "Optional" -> Optional | "Require" -> Require | _ -> Unknown_value s : tls_policy)
 
 let recipient_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -383,10 +383,7 @@ let bounce_action_of_xml i =
 
 let invocation_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "RequestResponse" -> RequestResponse
-   | "Event" -> Event
-   | _ -> failwith "unknown enum value"
+  (match s with "RequestResponse" -> RequestResponse | "Event" -> Event | _ -> Unknown_value s
     : invocation_type)
 
 let lambda_action_of_xml i =
@@ -424,7 +421,7 @@ let lambda_action_of_xml i =
 
 let stop_scope_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "RuleSet" -> RULE_SET | _ -> failwith "unknown enum value" : stop_scope)
+  (match s with "RuleSet" -> RULE_SET | _ -> Unknown_value s : stop_scope)
 
 let stop_action_of_xml i =
   let r_topic_arn = ref None in
@@ -441,7 +438,10 @@ let stop_action_of_xml i =
           r_scope :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Scope" (fun i _ -> stop_scope_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ topic_arn = ( ! ) r_topic_arn; scope = Smaws_Lib.Xml.Parse.required "Scope" (( ! ) r_scope) i }
+  ({
+     topic_arn = ( ! ) r_topic_arn;
+     scope = Stdlib.Option.value (( ! ) r_scope) ~default:(Unknown_value "" : stop_scope);
+   }
     : stop_action)
 
 let header_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -473,8 +473,7 @@ let add_header_action_of_xml i =
 
 let sns_action_encoding_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Base64" -> Base64 | "UTF-8" -> UTF8 | _ -> failwith "unknown enum value"
-    : sns_action_encoding)
+  (match s with "Base64" -> Base64 | "UTF-8" -> UTF8 | _ -> Unknown_value s : sns_action_encoding)
 
 let sns_action_of_xml i =
   let r_encoding = ref None in
@@ -1063,7 +1062,7 @@ let event_type_of_xml i =
    | "bounce" -> BOUNCE
    | "reject" -> REJECT
    | "send" -> SEND
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : event_type)
 
 let event_types_of_xml i =
@@ -1101,7 +1100,7 @@ let dimension_value_source_of_xml i =
    | "linkTag" -> LINK_TAG
    | "emailHeader" -> EMAIL_HEADER
    | "messageTag" -> MESSAGE_TAG
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : dimension_value_source)
 
 let default_dimension_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1135,7 +1134,8 @@ let cloud_watch_dimension_configuration_of_xml i =
   ({
      default_dimension_value = Stdlib.Option.value (( ! ) r_default_dimension_value) ~default:"";
      dimension_value_source =
-       Smaws_Lib.Xml.Parse.required "DimensionValueSource" (( ! ) r_dimension_value_source) i;
+       Stdlib.Option.value (( ! ) r_dimension_value_source)
+         ~default:(Unknown_value "" : dimension_value_source);
      dimension_name = Stdlib.Option.value (( ! ) r_dimension_name) ~default:"";
    }
     : cloud_watch_dimension_configuration)
@@ -1570,7 +1570,7 @@ let notification_type_of_xml i =
    | "Delivery" -> Delivery
    | "Complaint" -> Complaint
    | "Bounce" -> Bounce
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : notification_type)
 
 let notification_topic_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1601,7 +1601,8 @@ let set_identity_notification_topic_request_of_xml i =
   ({
      sns_topic = ( ! ) r_sns_topic;
      notification_type =
-       Smaws_Lib.Xml.Parse.required "NotificationType" (( ! ) r_notification_type) i;
+       Stdlib.Option.value (( ! ) r_notification_type)
+         ~default:(Unknown_value "" : notification_type);
      identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
    }
     : set_identity_notification_topic_request)
@@ -1614,7 +1615,7 @@ let behavior_on_mx_failure_of_xml i =
   (match s with
    | "RejectMessage" -> RejectMessage
    | "UseDefaultValue" -> UseDefaultValue
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : behavior_on_mx_failure)
 
 let set_identity_mail_from_domain_request_of_xml i =
@@ -1672,7 +1673,8 @@ let set_identity_headers_in_notifications_enabled_request_of_xml i =
   ({
      enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
      notification_type =
-       Smaws_Lib.Xml.Parse.required "NotificationType" (( ! ) r_notification_type) i;
+       Stdlib.Option.value (( ! ) r_notification_type)
+         ~default:(Unknown_value "" : notification_type);
      identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
    }
     : set_identity_headers_in_notifications_enabled_request)
@@ -2313,7 +2315,7 @@ let bulk_email_status_of_xml i =
    | "MailFromDomainNotVerified" -> MailFromDomainNotVerified
    | "MessageRejected" -> MessageRejected
    | "Success" -> Success
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : bulk_email_status)
 
 let error_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2606,7 +2608,7 @@ let bounce_type_of_xml i =
    | "ExceededQuota" -> ExceededQuota
    | "MessageTooLarge" -> MessageTooLarge
    | "DoesNotExist" -> DoesNotExist
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : bounce_type)
 
 let dsn_action_of_xml i =
@@ -2617,7 +2619,7 @@ let dsn_action_of_xml i =
    | "delivered" -> DELIVERED
    | "delayed" -> DELAYED
    | "failed" -> FAILED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : dsn_action)
 
 let remote_mta_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2690,7 +2692,7 @@ let recipient_dsn_fields_of_xml i =
      diagnostic_code = ( ! ) r_diagnostic_code;
      status = Stdlib.Option.value (( ! ) r_status) ~default:"";
      remote_mta = ( ! ) r_remote_mta;
-     action = Smaws_Lib.Xml.Parse.required "Action" (( ! ) r_action) i;
+     action = Stdlib.Option.value (( ! ) r_action) ~default:(Unknown_value "" : dsn_action);
      final_recipient = ( ! ) r_final_recipient;
    }
     : recipient_dsn_fields)
@@ -3042,7 +3044,7 @@ let receipt_filter_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let receipt_filter_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Allow" -> Allow | "Block" -> Block | _ -> failwith "unknown enum value"
+  (match s with "Allow" -> Allow | "Block" -> Block | _ -> Unknown_value s
     : receipt_filter_policy)
 
 let cidr_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3063,7 +3065,8 @@ let receipt_ip_filter_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      cidr = Stdlib.Option.value (( ! ) r_cidr) ~default:"";
-     policy = Smaws_Lib.Xml.Parse.required "Policy" (( ! ) r_policy) i;
+     policy =
+       Stdlib.Option.value (( ! ) r_policy) ~default:(Unknown_value "" : receipt_filter_policy);
    }
     : receipt_ip_filter)
 
@@ -3086,7 +3089,10 @@ let receipt_filter_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     ip_filter = Smaws_Lib.Xml.Parse.required "IpFilter" (( ! ) r_ip_filter) i;
+     ip_filter =
+       Stdlib.Option.value (( ! ) r_ip_filter)
+         ~default:
+           ({ cidr = ""; policy = (Unknown_value "" : receipt_filter_policy) } : receipt_ip_filter);
      name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : receipt_filter)
@@ -3171,10 +3177,7 @@ let list_identities_response_of_xml i =
 
 let identity_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Domain" -> Domain
-   | "EmailAddress" -> EmailAddress
-   | _ -> failwith "unknown enum value"
+  (match s with "Domain" -> Domain | "EmailAddress" -> EmailAddress | _ -> Unknown_value s
     : identity_type)
 
 let list_identities_request_of_xml i =
@@ -3729,7 +3732,7 @@ let custom_mail_from_status_of_xml i =
    | "Failed" -> Failed
    | "Success" -> Success
    | "Pending" -> Pending
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : custom_mail_from_status)
 
 let identity_mail_from_domain_attributes_of_xml i =
@@ -3760,9 +3763,11 @@ let identity_mail_from_domain_attributes_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      behavior_on_mx_failure =
-       Smaws_Lib.Xml.Parse.required "BehaviorOnMXFailure" (( ! ) r_behavior_on_mx_failure) i;
+       Stdlib.Option.value (( ! ) r_behavior_on_mx_failure)
+         ~default:(Unknown_value "" : behavior_on_mx_failure);
      mail_from_domain_status =
-       Smaws_Lib.Xml.Parse.required "MailFromDomainStatus" (( ! ) r_mail_from_domain_status) i;
+       Stdlib.Option.value (( ! ) r_mail_from_domain_status)
+         ~default:(Unknown_value "" : custom_mail_from_status);
      mail_from_domain = Stdlib.Option.value (( ! ) r_mail_from_domain) ~default:"";
    }
     : identity_mail_from_domain_attributes)
@@ -3853,7 +3858,9 @@ let identity_dkim_attributes_of_xml i =
   ({
      dkim_tokens = ( ! ) r_dkim_tokens;
      dkim_verification_status =
-       Smaws_Lib.Xml.Parse.required "DkimVerificationStatus" (( ! ) r_dkim_verification_status) i;
+       Stdlib.Option.value
+         (( ! ) r_dkim_verification_status)
+         ~default:(Unknown_value "" : verification_status);
      dkim_enabled = Stdlib.Option.value (( ! ) r_dkim_enabled) ~default:false;
    }
     : identity_dkim_attributes)
@@ -4179,7 +4186,7 @@ let configuration_set_attribute_of_xml i =
    | "deliveryOptions" -> DELIVERY_OPTIONS
    | "trackingOptions" -> TRACKING_OPTIONS
    | "eventDestinations" -> EVENT_DESTINATIONS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : configuration_set_attribute)
 
 let configuration_set_attribute_list_of_xml i =
@@ -4557,7 +4564,18 @@ let create_receipt_filter_request_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "Filter" (fun i _ -> receipt_filter_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ filter = Smaws_Lib.Xml.Parse.required "Filter" (( ! ) r_filter) i }
+  ({
+     filter =
+       Stdlib.Option.value (( ! ) r_filter)
+         ~default:
+           ({
+              ip_filter =
+                ({ cidr = ""; policy = (Unknown_value "" : receipt_filter_policy) }
+                  : receipt_ip_filter);
+              name = "";
+            }
+             : receipt_filter);
+   }
     : create_receipt_filter_request)
 
 let custom_verification_email_template_already_exists_exception_of_xml i =

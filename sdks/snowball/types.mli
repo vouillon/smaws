@@ -40,7 +40,11 @@ type nonrec invalid_resource_exception = {
 
 type nonrec update_job_shipment_state_result = unit [@@ocaml.doc ""]
 
-type nonrec shipment_state = RETURNED [@ocaml.doc ""] | RECEIVED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec shipment_state =
+  | RETURNED [@ocaml.doc ""]
+  | RECEIVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_job_shipment_state_request = {
   shipment_state : shipment_state;
@@ -80,6 +84,7 @@ type nonrec job_state =
   | PREPARING_SHIPMENT [@ocaml.doc ""]
   | PREPARING_APPLIANCE [@ocaml.doc ""]
   | NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_state_list = job_state list [@@ocaml.doc ""]
@@ -134,12 +139,14 @@ type nonrec key_range = {
 type nonrec device_service_name =
   | S3_ON_DEVICE_SERVICE [@ocaml.doc ""]
   | NFS_ON_DEVICE_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transfer_option =
   | LOCAL_USE [@ocaml.doc ""]
   | EXPORT [@ocaml.doc ""]
   | IMPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_on_device_service = {
@@ -234,7 +241,10 @@ type nonrec job_resource = {
 
 type nonrec storage_limit = int [@@ocaml.doc ""]
 
-type nonrec storage_unit = TB [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec storage_unit =
+  | TB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec nfs_on_device_service_configuration = {
   storage_unit : storage_unit option;
@@ -319,6 +329,7 @@ type nonrec shipping_option =
   | EXPRESS [@ocaml.doc ""]
   | NEXT_DAY [@ocaml.doc ""]
   | SECOND_DAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snowball_capacity =
@@ -333,6 +344,7 @@ type nonrec snowball_capacity =
   | T100 [@ocaml.doc ""]
   | T80 [@ocaml.doc ""]
   | T50 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec phone_number = string [@@ocaml.doc ""]
@@ -500,6 +512,7 @@ type nonrec snowball_type =
   | EDGE_C [@ocaml.doc ""]
   | EDGE [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shipping_label_status =
@@ -507,6 +520,7 @@ type nonrec shipping_label_status =
   | SUCCEEDED [@ocaml.doc ""]
   | TIMED_OUT [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shipment = {
@@ -555,7 +569,10 @@ type nonrec service_version = {
 
 type nonrec service_version_list = service_version list [@@ocaml.doc ""]
 
-type nonrec service_name = EKS_ANYWHERE [@ocaml.doc ""] | KUBERNETES [@ocaml.doc ""]
+type nonrec service_name =
+  | EKS_ANYWHERE [@ocaml.doc ""]
+  | KUBERNETES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec return_shipping_label_already_exists_exception = {
@@ -569,12 +586,14 @@ type nonrec remote_management =
   | NOT_INSTALLED [@ocaml.doc ""]
   | INSTALLED_AUTOSTART [@ocaml.doc ""]
   | INSTALLED_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_term_pricing_type =
   | ONE_MONTH [@ocaml.doc ""]
   | THREE_YEAR [@ocaml.doc ""]
   | ONE_YEAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_term_pricing_associated_job_id_list = job_id list [@@ocaml.doc ""]
@@ -657,7 +676,11 @@ type nonrec invalid_next_token_exception = { message : string_ option [@ocaml.do
   "The [NextToken] string was altered unexpectedly, and the operation has stopped. Run the \
    operation without changing the [NextToken] string, and try again."]
 
-type nonrec address_type = AWS_SHIP [@ocaml.doc ""] | CUST_PICKUP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec address_type =
+  | AWS_SHIP [@ocaml.doc ""]
+  | CUST_PICKUP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec address = {
   type_ : address_type option;
@@ -745,7 +768,11 @@ type nonrec list_long_term_pricing_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec job_type = LOCAL_USE [@ocaml.doc ""] | EXPORT [@ocaml.doc ""] | IMPORT [@ocaml.doc ""]
+type nonrec job_type =
+  | LOCAL_USE [@ocaml.doc ""]
+  | EXPORT [@ocaml.doc ""]
+  | IMPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_list_entry = {
@@ -841,6 +868,7 @@ type nonrec cluster_state =
   | IN_USE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | AWAITING_QUORUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_list_entry = {
@@ -975,6 +1003,7 @@ type nonrec impact_level =
   | IL5 [@ocaml.doc ""]
   | IL4 [@ocaml.doc ""]
   | IL2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_metadata = {

@@ -8,6 +8,8 @@ type my_union =
   | NumberValue of Smaws_Lib.Smithy_api.Types.integer [@ocaml.doc ""]
   | BooleanValue of Smaws_Lib.Smithy_api.Types.boolean_ [@ocaml.doc ""]
   | StringValue of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A union with a representative set of types for members."] [@@deriving show, eq]
 
 type union_input_output = { contents : my_union option [@ocaml.doc ""] }

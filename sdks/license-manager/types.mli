@@ -95,6 +95,7 @@ type nonrec report_type =
   | LICENSE_ASSET_GROUP_USAGE_REPORT [@ocaml.doc ""]
   | LICENSE_CONFIGURATION_USAGE_REPORT [@ocaml.doc ""]
   | LICENSE_CONFIGURATION_SUMMARY_REPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_type_list = report_type list [@@ocaml.doc ""]
@@ -125,6 +126,7 @@ type nonrec report_frequency_type =
   | MONTH [@ocaml.doc ""]
   | WEEK [@ocaml.doc ""]
   | DAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_frequency = {
@@ -168,7 +170,10 @@ type nonrec resource_limit_exceeded_exception = { message : message option [@oca
 
 type nonrec update_license_configuration_response = unit [@@ocaml.doc ""]
 
-type nonrec license_configuration_status = DISABLED [@ocaml.doc ""] | AVAILABLE [@ocaml.doc ""]
+type nonrec license_configuration_status =
+  | DISABLED [@ocaml.doc ""]
+  | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec box_long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -396,6 +401,7 @@ type nonrec license_asset_group_status =
   | DELETED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "License asset group status. Allowed values are\n\n\
   \ \n\
@@ -437,7 +443,10 @@ type nonrec unsupported_digital_signature_method_exception = {
 }
 [@@ocaml.doc "The digital signature method is unsupported. Try your request again."]
 
-type nonrec token_type = REFRESH_TOKEN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec token_type =
+  | REFRESH_TOKEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec token_string = string [@@ocaml.doc ""]
 
@@ -534,6 +543,7 @@ type nonrec resource_type =
   | EC2_AMI [@ocaml.doc ""]
   | EC2_HOST [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_inventory = {
@@ -586,7 +596,11 @@ type nonrec report_generator = {
 
 type nonrec report_generator_list = report_generator list [@@ocaml.doc ""]
 
-type nonrec renew_type = MONTHLY [@ocaml.doc ""] | WEEKLY [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec renew_type =
+  | MONTHLY [@ocaml.doc ""]
+  | WEEKLY [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec grant_status =
@@ -599,6 +613,7 @@ type nonrec grant_status =
   | REJECTED [@ocaml.doc ""]
   | PENDING_ACCEPT [@ocaml.doc ""]
   | PENDING_WORKFLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reject_grant_response = {
@@ -630,6 +645,7 @@ type nonrec received_status =
   | REJECTED [@ocaml.doc ""]
   | PENDING_ACCEPT [@ocaml.doc ""]
   | PENDING_WORKFLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allowed_operation =
@@ -640,6 +656,7 @@ type nonrec allowed_operation =
   | CHECKOUT_BORROW_LICENSE [@ocaml.doc ""]
   | CHECKOUT_LICENSE [@ocaml.doc ""]
   | CREATE_GRANT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allowed_operation_list = allowed_operation list [@@ocaml.doc ""]
@@ -659,7 +676,10 @@ type nonrec provisional_configuration = {
 }
 [@@ocaml.doc "Details about a provisional configuration."]
 
-type nonrec product_code_type = MARKETPLACE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec product_code_type =
+  | MARKETPLACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec product_code_id = string [@@ocaml.doc ""]
 
@@ -676,6 +696,7 @@ type nonrec principal_arn_list = arn list [@@ocaml.doc ""]
 type nonrec activation_override_behavior =
   | ALL_GRANTS_PERMITTED_BY_ISSUER [@ocaml.doc ""]
   | DISTRIBUTED_GRANTS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec options = {
@@ -833,6 +854,7 @@ type nonrec inventory_filter_condition =
   | BEGINS_WITH [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inventory_filter = {
@@ -889,6 +911,7 @@ type nonrec license_status =
   | DEACTIVATED [@ocaml.doc ""]
   | PENDING_AVAILABLE [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec datetime_range = {
@@ -925,6 +948,7 @@ type nonrec entitlement_unit =
   | SECONDS [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
   | COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entitlement = {
@@ -1184,6 +1208,7 @@ type nonrec license_conversion_task_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_conversion_task = {
@@ -1229,6 +1254,7 @@ type nonrec license_counting_type =
   | CORE [@ocaml.doc ""]
   | INSTANCE [@ocaml.doc ""]
   | VCPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec consumed_license_summary = {
@@ -1527,6 +1553,7 @@ type nonrec entitlement_data_unit =
   | SECONDS [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
   | COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entitlement_usage = {
@@ -1544,7 +1571,10 @@ type nonrec license_usage = {
 }
 [@@ocaml.doc "Describes the entitlement usage associated with a license."]
 
-type nonrec license_deletion_status = DELETED [@ocaml.doc ""] | PENDING_DELETE [@ocaml.doc ""]
+type nonrec license_deletion_status =
+  | DELETED [@ocaml.doc ""]
+  | PENDING_DELETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec issuer = {
@@ -1751,7 +1781,10 @@ type nonrec entitlement_data = {
 
 type nonrec entitlement_data_list = entitlement_data list [@@ocaml.doc ""]
 
-type nonrec digital_signature_method = JWT_PS384 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec digital_signature_method =
+  | JWT_PS384 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec delete_token_response = unit [@@ocaml.doc ""]
 
@@ -2110,7 +2143,10 @@ type nonrec create_grant_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec checkout_type = PERPETUAL [@ocaml.doc ""] | PROVISIONAL [@ocaml.doc ""]
+type nonrec checkout_type =
+  | PERPETUAL [@ocaml.doc ""]
+  | PROVISIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec checkout_license_response = {

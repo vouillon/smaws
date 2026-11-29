@@ -130,7 +130,7 @@ let filter_type_of_yojson (tree : t) path =
     | `String "CONTAINS" -> CONTAINS
     | `String "EQUALS" -> EQUALS
     | `String "TERM_MATCH" -> TERM_MATCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterType")
      : filter_type)
     : filter_type)
@@ -142,7 +142,10 @@ let filter_of_yojson tree path =
   ({
      value = value_for_key_or ~default:"" value_of_yojson "Value" _list path;
      field = value_for_key_or ~default:"" field_of_yojson "Field" _list path;
-     type_ = value_for_key filter_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_type)
+         filter_type_of_yojson "Type" _list path;
    }
     : filter)
 

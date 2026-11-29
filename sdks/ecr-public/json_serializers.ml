@@ -350,6 +350,7 @@ let registry_alias_status_to_yojson (x : registry_alias_status) =
   | REJECTED -> `String "REJECTED"
   | PENDING -> `String "PENDING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let primary_registry_alias_flag_to_yojson = bool_to_yojson
 let default_registry_alias_flag_to_yojson = bool_to_yojson
@@ -559,6 +560,7 @@ let image_failure_code_to_yojson (x : image_failure_code) =
   | ImageTagDoesNotMatchDigest -> `String "ImageTagDoesNotMatchDigest"
   | InvalidImageTag -> `String "InvalidImageTag"
   | InvalidImageDigest -> `String "InvalidImageDigest"
+  | Unknown_value v -> `String v
 
 let image_failure_reason_to_yojson = string_to_yojson
 
@@ -588,7 +590,10 @@ let batch_delete_image_request_to_yojson (x : batch_delete_image_request) =
     ]
 
 let layer_availability_to_yojson (x : layer_availability) =
-  match x with UNAVAILABLE -> `String "UNAVAILABLE" | AVAILABLE -> `String "AVAILABLE"
+  match x with
+  | UNAVAILABLE -> `String "UNAVAILABLE"
+  | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let layer_size_in_bytes_to_yojson = long_to_yojson
 
@@ -608,6 +613,7 @@ let layer_failure_code_to_yojson (x : layer_failure_code) =
   match x with
   | MissingLayerDigest -> `String "MissingLayerDigest"
   | InvalidLayerDigest -> `String "InvalidLayerDigest"
+  | Unknown_value v -> `String v
 
 let layer_failure_reason_to_yojson = string_to_yojson
 

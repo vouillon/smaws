@@ -114,8 +114,7 @@ let taggable_resource_type_of_yojson (tree : t) path =
     | `String "Evaluation" -> EVALUATION
     | `String "DataSource" -> DATASOURCE
     | `String "BatchPrediction" -> BATCH_PREDICTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TaggableResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaggableResourceType")
      : taggable_resource_type)
     : taggable_resource_type)
@@ -144,7 +143,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "dsc" -> DSC
     | `String "asc" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -250,8 +249,7 @@ let realtime_endpoint_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "READY" -> READY
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RealtimeEndpointStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RealtimeEndpointStatus")
      : realtime_endpoint_status)
     : realtime_endpoint_status)
@@ -369,7 +367,7 @@ let details_attributes_of_yojson (tree : t) path =
   ((match tree with
     | `String "Algorithm" -> ALGORITHM
     | `String "PredictiveModelType" -> PREDICTIVE_MODEL_TYPE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DetailsAttributes" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DetailsAttributes")
      : details_attributes)
     : details_attributes)
@@ -442,7 +440,7 @@ let entity_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "INPROGRESS" -> INPROGRESS
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityStatus")
      : entity_status)
     : entity_status)
@@ -452,7 +450,7 @@ let long_type_of_yojson = long_of_yojson
 let algorithm_of_yojson (tree : t) path =
   ((match tree with
     | `String "sgd" -> SGD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Algorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Algorithm")
      : algorithm)
     : algorithm)
@@ -462,7 +460,7 @@ let ml_model_type_of_yojson (tree : t) path =
     | `String "MULTICLASS" -> MULTICLASS
     | `String "BINARY" -> BINARY
     | `String "REGRESSION" -> REGRESSION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MLModelType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MLModelType")
      : ml_model_type)
     : ml_model_type)
@@ -519,8 +517,7 @@ let ml_model_filter_variable_of_yojson (tree : t) path =
     | `String "Status" -> STATUS
     | `String "LastUpdatedAt" -> LAST_UPDATED_AT
     | `String "CreatedAt" -> CREATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MLModelFilterVariable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MLModelFilterVariable")
      : ml_model_filter_variable)
     : ml_model_filter_variable)
@@ -743,8 +740,7 @@ let evaluation_filter_variable_of_yojson (tree : t) path =
     | `String "Status" -> STATUS
     | `String "LastUpdatedAt" -> LAST_UPDATED_AT
     | `String "CreatedAt" -> CREATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EvaluationFilterVariable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EvaluationFilterVariable")
      : evaluation_filter_variable)
     : evaluation_filter_variable)
@@ -762,7 +758,10 @@ let describe_tags_output_of_yojson tree path =
 let describe_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : taggable_resource_type)
+         taggable_resource_type_of_yojson "ResourceType" _list path;
      resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
    }
     : describe_tags_input)
@@ -877,8 +876,7 @@ let data_source_filter_variable_of_yojson (tree : t) path =
     | `String "Status" -> STATUS
     | `String "LastUpdatedAt" -> LAST_UPDATED_AT
     | `String "CreatedAt" -> CREATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataSourceFilterVariable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataSourceFilterVariable")
      : data_source_filter_variable)
     : data_source_filter_variable)
@@ -952,8 +950,7 @@ let batch_prediction_filter_variable_of_yojson (tree : t) path =
     | `String "Status" -> STATUS
     | `String "LastUpdatedAt" -> LAST_UPDATED_AT
     | `String "CreatedAt" -> CREATED_AT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BatchPredictionFilterVariable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchPredictionFilterVariable")
      : batch_prediction_filter_variable)
     : batch_prediction_filter_variable)
@@ -990,7 +987,10 @@ let delete_tags_output_of_yojson tree path =
 let delete_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : taggable_resource_type)
+         taggable_resource_type_of_yojson "ResourceType" _list path;
      resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
      tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
    }
@@ -1092,7 +1092,10 @@ let create_ml_model_input_of_yojson tree path =
        value_for_key_or ~default:"" entity_id_of_yojson "TrainingDataSourceId" _list path;
      parameters =
        option_of_yojson (value_for_key training_parameters_of_yojson "Parameters") _list path;
-     ml_model_type = value_for_key ml_model_type_of_yojson "MLModelType" _list path;
+     ml_model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : ml_model_type)
+         ml_model_type_of_yojson "MLModelType" _list path;
      ml_model_name = option_of_yojson (value_for_key entity_name_of_yojson "MLModelName") _list path;
      ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
    }
@@ -1253,7 +1256,10 @@ let add_tags_output_of_yojson tree path =
 let add_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : taggable_resource_type)
+         taggable_resource_type_of_yojson "ResourceType" _list path;
      resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
      tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
    }

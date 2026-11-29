@@ -5,7 +5,10 @@ let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let integer_to_yojson = int_to_yojson
 
 let evaluation_type_to_yojson (x : evaluation_type) =
-  match x with COMPUTED -> `String "COMPUTED" | SUMMARY -> `String "SUMMARY"
+  match x with
+  | COMPUTED -> `String "COMPUTED"
+  | SUMMARY -> `String "SUMMARY"
+  | Unknown_value v -> `String v
 
 let double_to_yojson = double_to_yojson
 
@@ -165,6 +168,7 @@ let operation_to_yojson (x : operation) =
   | MULTIPLY -> `String "MULTIPLY"
   | SUBTRACT -> `String "SUBTRACT"
   | ADD -> `String "ADD"
+  | Unknown_value v -> `String v
 
 let action_to_yojson (x : action) =
   assoc_to_yojson
@@ -182,6 +186,7 @@ let condition_to_yojson (x : condition) =
   | LESS_THAN -> `String "LESS_THAN"
   | NOT_EQUALS -> `String "NOT_EQUALS"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let time_series_condition_to_yojson (x : time_series_condition) =
   assoc_to_yojson
@@ -214,6 +219,7 @@ let attribute_type_to_yojson (x : attribute_type) =
   | FLOAT -> `String "float"
   | INTEGER -> `String "integer"
   | STRING -> `String "string"
+  | Unknown_value v -> `String v
 
 let schema_attribute_to_yojson (x : schema_attribute) =
   assoc_to_yojson
@@ -254,10 +260,16 @@ let time_series_replacements_data_source_to_yojson (x : time_series_replacements
     ]
 
 let time_series_granularity_to_yojson (x : time_series_granularity) =
-  match x with SPECIFIC -> `String "SPECIFIC" | ALL -> `String "ALL"
+  match x with
+  | SPECIFIC -> `String "SPECIFIC"
+  | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let time_point_granularity_to_yojson (x : time_point_granularity) =
-  match x with SPECIFIC -> `String "SPECIFIC" | ALL -> `String "ALL"
+  match x with
+  | SPECIFIC -> `String "SPECIFIC"
+  | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let month_to_yojson (x : month) =
   match x with
@@ -273,6 +285,7 @@ let month_to_yojson (x : month) =
   | MARCH -> `String "MARCH"
   | FEBRUARY -> `String "FEBRUARY"
   | JANUARY -> `String "JANUARY"
+  | Unknown_value v -> `String v
 
 let day_of_month_to_yojson = int_to_yojson
 
@@ -285,6 +298,7 @@ let day_of_week_to_yojson (x : day_of_week) =
   | WEDNESDAY -> `String "WEDNESDAY"
   | TUESDAY -> `String "TUESDAY"
   | MONDAY -> `String "MONDAY"
+  | Unknown_value v -> `String v
 
 let hour_to_yojson = int_to_yojson
 
@@ -355,7 +369,10 @@ let statistics_to_yojson (x : statistics) =
     ]
 
 let state_to_yojson (x : state) =
-  match x with Deleted -> `String "Deleted" | Active -> `String "Active"
+  match x with
+  | Deleted -> `String "Deleted"
+  | Active -> `String "Active"
+  | Unknown_value v -> `String v
 
 let scaling_type_to_yojson (x : scaling_type) =
   match x with
@@ -363,6 +380,7 @@ let scaling_type_to_yojson (x : scaling_type) =
   | Logarithmic -> `String "Logarithmic"
   | Linear -> `String "Linear"
   | Auto -> `String "Auto"
+  | Unknown_value v -> `String v
 
 let resume_resource_request_to_yojson (x : resume_resource_request) =
   assoc_to_yojson [ ("ResourceArn", Some (arn_to_yojson x.resource_arn)) ]
@@ -546,6 +564,7 @@ let optimization_metric_to_yojson (x : optimization_metric) =
   | AverageWeightedQuantileLoss -> `String "AverageWeightedQuantileLoss"
   | RMSE -> `String "RMSE"
   | WAPE -> `String "WAPE"
+  | Unknown_value v -> `String v
 
 let next_token_to_yojson = string_to_yojson
 
@@ -584,7 +603,7 @@ let list_what_if_forecasts_response_to_yojson (x : list_what_if_forecasts_respon
     ]
 
 let filter_condition_string_to_yojson (x : filter_condition_string) =
-  match x with IS_NOT -> `String "IS_NOT" | IS -> `String "IS"
+  match x with IS_NOT -> `String "IS_NOT" | IS -> `String "IS" | Unknown_value v -> `String v
 
 let filter_to_yojson (x : filter) =
   assoc_to_yojson
@@ -845,6 +864,7 @@ let dataset_type_to_yojson (x : dataset_type) =
   | ITEM_METADATA -> `String "ITEM_METADATA"
   | RELATED_TIME_SERIES -> `String "RELATED_TIME_SERIES"
   | TARGET_TIME_SERIES -> `String "TARGET_TIME_SERIES"
+  | Unknown_value v -> `String v
 
 let domain_to_yojson (x : domain) =
   match x with
@@ -855,6 +875,7 @@ let domain_to_yojson (x : domain) =
   | INVENTORY_PLANNING -> `String "INVENTORY_PLANNING"
   | CUSTOM -> `String "CUSTOM"
   | RETAIL -> `String "RETAIL"
+  | Unknown_value v -> `String v
 
 let dataset_summary_to_yojson (x : dataset_summary) =
   assoc_to_yojson
@@ -884,7 +905,10 @@ let list_datasets_request_to_yojson (x : list_datasets_request) =
     ]
 
 let import_mode_to_yojson (x : import_mode) =
-  match x with INCREMENTAL -> `String "INCREMENTAL" | FULL -> `String "FULL"
+  match x with
+  | INCREMENTAL -> `String "INCREMENTAL"
+  | FULL -> `String "FULL"
+  | Unknown_value v -> `String v
 
 let dataset_import_job_summary_to_yojson (x : dataset_import_job_summary) =
   assoc_to_yojson
@@ -957,6 +981,7 @@ let auto_ml_override_strategy_to_yojson (x : auto_ml_override_strategy) =
   match x with
   | AccuracyOptimized -> `String "AccuracyOptimized"
   | LatencyOptimized -> `String "LatencyOptimized"
+  | Unknown_value v -> `String v
 
 let get_accuracy_metrics_response_to_yojson (x : get_accuracy_metrics_response) =
   assoc_to_yojson
@@ -979,7 +1004,7 @@ let forecast_dimensions_to_yojson tree = list_to_yojson name_to_yojson tree
 let field_statistics_to_yojson tree = map_to_yojson string__to_yojson statistics_to_yojson tree
 
 let featurization_method_name_to_yojson (x : featurization_method_name) =
-  match x with Filling -> `String "filling"
+  match x with Filling -> `String "filling" | Unknown_value v -> `String v
 
 let featurization_method_parameters_to_yojson tree =
   map_to_yojson parameter_key_to_yojson parameter_value_to_yojson tree

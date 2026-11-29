@@ -23,6 +23,7 @@ let webhook_authentication_type_to_yojson (x : webhook_authentication_type) =
   | UNAUTHENTICATED -> `String "UNAUTHENTICATED"
   | IP -> `String "IP"
   | GITHUB_HMAC -> `String "GITHUB_HMAC"
+  | Unknown_value v -> `String v
 
 let webhook_auth_configuration_allowed_ip_range_to_yojson = string_to_yojson
 let webhook_auth_configuration_secret_token_to_yojson = string_to_yojson
@@ -83,10 +84,15 @@ let validation_exception_to_yojson (x : validation_exception) =
 let url_template_to_yojson = string_to_yojson
 let url_to_yojson = string_to_yojson
 let role_arn_to_yojson = string_to_yojson
-let artifact_store_type_to_yojson (x : artifact_store_type) = match x with S3 -> `String "S3"
+
+let artifact_store_type_to_yojson (x : artifact_store_type) =
+  match x with S3 -> `String "S3" | Unknown_value v -> `String v
+
 let artifact_store_location_to_yojson = string_to_yojson
 let encryption_key_id_to_yojson = string_to_yojson
-let encryption_key_type_to_yojson (x : encryption_key_type) = match x with KMS -> `String "KMS"
+
+let encryption_key_type_to_yojson (x : encryption_key_type) =
+  match x with KMS -> `String "KMS" | Unknown_value v -> `String v
 
 let encryption_key_to_yojson (x : encryption_key) =
   assoc_to_yojson
@@ -110,7 +116,9 @@ let artifact_store_map_to_yojson tree =
 
 let stage_name_to_yojson = string_to_yojson
 let blocker_name_to_yojson = string_to_yojson
-let blocker_type_to_yojson (x : blocker_type) = match x with Schedule -> `String "Schedule"
+
+let blocker_type_to_yojson (x : blocker_type) =
+  match x with Schedule -> `String "Schedule" | Unknown_value v -> `String v
 
 let blocker_declaration_to_yojson (x : blocker_declaration) =
   assoc_to_yojson
@@ -130,12 +138,14 @@ let action_category_to_yojson (x : action_category) =
   | Deploy -> `String "Deploy"
   | Build -> `String "Build"
   | Source -> `String "Source"
+  | Unknown_value v -> `String v
 
 let action_owner_to_yojson (x : action_owner) =
   match x with
   | Custom -> `String "Custom"
   | ThirdParty -> `String "ThirdParty"
   | AWS -> `String "AWS"
+  | Unknown_value v -> `String v
 
 let action_provider_to_yojson = string_to_yojson
 
@@ -182,7 +192,10 @@ let environment_variable_name_to_yojson = string_to_yojson
 let environment_variable_value_to_yojson = string_to_yojson
 
 let environment_variable_type_to_yojson (x : environment_variable_type) =
-  match x with SECRETS_MANAGER -> `String "SECRETS_MANAGER" | PLAINTEXT -> `String "PLAINTEXT"
+  match x with
+  | SECRETS_MANAGER -> `String "SECRETS_MANAGER"
+  | PLAINTEXT -> `String "PLAINTEXT"
+  | Unknown_value v -> `String v
 
 let environment_variable_to_yojson (x : environment_variable) =
   assoc_to_yojson
@@ -221,16 +234,25 @@ let result__to_yojson (x : result_) =
   | RETRY -> `String "RETRY"
   | FAIL -> `String "FAIL"
   | ROLLBACK -> `String "ROLLBACK"
+  | Unknown_value v -> `String v
 
 let stage_retry_mode_to_yojson (x : stage_retry_mode) =
-  match x with ALL_ACTIONS -> `String "ALL_ACTIONS" | FAILED_ACTIONS -> `String "FAILED_ACTIONS"
+  match x with
+  | ALL_ACTIONS -> `String "ALL_ACTIONS"
+  | FAILED_ACTIONS -> `String "FAILED_ACTIONS"
+  | Unknown_value v -> `String v
 
 let retry_configuration_to_yojson (x : retry_configuration) =
   assoc_to_yojson [ ("retryMode", option_to_yojson stage_retry_mode_to_yojson x.retry_mode) ]
 
 let rule_name_to_yojson = string_to_yojson
-let rule_category_to_yojson (x : rule_category) = match x with Rule -> `String "Rule"
-let rule_owner_to_yojson (x : rule_owner) = match x with AWS -> `String "AWS"
+
+let rule_category_to_yojson (x : rule_category) =
+  match x with Rule -> `String "Rule" | Unknown_value v -> `String v
+
+let rule_owner_to_yojson (x : rule_owner) =
+  match x with AWS -> `String "AWS" | Unknown_value v -> `String v
+
 let rule_provider_to_yojson = string_to_yojson
 
 let rule_type_id_to_yojson (x : rule_type_id) =
@@ -307,9 +329,10 @@ let execution_mode_to_yojson (x : execution_mode) =
   | PARALLEL -> `String "PARALLEL"
   | SUPERSEDED -> `String "SUPERSEDED"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let pipeline_type_to_yojson (x : pipeline_type) =
-  match x with V2 -> `String "V2" | V1 -> `String "V1"
+  match x with V2 -> `String "V2" | V1 -> `String "V1" | Unknown_value v -> `String v
 
 let pipeline_variable_name_to_yojson = string_to_yojson
 let pipeline_variable_value_to_yojson = string_to_yojson
@@ -327,7 +350,9 @@ let pipeline_variable_declaration_list_to_yojson tree =
   list_to_yojson pipeline_variable_declaration_to_yojson tree
 
 let pipeline_trigger_provider_type_to_yojson (x : pipeline_trigger_provider_type) =
-  match x with CodeStarSourceConnection -> `String "CodeStarSourceConnection"
+  match x with
+  | CodeStarSourceConnection -> `String "CodeStarSourceConnection"
+  | Unknown_value v -> `String v
 
 let git_tag_name_pattern_to_yojson = string_to_yojson
 let git_tag_pattern_list_to_yojson tree = list_to_yojson git_tag_name_pattern_to_yojson tree
@@ -370,7 +395,11 @@ let git_push_filter_to_yojson (x : git_push_filter) =
 let git_push_filter_list_to_yojson tree = list_to_yojson git_push_filter_to_yojson tree
 
 let git_pull_request_event_type_to_yojson (x : git_pull_request_event_type) =
-  match x with CLOSED -> `String "CLOSED" | UPDATED -> `String "UPDATED" | OPEN -> `String "OPEN"
+  match x with
+  | CLOSED -> `String "CLOSED"
+  | UPDATED -> `String "UPDATED"
+  | OPEN -> `String "OPEN"
+  | Unknown_value v -> `String v
 
 let git_pull_request_event_type_list_to_yojson tree =
   list_to_yojson git_pull_request_event_type_to_yojson tree
@@ -471,7 +500,10 @@ let executor_configuration_to_yojson (x : executor_configuration) =
     ]
 
 let executor_type_to_yojson (x : executor_type) =
-  match x with Lambda -> `String "Lambda" | JobWorker -> `String "JobWorker"
+  match x with
+  | Lambda -> `String "Lambda"
+  | JobWorker -> `String "JobWorker"
+  | Unknown_value v -> `String v
 
 let policy_statements_template_to_yojson = string_to_yojson
 let job_timeout_to_yojson = int_to_yojson
@@ -601,6 +633,7 @@ let trigger_type_to_yojson (x : trigger_type) =
   | PollForSourceChanges -> `String "PollForSourceChanges"
   | StartPipelineExecution -> `String "StartPipelineExecution"
   | CreatePipeline -> `String "CreatePipeline"
+  | Unknown_value v -> `String v
 
 let trigger_detail_to_yojson = string_to_yojson
 let enabled_to_yojson = bool_to_yojson
@@ -668,7 +701,7 @@ let pipeline_context_to_yojson (x : pipeline_context) =
 let revision_to_yojson = string_to_yojson
 
 let artifact_location_type_to_yojson (x : artifact_location_type) =
-  match x with S3 -> `String "S3"
+  match x with S3 -> `String "S3" | Unknown_value v -> `String v
 
 let s3_bucket_name_to_yojson = string_to_yojson
 let s3_object_key_to_yojson = string_to_yojson
@@ -738,7 +771,7 @@ let target_filter_value_to_yojson = string_to_yojson
 let target_filter_value_list_to_yojson tree = list_to_yojson target_filter_value_to_yojson tree
 
 let target_filter_name_to_yojson (x : target_filter_name) =
-  match x with TARGET_STATUS -> `String "TARGET_STATUS"
+  match x with TARGET_STATUS -> `String "TARGET_STATUS" | Unknown_value v -> `String v
 
 let target_filter_to_yojson (x : target_filter) =
   assoc_to_yojson
@@ -795,7 +828,7 @@ let stop_execution_trigger_to_yojson (x : stop_execution_trigger) =
   assoc_to_yojson [ ("reason", option_to_yojson stop_pipeline_execution_reason_to_yojson x.reason) ]
 
 let start_time_range_to_yojson (x : start_time_range) =
-  match x with All -> `String "All" | Latest -> `String "Latest"
+  match x with All -> `String "All" | Latest -> `String "Latest" | Unknown_value v -> `String v
 
 let start_pipeline_execution_output_to_yojson (x : start_pipeline_execution_output) =
   assoc_to_yojson
@@ -820,6 +853,7 @@ let source_revision_type_to_yojson (x : source_revision_type) =
   | S3_OBJECT_VERSION_ID -> `String "S3_OBJECT_VERSION_ID"
   | IMAGE_DIGEST -> `String "IMAGE_DIGEST"
   | COMMIT_ID -> `String "COMMIT_ID"
+  | Unknown_value v -> `String v
 
 let source_revision_override_to_yojson (x : source_revision_override) =
   assoc_to_yojson
@@ -850,7 +884,10 @@ let concurrent_pipeline_executions_limit_exceeded_exception_to_yojson
   assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let stage_transition_type_to_yojson (x : stage_transition_type) =
-  match x with Outbound -> `String "Outbound" | Inbound -> `String "Inbound"
+  match x with
+  | Outbound -> `String "Outbound"
+  | Inbound -> `String "Inbound"
+  | Unknown_value v -> `String v
 
 let stage_execution_status_to_yojson (x : stage_execution_status) =
   match x with
@@ -861,9 +898,13 @@ let stage_execution_status_to_yojson (x : stage_execution_status) =
   | Failed -> `String "Failed"
   | InProgress -> `String "InProgress"
   | Cancelled -> `String "Cancelled"
+  | Unknown_value v -> `String v
 
 let execution_type_to_yojson (x : execution_type) =
-  match x with ROLLBACK -> `String "ROLLBACK" | STANDARD -> `String "STANDARD"
+  match x with
+  | ROLLBACK -> `String "ROLLBACK"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let stage_execution_to_yojson (x : stage_execution) =
   assoc_to_yojson
@@ -890,6 +931,7 @@ let action_execution_status_to_yojson (x : action_execution_status) =
   | Succeeded -> `String "Succeeded"
   | Abandoned -> `String "Abandoned"
   | InProgress -> `String "InProgress"
+  | Unknown_value v -> `String v
 
 let execution_summary_to_yojson = string_to_yojson
 let action_execution_token_to_yojson = string_to_yojson
@@ -944,6 +986,7 @@ let condition_execution_status_to_yojson (x : condition_execution_status) =
   | Errored -> `String "Errored"
   | Failed -> `String "Failed"
   | InProgress -> `String "InProgress"
+  | Unknown_value v -> `String v
 
 let stage_conditions_execution_to_yojson (x : stage_conditions_execution) =
   assoc_to_yojson
@@ -976,6 +1019,7 @@ let rule_execution_status_to_yojson (x : rule_execution_status) =
   | Succeeded -> `String "Succeeded"
   | Abandoned -> `String "Abandoned"
   | InProgress -> `String "InProgress"
+  | Unknown_value v -> `String v
 
 let rule_execution_token_to_yojson = string_to_yojson
 
@@ -1027,6 +1071,7 @@ let retry_trigger_to_yojson (x : retry_trigger) =
   match x with
   | ManualStageRetry -> `String "ManualStageRetry"
   | AutomatedStageRetry -> `String "AutomatedStageRetry"
+  | Unknown_value v -> `String v
 
 let retry_stage_metadata_to_yojson (x : retry_stage_metadata) =
   assoc_to_yojson
@@ -1102,6 +1147,7 @@ let rule_configuration_property_type_to_yojson (x : rule_configuration_property_
   | Boolean -> `String "Boolean"
   | Number -> `String "Number"
   | String -> `String "String"
+  | Unknown_value v -> `String v
 
 let rule_configuration_property_to_yojson (x : rule_configuration_property) =
   assoc_to_yojson
@@ -1347,6 +1393,7 @@ let failure_type_to_yojson (x : failure_type) =
   | PermissionError -> `String "PermissionError"
   | ConfigurationError -> `String "ConfigurationError"
   | JobFailed -> `String "JobFailed"
+  | Unknown_value v -> `String v
 
 let failure_details_to_yojson (x : failure_details) =
   assoc_to_yojson
@@ -1398,7 +1445,10 @@ let put_approval_result_output_to_yojson (x : put_approval_result_output) =
 let approval_summary_to_yojson = string_to_yojson
 
 let approval_status_to_yojson (x : approval_status) =
-  match x with Rejected -> `String "Rejected" | Approved -> `String "Approved"
+  match x with
+  | Rejected -> `String "Rejected"
+  | Approved -> `String "Approved"
+  | Unknown_value v -> `String v
 
 let approval_result_to_yojson (x : approval_result) =
   assoc_to_yojson
@@ -1537,6 +1587,7 @@ let pipeline_execution_status_to_yojson (x : pipeline_execution_status) =
   | Stopped -> `String "Stopped"
   | InProgress -> `String "InProgress"
   | Cancelled -> `String "Cancelled"
+  | Unknown_value v -> `String v
 
 let pipeline_execution_status_summary_to_yojson = string_to_yojson
 
@@ -1607,7 +1658,10 @@ let pipeline_execution_to_yojson (x : pipeline_execution) =
     ]
 
 let condition_type_to_yojson (x : condition_type) =
-  match x with ON_SUCCESS -> `String "ON_SUCCESS" | BEFORE_ENTRY -> `String "BEFORE_ENTRY"
+  match x with
+  | ON_SUCCESS -> `String "ON_SUCCESS"
+  | BEFORE_ENTRY -> `String "BEFORE_ENTRY"
+  | Unknown_value v -> `String v
 
 let override_stage_condition_input_to_yojson (x : override_stage_condition_input) =
   assoc_to_yojson
@@ -1784,6 +1838,7 @@ let action_configuration_property_type_to_yojson (x : action_configuration_prope
   | Boolean -> `String "Boolean"
   | Number -> `String "Number"
   | String -> `String "String"
+  | Unknown_value v -> `String v
 
 let action_configuration_property_to_yojson (x : action_configuration_property) =
   assoc_to_yojson
@@ -1918,6 +1973,7 @@ let job_status_to_yojson (x : job_status) =
   | Dispatched -> `String "Dispatched"
   | Queued -> `String "Queued"
   | Created -> `String "Created"
+  | Unknown_value v -> `String v
 
 let job_details_to_yojson (x : job_details) =
   assoc_to_yojson

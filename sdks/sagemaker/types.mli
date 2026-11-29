@@ -74,7 +74,10 @@ type nonrec notification_configuration = {
 [@@ocaml.doc
   "Configures Amazon SNS notifications of available or expiring work items for work teams."]
 
-type nonrec enabled_or_disabled = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec enabled_or_disabled =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_policy_constraints = {
@@ -175,6 +178,8 @@ type nonrec workspace_settings = {
 type nonrec workload_spec =
   | Inline of string_
       [@ocaml.doc "An inline YAML or JSON string that defines benchmark parameters."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The workload specification for benchmark tool configuration. Provide an inline YAML or JSON \
    string."]
@@ -293,11 +298,15 @@ type nonrec workforce_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workforce_failure_reason = string [@@ocaml.doc ""]
 
-type nonrec workforce_ip_address_type = Dualstack [@ocaml.doc ""] | Ipv4 [@ocaml.doc ""]
+type nonrec workforce_ip_address_type =
+  | Dualstack [@ocaml.doc ""]
+  | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workforce = {
@@ -367,6 +376,7 @@ type nonrec warm_pool_resource_status =
   | REUSED [@ocaml.doc ""]
   | TERMINATED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_retained_billable_time_in_seconds = int [@@ocaml.doc ""]
@@ -446,6 +456,7 @@ type nonrec volume_attachment_status =
   | DETACHING [@ocaml.doc ""]
   | ATTACHED [@ocaml.doc ""]
   | ATTACHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec visibility_conditions_value = string [@@ocaml.doc ""]
@@ -478,6 +489,7 @@ type nonrec lineage_type =
   | CONTEXT [@ocaml.doc ""]
   | ARTIFACT [@ocaml.doc ""]
   | TRIAL_COMPONENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vertex = {
@@ -506,6 +518,7 @@ type nonrec vendor_guidance =
   | TO_BE_ARCHIVED [@ocaml.doc ""]
   | STABLE [@ocaml.doc ""]
   | NOT_PROVIDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dimension = int [@@ocaml.doc ""]
@@ -525,12 +538,14 @@ type nonrec variant_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec variant_property_type =
   | DataCaptureConfig [@ocaml.doc ""]
   | DesiredWeight [@ocaml.doc ""]
   | DesiredInstanceCount [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec variant_property = {
@@ -575,7 +590,10 @@ type nonrec role_arn = string [@@ocaml.doc ""]
 
 type nonrec security_group_ids = security_group_id list [@@ocaml.doc ""]
 
-type nonrec notebook_output_option = Disabled [@ocaml.doc ""] | Allowed [@ocaml.doc ""]
+type nonrec notebook_output_option =
+  | Disabled [@ocaml.doc ""]
+  | Allowed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sharing_settings = {
@@ -776,6 +794,7 @@ type nonrec app_instance_type =
   | ML_T3_SMALL [@ocaml.doc ""]
   | ML_T3_MICRO [@ocaml.doc ""]
   | SYSTEM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec studio_lifecycle_config_arn = string [@@ocaml.doc ""]
@@ -908,10 +927,16 @@ type nonrec tensor_board_app_settings = {
 }
 [@@ocaml.doc "The TensorBoard app settings."]
 
-type nonrec r_studio_server_pro_access_status = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec r_studio_server_pro_access_status =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec r_studio_server_pro_user_group = User [@ocaml.doc ""] | Admin [@ocaml.doc ""]
+type nonrec r_studio_server_pro_user_group =
+  | User [@ocaml.doc ""]
+  | Admin [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec r_studio_server_pro_app_settings = {
@@ -934,7 +959,11 @@ type nonrec r_session_app_settings = {
 }
 [@@ocaml.doc "A collection of settings that apply to an [RSessionGateway] app."]
 
-type nonrec feature_status = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec feature_status =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec time_series_forecasting_settings = {
   amazon_forecast_role_arn : role_arn option;
@@ -967,7 +996,10 @@ type nonrec model_register_settings = {
 }
 [@@ocaml.doc "The model registry settings for the SageMaker Canvas application."]
 
-type nonrec data_source_name = Snowflake [@ocaml.doc ""] | SalesforceGenie [@ocaml.doc ""]
+type nonrec data_source_name =
+  | Snowflake [@ocaml.doc ""]
+  | SalesforceGenie [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secret_arn = string [@@ocaml.doc ""]
@@ -1065,7 +1097,10 @@ type nonrec canvas_app_settings = {
 }
 [@@ocaml.doc "The SageMaker Canvas application settings."]
 
-type nonrec lifecycle_management = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec lifecycle_management =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec idle_timeout_in_minutes = int [@@ocaml.doc ""]
@@ -1193,7 +1228,10 @@ type nonrec default_space_storage_settings = {
 
 type nonrec landing_uri = string [@@ocaml.doc ""]
 
-type nonrec studio_web_portal = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec studio_web_portal =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec uid = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1254,6 +1292,8 @@ type nonrec custom_file_system_config =
       [@ocaml.doc "The settings for a custom Amazon FSx for Lustre file system."]
   | EFSFileSystemConfig of efs_file_system_config
       [@ocaml.doc "The settings for a custom Amazon EFS file system."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The settings for assigning a custom file system to a user profile or space for an Amazon \
    SageMaker AI Domain. Permitted users can access this file system in Amazon SageMaker AI Studio."]
@@ -1284,6 +1324,7 @@ type nonrec ml_tools =
   | EMR_CLUSTERS [@ocaml.doc ""]
   | FEATURE_STORE [@ocaml.doc ""]
   | DATA_WRANGLER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hidden_ml_tools_list = ml_tools list [@@ocaml.doc ""]
@@ -1298,13 +1339,17 @@ type nonrec app_type =
   | DetailedProfiler [@ocaml.doc ""]
   | KernelGateway [@ocaml.doc ""]
   | JupyterServer [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hidden_app_types_list = app_type list [@@ocaml.doc ""]
 
 type nonrec hidden_instance_types_list = app_instance_type list [@@ocaml.doc ""]
 
-type nonrec sage_maker_image_name = Sagemaker_distribution [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sage_maker_image_name =
+  | Sagemaker_distribution [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec hidden_sage_maker_image = {
   version_aliases : version_aliases_list option;
@@ -1322,6 +1367,7 @@ type nonrec hidden_sage_maker_image_version_aliases_list = hidden_sage_maker_ima
 type nonrec execution_role_session_name_mode =
   | UserIdentity [@ocaml.doc ""]
   | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec studio_web_portal_settings = {
@@ -1353,6 +1399,7 @@ type nonrec auto_mount_home_ef_s =
   | DEFAULT_AS_DOMAIN [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_settings = {
@@ -1458,11 +1505,13 @@ type nonrec user_profile_status =
   | InService [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_profile_sort_key =
   | LastModifiedTime [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_profile_name = string [@@ocaml.doc ""]
@@ -1688,6 +1737,7 @@ type nonrec trial_component_primary_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trial_component_status_message = string [@@ocaml.doc ""]
@@ -1713,6 +1763,8 @@ type nonrec trial_component_parameter_value =
       [@ocaml.doc
         "The string value of a categorical hyperparameter. If you specify a value for this \
          parameter, you can't specify the [NumberValue] parameter."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The value of a hyperparameter. Only one of [NumberValue] or [StringValue] can be specified.\n\n\
   \ This object is specified in the {{: \
@@ -1970,6 +2022,7 @@ type nonrec processing_instance_type =
   | ML_T3_XLARGE [@ocaml.doc ""]
   | ML_T3_LARGE [@ocaml.doc ""]
   | ML_T3_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec optional_volume_size_in_g_b = int [@@ocaml.doc ""]
@@ -2177,6 +2230,8 @@ type nonrec custom_file_system =
   | FSxLustreFileSystem of f_sx_lustre_file_system
       [@ocaml.doc "A custom file system in Amazon FSx for Lustre."]
   | EFSFileSystem of efs_file_system [@ocaml.doc "A custom file system in Amazon EFS."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A file system, created by you, that you assign to a user profile or space for an Amazon \
    SageMaker AI Domain. Permitted users can access this file system in Amazon SageMaker AI Studio."]
@@ -2760,9 +2815,14 @@ type nonrec instance_type =
   | ML_T2_XLARGE [@ocaml.doc ""]
   | ML_T2_LARGE [@ocaml.doc ""]
   | ML_T2_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ip_address_type = DUALSTACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_type =
+  | DUALSTACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec platform_identifier = string [@@ocaml.doc ""]
 
@@ -2782,6 +2842,7 @@ type nonrec notebook_instance_accelerator_type =
   | ML_EIA1_XLARGE [@ocaml.doc ""]
   | ML_EIA1_LARGE [@ocaml.doc ""]
   | ML_EIA1_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notebook_instance_accelerator_types = notebook_instance_accelerator_type list
@@ -2793,7 +2854,11 @@ type nonrec disassociate_default_code_repository = bool [@@ocaml.doc ""]
 
 type nonrec disassociate_additional_code_repositories = bool [@@ocaml.doc ""]
 
-type nonrec root_access = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec root_access =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec minimum_instance_metadata_service_version = string [@@ocaml.doc ""]
 
@@ -2999,12 +3064,16 @@ type nonrec endpoint_name = string [@@ocaml.doc ""]
 
 type nonrec processing_local_path = string [@@ocaml.doc ""]
 
-type nonrec processing_s3_input_mode = FILE [@ocaml.doc ""] | PIPE [@ocaml.doc ""]
+type nonrec processing_s3_input_mode =
+  | FILE [@ocaml.doc ""]
+  | PIPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec processing_s3_data_distribution_type =
   | SHARDEDBYS3KEY [@ocaml.doc ""]
   | FULLYREPLICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec probability_threshold_attribute = float [@@ocaml.doc ""]
@@ -3133,7 +3202,10 @@ type nonrec monitoring_inputs = monitoring_input list [@@ocaml.doc ""]
 
 type nonrec monitoring_s3_uri = string [@@ocaml.doc ""]
 
-type nonrec processing_s3_upload_mode = END_OF_JOB [@ocaml.doc ""] | CONTINUOUS [@ocaml.doc ""]
+type nonrec processing_s3_upload_mode =
+  | END_OF_JOB [@ocaml.doc ""]
+  | CONTINUOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitoring_s3_output = {
@@ -3304,6 +3376,7 @@ type nonrec monitoring_type =
   | MODEL_BIAS [@ocaml.doc ""]
   | MODEL_QUALITY [@ocaml.doc ""]
   | DATA_QUALITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitoring_schedule_config = {
@@ -3368,9 +3441,13 @@ type nonrec model_approval_status =
   | PENDING_MANUAL_APPROVAL [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
   | APPROVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec model_package_registration_type = REGISTERED [@ocaml.doc ""] | LOGGED [@ocaml.doc ""]
+type nonrec model_package_registration_type =
+  | REGISTERED [@ocaml.doc ""]
+  | LOGGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec approval_description = string [@@ocaml.doc ""]
@@ -3394,10 +3471,17 @@ type nonrec image_digest = string [@@ocaml.doc ""]
 
 type nonrec s3_model_uri = string [@@ocaml.doc ""]
 
-type nonrec s3_model_data_type = S3Object [@ocaml.doc ""] | S3Prefix [@ocaml.doc ""]
+type nonrec s3_model_data_type =
+  | S3Object [@ocaml.doc ""]
+  | S3Prefix [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec model_compression_type = Gzip [@ocaml.doc ""] | None_ [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_compression_type =
+  | Gzip [@ocaml.doc ""]
+  | None_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec accept_eula = bool [@@ocaml.doc ""]
 
@@ -3544,9 +3628,14 @@ type nonrec additional_model_data_sources = additional_model_data_source list [@
 type nonrec additional_s3_data_source_data_type =
   | S3PREFIX [@ocaml.doc ""]
   | S3OBJECT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec compression_type = GZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compression_type =
+  | GZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec additional_s3_data_source = {
   e_tag : string_ option; [@ocaml.doc "The ETag associated with S3 URI."]
@@ -3754,6 +3843,7 @@ type nonrec transform_instance_type =
   | ML_M4_4XLARGE [@ocaml.doc ""]
   | ML_M4_2XLARGE [@ocaml.doc ""]
   | ML_M4_XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transform_instance_types = transform_instance_type list [@@ocaml.doc ""]
@@ -4030,6 +4120,7 @@ type nonrec production_variant_instance_type =
   | ML_T2_XLARGE [@ocaml.doc ""]
   | ML_T2_LARGE [@ocaml.doc ""]
   | ML_T2_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec realtime_inference_instance_types = production_variant_instance_type list
@@ -4101,6 +4192,7 @@ type nonrec model_card_status =
   | APPROVED [@ocaml.doc ""]
   | PENDINGREVIEW [@ocaml.doc ""]
   | DRAFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_package_model_card = {
@@ -4235,7 +4327,11 @@ type nonrec update_mlflow_tracking_server_response = {
 
 type nonrec tracking_server_name = string [@@ocaml.doc ""]
 
-type nonrec tracking_server_size = L [@ocaml.doc ""] | M [@ocaml.doc ""] | S [@ocaml.doc ""]
+type nonrec tracking_server_size =
+  | L [@ocaml.doc ""]
+  | M [@ocaml.doc ""]
+  | S [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_mlflow_tracking_server_request = {
@@ -4282,11 +4378,15 @@ type nonrec mlflow_app_name = string [@@ocaml.doc ""]
 type nonrec model_registration_mode =
   | AUTO_MODEL_REGISTRATION_DISABLED [@ocaml.doc ""]
   | AUTO_MODEL_REGISTRATION_ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_domain_id_list = domain_id list [@@ocaml.doc ""]
 
-type nonrec account_default_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec account_default_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_mlflow_app_request = {
@@ -4341,7 +4441,10 @@ type nonrec model_name = string [@@ocaml.doc ""]
 
 type nonrec model_variant_name = string [@@ocaml.doc ""]
 
-type nonrec model_infrastructure_type = REAL_TIME_INFERENCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_infrastructure_type =
+  | REAL_TIME_INFERENCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_count = int [@@ocaml.doc ""]
 
@@ -4507,6 +4610,7 @@ type nonrec metric_publish_frequency_in_seconds =
   | FREQ_60_S [@ocaml.doc "Metrics publishing at 60 seconds frequency"]
   | FREQ_30_S [@ocaml.doc "Metrics publishing at 30 seconds frequency"]
   | FREQ_10_S [@ocaml.doc "Metrics publishing at 10 seconds frequency"]
+  | Unknown_value of int [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metrics_endpoint = {
@@ -4637,9 +4741,12 @@ type nonrec inference_component_data_cache_config = {
 type nonrec inference_component_placement_strategy =
   | BINPACK [@ocaml.doc ""]
   | SPREAD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec availability_zone_balance_enforcement_mode = PERMISSIVE [@ocaml.doc ""]
+type nonrec availability_zone_balance_enforcement_mode =
+  | PERMISSIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_balance_max_imbalance = int [@@ocaml.doc ""]
@@ -4735,6 +4842,7 @@ type nonrec inference_component_specification_list = inference_component_specifi
 type nonrec inference_component_capacity_size_type =
   | CAPACITY_PERCENT [@ocaml.doc ""]
   | COPY_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_size_value = int [@@ocaml.doc ""]
@@ -4849,13 +4957,18 @@ type nonrec job_type =
   | NOTEBOOK_KERNEL [@ocaml.doc ""]
   | INFERENCE [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ml_framework = string [@@ocaml.doc ""]
 
 type nonrec programming_lang = string [@@ocaml.doc ""]
 
-type nonrec processor = GPU [@ocaml.doc ""] | CPU [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec processor =
+  | GPU [@ocaml.doc ""]
+  | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec horovod = bool [@@ocaml.doc ""]
 
@@ -4968,6 +5081,7 @@ type nonrec hub_content_type =
   | MODEL_REFERENCE [@ocaml.doc ""]
   | NOTEBOOK [@ocaml.doc ""]
   | MODEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hub_content_display_name = string [@@ocaml.doc ""]
@@ -4984,6 +5098,7 @@ type nonrec hub_content_support_status =
   | RESTRICTED [@ocaml.doc ""]
   | DEPRECATED [@ocaml.doc ""]
   | SUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_hub_content_request = {
@@ -5095,9 +5210,14 @@ type nonrec feature_type =
   | STRING [@ocaml.doc ""]
   | FRACTIONAL [@ocaml.doc ""]
   | INTEGRAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec collection_type = VECTOR [@ocaml.doc ""] | SET [@ocaml.doc ""] | LIST [@ocaml.doc ""]
+type nonrec collection_type =
+  | VECTOR [@ocaml.doc ""]
+  | SET [@ocaml.doc ""]
+  | LIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec collection_config =
@@ -5106,6 +5226,8 @@ type nonrec collection_config =
         "Configuration for your vector collection type.\n\n\
         \ \n\
          {ul {- {!type-dimension}: The number of elements in your vector.}}"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Configuration for your collection."]
 
 type nonrec feature_definition = {
@@ -5143,6 +5265,7 @@ type nonrec ttl_duration_unit =
   | HOURS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
   | SECONDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ttl_duration_value = int [@@ocaml.doc ""]
@@ -5168,7 +5291,10 @@ type nonrec online_store_config_update = {
 }
 [@@ocaml.doc "Updates the feature group online store configuration."]
 
-type nonrec throughput_mode = PROVISIONED [@ocaml.doc ""] | ON_DEMAND [@ocaml.doc ""]
+type nonrec throughput_mode =
+  | PROVISIONED [@ocaml.doc ""]
+  | ON_DEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_unit = int [@@ocaml.doc ""]
@@ -5283,9 +5409,13 @@ type nonrec traffic_routing_config_type =
   | LINEAR [@ocaml.doc ""]
   | CANARY [@ocaml.doc ""]
   | ALL_AT_ONCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec capacity_size_type = CAPACITY_PERCENT [@ocaml.doc ""] | INSTANCE_COUNT [@ocaml.doc ""]
+type nonrec capacity_size_type =
+  | CAPACITY_PERCENT [@ocaml.doc ""]
+  | INSTANCE_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_size = {
@@ -5459,6 +5589,7 @@ type nonrec r_studio_server_pro_domain_settings_for_update = {
 type nonrec execution_role_identity_config =
   | DISABLED [@ocaml.doc ""]
   | USER_PROFILE_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain_security_group_ids = security_group_id list [@@ocaml.doc ""]
@@ -5592,7 +5723,10 @@ type nonrec domain_settings_for_update = {
 }
 [@@ocaml.doc "A collection of [Domain] configuration settings to update."]
 
-type nonrec app_security_group_management = Customer [@ocaml.doc ""] | Service [@ocaml.doc ""]
+type nonrec app_security_group_management =
+  | Customer [@ocaml.doc ""]
+  | Service [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec default_space_settings = {
@@ -5615,12 +5749,22 @@ type nonrec default_space_settings = {
   \ SageMaker applies these settings only to shared spaces. It doesn't apply them to private \
    spaces."]
 
-type nonrec app_network_access_type = VpcOnly [@ocaml.doc ""] | PublicInternetOnly [@ocaml.doc ""]
+type nonrec app_network_access_type =
+  | VpcOnly [@ocaml.doc ""]
+  | PublicInternetOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec tag_propagation = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tag_propagation =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec home_efs_file_system_creation = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""]
+type nonrec home_efs_file_system_creation =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Indicates whether a home EFS file system is created for the domain."]
 
 type nonrec update_domain_request = {
@@ -5697,7 +5841,10 @@ type nonrec update_devices_request = {
 
 type nonrec device_fleet_description = string [@@ocaml.doc ""]
 
-type nonrec edge_preset_deployment_type = GreengrassV2Component [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec edge_preset_deployment_type =
+  | GreengrassV2Component [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec edge_output_config = {
   preset_deployment_config : string_ option;
@@ -5911,6 +6058,7 @@ type nonrec cluster_instance_type =
   | ML_P5_48XLARGE [@ocaml.doc ""]
   | ML_P4DE_24XLARGE [@ocaml.doc ""]
   | ML_P4D_24XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_count = int [@@ocaml.doc ""]
@@ -5948,6 +6096,7 @@ type nonrec mig_profile_type =
   | MIG_1G_18GB [@ocaml.doc ""]
   | MIG_1G_10GB [@ocaml.doc ""]
   | MIG_1G_5GB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_partition_config = {
@@ -6003,6 +6152,7 @@ type nonrec resource_sharing_strategy =
   | LENDANDBORROW [@ocaml.doc ""]
   | DONTLEND [@ocaml.doc ""]
   | LEND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec borrow_limit = int [@@ocaml.doc ""]
@@ -6034,7 +6184,10 @@ type nonrec resource_sharing_config = {
 }
 [@@ocaml.doc "Resource sharing configuration."]
 
-type nonrec preempt_team_tasks = LOWERPRIORITY [@ocaml.doc ""] | NEVER [@ocaml.doc ""]
+type nonrec preempt_team_tasks =
+  | LOWERPRIORITY [@ocaml.doc ""]
+  | NEVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compute_quota_config = {
@@ -6070,7 +6223,11 @@ type nonrec compute_quota_target = {
 }
 [@@ocaml.doc "The target entity to allocate compute resources to."]
 
-type nonrec activation_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec activation_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_compute_quota_request = {
   description : entity_description option;
@@ -6153,6 +6310,7 @@ type nonrec update_cluster_software_instance_groups =
 type nonrec node_unavailability_type =
   | CAPACITY_PERCENTAGE [@ocaml.doc ""]
   | INSTANCE_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_unavailability_value = int [@@ocaml.doc ""]
@@ -6261,9 +6419,16 @@ type nonrec priority_class = {
 
 type nonrec priority_class_list = priority_class list [@@ocaml.doc ""]
 
-type nonrec fair_share = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fair_share =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec idle_resource_sharing = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec idle_resource_sharing =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduler_config = {
@@ -6426,6 +6591,8 @@ type nonrec cluster_instance_storage_config =
          volumes to the instances in the SageMaker HyperPod cluster instance group. The additional \
          EBS volume is attached to each instance within the SageMaker HyperPod cluster instance \
          group and mounted to [/opt/sagemaker]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Defines the configuration for attaching additional storage to the instances in the SageMaker \
    HyperPod cluster instance group. To learn more, see {{: \
@@ -6437,6 +6604,7 @@ type nonrec cluster_instance_storage_configs = cluster_instance_storage_config l
 type nonrec deep_health_check_type =
   | INSTANCE_CONNECTIVITY [@ocaml.doc ""]
   | INSTANCE_STRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec on_start_deep_health_checks = deep_health_check_type list [@@ocaml.doc ""]
@@ -6456,7 +6624,10 @@ type nonrec scheduled_update_config = {
 [@@ocaml.doc
   "The configuration object of the schedule that SageMaker follows when updating the AMI."]
 
-type nonrec cluster_patching_strategy = WHEN_ALL_IDLE [@ocaml.doc ""] | WHEN_IDLE [@ocaml.doc ""]
+type nonrec cluster_patching_strategy =
+  | WHEN_ALL_IDLE [@ocaml.doc ""]
+  | WHEN_IDLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The strategy for applying automatic patches to instances.\n\n\
   \ \n\
@@ -6507,6 +6678,7 @@ type nonrec cluster_kubernetes_taint_effect =
   | NO_EXECUTE [@ocaml.doc ""]
   | PREFER_NO_SCHEDULE [@ocaml.doc ""]
   | NO_SCHEDULE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_kubernetes_taint = {
@@ -6535,6 +6707,7 @@ type nonrec cluster_slurm_node_type =
   | COMPUTE [@ocaml.doc ""]
   | LOGIN [@ocaml.doc ""]
   | CONTROLLER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_partition_name = string [@@ocaml.doc ""]
@@ -6565,7 +6738,10 @@ type nonrec cluster_capacity_requirements = {
   "Defines the instance capacity requirements for an instance group, including configurations for \
    both Spot and On-Demand capacity types."]
 
-type nonrec cluster_interface_type = EFA_ONLY [@ocaml.doc ""] | EFA [@ocaml.doc ""]
+type nonrec cluster_interface_type =
+  | EFA_ONLY [@ocaml.doc ""]
+  | EFA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_network_interface = {
@@ -6781,6 +6957,7 @@ type nonrec cluster_restricted_instance_group_specifications =
 type nonrec cluster_f_sx_lustre_deletion_policy =
   | KEEP [@ocaml.doc ""]
   | DELETE_IF_NOT_USED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The deletion policy for the Amazon FSx for Lustre file system used in the shared environment of \
    restricted instance groups (RIG)."]
@@ -6802,7 +6979,10 @@ type nonrec cluster_restricted_instance_groups_config = {
 [@@ocaml.doc
   "The configuration for the restricted instance groups (RIG) in the SageMaker HyperPod cluster."]
 
-type nonrec cluster_config_mode = DISABLE [@ocaml.doc ""] | ENABLE [@ocaml.doc ""]
+type nonrec cluster_config_mode =
+  | DISABLE [@ocaml.doc ""]
+  | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_instance_memory_allocation_percentage = int [@@ocaml.doc ""]
@@ -6824,17 +7004,29 @@ type nonrec cluster_tiered_storage_config = {
    automatically saves checkpoints at high frequency to memory and periodically persists them to \
    durable storage, like Amazon S3."]
 
-type nonrec cluster_node_recovery = NONE [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""]
+type nonrec cluster_node_recovery =
+  | NONE [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_instance_groups_to_delete = cluster_instance_group_name list [@@ocaml.doc ""]
 
-type nonrec cluster_node_provisioning_mode = CONTINUOUS [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec cluster_auto_scaling_mode = DISABLE [@ocaml.doc ""] | ENABLE [@ocaml.doc ""]
+type nonrec cluster_node_provisioning_mode =
+  | CONTINUOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec cluster_auto_scaler_type = KARPENTER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cluster_auto_scaling_mode =
+  | DISABLE [@ocaml.doc ""]
+  | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec cluster_auto_scaler_type =
+  | KARPENTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cluster_auto_scaling_config = {
   auto_scaler_type : cluster_auto_scaler_type option;
@@ -6862,6 +7054,7 @@ type nonrec cluster_slurm_config_strategy =
   | MERGE [@ocaml.doc ""]
   | MANAGED [@ocaml.doc ""]
   | OVERWRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_orchestrator_slurm_config = {
@@ -7057,6 +7250,7 @@ type nonrec action_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_action_request = {
@@ -7088,6 +7282,7 @@ type nonrec reserved_capacity_instance_type =
   | ML_P5E_48XLARGE [@ocaml.doc ""]
   | ML_P5_48XLARGE [@ocaml.doc ""]
   | ML_P4D_24XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec total_instance_count = int [@@ocaml.doc ""]
@@ -7104,6 +7299,7 @@ type nonrec ultra_server_health_status =
   | INSUFFICIENT_DATA [@ocaml.doc ""]
   | IMPAIRED [@ocaml.doc ""]
   | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ultra_server = {
@@ -7277,7 +7473,10 @@ type nonrec best_objective_not_improving = {
   "A structure that keeps track of which training jobs launched by your hyperparameter tuning job \
    are not improving model performance as evaluated against an objective function."]
 
-type nonrec complete_on_convergence = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec complete_on_convergence =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec convergence_detected = {
@@ -7395,6 +7594,7 @@ type nonrec training_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secondary_status =
@@ -7415,6 +7615,7 @@ type nonrec secondary_status =
   | PREPARING_TRAINING_STACK [@ocaml.doc ""]
   | LAUNCHING_ML_INSTANCES [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hyper_parameter_value = string [@@ocaml.doc ""]
@@ -7429,6 +7630,7 @@ type nonrec training_input_mode =
   | FASTFILE [@ocaml.doc ""]
   | FILE [@ocaml.doc ""]
   | PIPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The training input mode that the algorithm supports. For more information about input modes, \
    see {{: https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html }Algorithms}.\n\n\
@@ -7489,7 +7691,10 @@ type nonrec training_container_argument = string [@@ocaml.doc ""]
 
 type nonrec training_container_arguments = training_container_argument list [@@ocaml.doc ""]
 
-type nonrec training_repository_access_mode = VPC [@ocaml.doc ""] | PLATFORM [@ocaml.doc ""]
+type nonrec training_repository_access_mode =
+  | VPC [@ocaml.doc ""]
+  | PLATFORM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_repository_credentials_provider_arn = string [@@ocaml.doc ""]
@@ -7602,11 +7807,13 @@ type nonrec s3_data_type =
   | AUGMENTED_MANIFEST_FILE [@ocaml.doc ""]
   | S3_PREFIX [@ocaml.doc ""]
   | MANIFEST_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_data_distribution =
   | SHARDED_BY_S3_KEY [@ocaml.doc ""]
   | FULLY_REPLICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attribute_name = string [@@ocaml.doc ""]
@@ -7710,9 +7917,17 @@ type nonrec s3_data_source = {
   "Describes the S3 data source.\n\n\
   \ Your input bucket must be in the same Amazon Web Services region as your training job."]
 
-type nonrec file_system_access_mode = RO [@ocaml.doc ""] | RW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_system_access_mode =
+  | RO [@ocaml.doc ""]
+  | RW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec file_system_type = FSXLUSTRE [@ocaml.doc ""] | EFS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_system_type =
+  | FSXLUSTRE [@ocaml.doc ""]
+  | EFS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec file_system_data_source = {
   directory_path : directory_path;
@@ -7744,7 +7959,11 @@ type nonrec data_source = {
 }
 [@@ocaml.doc "Describes the location of the channel data."]
 
-type nonrec record_wrapper = RECORDIO [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec record_wrapper =
+  | RECORDIO [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec seed = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -7814,7 +8033,11 @@ type nonrec channel = {
 
 type nonrec input_data_config = channel list [@@ocaml.doc ""]
 
-type nonrec output_compression_type = NONE [@ocaml.doc ""] | GZIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec output_compression_type =
+  | NONE [@ocaml.doc ""]
+  | GZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec output_data_config = {
   compression_type : output_compression_type option;
@@ -8002,6 +8225,7 @@ type nonrec training_instance_type =
   | ML_M4_4XLARGE [@ocaml.doc ""]
   | ML_M4_2XLARGE [@ocaml.doc ""]
   | ML_M4_XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_instance_count = int [@@ocaml.doc ""]
@@ -8399,6 +8623,7 @@ type nonrec rule_evaluation_status =
   | ISSUES_FOUND [@ocaml.doc ""]
   | NO_ISSUES_FOUND [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_details = string [@@ocaml.doc ""]
@@ -8647,10 +8872,16 @@ type nonrec training_job = {
 
 type nonrec app_managed = bool [@@ocaml.doc ""]
 
-type nonrec processing_s3_data_type = S3_PREFIX [@ocaml.doc ""] | MANIFEST_FILE [@ocaml.doc ""]
+type nonrec processing_s3_data_type =
+  | S3_PREFIX [@ocaml.doc ""]
+  | MANIFEST_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec processing_s3_compression_type = GZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec processing_s3_compression_type =
+  | GZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec processing_s3_input = {
@@ -8708,12 +8939,14 @@ type nonrec athena_result_format =
   | AVRO [@ocaml.doc ""]
   | ORC [@ocaml.doc ""]
   | PARQUET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The data storage format for Athena query results."]
 
 type nonrec athena_result_compression_type =
   | ZLIB [@ocaml.doc ""]
   | SNAPPY [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The compression used for Athena query results."]
 
 type nonrec athena_dataset_definition = {
@@ -8740,7 +8973,10 @@ type nonrec redshift_user_name = string [@@ocaml.doc ""]
 
 type nonrec redshift_query_string = string [@@ocaml.doc ""]
 
-type nonrec redshift_result_format = CSV [@ocaml.doc ""] | PARQUET [@ocaml.doc ""]
+type nonrec redshift_result_format =
+  | CSV [@ocaml.doc ""]
+  | PARQUET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The data storage format for Redshift query results."]
 
 type nonrec redshift_result_compression_type =
@@ -8749,6 +8985,7 @@ type nonrec redshift_result_compression_type =
   | BZIP2 [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The compression used for Redshift query results."]
 
 type nonrec redshift_dataset_definition = {
@@ -8774,9 +9011,14 @@ type nonrec redshift_dataset_definition = {
 type nonrec data_distribution_type =
   | SHARDEDBYS3KEY [@ocaml.doc ""]
   | FULLYREPLICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec input_mode = FILE [@ocaml.doc ""] | PIPE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec input_mode =
+  | FILE [@ocaml.doc ""]
+  | PIPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dataset_definition = {
   input_mode : input_mode option;
@@ -8964,6 +9206,7 @@ type nonrec processing_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exit_message = string [@@ocaml.doc ""]
@@ -9027,6 +9270,7 @@ type nonrec transform_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec max_concurrent_transforms = int [@@ocaml.doc ""]
@@ -9049,7 +9293,10 @@ type nonrec model_client_config = {
 
 type nonrec max_payload_in_m_b = int [@@ocaml.doc ""]
 
-type nonrec batch_strategy = SINGLE_RECORD [@ocaml.doc ""] | MULTI_RECORD [@ocaml.doc ""]
+type nonrec batch_strategy =
+  | SINGLE_RECORD [@ocaml.doc ""]
+  | MULTI_RECORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transform_environment_value = string [@@ocaml.doc ""]
@@ -9107,6 +9354,7 @@ type nonrec split_type =
   | RECORDIO [@ocaml.doc ""]
   | LINE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transform_input = {
@@ -9156,7 +9404,11 @@ type nonrec transform_input = {
 
 type nonrec accept = string [@@ocaml.doc ""]
 
-type nonrec assembly_type = LINE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec assembly_type =
+  | LINE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec transform_output = {
   kms_key_id : kms_key_id option;
@@ -9280,7 +9532,11 @@ type nonrec transform_resources = {
 
 type nonrec json_path = string [@@ocaml.doc ""]
 
-type nonrec join_source = NONE [@ocaml.doc ""] | INPUT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec join_source =
+  | NONE [@ocaml.doc ""]
+  | INPUT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec data_processing = {
   join_source : join_source option;
@@ -9628,6 +9884,7 @@ type nonrec parameter_type =
   | CATEGORICAL [@ocaml.doc ""]
   | CONTINUOUS [@ocaml.doc ""]
   | INTEGER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter_value = string [@@ocaml.doc ""]
@@ -9720,6 +9977,7 @@ type nonrec channel_specifications = channel_specification list [@@ocaml.doc ""]
 type nonrec hyper_parameter_tuning_job_objective_type =
   | MINIMIZE [@ocaml.doc ""]
   | MAXIMIZE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hyper_parameter_tuning_job_objective = {
@@ -9796,6 +10054,7 @@ type nonrec training_plan_status =
   | SCHEDULED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_plan_status_message = string [@@ocaml.doc ""]
@@ -9811,13 +10070,17 @@ type nonrec sage_maker_resource_name =
   | ENDPOINT [@ocaml.doc ""]
   | HYPERPOD_CLUSTER [@ocaml.doc ""]
   | TRAINING_JOB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sage_maker_resource_names = sage_maker_resource_name list [@@ocaml.doc ""]
 
 type nonrec reserved_capacity_arn = string [@@ocaml.doc ""]
 
-type nonrec reserved_capacity_type = INSTANCE [@ocaml.doc ""] | ULTRASERVER [@ocaml.doc ""]
+type nonrec reserved_capacity_type =
+  | INSTANCE [@ocaml.doc ""]
+  | ULTRASERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_capacity_status =
@@ -9826,6 +10089,7 @@ type nonrec reserved_capacity_status =
   | SCHEDULED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_id = string [@@ocaml.doc ""]
@@ -9924,13 +10188,17 @@ type nonrec training_plan_summary = {
 
 type nonrec training_plan_summaries = training_plan_summary list [@@ocaml.doc ""]
 
-type nonrec training_plan_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec training_plan_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_plan_sort_by =
   | STATUS [@ocaml.doc ""]
   | START_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_plan_offering_id = string [@@ocaml.doc ""]
@@ -10017,7 +10285,10 @@ type nonrec training_plan_offering = {
 
 type nonrec training_plan_offerings = training_plan_offering list [@@ocaml.doc ""]
 
-type nonrec training_plan_filter_name = STATUS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec training_plan_filter_name =
+  | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec string64 = string [@@ocaml.doc ""]
 
@@ -10152,9 +10423,13 @@ type nonrec training_job_sort_by_options =
   | Status [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec training_job_early_stopping_type = AUTO [@ocaml.doc ""] | OFF [@ocaml.doc ""]
+type nonrec training_job_early_stopping_type =
+  | AUTO [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec training_job_definition = {
@@ -10182,7 +10457,11 @@ type nonrec training_job_definition = {
 }
 [@@ocaml.doc "Defines the input needed to run a training job using the algorithm."]
 
-type nonrec traffic_type = STAIRS [@ocaml.doc ""] | PHASES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec traffic_type =
+  | STAIRS [@ocaml.doc ""]
+  | PHASES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec initial_number_of_users = int [@@ocaml.doc ""]
 
@@ -10247,9 +10526,13 @@ type nonrec tracking_server_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec is_tracking_server_active = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec is_tracking_server_active =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mlflow_version = string [@@ocaml.doc ""]
@@ -10277,11 +10560,15 @@ type nonrec tracking_server_maintenance_status =
   | MAINTENANCE_FAILED [@ocaml.doc ""]
   | MAINTENANCE_COMPLETE [@ocaml.doc ""]
   | MAINTENANCE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec relation = GREATER_THAN_OR_EQUAL_TO [@ocaml.doc ""] | EQUAL_TO [@ocaml.doc ""]
+type nonrec relation =
+  | GREATER_THAN_OR_EQUAL_TO [@ocaml.doc ""]
+  | EQUAL_TO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec total_hits = {
@@ -10320,6 +10607,7 @@ type nonrec filling_type =
   | Backfill [@ocaml.doc ""]
   | Middlefill [@ocaml.doc ""]
   | Frontfill [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filling_transformation_map = (filling_type * filling_transformation_value) list
@@ -10335,6 +10623,7 @@ type nonrec aggregation_transformation_value =
   | First [@ocaml.doc ""]
   | Avg [@ocaml.doc ""]
   | Sum [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aggregation_transformations =
@@ -10480,6 +10769,7 @@ type nonrec auto_ml_algorithm =
   | MLP [@ocaml.doc ""]
   | LINEAR_LEARNER [@ocaml.doc ""]
   | XGBOOST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_algorithms = auto_ml_algorithm list [@@ocaml.doc ""]
@@ -10837,6 +11127,7 @@ type nonrec statistic =
   | MAXIMUM [@ocaml.doc ""]
   | MINIMUM [@ocaml.doc ""]
   | AVERAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customized_metric_specification = {
@@ -10851,6 +11142,8 @@ type nonrec metric_specification =
       [@ocaml.doc "Information about a customized metric."]
   | Predefined of predefined_metric_specification
       [@ocaml.doc "Information about a predefined metric."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "An object containing information about a metric."]
 
 type nonrec double = float [@@ocaml.doc ""]
@@ -10869,7 +11162,11 @@ type nonrec target_tracking_scaling_policy_configuration = {
    }PutScalingPolicy} API, this parameter is required when you are creating a policy with the \
    policy type [TargetTrackingScaling]."]
 
-type nonrec target_platform_os = LINUX [@ocaml.doc ""] | ANDROID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_platform_os =
+  | LINUX [@ocaml.doc ""]
+  | ANDROID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_platform_arch =
   | ARM_EABIHF [@ocaml.doc ""]
@@ -10877,6 +11174,7 @@ type nonrec target_platform_arch =
   | ARM64 [@ocaml.doc ""]
   | X86 [@ocaml.doc ""]
   | X86_64 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_platform_accelerator =
@@ -10884,6 +11182,7 @@ type nonrec target_platform_accelerator =
   | NVIDIA [@ocaml.doc ""]
   | MALI [@ocaml.doc ""]
   | INTEL_GRAPHICS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_platform = {
@@ -10952,6 +11251,7 @@ type nonrec target_device =
   | ML_M5 [@ocaml.doc ""]
   | ML_M4 [@ocaml.doc ""]
   | LAMBDA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_count = int [@@ocaml.doc ""]
@@ -10962,6 +11262,7 @@ type nonrec problem_type =
   | REGRESSION [@ocaml.doc ""]
   | MULTICLASS_CLASSIFICATION [@ocaml.doc ""]
   | BINARY_CLASSIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tabular_resolved_attributes = {
@@ -10979,6 +11280,7 @@ type nonrec auto_ml_mode =
   | HYPERPARAMETER_TUNING [@ocaml.doc ""]
   | ENSEMBLING [@ocaml.doc ""]
   | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generate_candidate_definitions_only = bool [@@ocaml.doc ""]
@@ -11070,6 +11372,7 @@ type nonrec table_format =
   | ICEBERG [@ocaml.doc ""]
   | GLUE [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec property_name_hint = string [@@ocaml.doc ""]
@@ -11115,6 +11418,7 @@ type nonrec studio_lifecycle_config_app_type =
   | CodeEditor [@ocaml.doc ""]
   | KernelGateway [@ocaml.doc ""]
   | JupyterServer [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec studio_lifecycle_config_details = {
@@ -11139,6 +11443,7 @@ type nonrec studio_lifecycle_config_sort_key =
   | Name [@ocaml.doc ""]
   | LastModifiedTime [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec studio_lifecycle_config_content = string [@@ocaml.doc ""]
@@ -11153,7 +11458,11 @@ type nonrec string128 = string [@@ocaml.doc ""]
 
 type nonrec stream_url = string [@@ocaml.doc ""]
 
-type nonrec storage_type = IN_MEMORY [@ocaml.doc ""] | STANDARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec storage_type =
+  | IN_MEMORY [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stop_transform_job_request = {
   transform_job_name : transform_job_name;
@@ -11230,7 +11539,10 @@ type nonrec stop_job_response = unit [@@ocaml.doc ""]
 
 type nonrec job_name = string [@@ocaml.doc ""]
 
-type nonrec job_category = AGENT_RFT_EVALUATION [@ocaml.doc ""] | AGENT_RFT [@ocaml.doc ""]
+type nonrec job_category =
+  | AGENT_RFT_EVALUATION [@ocaml.doc ""]
+  | AGENT_RFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_job_request = {
@@ -11256,6 +11568,7 @@ type nonrec model_variant_action =
   | PROMOTE [@ocaml.doc ""]
   | REMOVE [@ocaml.doc ""]
   | RETAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_variant_action_map = (model_variant_name * model_variant_action) list
@@ -11264,6 +11577,7 @@ type nonrec model_variant_action_map = (model_variant_name * model_variant_actio
 type nonrec inference_experiment_stop_desired_state =
   | CANCELLED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_experiment_status_reason = string [@@ocaml.doc ""]
@@ -11362,6 +11676,7 @@ type nonrec step_status =
   | STOPPING [@ocaml.doc ""]
   | EXECUTING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec step_name = string [@@ocaml.doc ""]
@@ -11383,12 +11698,14 @@ type nonrec scheduler_resource_status =
   | CREATE_ROLLBACK_FAILED [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduler_config_component =
   | IDLE_RESOURCE_SHARING [@ocaml.doc ""]
   | FAIR_SHARE [@ocaml.doc ""]
   | PRIORITY_CLASSES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_details_map = (scheduler_config_component * scheduler_resource_status) list
@@ -11584,6 +11901,7 @@ type nonrec stage_status =
   | Starting [@ocaml.doc ""]
   | ReadyToDeploy [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spare_instance_count_per_ultra_server = int [@@ocaml.doc ""]
@@ -11596,12 +11914,20 @@ type nonrec space_status =
   | InService [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec space_sort_key = LastModifiedTime [@ocaml.doc ""] | CreationTime [@ocaml.doc ""]
+type nonrec space_sort_key =
+  | LastModifiedTime [@ocaml.doc ""]
+  | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sharing_type = Shared [@ocaml.doc ""] | Private [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sharing_type =
+  | Shared [@ocaml.doc ""]
+  | Private [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec space_sharing_settings_summary = {
   sharing_type : sharing_type option; [@ocaml.doc "Specifies the sharing type of the space."]
@@ -11681,15 +12007,23 @@ type nonrec source_algorithm_specification = {
 }
 [@@ocaml.doc "A list of algorithms that were used to create a model package."]
 
-type nonrec sort_trials_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_trials_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_trial_components_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_trial_components_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_tracking_server_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_quota_by =
@@ -11697,49 +12031,71 @@ type nonrec sort_quota_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_pipelines_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_pipelines_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_pipeline_executions_by =
   | PIPELINE_EXECUTION_ARN [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_mlflow_app_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_lineage_groups_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_lineage_groups_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_inference_experiments_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_experiments_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_experiments_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_contexts_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_contexts_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_cluster_scheduler_config_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_associations_by =
@@ -11748,11 +12104,18 @@ type nonrec sort_associations_by =
   | SOURCE_TYPE [@ocaml.doc ""]
   | DESTINATION_ARN [@ocaml.doc ""]
   | SOURCE_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_artifacts_by = CREATION_TIME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_artifacts_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_actions_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec sort_actions_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec software_update_status =
@@ -11762,11 +12125,16 @@ type nonrec software_update_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sns_topic_arn = string [@@ocaml.doc ""]
 
-type nonrec skip_model_validation = NONE [@ocaml.doc ""] | ALL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec skip_model_validation =
+  | NONE [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec single_sign_on_user_identifier = string [@@ocaml.doc ""]
 
@@ -11832,7 +12200,10 @@ type nonrec service_catalog_provisioned_product_details = {
 
 type nonrec serverless_memory_size_in_m_b = int [@@ocaml.doc ""]
 
-type nonrec serverless_job_type = EVALUATION [@ocaml.doc ""] | FINE_TUNING [@ocaml.doc ""]
+type nonrec serverless_job_type =
+  | EVALUATION [@ocaml.doc ""]
+  | FINE_TUNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec serverless_job_base_model_arn = string [@@ocaml.doc ""]
@@ -11842,14 +12213,19 @@ type nonrec customization_technique =
   | RLVR [@ocaml.doc ""]
   | DPO [@ocaml.doc ""]
   | SFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec peft = LORA [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec peft =
+  | LORA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec evaluation_type =
   | BENCHMARK_EVALUATION [@ocaml.doc ""]
   | CUSTOM_SCORER_EVALUATION [@ocaml.doc ""]
   | LLMAJ_EVALUATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluator_arn = string [@@ocaml.doc ""]
@@ -11990,7 +12366,10 @@ type nonrec search_training_plan_offerings_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec search_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec search_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec experiment_source_arn = string [@@ocaml.doc ""]
@@ -12103,7 +12482,10 @@ type nonrec production_variant_serverless_config = {
 }
 [@@ocaml.doc "Specifies the serverless configuration for an endpoint variant."]
 
-type nonrec managed_instance_scaling_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec managed_instance_scaling_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_instance_scaling_min_instance_count = int [@@ocaml.doc ""]
@@ -12113,6 +12495,7 @@ type nonrec managed_instance_scaling_max_instance_count = int [@@ocaml.doc ""]
 type nonrec managed_instance_scaling_scale_in_strategy =
   | CONSOLIDATION [@ocaml.doc ""]
   | IDLE_RELEASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_instance_scaling_maximum_step_size = int [@@ocaml.doc ""]
@@ -12161,7 +12544,10 @@ type nonrec production_variant_managed_instance_scaling = {
   "Settings that control the range in the number of instances that the endpoint provisions as it \
    scales up or down to accommodate traffic."]
 
-type nonrec routing_strategy = RANDOM [@ocaml.doc ""] | LEAST_OUTSTANDING_REQUESTS [@ocaml.doc ""]
+type nonrec routing_strategy =
+  | RANDOM [@ocaml.doc ""]
+  | LEAST_OUTSTANDING_REQUESTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec production_variant_routing_config = {
@@ -12179,7 +12565,9 @@ type nonrec production_variant_routing_config = {
 
 type nonrec ml_reservation_arn = string [@@ocaml.doc ""]
 
-type nonrec capacity_reservation_preference = CAPACITY_RESERVATIONS_ONLY [@ocaml.doc ""]
+type nonrec capacity_reservation_preference =
+  | CAPACITY_RESERVATIONS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_capacity_reservation_id = string [@@ocaml.doc ""]
@@ -12279,7 +12667,11 @@ type nonrec production_variant_summary_list = production_variant_summary list [@
 
 type nonrec enable_capture = bool [@@ocaml.doc ""]
 
-type nonrec capture_status = STOPPED [@ocaml.doc ""] | STARTED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec capture_status =
+  | STOPPED [@ocaml.doc ""]
+  | STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sampling_percentage = int [@@ocaml.doc ""]
 
@@ -12304,6 +12696,7 @@ type nonrec endpoint_status =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | OUT_OF_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schedule_status =
@@ -12311,6 +12704,7 @@ type nonrec schedule_status =
   | SCHEDULED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_status =
@@ -12321,6 +12715,7 @@ type nonrec execution_status =
   | COMPLETED_WITH_VIOLATIONS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitoring_execution_summary = {
@@ -12446,6 +12841,7 @@ type nonrec model_package_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec detailed_model_package_status =
@@ -12453,6 +12849,7 @@ type nonrec detailed_model_package_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_package_status_item = {
@@ -12707,6 +13104,7 @@ type nonrec model_package_group_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_package_group = {
@@ -12734,7 +13132,11 @@ type nonrec model_package_group = {
 }
 [@@ocaml.doc "A group of versioned models in the Model Registry."]
 
-type nonrec pipeline_status = DELETING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec pipeline_status =
+  | DELETING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pipeline = {
   tags : tag_list option; [@ocaml.doc "A list of tags that apply to the pipeline."]
@@ -12763,6 +13165,7 @@ type nonrec pipeline_execution_status =
   | STOPPED [@ocaml.doc ""]
   | STOPPING [@ocaml.doc ""]
   | EXECUTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pipeline_experiment_config = {
@@ -12958,12 +13361,14 @@ type nonrec feature_group_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec offline_store_status_value =
   | DISABLED [@ocaml.doc ""]
   | BLOCKED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec blocked_reason = string [@@ocaml.doc ""]
@@ -12979,6 +13384,7 @@ type nonrec last_update_status_value =
   | IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec last_update_status = {
@@ -13077,6 +13483,7 @@ type nonrec project_status =
   | CREATE_COMPLETED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec project = {
@@ -13111,6 +13518,7 @@ type nonrec hyper_parameter_tuning_job_strategy_type =
   | HYPERBAND [@ocaml.doc ""]
   | RANDOM [@ocaml.doc ""]
   | BAYESIAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The strategy hyperparameter tuning uses to find the best combination of hyperparameters for \
    your model."]
@@ -13201,6 +13609,7 @@ type nonrec hyper_parameter_scaling_type =
   | LOGARITHMIC [@ocaml.doc ""]
   | LINEAR [@ocaml.doc ""]
   | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_parameter_range = {
@@ -13397,7 +13806,9 @@ type nonrec hyper_parameter_algorithm_specification = {
   "Specifies which training algorithm to use for training jobs that a hyperparameter tuning job \
    launches and the metrics to monitor."]
 
-type nonrec hyper_parameter_tuning_allocation_strategy = PRIORITIZED [@ocaml.doc ""]
+type nonrec hyper_parameter_tuning_allocation_strategy =
+  | PRIORITIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hyper_parameter_tuning_instance_config = {
@@ -13629,6 +14040,7 @@ type nonrec hyper_parameter_tuning_job_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec objective_status_counter = int [@@ocaml.doc ""]
@@ -13683,6 +14095,7 @@ type nonrec objective_status =
   | Failed [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Succeeded [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hyper_parameter_training_job_summary = {
@@ -13746,6 +14159,7 @@ type nonrec parent_hyper_parameter_tuning_jobs = parent_hyper_parameter_tuning_j
 type nonrec hyper_parameter_tuning_job_warm_start_type =
   | TRANSFER_LEARNING [@ocaml.doc ""]
   | IDENTICAL_DATA_AND_ALGORITHM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hyper_parameter_tuning_job_warm_start_config = {
@@ -13902,7 +14316,10 @@ type nonrec model_card = {
 }
 [@@ocaml.doc "An Amazon SageMaker Model Card."]
 
-type nonrec repository_access_mode = VPC [@ocaml.doc ""] | PLATFORM [@ocaml.doc ""]
+type nonrec repository_access_mode =
+  | VPC [@ocaml.doc ""]
+  | PLATFORM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_credentials_provider_arn = string [@@ocaml.doc ""]
@@ -13942,12 +14359,18 @@ type nonrec image_config = {
   "Specifies whether the model container is in Amazon ECR or a private Docker registry accessible \
    from your Amazon Virtual Private Cloud (VPC)."]
 
-type nonrec container_mode = MULTI_MODEL [@ocaml.doc ""] | SINGLE_MODEL [@ocaml.doc ""]
+type nonrec container_mode =
+  | MULTI_MODEL [@ocaml.doc ""]
+  | SINGLE_MODEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_specification_name = string [@@ocaml.doc ""]
 
-type nonrec model_cache_setting = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec model_cache_setting =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec multi_model_config = {
@@ -14059,7 +14482,10 @@ type nonrec container_definition = {
 
 type nonrec container_definition_list = container_definition list [@@ocaml.doc ""]
 
-type nonrec inference_execution_mode = DIRECT [@ocaml.doc ""] | SERIAL [@ocaml.doc ""]
+type nonrec inference_execution_mode =
+  | DIRECT [@ocaml.doc ""]
+  | SERIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_execution_config = {
@@ -14079,6 +14505,7 @@ type nonrec recommendation_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec real_time_inference_recommendation = {
@@ -14156,7 +14583,10 @@ type nonrec model_dashboard_endpoint = {
 
 type nonrec model_dashboard_endpoints = model_dashboard_endpoint list [@@ocaml.doc ""]
 
-type nonrec monitoring_alert_status = OK [@ocaml.doc ""] | IN_ALERT [@ocaml.doc ""]
+type nonrec monitoring_alert_status =
+  | OK [@ocaml.doc ""]
+  | IN_ALERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_dashboard_indicator_action = {
@@ -14270,6 +14700,7 @@ type nonrec job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_secondary_status =
@@ -14288,6 +14719,7 @@ type nonrec job_secondary_status =
   | TRAINING [@ocaml.doc ""]
   | DOWNLOADING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_secondary_status_transition = {
@@ -14395,6 +14827,7 @@ type nonrec resource_type =
   | EXPERIMENT_TRIAL [@ocaml.doc ""]
   | EXPERIMENT [@ocaml.doc ""]
   | TRAINING_JOB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_property_name = string [@@ocaml.doc ""]
@@ -14410,6 +14843,7 @@ type nonrec operator =
   | GREATER_THAN [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -14514,7 +14948,11 @@ type nonrec nested_filters = {
 
 type nonrec nested_filters_list = nested_filters list [@@ocaml.doc ""]
 
-type nonrec boolean_operator = OR [@ocaml.doc ""] | AND [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec boolean_operator =
+  | OR [@ocaml.doc ""]
+  | AND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type search_expression = {
   operator : boolean_operator option;
@@ -14550,6 +14988,7 @@ type nonrec max_results = int [@@ocaml.doc ""]
 type nonrec cross_account_filter_option =
   | CROSS_ACCOUNT [@ocaml.doc ""]
   | SAME_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec search_request = {
@@ -14618,11 +15057,16 @@ type nonrec scaling_policy =
   | TargetTracking of target_tracking_scaling_policy_configuration
       [@ocaml.doc
         "A target tracking scaling policy. Includes support for predefined or customized metrics."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "An object containing a recommended scaling policy."]
 
 type nonrec scaling_policies = scaling_policy list [@@ocaml.doc ""]
 
-type nonrec sagemaker_servicecatalog_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec sagemaker_servicecatalog_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sage_maker_public_hub_content_arn = string [@@ocaml.doc ""]
@@ -14707,6 +15151,7 @@ type nonrec association_edge_type =
   | DERIVED_FROM [@ocaml.doc ""]
   | ASSOCIATED_WITH [@ocaml.doc ""]
   | CONTRIBUTED_TO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec edge = {
@@ -14743,6 +15188,7 @@ type nonrec direction =
   | DESCENDANTS [@ocaml.doc ""]
   | ASCENDANTS [@ocaml.doc ""]
   | BOTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_types = string40 list [@@ocaml.doc ""]
@@ -14853,7 +15299,10 @@ type nonrec list_workteams_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_workteams_sort_by_options = CreateDate [@ocaml.doc ""] | Name [@ocaml.doc ""]
+type nonrec list_workteams_sort_by_options =
+  | CreateDate [@ocaml.doc ""]
+  | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_workteams_request = {
@@ -14881,7 +15330,10 @@ type nonrec list_workforces_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_workforces_sort_by_options = CreateDate [@ocaml.doc ""] | Name [@ocaml.doc ""]
+type nonrec list_workforces_sort_by_options =
+  | CreateDate [@ocaml.doc ""]
+  | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_workforces_request = {
@@ -15297,6 +15749,7 @@ type nonrec device_deployment_status =
   | Deployed [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | ReadyToDeploy [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_deployment_summary = {
@@ -15409,10 +15862,16 @@ type nonrec list_resource_catalogs_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec resource_catalog_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec resource_catalog_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec resource_catalog_sort_by = CREATION_TIME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_catalog_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_resource_catalogs_request = {
   next_token : next_token option;
@@ -15460,10 +15919,16 @@ type nonrec list_projects_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec project_sort_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec project_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec project_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec project_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_projects_input = {
@@ -15701,7 +16166,11 @@ type nonrec register_model_step_metadata = {
 }
 [@@ocaml.doc "Metadata for a register model job step."]
 
-type nonrec condition_outcome = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec condition_outcome =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec condition_step_metadata = {
   outcome : condition_outcome option; [@ocaml.doc "The outcome of the Condition step evaluation."]
@@ -16100,6 +16569,7 @@ type nonrec partner_app_type =
   | DEEPCHECKS_LLM_EVALUATION [@ocaml.doc ""]
   | COMET [@ocaml.doc ""]
   | LAKERA_GUARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_app_status =
@@ -16110,6 +16580,7 @@ type nonrec partner_app_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_app_summary = {
@@ -16165,6 +16636,7 @@ type nonrec optimization_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | INPROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec optimization_job_deployment_instance_type =
@@ -16210,6 +16682,7 @@ type nonrec optimization_job_deployment_instance_type =
   | ML_P5_48XLARGE [@ocaml.doc ""]
   | ML_P4DE_24XLARGE [@ocaml.doc ""]
   | ML_P4D_24XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec optimization_job_max_instance_count = int [@@ocaml.doc ""]
@@ -16261,6 +16734,7 @@ type nonrec list_optimization_jobs_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_optimization_jobs_request = {
@@ -16317,6 +16791,7 @@ type nonrec notebook_instance_status =
   | Stopping [@ocaml.doc ""]
   | InService [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notebook_instance_url = string [@@ocaml.doc ""]
@@ -16385,9 +16860,13 @@ type nonrec notebook_instance_sort_key =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec notebook_instance_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec notebook_instance_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notebook_instance_name_contains = string [@@ocaml.doc ""]
@@ -16480,11 +16959,13 @@ type nonrec notebook_instance_lifecycle_config_sort_key =
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notebook_instance_lifecycle_config_sort_order =
   | DESCENDING [@ocaml.doc ""]
   | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notebook_instance_lifecycle_config_name_contains = string [@@ocaml.doc ""]
@@ -16558,6 +17039,7 @@ type nonrec monitoring_schedule_sort_key =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_monitoring_schedules_request = {
@@ -16618,6 +17100,7 @@ type nonrec monitoring_execution_sort_key =
   | STATUS [@ocaml.doc ""]
   | SCHEDULED_TIME [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_monitoring_executions_request = {
@@ -16712,6 +17195,7 @@ type nonrec list_monitoring_alert_history_response = {
 type nonrec monitoring_alert_history_sort_key =
   | Status [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_monitoring_alert_history_request = {
@@ -16762,9 +17246,17 @@ type nonrec list_models_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec model_sort_key = CreationTime [@ocaml.doc ""] | Name [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_sort_key =
+  | CreationTime [@ocaml.doc ""]
+  | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec order_key = Descending [@ocaml.doc ""] | Ascending [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order_key =
+  | Descending [@ocaml.doc ""]
+  | Ascending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec model_name_contains = string [@@ocaml.doc ""]
 
@@ -16822,6 +17314,7 @@ type nonrec list_model_quality_job_definitions_response = {
 type nonrec monitoring_job_definition_sort_key =
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_quality_job_definitions_request = {
@@ -16904,9 +17397,13 @@ type nonrec model_package_type =
   | BOTH [@ocaml.doc ""]
   | UNVERSIONED [@ocaml.doc ""]
   | VERSIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec model_package_sort_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec model_package_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_packages_input = {
@@ -16949,7 +17446,10 @@ type nonrec list_model_packages_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec managed_storage_type = RESTRICTED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec managed_storage_type =
+  | RESTRICTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec managed_configuration = {
   managed_storage_type : managed_storage_type option;
@@ -16983,7 +17483,10 @@ type nonrec list_model_package_groups_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec model_package_group_sort_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec model_package_group_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_package_groups_input = {
@@ -17039,6 +17542,7 @@ type nonrec model_metadata_filter_type =
   | TASK [@ocaml.doc ""]
   | FRAMEWORK [@ocaml.doc ""]
   | DOMAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_metadata_filter = {
@@ -17145,9 +17649,15 @@ type nonrec list_model_card_versions_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec model_card_version_sort_by = VERSION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_card_version_sort_by =
+  | VERSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec model_card_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec model_card_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_card_versions_request = {
@@ -17205,7 +17715,10 @@ type nonrec list_model_cards_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec model_card_sort_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec model_card_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_cards_request = {
@@ -17237,6 +17750,7 @@ type nonrec model_card_export_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_card_export_job_summary = {
@@ -17272,11 +17786,13 @@ type nonrec model_card_export_job_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Attribute by which to sort returned export jobs."]
 
 type nonrec model_card_export_job_sort_order =
   | DESCENDING [@ocaml.doc ""]
   | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_model_card_export_jobs_request = {
@@ -17402,6 +17918,7 @@ type nonrec mlflow_app_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mlflow_app_summary = {
@@ -17563,7 +18080,9 @@ type nonrec list_labeling_jobs_for_workteam_response = {
 
 type nonrec job_reference_code_contains = string [@@ocaml.doc ""]
 
-type nonrec list_labeling_jobs_for_workteam_sort_by_options = CREATION_TIME [@ocaml.doc ""]
+type nonrec list_labeling_jobs_for_workteam_sort_by_options =
+  | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_labeling_jobs_for_workteam_request = {
@@ -17602,6 +18121,7 @@ type nonrec labeling_job_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec label_counters = {
@@ -17679,6 +18199,7 @@ type nonrec labeling_job_data_source = {
 type nonrec content_classifier =
   | FREE_OF_ADULT_CONTENT [@ocaml.doc ""]
   | FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec content_classifiers = content_classifier list [@@ocaml.doc ""]
@@ -17863,7 +18384,10 @@ type nonrec list_jobs_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec recommendation_step_type = BENCHMARK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recommendation_step_type =
+  | BENCHMARK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recommendation_job_status =
   | DELETED [@ocaml.doc ""]
@@ -17874,6 +18398,7 @@ type nonrec recommendation_job_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_setup_time = int [@@ocaml.doc ""]
@@ -18019,7 +18544,10 @@ type nonrec list_inference_recommendations_job_steps_request = {
 
 type nonrec recommendation_job_description = string [@@ocaml.doc ""]
 
-type nonrec recommendation_job_type = ADVANCED [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec recommendation_job_type =
+  | ADVANCED [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recommendation_job_arn = string [@@ocaml.doc ""]
@@ -18066,6 +18594,7 @@ type nonrec list_inference_recommendations_jobs_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_inference_recommendations_jobs_request = {
@@ -18107,7 +18636,10 @@ type nonrec list_inference_recommendations_jobs_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec inference_experiment_type = SHADOW_MODE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec inference_experiment_type =
+  | SHADOW_MODE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec inference_experiment_status =
   | CANCELLED [@ocaml.doc ""]
@@ -18118,6 +18650,7 @@ type nonrec inference_experiment_status =
   | UPDATING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_experiment_summary = {
@@ -18194,6 +18727,7 @@ type nonrec inference_component_status =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | IN_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_component_summary = {
@@ -18234,6 +18768,7 @@ type nonrec inference_component_sort_key =
   | Status [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inference_component_name_contains = string [@@ocaml.doc ""]
@@ -18294,6 +18829,7 @@ type nonrec image_version_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_version = {
@@ -18322,9 +18858,13 @@ type nonrec image_version_sort_by =
   | VERSION [@ocaml.doc ""]
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_version_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec image_version_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_image_versions_request = {
@@ -18359,6 +18899,7 @@ type nonrec image_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image = {
@@ -18392,9 +18933,13 @@ type nonrec image_sort_by =
   | IMAGE_NAME [@ocaml.doc ""]
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec image_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_images_request = {
@@ -18480,6 +19025,7 @@ type nonrec hyper_parameter_tuning_job_sort_by_options =
   | CreationTime [@ocaml.doc ""]
   | Status [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_hyper_parameter_tuning_jobs_request = {
@@ -18568,6 +19114,7 @@ type nonrec hub_status =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | IN_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hub_info = {
@@ -18599,6 +19146,7 @@ type nonrec hub_sort_by =
   | HUB_STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | HUB_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_hubs_request = {
@@ -18633,6 +19181,7 @@ type nonrec hub_content_status =
   | DELETING [@ocaml.doc ""]
   | IMPORTING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hub_content_info = {
@@ -18678,6 +19227,7 @@ type nonrec hub_content_sort_by =
   | HUB_CONTENT_STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | HUB_CONTENT_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_hub_content_versions_request = {
@@ -18748,6 +19298,7 @@ type nonrec flow_definition_status =
   | FAILED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec flow_definition_summary = {
@@ -18827,7 +19378,10 @@ type nonrec list_feature_groups_response = {
 
 type nonrec feature_group_name_contains = string [@@ocaml.doc ""]
 
-type nonrec feature_group_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec feature_group_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec feature_group_sort_by =
@@ -18835,6 +19389,7 @@ type nonrec feature_group_sort_by =
   | OFFLINE_STORE_STATUS [@ocaml.doc ""]
   | FEATURE_GROUP_STATUS [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec feature_group_max_results = int [@@ocaml.doc ""]
@@ -18968,6 +19523,7 @@ type nonrec endpoint_sort_key =
   | Status [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_name_contains = string [@@ocaml.doc ""]
@@ -19029,7 +19585,10 @@ type nonrec list_endpoint_configs_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec endpoint_config_sort_key = CreationTime [@ocaml.doc ""] | Name [@ocaml.doc ""]
+type nonrec endpoint_config_sort_key =
+  | CreationTime [@ocaml.doc ""]
+  | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_config_name_contains = string [@@ocaml.doc ""]
@@ -19070,6 +19629,7 @@ type nonrec edge_packaging_job_status =
   | Completed [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | Starting [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec edge_version = string [@@ocaml.doc ""]
@@ -19105,6 +19665,7 @@ type nonrec list_edge_packaging_jobs_sort_by =
   | CreationTime [@ocaml.doc ""]
   | ModelName [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_edge_packaging_jobs_request = {
@@ -19165,6 +19726,7 @@ type nonrec list_edge_deployment_plans_sort_by =
   | CreationTime [@ocaml.doc ""]
   | DeviceFleetName [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_edge_deployment_plans_request = {
@@ -19204,6 +19766,7 @@ type nonrec domain_status =
   | InService [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain_details = {
@@ -19320,6 +19883,7 @@ type nonrec list_device_fleets_sort_by =
   | LastModifiedTime [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_device_fleets_request = {
@@ -19517,6 +20081,7 @@ type nonrec compilation_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | INPROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compilation_job_summary = {
@@ -19570,6 +20135,7 @@ type nonrec list_compilation_jobs_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_compilation_jobs_request = {
@@ -19668,9 +20234,13 @@ type nonrec code_repository_sort_by =
   | LAST_MODIFIED_TIME [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec code_repository_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec code_repository_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_code_repositories_input = {
@@ -19774,6 +20344,7 @@ type nonrec cluster_status =
   | FAILED [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_image_version_status =
@@ -19781,6 +20352,7 @@ type nonrec cluster_image_version_status =
   | SECURITY_UPDATE_REQUIRED [@ocaml.doc ""]
   | UPDATE_AVAILABLE [@ocaml.doc ""]
   | UP_TO_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The status of the Amazon Machine Image (AMI) version for the HyperPod cluster instance group, \
    node, or cluster. The AMI version is determined at the instance group level, and all nodes \
@@ -19823,7 +20395,10 @@ type nonrec list_clusters_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec cluster_sort_by = NAME [@ocaml.doc ""] | CREATION_TIME [@ocaml.doc ""]
+type nonrec cluster_sort_by =
+  | NAME [@ocaml.doc ""]
+  | CREATION_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_clusters_request = {
@@ -19881,6 +20456,7 @@ type nonrec cluster_instance_status =
   | PENDING [@ocaml.doc ""]
   | FAILURE [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_instance_status_details = {
@@ -19990,12 +20566,14 @@ type nonrec cluster_event_resource_type =
   | INSTANCE [@ocaml.doc ""]
   | INSTANCE_GROUP [@ocaml.doc ""]
   | CLUSTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_event_level =
   | ERROR [@ocaml.doc ""]
   | WARN [@ocaml.doc ""]
   | INFO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The severity level for a HyperPod cluster event."]
 
 type nonrec cluster_event_summary = {
@@ -20035,7 +20613,10 @@ type nonrec list_cluster_events_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec event_sort_by = EVENT_TIME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec event_sort_by =
+  | EVENT_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cluster_event_max_results = int [@@ocaml.doc ""]
 
@@ -20083,7 +20664,10 @@ type nonrec list_cluster_events_request = {
 
 type nonrec candidate_name = string [@@ocaml.doc ""]
 
-type nonrec auto_ml_job_objective_type = MINIMIZE [@ocaml.doc ""] | MAXIMIZE [@ocaml.doc ""]
+type nonrec auto_ml_job_objective_type =
+  | MINIMIZE [@ocaml.doc ""]
+  | MAXIMIZE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_metric_enum =
@@ -20104,6 +20688,7 @@ type nonrec auto_ml_metric_enum =
   | F1 [@ocaml.doc ""]
   | MSE [@ocaml.doc ""]
   | ACCURACY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec final_auto_ml_job_objective_metric = {
@@ -20127,6 +20712,7 @@ type nonrec candidate_step_type =
   | PROCESSING [@ocaml.doc ""]
   | TRANSFORM [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec candidate_step_arn = string [@@ocaml.doc ""]
@@ -20149,6 +20735,7 @@ type nonrec candidate_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_container_definition = {
@@ -20226,12 +20813,14 @@ type nonrec auto_ml_metric_extended_enum =
   | F1 [@ocaml.doc ""]
   | MSE [@ocaml.doc ""]
   | ACCURACY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_set_source =
   | TEST [@ocaml.doc ""]
   | VALIDATION [@ocaml.doc ""]
   | TRAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_datum = {
@@ -20258,7 +20847,11 @@ type nonrec candidate_properties = {
 }
 [@@ocaml.doc "The properties of an AutoML candidate job."]
 
-type nonrec auto_ml_processing_unit = GPU [@ocaml.doc ""] | CPU [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auto_ml_processing_unit =
+  | GPU [@ocaml.doc ""]
+  | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec auto_ml_inference_container_definitions =
   (auto_ml_processing_unit * auto_ml_container_definitions) list
@@ -20303,13 +20896,17 @@ type nonrec list_candidates_for_auto_ml_job_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec auto_ml_sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec auto_ml_sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec candidate_sort_by =
   | FinalObjectiveMetricValue [@ocaml.doc ""]
   | Status [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_max_results_for_trials = int [@@ocaml.doc ""]
@@ -20340,6 +20937,7 @@ type nonrec auto_ml_job_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_job_secondary_status =
@@ -20362,6 +20960,7 @@ type nonrec auto_ml_job_secondary_status =
   | FAILED [@ocaml.doc ""]
   | MAX_CANDIDATES_REACHED [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_partial_failure_reason = {
@@ -20405,6 +21004,7 @@ type nonrec auto_ml_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_ml_max_results = int [@@ocaml.doc ""]
@@ -20498,6 +21098,7 @@ type nonrec artifact_source_id_type =
   | S3_VERSION [@ocaml.doc ""]
   | S3_ETAG [@ocaml.doc ""]
   | MD5_HASH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec artifact_source_type = {
@@ -20566,6 +21167,7 @@ type nonrec app_status =
   | Failed [@ocaml.doc ""]
   | Deleting [@ocaml.doc ""]
   | Deleted [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec app_details = {
@@ -20591,7 +21193,10 @@ type nonrec list_apps_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec app_sort_key = CreationTime [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec app_sort_key =
+  | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_apps_request = {
   space_name_equals : space_name option;
@@ -20656,6 +21261,7 @@ type nonrec app_image_config_sort_key =
   | Name [@ocaml.doc ""]
   | LastModifiedTime [@ocaml.doc ""]
   | CreationTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_app_image_configs_request = {
@@ -20722,6 +21328,7 @@ type nonrec algorithm_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec algorithm_summary = {
@@ -20749,7 +21356,10 @@ type nonrec list_algorithms_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec algorithm_sort_by = CREATION_TIME [@ocaml.doc ""] | NAME [@ocaml.doc ""]
+type nonrec algorithm_sort_by =
+  | CREATION_TIME [@ocaml.doc ""]
+  | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_algorithms_input = {
@@ -20806,6 +21416,7 @@ type nonrec list_ai_workload_configs_response = {
 type nonrec list_ai_workload_configs_sort_by =
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_ai_workload_configs_request = {
@@ -20836,6 +21447,7 @@ type nonrec ai_recommendation_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_recommendation_job_summary = {
@@ -20869,6 +21481,7 @@ type nonrec list_ai_recommendation_jobs_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_ai_recommendation_jobs_request = {
@@ -20901,6 +21514,7 @@ type nonrec ai_benchmark_job_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_benchmark_job_summary = {
@@ -20935,6 +21549,7 @@ type nonrec list_ai_benchmark_jobs_sort_by =
   | STATUS [@ocaml.doc ""]
   | CREATION_TIME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_ai_benchmark_jobs_request = {
@@ -21613,7 +22228,11 @@ type nonrec profiler_rule_evaluation_status = {
 type nonrec profiler_rule_evaluation_statuses = profiler_rule_evaluation_status list
 [@@ocaml.doc ""]
 
-type nonrec profiling_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec profiling_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec remote_debug_config = {
   enable_remote_debug : enable_remote_debug option;
@@ -22174,7 +22793,10 @@ type nonrec describe_pipeline_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec partner_app_auth_type = IAM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec partner_app_auth_type =
+  | IAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec error_info = {
   reason : non_empty_string256 option; [@ocaml.doc "The failure reason for the operation."]
@@ -22349,11 +22971,15 @@ type nonrec model_sharding_config = {
 [@@ocaml.doc
   "Settings for the model sharding technique that's applied by a model optimization job."]
 
-type nonrec model_speculative_decoding_technique = EAGLE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_speculative_decoding_technique =
+  | EAGLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec model_speculative_decoding_s3_data_type =
   | ManifestFile [@ocaml.doc ""]
   | S3Prefix [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_speculative_decoding_training_data_source = {
@@ -22394,6 +23020,8 @@ type nonrec optimization_config =
   | ModelQuantizationConfig of model_quantization_config
       [@ocaml.doc
         "Settings for the model quantization technique that's applied by a model optimization job."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Settings for an optimization technique that you apply with a model optimization job."]
 
 type nonrec optimization_configs = optimization_config list [@@ocaml.doc ""]
@@ -22520,7 +23148,10 @@ type nonrec describe_notebook_instance_lifecycle_config_input = {
 
 type nonrec network_interface_id = string [@@ocaml.doc ""]
 
-type nonrec direct_internet_access = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec direct_internet_access =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_notebook_instance_output = {
@@ -22673,6 +23304,7 @@ type nonrec monitoring_problem_type =
   | REGRESSION [@ocaml.doc ""]
   | MULTICLASS_CLASSIFICATION [@ocaml.doc ""]
   | BINARY_CLASSIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_quality_app_specification = {
@@ -22892,7 +23524,10 @@ type nonrec describe_model_package_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec included_data = METADATA_ONLY [@ocaml.doc ""] | ALL_DATA [@ocaml.doc ""]
+type nonrec included_data =
+  | METADATA_ONLY [@ocaml.doc ""]
+  | ALL_DATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_model_package_input = {
@@ -23042,6 +23677,7 @@ type nonrec model_card_processing_status =
   | CONTENT_DELETED [@ocaml.doc ""]
   | DELETE_PENDING [@ocaml.doc ""]
   | DELETE_INPROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_model_card_response = {
@@ -23274,6 +23910,7 @@ type nonrec maintenance_status =
   | MAINTENANCE_FAILED [@ocaml.doc ""]
   | MAINTENANCE_COMPLETE [@ocaml.doc ""]
   | MAINTENANCE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_mlflow_app_response = {
@@ -24628,6 +25265,7 @@ type nonrec recommendation_job_supported_instance_types = string_ list [@@ocaml.
 type nonrec recommendation_job_supported_endpoint_type =
   | SERVERLESS [@ocaml.doc ""]
   | REALTIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recommendation_job_data_input_config = string [@@ocaml.doc ""]
@@ -24782,7 +25420,11 @@ type nonrec model_latency_threshold = {
 
 type nonrec model_latency_thresholds = model_latency_threshold list [@@ocaml.doc ""]
 
-type nonrec flat_invocations = STOP [@ocaml.doc ""] | CONTINUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec flat_invocations =
+  | STOP [@ocaml.doc ""]
+  | CONTINUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recommendation_job_stopping_conditions = {
   flat_invocations : flat_invocations option;
@@ -24894,6 +25536,7 @@ type nonrec model_variant_status =
   | IN_SERVICE [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_variant_config_summary = {
@@ -25190,7 +25833,10 @@ type nonrec describe_image_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec autotune_mode = ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec autotune_mode =
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec autotune = {
   mode : autotune_mode;
@@ -25302,7 +25948,10 @@ type nonrec describe_hyper_parameter_tuning_job_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec human_task_ui_status = DELETING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec human_task_ui_status =
+  | DELETING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_human_task_ui_response = {
@@ -25433,6 +26082,7 @@ type nonrec describe_hub_request = {
 type nonrec aws_managed_human_loop_request_source =
   | TEXTRACT_ANALYZE_DOCUMENT_FORMS_V1 [@ocaml.doc ""]
   | REKOGNITION_DETECT_MODERATION_LABELS_IMAGE_V3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec human_loop_request_source = {
@@ -25734,6 +26384,7 @@ type nonrec production_variant_accelerator_type =
   | ML_EIA1_XLARGE [@ocaml.doc ""]
   | ML_EIA1_LARGE [@ocaml.doc ""]
   | ML_EIA1_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec production_variant_core_dump_config = {
@@ -25781,6 +26432,7 @@ type nonrec production_variant_inference_ami_version =
   | AL2_GPU_3_1 [@ocaml.doc ""]
   | AL2_GPU_2_1 [@ocaml.doc ""]
   | AL2_GPU_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec production_variant_capacity_reservation_config = {
@@ -25916,6 +26568,7 @@ type nonrec capture_mode =
   | INPUT_AND_OUTPUT [@ocaml.doc ""]
   | OUTPUT [@ocaml.doc ""]
   | INPUT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capture_option = {
@@ -25970,6 +26623,7 @@ type nonrec async_inference_client_config = {
 type nonrec async_notification_topic_types =
   | ERROR_NOTIFICATION_TOPIC [@ocaml.doc ""]
   | SUCCESS_NOTIFICATION_TOPIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec async_notification_topic_type_list = async_notification_topic_types list
@@ -26047,6 +26701,7 @@ type nonrec clarify_feature_type =
   | TEXT [@ocaml.doc ""]
   | CATEGORICAL [@ocaml.doc ""]
   | NUMERICAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec clarify_feature_types = clarify_feature_type list [@@ocaml.doc ""]
@@ -26264,12 +26919,14 @@ type nonrec clarify_text_language =
   | ARABIC [@ocaml.doc ""]
   | ALBANIAN [@ocaml.doc ""]
   | AFRIKAANS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec clarify_text_granularity =
   | PARAGRAPH [@ocaml.doc ""]
   | SENTENCE [@ocaml.doc ""]
   | TOKEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec clarify_text_config = {
@@ -26600,7 +27257,10 @@ type nonrec describe_endpoint_input = {
 
 type nonrec edge_preset_deployment_artifact = string [@@ocaml.doc ""]
 
-type nonrec edge_preset_deployment_status = Failed [@ocaml.doc ""] | Completed [@ocaml.doc ""]
+type nonrec edge_preset_deployment_status =
+  | Failed [@ocaml.doc ""]
+  | Completed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec edge_preset_deployment_output = {
@@ -26672,6 +27332,7 @@ type nonrec device_subset_type =
   | NameContains [@ocaml.doc ""]
   | Selection [@ocaml.doc ""]
   | Percentage [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_names = device_name list [@@ocaml.doc ""]
@@ -26690,6 +27351,7 @@ type nonrec device_selection_config = {
 type nonrec failure_handling_policy =
   | DoNothing [@ocaml.doc ""]
   | RollbackOnFailure [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec edge_deployment_config = {
@@ -26771,7 +27433,11 @@ type nonrec describe_edge_deployment_plan_request = {
 
 type nonrec resource_id = string [@@ocaml.doc ""]
 
-type nonrec auth_mode = IAM [@ocaml.doc ""] | SSO [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auth_mode =
+  | IAM [@ocaml.doc ""]
+  | SSO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec r_studio_server_pro_domain_settings = {
   default_resource_spec : resource_spec option; [@ocaml.doc ""]
@@ -27106,6 +27772,7 @@ type nonrec framework =
   | MXNET [@ocaml.doc ""]
   | KERAS [@ocaml.doc ""]
   | TENSORFLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec framework_version = string [@@ocaml.doc ""]
@@ -27573,7 +28240,10 @@ type nonrec cluster_kubernetes_config_node_details = {
   "Node-specific Kubernetes configuration showing both current and desired state of labels and \
    taints for an individual cluster node."]
 
-type nonrec cluster_capacity_type = ON_DEMAND [@ocaml.doc ""] | SPOT [@ocaml.doc ""]
+type nonrec cluster_capacity_type =
+  | ON_DEMAND [@ocaml.doc ""]
+  | SPOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_network_interface_details = {
@@ -27696,7 +28366,10 @@ type nonrec cluster_metadata = {
   "Metadata information about a HyperPod cluster showing information about the cluster level \
    operations, such as creating, updating, and deleting."]
 
-type nonrec capacity_reservation_type = CRG [@ocaml.doc ""] | ODCR [@ocaml.doc ""]
+type nonrec capacity_reservation_type =
+  | CRG [@ocaml.doc ""]
+  | ODCR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation = {
@@ -27799,6 +28472,8 @@ type nonrec event_metadata =
   | InstanceGroup of instance_group_metadata
       [@ocaml.doc "Metadata specific to instance group-level events."]
   | Cluster of cluster_metadata [@ocaml.doc "Metadata specific to cluster-level events."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Metadata associated with a cluster event, which may include details about various resource \
    types."]
@@ -27891,6 +28566,7 @@ type nonrec instance_group_status =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | INSERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_group_training_plan_status = string [@@ocaml.doc ""]
@@ -27920,7 +28596,10 @@ type nonrec cluster_auto_patch_config_details = {
 
 type nonrec active_cluster_operation_count = int [@@ocaml.doc ""]
 
-type nonrec active_cluster_operation_name = SCALING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec active_cluster_operation_name =
+  | SCALING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec active_operations =
   (active_cluster_operation_name * active_cluster_operation_count) list
@@ -28195,6 +28874,7 @@ type nonrec cluster_auto_scaling_status =
   | CREATING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | INSERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_auto_scaling_config_output = {
@@ -28259,13 +28939,17 @@ type nonrec describe_cluster_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec auto_ml_channel_type = VALIDATION [@ocaml.doc ""] | TRAINING [@ocaml.doc ""]
+type nonrec auto_ml_channel_type =
+  | VALIDATION [@ocaml.doc ""]
+  | TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_mls3_data_type =
   | AUGMENTED_MANIFEST_FILE [@ocaml.doc ""]
   | S3_PREFIX [@ocaml.doc ""]
   | MANIFEST_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_mls3_data_source = {
@@ -28428,6 +29112,8 @@ type nonrec auto_ml_problem_type_config =
   | ImageClassificationJobConfig of image_classification_job_config
       [@ocaml.doc
         "Settings used to configure an AutoML job V2 for the image classification problem type."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A collection of settings specific to the problem type used to configure an AutoML job V2. There \
    must be one and only one config of the following type."]
@@ -28438,6 +29124,7 @@ type nonrec auto_ml_problem_type_config_name =
   | TIMESERIES_FORECASTING [@ocaml.doc ""]
   | TEXT_CLASSIFICATION [@ocaml.doc ""]
   | IMAGE_CLASSIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec candidate_definition_notebook_location = string [@@ocaml.doc ""]
@@ -28457,6 +29144,8 @@ type nonrec auto_ml_problem_type_resolved_attributes =
       [@ocaml.doc "The resolved attributes for the text generation problem type."]
   | TabularResolvedAttributes of tabular_resolved_attributes
       [@ocaml.doc "The resolved attributes for the tabular problem type."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Stores resolved attributes specific to the problem type of an AutoML job V2."]
 
 type nonrec auto_ml_resolved_attributes = {
@@ -28950,6 +29639,7 @@ type nonrec detailed_algorithm_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec algorithm_status_item = {
@@ -29027,6 +29717,8 @@ type nonrec ai_workload_input_data_config_list = ai_workload_input_data_config l
 type nonrec ai_dataset_config =
   | InputDataConfig of ai_workload_input_data_config_list
       [@ocaml.doc "An array of input data channel configurations for the workload."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The dataset configuration for an AI workload. This is a union type \226\128\148 specify one of \
    the members."]
@@ -29064,6 +29756,8 @@ type nonrec ai_model_source_s3 = {
 
 type nonrec ai_model_source =
   | S3 of ai_model_source_s3 [@ocaml.doc "The Amazon S3 location of the model artifacts."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The source of the model for an AI recommendation job. This is a union type."]
 
 type nonrec ai_resource_identifier = string [@@ocaml.doc ""]
@@ -29099,7 +29793,10 @@ type nonrec ai_recommendation_output_result = {
   "The output configuration for an AI recommendation job, including the S3 location for results \
    and the model package group for deployment."]
 
-type nonrec ai_recommendation_inference_framework = VLLM [@ocaml.doc ""] | LMI [@ocaml.doc ""]
+type nonrec ai_recommendation_inference_framework =
+  | VLLM [@ocaml.doc ""]
+  | LMI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_recommendation_inference_specification = {
@@ -29114,6 +29811,7 @@ type nonrec ai_recommendation_metric =
   | COST [@ocaml.doc ""]
   | THROUGHPUT [@ocaml.doc ""]
   | TTFT_MS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_recommendation_constraint = {
@@ -29135,6 +29833,7 @@ type nonrec ai_recommendation_performance_target = {
 type nonrec ai_recommendation_optimization_type =
   | KERNEL_TUNING [@ocaml.doc ""]
   | SPECULATIVE_DECODING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_recommendation_optimization_config_map = (string_ * string_) list [@@ocaml.doc ""]
@@ -29194,6 +29893,7 @@ type nonrec ai_recommendation_instance_type =
   | ML_G5_4XLARGE [@ocaml.doc ""]
   | ML_G5_2XLARGE [@ocaml.doc ""]
   | ML_G5_XLARGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_recommendation_instance_count = int [@@ocaml.doc ""]
@@ -29286,7 +29986,9 @@ type nonrec ai_recommendation_list = ai_recommendation list [@@ocaml.doc ""]
 type nonrec ai_recommendation_instance_type_list = ai_recommendation_instance_type list
 [@@ocaml.doc ""]
 
-type nonrec ai_capacity_reservation_preference = CAPACITY_RESERVATIONS_ONLY [@ocaml.doc ""]
+type nonrec ai_capacity_reservation_preference =
+  | CAPACITY_RESERVATIONS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ai_ml_reservation_arn = string [@@ocaml.doc ""]
@@ -29380,6 +30082,8 @@ type nonrec ai_benchmark_endpoint = {
 
 type nonrec ai_benchmark_target =
   | Endpoint of ai_benchmark_endpoint [@ocaml.doc "The SageMaker endpoint to benchmark."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The target for an AI benchmark job. This is a union type \226\128\148 specify one of the \
    members."]
@@ -29818,7 +30522,11 @@ type nonrec delete_edge_deployment_plan_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec retention_type = Delete [@ocaml.doc ""] | Retain [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec retention_type =
+  | Delete [@ocaml.doc ""]
+  | Retain [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec retention_policy = {
   home_efs_file_system : retention_type option;
@@ -33225,6 +33933,7 @@ type nonrec batch_replace_cluster_nodes_error_code =
   | INSTANCE_ID_IN_USE [@ocaml.doc ""]
   | INVALID_INSTANCE_STATUS [@ocaml.doc ""]
   | INSTANCE_ID_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_replace_cluster_nodes_error = {
@@ -33346,6 +34055,7 @@ type nonrec batch_reboot_cluster_nodes_error_code =
   | INSTANCE_ID_IN_USE [@ocaml.doc ""]
   | INVALID_INSTANCE_STATUS [@ocaml.doc ""]
   | INSTANCE_ID_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_reboot_cluster_nodes_error = {
@@ -33507,6 +34217,7 @@ type nonrec batch_delete_cluster_nodes_error_code =
   | NODE_ID_IN_USE [@ocaml.doc ""]
   | INVALID_NODE_STATUS [@ocaml.doc ""]
   | NODE_ID_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_delete_cluster_nodes_error = {
@@ -33610,6 +34321,7 @@ type nonrec batch_add_cluster_nodes_error_code =
   | INCOMPATIBLE_AVAILABILITY_ZONES [@ocaml.doc ""]
   | INVALID_INSTANCE_GROUP_STATUS [@ocaml.doc ""]
   | INSTANCE_GROUP_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_add_failure_count = int [@@ocaml.doc ""]

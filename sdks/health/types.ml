@@ -43,6 +43,7 @@ type nonrec event_type_category =
   | SCHEDULED_CHANGE [@ocaml.doc ""]
   | ACCOUNT_NOTIFICATION [@ocaml.doc ""]
   | ISSUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type_category_list2 = event_type_category list [@@ocaml.doc ""]
@@ -51,6 +52,7 @@ type nonrec event_status_code =
   | UPCOMING [@ocaml.doc ""]
   | CLOSED [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_status_code_list = event_status_code list [@@ocaml.doc ""]
@@ -59,6 +61,7 @@ type nonrec event_scope_code =
   | NONE [@ocaml.doc ""]
   | ACCOUNT_SPECIFIC [@ocaml.doc ""]
   | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_metadata = (metadata_key * metadata_value) list [@@ocaml.doc ""]
@@ -67,7 +70,10 @@ type nonrec event_arn = string [@@ocaml.doc ""]
 
 type nonrec event_arn_list = event_arn list [@@ocaml.doc ""]
 
-type nonrec event_aggregate_field = EventTypeCategory [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec event_aggregate_field =
+  | EventTypeCategory [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec entity_value = string [@@ocaml.doc ""]
 
@@ -83,6 +89,7 @@ type nonrec entity_status_code =
   | UNKNOWN [@ocaml.doc ""]
   | UNIMPAIRED [@ocaml.doc ""]
   | IMPAIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_statuses = (entity_status_code * count) list [@@ocaml.doc ""]
@@ -136,12 +143,14 @@ type nonrec event_actionability =
   | INFORMATIONAL [@ocaml.doc ""]
   | ACTION_MAY_BE_REQUIRED [@ocaml.doc ""]
   | ACTION_REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_persona =
   | BILLING [@ocaml.doc ""]
   | SECURITY [@ocaml.doc ""]
   | OPERATIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_persona_list = event_persona list [@@ocaml.doc ""]
@@ -507,6 +516,7 @@ type nonrec event_type_persona =
   | BILLING [@ocaml.doc ""]
   | SECURITY [@ocaml.doc ""]
   | OPERATIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type_persona_list = event_type_persona list [@@ocaml.doc ""]
@@ -515,6 +525,7 @@ type nonrec event_type_actionability =
   | INFORMATIONAL [@ocaml.doc ""]
   | ACTION_MAY_BE_REQUIRED [@ocaml.doc ""]
   | ACTION_REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type = {

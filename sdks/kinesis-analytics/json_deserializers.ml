@@ -57,7 +57,7 @@ let record_format_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CSV" -> CSV
     | `String "JSON" -> JSON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RecordFormatType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecordFormatType")
      : record_format_type)
     : record_format_type)
@@ -105,7 +105,10 @@ let record_format_of_yojson tree path =
   ({
      mapping_parameters =
        option_of_yojson (value_for_key mapping_parameters_of_yojson "MappingParameters") _list path;
-     record_format_type = value_for_key record_format_type_of_yojson "RecordFormatType" _list path;
+     record_format_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : record_format_type)
+         record_format_type_of_yojson "RecordFormatType" _list path;
    }
     : record_format)
 
@@ -210,7 +213,12 @@ let lambda_output_update_of_yojson tree path =
 
 let destination_schema_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ record_format_type = value_for_key record_format_type_of_yojson "RecordFormatType" _list path }
+  ({
+     record_format_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : record_format_type)
+         record_format_type_of_yojson "RecordFormatType" _list path;
+   }
     : destination_schema)
 
 let output_update_of_yojson tree path =
@@ -262,7 +270,15 @@ let source_schema_of_yojson tree path =
        value_for_key_or ~default:[] record_columns_of_yojson "RecordColumns" _list path;
      record_encoding =
        option_of_yojson (value_for_key record_encoding_of_yojson "RecordEncoding") _list path;
-     record_format = value_for_key record_format_of_yojson "RecordFormat" _list path;
+     record_format =
+       value_for_key_or
+         ~default:
+           ({
+              mapping_parameters = None;
+              record_format_type = (Unknown_value "" : record_format_type);
+            }
+             : record_format)
+         record_format_of_yojson "RecordFormat" _list path;
    }
     : source_schema)
 
@@ -468,8 +484,7 @@ let input_starting_position_of_yojson (tree : t) path =
     | `String "LAST_STOPPED_POINT" -> LAST_STOPPED_POINT
     | `String "TRIM_HORIZON" -> TRIM_HORIZON
     | `String "NOW" -> NOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InputStartingPosition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InputStartingPosition")
      : input_starting_position)
     : input_starting_position)
@@ -576,7 +591,21 @@ let reference_data_source_descriptions_of_yojson tree path =
 let reference_data_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     reference_schema = value_for_key source_schema_of_yojson "ReferenceSchema" _list path;
+     reference_schema =
+       value_for_key_or
+         ~default:
+           ({
+              record_columns = [];
+              record_encoding = None;
+              record_format =
+                ({
+                   mapping_parameters = None;
+                   record_format_type = (Unknown_value "" : record_format_type);
+                 }
+                  : record_format);
+            }
+             : source_schema)
+         source_schema_of_yojson "ReferenceSchema" _list path;
      s3_reference_data_source =
        option_of_yojson
          (value_for_key s3_reference_data_source_of_yojson "S3ReferenceDataSource")
@@ -620,7 +649,11 @@ let lambda_output_of_yojson tree path =
 let output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     destination_schema = value_for_key destination_schema_of_yojson "DestinationSchema" _list path;
+     destination_schema =
+       value_for_key_or
+         ~default:
+           ({ record_format_type = (Unknown_value "" : record_format_type) } : destination_schema)
+         destination_schema_of_yojson "DestinationSchema" _list path;
      lambda_output =
        option_of_yojson (value_for_key lambda_output_of_yojson "LambdaOutput") _list path;
      kinesis_firehose_output =
@@ -711,7 +744,7 @@ let application_status_of_yojson (tree : t) path =
     | `String "STOPPING" -> STOPPING
     | `String "STARTING" -> STARTING
     | `String "DELETING" -> DELETING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ApplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApplicationStatus")
      : application_status)
     : application_status)
@@ -719,7 +752,10 @@ let application_status_of_yojson (tree : t) path =
 let application_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_status = value_for_key application_status_of_yojson "ApplicationStatus" _list path;
+     application_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : application_status)
+         application_status_of_yojson "ApplicationStatus" _list path;
      application_ar_n =
        value_for_key_or ~default:"" resource_ar_n_of_yojson "ApplicationARN" _list path;
      application_name =
@@ -958,7 +994,10 @@ let application_detail_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_of_yojson "LastUpdateTimestamp") _list path;
      create_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "CreateTimestamp") _list path;
-     application_status = value_for_key application_status_of_yojson "ApplicationStatus" _list path;
+     application_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : application_status)
+         application_status_of_yojson "ApplicationStatus" _list path;
      application_ar_n =
        value_for_key_or ~default:"" resource_ar_n_of_yojson "ApplicationARN" _list path;
      application_description =
@@ -973,7 +1012,25 @@ let application_detail_of_yojson tree path =
 let describe_application_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_detail = value_for_key application_detail_of_yojson "ApplicationDetail" _list path;
+     application_detail =
+       value_for_key_or
+         ~default:
+           ({
+              application_version_id = 0L;
+              application_code = None;
+              cloud_watch_logging_option_descriptions = None;
+              reference_data_source_descriptions = None;
+              output_descriptions = None;
+              input_descriptions = None;
+              last_update_timestamp = None;
+              create_timestamp = None;
+              application_status = (Unknown_value "" : application_status);
+              application_ar_n = "";
+              application_description = None;
+              application_name = "";
+            }
+             : application_detail)
+         application_detail_of_yojson "ApplicationDetail" _list path;
    }
     : describe_application_response)
 
@@ -1070,14 +1127,36 @@ let create_application_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      application_summary =
-       value_for_key application_summary_of_yojson "ApplicationSummary" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              application_status = (Unknown_value "" : application_status);
+              application_ar_n = "";
+              application_name = "";
+            }
+             : application_summary)
+         application_summary_of_yojson "ApplicationSummary" _list path;
    }
     : create_application_response)
 
 let input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     input_schema = value_for_key source_schema_of_yojson "InputSchema" _list path;
+     input_schema =
+       value_for_key_or
+         ~default:
+           ({
+              record_columns = [];
+              record_encoding = None;
+              record_format =
+                ({
+                   mapping_parameters = None;
+                   record_format_type = (Unknown_value "" : record_format_type);
+                 }
+                  : record_format);
+            }
+             : source_schema)
+         source_schema_of_yojson "InputSchema" _list path;
      input_parallelism =
        option_of_yojson (value_for_key input_parallelism_of_yojson "InputParallelism") _list path;
      kinesis_firehose_input =
@@ -1139,7 +1218,26 @@ let add_application_reference_data_source_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      reference_data_source =
-       value_for_key reference_data_source_of_yojson "ReferenceDataSource" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              reference_schema =
+                ({
+                   record_columns = [];
+                   record_encoding = None;
+                   record_format =
+                     ({
+                        mapping_parameters = None;
+                        record_format_type = (Unknown_value "" : record_format_type);
+                      }
+                       : record_format);
+                 }
+                  : source_schema);
+              s3_reference_data_source = None;
+              table_name = "";
+            }
+             : reference_data_source)
+         reference_data_source_of_yojson "ReferenceDataSource" _list path;
      current_application_version_id =
        value_for_key_or ~default:0L application_version_id_of_yojson "CurrentApplicationVersionId"
          _list path;
@@ -1155,7 +1253,20 @@ let add_application_output_response_of_yojson tree path =
 let add_application_output_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     output = value_for_key output_of_yojson "Output" _list path;
+     output =
+       value_for_key_or
+         ~default:
+           ({
+              destination_schema =
+                ({ record_format_type = (Unknown_value "" : record_format_type) }
+                  : destination_schema);
+              lambda_output = None;
+              kinesis_firehose_output = None;
+              kinesis_streams_output = None;
+              name = "";
+            }
+             : output)
+         output_of_yojson "Output" _list path;
      current_application_version_id =
        value_for_key_or ~default:0L application_version_id_of_yojson "CurrentApplicationVersionId"
          _list path;
@@ -1196,7 +1307,30 @@ let add_application_input_response_of_yojson tree path =
 let add_application_input_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     input = value_for_key input_of_yojson "Input" _list path;
+     input =
+       value_for_key_or
+         ~default:
+           ({
+              input_schema =
+                ({
+                   record_columns = [];
+                   record_encoding = None;
+                   record_format =
+                     ({
+                        mapping_parameters = None;
+                        record_format_type = (Unknown_value "" : record_format_type);
+                      }
+                       : record_format);
+                 }
+                  : source_schema);
+              input_parallelism = None;
+              kinesis_firehose_input = None;
+              kinesis_streams_input = None;
+              input_processing_configuration = None;
+              name_prefix = "";
+            }
+             : input)
+         input_of_yojson "Input" _list path;
      current_application_version_id =
        value_for_key_or ~default:0L application_version_id_of_yojson "CurrentApplicationVersionId"
          _list path;

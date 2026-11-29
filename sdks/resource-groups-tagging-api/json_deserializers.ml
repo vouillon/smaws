@@ -7,7 +7,7 @@ let error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "InvalidParameterException" -> INVALID_PARAMETER_EXCEPTION
     | `String "InternalServiceException" -> INTERNAL_SERVICE_EXCEPTION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCode")
      : error_code)
     : error_code)
@@ -77,7 +77,7 @@ let target_id_type_of_yojson (tree : t) path =
     | `String "ROOT" -> ROOT
     | `String "OU" -> OU
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetIdType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetIdType")
      : target_id_type)
     : target_id_type)
@@ -371,7 +371,7 @@ let group_by_attribute_of_yojson (tree : t) path =
     | `String "RESOURCE_TYPE" -> RESOURCE_TYPE
     | `String "REGION" -> REGION
     | `String "TARGET_ID" -> TARGET_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GroupByAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GroupByAttribute")
      : group_by_attribute)
     : group_by_attribute)

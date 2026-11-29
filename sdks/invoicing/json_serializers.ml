@@ -19,6 +19,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | MAX_INVOICE_UNITS_EXCEEDED -> `String "maxInvoiceUnitsExceeded"
   | MAX_ACCOUNTS_EXCEEDED -> `String "maxAccountsExceeded"
   | NON_MEMBERS_PRESENT -> `String "nonMemberPresent"
+  | Unknown_value v -> `String v
 
 let basic_string_to_yojson = string_to_yojson
 
@@ -63,6 +64,7 @@ let procurement_portal_preference_status_to_yojson (x : procurement_portal_prefe
   | TEST_INITIALIZATION_FAILED -> `String "TEST_INITIALIZATION_FAILED"
   | TEST_INITIALIZED -> `String "TEST_INITIALIZED"
   | PENDING_VERIFICATION -> `String "PENDING_VERIFICATION"
+  | Unknown_value v -> `String v
 
 let basic_string_without_space_to_yojson = string_to_yojson
 
@@ -170,10 +172,11 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceArn", Some (tagris_arn_to_yojson x.resource_arn));
     ]
 
-let buyer_domain_to_yojson (x : buyer_domain) = match x with NetworkID -> `String "NetworkID"
+let buyer_domain_to_yojson (x : buyer_domain) =
+  match x with NetworkID -> `String "NetworkID" | Unknown_value v -> `String v
 
 let supplier_domain_to_yojson (x : supplier_domain) =
-  match x with NetworkID -> `String "NetworkID"
+  match x with NetworkID -> `String "NetworkID" | Unknown_value v -> `String v
 
 let test_env_preference_input_to_yojson (x : test_env_preference_input) =
   assoc_to_yojson
@@ -224,7 +227,10 @@ let taxes_breakdown_to_yojson (x : taxes_breakdown) =
     ]
 
 let tax_authority_status_to_yojson (x : tax_authority_status) =
-  match x with CANCELLED -> `String "CANCELLED" | ISSUED -> `String "ISSUED"
+  match x with
+  | CANCELLED -> `String "CANCELLED"
+  | ISSUED -> `String "ISSUED"
+  | Unknown_value v -> `String v
 
 let tag_resource_response_to_yojson = unit_to_yojson
 let resource_tag_value_to_yojson = string_to_yojson
@@ -251,6 +257,7 @@ let supplemental_document_type_to_yojson (x : supplemental_document_type) =
   | PAYMENT_RECEIPT -> `String "PAYMENT_RECEIPT"
   | TAX_E_INVOICE -> `String "TAX_E_INVOICE"
   | GOVERNMENT_INVOICE -> `String "GOVERNMENT_INVOICE"
+  | Unknown_value v -> `String v
 
 let string_without_new_line_to_yojson = string_to_yojson
 
@@ -274,6 +281,7 @@ let receiver_role_to_yojson (x : receiver_role) =
   | BUYER -> `String "BUYER"
   | RESELLER -> `String "RESELLER"
   | SELLER -> `String "SELLER"
+  | Unknown_value v -> `String v
 
 let receiver_address_to_yojson (x : receiver_address) =
   assoc_to_yojson
@@ -315,22 +323,28 @@ let einvoice_delivery_document_type_to_yojson (x : einvoice_delivery_document_ty
   | AWS_MARKETPLACE_INVOICE -> `String "AWS_MARKETPLACE_INVOICE"
   | AWS_CLOUD_CREDIT_MEMO -> `String "AWS_CLOUD_CREDIT_MEMO"
   | AWS_CLOUD_INVOICE -> `String "AWS_CLOUD_INVOICE"
+  | Unknown_value v -> `String v
 
 let einvoice_delivery_document_types_to_yojson tree =
   list_to_yojson einvoice_delivery_document_type_to_yojson tree
 
 let einvoice_delivery_attachment_type_to_yojson (x : einvoice_delivery_attachment_type) =
-  match x with RFP_PDF -> `String "RFP_PDF" | INVOICE_PDF -> `String "INVOICE_PDF"
+  match x with
+  | RFP_PDF -> `String "RFP_PDF"
+  | INVOICE_PDF -> `String "INVOICE_PDF"
+  | Unknown_value v -> `String v
 
 let einvoice_delivery_attachment_types_to_yojson tree =
   list_to_yojson einvoice_delivery_attachment_type_to_yojson tree
 
-let protocol_to_yojson (x : protocol) = match x with CXML -> `String "CXML"
+let protocol_to_yojson (x : protocol) =
+  match x with CXML -> `String "CXML" | Unknown_value v -> `String v
 
 let purchase_order_data_source_type_to_yojson (x : purchase_order_data_source_type) =
   match x with
   | PURCHASE_ORDER_NOT_REQUIRED -> `String "PURCHASE_ORDER_NOT_REQUIRED"
   | ASSOCIATED_PURCHASE_ORDER_REQUIRED -> `String "ASSOCIATED_PURCHASE_ORDER_REQUIRED"
+  | Unknown_value v -> `String v
 
 let purchase_order_data_source_to_yojson (x : purchase_order_data_source) =
   assoc_to_yojson
@@ -350,6 +364,7 @@ let connection_testing_method_to_yojson (x : connection_testing_method) =
   match x with
   | TEST_ENV_REPLAY_TEST -> `String "TEST_ENV_REPLAY_TEST"
   | PROD_ENV_DOLLAR_TEST -> `String "PROD_ENV_DOLLAR_TEST"
+  | Unknown_value v -> `String v
 
 let einvoice_delivery_preference_to_yojson (x : einvoice_delivery_preference) =
   assoc_to_yojson
@@ -430,7 +445,10 @@ let invoice_profile_to_yojson (x : invoice_profile) =
 let profile_list_to_yojson tree = list_to_yojson invoice_profile_to_yojson tree
 
 let procurement_portal_name_to_yojson (x : procurement_portal_name) =
-  match x with COUPA -> `String "COUPA" | SAP_BUSINESS_NETWORK -> `String "SAP_BUSINESS_NETWORK"
+  match x with
+  | COUPA -> `String "COUPA"
+  | SAP_BUSINESS_NETWORK -> `String "SAP_BUSINESS_NETWORK"
+  | Unknown_value v -> `String v
 
 let procurement_portal_preference_summary_to_yojson (x : procurement_portal_preference_summary) =
   assoc_to_yojson
@@ -610,7 +628,10 @@ let list_invoice_units_request_to_yojson (x : list_invoice_units_request) =
 let bill_source_account_list_to_yojson tree = list_to_yojson account_id_string_to_yojson tree
 
 let billing_entity_to_yojson (x : billing_entity) =
-  match x with AWS_MARKETPLACE -> `String "AWS_MARKETPLACE" | AWS -> `String "AWS"
+  match x with
+  | AWS_MARKETPLACE -> `String "AWS_MARKETPLACE"
+  | AWS -> `String "AWS"
+  | Unknown_value v -> `String v
 
 let entity_to_yojson (x : entity) =
   assoc_to_yojson
@@ -624,22 +645,30 @@ let billing_period_to_yojson (x : billing_period) =
     [ ("Year", Some (year_to_yojson x.year)); ("Month", Some (month_to_yojson x.month)) ]
 
 let invoice_frequency_to_yojson (x : invoice_frequency) =
-  match x with RECURRING -> `String "RECURRING" | ONE_TIME -> `String "ONE_TIME"
+  match x with
+  | RECURRING -> `String "RECURRING"
+  | ONE_TIME -> `String "ONE_TIME"
+  | Unknown_value v -> `String v
 
 let bill_type_to_yojson (x : bill_type) =
   match x with
   | REFUND -> `String "REFUND"
   | PURCHASE -> `String "PURCHASE"
   | ANNIVERSARY -> `String "ANNIVERSARY"
+  | Unknown_value v -> `String v
 
 let invoice_type_to_yojson (x : invoice_type) =
   match x with
   | PAYMENT_RECEIPT -> `String "PAYMENT_RECEIPT"
   | CREDIT_MEMO -> `String "CREDIT_MEMO"
   | INVOICE -> `String "INVOICE"
+  | Unknown_value v -> `String v
 
 let einvoice_delivery_status_to_yojson (x : einvoice_delivery_status) =
-  match x with NOT_DELIVERED -> `String "NOT_DELIVERED" | DELIVERED -> `String "DELIVERED"
+  match x with
+  | NOT_DELIVERED -> `String "NOT_DELIVERED"
+  | DELIVERED -> `String "DELIVERED"
+  | Unknown_value v -> `String v
 
 let currency_code_to_yojson = string_to_yojson
 
@@ -751,7 +780,10 @@ let list_invoice_summaries_response_to_yojson (x : list_invoice_summaries_respon
     ]
 
 let list_invoice_summaries_resource_type_to_yojson (x : list_invoice_summaries_resource_type) =
-  match x with INVOICE_ID -> `String "INVOICE_ID" | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  match x with
+  | INVOICE_ID -> `String "INVOICE_ID"
+  | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  | Unknown_value v -> `String v
 
 let invoice_summaries_selector_to_yojson (x : invoice_summaries_selector) =
   assoc_to_yojson

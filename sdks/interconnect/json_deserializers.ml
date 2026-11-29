@@ -13,7 +13,7 @@ let attach_point_of_yojson (tree : t) path =
    | "arn" -> Arn (amazon_resource_name_of_yojson value_ path)
    | "directConnectGateway" ->
        DirectConnectGateway (direct_connect_gateway_attach_point_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AttachPoint" unknown)
+   | unknown -> Unknown_value unknown
     : attach_point)
 
 let environment_id_of_yojson = string_of_yojson
@@ -25,7 +25,7 @@ let provider_of_yojson (tree : t) path =
   (match key with
    | "lastMileProvider" -> LastMileProvider (last_mile_provider_of_yojson value_ path)
    | "cloudServiceProvider" -> CloudServiceProvider (cloud_service_provider_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Provider" unknown)
+   | unknown -> Unknown_value unknown
     : provider)
 
 let location_of_yojson = string_of_yojson
@@ -41,7 +41,7 @@ let connection_state_of_yojson (tree : t) path =
     | `String "pending" -> PENDING
     | `String "requested" -> REQUESTED
     | `String "available" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionState")
      : connection_state)
     : connection_state)
@@ -64,13 +64,22 @@ let connection_of_yojson tree path =
        value_for_key_or ~default:"" owner_account_id_of_yojson "ownerAccount" _list path;
      billing_tier = option_of_yojson (value_for_key billing_tier_of_yojson "billingTier") _list path;
      shared_id = value_for_key_or ~default:"" connection_shared_id_of_yojson "sharedId" _list path;
-     state = value_for_key connection_state_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_state)
+         connection_state_of_yojson "state" _list path;
      type_ = value_for_key_or ~default:"" product_type_of_yojson "type" _list path;
      location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
-     provider = value_for_key provider_of_yojson "provider" _list path;
+     provider =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider)
+         provider_of_yojson "provider" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
+     attach_point =
+       value_for_key_or
+         ~default:(Unknown_value "" : attach_point)
+         attach_point_of_yojson "attachPoint" _list path;
      bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
      description =
        value_for_key_or ~default:"" connection_description_of_yojson "description" _list path;
@@ -161,8 +170,7 @@ let remote_account_identifier_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "email" -> EMAIL
     | `String "account" -> ACCOUNT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RemoteAccountIdentifierType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RemoteAccountIdentifierType")
      : remote_account_identifier_type)
     : remote_account_identifier_type)
@@ -171,8 +179,7 @@ let remote_account_identifier_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identifier" -> Identifier (remote_owner_account_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RemoteAccountIdentifier" unknown)
+   | unknown -> Unknown_value unknown
     : remote_account_identifier)
 
 let next_token_of_yojson = string_of_yojson
@@ -193,7 +200,7 @@ let environment_state_of_yojson (tree : t) path =
     | `String "unavailable" -> UNAVAILABLE
     | `String "limited" -> LIMITED
     | `String "available" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnvironmentState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnvironmentState")
      : environment_state)
     : environment_state)
@@ -225,11 +232,17 @@ let environment_of_yojson tree path =
        value_for_key_or
          ~default:({ supported = None; available = None } : bandwidths)
          bandwidths_of_yojson "bandwidths" _list path;
-     state = value_for_key environment_state_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : environment_state)
+         environment_state_of_yojson "state" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
-     provider = value_for_key provider_of_yojson "provider" _list path;
+     provider =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider)
+         provider_of_yojson "provider" _list path;
    }
     : environment)
 
@@ -262,13 +275,22 @@ let connection_summary_of_yojson tree path =
   ({
      billing_tier = option_of_yojson (value_for_key billing_tier_of_yojson "billingTier") _list path;
      shared_id = value_for_key_or ~default:"" connection_shared_id_of_yojson "sharedId" _list path;
-     state = value_for_key connection_state_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_state)
+         connection_state_of_yojson "state" _list path;
      type_ = value_for_key_or ~default:"" product_type_of_yojson "type" _list path;
      location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
-     provider = value_for_key provider_of_yojson "provider" _list path;
+     provider =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider)
+         provider_of_yojson "provider" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
+     attach_point =
+       value_for_key_or
+         ~default:(Unknown_value "" : attach_point)
+         attach_point_of_yojson "attachPoint" _list path;
      bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
      description =
        value_for_key_or ~default:"" connection_description_of_yojson "description" _list path;
@@ -305,7 +327,7 @@ let list_connections_request_of_yojson tree path =
 let attach_point_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DirectConnectGateway" -> DirectConnectGateway
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AttachPointType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AttachPointType")
      : attach_point_type)
     : attach_point_type)
@@ -319,7 +341,10 @@ let attach_point_descriptor_of_yojson tree path =
      identifier =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "identifier" _list path;
-     type_ = value_for_key attach_point_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : attach_point_type)
+         attach_point_type_of_yojson "type" _list path;
    }
     : attach_point_descriptor)
 
@@ -376,7 +401,10 @@ let describe_connection_proposal_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
-     provider = value_for_key provider_of_yojson "provider" _list path;
+     provider =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider)
+         provider_of_yojson "provider" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
@@ -408,13 +436,32 @@ let accept_connection_proposal_request_of_yojson tree path =
        option_of_yojson (value_for_key connection_description_of_yojson "description") _list path;
      activation_key =
        value_for_key_or ~default:"" activation_key_of_yojson "activationKey" _list path;
-     attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
+     attach_point =
+       value_for_key_or
+         ~default:(Unknown_value "" : attach_point)
+         attach_point_of_yojson "attachPoint" _list path;
    }
     : accept_connection_proposal_request)
 
 let get_environment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ environment = value_for_key environment_of_yojson "environment" _list path }
+  ({
+     environment =
+       value_for_key_or
+         ~default:
+           ({
+              remote_identifier_type = None;
+              activation_page_url = None;
+              type_ = "";
+              bandwidths = ({ supported = None; available = None } : bandwidths);
+              state = (Unknown_value "" : environment_state);
+              environment_id = "";
+              location = "";
+              provider = (Unknown_value "" : provider);
+            }
+             : environment)
+         environment_of_yojson "environment" _list path;
+   }
     : get_environment_response)
 
 let get_environment_request_of_yojson tree path =
@@ -434,7 +481,30 @@ let get_connection_request_of_yojson tree path =
 
 let delete_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ connection = value_for_key connection_of_yojson "connection" _list path }
+  ({
+     connection =
+       value_for_key_or
+         ~default:
+           ({
+              tags = None;
+              activation_key = "";
+              owner_account = "";
+              billing_tier = None;
+              shared_id = "";
+              state = (Unknown_value "" : connection_state);
+              type_ = "";
+              location = "";
+              provider = (Unknown_value "" : provider);
+              environment_id = "";
+              attach_point = (Unknown_value "" : attach_point);
+              bandwidth = "";
+              description = "";
+              arn = "";
+              id = "";
+            }
+             : connection)
+         connection_of_yojson "connection" _list path;
+   }
     : delete_connection_response)
 
 let delete_connection_request_of_yojson tree path =
@@ -467,7 +537,10 @@ let create_connection_request_of_yojson tree path =
          _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
+     attach_point =
+       value_for_key_or
+         ~default:(Unknown_value "" : attach_point)
+         attach_point_of_yojson "attachPoint" _list path;
      bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
      description =
        option_of_yojson (value_for_key connection_description_of_yojson "description") _list path;

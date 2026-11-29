@@ -28,7 +28,7 @@ let operation_type_of_yojson (tree : t) path =
     | `String "TRANSFER_IN_DOMAIN" -> TRANSFER_IN_DOMAIN
     | `String "DELETE_DOMAIN" -> DELETE_DOMAIN
     | `String "REGISTER_DOMAIN" -> REGISTER_DOMAIN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationType")
      : operation_type)
     : operation_type)
@@ -181,7 +181,7 @@ let contact_type_of_yojson (tree : t) path =
     | `String "ASSOCIATION" -> ASSOCIATION
     | `String "COMPANY" -> COMPANY
     | `String "PERSON" -> PERSON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContactType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContactType")
      : contact_type)
     : contact_type)
@@ -443,7 +443,7 @@ let country_code_of_yojson (tree : t) path =
     | `String "AE" -> AE
     | `String "AD" -> AD
     | `String "AC" -> AC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CountryCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CountryCode")
      : country_code)
     : country_code)
@@ -487,7 +487,7 @@ let extra_param_name_of_yojson (tree : t) path =
     | `String "BIRTH_DEPARTMENT" -> BIRTH_DEPARTMENT
     | `String "BRAND_NUMBER" -> BRAND_NUMBER
     | `String "DUNS_NUMBER" -> DUNS_NUMBER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExtraParamName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExtraParamName")
      : extra_param_name)
     : extra_param_name)
@@ -498,7 +498,10 @@ let extra_param_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:"" extra_param_value_of_yojson "Value" _list path;
-     name = value_for_key extra_param_name_of_yojson "Name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : extra_param_name)
+         extra_param_name_of_yojson "Name" _list path;
    }
     : extra_param)
 
@@ -585,7 +588,7 @@ let transferable_of_yojson (tree : t) path =
     | `String "DONT_KNOW" -> DONT_KNOW
     | `String "UNTRANSFERABLE" -> UNTRANSFERABLE
     | `String "TRANSFERABLE" -> TRANSFERABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Transferable" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Transferable")
      : transferable)
     : transferable)
@@ -735,7 +738,7 @@ let status_flag_of_yojson (tree : t) path =
     | `String "PENDING_AUTHORIZATION" -> PENDING_AUTHORIZATION
     | `String "PENDING_CUSTOMER_ACTION" -> PENDING_CUSTOMER_ACTION
     | `String "PENDING_ACCEPTANCE" -> PENDING_ACCEPTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StatusFlag" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatusFlag")
      : status_flag)
     : status_flag)
@@ -744,7 +747,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESC" -> DESC
     | `String "ASC" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -753,8 +756,7 @@ let list_domains_attribute_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Expiry" -> Expiry
     | `String "DomainName" -> DomainName
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListDomainsAttributeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListDomainsAttributeName")
      : list_domains_attribute_name)
     : list_domains_attribute_name)
@@ -762,8 +764,14 @@ let list_domains_attribute_name_of_yojson (tree : t) path =
 let sort_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
-     name = value_for_key list_domains_attribute_name_of_yojson "Name" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_domains_attribute_name)
+         list_domains_attribute_name_of_yojson "Name" _list path;
    }
     : sort_condition)
 
@@ -1001,7 +1009,7 @@ let operation_status_of_yojson (tree : t) path =
     | `String "ERROR" -> ERROR
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationStatus")
      : operation_status)
     : operation_status)
@@ -1041,8 +1049,7 @@ let operation_type_list_of_yojson tree path = list_of_yojson operation_type_of_y
 let list_operations_sort_attribute_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "SubmittedDate" -> SubmittedDate
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListOperationsSortAttributeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListOperationsSortAttributeName")
      : list_operations_sort_attribute_name)
     : list_operations_sort_attribute_name)
@@ -1090,7 +1097,7 @@ let operator_of_yojson (tree : t) path =
     | `String "BEGINS_WITH" -> BEGINS_WITH
     | `String "GE" -> GE
     | `String "LE" -> LE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Operator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Operator")
      : operator)
     : operator)
@@ -1099,8 +1106,14 @@ let filter_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
-     operator = value_for_key operator_of_yojson "Operator" _list path;
-     name = value_for_key list_domains_attribute_name_of_yojson "Name" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : operator)
+         operator_of_yojson "Operator" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_domains_attribute_name)
+         list_domains_attribute_name_of_yojson "Name" _list path;
    }
     : filter_condition)
 
@@ -1255,7 +1268,7 @@ let reachability_status_of_yojson (tree : t) path =
     | `String "EXPIRED" -> EXPIRED
     | `String "DONE" -> DONE
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReachabilityStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReachabilityStatus")
      : reachability_status)
     : reachability_status)
@@ -1395,7 +1408,7 @@ let domain_availability_of_yojson (tree : t) path =
     | `String "AVAILABLE_PREORDER" -> AVAILABLE_PREORDER
     | `String "AVAILABLE_RESERVED" -> AVAILABLE_RESERVED
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DomainAvailability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DomainAvailability")
      : domain_availability)
     : domain_availability)

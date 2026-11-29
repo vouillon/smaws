@@ -4,7 +4,7 @@ open Types
 let voice_message_origination_identity_to_yojson = string_to_yojson
 
 let voice_message_body_text_type_to_yojson (x : voice_message_body_text_type) =
-  match x with TEXT -> `String "TEXT" | SSML -> `String "SSML"
+  match x with TEXT -> `String "TEXT" | SSML -> `String "SSML" | Unknown_value v -> `String v
 
 let voice_message_body_to_yojson = string_to_yojson
 
@@ -69,6 +69,7 @@ let voice_id_to_yojson (x : voice_id) =
   | VITORIA -> `String "VITORIA"
   | ZEINA -> `String "ZEINA"
   | ZHIYU -> `String "ZHIYU"
+  | Unknown_value v -> `String v
 
 let voice_id_list_to_yojson tree = list_to_yojson voice_id_to_yojson tree
 let phone_number_to_yojson = string_to_yojson
@@ -78,6 +79,7 @@ let verification_status_to_yojson (x : verification_status) =
   | PENDING -> `String "PENDING"
   | VERIFIED -> `String "VERIFIED"
   | UNSUPPORTED -> `String "UNSUPPORTED"
+  | Unknown_value v -> `String v
 
 let verify_destination_number_result_to_yojson (x : verify_destination_number_result) =
   assoc_to_yojson
@@ -155,6 +157,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | VOICE_CAPABILITY_NOT_AVAILABLE -> `String "VOICE_CAPABILITY_NOT_AVAILABLE"
   | UNSPECIFIED_PARAMETER_NOT_SUPPORTED -> `String "UNSPECIFIED_PARAMETER_NOT_SUPPORTED"
   | OTHER -> `String "OTHER"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -201,6 +204,7 @@ let resource_type_to_yojson (x : resource_type) =
   | POLICY -> `String "policy"
   | MESSAGE -> `String "message"
   | RCS_AGENT -> `String "rcs-agent"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -268,6 +272,7 @@ let conflict_exception_reason_to_yojson (x : conflict_exception_reason) =
   | RCS_AGENT_ALREADY_ASSOCIATED_TO_REGISTRATION_TYPE ->
       `String "RCS_AGENT_ALREADY_ASSOCIATED_TO_REGISTRATION_TYPE"
   | NOTIFY_CONFIGURATION_NOT_ACTIVE -> `String "NOTIFY_CONFIGURATION_NOT_ACTIVE"
+  | Unknown_value v -> `String v
 
 let conflict_exception_to_yojson (x : conflict_exception) =
   assoc_to_yojson
@@ -283,6 +288,7 @@ let access_denied_exception_reason_to_yojson (x : access_denied_exception_reason
   match x with
   | INSUFFICIENT_ACCOUNT_REPUTATION -> `String "INSUFFICIENT_ACCOUNT_REPUTATION"
   | ACCOUNT_DISABLED -> `String "ACCOUNT_DISABLED"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -321,7 +327,10 @@ let verified_destination_number_id_list_to_yojson tree =
 
 let verified_destination_number_filter_name_to_yojson (x : verified_destination_number_filter_name)
     =
-  match x with STATUS -> `String "status" | RCS_AGENT_ID -> `String "rcs-agent-id"
+  match x with
+  | STATUS -> `String "status"
+  | RCS_AGENT_ID -> `String "rcs-agent-id"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_value_list_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -339,13 +348,16 @@ let verified_destination_number_filter_list_to_yojson tree =
 let verification_message_origination_identity_to_yojson = string_to_yojson
 
 let verification_channel_to_yojson (x : verification_channel) =
-  match x with TEXT -> `String "TEXT" | VOICE -> `String "VOICE"
+  match x with TEXT -> `String "TEXT" | VOICE -> `String "VOICE" | Unknown_value v -> `String v
 
 let sender_id_to_yojson = string_to_yojson
 let iso_country_code_to_yojson = string_to_yojson
 
 let message_type_to_yojson (x : message_type) =
-  match x with TRANSACTIONAL -> `String "TRANSACTIONAL" | PROMOTIONAL -> `String "PROMOTIONAL"
+  match x with
+  | TRANSACTIONAL -> `String "TRANSACTIONAL"
+  | PROMOTIONAL -> `String "PROMOTIONAL"
+  | Unknown_value v -> `String v
 
 let message_type_list_to_yojson tree = list_to_yojson message_type_to_yojson tree
 
@@ -389,6 +401,7 @@ let rcs_agent_status_to_yojson (x : rcs_agent_status) =
   | PARTIAL -> `String "PARTIAL"
   | ACTIVE -> `String "ACTIVE"
   | DELETED -> `String "DELETED"
+  | Unknown_value v -> `String v
 
 let opt_out_list_name_to_yojson = string_to_yojson
 let two_way_channel_arn_to_yojson = string_to_yojson
@@ -503,6 +516,7 @@ let number_capability_to_yojson (x : number_capability) =
   | VOICE -> `String "VOICE"
   | MMS -> `String "MMS"
   | RCS -> `String "RCS"
+  | Unknown_value v -> `String v
 
 let protect_status_to_yojson (x : protect_status) =
   match x with
@@ -510,6 +524,7 @@ let protect_status_to_yojson (x : protect_status) =
   | BLOCK -> `String "BLOCK"
   | MONITOR -> `String "MONITOR"
   | FILTER -> `String "FILTER"
+  | Unknown_value v -> `String v
 
 let protect_configuration_country_rule_set_information_to_yojson
     (x : protect_configuration_country_rule_set_information) =
@@ -547,6 +562,7 @@ let pool_status_to_yojson (x : pool_status) =
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let update_pool_result_to_yojson (x : update_pool_result) =
   assoc_to_yojson
@@ -606,6 +622,7 @@ let number_status_to_yojson (x : number_status) =
   | ASSOCIATING -> `String "ASSOCIATING"
   | DISASSOCIATING -> `String "DISASSOCIATING"
   | DELETED -> `String "DELETED"
+  | Unknown_value v -> `String v
 
 let number_capability_list_to_yojson tree = list_to_yojson number_capability_to_yojson tree
 
@@ -616,6 +633,7 @@ let number_type_to_yojson (x : number_type) =
   | TOLL_FREE -> `String "TOLL_FREE"
   | TEN_DLC -> `String "TEN_DLC"
   | SIMULATOR -> `String "SIMULATOR"
+  | Unknown_value v -> `String v
 
 let update_phone_number_result_to_yojson (x : update_phone_number_result) =
   assoc_to_yojson
@@ -686,14 +704,17 @@ let notify_configuration_id_to_yojson = string_to_yojson
 let notify_configuration_display_name_to_yojson = string_to_yojson
 
 let notify_configuration_use_case_to_yojson (x : notify_configuration_use_case) =
-  match x with CODE_VERIFICATION -> `String "CODE_VERIFICATION"
+  match x with CODE_VERIFICATION -> `String "CODE_VERIFICATION" | Unknown_value v -> `String v
 
 let notify_template_id_to_yojson = string_to_yojson
 let iso_country_code_list_to_yojson tree = list_to_yojson iso_country_code_to_yojson tree
 let notify_enabled_channels_list_to_yojson tree = list_to_yojson number_capability_to_yojson tree
 
 let notify_configuration_tier_to_yojson (x : notify_configuration_tier) =
-  match x with BASIC -> `String "BASIC" | ADVANCED -> `String "ADVANCED"
+  match x with
+  | BASIC -> `String "BASIC"
+  | ADVANCED -> `String "ADVANCED"
+  | Unknown_value v -> `String v
 
 let tier_upgrade_status_to_yojson (x : tier_upgrade_status) =
   match x with
@@ -701,6 +722,7 @@ let tier_upgrade_status_to_yojson (x : tier_upgrade_status) =
   | PENDING_UPGRADE -> `String "PENDING_UPGRADE"
   | ADVANCED -> `String "ADVANCED"
   | REJECTED -> `String "REJECTED"
+  | Unknown_value v -> `String v
 
 let notify_configuration_status_to_yojson (x : notify_configuration_status) =
   match x with
@@ -708,6 +730,7 @@ let notify_configuration_status_to_yojson (x : notify_configuration_status) =
   | ACTIVE -> `String "ACTIVE"
   | REJECTED -> `String "REJECTED"
   | REQUIRES_VERIFICATION -> `String "REQUIRES_VERIFICATION"
+  | Unknown_value v -> `String v
 
 let update_notify_configuration_result_to_yojson (x : update_notify_configuration_result) =
   assoc_to_yojson
@@ -811,6 +834,7 @@ let event_type_to_yojson (x : event_type) =
   | RCS_TTL_EXPIRED -> `String "RCS_TTL_EXPIRED"
   | RCS_PROTECT_BLOCKED -> `String "RCS_PROTECT_BLOCKED"
   | RCS_FALLEN_BACK_TO_SMS -> `String "RCS_FALLEN_BACK_TO_SMS"
+  | Unknown_value v -> `String v
 
 let event_type_list_to_yojson tree = list_to_yojson event_type_to_yojson tree
 let log_group_arn_to_yojson = string_to_yojson
@@ -909,6 +933,7 @@ let testing_agent_status_to_yojson (x : testing_agent_status) =
   | CREATED -> `String "CREATED"
   | PENDING -> `String "PENDING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let testing_agent_information_to_yojson (x : testing_agent_information) =
   assoc_to_yojson
@@ -926,9 +951,13 @@ let template_variable_type_to_yojson (x : template_variable_type) =
   | STRING -> `String "STRING"
   | INTEGER -> `String "INTEGER"
   | BOOLEAN -> `String "BOOLEAN"
+  | Unknown_value v -> `String v
 
 let template_variable_source_to_yojson (x : template_variable_source) =
-  match x with CUSTOMER -> `String "CUSTOMER" | SYSTEM -> `String "SYSTEM"
+  match x with
+  | CUSTOMER -> `String "CUSTOMER"
+  | SYSTEM -> `String "SYSTEM"
+  | Unknown_value v -> `String v
 
 let template_variable_metadata_to_yojson (x : template_variable_metadata) =
   assoc_to_yojson
@@ -1009,6 +1038,7 @@ let service_quota_exceeded_exception_reason_to_yojson (x : service_quota_exceede
   | VERIFIED_DESTINATION_NUMBERS_PER_ACCOUNT -> `String "VERIFIED_DESTINATION_NUMBERS_PER_ACCOUNT"
   | VERIFICATION_ATTEMPTS_PER_DAY -> `String "VERIFICATION_ATTEMPTS_PER_DAY"
   | PROTECT_CONFIGURATIONS_PER_ACCOUNT -> `String "PROTECT_CONFIGURATIONS_PER_ACCOUNT"
+  | Unknown_value v -> `String v
 
 let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
   assoc_to_yojson
@@ -1024,6 +1054,7 @@ let registration_association_behavior_to_yojson (x : registration_association_be
   | ASSOCIATE_BEFORE_SUBMIT -> `String "ASSOCIATE_BEFORE_SUBMIT"
   | ASSOCIATE_ON_APPROVAL -> `String "ASSOCIATE_ON_APPROVAL"
   | ASSOCIATE_AFTER_COMPLETE -> `String "ASSOCIATE_AFTER_COMPLETE"
+  | Unknown_value v -> `String v
 
 let registration_disassociation_behavior_to_yojson (x : registration_disassociation_behavior) =
   match x with
@@ -1031,6 +1062,7 @@ let registration_disassociation_behavior_to_yojson (x : registration_disassociat
   | DISASSOCIATE_ALL_ALLOWS_DELETE_REGISTRATION ->
       `String "DISASSOCIATE_ALL_ALLOWS_DELETE_REGISTRATION"
   | DELETE_REGISTRATION_DISASSOCIATES -> `String "DELETE_REGISTRATION_DISASSOCIATES"
+  | Unknown_value v -> `String v
 
 let supported_association_to_yojson (x : supported_association) =
   assoc_to_yojson
@@ -1060,6 +1092,7 @@ let registration_version_status_to_yojson (x : registration_version_status) =
   | REVOKED -> `String "REVOKED"
   | ARCHIVED -> `String "ARCHIVED"
   | REQUIRES_OFFLINE_REVIEW -> `String "REQUIRES_OFFLINE_REVIEW"
+  | Unknown_value v -> `String v
 
 let registration_version_status_history_to_yojson (x : registration_version_status_history) =
   assoc_to_yojson
@@ -1139,6 +1172,7 @@ let spend_limit_name_to_yojson (x : spend_limit_name) =
   | MEDIA_MESSAGE_MONTHLY_SPEND_LIMIT -> `String "MEDIA_MESSAGE_MONTHLY_SPEND_LIMIT"
   | NOTIFY_MESSAGE_MONTHLY_SPEND_LIMIT -> `String "NOTIFY_MESSAGE_MONTHLY_SPEND_LIMIT"
   | RCS_MESSAGE_MONTHLY_SPEND_LIMIT -> `String "RCS_MESSAGE_MONTHLY_SPEND_LIMIT"
+  | Unknown_value v -> `String v
 
 let spend_limit_to_yojson (x : spend_limit) =
   assoc_to_yojson
@@ -1313,6 +1347,7 @@ let sender_id_filter_name_to_yojson (x : sender_id_filter_name) =
   | MESSAGE_TYPE -> `String "message-type"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
   | REGISTERED -> `String "registered"
+  | Unknown_value v -> `String v
 
 let sender_id_filter_to_yojson (x : sender_id_filter) =
   assoc_to_yojson
@@ -1371,7 +1406,10 @@ let keyword_to_yojson = string_to_yojson
 let destination_country_parameter_value_to_yojson = string_to_yojson
 
 let destination_country_parameter_key_to_yojson (x : destination_country_parameter_key) =
-  match x with IN_TEMPLATE_ID -> `String "IN_TEMPLATE_ID" | IN_ENTITY_ID -> `String "IN_ENTITY_ID"
+  match x with
+  | IN_TEMPLATE_ID -> `String "IN_TEMPLATE_ID"
+  | IN_ENTITY_ID -> `String "IN_ENTITY_ID"
+  | Unknown_value v -> `String v
 
 let destination_country_parameters_to_yojson tree =
   map_to_yojson destination_country_parameter_key_to_yojson
@@ -1518,6 +1556,8 @@ let rcs_suggested_action_to_yojson (x : rcs_suggested_action) =
   | DialPhone arg -> assoc_to_yojson [ ("DialPhone", Some (rcs_dial_phone_action_to_yojson arg)) ]
   | OpenUrl arg -> assoc_to_yojson [ ("OpenUrl", Some (rcs_open_url_action_to_yojson arg)) ]
   | Reply arg -> assoc_to_yojson [ ("Reply", Some (rcs_reply_action_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "rcs_suggested_action: Unknown_value has no value to serialise"
 
 let rcs_card_suggested_action_list_to_yojson tree =
   list_to_yojson rcs_suggested_action_to_yojson tree
@@ -1575,6 +1615,7 @@ let rcs_content_to_yojson (x : rcs_content) =
   | RichCard arg -> assoc_to_yojson [ ("RichCard", Some (rcs_standalone_card_to_yojson arg)) ]
   | FileMessage arg -> assoc_to_yojson [ ("FileMessage", Some (rcs_file_message_to_yojson arg)) ]
   | TextMessage arg -> assoc_to_yojson [ ("TextMessage", Some (rcs_text_message_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "rcs_content: Unknown_value has no value to serialise"
 
 let rcs_suggested_action_list_to_yojson tree = list_to_yojson rcs_suggested_action_to_yojson tree
 
@@ -1589,7 +1630,7 @@ let rcs_time_to_live_to_yojson = int_to_yojson
 let rcs_message_traffic_type_to_yojson = string_to_yojson
 
 let rcs_fallback_channel_to_yojson (x : rcs_fallback_channel) =
-  match x with SMS -> `String "SMS" | MMS -> `String "MMS"
+  match x with SMS -> `String "SMS" | MMS -> `String "MMS" | Unknown_value v -> `String v
 
 let rcs_fallback_message_body_to_yojson = string_to_yojson
 let media_url_value_to_yojson = string_to_yojson
@@ -1747,6 +1788,7 @@ let language_code_to_yojson (x : language_code) =
   | PT_BR -> `String "PT_BR"
   | ZH_CN -> `String "ZH_CN"
   | ZH_TW -> `String "ZH_TW"
+  | Unknown_value v -> `String v
 
 let send_destination_number_verification_code_request_to_yojson
     (x : send_destination_number_verification_code_request) =
@@ -1800,6 +1842,7 @@ let requestable_number_type_to_yojson (x : requestable_number_type) =
   | TOLL_FREE -> `String "TOLL_FREE"
   | TEN_DLC -> `String "TEN_DLC"
   | SIMULATOR -> `String "SIMULATOR"
+  | Unknown_value v -> `String v
 
 let request_sender_id_result_to_yojson (x : request_sender_id_result) =
   assoc_to_yojson
@@ -2006,7 +2049,9 @@ let registration_version_information_list_to_yojson tree =
   list_to_yojson registration_version_information_to_yojson tree
 
 let registration_version_filter_name_to_yojson (x : registration_version_filter_name) =
-  match x with REGISTRATION_VERSION_STATUS -> `String "registration-version-status"
+  match x with
+  | REGISTRATION_VERSION_STATUS -> `String "registration-version-status"
+  | Unknown_value v -> `String v
 
 let registration_version_filter_to_yojson (x : registration_version_filter) =
   assoc_to_yojson
@@ -2025,6 +2070,7 @@ let registration_type_filter_name_to_yojson (x : registration_type_filter_name) 
   match x with
   | SUPPORTED_ASSOCIATION_RESOURCE_TYPE -> `String "supported-association-resource-type"
   | SUPPORTED_ASSOCIATION_ISO_COUNTRY_CODE -> `String "supported-association-iso-country-code"
+  | Unknown_value v -> `String v
 
 let registration_type_filter_to_yojson (x : registration_type_filter) =
   assoc_to_yojson
@@ -2078,6 +2124,7 @@ let registration_status_to_yojson (x : registration_status) =
   | REQUIRES_UPDATES -> `String "REQUIRES_UPDATES"
   | CLOSED -> `String "CLOSED"
   | DELETED -> `String "DELETED"
+  | Unknown_value v -> `String v
 
 let registration_section_display_hints_to_yojson (x : registration_section_display_hints) =
   assoc_to_yojson
@@ -2136,6 +2183,7 @@ let registration_filter_name_to_yojson (x : registration_filter_name) =
   match x with
   | REGISTRATION_TYPE -> `String "registration-type"
   | REGISTRATION_STATUS -> `String "registration-status"
+  | Unknown_value v -> `String v
 
 let registration_filter_to_yojson (x : registration_filter) =
   assoc_to_yojson
@@ -2195,12 +2243,14 @@ let field_type_to_yojson (x : field_type) =
   | SELECT -> `String "SELECT"
   | TEXT -> `String "TEXT"
   | ATTACHMENT -> `String "ATTACHMENT"
+  | Unknown_value v -> `String v
 
 let field_requirement_to_yojson (x : field_requirement) =
   match x with
   | REQUIRED -> `String "REQUIRED"
   | CONDITIONAL -> `String "CONDITIONAL"
   | OPTIONAL -> `String "OPTIONAL"
+  | Unknown_value v -> `String v
 
 let registration_field_definition_to_yojson (x : registration_field_definition) =
   assoc_to_yojson
@@ -2223,9 +2273,10 @@ let attachment_status_to_yojson (x : attachment_status) =
   | UPLOAD_COMPLETE -> `String "UPLOAD_COMPLETE"
   | UPLOAD_FAILED -> `String "UPLOAD_FAILED"
   | DELETED -> `String "DELETED"
+  | Unknown_value v -> `String v
 
 let attachment_upload_error_reason_to_yojson (x : attachment_upload_error_reason) =
-  match x with INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  match x with INTERNAL_ERROR -> `String "INTERNAL_ERROR" | Unknown_value v -> `String v
 
 let registration_attachments_information_to_yojson (x : registration_attachments_information) =
   assoc_to_yojson
@@ -2255,7 +2306,7 @@ let registration_attachment_id_list_to_yojson tree =
   list_to_yojson registration_id_or_arn_to_yojson tree
 
 let registration_attachment_filter_name_to_yojson (x : registration_attachment_filter_name) =
-  match x with ATTACHMENT_STATUS -> `String "attachment-status"
+  match x with ATTACHMENT_STATUS -> `String "attachment-status" | Unknown_value v -> `String v
 
 let registration_attachment_filter_to_yojson (x : registration_attachment_filter) =
   assoc_to_yojson
@@ -2285,6 +2336,7 @@ let registration_association_filter_name_to_yojson (x : registration_association
   match x with
   | RESOURCE_TYPE -> `String "resource-type"
   | ISO_COUNTRY_CODE -> `String "iso-country-code"
+  | Unknown_value v -> `String v
 
 let registration_association_filter_to_yojson (x : registration_association_filter) =
   assoc_to_yojson
@@ -2342,6 +2394,7 @@ let rcs_agent_filter_name_to_yojson (x : rcs_agent_filter_name) =
   | OPT_OUT_LIST_NAME -> `String "opt-out-list-name"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
   | TWO_WAY_CHANNEL_ARN -> `String "two-way-channel-arn"
+  | Unknown_value v -> `String v
 
 let rcs_agent_filter_to_yojson (x : rcs_agent_filter) =
   assoc_to_yojson
@@ -2398,7 +2451,7 @@ let put_registration_field_value_request_to_yojson (x : put_registration_field_v
 
 let protect_configuration_rule_override_action_to_yojson
     (x : protect_configuration_rule_override_action) =
-  match x with ALLOW -> `String "ALLOW" | BLOCK -> `String "BLOCK"
+  match x with ALLOW -> `String "ALLOW" | BLOCK -> `String "BLOCK" | Unknown_value v -> `String v
 
 let put_protect_configuration_rule_set_number_override_result_to_yojson
     (x : put_protect_configuration_rule_set_number_override_result) =
@@ -2463,7 +2516,10 @@ let put_opted_out_number_request_to_yojson (x : put_opted_out_number_request) =
 let message_id_to_yojson = string_to_yojson
 
 let message_feedback_status_to_yojson (x : message_feedback_status) =
-  match x with RECEIVED -> `String "RECEIVED" | FAILED -> `String "FAILED"
+  match x with
+  | RECEIVED -> `String "RECEIVED"
+  | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let put_message_feedback_result_to_yojson (x : put_message_feedback_result) =
   assoc_to_yojson
@@ -2486,6 +2542,7 @@ let keyword_action_to_yojson (x : keyword_action) =
   | AUTOMATIC_RESPONSE -> `String "AUTOMATIC_RESPONSE"
   | OPT_OUT -> `String "OPT_OUT"
   | OPT_IN -> `String "OPT_IN"
+  | Unknown_value v -> `String v
 
 let put_keyword_result_to_yojson (x : put_keyword_result) =
   assoc_to_yojson
@@ -2541,6 +2598,7 @@ let protect_configuration_rule_set_number_override_filter_name_to_yojson
   | EXPIRES_AFTER -> `String "expires-after"
   | CREATED_BEFORE -> `String "created-before"
   | CREATED_AFTER -> `String "created-after"
+  | Unknown_value v -> `String v
 
 let protect_configuration_rule_set_number_override_filter_item_to_yojson
     (x : protect_configuration_rule_set_number_override_filter_item) =
@@ -2580,6 +2638,7 @@ let protect_configuration_filter_name_to_yojson (x : protect_configuration_filte
   match x with
   | ACCOUNT_DEFAULT -> `String "account-default"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
+  | Unknown_value v -> `String v
 
 let protect_configuration_filter_to_yojson (x : protect_configuration_filter) =
   assoc_to_yojson
@@ -2596,6 +2655,7 @@ let pool_origination_identities_filter_name_to_yojson (x : pool_origination_iden
   match x with
   | ISO_COUNTRY_CODE -> `String "iso-country-code"
   | NUMBER_CAPABILITY -> `String "number-capability"
+  | Unknown_value v -> `String v
 
 let pool_origination_identities_filter_to_yojson (x : pool_origination_identities_filter) =
   assoc_to_yojson
@@ -2651,6 +2711,7 @@ let pool_filter_name_to_yojson (x : pool_filter_name) =
   | SHARED_ROUTES_ENABLED -> `String "shared-routes-enabled"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
   | TWO_WAY_CHANNEL_ARN -> `String "two-way-channel-arn"
+  | Unknown_value v -> `String v
 
 let pool_filter_to_yojson (x : pool_filter) =
   assoc_to_yojson
@@ -2957,7 +3018,8 @@ let describe_sender_ids_result_to_yojson (x : describe_sender_ids_result) =
       ("SenderIds", option_to_yojson sender_id_information_list_to_yojson x.sender_ids);
     ]
 
-let owner_to_yojson (x : owner) = match x with SELF -> `String "SELF" | SHARED -> `String "SHARED"
+let owner_to_yojson (x : owner) =
+  match x with SELF -> `String "SELF" | SHARED -> `String "SHARED" | Unknown_value v -> `String v
 
 let describe_sender_ids_request_to_yojson (x : describe_sender_ids_request) =
   assoc_to_yojson
@@ -3140,12 +3202,14 @@ let country_launch_status_to_yojson (x : country_launch_status) =
   | PARTIAL -> `String "PARTIAL"
   | ACTIVE -> `String "ACTIVE"
   | REJECTED -> `String "REJECTED"
+  | Unknown_value v -> `String v
 
 let carrier_status_to_yojson (x : carrier_status) =
   match x with
   | PENDING -> `String "PENDING"
   | ACTIVE -> `String "ACTIVE"
   | REJECTED -> `String "REJECTED"
+  | Unknown_value v -> `String v
 
 let carrier_status_information_to_yojson (x : carrier_status_information) =
   assoc_to_yojson
@@ -3185,7 +3249,9 @@ let describe_rcs_agent_country_launch_status_result_to_yojson
     ]
 
 let country_launch_status_filter_name_to_yojson (x : country_launch_status_filter_name) =
-  match x with COUNTRY_LAUNCH_STATUS -> `String "country-launch-status"
+  match x with
+  | COUNTRY_LAUNCH_STATUS -> `String "country-launch-status"
+  | Unknown_value v -> `String v
 
 let country_launch_status_filter_to_yojson (x : country_launch_status_filter) =
   assoc_to_yojson
@@ -3312,6 +3378,7 @@ let phone_number_filter_name_to_yojson (x : phone_number_filter_name) =
   | OPT_OUT_LIST_NAME -> `String "opt-out-list-name"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
   | TWO_WAY_CHANNEL_ARN -> `String "two-way-channel-arn"
+  | Unknown_value v -> `String v
 
 let phone_number_filter_to_yojson (x : phone_number_filter) =
   assoc_to_yojson
@@ -3397,7 +3464,7 @@ let describe_opted_out_numbers_result_to_yojson (x : describe_opted_out_numbers_
 let opted_out_number_list_to_yojson tree = list_to_yojson phone_number_to_yojson tree
 
 let opted_out_filter_name_to_yojson (x : opted_out_filter_name) =
-  match x with END_USER_OPTED_OUT -> `String "end-user-opted-out"
+  match x with END_USER_OPTED_OUT -> `String "end-user-opted-out" | Unknown_value v -> `String v
 
 let opted_out_filter_to_yojson (x : opted_out_filter) =
   assoc_to_yojson
@@ -3421,13 +3488,16 @@ let describe_opted_out_numbers_request_to_yojson (x : describe_opted_out_numbers
 let notify_template_version_to_yojson = int_to_yojson
 
 let notify_template_type_to_yojson (x : notify_template_type) =
-  match x with OTP_VERIFICATION -> `String "OTP_VERIFICATION"
+  match x with OTP_VERIFICATION -> `String "OTP_VERIFICATION" | Unknown_value v -> `String v
 
 let notify_configuration_tier_list_to_yojson tree =
   list_to_yojson notify_configuration_tier_to_yojson tree
 
 let notify_template_status_to_yojson (x : notify_template_status) =
-  match x with ACTIVE -> `String "ACTIVE" | INACTIVE -> `String "INACTIVE"
+  match x with
+  | ACTIVE -> `String "ACTIVE"
+  | INACTIVE -> `String "INACTIVE"
+  | Unknown_value v -> `String v
 
 let notify_language_code_to_yojson = string_to_yojson
 
@@ -3472,6 +3542,7 @@ let notify_template_filter_name_to_yojson (x : notify_template_filter_name) =
   | SUPPORTED_COUNTRIES -> `String "supported-countries"
   | LANGUAGE_CODE -> `String "language-code"
   | SUPPORTED_VOICE_IDS -> `String "supported-voice-ids"
+  | Unknown_value v -> `String v
 
 let notify_template_filter_to_yojson (x : notify_template_filter) =
   assoc_to_yojson
@@ -3545,6 +3616,7 @@ let notify_configuration_filter_name_to_yojson (x : notify_configuration_filter_
   | STATUS -> `String "status"
   | DELETION_PROTECTION_ENABLED -> `String "deletion-protection-enabled"
   | TIER_UPGRADE_STATUS -> `String "tier-upgrade-status"
+  | Unknown_value v -> `String v
 
 let notify_configuration_filter_to_yojson (x : notify_configuration_filter) =
   assoc_to_yojson
@@ -3592,7 +3664,7 @@ let describe_keywords_result_to_yojson (x : describe_keywords_result) =
 let keyword_list_to_yojson tree = list_to_yojson keyword_to_yojson tree
 
 let keyword_filter_name_to_yojson (x : keyword_filter_name) =
-  match x with KEYWORD_ACTION -> `String "keyword-action"
+  match x with KEYWORD_ACTION -> `String "keyword-action" | Unknown_value v -> `String v
 
 let keyword_filter_to_yojson (x : keyword_filter) =
   assoc_to_yojson
@@ -3657,6 +3729,7 @@ let configuration_set_filter_name_to_yojson (x : configuration_set_filter_name) 
   | DEFAULT_SENDER_ID -> `String "default-sender-id"
   | DEFAULT_MESSAGE_FEEDBACK_ENABLED -> `String "default-message-feedback-enabled"
   | PROTECT_CONFIGURATION_ID -> `String "protect-configuration-id"
+  | Unknown_value v -> `String v
 
 let configuration_set_filter_to_yojson (x : configuration_set_filter) =
   assoc_to_yojson
@@ -3688,6 +3761,7 @@ let account_limit_name_to_yojson (x : account_limit_name) =
   | REGISTRATIONS -> `String "REGISTRATIONS"
   | REGISTRATION_ATTACHMENTS -> `String "REGISTRATION_ATTACHMENTS"
   | VERIFIED_DESTINATION_NUMBERS -> `String "VERIFIED_DESTINATION_NUMBERS"
+  | Unknown_value v -> `String v
 
 let account_limit_to_yojson (x : account_limit) =
   assoc_to_yojson
@@ -3717,6 +3791,7 @@ let account_attribute_name_to_yojson (x : account_attribute_name) =
   match x with
   | ACCOUNT_TIER -> `String "ACCOUNT_TIER"
   | DEFAULT_PROTECT_CONFIGURATION_ID -> `String "DEFAULT_PROTECT_CONFIGURATION_ID"
+  | Unknown_value v -> `String v
 
 let account_attribute_to_yojson (x : account_attribute) =
   assoc_to_yojson
@@ -4591,6 +4666,7 @@ let phone_number_type_to_yojson (x : phone_number_type) =
   | LANDLINE -> `String "LANDLINE"
   | OTHER -> `String "OTHER"
   | INVALID -> `String "INVALID"
+  | Unknown_value v -> `String v
 
 let carrier_lookup_result_to_yojson (x : carrier_lookup_result) =
   assoc_to_yojson

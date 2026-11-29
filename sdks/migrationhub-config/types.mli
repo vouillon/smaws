@@ -11,7 +11,10 @@ type nonrec throttling_exception = {
 }
 [@@ocaml.doc "The request was denied due to request throttling."]
 
-type nonrec target_type = ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_type =
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_id = string [@@ocaml.doc ""]
 

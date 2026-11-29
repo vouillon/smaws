@@ -179,6 +179,7 @@ let sync_metadata_status_to_yojson (x : sync_metadata_status) =
   | FAILED -> `String "FAILED"
   | PARTIALLY_FAILED -> `String "PARTIALLY_FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let start_virtual_machines_metadata_sync_output_to_yojson
     (x : start_virtual_machines_metadata_sync_output) =
@@ -298,6 +299,7 @@ let hypervisor_state_to_yojson (x : hypervisor_state) =
   | ONLINE -> `String "ONLINE"
   | OFFLINE -> `String "OFFLINE"
   | ERROR -> `String "ERROR"
+  | Unknown_value v -> `String v
 
 let hypervisor_to_yojson (x : hypervisor) =
   assoc_to_yojson
@@ -325,7 +327,9 @@ let list_hypervisors_input_to_yojson (x : list_hypervisors_input) =
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
 
-let gateway_type_to_yojson (x : gateway_type) = match x with BACKUP_VM -> `String "BACKUP_VM"
+let gateway_type_to_yojson (x : gateway_type) =
+  match x with BACKUP_VM -> `String "BACKUP_VM" | Unknown_value v -> `String v
+
 let hypervisor_id_to_yojson = string_to_yojson
 
 let gateway_to_yojson (x : gateway) =

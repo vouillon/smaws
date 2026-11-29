@@ -7,8 +7,7 @@ let payment_request_approval_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "WAIT_FOR_APPROVAL" -> WAIT_FOR_APPROVAL
     | `String "AUTO_APPROVE_ON_EXPIRATION" -> AUTO_APPROVE_ON_EXPIRATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PaymentRequestApprovalStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PaymentRequestApprovalStrategy")
      : payment_request_approval_strategy)
     : payment_request_approval_strategy)
@@ -21,8 +20,9 @@ let variable_payment_term_configuration_of_yojson tree path =
      expiration_duration =
        option_of_yojson (value_for_key iso8601_duration_of_yojson "expirationDuration") _list path;
      payment_request_approval_strategy =
-       value_for_key payment_request_approval_strategy_of_yojson "paymentRequestApprovalStrategy"
-         _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : payment_request_approval_strategy)
+         payment_request_approval_strategy_of_yojson "paymentRequestApprovalStrategy" _list path;
    }
     : variable_payment_term_configuration)
 
@@ -149,8 +149,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "MISSING_INVOICE_ID" -> MISSING_INVOICE_ID
     | `String "BILLING_ADJUSTMENTS_LIMIT_EXCEEDED" -> BILLING_ADJUSTMENTS_LIMIT_EXCEEDED
     | `String "MISSING_BILLING_ADJUSTMENTS" -> MISSING_BILLING_ADJUSTMENTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -264,7 +263,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "AgreementProposal" -> AGREEMENT_PROPOSAL
     | `String "AgreementRequest" -> AGREEMENT_REQUEST
     | `String "Agreement" -> AGREEMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -306,8 +305,7 @@ let access_denied_exception_reason_of_yojson (tree : t) path =
     | `String "FAILED_KYC_COMPLIANCE" -> FAILED_KYC_COMPLIANCE
     | `String "DENIED_BY_PRIVATE_MARKETPLACE_POLICY" -> DENIED_BY_PRIVATE_MARKETPLACE_POLICY
     | `String "INVALID_ACCOUNT_STATE" -> INVALID_ACCOUNT_STATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessDeniedExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedExceptionReason")
      : access_denied_exception_reason)
     : access_denied_exception_reason)
@@ -327,7 +325,7 @@ let timing_of_yojson (tree : t) path =
     | `String "BILLING_PERIOD" -> BILLING_PERIOD
     | `String "SCHEDULED" -> SCHEDULED
     | `String "ON_ACCEPTANCE" -> ON_ACCEPTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Timing" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Timing")
      : timing)
     : timing)
@@ -336,7 +334,7 @@ let tax_estimation_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TaxEstimation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaxEstimation")
      : tax_estimation)
     : tax_estimation)
@@ -377,7 +375,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESCENDING" -> DESCENDING
     | `String "ASCENDING" -> ASCENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -417,8 +415,7 @@ let payment_request_status_of_yojson (tree : t) path =
     | `String "PENDING_APPROVAL" -> PENDING_APPROVAL
     | `String "VALIDATION_FAILED" -> VALIDATION_FAILED
     | `String "VALIDATING" -> VALIDATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PaymentRequestStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PaymentRequestStatus")
      : payment_request_status)
     : payment_request_status)
@@ -477,8 +474,7 @@ let agreement_cancellation_request_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "APPROVED" -> APPROVED
     | `String "PENDING_APPROVAL" -> PENDING_APPROVAL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AgreementCancellationRequestStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgreementCancellationRequestStatus")
      : agreement_cancellation_request_status)
     : agreement_cancellation_request_status)
@@ -493,9 +489,7 @@ let agreement_cancellation_request_reason_code_of_yojson (tree : t) path =
     | `String "TEST_AGREEMENT" -> TEST_AGREEMENT
     | `String "REPLACING_AGREEMENT" -> REPLACING_AGREEMENT
     | `String "INCORRECT_TERMS_ACCEPTED" -> INCORRECT_TERMS_ACCEPTED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AgreementCancellationRequestReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgreementCancellationRequestReasonCode")
      : agreement_cancellation_request_reason_code)
     : agreement_cancellation_request_reason_code)
@@ -536,7 +530,9 @@ let send_agreement_cancellation_request_input_of_yojson tree path =
          _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      reason_code =
-       value_for_key agreement_cancellation_request_reason_code_of_yojson "reasonCode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : agreement_cancellation_request_reason_code)
+         agreement_cancellation_request_reason_code_of_yojson "reasonCode" _list path;
      agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : send_agreement_cancellation_request_input)
@@ -596,7 +592,7 @@ let agreement_status_of_yojson (tree : t) path =
     | `String "CANCELLED" -> CANCELLED
     | `String "ARCHIVED" -> ARCHIVED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AgreementStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgreementStatus")
      : agreement_status)
     : agreement_status)
@@ -727,8 +723,7 @@ let requested_term_configuration_of_yojson (tree : t) path =
    | "configurableUpfrontPricingTermConfiguration" ->
        ConfigurableUpfrontPricingTermConfiguration
          (configurable_upfront_pricing_term_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RequestedTermConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : requested_term_configuration)
 
 let requested_term_of_yojson tree path =
@@ -935,8 +930,7 @@ let billing_adjustment_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "VALIDATION_FAILED" -> VALIDATION_FAILED
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BillingAdjustmentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillingAdjustmentStatus")
      : billing_adjustment_status)
     : billing_adjustment_status)
@@ -956,7 +950,10 @@ let billing_adjustment_summary_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "createdAt" _list path;
      agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
-     status = value_for_key billing_adjustment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : billing_adjustment_status)
+         billing_adjustment_status_of_yojson "status" _list path;
      currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
        value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"
@@ -1036,7 +1033,7 @@ let invoice_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CREDIT_MEMO" -> CREDIT_MEMO
     | `String "INVOICE" -> INVOICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InvoiceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvoiceType")
      : invoice_type)
     : invoice_type)
@@ -1087,7 +1084,7 @@ let list_agreement_invoice_line_items_output_of_yojson tree path =
 let line_item_group_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "INVOICE_ID" -> INVOICE_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LineItemGroupBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LineItemGroupBy")
      : line_item_group_by)
     : line_item_group_by)
@@ -1107,7 +1104,10 @@ let list_agreement_invoice_line_items_input_of_yojson tree path =
          _list path;
      invoice_type = option_of_yojson (value_for_key invoice_type_of_yojson "invoiceType") _list path;
      invoice_id = option_of_yojson (value_for_key resource_id_of_yojson "invoiceId") _list path;
-     group_by = value_for_key line_item_group_by_of_yojson "groupBy" _list path;
+     group_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : line_item_group_by)
+         line_item_group_by_of_yojson "groupBy" _list path;
      agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path;
    }
     : list_agreement_invoice_line_items_input)
@@ -1257,7 +1257,7 @@ let intent_of_yojson (tree : t) path =
     | `String "REPLACE" -> REPLACE
     | `String "AMEND" -> AMEND
     | `String "NEW" -> NEW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Intent" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Intent")
      : intent)
     : intent)
@@ -1285,8 +1285,7 @@ let billing_adjustment_reason_code_of_yojson (tree : t) path =
     | `String "TEST_ENVIRONMENT_CHARGES" -> TEST_ENVIRONMENT_CHARGES
     | `String "INCORRECT_METERING" -> INCORRECT_METERING
     | `String "INCORRECT_TERMS_ACCEPTED" -> INCORRECT_TERMS_ACCEPTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BillingAdjustmentReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillingAdjustmentReasonCode")
      : billing_adjustment_reason_code)
     : billing_adjustment_reason_code)
@@ -1308,7 +1307,10 @@ let get_billing_adjustment_request_output_of_yojson tree path =
        option_of_yojson
          (value_for_key billing_adjustment_status_message_of_yojson "statusMessage")
          _list path;
-     status = value_for_key billing_adjustment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : billing_adjustment_status)
+         billing_adjustment_status_of_yojson "status" _list path;
      currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
        value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"
@@ -1320,7 +1322,9 @@ let get_billing_adjustment_request_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
      adjustment_reason_code =
-       value_for_key billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : billing_adjustment_reason_code)
+         billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
      agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
      billing_adjustment_request_id =
        value_for_key_or ~default:"" billing_adjustment_request_id_of_yojson
@@ -1429,7 +1433,7 @@ let accepted_term_of_yojson (tree : t) path =
    | "renewalTerm" -> RenewalTerm (renewal_term_of_yojson value_ path)
    | "supportTerm" -> SupportTerm (support_term_of_yojson value_ path)
    | "legalTerm" -> LegalTerm (legal_term_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AcceptedTerm" unknown)
+   | unknown -> Unknown_value unknown
     : accepted_term)
 
 let accepted_term_list_of_yojson tree path = list_of_yojson accepted_term_of_yojson tree path
@@ -1506,8 +1510,7 @@ let agreement_entitlement_status_of_yojson (tree : t) path =
     | `String "PENDING" -> PENDING
     | `String "SCHEDULED" -> SCHEDULED
     | `String "PROVISIONED" -> PROVISIONED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AgreementEntitlementStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgreementEntitlementStatus")
      : agreement_entitlement_status)
     : agreement_entitlement_status)
@@ -1523,9 +1526,7 @@ let agreement_entitlement_status_reason_code_of_yojson (tree : t) path =
     | `String "INVALID_PAYMENT_INSTRUMENT" -> INVALID_PAYMENT_INSTRUMENT
     | `String "FUTURE_START_DATE" -> FUTURE_START_DATE
     | `String "PROVISIONING_IN_PROGRESS" -> PROVISIONING_IN_PROGRESS
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AgreementEntitlementStatusReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgreementEntitlementStatusReasonCode")
      : agreement_entitlement_status_reason_code)
     : agreement_entitlement_status_reason_code)
@@ -1722,7 +1723,8 @@ let create_agreement_request_input_of_yojson tree path =
        option_of_yojson (value_for_key resource_id_of_yojson "sourceAgreementIdentifier") _list path;
      requested_terms =
        value_for_key_or ~default:[] requested_term_list_of_yojson "requestedTerms" _list path;
-     intent = value_for_key intent_of_yojson "intent" _list path;
+     intent =
+       value_for_key_or ~default:(Unknown_value "" : intent) intent_of_yojson "intent" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
    }
     : create_agreement_request_input)
@@ -1818,8 +1820,7 @@ let billing_adjustment_error_code_of_yojson (tree : t) path =
     | `String "RESOURCE_NOT_FOUND_EXCEPTION" -> RESOURCE_NOT_FOUND_EXCEPTION
     | `String "VALIDATION_EXCEPTION" -> VALIDATION_EXCEPTION
     | `String "CONFLICT_EXCEPTION" -> CONFLICT_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BillingAdjustmentErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillingAdjustmentErrorCode")
      : billing_adjustment_error_code)
     : billing_adjustment_error_code)
@@ -1846,7 +1847,10 @@ let batch_create_billing_adjustment_error_of_yojson tree path =
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
-     code = value_for_key billing_adjustment_error_code_of_yojson "code" _list path;
+     code =
+       value_for_key_or
+         ~default:(Unknown_value "" : billing_adjustment_error_code)
+         billing_adjustment_error_code_of_yojson "code" _list path;
    }
     : batch_create_billing_adjustment_error)
 
@@ -1874,7 +1878,9 @@ let batch_create_billing_adjustment_request_entry_of_yojson tree path =
          (value_for_key billing_adjustment_description_of_yojson "description")
          _list path;
      adjustment_reason_code =
-       value_for_key billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : billing_adjustment_reason_code)
+         billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
      currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
        value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"

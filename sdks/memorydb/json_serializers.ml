@@ -21,6 +21,7 @@ let authentication_type_to_yojson (x : authentication_type) =
   | IAM -> `String "iam"
   | NO_PASSWORD -> `String "no-password"
   | PASSWORD -> `String "password"
+  | Unknown_value v -> `String v
 
 let integer_optional_to_yojson = int_to_yojson
 
@@ -52,7 +53,10 @@ let update_user_response_to_yojson (x : update_user_response) =
   assoc_to_yojson [ ("User", option_to_yojson user_to_yojson x.user) ]
 
 let input_authentication_type_to_yojson (x : input_authentication_type) =
-  match x with IAM -> `String "iam" | PASSWORD -> `String "password"
+  match x with
+  | IAM -> `String "iam"
+  | PASSWORD -> `String "password"
+  | Unknown_value v -> `String v
 
 let password_list_input_to_yojson tree = list_to_yojson string__to_yojson tree
 
@@ -93,6 +97,7 @@ let network_type_to_yojson (x : network_type) =
   | DUAL_STACK -> `String "dual_stack"
   | IPV6 -> `String "ipv6"
   | IPV4 -> `String "ipv4"
+  | Unknown_value v -> `String v
 
 let network_type_list_to_yojson tree = list_to_yojson network_type_to_yojson tree
 
@@ -151,7 +156,10 @@ let invalid_subnet_to_yojson (x : invalid_subnet) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let update_strategy_to_yojson (x : update_strategy) =
-  match x with UNCOORDINATED -> `String "uncoordinated" | COORDINATED -> `String "coordinated"
+  match x with
+  | UNCOORDINATED -> `String "uncoordinated"
+  | COORDINATED -> `String "coordinated"
+  | Unknown_value v -> `String v
 
 let parameter_group_to_yojson (x : parameter_group) =
   assoc_to_yojson
@@ -271,6 +279,7 @@ let service_update_status_to_yojson (x : service_update_status) =
   | COMPLETE -> `String "complete"
   | IN_PROGRESS -> `String "in-progress"
   | NOT_APPLIED -> `String "available"
+  | Unknown_value v -> `String v
 
 let pending_modified_service_update_to_yojson (x : pending_modified_service_update) =
   assoc_to_yojson
@@ -325,7 +334,10 @@ let shard_to_yojson (x : shard) =
 let shard_list_to_yojson tree = list_to_yojson shard_to_yojson tree
 
 let az_status_to_yojson (x : az_status) =
-  match x with MultiAZ -> `String "multiaz" | SingleAZ -> `String "singleaz"
+  match x with
+  | MultiAZ -> `String "multiaz"
+  | SingleAZ -> `String "singleaz"
+  | Unknown_value v -> `String v
 
 let security_group_membership_to_yojson (x : security_group_membership) =
   assoc_to_yojson
@@ -338,10 +350,10 @@ let security_group_membership_list_to_yojson tree =
   list_to_yojson security_group_membership_to_yojson tree
 
 let data_tiering_status_to_yojson (x : data_tiering_status) =
-  match x with FALSE -> `String "false" | TRUE -> `String "true"
+  match x with FALSE -> `String "false" | TRUE -> `String "true" | Unknown_value v -> `String v
 
 let ip_discovery_to_yojson (x : ip_discovery) =
-  match x with IPV6 -> `String "ipv6" | IPV4 -> `String "ipv4"
+  match x with IPV6 -> `String "ipv6" | IPV4 -> `String "ipv4" | Unknown_value v -> `String v
 
 let cluster_to_yojson (x : cluster) =
   assoc_to_yojson
@@ -565,6 +577,7 @@ let source_type_to_yojson (x : source_type) =
   | Subnet_group -> `String "subnet-group"
   | Parameter_group -> `String "parameter-group"
   | Node -> `String "node"
+  | Unknown_value v -> `String v
 
 let snapshot_quota_exceeded_fault_to_yojson (x : snapshot_quota_exceeded_fault) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
@@ -634,7 +647,7 @@ let shard_not_found_fault_to_yojson (x : shard_not_found_fault) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let service_update_type_to_yojson (x : service_update_type) =
-  match x with SECURITY_UPDATE -> `String "security-update"
+  match x with SECURITY_UPDATE -> `String "security-update" | Unknown_value v -> `String v
 
 let service_update_status_list_to_yojson tree = list_to_yojson service_update_status_to_yojson tree
 

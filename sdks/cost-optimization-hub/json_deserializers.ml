@@ -96,8 +96,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "Other" -> OTHER
     | `String "FieldValidationFailed" -> FIELD_VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -134,8 +133,7 @@ let savings_estimation_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AfterDiscounts" -> AFTER_DISCOUNTS
     | `String "BeforeDiscounts" -> BEFORE_DISCOUNTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SavingsEstimationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SavingsEstimationMode")
      : savings_estimation_mode)
     : savings_estimation_mode)
@@ -144,8 +142,7 @@ let member_account_discount_visibility_of_yojson (tree : t) path =
   ((match tree with
     | `String "None" -> NONE
     | `String "All" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MemberAccountDiscountVisibility" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MemberAccountDiscountVisibility")
      : member_account_discount_visibility)
     : member_account_discount_visibility)
@@ -154,7 +151,7 @@ let term_of_yojson (tree : t) path =
   ((match tree with
     | `String "ThreeYears" -> THREE_YEARS
     | `String "OneYear" -> ONE_YEAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Term" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Term")
      : term)
     : term)
@@ -164,7 +161,7 @@ let payment_option_of_yojson (tree : t) path =
     | `String "NoUpfront" -> NO_UPFRONT
     | `String "PartialUpfront" -> PARTIAL_UPFRONT
     | `String "AllUpfront" -> ALL_UPFRONT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PaymentOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PaymentOption")
      : payment_option)
     : payment_option)
@@ -258,7 +255,7 @@ let enrollment_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnrollmentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnrollmentStatus")
      : enrollment_status)
     : enrollment_status)
@@ -271,7 +268,10 @@ let update_enrollment_status_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "includeMemberAccounts")
          _list path;
-     status = value_for_key enrollment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : enrollment_status)
+         enrollment_status_of_yojson "status" _list path;
    }
     : update_enrollment_status_request)
 
@@ -317,7 +317,7 @@ let summary_metrics_result_of_yojson tree path =
 let summary_metrics_of_yojson (tree : t) path =
   ((match tree with
     | `String "SavingsPercentage" -> SAVINGS_PERCENTAGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SummaryMetrics" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SummaryMetrics")
      : summary_metrics)
     : summary_metrics)
@@ -342,7 +342,7 @@ let source_of_yojson (tree : t) path =
   ((match tree with
     | `String "CostExplorer" -> COST_EXPLORER
     | `String "ComputeOptimizer" -> COMPUTE_OPTIMIZER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Source" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Source")
      : source)
     : source)
@@ -452,7 +452,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "EbsVolume" -> EBS_VOLUME
     | `String "LambdaFunction" -> LAMBDA_FUNCTION
     | `String "Ec2Instance" -> EC2_INSTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -630,8 +630,7 @@ let ec2_auto_scaling_group_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MixedInstanceTypes" -> MIXED_INSTANCE_TYPES
     | `String "SingleInstanceType" -> SINGLE_INSTANCE_TYPE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "Ec2AutoScalingGroupType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Ec2AutoScalingGroupType")
      : ec2_auto_scaling_group_type)
     : ec2_auto_scaling_group_type)
@@ -640,7 +639,7 @@ let allocation_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "LowestPrice" -> LOWEST_PRICE
     | `String "Prioritized" -> PRIORITIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AllocationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AllocationStrategy")
      : allocation_strategy)
     : allocation_strategy)
@@ -1545,7 +1544,7 @@ let resource_details_of_yojson (tree : t) path =
    | "ec2Instance" -> Ec2Instance (ec2_instance_of_yojson value_ path)
    | "ecsService" -> EcsService (ecs_service_of_yojson value_ path)
    | "lambdaFunction" -> LambdaFunction (lambda_function_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ResourceDetails" unknown)
+   | unknown -> Unknown_value unknown
     : resource_details)
 
 let resource_arn_list_of_yojson tree path =
@@ -1680,7 +1679,7 @@ let order_of_yojson (tree : t) path =
   ((match tree with
     | `String "Desc" -> DESC
     | `String "Asc" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Order" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Order")
      : order)
     : order)
@@ -1739,8 +1738,7 @@ let implementation_effort_of_yojson (tree : t) path =
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
     | `String "VeryLow" -> VERY_LOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ImplementationEffort" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImplementationEffort")
      : implementation_effort)
     : implementation_effort)
@@ -1761,7 +1759,7 @@ let action_type_of_yojson (tree : t) path =
     | `String "Upgrade" -> UPGRADE
     | `String "Stop" -> STOP
     | `String "Rightsize" -> RIGHTSIZE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionType")
      : action_type)
     : action_type)
@@ -1956,7 +1954,7 @@ let granularity_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Monthly" -> MONTHLY
     | `String "Daily" -> DAILY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GranularityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GranularityType")
      : granularity_type)
     : granularity_type)
@@ -1974,7 +1972,10 @@ let list_efficiency_metrics_request_of_yojson tree path =
        value_for_key_or
          ~default:({ end_ = ""; start = "" } : time_period)
          time_period_of_yojson "timePeriod" _list path;
-     granularity = value_for_key granularity_type_of_yojson "granularity" _list path;
+     granularity =
+       value_for_key_or
+         ~default:(Unknown_value "" : granularity_type)
+         granularity_type_of_yojson "granularity" _list path;
      group_by =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "groupBy")

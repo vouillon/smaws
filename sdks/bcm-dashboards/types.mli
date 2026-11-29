@@ -20,11 +20,16 @@ type nonrec metric_name =
   | NetAmortizedCost [@ocaml.doc ""]
   | BlendedCost [@ocaml.doc ""]
   | AmortizedCost [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_names = metric_name list [@@ocaml.doc ""]
 
-type nonrec date_time_type = RELATIVE [@ocaml.doc ""] | ABSOLUTE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec date_time_type =
+  | RELATIVE [@ocaml.doc ""]
+  | ABSOLUTE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec generic_string = string [@@ocaml.doc ""]
 
@@ -46,13 +51,18 @@ type nonrec date_time_range = {
 }
 [@@ocaml.doc "Defines a time period with explicit start and end times for data queries."]
 
-type nonrec granularity = MONTHLY [@ocaml.doc ""] | DAILY [@ocaml.doc ""] | HOURLY [@ocaml.doc ""]
+type nonrec granularity =
+  | MONTHLY [@ocaml.doc ""]
+  | DAILY [@ocaml.doc ""]
+  | HOURLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_definition_type =
   | COST_CATEGORY [@ocaml.doc ""]
   | TAG [@ocaml.doc ""]
   | DIMENSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_definition = {
@@ -91,6 +101,7 @@ type nonrec dimension =
   | LINKED_ACCOUNT [@ocaml.doc ""]
   | INSTANCE_TYPE [@ocaml.doc ""]
   | AZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
@@ -104,6 +115,7 @@ type nonrec match_option =
   | STARTS_WITH [@ocaml.doc ""]
   | ABSENT [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_options = match_option list [@@ocaml.doc ""]
@@ -267,9 +279,15 @@ type nonrec query_parameters =
       [@ocaml.doc
         "The parameters for querying cost and usage data, including metrics, time range, \
          granularity, grouping dimensions, and filters."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Defines the data retrieval parameters for a widget."]
 
-type nonrec visual_type = STACK [@ocaml.doc ""] | BAR [@ocaml.doc ""] | LINE [@ocaml.doc ""]
+type nonrec visual_type =
+  | STACK [@ocaml.doc ""]
+  | BAR [@ocaml.doc ""]
+  | LINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec graph_display_config = {
@@ -290,6 +308,8 @@ type nonrec display_config =
       [@ocaml.doc
         "The configuration for graphical display of the widget data, including chart type and \
          visual options."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Defines how the widget's data should be visualized, including chart type, color schemes, axis \
    configurations, and other display preferences."]
@@ -373,7 +393,11 @@ type nonrec schedule_period = {
 }
 [@@ocaml.doc "Defines the active time period for execution of the scheduled report."]
 
-type nonrec schedule_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec schedule_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec schedule_config = {
   state : schedule_state option;
@@ -507,6 +531,7 @@ type nonrec status_reason =
   | EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS [@ocaml.doc ""]
   | EXECUTION_ROLE_ASSUME_FAILED [@ocaml.doc ""]
   | DATA_SOURCE_ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_reason_list = status_reason list [@@ocaml.doc ""]
@@ -516,7 +541,10 @@ type nonrec service_quota_exceeded_exception = { message : generic_string [@ocam
   "The request would exceed a service quota. Review the service quotas for Amazon Web Services \
    Billing and Cost Management Dashboards and retry your request."]
 
-type nonrec health_status_code = UNHEALTHY [@ocaml.doc ""] | HEALTHY [@ocaml.doc ""]
+type nonrec health_status_code =
+  | UNHEALTHY [@ocaml.doc ""]
+  | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec health_status = {
@@ -651,7 +679,10 @@ type nonrec list_scheduled_reports_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec dashboard_type = CUSTOM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dashboard_type =
+  | CUSTOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dashboard_reference = {
   updated_at : generic_time_stamp;

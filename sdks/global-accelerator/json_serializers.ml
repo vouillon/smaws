@@ -16,6 +16,7 @@ let byoip_cidr_state_to_yojson (x : byoip_cidr_state) =
   | PENDING_ADVERTISING -> `String "PENDING_ADVERTISING"
   | READY -> `String "READY"
   | PENDING_PROVISIONING -> `String "PENDING_PROVISIONING"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -69,10 +70,15 @@ let port_range_to_yojson (x : port_range) =
     ]
 
 let port_ranges_to_yojson tree = list_to_yojson port_range_to_yojson tree
-let protocol_to_yojson (x : protocol) = match x with UDP -> `String "UDP" | TCP -> `String "TCP"
+
+let protocol_to_yojson (x : protocol) =
+  match x with UDP -> `String "UDP" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let client_affinity_to_yojson (x : client_affinity) =
-  match x with SOURCE_IP -> `String "SOURCE_IP" | NONE -> `String "NONE"
+  match x with
+  | SOURCE_IP -> `String "SOURCE_IP"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let listener_to_yojson (x : listener) =
   assoc_to_yojson
@@ -111,6 +117,7 @@ let health_state_to_yojson (x : health_state) =
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
   | INITIAL -> `String "INITIAL"
+  | Unknown_value v -> `String v
 
 let generic_boolean_to_yojson = bool_to_yojson
 
@@ -130,7 +137,11 @@ let traffic_dial_percentage_to_yojson = float_to_yojson
 let health_check_port_to_yojson = int_to_yojson
 
 let health_check_protocol_to_yojson (x : health_check_protocol) =
-  match x with HTTPS -> `String "HTTPS" | HTTP -> `String "HTTP" | TCP -> `String "TCP"
+  match x with
+  | HTTPS -> `String "HTTPS"
+  | HTTP -> `String "HTTP"
+  | TCP -> `String "TCP"
+  | Unknown_value v -> `String v
 
 let health_check_path_to_yojson = string_to_yojson
 let health_check_interval_seconds_to_yojson = int_to_yojson
@@ -219,13 +230,16 @@ let update_custom_routing_listener_request_to_yojson (x : update_custom_routing_
     ]
 
 let ip_address_type_to_yojson (x : ip_address_type) =
-  match x with DUAL_STACK -> `String "DUAL_STACK" | IPV4 -> `String "IPV4"
+  match x with
+  | DUAL_STACK -> `String "DUAL_STACK"
+  | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
 let ip_address_to_yojson = string_to_yojson
 let ip_addresses_to_yojson tree = list_to_yojson ip_address_to_yojson tree
 
 let ip_address_family_to_yojson (x : ip_address_family) =
-  match x with IPv6 -> `String "IPv6" | IPv4 -> `String "IPv4"
+  match x with IPv6 -> `String "IPv6" | IPv4 -> `String "IPv4" | Unknown_value v -> `String v
 
 let ip_set_to_yojson (x : ip_set) =
   assoc_to_yojson
@@ -238,7 +252,10 @@ let ip_set_to_yojson (x : ip_set) =
 let ip_sets_to_yojson tree = list_to_yojson ip_set_to_yojson tree
 
 let custom_routing_accelerator_status_to_yojson (x : custom_routing_accelerator_status) =
-  match x with IN_PROGRESS -> `String "IN_PROGRESS" | DEPLOYED -> `String "DEPLOYED"
+  match x with
+  | IN_PROGRESS -> `String "IN_PROGRESS"
+  | DEPLOYED -> `String "DEPLOYED"
+  | Unknown_value v -> `String v
 
 let custom_routing_accelerator_to_yojson (x : custom_routing_accelerator) =
   assoc_to_yojson
@@ -351,7 +368,10 @@ let attachment_not_found_exception_to_yojson (x : attachment_not_found_exception
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let accelerator_status_to_yojson (x : accelerator_status) =
-  match x with IN_PROGRESS -> `String "IN_PROGRESS" | DEPLOYED -> `String "DEPLOYED"
+  match x with
+  | IN_PROGRESS -> `String "IN_PROGRESS"
+  | DEPLOYED -> `String "DEPLOYED"
+  | Unknown_value v -> `String v
 
 let accelerator_event_to_yojson (x : accelerator_event) =
   assoc_to_yojson
@@ -504,13 +524,13 @@ let protocols_to_yojson tree = list_to_yojson protocol_to_yojson tree
 let port_mappings_max_results_to_yojson = int_to_yojson
 
 let custom_routing_protocol_to_yojson (x : custom_routing_protocol) =
-  match x with UDP -> `String "UDP" | TCP -> `String "TCP"
+  match x with UDP -> `String "UDP" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let custom_routing_protocols_to_yojson tree = list_to_yojson custom_routing_protocol_to_yojson tree
 
 let custom_routing_destination_traffic_state_to_yojson
     (x : custom_routing_destination_traffic_state) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let port_mapping_to_yojson (x : port_mapping) =
   assoc_to_yojson

@@ -21,8 +21,7 @@ let xml_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let warm_pool_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PendingDelete" -> PendingDelete | _ -> failwith "unknown enum value"
-    : warm_pool_status)
+  (match s with "PendingDelete" -> PendingDelete | _ -> Unknown_value s : warm_pool_status)
 
 let warm_pool_state_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -30,7 +29,7 @@ let warm_pool_state_of_xml i =
    | "Hibernated" -> Hibernated
    | "Running" -> Running
    | "Stopped" -> Stopped
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : warm_pool_state)
 
 let warm_pool_size_of_xml i =
@@ -197,7 +196,7 @@ let cpu_manufacturer_of_xml i =
    | "amazon-web-services" -> AMAZON_WEB_SERVICES
    | "amd" -> AMD
    | "intel" -> INTEL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : cpu_manufacturer)
 
 let cpu_manufacturers_of_xml i =
@@ -233,7 +232,7 @@ let excluded_instance_types_of_xml i =
 
 let instance_generation_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "previous" -> PREVIOUS | "current" -> CURRENT | _ -> failwith "unknown enum value"
+  (match s with "previous" -> PREVIOUS | "current" -> CURRENT | _ -> Unknown_value s
     : instance_generation)
 
 let instance_generations_of_xml i =
@@ -245,7 +244,7 @@ let bare_metal_of_xml i =
    | "required" -> REQUIRED
    | "excluded" -> EXCLUDED
    | "included" -> INCLUDED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : bare_metal)
 
 let burstable_performance_of_xml i =
@@ -254,7 +253,7 @@ let burstable_performance_of_xml i =
    | "required" -> REQUIRED
    | "excluded" -> EXCLUDED
    | "included" -> INCLUDED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : burstable_performance)
 
 let nullable_boolean_of_xml i =
@@ -286,13 +285,12 @@ let local_storage_of_xml i =
    | "required" -> REQUIRED
    | "excluded" -> EXCLUDED
    | "included" -> INCLUDED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : local_storage)
 
 let local_storage_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "ssd" -> SSD | "hdd" -> HDD | _ -> failwith "unknown enum value"
-    : local_storage_type)
+  (match s with "ssd" -> SSD | "hdd" -> HDD | _ -> Unknown_value s : local_storage_type)
 
 let local_storage_types_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> local_storage_type_of_xml i) ()
@@ -339,11 +337,7 @@ let baseline_ebs_bandwidth_mbps_request_of_xml i =
 
 let accelerator_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "inference" -> INFERENCE
-   | "fpga" -> FPGA
-   | "gpu" -> GPU
-   | _ -> failwith "unknown enum value"
+  (match s with "inference" -> INFERENCE | "fpga" -> FPGA | "gpu" -> GPU | _ -> Unknown_value s
     : accelerator_type)
 
 let accelerator_types_of_xml i =
@@ -376,7 +370,7 @@ let accelerator_manufacturer_of_xml i =
    | "amazon-web-services" -> AMAZON_WEB_SERVICES
    | "amd" -> AMD
    | "nvidia" -> NVIDIA
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : accelerator_manufacturer)
 
 let accelerator_manufacturers_of_xml i =
@@ -392,7 +386,7 @@ let accelerator_name_of_xml i =
    | "k80" -> K80
    | "v100" -> V100
    | "a100" -> A100
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : accelerator_name)
 
 let accelerator_names_of_xml i =
@@ -1018,7 +1012,7 @@ let capacity_distribution_strategy_of_xml i =
    | "reservations-then-balanced" -> RESERVATIONS_THEN_BALANCED
    | "balanced-best-effort" -> BALANCED_BEST_EFFORT
    | "balanced-only" -> BALANCED_ONLY
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : capacity_distribution_strategy)
 
 let availability_zone_distribution_of_xml i =
@@ -1040,7 +1034,7 @@ let impaired_zone_health_check_behavior_of_xml i =
   (match s with
    | "IgnoreUnhealthy" -> IgnoreUnhealthy
    | "ReplaceUnhealthy" -> ReplaceUnhealthy
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : impaired_zone_health_check_behavior)
 
 let availability_zone_impairment_policy_of_xml i =
@@ -1078,7 +1072,7 @@ let capacity_reservation_preference_of_xml i =
    | "none" -> None_
    | "capacity-reservations-first" -> CapacityReservationsFirst
    | "capacity-reservations-only" -> CapacityReservationsOnly
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : capacity_reservation_preference)
 
 let ascii_string_max_len255_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1147,7 +1141,7 @@ let capacity_reservation_specification_of_xml i =
 
 let retention_action_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "terminate" -> Terminate | "retain" -> Retain | _ -> failwith "unknown enum value"
+  (match s with "terminate" -> Terminate | "retain" -> Retain | _ -> Unknown_value s
     : retention_action)
 
 let retention_triggers_of_xml i =
@@ -1182,7 +1176,7 @@ let deletion_protection_of_xml i =
    | "prevent-all-deletion" -> PreventAllDeletion
    | "prevent-force-deletion" -> PreventForceDeletion
    | "none" -> None_
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : deletion_protection)
 
 let update_auto_scaling_group_type_of_xml i =
@@ -1620,7 +1614,7 @@ let scaling_activity_status_code_of_xml i =
    | "WaitingForSpotInstanceId" -> WaitingForSpotInstanceId
    | "WaitingForSpotInstanceRequestId" -> WaitingForSpotInstanceRequestId
    | "PendingSpotBidPlacement" -> PendingSpotBidPlacement
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : scaling_activity_status_code)
 
 let progress_of_xml i =
@@ -1728,7 +1722,9 @@ let activity_of_xml i =
      details = ( ! ) r_details;
      progress = ( ! ) r_progress;
      status_message = ( ! ) r_status_message;
-     status_code = Smaws_Lib.Xml.Parse.required "StatusCode" (( ! ) r_status_code) i;
+     status_code =
+       Stdlib.Option.value (( ! ) r_status_code)
+         ~default:(Unknown_value "" : scaling_activity_status_code);
      end_time = ( ! ) r_end_time;
      start_time =
        Stdlib.Option.value (( ! ) r_start_time)
@@ -1931,7 +1927,7 @@ let metric_type_of_xml i =
    | "ASGAverageNetworkOut" -> ASGAverageNetworkOut
    | "ASGAverageNetworkIn" -> ASGAverageNetworkIn
    | "ASGAverageCPUUtilization" -> ASGAverageCPUUtilization
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : metric_type)
 
 let predefined_metric_specification_of_xml i =
@@ -1956,7 +1952,8 @@ let predefined_metric_specification_of_xml i =
   ({
      resource_label = ( ! ) r_resource_label;
      predefined_metric_type =
-       Smaws_Lib.Xml.Parse.required "PredefinedMetricType" (( ! ) r_predefined_metric_type) i;
+       Stdlib.Option.value (( ! ) r_predefined_metric_type)
+         ~default:(Unknown_value "" : metric_type);
    }
     : predefined_metric_specification)
 
@@ -1968,7 +1965,7 @@ let metric_statistic_of_xml i =
    | "Maximum" -> Maximum
    | "Minimum" -> Minimum
    | "Average" -> Average
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : metric_statistic)
 
 let customized_metric_specification_of_xml i =
@@ -2322,7 +2319,7 @@ let refresh_strategy_of_xml i =
   (match s with
    | "ReplaceRootVolume" -> ReplaceRootVolume
    | "Rolling" -> Rolling
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : refresh_strategy)
 
 let desired_configuration_of_xml i =
@@ -2373,11 +2370,7 @@ let auto_rollback_of_xml i =
 
 let scale_in_protected_instances_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Wait" -> Wait
-   | "Ignore" -> Ignore
-   | "Refresh" -> Refresh
-   | _ -> failwith "unknown enum value"
+  (match s with "Wait" -> Wait | "Ignore" -> Ignore | "Refresh" -> Refresh | _ -> Unknown_value s
     : scale_in_protected_instances)
 
 let standby_instances_of_xml i =
@@ -2386,7 +2379,7 @@ let standby_instances_of_xml i =
    | "Wait" -> Wait
    | "Ignore" -> Ignore
    | "Terminate" -> Terminate
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : standby_instances)
 
 let alarm_list_of_xml i =
@@ -2993,7 +2986,7 @@ let predefined_metric_pair_type_of_xml i =
    | "ASGNetworkOut" -> ASGNetworkOut
    | "ASGNetworkIn" -> ASGNetworkIn
    | "ASGCPUUtilization" -> ASGCPUUtilization
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : predefined_metric_pair_type)
 
 let predictive_scaling_predefined_metric_pair_of_xml i =
@@ -3018,7 +3011,8 @@ let predictive_scaling_predefined_metric_pair_of_xml i =
   ({
      resource_label = ( ! ) r_resource_label;
      predefined_metric_type =
-       Smaws_Lib.Xml.Parse.required "PredefinedMetricType" (( ! ) r_predefined_metric_type) i;
+       Stdlib.Option.value (( ! ) r_predefined_metric_type)
+         ~default:(Unknown_value "" : predefined_metric_pair_type);
    }
     : predictive_scaling_predefined_metric_pair)
 
@@ -3029,7 +3023,7 @@ let predefined_scaling_metric_type_of_xml i =
    | "ASGAverageNetworkOut" -> ASGAverageNetworkOut
    | "ASGAverageNetworkIn" -> ASGAverageNetworkIn
    | "ASGAverageCPUUtilization" -> ASGAverageCPUUtilization
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : predefined_scaling_metric_type)
 
 let predictive_scaling_predefined_scaling_metric_of_xml i =
@@ -3054,7 +3048,8 @@ let predictive_scaling_predefined_scaling_metric_of_xml i =
   ({
      resource_label = ( ! ) r_resource_label;
      predefined_metric_type =
-       Smaws_Lib.Xml.Parse.required "PredefinedMetricType" (( ! ) r_predefined_metric_type) i;
+       Stdlib.Option.value (( ! ) r_predefined_metric_type)
+         ~default:(Unknown_value "" : predefined_scaling_metric_type);
    }
     : predictive_scaling_predefined_scaling_metric)
 
@@ -3065,7 +3060,7 @@ let predefined_load_metric_type_of_xml i =
    | "ASGTotalNetworkOut" -> ASGTotalNetworkOut
    | "ASGTotalNetworkIn" -> ASGTotalNetworkIn
    | "ASGTotalCPUUtilization" -> ASGTotalCPUUtilization
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : predefined_load_metric_type)
 
 let predictive_scaling_predefined_load_metric_of_xml i =
@@ -3090,7 +3085,8 @@ let predictive_scaling_predefined_load_metric_of_xml i =
   ({
      resource_label = ( ! ) r_resource_label;
      predefined_metric_type =
-       Smaws_Lib.Xml.Parse.required "PredefinedMetricType" (( ! ) r_predefined_metric_type) i;
+       Stdlib.Option.value (( ! ) r_predefined_metric_type)
+         ~default:(Unknown_value "" : predefined_load_metric_type);
    }
     : predictive_scaling_predefined_load_metric)
 
@@ -3308,7 +3304,7 @@ let predictive_scaling_mode_of_xml i =
   (match s with
    | "ForecastOnly" -> ForecastOnly
    | "ForecastAndScale" -> ForecastAndScale
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : predictive_scaling_mode)
 
 let predictive_scaling_scheduling_buffer_time_of_xml i =
@@ -3319,7 +3315,7 @@ let predictive_scaling_max_capacity_breach_behavior_of_xml i =
   (match s with
    | "IncreaseMaxCapacity" -> IncreaseMaxCapacity
    | "HonorMaxCapacity" -> HonorMaxCapacity
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : predictive_scaling_max_capacity_breach_behavior)
 
 let predictive_scaling_max_capacity_buffer_of_xml i =
@@ -3732,7 +3728,7 @@ let retry_strategy_of_xml i =
   (match s with
    | "none" -> NONE
    | "retry-with-group-configuration" -> RETRY_WITH_GROUP_CONFIGURATION
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : retry_strategy)
 
 let requested_capacity_of_xml i =
@@ -4541,7 +4537,7 @@ let lifecycle_state_of_xml i =
    | "Pending:Proceed" -> PENDING_PROCEED
    | "Pending:Wait" -> PENDING_WAIT
    | "Pending" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : lifecycle_state)
 
 let global_timeout_of_xml i =
@@ -5169,10 +5165,7 @@ let associate_public_ip_address_of_xml i =
 
 let instance_metadata_http_tokens_state_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "required" -> Required
-   | "optional" -> Optional
-   | _ -> failwith "unknown enum value"
+  (match s with "required" -> Required | "optional" -> Optional | _ -> Unknown_value s
     : instance_metadata_http_tokens_state)
 
 let instance_metadata_http_put_response_hop_limit_of_xml i =
@@ -5180,7 +5173,7 @@ let instance_metadata_http_put_response_hop_limit_of_xml i =
 
 let instance_metadata_endpoint_state_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "enabled" -> Enabled | "disabled" -> Disabled | _ -> failwith "unknown enum value"
+  (match s with "enabled" -> Enabled | "disabled" -> Disabled | _ -> Unknown_value s
     : instance_metadata_endpoint_state)
 
 let instance_metadata_options_of_xml i =
@@ -5608,7 +5601,8 @@ let instance_of_xml i =
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
      health_status = Stdlib.Option.value (( ! ) r_health_status) ~default:"";
-     lifecycle_state = Smaws_Lib.Xml.Parse.required "LifecycleState" (( ! ) r_lifecycle_state) i;
+     lifecycle_state =
+       Stdlib.Option.value (( ! ) r_lifecycle_state) ~default:(Unknown_value "" : lifecycle_state);
      availability_zone_id = ( ! ) r_availability_zone_id;
      availability_zone = Stdlib.Option.value (( ! ) r_availability_zone) ~default:"";
      instance_type = ( ! ) r_instance_type;
@@ -5632,7 +5626,7 @@ let instance_refresh_status_of_xml i =
    | "Successful" -> Successful
    | "InProgress" -> InProgress
    | "Pending" -> Pending
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : instance_refresh_status)
 
 let instance_refresh_of_xml i =

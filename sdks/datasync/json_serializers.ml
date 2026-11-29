@@ -10,6 +10,7 @@ let verify_mode_to_yojson (x : verify_mode) =
   | NONE -> `String "NONE"
   | ONLY_FILES_TRANSFERRED -> `String "ONLY_FILES_TRANSFERRED"
   | POINT_IN_TIME_CONSISTENT -> `String "POINT_IN_TIME_CONSISTENT"
+  | Unknown_value v -> `String v
 
 let updated_efs_iam_role_arn_to_yojson = string_to_yojson
 let updated_efs_access_point_arn_to_yojson = string_to_yojson
@@ -17,13 +18,22 @@ let update_task_response_to_yojson = unit_to_yojson
 let task_arn_to_yojson = string_to_yojson
 
 let overwrite_mode_to_yojson (x : overwrite_mode) =
-  match x with NEVER -> `String "NEVER" | ALWAYS -> `String "ALWAYS"
+  match x with
+  | NEVER -> `String "NEVER"
+  | ALWAYS -> `String "ALWAYS"
+  | Unknown_value v -> `String v
 
 let atime_to_yojson (x : atime) =
-  match x with BEST_EFFORT -> `String "BEST_EFFORT" | NONE -> `String "NONE"
+  match x with
+  | BEST_EFFORT -> `String "BEST_EFFORT"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let mtime_to_yojson (x : mtime) =
-  match x with PRESERVE -> `String "PRESERVE" | NONE -> `String "NONE"
+  match x with
+  | PRESERVE -> `String "PRESERVE"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let uid_to_yojson (x : uid) =
   match x with
@@ -31,6 +41,7 @@ let uid_to_yojson (x : uid) =
   | NAME -> `String "NAME"
   | INT_VALUE -> `String "INT_VALUE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let gid_to_yojson (x : gid) =
   match x with
@@ -38,35 +49,56 @@ let gid_to_yojson (x : gid) =
   | NAME -> `String "NAME"
   | INT_VALUE -> `String "INT_VALUE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let preserve_deleted_files_to_yojson (x : preserve_deleted_files) =
-  match x with REMOVE -> `String "REMOVE" | PRESERVE -> `String "PRESERVE"
+  match x with
+  | REMOVE -> `String "REMOVE"
+  | PRESERVE -> `String "PRESERVE"
+  | Unknown_value v -> `String v
 
 let preserve_devices_to_yojson (x : preserve_devices) =
-  match x with PRESERVE -> `String "PRESERVE" | NONE -> `String "NONE"
+  match x with
+  | PRESERVE -> `String "PRESERVE"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let posix_permissions_to_yojson (x : posix_permissions) =
-  match x with PRESERVE -> `String "PRESERVE" | NONE -> `String "NONE"
+  match x with
+  | PRESERVE -> `String "PRESERVE"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let bytes_per_second_to_yojson = long_to_yojson
 
 let task_queueing_to_yojson (x : task_queueing) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let log_level_to_yojson (x : log_level) =
-  match x with TRANSFER -> `String "TRANSFER" | BASIC -> `String "BASIC" | OFF -> `String "OFF"
+  match x with
+  | TRANSFER -> `String "TRANSFER"
+  | BASIC -> `String "BASIC"
+  | OFF -> `String "OFF"
+  | Unknown_value v -> `String v
 
 let transfer_mode_to_yojson (x : transfer_mode) =
-  match x with ALL -> `String "ALL" | CHANGED -> `String "CHANGED"
+  match x with ALL -> `String "ALL" | CHANGED -> `String "CHANGED" | Unknown_value v -> `String v
 
 let smb_security_descriptor_copy_flags_to_yojson (x : smb_security_descriptor_copy_flags) =
   match x with
   | OWNER_DACL_SACL -> `String "OWNER_DACL_SACL"
   | OWNER_DACL -> `String "OWNER_DACL"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let object_tags_to_yojson (x : object_tags) =
-  match x with NONE -> `String "NONE" | PRESERVE -> `String "PRESERVE"
+  match x with
+  | NONE -> `String "NONE"
+  | PRESERVE -> `String "PRESERVE"
+  | Unknown_value v -> `String v
 
 let options_to_yojson (x : options) =
   assoc_to_yojson
@@ -92,7 +124,7 @@ let options_to_yojson (x : options) =
     ]
 
 let filter_type_to_yojson (x : filter_type) =
-  match x with SIMPLE_PATTERN -> `String "SIMPLE_PATTERN"
+  match x with SIMPLE_PATTERN -> `String "SIMPLE_PATTERN" | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 
@@ -107,7 +139,10 @@ let filter_list_to_yojson tree = list_to_yojson filter_rule_to_yojson tree
 let schedule_expression_cron_to_yojson = string_to_yojson
 
 let schedule_status_to_yojson (x : schedule_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let task_schedule_to_yojson (x : task_schedule) =
   assoc_to_yojson
@@ -118,8 +153,13 @@ let task_schedule_to_yojson (x : task_schedule) =
 
 let tag_value_to_yojson = string_to_yojson
 let log_group_arn_to_yojson = string_to_yojson
-let manifest_action_to_yojson (x : manifest_action) = match x with TRANSFER -> `String "TRANSFER"
-let manifest_format_to_yojson (x : manifest_format) = match x with CSV -> `String "CSV"
+
+let manifest_action_to_yojson (x : manifest_action) =
+  match x with TRANSFER -> `String "TRANSFER" | Unknown_value v -> `String v
+
+let manifest_format_to_yojson (x : manifest_format) =
+  match x with CSV -> `String "CSV" | Unknown_value v -> `String v
+
 let s3_subdirectory_to_yojson = string_to_yojson
 let iam_role_arn_to_yojson = string_to_yojson
 let s3_bucket_arn_to_yojson = string_to_yojson
@@ -158,15 +198,22 @@ let report_destination_to_yojson (x : report_destination) =
   assoc_to_yojson [ ("S3", option_to_yojson report_destination_s3_to_yojson x.s3) ]
 
 let report_output_type_to_yojson (x : report_output_type) =
-  match x with STANDARD -> `String "STANDARD" | SUMMARY_ONLY -> `String "SUMMARY_ONLY"
+  match x with
+  | STANDARD -> `String "STANDARD"
+  | SUMMARY_ONLY -> `String "SUMMARY_ONLY"
+  | Unknown_value v -> `String v
 
 let report_level_to_yojson (x : report_level) =
   match x with
   | SUCCESSES_AND_ERRORS -> `String "SUCCESSES_AND_ERRORS"
   | ERRORS_ONLY -> `String "ERRORS_ONLY"
+  | Unknown_value v -> `String v
 
 let object_version_ids_to_yojson (x : object_version_ids) =
-  match x with NONE -> `String "NONE" | INCLUDE -> `String "INCLUDE"
+  match x with
+  | NONE -> `String "NONE"
+  | INCLUDE -> `String "INCLUDE"
+  | Unknown_value v -> `String v
 
 let report_override_to_yojson (x : report_override) =
   assoc_to_yojson [ ("ReportLevel", option_to_yojson report_level_to_yojson x.report_level) ]
@@ -267,12 +314,16 @@ let smb_version_to_yojson (x : smb_version) =
   | SMB3 -> `String "SMB3"
   | SMB2 -> `String "SMB2"
   | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let smb_mount_options_to_yojson (x : smb_mount_options) =
   assoc_to_yojson [ ("Version", option_to_yojson smb_version_to_yojson x.version) ]
 
 let smb_authentication_type_to_yojson (x : smb_authentication_type) =
-  match x with KERBEROS -> `String "KERBEROS" | NTLM -> `String "NTLM"
+  match x with
+  | KERBEROS -> `String "KERBEROS"
+  | NTLM -> `String "NTLM"
+  | Unknown_value v -> `String v
 
 let server_ip_address_to_yojson = string_to_yojson
 let dns_ip_list_to_yojson tree = list_to_yojson server_ip_address_to_yojson tree
@@ -313,6 +364,7 @@ let s3_storage_class_to_yojson (x : s3_storage_class) =
   | ONEZONE_IA -> `String "ONEZONE_IA"
   | STANDARD_IA -> `String "STANDARD_IA"
   | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let s3_config_to_yojson (x : s3_config) =
   assoc_to_yojson
@@ -331,7 +383,7 @@ let update_location_object_storage_response_to_yojson = unit_to_yojson
 let object_storage_server_port_to_yojson = int_to_yojson
 
 let object_storage_server_protocol_to_yojson (x : object_storage_server_protocol) =
-  match x with HTTP -> `String "HTTP" | HTTPS -> `String "HTTPS"
+  match x with HTTP -> `String "HTTP" | HTTPS -> `String "HTTPS" | Unknown_value v -> `String v
 
 let object_storage_access_key_to_yojson = string_to_yojson
 let object_storage_secret_key_to_yojson = string_to_yojson
@@ -366,6 +418,7 @@ let nfs_version_to_yojson (x : nfs_version) =
   | NFS4_0 -> `String "NFS4_0"
   | NFS3 -> `String "NFS3"
   | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let nfs_mount_options_to_yojson (x : nfs_mount_options) =
   assoc_to_yojson [ ("Version", option_to_yojson nfs_version_to_yojson x.version) ]
@@ -403,6 +456,7 @@ let hdfs_rpc_protection_to_yojson (x : hdfs_rpc_protection) =
   | INTEGRITY -> `String "INTEGRITY"
   | AUTHENTICATION -> `String "AUTHENTICATION"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let hdfs_data_transfer_protection_to_yojson (x : hdfs_data_transfer_protection) =
   match x with
@@ -410,6 +464,7 @@ let hdfs_data_transfer_protection_to_yojson (x : hdfs_data_transfer_protection) 
   | INTEGRITY -> `String "INTEGRITY"
   | AUTHENTICATION -> `String "AUTHENTICATION"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let qop_configuration_to_yojson (x : qop_configuration) =
   assoc_to_yojson
@@ -420,7 +475,10 @@ let qop_configuration_to_yojson (x : qop_configuration) =
     ]
 
 let hdfs_authentication_type_to_yojson (x : hdfs_authentication_type) =
-  match x with KERBEROS -> `String "KERBEROS" | SIMPLE -> `String "SIMPLE"
+  match x with
+  | KERBEROS -> `String "KERBEROS"
+  | SIMPLE -> `String "SIMPLE"
+  | Unknown_value v -> `String v
 
 let hdfs_user_to_yojson = string_to_yojson
 
@@ -539,7 +597,7 @@ let update_location_efs_response_to_yojson = unit_to_yojson
 let efs_subdirectory_to_yojson = string_to_yojson
 
 let efs_in_transit_encryption_to_yojson (x : efs_in_transit_encryption) =
-  match x with TLS1_2 -> `String "TLS1_2" | NONE -> `String "NONE"
+  match x with TLS1_2 -> `String "TLS1_2" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let update_location_efs_request_to_yojson (x : update_location_efs_request) =
   assoc_to_yojson
@@ -557,17 +615,22 @@ let update_location_azure_blob_response_to_yojson = unit_to_yojson
 let azure_blob_subdirectory_to_yojson = string_to_yojson
 
 let azure_blob_authentication_type_to_yojson (x : azure_blob_authentication_type) =
-  match x with NONE -> `String "NONE" | SAS -> `String "SAS"
+  match x with NONE -> `String "NONE" | SAS -> `String "SAS" | Unknown_value v -> `String v
 
 let azure_blob_sas_token_to_yojson = string_to_yojson
 
 let azure_blob_sas_configuration_to_yojson (x : azure_blob_sas_configuration) =
   assoc_to_yojson [ ("Token", Some (azure_blob_sas_token_to_yojson x.token)) ]
 
-let azure_blob_type_to_yojson (x : azure_blob_type) = match x with BLOCK -> `String "BLOCK"
+let azure_blob_type_to_yojson (x : azure_blob_type) =
+  match x with BLOCK -> `String "BLOCK" | Unknown_value v -> `String v
 
 let azure_access_tier_to_yojson (x : azure_access_tier) =
-  match x with ARCHIVE -> `String "ARCHIVE" | COOL -> `String "COOL" | HOT -> `String "HOT"
+  match x with
+  | ARCHIVE -> `String "ARCHIVE"
+  | COOL -> `String "COOL"
+  | HOT -> `String "HOT"
+  | Unknown_value v -> `String v
 
 let update_location_azure_blob_request_to_yojson (x : update_location_azure_blob_request) =
   assoc_to_yojson
@@ -615,11 +678,15 @@ let task_status_to_yojson (x : task_status) =
   | QUEUED -> `String "QUEUED"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let schedule_disabled_reason_to_yojson = string_to_yojson
 
 let schedule_disabled_by_to_yojson (x : schedule_disabled_by) =
-  match x with SERVICE -> `String "SERVICE" | USER -> `String "USER"
+  match x with
+  | SERVICE -> `String "SERVICE"
+  | USER -> `String "USER"
+  | Unknown_value v -> `String v
 
 let task_schedule_details_to_yojson (x : task_schedule_details) =
   assoc_to_yojson
@@ -630,7 +697,10 @@ let task_schedule_details_to_yojson (x : task_schedule_details) =
     ]
 
 let task_mode_to_yojson (x : task_mode) =
-  match x with ENHANCED -> `String "ENHANCED" | BASIC -> `String "BASIC"
+  match x with
+  | ENHANCED -> `String "ENHANCED"
+  | BASIC -> `String "BASIC"
+  | Unknown_value v -> `String v
 
 let task_list_entry_to_yojson (x : task_list_entry) =
   assoc_to_yojson
@@ -644,7 +714,10 @@ let task_list_entry_to_yojson (x : task_list_entry) =
 let task_list_to_yojson tree = list_to_yojson task_list_entry_to_yojson tree
 
 let task_filter_name_to_yojson (x : task_filter_name) =
-  match x with CreationTime -> `String "CreationTime" | LocationId -> `String "LocationId"
+  match x with
+  | CreationTime -> `String "CreationTime"
+  | LocationId -> `String "LocationId"
+  | Unknown_value v -> `String v
 
 let filter_attribute_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_attribute_value_to_yojson tree
@@ -661,6 +734,7 @@ let operator_to_yojson (x : operator) =
   | IN -> `String "In"
   | NE -> `String "NotEquals"
   | EQ -> `String "Equals"
+  | Unknown_value v -> `String v
 
 let task_filter_to_yojson (x : task_filter) =
   assoc_to_yojson
@@ -682,6 +756,7 @@ let task_execution_status_to_yojson (x : task_execution_status) =
   | LAUNCHING -> `String "LAUNCHING"
   | CANCELLING -> `String "CANCELLING"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let duration_to_yojson = long_to_yojson
 
@@ -690,6 +765,7 @@ let phase_status_to_yojson (x : phase_status) =
   | ERROR -> `String "ERROR"
   | SUCCESS -> `String "SUCCESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let task_execution_result_detail_to_yojson (x : task_execution_result_detail) =
   assoc_to_yojson
@@ -838,6 +914,7 @@ let location_filter_name_to_yojson (x : location_filter_name) =
   | CreationTime -> `String "CreationTime"
   | LocationType -> `String "LocationType"
   | LocationUri -> `String "LocationUri"
+  | Unknown_value v -> `String v
 
 let location_filter_to_yojson (x : location_filter) =
   assoc_to_yojson
@@ -910,7 +987,10 @@ let list_locations_request_to_yojson (x : list_locations_request) =
     ]
 
 let agent_status_to_yojson (x : agent_status) =
-  match x with OFFLINE -> `String "OFFLINE" | ONLINE -> `String "ONLINE"
+  match x with
+  | OFFLINE -> `String "OFFLINE"
+  | ONLINE -> `String "ONLINE"
+  | Unknown_value v -> `String v
 
 let agent_list_entry_to_yojson (x : agent_list_entry) =
   assoc_to_yojson
@@ -1241,6 +1321,7 @@ let endpoint_type_to_yojson (x : endpoint_type) =
   | FIPS -> `String "FIPS"
   | PRIVATE_LINK -> `String "PRIVATE_LINK"
   | PUBLIC -> `String "PUBLIC"
+  | Unknown_value v -> `String v
 
 let describe_agent_response_to_yojson (x : describe_agent_response) =
   assoc_to_yojson

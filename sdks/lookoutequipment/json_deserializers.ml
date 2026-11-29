@@ -17,7 +17,7 @@ let model_promote_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "MANUAL" -> MANUAL
     | `String "MANAGED" -> MANAGED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelPromoteMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelPromoteMode")
      : model_promote_mode)
     : model_promote_mode)
@@ -151,7 +151,7 @@ let data_upload_frequency_of_yojson (tree : t) path =
     | `String "PT15M" -> PT15M
     | `String "PT10M" -> PT10M
     | `String "PT5M" -> PT5M
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataUploadFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataUploadFrequency")
      : data_upload_frequency)
     : data_upload_frequency)
@@ -316,7 +316,7 @@ let target_sampling_rate_of_yojson (tree : t) path =
     | `String "PT10S" -> PT10S
     | `String "PT5S" -> PT5S
     | `String "PT1S" -> PT1S
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetSamplingRate" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetSamplingRate")
      : target_sampling_rate)
     : target_sampling_rate)
@@ -360,8 +360,7 @@ let retraining_scheduler_status_of_yojson (tree : t) path =
     | `String "STOPPING" -> STOPPING
     | `String "RUNNING" -> RUNNING
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RetrainingSchedulerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RetrainingSchedulerStatus")
      : retraining_scheduler_status)
     : retraining_scheduler_status)
@@ -390,8 +389,7 @@ let inference_scheduler_status_of_yojson (tree : t) path =
     | `String "STOPPING" -> STOPPING
     | `String "RUNNING" -> RUNNING
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InferenceSchedulerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InferenceSchedulerStatus")
      : inference_scheduler_status)
     : inference_scheduler_status)
@@ -427,8 +425,7 @@ let statistical_issue_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "NO_ISSUE_DETECTED" -> NO_ISSUE_DETECTED
     | `String "POTENTIAL_ISSUE_DETECTED" -> POTENTIAL_ISSUE_DETECTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StatisticalIssueStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatisticalIssueStatus")
      : statistical_issue_status)
     : statistical_issue_status)
@@ -483,7 +480,7 @@ let ingestion_job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngestionJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngestionJobStatus")
      : ingestion_job_status)
     : ingestion_job_status)
@@ -568,13 +565,21 @@ let categorical_values_of_yojson tree path =
   ({
      number_of_category =
        option_of_yojson (value_for_key integer_of_yojson "NumberOfCategory") _list path;
-     status = value_for_key statistical_issue_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : statistical_issue_status)
+         statistical_issue_status_of_yojson "Status" _list path;
    }
     : categorical_values)
 
 let multiple_operating_modes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key statistical_issue_status_of_yojson "Status" _list path }
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : statistical_issue_status)
+         statistical_issue_status_of_yojson "Status" _list path;
+   }
     : multiple_operating_modes)
 
 let large_timestamp_gaps_of_yojson tree path =
@@ -584,7 +589,10 @@ let large_timestamp_gaps_of_yojson tree path =
        option_of_yojson (value_for_key integer_of_yojson "MaxTimestampGapInDays") _list path;
      number_of_large_timestamp_gaps =
        option_of_yojson (value_for_key integer_of_yojson "NumberOfLargeTimestampGaps") _list path;
-     status = value_for_key statistical_issue_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : statistical_issue_status)
+         statistical_issue_status_of_yojson "Status" _list path;
    }
     : large_timestamp_gaps)
 
@@ -593,7 +601,7 @@ let monotonicity_of_yojson (tree : t) path =
     | `String "STATIC" -> STATIC
     | `String "INCREASING" -> INCREASING
     | `String "DECREASING" -> DECREASING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Monotonicity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Monotonicity")
      : monotonicity)
     : monotonicity)
@@ -603,7 +611,10 @@ let monotonic_values_of_yojson tree path =
   ({
      monotonicity =
        option_of_yojson (value_for_key monotonicity_of_yojson "Monotonicity") _list path;
-     status = value_for_key statistical_issue_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : statistical_issue_status)
+         statistical_issue_status_of_yojson "Status" _list path;
    }
     : monotonic_values)
 
@@ -710,7 +721,7 @@ let model_version_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelVersionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelVersionStatus")
      : model_version_status)
     : model_version_status)
@@ -720,8 +731,7 @@ let model_version_source_type_of_yojson (tree : t) path =
     | `String "IMPORT" -> IMPORT
     | `String "RETRAINING" -> RETRAINING
     | `String "TRAINING" -> TRAINING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ModelVersionSourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelVersionSourceType")
      : model_version_source_type)
     : model_version_source_type)
@@ -731,7 +741,7 @@ let model_quality_of_yojson (tree : t) path =
     | `String "POOR_QUALITY_DETECTED" -> POOR_QUALITY_DETECTED
     | `String "CANNOT_DETERMINE_QUALITY" -> CANNOT_DETERMINE_QUALITY
     | `String "QUALITY_THRESHOLD_MET" -> QUALITY_THRESHOLD_MET
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelQuality" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelQuality")
      : model_quality)
     : model_quality)
@@ -766,7 +776,7 @@ let model_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelStatus")
      : model_status)
     : model_status)
@@ -960,7 +970,7 @@ let label_rating_of_yojson (tree : t) path =
     | `String "NEUTRAL" -> NEUTRAL
     | `String "NO_ANOMALY" -> NO_ANOMALY
     | `String "ANOMALY" -> ANOMALY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LabelRating" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LabelRating")
      : label_rating)
     : label_rating)
@@ -1053,8 +1063,7 @@ let latest_inference_result_of_yojson (tree : t) path =
   ((match tree with
     | `String "NORMAL" -> NORMAL
     | `String "ANOMALOUS" -> ANOMALOUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LatestInferenceResult" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LatestInferenceResult")
      : latest_inference_result)
     : latest_inference_result)
@@ -1123,8 +1132,7 @@ let inference_execution_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InferenceExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InferenceExecutionStatus")
      : inference_execution_status)
     : inference_execution_status)
@@ -1262,7 +1270,7 @@ let dataset_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "INGESTION_IN_PROGRESS" -> INGESTION_IN_PROGRESS
     | `String "CREATED" -> CREATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatasetStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatasetStatus")
      : dataset_status)
     : dataset_status)
@@ -1383,8 +1391,7 @@ let inference_data_import_strategy_of_yojson (tree : t) path =
     | `String "OVERWRITE" -> OVERWRITE
     | `String "ADD_WHEN_EMPTY" -> ADD_WHEN_EMPTY
     | `String "NO_IMPORT" -> NO_IMPORT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InferenceDataImportStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InferenceDataImportStrategy")
      : inference_data_import_strategy)
     : inference_data_import_strategy)
@@ -1522,7 +1529,7 @@ let auto_promotion_result_of_yojson (tree : t) path =
     | `String "RETRAINING_INTERNAL_ERROR" -> RETRAINING_INTERNAL_ERROR
     | `String "MODEL_NOT_PROMOTED" -> MODEL_NOT_PROMOTED
     | `String "MODEL_PROMOTED" -> MODEL_PROMOTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AutoPromotionResult" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoPromotionResult")
      : auto_promotion_result)
     : auto_promotion_result)
@@ -2118,7 +2125,10 @@ let create_label_request_of_yojson tree path =
      equipment = option_of_yojson (value_for_key equipment_of_yojson "Equipment") _list path;
      notes = option_of_yojson (value_for_key comments_of_yojson "Notes") _list path;
      fault_code = option_of_yojson (value_for_key fault_code_of_yojson "FaultCode") _list path;
-     rating = value_for_key label_rating_of_yojson "Rating" _list path;
+     rating =
+       value_for_key_or
+         ~default:(Unknown_value "" : label_rating)
+         label_rating_of_yojson "Rating" _list path;
      end_time =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -2202,7 +2212,9 @@ let create_inference_scheduler_request_of_yojson tree path =
              : inference_input_configuration)
          inference_input_configuration_of_yojson "DataInputConfiguration" _list path;
      data_upload_frequency =
-       value_for_key data_upload_frequency_of_yojson "DataUploadFrequency" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : data_upload_frequency)
+         data_upload_frequency_of_yojson "DataUploadFrequency" _list path;
      data_delay_offset_in_minutes =
        option_of_yojson
          (value_for_key data_delay_offset_in_minutes_of_yojson "DataDelayOffsetInMinutes")

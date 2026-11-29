@@ -4,6 +4,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_error_code =
@@ -17,6 +18,7 @@ type nonrec validation_exception_error_code =
   | INVALID_STRING_FORMAT [@ocaml.doc ""]
   | INVALID_ENUM_VALUE [@ocaml.doc ""]
   | REQUIRED_FIELD_MISSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -224,6 +226,7 @@ type nonrec benefit_application_status =
   | ACTION_REQUIRED [@ocaml.doc ""]
   | IN_REVIEW [@ocaml.doc ""]
   | PENDING_SUBMISSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec statuses = benefit_application_status list [@@ocaml.doc ""]
@@ -236,7 +239,10 @@ type nonrec benefit_application_stage = string [@@ocaml.doc ""]
 
 type nonrec stages = benefit_application_stage list [@@ocaml.doc ""]
 
-type nonrec resource_type = BENEFIT_ALLOCATION [@ocaml.doc ""] | OPPORTUNITY [@ocaml.doc ""]
+type nonrec resource_type =
+  | BENEFIT_ALLOCATION [@ocaml.doc ""]
+  | OPPORTUNITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recall_benefit_application_output = unit [@@ocaml.doc ""]
@@ -275,11 +281,16 @@ type nonrec fulfillment_type =
   | ACCESS [@ocaml.doc ""]
   | CASH [@ocaml.doc ""]
   | CREDITS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fulfillment_types = fulfillment_type list [@@ocaml.doc ""]
 
-type nonrec benefit_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec benefit_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec benefit_summary = {
   status : benefit_status option; [@ocaml.doc "The current status of the benefit."]
@@ -423,6 +434,7 @@ type nonrec benefit_allocation_status =
   | FULFILLED [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec benefit_allocation_name = string [@@ocaml.doc ""]
@@ -500,6 +512,7 @@ type nonrec file_type =
   | XLSX [@ocaml.doc ""]
   | DOCX [@ocaml.doc ""]
   | DOC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec file_detail = {
@@ -676,6 +689,7 @@ type nonrec currency_code =
   | ARS [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | AED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monetary_value = {
@@ -771,6 +785,8 @@ type nonrec fulfillment_details =
   | DisbursementDetails of disbursement_details
       [@ocaml.doc
         "Details about disbursement-based fulfillment, if applicable to this benefit allocation."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains comprehensive information about how a benefit allocation is fulfilled across different \
    fulfillment types."]

@@ -18,6 +18,7 @@ type nonrec record_type =
   | AAAA [@ocaml.doc ""]
   | A [@ocaml.doc ""]
   | SRV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec record_tt_l = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -109,7 +110,11 @@ type nonrec dns_config_change = {
   "A complex type that contains information about changes to the Route\194\16053 DNS records that \
    Cloud Map creates when you register an instance."]
 
-type nonrec health_check_type = TCP [@ocaml.doc ""] | HTTPS [@ocaml.doc ""] | HTTP [@ocaml.doc ""]
+type nonrec health_check_type =
+  | TCP [@ocaml.doc ""]
+  | HTTPS [@ocaml.doc ""]
+  | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_path = string [@@ocaml.doc ""]
@@ -375,7 +380,10 @@ type nonrec update_private_dns_namespace_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec custom_health_status = UNHEALTHY [@ocaml.doc ""] | HEALTHY [@ocaml.doc ""]
+type nonrec custom_health_status =
+  | UNHEALTHY [@ocaml.doc ""]
+  | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_instance_custom_health_status_request = {
@@ -485,9 +493,16 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec service_type_option = HTTP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_type_option =
+  | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec service_type = DNS [@ocaml.doc ""] | DNS_HTTP [@ocaml.doc ""] | HTTP [@ocaml.doc ""]
+type nonrec service_type =
+  | DNS [@ocaml.doc ""]
+  | DNS_HTTP [@ocaml.doc ""]
+  | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_account_id = string [@@ocaml.doc ""]
@@ -496,7 +511,10 @@ type nonrec service_name = string [@@ocaml.doc ""]
 
 type nonrec resource_count = int [@@ocaml.doc ""]
 
-type nonrec routing_policy = WEIGHTED [@ocaml.doc ""] | MULTIVALUE [@ocaml.doc ""]
+type nonrec routing_policy =
+  | WEIGHTED [@ocaml.doc ""]
+  | MULTIVALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dns_config = {
@@ -655,7 +673,10 @@ type nonrec service_summary = {
 
 type nonrec service_summaries_list = service_summary list [@@ocaml.doc ""]
 
-type nonrec service_filter_name = RESOURCE_OWNER [@ocaml.doc ""] | NAMESPACE_ID [@ocaml.doc ""]
+type nonrec service_filter_name =
+  | RESOURCE_OWNER [@ocaml.doc ""]
+  | NAMESPACE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -667,6 +688,7 @@ type nonrec filter_condition =
   | BETWEEN [@ocaml.doc ""]
   | IN [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_filter = {
@@ -1005,6 +1027,7 @@ type nonrec operation_status =
   | SUCCESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_summary = {
@@ -1047,6 +1070,7 @@ type nonrec operation_filter_name =
   | STATUS [@ocaml.doc ""]
   | SERVICE_ID [@ocaml.doc ""]
   | NAMESPACE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_filter = {
@@ -1122,6 +1146,7 @@ type nonrec namespace_type =
   | HTTP [@ocaml.doc ""]
   | DNS_PRIVATE [@ocaml.doc ""]
   | DNS_PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dns_properties = {
@@ -1200,6 +1225,7 @@ type nonrec namespace_filter_name =
   | HTTP_NAME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
   | TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec namespace_filter = {
@@ -1400,6 +1426,7 @@ type nonrec operation_type =
   | UPDATE_NAMESPACE [@ocaml.doc ""]
   | DELETE_NAMESPACE [@ocaml.doc ""]
   | CREATE_NAMESPACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec message = string [@@ocaml.doc ""]
@@ -1410,6 +1437,7 @@ type nonrec operation_target_type =
   | INSTANCE [@ocaml.doc ""]
   | SERVICE [@ocaml.doc ""]
   | NAMESPACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_targets_map = (operation_target_type * resource_id) list [@@ocaml.doc ""]
@@ -1545,6 +1573,7 @@ type nonrec health_status =
   | UNKNOWN [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_health_status_map = (resource_id * health_status) list [@@ocaml.doc ""]
@@ -1803,6 +1832,7 @@ type nonrec health_status_filter =
   | ALL [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec discover_instances_request = {

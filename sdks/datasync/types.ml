@@ -8,6 +8,7 @@ type nonrec verify_mode =
   | NONE [@ocaml.doc ""]
   | ONLY_FILES_TRANSFERRED [@ocaml.doc ""]
   | POINT_IN_TIME_CONSISTENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec updated_efs_iam_role_arn = string [@@ocaml.doc ""]
@@ -18,17 +19,30 @@ type nonrec update_task_response = unit [@@ocaml.doc ""]
 
 type nonrec task_arn = string [@@ocaml.doc ""]
 
-type nonrec overwrite_mode = NEVER [@ocaml.doc ""] | ALWAYS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec overwrite_mode =
+  | NEVER [@ocaml.doc ""]
+  | ALWAYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec atime = BEST_EFFORT [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec atime =
+  | BEST_EFFORT [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec mtime = PRESERVE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mtime =
+  | PRESERVE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec uid =
   | BOTH [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
   | INT_VALUE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec gid =
@@ -36,31 +50,60 @@ type nonrec gid =
   | NAME [@ocaml.doc ""]
   | INT_VALUE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec preserve_deleted_files = REMOVE [@ocaml.doc ""] | PRESERVE [@ocaml.doc ""]
+type nonrec preserve_deleted_files =
+  | REMOVE [@ocaml.doc ""]
+  | PRESERVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec preserve_devices = PRESERVE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec preserve_devices =
+  | PRESERVE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec posix_permissions = PRESERVE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec posix_permissions =
+  | PRESERVE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec bytes_per_second = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec task_queueing = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec log_level = TRANSFER [@ocaml.doc ""] | BASIC [@ocaml.doc ""] | OFF [@ocaml.doc ""]
+type nonrec task_queueing =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec transfer_mode = ALL [@ocaml.doc ""] | CHANGED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_level =
+  | TRANSFER [@ocaml.doc ""]
+  | BASIC [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec transfer_mode =
+  | ALL [@ocaml.doc ""]
+  | CHANGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec smb_security_descriptor_copy_flags =
   | OWNER_DACL_SACL [@ocaml.doc ""]
   | OWNER_DACL [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec object_tags = NONE [@ocaml.doc ""] | PRESERVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec object_tags =
+  | NONE [@ocaml.doc ""]
+  | PRESERVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec options = {
   object_tags : object_tags option;
@@ -267,7 +310,10 @@ type nonrec options = {
   \ You also can override your task options for each task execution. For example, you might want \
    to adjust the {!type-options.log_level} for an individual execution."]
 
-type nonrec filter_type = SIMPLE_PATTERN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec filter_type =
+  | SIMPLE_PATTERN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
 
@@ -288,7 +334,11 @@ type nonrec filter_list = filter_rule list [@@ocaml.doc ""]
 
 type nonrec schedule_expression_cron = string [@@ocaml.doc ""]
 
-type nonrec schedule_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec schedule_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_schedule = {
   status : schedule_status option;
@@ -324,9 +374,15 @@ type nonrec tag_value = string [@@ocaml.doc ""]
 
 type nonrec log_group_arn = string [@@ocaml.doc ""]
 
-type nonrec manifest_action = TRANSFER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec manifest_action =
+  | TRANSFER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec manifest_format = CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec manifest_format =
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_subdirectory = string [@@ocaml.doc ""]
 
@@ -418,13 +474,23 @@ type nonrec report_destination = {
   "Specifies where DataSync uploads your {{: \
    https://docs.aws.amazon.com/datasync/latest/userguide/task-reports.html }task report}."]
 
-type nonrec report_output_type = STANDARD [@ocaml.doc ""] | SUMMARY_ONLY [@ocaml.doc ""]
+type nonrec report_output_type =
+  | STANDARD [@ocaml.doc ""]
+  | SUMMARY_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec report_level = SUCCESSES_AND_ERRORS [@ocaml.doc ""] | ERRORS_ONLY [@ocaml.doc ""]
+type nonrec report_level =
+  | SUCCESSES_AND_ERRORS [@ocaml.doc ""]
+  | ERRORS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec object_version_ids = NONE [@ocaml.doc ""] | INCLUDE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec object_version_ids =
+  | NONE [@ocaml.doc ""]
+  | INCLUDE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec report_override = {
   report_level : report_level option;
@@ -658,6 +724,7 @@ type nonrec smb_version =
   | SMB3 [@ocaml.doc ""]
   | SMB2 [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec smb_mount_options = {
@@ -685,7 +752,10 @@ type nonrec smb_mount_options = {
   "Specifies the version of the Server Message Block (SMB) protocol that DataSync uses to access \
    an SMB file server."]
 
-type nonrec smb_authentication_type = KERBEROS [@ocaml.doc ""] | NTLM [@ocaml.doc ""]
+type nonrec smb_authentication_type =
+  | KERBEROS [@ocaml.doc ""]
+  | NTLM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec server_ip_address = string [@@ocaml.doc ""]
@@ -803,6 +873,7 @@ type nonrec s3_storage_class =
   | ONEZONE_IA [@ocaml.doc ""]
   | STANDARD_IA [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_config = {
@@ -847,7 +918,10 @@ type nonrec update_location_object_storage_response = unit [@@ocaml.doc ""]
 
 type nonrec object_storage_server_port = int [@@ocaml.doc ""]
 
-type nonrec object_storage_server_protocol = HTTP [@ocaml.doc ""] | HTTPS [@ocaml.doc ""]
+type nonrec object_storage_server_protocol =
+  | HTTP [@ocaml.doc ""]
+  | HTTPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec object_storage_access_key = string [@@ocaml.doc ""]
@@ -946,6 +1020,7 @@ type nonrec nfs_version =
   | NFS4_0 [@ocaml.doc ""]
   | NFS3 [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nfs_mount_options = {
@@ -1023,6 +1098,7 @@ type nonrec hdfs_rpc_protection =
   | INTEGRITY [@ocaml.doc ""]
   | AUTHENTICATION [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hdfs_data_transfer_protection =
@@ -1030,6 +1106,7 @@ type nonrec hdfs_data_transfer_protection =
   | INTEGRITY [@ocaml.doc ""]
   | AUTHENTICATION [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec qop_configuration = {
@@ -1047,7 +1124,10 @@ type nonrec qop_configuration = {
   "The Quality of Protection (QOP) configuration specifies the Remote Procedure Call (RPC) and \
    data transfer privacy settings configured on the Hadoop Distributed File System (HDFS) cluster."]
 
-type nonrec hdfs_authentication_type = KERBEROS [@ocaml.doc ""] | SIMPLE [@ocaml.doc ""]
+type nonrec hdfs_authentication_type =
+  | KERBEROS [@ocaml.doc ""]
+  | SIMPLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hdfs_user = string [@@ocaml.doc ""]
@@ -1360,7 +1440,10 @@ type nonrec update_location_efs_response = unit [@@ocaml.doc ""]
 
 type nonrec efs_subdirectory = string [@@ocaml.doc ""]
 
-type nonrec efs_in_transit_encryption = TLS1_2 [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec efs_in_transit_encryption =
+  | TLS1_2 [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_location_efs_request = {
@@ -1406,7 +1489,10 @@ type nonrec update_location_azure_blob_response = unit [@@ocaml.doc ""]
 
 type nonrec azure_blob_subdirectory = string [@@ocaml.doc ""]
 
-type nonrec azure_blob_authentication_type = NONE [@ocaml.doc ""] | SAS [@ocaml.doc ""]
+type nonrec azure_blob_authentication_type =
+  | NONE [@ocaml.doc ""]
+  | SAS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec azure_blob_sas_token = string [@@ocaml.doc ""]
@@ -1427,12 +1513,16 @@ type nonrec azure_blob_sas_configuration = {
    https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-sas-tokens \
    }SAS tokens} for accessing your Azure Blob Storage."]
 
-type nonrec azure_blob_type = BLOCK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec azure_blob_type =
+  | BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec azure_access_tier =
   | ARCHIVE [@ocaml.doc ""]
   | COOL [@ocaml.doc ""]
   | HOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_location_azure_blob_request = {
@@ -1518,11 +1608,16 @@ type nonrec task_status =
   | QUEUED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schedule_disabled_reason = string [@@ocaml.doc ""]
 
-type nonrec schedule_disabled_by = SERVICE [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec schedule_disabled_by =
+  | SERVICE [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_schedule_details = {
   disabled_by : schedule_disabled_by option;
@@ -1552,7 +1647,11 @@ type nonrec task_schedule_details = {
   "Provides information about your DataSync {{: \
    https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html }task schedule}."]
 
-type nonrec task_mode = ENHANCED [@ocaml.doc ""] | BASIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec task_mode =
+  | ENHANCED [@ocaml.doc ""]
+  | BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_list_entry = {
   task_mode : task_mode option;
@@ -1573,7 +1672,10 @@ type nonrec task_list_entry = {
 
 type nonrec task_list = task_list_entry list [@@ocaml.doc ""]
 
-type nonrec task_filter_name = CreationTime [@ocaml.doc ""] | LocationId [@ocaml.doc ""]
+type nonrec task_filter_name =
+  | CreationTime [@ocaml.doc ""]
+  | LocationId [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_attribute_value = string [@@ocaml.doc ""]
@@ -1591,6 +1693,7 @@ type nonrec operator =
   | IN [@ocaml.doc ""]
   | NE [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_filter = {
@@ -1625,6 +1728,7 @@ type nonrec task_execution_status =
   | LAUNCHING [@ocaml.doc ""]
   | CANCELLING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec duration = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1633,6 +1737,7 @@ type nonrec phase_status =
   | ERROR [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_execution_result_detail = {
@@ -1988,6 +2093,7 @@ type nonrec location_filter_name =
   | CreationTime [@ocaml.doc ""]
   | LocationType [@ocaml.doc ""]
   | LocationUri [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec location_filter = {
@@ -2102,7 +2208,11 @@ type nonrec list_locations_request = {
 }
 [@@ocaml.doc "ListLocationsRequest"]
 
-type nonrec agent_status = OFFLINE [@ocaml.doc ""] | ONLINE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec agent_status =
+  | OFFLINE [@ocaml.doc ""]
+  | ONLINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec agent_list_entry = {
   platform : platform option;
@@ -2994,6 +3104,7 @@ type nonrec endpoint_type =
   | FIPS [@ocaml.doc ""]
   | PRIVATE_LINK [@ocaml.doc ""]
   | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_agent_response = {

@@ -119,6 +119,7 @@ type nonrec queue_attribute_name =
   | VisibilityTimeout [@ocaml.doc ""]
   | Policy [@ocaml.doc ""]
   | All [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec queue_attribute_map = (queue_attribute_name * string_) list [@@ocaml.doc ""]
@@ -373,7 +374,9 @@ type nonrec message_system_attribute_value = {
    SendMessage.] \n\n\
   \  [Name], [type], [value] and the message body must not be empty or null."]
 
-type nonrec message_system_attribute_name_for_sends = AWSTraceHeader [@ocaml.doc ""]
+type nonrec message_system_attribute_name_for_sends =
+  | AWSTraceHeader [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec message_body_system_attribute_map =
@@ -788,6 +791,7 @@ type nonrec message_system_attribute_name =
   | SentTimestamp [@ocaml.doc ""]
   | SenderId [@ocaml.doc ""]
   | All [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec message_system_attribute_map = (message_system_attribute_name * string_) list

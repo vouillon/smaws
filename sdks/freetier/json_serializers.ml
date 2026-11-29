@@ -11,13 +11,14 @@ let validation_exception_to_yojson (x : validation_exception) =
 let account_id_to_yojson = string_to_yojson
 
 let account_plan_type_to_yojson (x : account_plan_type) =
-  match x with PAID -> `String "PAID" | FREE -> `String "FREE"
+  match x with PAID -> `String "PAID" | FREE -> `String "FREE" | Unknown_value v -> `String v
 
 let account_plan_status_to_yojson (x : account_plan_status) =
   match x with
   | EXPIRED -> `String "EXPIRED"
   | ACTIVE -> `String "ACTIVE"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let upgrade_account_plan_response_to_yojson (x : upgrade_account_plan_response) =
   assoc_to_yojson
@@ -44,7 +45,9 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
 
 let next_page_token_to_yojson = string_to_yojson
 let generic_double_to_yojson = double_to_yojson
-let currency_code_to_yojson (x : currency_code) = match x with USD -> `String "USD"
+
+let currency_code_to_yojson (x : currency_code) =
+  match x with USD -> `String "USD" | Unknown_value v -> `String v
 
 let monetary_amount_to_yojson (x : monetary_amount) =
   assoc_to_yojson
@@ -62,12 +65,15 @@ let match_option_to_yojson (x : match_option) =
   | ENDS_WITH -> `String "ENDS_WITH"
   | STARTS_WITH -> `String "STARTS_WITH"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let match_options_to_yojson tree = list_to_yojson match_option_to_yojson tree
 let activity_id_to_yojson = string_to_yojson
 
 let activity_reward_to_yojson (x : activity_reward) =
-  match x with Credit arg -> assoc_to_yojson [ ("credit", Some (monetary_amount_to_yojson arg)) ]
+  match x with
+  | Credit arg -> assoc_to_yojson [ ("credit", Some (monetary_amount_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "activity_reward: Unknown_value has no value to serialise"
 
 let activity_status_to_yojson (x : activity_status) =
   match x with
@@ -75,6 +81,7 @@ let activity_status_to_yojson (x : activity_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let activity_summary_to_yojson (x : activity_summary) =
   assoc_to_yojson
@@ -111,6 +118,7 @@ let language_code_to_yojson (x : language_code) =
   | ID_ID -> `String "id-ID"
   | EN_GB -> `String "en-GB"
   | EN_US -> `String "en-US"
+  | Unknown_value v -> `String v
 
 let list_account_activities_request_to_yojson (x : list_account_activities_request) =
   assoc_to_yojson
@@ -155,6 +163,7 @@ let dimension_to_yojson (x : dimension) =
   | USAGE_TYPE -> `String "USAGE_TYPE"
   | OPERATION -> `String "OPERATION"
   | SERVICE -> `String "SERVICE"
+  | Unknown_value v -> `String v
 
 let dimension_values_to_yojson (x : dimension_values) =
   assoc_to_yojson

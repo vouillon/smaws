@@ -93,6 +93,7 @@ type nonrec web_crawler_mode =
   | EVERYTHING [@ocaml.doc ""]
   | SUBDOMAINS [@ocaml.doc ""]
   | HOST_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec seed_url = string [@@ocaml.doc ""]
@@ -309,7 +310,10 @@ type nonrec web_crawler_configuration = {
 
 type nonrec warning_message = string [@@ocaml.doc ""]
 
-type nonrec warning_code = QUERY_LANGUAGE_INVALID_SYNTAX [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec warning_code =
+  | QUERY_LANGUAGE_INVALID_SYNTAX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec warning = {
   code : warning_code option;
@@ -338,7 +342,11 @@ type nonrec validation_exception = { message : error_message option [@ocaml.doc 
   "The input fails to satisfy the constraints set by the Amazon Kendra service. Please provide the \
    correct input and try again."]
 
-type nonrec key_location = SECRET_MANAGER [@ocaml.doc ""] | URL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_location =
+  | SECRET_MANAGER [@ocaml.doc ""]
+  | URL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec url = string [@@ocaml.doc ""]
 
@@ -404,7 +412,10 @@ type nonrec user_identity_configuration = {
 
 type nonrec user_id = string [@@ocaml.doc ""]
 
-type nonrec user_group_resolution_mode = NONE [@ocaml.doc ""] | AWS_SSO [@ocaml.doc ""]
+type nonrec user_group_resolution_mode =
+  | NONE [@ocaml.doc ""]
+  | AWS_SSO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_group_resolution_configuration = {
@@ -434,7 +445,10 @@ type nonrec user_group_resolution_configuration = {
   \  If you're using an Amazon Kendra Gen AI Enterprise Edition index, \
    {!type-user_group_resolution_configuration} isn't supported."]
 
-type nonrec user_context_policy = USER_TOKEN [@ocaml.doc ""] | ATTRIBUTE_FILTER [@ocaml.doc ""]
+type nonrec user_context_policy =
+  | USER_TOKEN [@ocaml.doc ""]
+  | ATTRIBUTE_FILTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec token = string [@@ocaml.doc ""]
@@ -557,7 +571,11 @@ type nonrec access_denied_exception = { message : error_message option [@ocaml.d
   "You don't have sufficient access to perform this action. Please ensure you have the required \
    permission policies and user accounts and try again."]
 
-type nonrec mode = LEARN_ONLY [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mode =
+  | LEARN_ONLY [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
 
@@ -583,7 +601,10 @@ type nonrec suggestable_config = {
 
 type nonrec suggestable_config_list = suggestable_config list [@@ocaml.doc ""]
 
-type nonrec attribute_suggestions_mode = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec attribute_suggestions_mode =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attribute_suggestions_update_config = {
@@ -699,13 +720,18 @@ type nonrec document_attribute_value_type =
   | LONG_VALUE [@ocaml.doc ""]
   | STRING_LIST_VALUE [@ocaml.doc ""]
   | STRING_VALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_metadata_boolean = bool [@@ocaml.doc ""]
 
 type nonrec duration = string [@@ocaml.doc ""]
 
-type nonrec order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec relevance = {
   value_importance_map : value_importance_map option;
@@ -874,7 +900,10 @@ type nonrec featured_results_set_name = string [@@ocaml.doc ""]
 
 type nonrec featured_results_set_description = string [@@ocaml.doc ""]
 
-type nonrec featured_results_set_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec featured_results_set_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_text = string [@@ocaml.doc ""]
@@ -1170,6 +1199,7 @@ type nonrec share_point_version =
   | SHAREPOINT_ONLINE [@ocaml.doc ""]
   | SHAREPOINT_2016 [@ocaml.doc ""]
   | SHAREPOINT_2013 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec share_point_url_list = url list [@@ocaml.doc ""]
@@ -1196,6 +1226,7 @@ type nonrec data_source_vpc_configuration = {
 type nonrec share_point_online_authentication_type =
   | OAUTH2 [@ocaml.doc ""]
   | HTTP_BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec share_point_configuration = {
@@ -1286,6 +1317,7 @@ type nonrec database_engine_type =
   | RDS_MYSQL [@ocaml.doc ""]
   | RDS_AURORA_POSTGRESQL [@ocaml.doc ""]
   | RDS_AURORA_MYSQL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec database_host = string [@@ocaml.doc ""]
@@ -1351,6 +1383,7 @@ type nonrec acl_configuration = {
 type nonrec query_identifiers_enclosing_option =
   | NONE [@ocaml.doc ""]
   | DOUBLE_QUOTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sql_configuration = {
@@ -1410,6 +1443,7 @@ type nonrec salesforce_standard_object_name =
   | CASE [@ocaml.doc ""]
   | CAMPAIGN [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec salesforce_standard_object_configuration = {
@@ -1439,6 +1473,7 @@ type nonrec salesforce_knowledge_article_state =
   | ARCHIVED [@ocaml.doc ""]
   | PUBLISHED [@ocaml.doc ""]
   | DRAFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec salesforce_knowledge_article_state_list = salesforce_knowledge_article_state list
@@ -1506,6 +1541,7 @@ type nonrec salesforce_knowledge_article_configuration = {
 type nonrec salesforce_chatter_feed_include_filter_type =
   | STANDARD_USER [@ocaml.doc ""]
   | ACTIVE_USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec salesforce_chatter_feed_include_filter_types =
@@ -1655,7 +1691,10 @@ type nonrec one_drive_configuration = {
 
 type nonrec service_now_host_url = string [@@ocaml.doc ""]
 
-type nonrec service_now_build_version_type = OTHERS [@ocaml.doc ""] | LONDON [@ocaml.doc ""]
+type nonrec service_now_build_version_type =
+  | OTHERS [@ocaml.doc ""]
+  | LONDON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_now_knowledge_article_filter_query = string [@@ocaml.doc ""]
@@ -1739,7 +1778,10 @@ type nonrec service_now_service_catalog_configuration = {
 [@@ocaml.doc
   "Provides the configuration information for crawling service catalog items in the ServiceNow site"]
 
-type nonrec service_now_authentication_type = OAUTH2 [@ocaml.doc ""] | HTTP_BASIC [@ocaml.doc ""]
+type nonrec service_now_authentication_type =
+  | OAUTH2 [@ocaml.doc ""]
+  | HTTP_BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_now_configuration = {
@@ -1778,7 +1820,11 @@ type nonrec service_now_configuration = {
 }
 [@@ocaml.doc "Provides the configuration information to connect to ServiceNow as your data source."]
 
-type nonrec confluence_version = SERVER [@ocaml.doc ""] | CLOUD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec confluence_version =
+  | SERVER [@ocaml.doc ""]
+  | CLOUD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec confluence_space_identifier = string [@@ocaml.doc ""]
 
@@ -1789,6 +1835,7 @@ type nonrec confluence_space_field_name =
   | SPACE_KEY [@ocaml.doc ""]
   | ITEM_TYPE [@ocaml.doc ""]
   | DISPLAY_URL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confluence_space_to_index_field_mapping = {
@@ -1864,6 +1911,7 @@ type nonrec confluence_page_field_name =
   | CREATED_DATE [@ocaml.doc ""]
   | CONTENT_STATUS [@ocaml.doc ""]
   | AUTHOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confluence_page_to_index_field_mapping = {
@@ -1912,6 +1960,7 @@ type nonrec confluence_blog_field_name =
   | ITEM_TYPE [@ocaml.doc ""]
   | DISPLAY_URL [@ocaml.doc ""]
   | AUTHOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confluence_blog_to_index_field_mapping = {
@@ -1965,6 +2014,7 @@ type nonrec confluence_attachment_field_name =
   | CREATED_DATE [@ocaml.doc ""]
   | CONTENT_TYPE [@ocaml.doc ""]
   | AUTHOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confluence_attachment_to_index_field_mapping = {
@@ -2012,7 +2062,10 @@ type nonrec confluence_attachment_configuration = {
   "Configuration of attachment settings for the Confluence data source. Attachment settings are \
    optional, if you don't specify settings attachments, Amazon Kendra won't index them."]
 
-type nonrec confluence_authentication_type = PAT [@ocaml.doc ""] | HTTP_BASIC [@ocaml.doc ""]
+type nonrec confluence_authentication_type =
+  | PAT [@ocaml.doc ""]
+  | HTTP_BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec confluence_configuration = {
@@ -2145,7 +2198,10 @@ type nonrec google_drive_configuration = {
 
 type nonrec file_system_id = string [@@ocaml.doc ""]
 
-type nonrec fsx_file_system_type = WINDOWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fsx_file_system_type =
+  | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fsx_configuration = {
   field_mappings : data_source_to_index_field_mapping_list option;
@@ -2215,6 +2271,7 @@ type nonrec slack_entity =
   | GROUP_MESSAGE [@ocaml.doc ""]
   | PRIVATE_CHANNEL [@ocaml.doc ""]
   | PUBLIC_CHANNEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec slack_entity_list = slack_entity list [@@ocaml.doc ""]
@@ -2486,6 +2543,7 @@ type nonrec issue_sub_entity =
   | WORKLOGS [@ocaml.doc ""]
   | ATTACHMENTS [@ocaml.doc ""]
   | COMMENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec issue_sub_entity_filter = issue_sub_entity list [@@ocaml.doc ""]
@@ -2616,7 +2674,11 @@ type nonrec on_premise_configuration = {
 [@@ocaml.doc
   "Provides the configuration information to connect to GitHub Enterprise Server (on premises)."]
 
-type nonrec type_ = ON_PREMISE [@ocaml.doc ""] | SAAS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec type_ =
+  | ON_PREMISE [@ocaml.doc ""]
+  | SAAS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec git_hub_document_crawl_properties = {
   crawl_pull_request_comment_attachment : boolean_ option;
@@ -2810,6 +2872,7 @@ type nonrec alfresco_entity =
   | DocumentLibrary [@ocaml.doc ""]
   | Blog [@ocaml.doc ""]
   | Wiki [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_filter = alfresco_entity list [@@ocaml.doc ""]
@@ -3023,6 +3086,7 @@ type nonrec condition_operator =
   | LessThan [@ocaml.doc ""]
   | GreaterThanOrEquals [@ocaml.doc ""]
   | GreaterThan [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_attribute_string_value = string [@@ocaml.doc ""]
@@ -3255,9 +3319,17 @@ type nonrec access_control_configuration_id = string [@@ocaml.doc ""]
 
 type nonrec access_control_configuration_name = string [@@ocaml.doc ""]
 
-type nonrec principal_type = GROUP [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec principal_type =
+  | GROUP [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec read_access_type = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec read_access_type =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec principal = {
   data_source_id : data_source_id option;
@@ -3354,6 +3426,7 @@ type nonrec thesaurus_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec thesaurus_summary = {
@@ -3368,7 +3441,10 @@ type nonrec thesaurus_summary = {
 
 type nonrec thesaurus_summary_items = thesaurus_summary list [@@ocaml.doc ""]
 
-type nonrec highlight_type = THESAURUS_SYNONYM [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec highlight_type =
+  | THESAURUS_SYNONYM [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec highlight = {
@@ -3506,7 +3582,10 @@ type nonrec suggestion_value = {
 }
 [@@ocaml.doc "The {!type-suggestion_text_with_highlights} structure information."]
 
-type nonrec suggestion_type = DOCUMENT_ATTRIBUTES [@ocaml.doc ""] | QUERY [@ocaml.doc ""]
+type nonrec suggestion_type =
+  | DOCUMENT_ATTRIBUTES [@ocaml.doc ""]
+  | QUERY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec suggestion_types = suggestion_type list [@@ocaml.doc ""]
@@ -3574,7 +3653,10 @@ type nonrec click_feedback = {
 
 type nonrec click_feedback_list = click_feedback list [@@ocaml.doc ""]
 
-type nonrec relevance_type = NOT_RELEVANT [@ocaml.doc ""] | RELEVANT [@ocaml.doc ""]
+type nonrec relevance_type =
+  | NOT_RELEVANT [@ocaml.doc ""]
+  | RELEVANT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec relevance_feedback = {
@@ -3622,6 +3704,7 @@ type nonrec document_status =
   | INDEXED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status = {
@@ -3694,7 +3777,11 @@ type nonrec spell_corrected_query = {
 
 type nonrec spell_corrected_query_list = spell_corrected_query list [@@ocaml.doc ""]
 
-type nonrec sort_order = ASC [@ocaml.doc ""] | DESC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | ASC [@ocaml.doc ""]
+  | DESC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sorting_configuration = {
   sort_order : sort_order;
@@ -3744,6 +3831,7 @@ type nonrec score_confidence =
   | MEDIUM [@ocaml.doc ""]
   | HIGH [@ocaml.doc ""]
   | VERY_HIGH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Enumeration for query score confidence."]
 
 type nonrec score_attributes = {
@@ -3938,7 +4026,10 @@ type nonrec resource_already_exist_exception = { message : error_message option 
   "The resource you want to use already exists. Please check you have provided the correct \
    resource and try again."]
 
-type nonrec query_suggestions_status = UPDATING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec query_suggestions_status =
+  | UPDATING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_suggestions_id = string [@@ocaml.doc ""]
@@ -3950,6 +4041,7 @@ type nonrec query_suggestions_block_list_status =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec query_suggestions_block_list_summary = {
@@ -3976,11 +4068,18 @@ type nonrec query_result_type =
   | ANSWER [@ocaml.doc ""]
   | QUESTION_ANSWER [@ocaml.doc ""]
   | DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec query_result_format = TEXT [@ocaml.doc ""] | TABLE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec query_result_format =
+  | TEXT [@ocaml.doc ""]
+  | TABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec additional_result_attribute_value_type = TEXT_WITH_HIGHLIGHTS_VALUE [@ocaml.doc ""]
+type nonrec additional_result_attribute_value_type =
+  | TEXT_WITH_HIGHLIGHTS_VALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec additional_result_attribute_value = {
@@ -4234,6 +4333,7 @@ type nonrec missing_attribute_key_strategy =
   | EXPAND [@ocaml.doc ""]
   | COLLAPSE [@ocaml.doc ""]
   | IGNORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec expand_configuration = {
@@ -4462,11 +4562,16 @@ type nonrec principal_mapping_status =
   | PROCESSING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_id = string [@@ocaml.doc ""]
 
-type nonrec persona = VIEWER [@ocaml.doc ""] | OWNER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec persona =
+  | VIEWER [@ocaml.doc ""]
+  | OWNER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec personas_summary = {
   updated_at : timestamp option;
@@ -4508,6 +4613,7 @@ type nonrec metric_type =
   | QUERIES_BY_ZERO_RESULT_RATE [@ocaml.doc ""]
   | QUERIES_BY_ZERO_CLICK_RATE [@ocaml.doc ""]
   | QUERIES_BY_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec max_results_integer_for_list_thesauri_request = int [@@ocaml.doc ""]
@@ -4619,6 +4725,7 @@ type nonrec index_edition =
   | GEN_AI_ENTERPRISE_EDITION [@ocaml.doc ""]
   | ENTERPRISE_EDITION [@ocaml.doc ""]
   | DEVELOPER_EDITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec index_status =
@@ -4628,6 +4735,7 @@ type nonrec index_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec index_configuration_summary = {
@@ -4764,12 +4872,14 @@ type nonrec faq_status =
   | ACTIVE [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec faq_file_format =
   | JSON [@ocaml.doc ""]
   | CSV_WITH_HEADER [@ocaml.doc ""]
   | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec faq_summary = {
@@ -4823,9 +4933,13 @@ type nonrec experience_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec endpoint_type = HOME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec endpoint_type =
+  | HOME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec endpoint = string [@@ocaml.doc ""]
 
@@ -4885,7 +4999,11 @@ type nonrec list_experiences_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec entity_type = GROUP [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec entity_type =
+  | GROUP [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec entity_display_data = {
   last_name : name_type option; [@ocaml.doc "The last name of the user."]
@@ -4977,6 +5095,7 @@ type nonrec data_source_type =
   | DATABASE [@ocaml.doc ""]
   | SHAREPOINT [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_source_status =
@@ -4985,6 +5104,7 @@ type nonrec data_source_status =
   | FAILED [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_source_summary = {
@@ -5042,9 +5162,13 @@ type nonrec data_source_sync_job_status =
   | SYNCING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec error_code = INVALID_REQUEST [@ocaml.doc ""] | INTERNAL_ERROR [@ocaml.doc ""]
+type nonrec error_code =
+  | INVALID_REQUEST [@ocaml.doc ""]
+  | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_source_sync_job_metrics = {
@@ -5185,6 +5309,7 @@ type nonrec interval =
   | ONE_WEEK_AGO [@ocaml.doc ""]
   | THIS_WEEK [@ocaml.doc ""]
   | THIS_MONTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec indexed_question_answers_count = int [@@ocaml.doc ""]
@@ -5442,6 +5567,7 @@ type nonrec content_type =
   | MS_WORD [@ocaml.doc ""]
   | HTML [@ocaml.doc ""]
   | PDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document = {

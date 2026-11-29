@@ -16,7 +16,7 @@ let include_detail_of_yojson (tree : t) path =
   ((match tree with
     | `String "FULL" -> FULL
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IncludeDetail" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IncludeDetail")
      : include_detail)
     : include_detail)
@@ -27,7 +27,7 @@ let level_of_yojson (tree : t) path =
     | `String "INFO" -> INFO
     | `String "ERROR" -> ERROR
     | `String "OFF" -> OFF
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Level" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Level")
      : level)
     : level)
@@ -140,7 +140,7 @@ let replication_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReplicationState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReplicationState")
      : replication_state)
     : replication_state)
@@ -176,7 +176,7 @@ let endpoint_state_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "CREATING" -> CREATING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EndpointState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EndpointState")
      : endpoint_state)
     : endpoint_state)
@@ -230,7 +230,7 @@ let connection_state_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "UPDATING" -> UPDATING
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionState")
      : connection_state)
     : connection_state)
@@ -260,8 +260,7 @@ let connection_authorization_type_of_yojson (tree : t) path =
     | `String "API_KEY" -> API_KEY
     | `String "OAUTH_CLIENT_CREDENTIALS" -> OAUTH_CLIENT_CREDENTIALS
     | `String "BASIC" -> BASIC
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConnectionAuthorizationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionAuthorizationType")
      : connection_authorization_type)
     : connection_authorization_type)
@@ -300,8 +299,7 @@ let connection_o_auth_http_method_of_yojson (tree : t) path =
     | `String "PUT" -> PUT
     | `String "POST" -> POST
     | `String "GET" -> GET
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConnectionOAuthHttpMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionOAuthHttpMethod")
      : connection_o_auth_http_method)
     : connection_o_auth_http_method)
@@ -504,7 +502,7 @@ let archive_state_of_yojson (tree : t) path =
     | `String "CREATING" -> CREATING
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ArchiveState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveState")
      : archive_state)
     : archive_state)
@@ -553,7 +551,7 @@ let api_destination_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ApiDestinationState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApiDestinationState")
      : api_destination_state)
     : api_destination_state)
@@ -585,8 +583,7 @@ let api_destination_http_method_of_yojson (tree : t) path =
     | `String "HEAD" -> HEAD
     | `String "GET" -> GET
     | `String "POST" -> POST
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ApiDestinationHttpMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApiDestinationHttpMethod")
      : api_destination_http_method)
     : api_destination_http_method)
@@ -716,7 +713,7 @@ let launch_type_of_yojson (tree : t) path =
     | `String "EXTERNAL" -> EXTERNAL
     | `String "FARGATE" -> FARGATE
     | `String "EC2" -> EC2
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LaunchType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LaunchType")
      : launch_type)
     : launch_type)
@@ -727,7 +724,7 @@ let assign_public_ip_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssignPublicIp" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssignPublicIp")
      : assign_public_ip)
     : assign_public_ip)
@@ -780,8 +777,7 @@ let placement_constraint_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "memberOf" -> MEMBER_OF
     | `String "distinctInstance" -> DISTINCT_INSTANCE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PlacementConstraintType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PlacementConstraintType")
      : placement_constraint_type)
     : placement_constraint_type)
@@ -807,8 +803,7 @@ let placement_strategy_type_of_yojson (tree : t) path =
     | `String "binpack" -> BINPACK
     | `String "spread" -> SPREAD
     | `String "random" -> RANDOM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PlacementStrategyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PlacementStrategyType")
      : placement_strategy_type)
     : placement_strategy_type)
@@ -828,7 +823,7 @@ let placement_strategies_of_yojson tree path = list_of_yojson placement_strategy
 let propagate_tags_of_yojson (tree : t) path =
   ((match tree with
     | `String "TASK_DEFINITION" -> TASK_DEFINITION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PropagateTags" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PropagateTags")
      : propagate_tags)
     : propagate_tags)
@@ -1092,7 +1087,7 @@ let replay_state_of_yojson (tree : t) path =
     | `String "CANCELLING" -> CANCELLING
     | `String "RUNNING" -> RUNNING
     | `String "STARTING" -> STARTING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReplayState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReplayState")
      : replay_state)
     : replay_state)
@@ -1161,7 +1156,7 @@ let rule_state_of_yojson (tree : t) path =
         ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleState")
      : rule_state)
     : rule_state)
@@ -1495,7 +1490,7 @@ let event_source_state_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "ACTIVE" -> ACTIVE
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventSourceState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventSourceState")
      : event_source_state)
     : event_source_state)
@@ -2520,7 +2515,10 @@ let create_connection_o_auth_request_parameters_of_yojson tree path =
        option_of_yojson
          (value_for_key connection_http_parameters_of_yojson "OAuthHttpParameters")
          _list path;
-     http_method = value_for_key connection_o_auth_http_method_of_yojson "HttpMethod" _list path;
+     http_method =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_o_auth_http_method)
+         connection_o_auth_http_method_of_yojson "HttpMethod" _list path;
      authorization_endpoint =
        value_for_key_or ~default:"" https_endpoint_of_yojson "AuthorizationEndpoint" _list path;
      client_parameters =
@@ -2594,7 +2592,9 @@ let create_connection_request_of_yojson tree path =
              : create_connection_auth_request_parameters)
          create_connection_auth_request_parameters_of_yojson "AuthParameters" _list path;
      authorization_type =
-       value_for_key connection_authorization_type_of_yojson "AuthorizationType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_authorization_type)
+         connection_authorization_type_of_yojson "AuthorizationType" _list path;
      description =
        option_of_yojson (value_for_key connection_description_of_yojson "Description") _list path;
      name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path;
@@ -2652,7 +2652,10 @@ let create_api_destination_request_of_yojson tree path =
          (value_for_key api_destination_invocation_rate_limit_per_second_of_yojson
             "InvocationRateLimitPerSecond")
          _list path;
-     http_method = value_for_key api_destination_http_method_of_yojson "HttpMethod" _list path;
+     http_method =
+       value_for_key_or
+         ~default:(Unknown_value "" : api_destination_http_method)
+         api_destination_http_method_of_yojson "HttpMethod" _list path;
      invocation_endpoint =
        value_for_key_or ~default:"" https_endpoint_of_yojson "InvocationEndpoint" _list path;
      connection_arn =

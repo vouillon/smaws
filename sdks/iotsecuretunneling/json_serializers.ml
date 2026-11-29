@@ -22,7 +22,7 @@ let tunnel_id_to_yojson = string_to_yojson
 let tunnel_arn_to_yojson = string_to_yojson
 
 let tunnel_status_to_yojson (x : tunnel_status) =
-  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN"
+  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN" | Unknown_value v -> `String v
 
 let description_to_yojson = string_to_yojson
 let date_type_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -41,7 +41,10 @@ let tunnel_summary_to_yojson (x : tunnel_summary) =
 let tunnel_summary_list_to_yojson tree = list_to_yojson tunnel_summary_to_yojson tree
 
 let connection_status_to_yojson (x : connection_status) =
-  match x with DISCONNECTED -> `String "DISCONNECTED" | CONNECTED -> `String "CONNECTED"
+  match x with
+  | DISCONNECTED -> `String "DISCONNECTED"
+  | CONNECTED -> `String "CONNECTED"
+  | Unknown_value v -> `String v
 
 let connection_state_to_yojson (x : connection_state) =
   assoc_to_yojson
@@ -121,6 +124,7 @@ let client_mode_to_yojson (x : client_mode) =
   | ALL -> `String "ALL"
   | DESTINATION -> `String "DESTINATION"
   | SOURCE -> `String "SOURCE"
+  | Unknown_value v -> `String v
 
 let rotate_tunnel_access_token_request_to_yojson (x : rotate_tunnel_access_token_request) =
   assoc_to_yojson

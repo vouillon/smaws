@@ -10,6 +10,7 @@ let day_of_week_to_yojson (x : day_of_week) =
   | WED -> `String "WED"
   | TUE -> `String "TUE"
   | MON -> `String "MON"
+  | Unknown_value v -> `String v
 
 let hour_of_day_to_yojson = int_to_yojson
 let minute_of_hour_to_yojson = int_to_yojson
@@ -36,6 +37,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "FIELD_VALIDATION_FAILED"
   | CANNOT_PARSE -> `String "CANNOT_PARSE"
   | UNKNOWN_OPERATION -> `String "UNKNOWN_OPERATION"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -318,7 +320,10 @@ let start_engagement_request_to_yojson (x : start_engagement_request) =
 let stage_index_to_yojson = int_to_yojson
 
 let shift_type_to_yojson (x : shift_type) =
-  match x with OVERRIDDEN -> `String "OVERRIDDEN" | REGULAR -> `String "REGULAR"
+  match x with
+  | OVERRIDDEN -> `String "OVERRIDDEN"
+  | REGULAR -> `String "REGULAR"
+  | Unknown_value v -> `String v
 
 let shift_details_to_yojson (x : shift_details) =
   assoc_to_yojson
@@ -521,6 +526,7 @@ let contact_type_to_yojson (x : contact_type) =
   | ONCALL_SCHEDULE -> `String "ONCALL_SCHEDULE"
   | ESCALATION -> `String "ESCALATION"
   | PERSONAL -> `String "PERSONAL"
+  | Unknown_value v -> `String v
 
 let resolution_contact_to_yojson (x : resolution_contact) =
   assoc_to_yojson
@@ -553,6 +559,7 @@ let receipt_type_to_yojson (x : receipt_type) =
   | READ -> `String "READ"
   | ERROR -> `String "ERROR"
   | DELIVERED -> `String "DELIVERED"
+  | Unknown_value v -> `String v
 
 let receipt_info_to_yojson = string_to_yojson
 
@@ -641,10 +648,17 @@ let list_contacts_request_to_yojson (x : list_contacts_request) =
     ]
 
 let channel_type_to_yojson (x : channel_type) =
-  match x with EMAIL -> `String "EMAIL" | VOICE -> `String "VOICE" | SMS -> `String "SMS"
+  match x with
+  | EMAIL -> `String "EMAIL"
+  | VOICE -> `String "VOICE"
+  | SMS -> `String "SMS"
+  | Unknown_value v -> `String v
 
 let activation_status_to_yojson (x : activation_status) =
-  match x with NOT_ACTIVATED -> `String "NOT_ACTIVATED" | ACTIVATED -> `String "ACTIVATED"
+  match x with
+  | NOT_ACTIVATED -> `String "NOT_ACTIVATED"
+  | ACTIVATED -> `String "ACTIVATED"
+  | Unknown_value v -> `String v
 
 let contact_channel_to_yojson (x : contact_channel) =
   assoc_to_yojson
@@ -890,12 +904,18 @@ let activate_contact_channel_request_to_yojson (x : activate_contact_channel_req
 let accept_page_result_to_yojson = unit_to_yojson
 
 let accept_type_to_yojson (x : accept_type) =
-  match x with READ -> `String "READ" | DELIVERED -> `String "DELIVERED"
+  match x with
+  | READ -> `String "READ"
+  | DELIVERED -> `String "DELIVERED"
+  | Unknown_value v -> `String v
 
 let accept_code_to_yojson = string_to_yojson
 
 let accept_code_validation_to_yojson (x : accept_code_validation) =
-  match x with ENFORCE -> `String "ENFORCE" | IGNORE -> `String "IGNORE"
+  match x with
+  | ENFORCE -> `String "ENFORCE"
+  | IGNORE -> `String "IGNORE"
+  | Unknown_value v -> `String v
 
 let accept_page_request_to_yojson (x : accept_page_request) =
   assoc_to_yojson

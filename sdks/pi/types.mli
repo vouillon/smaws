@@ -1,6 +1,10 @@
 type nonrec untag_resource_response = unit [@@ocaml.doc ""]
 
-type nonrec service_type = DOCDB [@ocaml.doc ""] | RDS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_type =
+  | DOCDB [@ocaml.doc ""]
+  | RDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec amazon_resource_name = string [@@ocaml.doc ""]
 
@@ -37,7 +41,11 @@ type nonrec invalid_argument_exception = { message : error_string option [@ocaml
 type nonrec internal_service_error = { message : error_string option [@ocaml.doc ""] }
 [@@ocaml.doc "The request failed due to an unknown error."]
 
-type nonrec text_format = MARKDOWN [@ocaml.doc ""] | PLAIN_TEXT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec text_format =
+  | MARKDOWN [@ocaml.doc ""]
+  | PLAIN_TEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
 
@@ -80,7 +88,11 @@ type nonrec tag_resource_request = {
 
 type nonrec string_ = string [@@ocaml.doc ""]
 
-type nonrec severity = HIGH [@ocaml.doc ""] | MEDIUM [@ocaml.doc ""] | LOW [@ocaml.doc ""]
+type nonrec severity =
+  | HIGH [@ocaml.doc ""]
+  | MEDIUM [@ocaml.doc ""]
+  | LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sanitized_string = string [@@ocaml.doc ""]
@@ -159,7 +171,10 @@ type nonrec recommendation_list = recommendation list [@@ocaml.doc ""]
 
 type nonrec recommendation_id_list = string_ list [@@ocaml.doc ""]
 
-type nonrec period_alignment = START_TIME [@ocaml.doc ""] | END_TIME [@ocaml.doc ""]
+type nonrec period_alignment =
+  | START_TIME [@ocaml.doc ""]
+  | END_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
@@ -188,6 +203,7 @@ type nonrec analysis_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analysis_report_summary = {
@@ -385,6 +401,7 @@ type nonrec fine_grained_action =
   | GET_RESOURCE_METRICS [@ocaml.doc ""]
   | GET_DIMENSION_KEY_DETAILS [@ocaml.doc ""]
   | DESCRIBE_DIMENSION_KEYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authorized_actions_list = fine_grained_action list [@@ocaml.doc ""]
@@ -703,6 +720,7 @@ type nonrec feature_status =
   | UNSUPPORTED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec feature_metadata = {
@@ -749,7 +767,11 @@ type nonrec get_resource_metadata_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec context_type = CONTEXTUAL [@ocaml.doc ""] | CAUSAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec context_type =
+  | CONTEXTUAL [@ocaml.doc ""]
+  | CAUSAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec descriptive_string = string [@@ocaml.doc ""]
 
@@ -842,7 +864,10 @@ type nonrec get_performance_analysis_report_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec accept_language = EN_US [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec accept_language =
+  | EN_US [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec get_performance_analysis_report_request = {
   accept_language : accept_language option;
@@ -874,6 +899,7 @@ type nonrec detail_status =
   | UNAVAILABLE [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dimension_key_detail = {

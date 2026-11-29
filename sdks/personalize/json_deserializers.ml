@@ -275,8 +275,7 @@ let ranking_influence_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FRESHNESS" -> FRESHNESS
     | `String "POPULARITY" -> POPULARITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RankingInfluenceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RankingInfluenceType")
      : ranking_influence_type)
     : ranking_influence_type)
@@ -355,7 +354,7 @@ let training_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MANUAL" -> MANUAL
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TrainingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrainingType")
      : training_type)
     : training_type)
@@ -365,7 +364,7 @@ let training_mode_of_yojson (tree : t) path =
     | `String "AUTOTRAIN" -> AUTOTRAIN
     | `String "UPDATE" -> UPDATE
     | `String "FULL" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TrainingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrainingMode")
      : training_mode)
     : training_mode)
@@ -619,8 +618,7 @@ let objective_sensitivity_of_yojson (tree : t) path =
     | `String "HIGH" -> HIGH
     | `String "MEDIUM" -> MEDIUM
     | `String "LOW" -> LOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ObjectiveSensitivity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ObjectiveSensitivity")
      : objective_sensitivity)
     : objective_sensitivity)
@@ -785,7 +783,7 @@ let domain_of_yojson (tree : t) path =
   ((match tree with
     | `String "VIDEO_ON_DEMAND" -> VIDEO_ON_DEMAND
     | `String "ECOMMERCE" -> ECOMMERCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Domain" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Domain")
      : domain)
     : domain)
@@ -891,7 +889,7 @@ let recipe_type_of_yojson = string_of_yojson
 let recipe_provider_of_yojson (tree : t) path =
   ((match tree with
     | `String "SERVICE" -> SERVICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RecipeProvider" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecipeProvider")
      : recipe_provider)
     : recipe_provider)
@@ -1207,7 +1205,7 @@ let import_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "INCREMENTAL" -> INCREMENTAL
     | `String "FULL" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportMode")
      : import_mode)
     : import_mode)
@@ -1438,8 +1436,7 @@ let batch_inference_job_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "THEME_GENERATION" -> THEME_GENERATION
     | `String "BATCH_INFERENCE" -> BATCH_INFERENCE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BatchInferenceJobMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchInferenceJobMode")
      : batch_inference_job_mode)
     : batch_inference_job_mode)
@@ -1497,7 +1494,7 @@ let ingestion_mode_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "PUT" -> PUT
     | `String "BULK" -> BULK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngestionMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngestionMode")
      : ingestion_mode)
     : ingestion_mode)

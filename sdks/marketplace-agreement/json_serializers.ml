@@ -7,6 +7,7 @@ let payment_request_approval_strategy_to_yojson (x : payment_request_approval_st
   match x with
   | WAIT_FOR_APPROVAL -> `String "WAIT_FOR_APPROVAL"
   | AUTO_APPROVE_ON_EXPIRATION -> `String "AUTO_APPROVE_ON_EXPIRATION"
+  | Unknown_value v -> `String v
 
 let iso8601_duration_to_yojson = string_to_yojson
 
@@ -130,6 +131,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | MISSING_INVOICE_ID -> `String "MISSING_INVOICE_ID"
   | BILLING_ADJUSTMENTS_LIMIT_EXCEEDED -> `String "BILLING_ADJUSTMENTS_LIMIT_EXCEEDED"
   | MISSING_BILLING_ADJUSTMENTS -> `String "MISSING_BILLING_ADJUSTMENTS"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -214,6 +216,7 @@ let resource_type_to_yojson (x : resource_type) =
   | AGREEMENT_PROPOSAL -> `String "AgreementProposal"
   | AGREEMENT_REQUEST -> `String "AgreementRequest"
   | AGREEMENT -> `String "Agreement"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -247,6 +250,7 @@ let access_denied_exception_reason_to_yojson (x : access_denied_exception_reason
   | FAILED_KYC_COMPLIANCE -> `String "FAILED_KYC_COMPLIANCE"
   | DENIED_BY_PRIVATE_MARKETPLACE_POLICY -> `String "DENIED_BY_PRIVATE_MARKETPLACE_POLICY"
   | INVALID_ACCOUNT_STATE -> `String "INVALID_ACCOUNT_STATE"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -261,9 +265,13 @@ let timing_to_yojson (x : timing) =
   | BILLING_PERIOD -> `String "BILLING_PERIOD"
   | SCHEDULED -> `String "SCHEDULED"
   | ON_ACCEPTANCE -> `String "ON_ACCEPTANCE"
+  | Unknown_value v -> `String v
 
 let tax_estimation_to_yojson (x : tax_estimation) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let tax_configuration_to_yojson (x : tax_configuration) =
   assoc_to_yojson [ ("taxEstimation", option_to_yojson tax_estimation_to_yojson x.tax_estimation) ]
@@ -287,7 +295,10 @@ let support_term_to_yojson (x : support_term) =
     ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let sort_by_to_yojson = string_to_yojson
 
@@ -320,6 +331,7 @@ let payment_request_status_to_yojson (x : payment_request_status) =
   | PENDING_APPROVAL -> `String "PENDING_APPROVAL"
   | VALIDATION_FAILED -> `String "VALIDATION_FAILED"
   | VALIDATING -> `String "VALIDATING"
+  | Unknown_value v -> `String v
 
 let payment_request_name_to_yojson = string_to_yojson
 let payment_request_description_to_yojson = string_to_yojson
@@ -363,6 +375,7 @@ let agreement_cancellation_request_status_to_yojson (x : agreement_cancellation_
   | REJECTED -> `String "REJECTED"
   | APPROVED -> `String "APPROVED"
   | PENDING_APPROVAL -> `String "PENDING_APPROVAL"
+  | Unknown_value v -> `String v
 
 let agreement_cancellation_request_reason_code_to_yojson
     (x : agreement_cancellation_request_reason_code) =
@@ -375,6 +388,7 @@ let agreement_cancellation_request_reason_code_to_yojson
   | TEST_AGREEMENT -> `String "TEST_AGREEMENT"
   | REPLACING_AGREEMENT -> `String "REPLACING_AGREEMENT"
   | INCORRECT_TERMS_ACCEPTED -> `String "INCORRECT_TERMS_ACCEPTED"
+  | Unknown_value v -> `String v
 
 let agreement_cancellation_request_description_to_yojson = string_to_yojson
 
@@ -457,6 +471,7 @@ let agreement_status_to_yojson (x : agreement_status) =
   | CANCELLED -> `String "CANCELLED"
   | ARCHIVED -> `String "ARCHIVED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let entitlement_to_yojson (x : entitlement) =
   assoc_to_yojson
@@ -568,6 +583,8 @@ let requested_term_configuration_to_yojson (x : requested_term_configuration) =
           ( "configurableUpfrontPricingTermConfiguration",
             Some (configurable_upfront_pricing_term_configuration_to_yojson arg) );
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "requested_term_configuration: Unknown_value has no value to serialise"
 
 let requested_term_to_yojson (x : requested_term) =
   assoc_to_yojson
@@ -716,6 +733,7 @@ let billing_adjustment_status_to_yojson (x : billing_adjustment_status) =
   | COMPLETED -> `String "COMPLETED"
   | VALIDATION_FAILED -> `String "VALIDATION_FAILED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let billing_adjustment_summary_to_yojson (x : billing_adjustment_summary) =
   assoc_to_yojson
@@ -784,7 +802,10 @@ let invoice_billing_period_to_yojson (x : invoice_billing_period) =
     ]
 
 let invoice_type_to_yojson (x : invoice_type) =
-  match x with CREDIT_MEMO -> `String "CREDIT_MEMO" | INVOICE -> `String "INVOICE"
+  match x with
+  | CREDIT_MEMO -> `String "CREDIT_MEMO"
+  | INVOICE -> `String "INVOICE"
+  | Unknown_value v -> `String v
 
 let invoicing_entity_to_yojson (x : invoicing_entity) =
   assoc_to_yojson
@@ -822,7 +843,7 @@ let list_agreement_invoice_line_items_output_to_yojson
     ]
 
 let line_item_group_by_to_yojson (x : line_item_group_by) =
-  match x with INVOICE_ID -> `String "INVOICE_ID"
+  match x with INVOICE_ID -> `String "INVOICE_ID" | Unknown_value v -> `String v
 
 let list_agreement_invoice_line_items_input_to_yojson (x : list_agreement_invoice_line_items_input)
     =
@@ -947,7 +968,11 @@ let itemized_charge_to_yojson (x : itemized_charge) =
 let itemized_charge_list_to_yojson tree = list_to_yojson itemized_charge_to_yojson tree
 
 let intent_to_yojson (x : intent) =
-  match x with REPLACE -> `String "REPLACE" | AMEND -> `String "AMEND" | NEW -> `String "NEW"
+  match x with
+  | REPLACE -> `String "REPLACE"
+  | AMEND -> `String "AMEND"
+  | NEW -> `String "NEW"
+  | Unknown_value v -> `String v
 
 let grant_item_to_yojson (x : grant_item) =
   assoc_to_yojson
@@ -968,6 +993,7 @@ let billing_adjustment_reason_code_to_yojson (x : billing_adjustment_reason_code
   | TEST_ENVIRONMENT_CHARGES -> `String "TEST_ENVIRONMENT_CHARGES"
   | INCORRECT_METERING -> `String "INCORRECT_METERING"
   | INCORRECT_TERMS_ACCEPTED -> `String "INCORRECT_TERMS_ACCEPTED"
+  | Unknown_value v -> `String v
 
 let billing_adjustment_status_message_to_yojson = string_to_yojson
 
@@ -1083,6 +1109,7 @@ let accepted_term_to_yojson (x : accepted_term) =
   | RenewalTerm arg -> assoc_to_yojson [ ("renewalTerm", Some (renewal_term_to_yojson arg)) ]
   | SupportTerm arg -> assoc_to_yojson [ ("supportTerm", Some (support_term_to_yojson arg)) ]
   | LegalTerm arg -> assoc_to_yojson [ ("legalTerm", Some (legal_term_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "accepted_term: Unknown_value has no value to serialise"
 
 let accepted_term_list_to_yojson tree = list_to_yojson accepted_term_to_yojson tree
 
@@ -1137,6 +1164,7 @@ let agreement_entitlement_status_to_yojson (x : agreement_entitlement_status) =
   | PENDING -> `String "PENDING"
   | SCHEDULED -> `String "SCHEDULED"
   | PROVISIONED -> `String "PROVISIONED"
+  | Unknown_value v -> `String v
 
 let agreement_entitlement_status_reason_code_to_yojson
     (x : agreement_entitlement_status_reason_code) =
@@ -1150,6 +1178,7 @@ let agreement_entitlement_status_reason_code_to_yojson
   | INVALID_PAYMENT_INSTRUMENT -> `String "INVALID_PAYMENT_INSTRUMENT"
   | FUTURE_START_DATE -> `String "FUTURE_START_DATE"
   | PROVISIONING_IN_PROGRESS -> `String "PROVISIONING_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let aws_arn_to_yojson = string_to_yojson
 
@@ -1361,6 +1390,7 @@ let billing_adjustment_error_code_to_yojson (x : billing_adjustment_error_code) 
   | RESOURCE_NOT_FOUND_EXCEPTION -> `String "RESOURCE_NOT_FOUND_EXCEPTION"
   | VALIDATION_EXCEPTION -> `String "VALIDATION_EXCEPTION"
   | CONFLICT_EXCEPTION -> `String "CONFLICT_EXCEPTION"
+  | Unknown_value v -> `String v
 
 let billing_adjustment_description_to_yojson = string_to_yojson
 

@@ -3,6 +3,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -28,16 +29,25 @@ type nonrec validation_exception = {
 type nonrec throttling_exception = { message : Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc ""] }
 [@@ocaml.doc "The request was denied due to request throttling."]
 
-type nonrec severity = CRITICAL [@ocaml.doc ""] | WARNING [@ocaml.doc ""] | INFO [@ocaml.doc ""]
+type nonrec severity =
+  | CRITICAL [@ocaml.doc ""]
+  | WARNING [@ocaml.doc ""]
+  | INFO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_name =
   | TYPE [@ocaml.doc ""]
   | SEVERITY [@ocaml.doc ""]
   | FEATURE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec match_option = NOT_EQUALS [@ocaml.doc ""] | EQUALS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec match_option =
+  | NOT_EQUALS [@ocaml.doc ""]
+  | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
 
@@ -90,6 +100,7 @@ type nonrec action_type =
   | CREATE_BUDGET [@ocaml.doc ""]
   | CREATE_ANOMALY_MONITOR [@ocaml.doc ""]
   | ADD_ALTERNATE_BILLING_CONTACT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_id = string [@@ocaml.doc ""]
@@ -105,6 +116,7 @@ type nonrec feature =
   | COST_ANOMALY_DETECTION [@ocaml.doc ""]
   | BUDGETS [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec context = (Smaws_Lib.Smithy_api.Types.string_ * Smaws_Lib.Smithy_api.Types.string_) list

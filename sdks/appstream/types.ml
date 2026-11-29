@@ -34,6 +34,7 @@ type nonrec visibility_type =
   | SHARED [@ocaml.doc ""]
   | PRIVATE [@ocaml.doc ""]
   | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec username = string [@@ocaml.doc ""]
@@ -43,6 +44,7 @@ type nonrec authentication_type =
   | USERPOOL [@ocaml.doc ""]
   | SAML [@ocaml.doc ""]
   | API [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
@@ -68,6 +70,7 @@ type nonrec user_stack_association_error_code =
   | DIRECTORY_NOT_FOUND [@ocaml.doc ""]
   | USER_NAME_NOT_FOUND [@ocaml.doc ""]
   | STACK_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_stack_association_error = {
@@ -97,9 +100,14 @@ type nonrec action =
   | FILE_UPLOAD [@ocaml.doc ""]
   | CLIPBOARD_COPY_TO_LOCAL_DEVICE [@ocaml.doc ""]
   | CLIPBOARD_COPY_FROM_LOCAL_DEVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec permission = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec permission =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec user_setting = {
   maximum_length : integer option;
@@ -156,6 +164,7 @@ type nonrec user_control_mode =
   | DISABLED [@ocaml.doc ""]
   | VIEW_STOP [@ocaml.doc ""]
   | VIEW_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The user control mode for agent sessions.\n\n\
   \ \n\
@@ -167,12 +176,16 @@ type nonrec usb_device_filter_string = string [@@ocaml.doc ""]
 
 type nonrec usb_device_filter_strings = usb_device_filter_string list [@@ocaml.doc ""]
 
-type nonrec usage_report_schedule = DAILY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec usage_report_schedule =
+  | DAILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec usage_report_execution_error_code =
   | INTERNAL_SERVICE_ERROR [@ocaml.doc ""]
   | ACCESS_DENIED [@ocaml.doc ""]
   | RESOURCE_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec last_report_generation_execution_error = {
@@ -232,7 +245,11 @@ type nonrec url_redirection_config = {
 
 type nonrec name = string [@@ocaml.doc ""]
 
-type nonrec theme_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec theme_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec theme_title_text = string [@@ocaml.doc ""]
 
@@ -241,6 +258,7 @@ type nonrec theme_styling =
   | PINK [@ocaml.doc ""]
   | BLUE [@ocaml.doc ""]
   | LIGHT_BLUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec theme_footer_link_display_name = string [@@ocaml.doc ""]
@@ -306,7 +324,10 @@ type nonrec s3_location = {
 }
 [@@ocaml.doc "Describes the S3 location."]
 
-type nonrec theme_attribute = FOOTER_LINKS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec theme_attribute =
+  | FOOTER_LINKS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec theme_attributes = theme_attribute list [@@ocaml.doc ""]
 
@@ -366,6 +387,7 @@ type nonrec storage_connector_type =
   | ONE_DRIVE [@ocaml.doc ""]
   | GOOGLE_DRIVE [@ocaml.doc ""]
   | HOMEFOLDERS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of storage connector."]
 
 type nonrec resource_identifier = string [@@ocaml.doc ""]
@@ -395,6 +417,7 @@ type nonrec feedback_ur_l = string [@@ocaml.doc ""]
 type nonrec stack_error_code =
   | INTERNAL_SERVICE_ERROR [@ocaml.doc ""]
   | STORAGE_CONNECTOR_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_error = {
@@ -424,7 +447,10 @@ type nonrec application_settings_response = {
 }
 [@@ocaml.doc "Describes the persistent application settings for users of a stack."]
 
-type nonrec access_endpoint_type = STREAMING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_endpoint_type =
+  | STREAMING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec access_endpoint = {
   vpce_id : string_ option;
@@ -445,7 +471,11 @@ type nonrec embed_host_domain = string [@@ocaml.doc ""]
 
 type nonrec embed_host_domains = embed_host_domain list [@@ocaml.doc ""]
 
-type nonrec preferred_protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec preferred_protocol =
+  | UDP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec streaming_experience_settings = {
   preferred_protocol : preferred_protocol option;
@@ -468,6 +498,7 @@ type nonrec agent_action =
   | FORWARD_MCP_TOOLS [@ocaml.doc ""]
   | COMPUTER_INPUT [@ocaml.doc ""]
   | COMPUTER_VISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The type of agent action.\n\n\
   \ \n\
@@ -492,13 +523,18 @@ type nonrec agent_access_setting_list = agent_access_setting list [@@ocaml.doc "
 
 type nonrec s3_bucket_arn = string [@@ocaml.doc ""]
 
-type nonrec screen_resolution = W_1280xH_720 [@ocaml.doc ""]
+type nonrec screen_resolution =
+  | W_1280xH_720 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The screen resolution for the agent streaming environment.\n\n\
   \ \n\
    {ul {- W_1280xH_720 - 1280 x 720 pixels.}}"]
 
-type nonrec screen_image_format = JPEG [@ocaml.doc ""] | PNG [@ocaml.doc ""]
+type nonrec screen_image_format =
+  | JPEG [@ocaml.doc ""]
+  | PNG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The image format for agent screen captures.\n\n\
   \ \n\
@@ -597,6 +633,7 @@ type nonrec stack_attribute =
   | STORAGE_CONNECTOR_GOOGLE_DRIVE [@ocaml.doc ""]
   | STORAGE_CONNECTOR_HOMEFOLDERS [@ocaml.doc ""]
   | STORAGE_CONNECTORS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The stack attributes to delete.\n\n\
   \ \n\
@@ -727,6 +764,7 @@ type nonrec fleet_type =
   | ELASTIC [@ocaml.doc ""]
   | ON_DEMAND [@ocaml.doc ""]
   | ALWAYS_ON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compute_capacity_status = {
@@ -778,6 +816,7 @@ type nonrec fleet_state =
   | STOPPING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_error_code =
@@ -812,6 +851,7 @@ type nonrec fleet_error_code =
   | IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION [@ocaml.doc ""]
   | IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION [@ocaml.doc ""]
   | IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet_error = {
@@ -836,7 +876,11 @@ type nonrec domain_join_info = {
   "Describes the configuration information required to join fleets and image builders to Microsoft \
    Active Directory domains."]
 
-type nonrec stream_view = DESKTOP [@ocaml.doc ""] | APP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec stream_view =
+  | DESKTOP [@ocaml.doc ""]
+  | APP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec platform_type =
   | UBUNTU_PRO_2404 [@ocaml.doc ""]
@@ -848,6 +892,7 @@ type nonrec platform_type =
   | WINDOWS_SERVER_2019 [@ocaml.doc ""]
   | WINDOWS_SERVER_2016 [@ocaml.doc ""]
   | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fleet = {
@@ -1004,6 +1049,7 @@ type nonrec fleet_attribute =
   | DOMAIN_JOIN_INFO [@ocaml.doc ""]
   | VPC_CONFIGURATION_SECURITY_GROUP_IDS [@ocaml.doc ""]
   | VPC_CONFIGURATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The fleet attribute."]
 
 type nonrec fleet_attributes = fleet_attribute list [@@ocaml.doc ""]
@@ -1151,7 +1197,11 @@ type nonrec request_limit_exceeded_exception = { message : error_message option 
   "WorkSpaces Applications can\226\128\153t process the request right now because the Describe \
    calls from your AWS account are being throttled by Amazon EC2. Try again later."]
 
-type nonrec app_visibility = ASSOCIATED [@ocaml.doc ""] | ALL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec app_visibility =
+  | ASSOCIATED [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec entitlement_attribute = {
   value : string_;
@@ -1234,6 +1284,7 @@ type nonrec certificate_based_auth_status =
   | ENABLED_NO_DIRECTORY_LOGIN_FALLBACK [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_based_auth_properties = {
@@ -1339,6 +1390,7 @@ type nonrec update_application_result = { application : application option [@oca
 type nonrec application_attribute =
   | WORKING_DIRECTORY [@ocaml.doc ""]
   | LAUNCH_PARAMETERS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_attributes = application_attribute list [@@ocaml.doc ""]
@@ -1363,13 +1415,17 @@ type nonrec update_application_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec app_block_builder_platform_type = WINDOWS_SERVER_2019 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec app_block_builder_platform_type =
+  | WINDOWS_SERVER_2019 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec app_block_builder_state =
   | STOPPED [@ocaml.doc ""]
   | STOPPING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_error = {
@@ -1381,7 +1437,9 @@ type nonrec resource_error = {
 
 type nonrec resource_errors = resource_error list [@@ocaml.doc ""]
 
-type nonrec app_block_builder_state_change_reason_code = INTERNAL_ERROR [@ocaml.doc ""]
+type nonrec app_block_builder_state_change_reason_code =
+  | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec app_block_builder_state_change_reason = {
@@ -1430,6 +1488,7 @@ type nonrec app_block_builder_attribute =
   | VPC_CONFIGURATION_SECURITY_GROUP_IDS [@ocaml.doc ""]
   | ACCESS_ENDPOINTS [@ocaml.doc ""]
   | IAM_ROLE_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec app_block_builder_attributes = app_block_builder_attribute list [@@ocaml.doc ""]
@@ -1531,11 +1590,13 @@ type nonrec image_builder_state =
   | RUNNING [@ocaml.doc ""]
   | UPDATING_AGENT [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_builder_state_change_reason_code =
   | IMAGE_UNAVAILABLE [@ocaml.doc ""]
   | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_builder_state_change_reason = {
@@ -1562,7 +1623,10 @@ type nonrec network_access_configuration = {
 
 type nonrec appstream_agent_version = string [@@ocaml.doc ""]
 
-type nonrec latest_appstream_agent_version = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""]
+type nonrec latest_appstream_agent_version =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_builder = {
@@ -1717,6 +1781,7 @@ type nonrec software_deployment_status =
   | INSTALLED [@ocaml.doc ""]
   | PENDING_INSTALLATION [@ocaml.doc ""]
   | STAGED_FOR_INSTALLATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_details = {
@@ -1774,15 +1839,20 @@ type nonrec session_state =
   | EXPIRED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Possible values for the state of a streaming session."]
 
-type nonrec session_connection_state = NOT_CONNECTED [@ocaml.doc ""] | CONNECTED [@ocaml.doc ""]
+type nonrec session_connection_state =
+  | NOT_CONNECTED [@ocaml.doc ""]
+  | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_drain_status =
   | NOT_APPLICABLE [@ocaml.doc ""]
   | DRAINING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Possible values for the drain status of a streaming instance."]
 
 type nonrec session = {
@@ -1865,6 +1935,7 @@ type nonrec export_image_task_state =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | EXPORTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_image_task = {
@@ -2291,6 +2362,7 @@ type nonrec image_state =
   | FAILED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_state_change_reason_code =
@@ -2299,6 +2371,7 @@ type nonrec image_state_change_reason_code =
   | IMAGE_COPY_FAILURE [@ocaml.doc ""]
   | IMAGE_BUILDER_NOT_AVAILABLE [@ocaml.doc ""]
   | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_state_change_reason = {
@@ -2309,13 +2382,23 @@ type nonrec image_state_change_reason = {
 
 type nonrec applications = application list [@@ocaml.doc ""]
 
-type nonrec dynamic_app_providers_enabled = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec dynamic_app_providers_enabled =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_shared_with_others = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""]
+type nonrec image_shared_with_others =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_type = BYOL [@ocaml.doc ""] | NATIVE [@ocaml.doc ""] | CUSTOM [@ocaml.doc ""]
+type nonrec image_type =
+  | BYOL [@ocaml.doc ""]
+  | NATIVE [@ocaml.doc ""]
+  | CUSTOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The image type is the type of AppStream image resource."]
 
 type nonrec image = {
@@ -2607,9 +2690,17 @@ type nonrec describe_application_fleet_associations_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec packaging_type = APPSTREAM2 [@ocaml.doc ""] | CUSTOM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec packaging_type =
+  | APPSTREAM2 [@ocaml.doc ""]
+  | CUSTOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec app_block_state = ACTIVE [@ocaml.doc ""] | INACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec app_block_state =
+  | ACTIVE [@ocaml.doc ""]
+  | INACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec app_block = {
   app_block_errors : error_details_list option; [@ocaml.doc "The errors of the app block."]
@@ -2807,7 +2898,11 @@ type nonrec delete_app_block_request = { name : name [@ocaml.doc "The name of th
 
 type nonrec create_user_result = unit [@@ocaml.doc ""]
 
-type nonrec message_action = RESEND [@ocaml.doc ""] | SUPPRESS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec message_action =
+  | RESEND [@ocaml.doc ""]
+  | SUPPRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec create_user_request = {
   authentication_type : authentication_type;
@@ -3021,6 +3116,7 @@ type nonrec image_import_display_name = string [@@ocaml.doc ""]
 type nonrec agent_software_version =
   | ALWAYS_LATEST [@ocaml.doc ""]
   | CURRENT_LATEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The image type is the type of AppStream image resource."]
 
 type nonrec app_name = string [@@ocaml.doc ""]

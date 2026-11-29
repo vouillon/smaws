@@ -341,7 +341,7 @@ let set_endpoint_attributes_input_to_query path (x : set_endpoint_attributes_inp
 let sms_sandbox_phone_number_verification_status_to_query path
     (x : sms_sandbox_phone_number_verification_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Verified -> "Verified" | Pending -> "Pending")
+    (match x with Verified -> "Verified" | Pending -> "Pending" | Unknown_value v -> v)
 
 let sms_sandbox_phone_number_to_query path (x : sms_sandbox_phone_number) =
   List.concat
@@ -364,7 +364,8 @@ let route_type_to_query path (x : route_type) =
     (match x with
     | Premium -> "Premium"
     | Promotional -> "Promotional"
-    | Transactional -> "Transactional")
+    | Transactional -> "Transactional"
+    | Unknown_value v -> v)
 
 let remove_permission_input_to_query path (x : remove_permission_input) =
   List.concat
@@ -643,7 +644,7 @@ let iso2_country_code_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.s
 
 let number_capability_to_query path (x : number_capability) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with VOICE -> "VOICE" | MMS -> "MMS" | SMS -> "SMS")
+    (match x with VOICE -> "VOICE" | MMS -> "MMS" | SMS -> "SMS" | Unknown_value v -> v)
 
 let number_capability_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" number_capability_to_query path xs
@@ -901,7 +902,8 @@ let language_code_string_to_query path (x : language_code_string) =
     | Es_ES -> "es-ES"
     | Es_419 -> "es-419"
     | En_GB -> "en-GB"
-    | En_US -> "en-US")
+    | En_US -> "en-US"
+    | Unknown_value v -> v)
 
 let invalid_state_exception_to_query path (x : invalid_state_exception) =
   List.concat

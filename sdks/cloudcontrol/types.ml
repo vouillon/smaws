@@ -4,7 +4,11 @@ type nonrec identifier = string [@@ocaml.doc ""]
 
 type nonrec request_token = string [@@ocaml.doc ""]
 
-type nonrec operation = CREATE [@ocaml.doc ""] | DELETE [@ocaml.doc ""] | UPDATE [@ocaml.doc ""]
+type nonrec operation =
+  | CREATE [@ocaml.doc ""]
+  | DELETE [@ocaml.doc ""]
+  | UPDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_status =
@@ -14,6 +18,7 @@ type nonrec operation_status =
   | FAILED [@ocaml.doc ""]
   | CANCEL_IN_PROGRESS [@ocaml.doc ""]
   | CANCEL_COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -39,6 +44,7 @@ type nonrec handler_error_code =
   | SERVICE_TIMEOUT [@ocaml.doc ""]
   | NETWORK_FAILURE [@ocaml.doc ""]
   | INTERNAL_FAILURE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec progress_event = {

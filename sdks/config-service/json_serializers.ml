@@ -572,6 +572,7 @@ let resource_type_to_yojson (x : resource_type) =
   | Host -> `String "AWS::EC2::Host"
   | EIP -> `String "AWS::EC2::EIP"
   | CustomerGateway -> `String "AWS::EC2::CustomerGateway"
+  | Unknown_value v -> `String v
 
 let resource_name_to_yojson = string_to_yojson
 
@@ -698,6 +699,7 @@ let member_account_rule_status_to_yojson (x : member_account_rule_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
   | CREATE_SUCCESSFUL -> `String "CREATE_SUCCESSFUL"
+  | Unknown_value v -> `String v
 
 let status_detail_filters_to_yojson (x : status_detail_filters) =
   assoc_to_yojson
@@ -725,7 +727,7 @@ let base_resource_id_to_yojson = string_to_yojson
 let resource_configuration_to_yojson = string_to_yojson
 
 let resource_configuration_schema_type_to_yojson (x : resource_configuration_schema_type) =
-  match x with CFN_RESOURCE_SCHEMA -> `String "CFN_RESOURCE_SCHEMA"
+  match x with CFN_RESOURCE_SCHEMA -> `String "CFN_RESOURCE_SCHEMA" | Unknown_value v -> `String v
 
 let resource_details_to_yojson (x : resource_details) =
   assoc_to_yojson
@@ -748,7 +750,10 @@ let evaluation_context_to_yojson (x : evaluation_context) =
     ]
 
 let evaluation_mode_to_yojson (x : evaluation_mode) =
-  match x with PROACTIVE -> `String "PROACTIVE" | DETECTIVE -> `String "DETECTIVE"
+  match x with
+  | PROACTIVE -> `String "PROACTIVE"
+  | DETECTIVE -> `String "DETECTIVE"
+  | Unknown_value v -> `String v
 
 let evaluation_timeout_to_yojson = int_to_yojson
 let client_token_to_yojson = string_to_yojson
@@ -1030,10 +1035,10 @@ let put_remediation_exceptions_request_to_yojson (x : put_remediation_exceptions
     ]
 
 let remediation_target_type_to_yojson (x : remediation_target_type) =
-  match x with SSM_DOCUMENT -> `String "SSM_DOCUMENT"
+  match x with SSM_DOCUMENT -> `String "SSM_DOCUMENT" | Unknown_value v -> `String v
 
 let resource_value_type_to_yojson (x : resource_value_type) =
-  match x with RESOURCE_ID -> `String "RESOURCE_ID"
+  match x with RESOURCE_ID -> `String "RESOURCE_ID" | Unknown_value v -> `String v
 
 let resource_value_to_yojson (x : resource_value) =
   assoc_to_yojson [ ("Value", Some (resource_value_type_to_yojson x.value)) ]
@@ -1192,6 +1197,7 @@ let maximum_execution_frequency_to_yojson (x : maximum_execution_frequency) =
   | Six_Hours -> `String "Six_Hours"
   | Three_Hours -> `String "Three_Hours"
   | One_Hour -> `String "One_Hour"
+  | Unknown_value v -> `String v
 
 let resource_types_scope_to_yojson tree = list_to_yojson string_with_char_limit256_to_yojson tree
 
@@ -1215,6 +1221,7 @@ let organization_config_rule_trigger_type_to_yojson (x : organization_config_rul
   | OVERSIZED_CONFIGURATION_ITEM_CHANGE_NOTIFCATION ->
       `String "OversizedConfigurationItemChangeNotification"
   | CONFIGURATION_ITEM_CHANGE_NOTIFICATION -> `String "ConfigurationItemChangeNotification"
+  | Unknown_value v -> `String v
 
 let organization_config_rule_trigger_types_to_yojson tree =
   list_to_yojson organization_config_rule_trigger_type_to_yojson tree
@@ -1243,6 +1250,7 @@ let organization_config_rule_trigger_type_no_s_n_to_yojson
   | OVERSIZED_CONFIGURATION_ITEM_CHANGE_NOTIFCATION ->
       `String "OversizedConfigurationItemChangeNotification"
   | CONFIGURATION_ITEM_CHANGE_NOTIFICATION -> `String "ConfigurationItemChangeNotification"
+  | Unknown_value v -> `String v
 
 let organization_config_rule_trigger_type_no_s_ns_to_yojson tree =
   list_to_yojson organization_config_rule_trigger_type_no_s_n_to_yojson tree
@@ -1298,6 +1306,7 @@ let compliance_type_to_yojson (x : compliance_type) =
   | Not_Applicable -> `String "NOT_APPLICABLE"
   | Non_Compliant -> `String "NON_COMPLIANT"
   | Compliant -> `String "COMPLIANT"
+  | Unknown_value v -> `String v
 
 let ordering_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -1461,6 +1470,7 @@ let recording_strategy_type_to_yojson (x : recording_strategy_type) =
   | EXCLUSION_BY_RESOURCE_TYPES -> `String "EXCLUSION_BY_RESOURCE_TYPES"
   | INCLUSION_BY_RESOURCE_TYPES -> `String "INCLUSION_BY_RESOURCE_TYPES"
   | ALL_SUPPORTED_RESOURCE_TYPES -> `String "ALL_SUPPORTED_RESOURCE_TYPES"
+  | Unknown_value v -> `String v
 
 let recording_strategy_to_yojson (x : recording_strategy) =
   assoc_to_yojson [ ("useOnly", option_to_yojson recording_strategy_type_to_yojson x.use_only) ]
@@ -1478,7 +1488,10 @@ let recording_group_to_yojson (x : recording_group) =
     ]
 
 let recording_frequency_to_yojson (x : recording_frequency) =
-  match x with DAILY -> `String "DAILY" | CONTINUOUS -> `String "CONTINUOUS"
+  match x with
+  | DAILY -> `String "DAILY"
+  | CONTINUOUS -> `String "CONTINUOUS"
+  | Unknown_value v -> `String v
 
 let description_to_yojson = string_to_yojson
 let recording_mode_resource_types_list_to_yojson tree = list_to_yojson resource_type_to_yojson tree
@@ -1502,7 +1515,10 @@ let recording_mode_to_yojson (x : recording_mode) =
     ]
 
 let recording_scope_to_yojson (x : recording_scope) =
-  match x with PAID -> `String "PAID" | INTERNAL -> `String "INTERNAL"
+  match x with
+  | PAID -> `String "PAID"
+  | INTERNAL -> `String "INTERNAL"
+  | Unknown_value v -> `String v
 
 let configuration_recorder_to_yojson (x : configuration_recorder) =
   assoc_to_yojson
@@ -1550,7 +1566,7 @@ let organization_aggregation_source_to_yojson (x : organization_aggregation_sour
     ]
 
 let aggregator_filter_type_to_yojson (x : aggregator_filter_type) =
-  match x with INCLUDE -> `String "INCLUDE"
+  match x with INCLUDE -> `String "INCLUDE" | Unknown_value v -> `String v
 
 let resource_type_value_to_yojson = string_to_yojson
 let resource_type_value_list_to_yojson tree = list_to_yojson resource_type_value_to_yojson tree
@@ -1648,8 +1664,10 @@ let owner_to_yojson (x : owner) =
   | Custom_Policy -> `String "CUSTOM_POLICY"
   | Aws -> `String "AWS"
   | Custom_Lambda -> `String "CUSTOM_LAMBDA"
+  | Unknown_value v -> `String v
 
-let event_source_to_yojson (x : event_source) = match x with Aws_Config -> `String "aws.config"
+let event_source_to_yojson (x : event_source) =
+  match x with Aws_Config -> `String "aws.config" | Unknown_value v -> `String v
 
 let message_type_to_yojson (x : message_type) =
   match x with
@@ -1658,6 +1676,7 @@ let message_type_to_yojson (x : message_type) =
   | ScheduledNotification -> `String "ScheduledNotification"
   | ConfigurationSnapshotDeliveryCompleted -> `String "ConfigurationSnapshotDeliveryCompleted"
   | ConfigurationItemChangeNotification -> `String "ConfigurationItemChangeNotification"
+  | Unknown_value v -> `String v
 
 let source_detail_to_yojson (x : source_detail) =
   assoc_to_yojson
@@ -1694,6 +1713,7 @@ let config_rule_state_to_yojson (x : config_rule_state) =
   | DELETING_RESULTS -> `String "DELETING_RESULTS"
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let evaluation_mode_configuration_to_yojson (x : evaluation_mode_configuration) =
   assoc_to_yojson [ ("Mode", option_to_yojson evaluation_mode_to_yojson x.mode) ]
@@ -1701,7 +1721,10 @@ let evaluation_mode_configuration_to_yojson (x : evaluation_mode_configuration) 
 let evaluation_modes_to_yojson tree = list_to_yojson evaluation_mode_configuration_to_yojson tree
 
 let rule_evaluation_visibility_to_yojson (x : rule_evaluation_visibility) =
-  match x with INTERNAL -> `String "INTERNAL" | EXTERNAL -> `String "EXTERNAL"
+  match x with
+  | INTERNAL -> `String "INTERNAL"
+  | EXTERNAL -> `String "EXTERNAL"
+  | Unknown_value v -> `String v
 
 let config_rule_to_yojson (x : config_rule) =
   assoc_to_yojson
@@ -1895,9 +1918,14 @@ let conformance_pack_compliance_scores_filters_to_yojson
     ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
-let sort_by_to_yojson (x : sort_by) = match x with SCORE -> `String "SCORE"
+let sort_by_to_yojson (x : sort_by) =
+  match x with SCORE -> `String "SCORE" | Unknown_value v -> `String v
+
 let page_size_limit_to_yojson = int_to_yojson
 
 let list_conformance_pack_compliance_scores_request_to_yojson
@@ -1932,7 +1960,7 @@ let list_configuration_recorders_response_to_yojson (x : list_configuration_reco
     ]
 
 let configuration_recorder_filter_name_to_yojson (x : configuration_recorder_filter_name) =
-  match x with RecordingScope -> `String "recordingScope"
+  match x with RecordingScope -> `String "recordingScope" | Unknown_value v -> `String v
 
 let configuration_recorder_filter_value_to_yojson = string_to_yojson
 
@@ -2003,6 +2031,7 @@ let resource_evaluation_status_to_yojson (x : resource_evaluation_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let evaluation_status_to_yojson (x : evaluation_status) =
   assoc_to_yojson
@@ -2042,6 +2071,7 @@ let configuration_item_status_to_yojson (x : configuration_item_status) =
   | ResourceNotRecorded -> `String "ResourceNotRecorded"
   | ResourceDiscovered -> `String "ResourceDiscovered"
   | OK -> `String "OK"
+  | Unknown_value v -> `String v
 
 let configuration_state_id_to_yojson = string_to_yojson
 let configuration_item_md5_hash_to_yojson = string_to_yojson
@@ -2112,7 +2142,10 @@ let later_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let earlier_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let chronological_order_to_yojson (x : chronological_order) =
-  match x with Forward -> `String "Forward" | Reverse -> `String "Reverse"
+  match x with
+  | Forward -> `String "Forward"
+  | Reverse -> `String "Reverse"
+  | Unknown_value v -> `String v
 
 let get_resource_config_history_request_to_yojson (x : get_resource_config_history_request) =
   assoc_to_yojson
@@ -2157,6 +2190,7 @@ let organization_resource_detailed_status_to_yojson (x : organization_resource_d
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
   | CREATE_SUCCESSFUL -> `String "CREATE_SUCCESSFUL"
+  | Unknown_value v -> `String v
 
 let organization_conformance_pack_detailed_status_to_yojson
     (x : organization_conformance_pack_detailed_status) =
@@ -2285,6 +2319,7 @@ let conformance_pack_compliance_type_to_yojson (x : conformance_pack_compliance_
   | INSUFFICIENT_DATA -> `String "INSUFFICIENT_DATA"
   | NON_COMPLIANT -> `String "NON_COMPLIANT"
   | COMPLIANT -> `String "COMPLIANT"
+  | Unknown_value v -> `String v
 
 let conformance_pack_compliance_summary_to_yojson (x : conformance_pack_compliance_summary) =
   assoc_to_yojson
@@ -2550,6 +2585,7 @@ let resource_count_group_key_to_yojson (x : resource_count_group_key) =
   | AWS_REGION -> `String "AWS_REGION"
   | ACCOUNT_ID -> `String "ACCOUNT_ID"
   | RESOURCE_TYPE -> `String "RESOURCE_TYPE"
+  | Unknown_value v -> `String v
 
 let group_by_api_limit_to_yojson = int_to_yojson
 
@@ -2609,7 +2645,10 @@ let aggregate_conformance_pack_compliance_summary_filters_to_yojson
 
 let aggregate_conformance_pack_compliance_summary_group_key_to_yojson
     (x : aggregate_conformance_pack_compliance_summary_group_key) =
-  match x with AWS_REGION -> `String "AWS_REGION" | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  match x with
+  | AWS_REGION -> `String "AWS_REGION"
+  | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  | Unknown_value v -> `String v
 
 let get_aggregate_conformance_pack_compliance_summary_request_to_yojson
     (x : get_aggregate_conformance_pack_compliance_summary_request) =
@@ -2656,7 +2695,10 @@ let config_rule_compliance_summary_filters_to_yojson (x : config_rule_compliance
 
 let config_rule_compliance_summary_group_key_to_yojson
     (x : config_rule_compliance_summary_group_key) =
-  match x with AWS_REGION -> `String "AWS_REGION" | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  match x with
+  | AWS_REGION -> `String "AWS_REGION"
+  | ACCOUNT_ID -> `String "ACCOUNT_ID"
+  | Unknown_value v -> `String v
 
 let get_aggregate_config_rule_compliance_summary_request_to_yojson
     (x : get_aggregate_config_rule_compliance_summary_request) =
@@ -2759,6 +2801,7 @@ let remediation_execution_state_to_yojson (x : remediation_execution_state) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let remediation_execution_step_state_to_yojson (x : remediation_execution_step_state) =
   match x with
@@ -2768,6 +2811,7 @@ let remediation_execution_step_state_to_yojson (x : remediation_execution_step_s
   | FAILED -> `String "FAILED"
   | PENDING -> `String "PENDING"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let remediation_execution_step_to_yojson (x : remediation_execution_step) =
   assoc_to_yojson
@@ -2890,6 +2934,7 @@ let organization_resource_status_to_yojson (x : organization_resource_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
   | CREATE_SUCCESSFUL -> `String "CREATE_SUCCESSFUL"
+  | Unknown_value v -> `String v
 
 let organization_conformance_pack_status_to_yojson (x : organization_conformance_pack_status) =
   assoc_to_yojson
@@ -2981,6 +3026,7 @@ let organization_rule_status_to_yojson (x : organization_rule_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
   | CREATE_SUCCESSFUL -> `String "CREATE_SUCCESSFUL"
+  | Unknown_value v -> `String v
 
 let organization_config_rule_status_to_yojson (x : organization_config_rule_status) =
   assoc_to_yojson
@@ -3092,6 +3138,7 @@ let delivery_status_to_yojson (x : delivery_status) =
   | Not_Applicable -> `String "Not_Applicable"
   | Failure -> `String "Failure"
   | Success -> `String "Success"
+  | Unknown_value v -> `String v
 
 let config_export_delivery_info_to_yojson (x : config_export_delivery_info) =
   assoc_to_yojson
@@ -3168,6 +3215,7 @@ let conformance_pack_state_to_yojson (x : conformance_pack_state) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_COMPLETE -> `String "CREATE_COMPLETE"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let stack_arn_to_yojson = string_to_yojson
 let conformance_pack_status_reason_to_yojson = string_to_yojson
@@ -3303,6 +3351,7 @@ let recorder_status_to_yojson (x : recorder_status) =
   | Failure -> `String "Failure"
   | Success -> `String "Success"
   | Pending -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let configuration_recorder_status_to_yojson (x : configuration_recorder_status) =
   assoc_to_yojson
@@ -3367,13 +3416,17 @@ let describe_configuration_recorders_request_to_yojson
     ]
 
 let aggregated_source_type_to_yojson (x : aggregated_source_type) =
-  match x with ORGANIZATION -> `String "ORGANIZATION" | ACCOUNT -> `String "ACCOUNT"
+  match x with
+  | ORGANIZATION -> `String "ORGANIZATION"
+  | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let aggregated_source_status_type_to_yojson (x : aggregated_source_status_type) =
   match x with
   | OUTDATED -> `String "OUTDATED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let aggregated_source_status_to_yojson (x : aggregated_source_status) =
   assoc_to_yojson

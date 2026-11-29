@@ -88,6 +88,7 @@ let taggable_resource_type_to_yojson (x : taggable_resource_type) =
   | EVALUATION -> `String "Evaluation"
   | DATASOURCE -> `String "DataSource"
   | BATCH_PREDICTION -> `String "BatchPrediction"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
@@ -107,7 +108,7 @@ let tag_limit_exceeded_exception_to_yojson (x : tag_limit_exceeded_exception) =
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DSC -> `String "dsc" | ASC -> `String "asc"
+  match x with DSC -> `String "dsc" | ASC -> `String "asc" | Unknown_value v -> `String v
 
 let score_value_to_yojson = float_to_yojson
 let label_to_yojson = string_to_yojson
@@ -181,6 +182,7 @@ let realtime_endpoint_status_to_yojson (x : realtime_endpoint_status) =
   | UPDATING -> `String "UPDATING"
   | READY -> `String "READY"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let integer_type_to_yojson = int_to_yojson
 let epoch_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -261,6 +263,7 @@ let details_attributes_to_yojson (x : details_attributes) =
   match x with
   | ALGORITHM -> `String "Algorithm"
   | PREDICTIVE_MODEL_TYPE -> `String "PredictiveModelType"
+  | Unknown_value v -> `String v
 
 let details_map_to_yojson tree =
   map_to_yojson details_attributes_to_yojson details_value_to_yojson tree
@@ -315,15 +318,19 @@ let entity_status_to_yojson (x : entity_status) =
   | FAILED -> `String "FAILED"
   | INPROGRESS -> `String "INPROGRESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let long_type_to_yojson = long_to_yojson
-let algorithm_to_yojson (x : algorithm) = match x with SGD -> `String "sgd"
+
+let algorithm_to_yojson (x : algorithm) =
+  match x with SGD -> `String "sgd" | Unknown_value v -> `String v
 
 let ml_model_type_to_yojson (x : ml_model_type) =
   match x with
   | MULTICLASS -> `String "MULTICLASS"
   | BINARY -> `String "BINARY"
   | REGRESSION -> `String "REGRESSION"
+  | Unknown_value v -> `String v
 
 let ml_model_to_yojson (x : ml_model) =
   assoc_to_yojson
@@ -364,6 +371,7 @@ let ml_model_filter_variable_to_yojson (x : ml_model_filter_variable) =
   | STATUS -> `String "Status"
   | LAST_UPDATED_AT -> `String "LastUpdatedAt"
   | CREATED_AT -> `String "CreatedAt"
+  | Unknown_value v -> `String v
 
 let invalid_tag_exception_to_yojson (x : invalid_tag_exception) =
   assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
@@ -524,6 +532,7 @@ let evaluation_filter_variable_to_yojson (x : evaluation_filter_variable) =
   | STATUS -> `String "Status"
   | LAST_UPDATED_AT -> `String "LastUpdatedAt"
   | CREATED_AT -> `String "CreatedAt"
+  | Unknown_value v -> `String v
 
 let describe_tags_output_to_yojson (x : describe_tags_output) =
   assoc_to_yojson
@@ -628,6 +637,7 @@ let data_source_filter_variable_to_yojson (x : data_source_filter_variable) =
   | STATUS -> `String "Status"
   | LAST_UPDATED_AT -> `String "LastUpdatedAt"
   | CREATED_AT -> `String "CreatedAt"
+  | Unknown_value v -> `String v
 
 let describe_data_sources_input_to_yojson (x : describe_data_sources_input) =
   assoc_to_yojson
@@ -686,6 +696,7 @@ let batch_prediction_filter_variable_to_yojson (x : batch_prediction_filter_vari
   | STATUS -> `String "Status"
   | LAST_UPDATED_AT -> `String "LastUpdatedAt"
   | CREATED_AT -> `String "CreatedAt"
+  | Unknown_value v -> `String v
 
 let describe_batch_predictions_input_to_yojson (x : describe_batch_predictions_input) =
   assoc_to_yojson

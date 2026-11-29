@@ -188,7 +188,10 @@ let update_campaign_response_to_yojson (x : update_campaign_response) =
 let ranking_influence_weight_to_yojson = double_to_yojson
 
 let ranking_influence_type_to_yojson (x : ranking_influence_type) =
-  match x with FRESHNESS -> `String "FRESHNESS" | POPULARITY -> `String "POPULARITY"
+  match x with
+  | FRESHNESS -> `String "FRESHNESS"
+  | POPULARITY -> `String "POPULARITY"
+  | Unknown_value v -> `String v
 
 let ranking_influence_to_yojson tree =
   map_to_yojson ranking_influence_type_to_yojson ranking_influence_weight_to_yojson tree
@@ -239,13 +242,17 @@ let tuned_hpo_params_to_yojson (x : tuned_hpo_params) =
 let tunable_to_yojson = bool_to_yojson
 
 let training_type_to_yojson (x : training_type) =
-  match x with MANUAL -> `String "MANUAL" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | MANUAL -> `String "MANUAL"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let training_mode_to_yojson (x : training_mode) =
   match x with
   | AUTOTRAIN -> `String "AUTOTRAIN"
   | UPDATE -> `String "UPDATE"
   | FULL -> `String "FULL"
+  | Unknown_value v -> `String v
 
 let training_input_mode_to_yojson = string_to_yojson
 let training_hours_to_yojson = double_to_yojson
@@ -436,6 +443,7 @@ let objective_sensitivity_to_yojson (x : objective_sensitivity) =
   | HIGH -> `String "HIGH"
   | MEDIUM -> `String "MEDIUM"
   | LOW -> `String "LOW"
+  | Unknown_value v -> `String v
 
 let optimization_objective_to_yojson (x : optimization_objective) =
   assoc_to_yojson
@@ -532,7 +540,10 @@ let solution_to_yojson (x : solution) =
     ]
 
 let domain_to_yojson (x : domain) =
-  match x with VIDEO_ON_DEMAND -> `String "VIDEO_ON_DEMAND" | ECOMMERCE -> `String "ECOMMERCE"
+  match x with
+  | VIDEO_ON_DEMAND -> `String "VIDEO_ON_DEMAND"
+  | ECOMMERCE -> `String "ECOMMERCE"
+  | Unknown_value v -> `String v
 
 let dataset_schema_summary_to_yojson (x : dataset_schema_summary) =
   assoc_to_yojson
@@ -607,7 +618,10 @@ let recipe_summary_to_yojson (x : recipe_summary) =
 
 let recipes_to_yojson tree = list_to_yojson recipe_summary_to_yojson tree
 let recipe_type_to_yojson = string_to_yojson
-let recipe_provider_to_yojson (x : recipe_provider) = match x with SERVICE -> `String "SERVICE"
+
+let recipe_provider_to_yojson (x : recipe_provider) =
+  match x with SERVICE -> `String "SERVICE" | Unknown_value v -> `String v
+
 let description_to_yojson = string_to_yojson
 
 let recipe_to_yojson (x : recipe) =
@@ -857,7 +871,10 @@ let list_datasets_request_to_yojson (x : list_datasets_request) =
     ]
 
 let import_mode_to_yojson (x : import_mode) =
-  match x with INCREMENTAL -> `String "INCREMENTAL" | FULL -> `String "FULL"
+  match x with
+  | INCREMENTAL -> `String "INCREMENTAL"
+  | FULL -> `String "FULL"
+  | Unknown_value v -> `String v
 
 let dataset_import_job_summary_to_yojson (x : dataset_import_job_summary) =
   assoc_to_yojson
@@ -1034,6 +1051,7 @@ let batch_inference_job_mode_to_yojson (x : batch_inference_job_mode) =
   match x with
   | THEME_GENERATION -> `String "THEME_GENERATION"
   | BATCH_INFERENCE -> `String "BATCH_INFERENCE"
+  | Unknown_value v -> `String v
 
 let batch_inference_job_summary_to_yojson (x : batch_inference_job_summary) =
   assoc_to_yojson
@@ -1069,7 +1087,11 @@ let list_batch_inference_jobs_request_to_yojson (x : list_batch_inference_jobs_r
 let integer_to_yojson = int_to_yojson
 
 let ingestion_mode_to_yojson (x : ingestion_mode) =
-  match x with ALL -> `String "ALL" | PUT -> `String "PUT" | BULK -> `String "BULK"
+  match x with
+  | ALL -> `String "ALL"
+  | PUT -> `String "PUT"
+  | BULK -> `String "BULK"
+  | Unknown_value v -> `String v
 
 let get_solution_metrics_response_to_yojson (x : get_solution_metrics_response) =
   assoc_to_yojson

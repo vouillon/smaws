@@ -53,6 +53,7 @@ let general_name_to_yojson (x : general_name) =
   | DnsName arg -> assoc_to_yojson [ ("DnsName", Some (string__to_yojson arg)) ]
   | DirectoryName arg ->
       assoc_to_yojson [ ("DirectoryName", Some (distinguished_name_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "general_name: Unknown_value has no value to serialise"
 
 let general_name_list_to_yojson tree = list_to_yojson general_name_to_yojson tree
 
@@ -70,6 +71,7 @@ let extended_key_usage_name_to_yojson (x : extended_key_usage_name) =
   | CODE_SIGNING -> `String "CODE_SIGNING"
   | TLS_WEB_CLIENT_AUTHENTICATION -> `String "TLS_WEB_CLIENT_AUTHENTICATION"
   | TLS_WEB_SERVER_AUTHENTICATION -> `String "TLS_WEB_SERVER_AUTHENTICATION"
+  | Unknown_value v -> `String v
 
 let extended_key_usage_names_to_yojson tree = list_to_yojson extended_key_usage_name_to_yojson tree
 
@@ -82,6 +84,7 @@ let key_algorithm_to_yojson (x : key_algorithm) =
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
   | RSA_1024 -> `String "RSA_1024"
+  | Unknown_value v -> `String v
 
 let key_usage_name_to_yojson (x : key_usage_name) =
   match x with
@@ -96,6 +99,7 @@ let key_usage_name_to_yojson (x : key_usage_name) =
   | KEY_ENCIPHERMENT -> `String "KEY_ENCIPHERMENT"
   | NON_REPUDATION -> `String "NON_REPUDIATION"
   | DIGITAL_SIGNATURE -> `String "DIGITAL_SIGNATURE"
+  | Unknown_value v -> `String v
 
 let key_usage_names_to_yojson tree = list_to_yojson key_usage_name_to_yojson tree
 let serial_number_to_yojson = string_to_yojson
@@ -120,7 +124,10 @@ let x509_attributes_to_yojson (x : x509_attributes) =
 let filter_string_to_yojson = string_to_yojson
 
 let comparison_operator_to_yojson (x : comparison_operator) =
-  match x with EQUALS -> `String "EQUALS" | CONTAINS -> `String "CONTAINS"
+  match x with
+  | EQUALS -> `String "EQUALS"
+  | CONTAINS -> `String "CONTAINS"
+  | Unknown_value v -> `String v
 
 let common_name_filter_to_yojson (x : common_name_filter) =
   assoc_to_yojson
@@ -132,6 +139,7 @@ let common_name_filter_to_yojson (x : common_name_filter) =
 let subject_filter_to_yojson (x : subject_filter) =
   match x with
   | CommonName arg -> assoc_to_yojson [ ("CommonName", Some (common_name_filter_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "subject_filter: Unknown_value has no value to serialise"
 
 let dns_name_filter_to_yojson (x : dns_name_filter) =
   assoc_to_yojson
@@ -143,6 +151,8 @@ let dns_name_filter_to_yojson (x : dns_name_filter) =
 let subject_alternative_name_filter_to_yojson (x : subject_alternative_name_filter) =
   match x with
   | DnsName arg -> assoc_to_yojson [ ("DnsName", Some (dns_name_filter_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "subject_alternative_name_filter: Unknown_value has no value to serialise"
 
 let timestamp_range_to_yojson (x : timestamp_range) =
   assoc_to_yojson
@@ -164,9 +174,15 @@ let x509_attribute_filter_to_yojson (x : x509_attribute_filter) =
       assoc_to_yojson
         [ ("SubjectAlternativeName", Some (subject_alternative_name_filter_to_yojson arg)) ]
   | Subject arg -> assoc_to_yojson [ ("Subject", Some (subject_filter_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "x509_attribute_filter: Unknown_value has no value to serialise"
 
 let validation_method_to_yojson (x : validation_method) =
-  match x with HTTP -> `String "HTTP" | DNS -> `String "DNS" | EMAIL -> `String "EMAIL"
+  match x with
+  | HTTP -> `String "HTTP"
+  | DNS -> `String "DNS"
+  | EMAIL -> `String "EMAIL"
+  | Unknown_value v -> `String v
 
 let validation_exception_message_to_yojson = string_to_yojson
 
@@ -178,10 +194,16 @@ let arn_to_yojson = string_to_yojson
 
 let certificate_transparency_logging_preference_to_yojson
     (x : certificate_transparency_logging_preference) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let certificate_export_to_yojson (x : certificate_export) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let certificate_options_to_yojson (x : certificate_options) =
   assoc_to_yojson
@@ -214,16 +236,20 @@ let invalid_arn_exception_to_yojson (x : invalid_arn_exception) =
 let acme_endpoint_arn_to_yojson = string_to_yojson
 
 let acme_authorization_behavior_to_yojson (x : acme_authorization_behavior) =
-  match x with PRE_APPROVED -> `String "PRE_APPROVED"
+  match x with PRE_APPROVED -> `String "PRE_APPROVED" | Unknown_value v -> `String v
 
 let acme_contact_to_yojson (x : acme_contact) =
-  match x with NOT_REQUIRED -> `String "NOT_REQUIRED" | REQUIRED -> `String "REQUIRED"
+  match x with
+  | NOT_REQUIRED -> `String "NOT_REQUIRED"
+  | REQUIRED -> `String "REQUIRED"
+  | Unknown_value v -> `String v
 
 let public_key_algorithm_to_yojson (x : public_key_algorithm) =
   match x with
   | EC_SECP384_R1 -> `String "EC_secp384r1"
   | EC_PRIME256_V1 -> `String "EC_prime256v1"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let public_key_algorithm_list_to_yojson tree = list_to_yojson public_key_algorithm_to_yojson tree
 
@@ -239,6 +265,8 @@ let certificate_authority_to_yojson (x : certificate_authority) =
   | PublicCertificateAuthority arg ->
       assoc_to_yojson
         [ ("PublicCertificateAuthority", Some (public_certificate_authority_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "certificate_authority: Unknown_value has no value to serialise"
 
 let update_acme_endpoint_request_to_yojson (x : update_acme_endpoint_request) =
   assoc_to_yojson
@@ -285,7 +313,10 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
 let acme_domain_validation_arn_to_yojson = string_to_yojson
 
 let domain_scope_option_to_yojson (x : domain_scope_option) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let domain_scope_to_yojson (x : domain_scope) =
   assoc_to_yojson
@@ -308,6 +339,8 @@ let prevalidation_options_to_yojson (x : prevalidation_options) =
   match x with
   | DnsPrevalidation arg ->
       assoc_to_yojson [ ("DnsPrevalidation", Some (dns_prevalidation_options_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "prevalidation_options: Unknown_value has no value to serialise"
 
 let update_acme_domain_validation_request_to_yojson (x : update_acme_domain_validation_request) =
   assoc_to_yojson
@@ -332,7 +365,11 @@ let too_many_tags_exception_to_yojson (x : too_many_tags_exception) =
   assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
 
 let time_type_to_yojson (x : time_type) =
-  match x with DAYS -> `String "DAYS" | HOURS -> `String "HOURS" | MINUTES -> `String "MINUTES"
+  match x with
+  | DAYS -> `String "DAYS"
+  | HOURS -> `String "HOURS"
+  | MINUTES -> `String "MINUTES"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 
@@ -359,13 +396,21 @@ let tag_policy_exception_to_yojson (x : tag_policy_exception) =
   assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
-let sort_by_to_yojson (x : sort_by) = match x with CREATED_AT -> `String "CREATED_AT"
+let sort_by_to_yojson (x : sort_by) =
+  match x with CREATED_AT -> `String "CREATED_AT" | Unknown_value v -> `String v
+
 let search_max_results_to_yojson = int_to_yojson
 
 let search_certificates_sort_order_to_yojson (x : search_certificates_sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let search_certificates_sort_by_to_yojson (x : search_certificates_sort_by) =
   match x with
@@ -390,11 +435,15 @@ let search_certificates_sort_by_to_yojson (x : search_certificates_sort_by) =
   | STATUS -> `String "STATUS"
   | NOT_AFTER -> `String "NOT_AFTER"
   | CREATED_AT -> `String "CREATED_AT"
+  | Unknown_value v -> `String v
 
 let nullable_boolean_to_yojson = bool_to_yojson
 
 let renewal_eligibility_to_yojson (x : renewal_eligibility) =
-  match x with INELIGIBLE -> `String "INELIGIBLE" | ELIGIBLE -> `String "ELIGIBLE"
+  match x with
+  | INELIGIBLE -> `String "INELIGIBLE"
+  | ELIGIBLE -> `String "ELIGIBLE"
+  | Unknown_value v -> `String v
 
 let certificate_status_to_yojson (x : certificate_status) =
   match x with
@@ -405,6 +454,7 @@ let certificate_status_to_yojson (x : certificate_status) =
   | INACTIVE -> `String "INACTIVE"
   | ISSUED -> `String "ISSUED"
   | PENDING_VALIDATION -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let renewal_status_to_yojson (x : renewal_status) =
   match x with
@@ -412,21 +462,24 @@ let renewal_status_to_yojson (x : renewal_status) =
   | SUCCESS -> `String "SUCCESS"
   | PENDING_VALIDATION -> `String "PENDING_VALIDATION"
   | PENDING_AUTO_RENEWAL -> `String "PENDING_AUTO_RENEWAL"
+  | Unknown_value v -> `String v
 
 let certificate_type_to_yojson (x : certificate_type) =
   match x with
   | PRIVATE -> `String "PRIVATE"
   | AMAZON_ISSUED -> `String "AMAZON_ISSUED"
   | IMPORTED -> `String "IMPORTED"
+  | Unknown_value v -> `String v
 
 let certificate_managed_by_to_yojson (x : certificate_managed_by) =
-  match x with CLOUDFRONT -> `String "CLOUDFRONT"
+  match x with CLOUDFRONT -> `String "CLOUDFRONT" | Unknown_value v -> `String v
 
 let certificate_key_pair_origin_to_yojson (x : certificate_key_pair_origin) =
   match x with
   | CUSTOMER_PROVIDED -> `String "CUSTOMER_PROVIDED"
   | ACME -> `String "ACME"
   | AWS_MANAGED -> `String "AWS_MANAGED"
+  | Unknown_value v -> `String v
 
 let acme_account_id_to_yojson = string_to_yojson
 
@@ -456,6 +509,8 @@ let certificate_metadata_to_yojson (x : certificate_metadata) =
   match x with
   | AcmCertificateMetadata arg ->
       assoc_to_yojson [ ("AcmCertificateMetadata", Some (acm_certificate_metadata_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "certificate_metadata: Unknown_value has no value to serialise"
 
 let certificate_search_result_to_yojson (x : certificate_search_result) =
   assoc_to_yojson
@@ -494,6 +549,8 @@ let acm_certificate_metadata_filter_to_yojson (x : acm_certificate_metadata_filt
   | Type arg -> assoc_to_yojson [ ("Type", Some (certificate_type_to_yojson arg)) ]
   | RenewalStatus arg -> assoc_to_yojson [ ("RenewalStatus", Some (renewal_status_to_yojson arg)) ]
   | Status arg -> assoc_to_yojson [ ("Status", Some (certificate_status_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "acm_certificate_metadata_filter: Unknown_value has no value to serialise"
 
 let certificate_filter_to_yojson (x : certificate_filter) =
   match x with
@@ -503,6 +560,8 @@ let certificate_filter_to_yojson (x : certificate_filter) =
   | X509AttributeFilter arg ->
       assoc_to_yojson [ ("X509AttributeFilter", Some (x509_attribute_filter_to_yojson arg)) ]
   | CertificateArn arg -> assoc_to_yojson [ ("CertificateArn", Some (arn_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "certificate_filter: Unknown_value has no value to serialise"
 
 let rec certificate_filter_statement_to_yojson (x : certificate_filter_statement) =
   match x with
@@ -510,6 +569,8 @@ let rec certificate_filter_statement_to_yojson (x : certificate_filter_statement
   | Not arg -> assoc_to_yojson [ ("Not", Some (certificate_filter_statement_to_yojson arg)) ]
   | Or arg -> assoc_to_yojson [ ("Or", Some (certificate_filter_statement_list_to_yojson arg)) ]
   | And arg -> assoc_to_yojson [ ("And", Some (certificate_filter_statement_list_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "certificate_filter_statement: Unknown_value has no value to serialise"
 
 and certificate_filter_statement_list_to_yojson tree =
   list_to_yojson certificate_filter_statement_to_yojson tree
@@ -542,6 +603,7 @@ let revocation_reason_to_yojson (x : revocation_reason) =
   | CA_COMPROMISE -> `String "CA_COMPROMISE"
   | KEY_COMPROMISE -> `String "KEY_COMPROMISE"
   | UNSPECIFIED -> `String "UNSPECIFIED"
+  | Unknown_value v -> `String v
 
 let revoke_certificate_request_to_yojson (x : revoke_certificate_request) =
   assoc_to_yojson
@@ -570,7 +632,8 @@ let revoke_acme_account_request_to_yojson (x : revoke_acme_account_request) =
       ("AcmeEndpointArn", Some (acme_endpoint_arn_to_yojson x.acme_endpoint_arn));
     ]
 
-let record_type_to_yojson (x : record_type) = match x with CNAME -> `String "CNAME"
+let record_type_to_yojson (x : record_type) =
+  match x with CNAME -> `String "CNAME" | Unknown_value v -> `String v
 
 let resource_record_to_yojson (x : resource_record) =
   assoc_to_yojson
@@ -642,6 +705,7 @@ let domain_status_to_yojson (x : domain_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | PENDING_VALIDATION -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let http_redirect_to_yojson (x : http_redirect) =
   assoc_to_yojson
@@ -683,6 +747,7 @@ let failure_reason_to_yojson (x : failure_reason) =
   | DOMAIN_NOT_ALLOWED -> `String "DOMAIN_NOT_ALLOWED"
   | ADDITIONAL_VERIFICATION_REQUIRED -> `String "ADDITIONAL_VERIFICATION_REQUIRED"
   | NO_AVAILABLE_CONTACTS -> `String "NO_AVAILABLE_CONTACTS"
+  | Unknown_value v -> `String v
 
 let renewal_summary_to_yojson (x : renewal_summary) =
   assoc_to_yojson
@@ -721,7 +786,7 @@ let private_key_blob_to_yojson = blob_to_yojson
 let private_key_to_yojson = string_to_yojson
 
 let prevalidation_type_to_yojson (x : prevalidation_type) =
-  match x with DNS_PREVALIDATION -> `String "DNS_PREVALIDATION"
+  match x with DNS_PREVALIDATION -> `String "DNS_PREVALIDATION" | Unknown_value v -> `String v
 
 let dns_prevalidation_details_to_yojson (x : dns_prevalidation_details) =
   assoc_to_yojson
@@ -735,6 +800,8 @@ let prevalidation_details_to_yojson (x : prevalidation_details) =
   match x with
   | DnsPrevalidation arg ->
       assoc_to_yojson [ ("DnsPrevalidation", Some (dns_prevalidation_details_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "prevalidation_details: Unknown_value has no value to serialise"
 
 let passphrase_blob_to_yojson = blob_to_yojson
 let max_items_to_yojson = int_to_yojson
@@ -885,6 +952,7 @@ let acme_endpoint_status_to_yojson (x : acme_endpoint_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let acme_endpoint_summary_to_yojson (x : acme_endpoint_summary) =
   assoc_to_yojson
@@ -936,6 +1004,7 @@ let acme_domain_validation_status_to_yojson (x : acme_domain_validation_status) 
   | INVALID -> `String "INVALID"
   | VALID -> `String "VALID"
   | VALIDATING -> `String "VALIDATING"
+  | Unknown_value v -> `String v
 
 let acme_domain_validation_failure_reason_to_yojson (x : acme_domain_validation_failure_reason) =
   match x with
@@ -948,6 +1017,7 @@ let acme_domain_validation_failure_reason_to_yojson (x : acme_domain_validation_
   | DOMAIN_NOT_ALLOWED -> `String "DOMAIN_NOT_ALLOWED"
   | DOMAIN_MISMATCH -> `String "DOMAIN_MISMATCH"
   | ACCESS_DENIED -> `String "ACCESS_DENIED"
+  | Unknown_value v -> `String v
 
 let failure_details_to_yojson (x : failure_details) =
   assoc_to_yojson
@@ -1003,6 +1073,7 @@ let acme_account_status_to_yojson (x : acme_account_status) =
   | REVOKED -> `String "REVOKED"
   | DEACTIVATED -> `String "DEACTIVATED"
   | VALID -> `String "VALID"
+  | Unknown_value v -> `String v
 
 let contact_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree

@@ -15,7 +15,10 @@ let u_long_to_yojson = long_to_yojson
 let float__to_yojson = float_to_yojson
 
 let video_color_range_to_yojson (x : video_color_range) =
-  match x with LIMITED -> `String "LIMITED" | FULL -> `String "FULL"
+  match x with
+  | LIMITED -> `String "LIMITED"
+  | FULL -> `String "FULL"
+  | Unknown_value v -> `String v
 
 let video_metadata_to_yojson (x : video_metadata) =
   assoc_to_yojson
@@ -36,6 +39,7 @@ let video_job_status_to_yojson (x : video_job_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let s3_bucket_to_yojson = string_to_yojson
 let s3_object_name_to_yojson = string_to_yojson
@@ -86,6 +90,7 @@ let user_status_to_yojson (x : user_status) =
   | CREATING -> `String "CREATING"
   | UPDATING -> `String "UPDATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let percent_to_yojson = float_to_yojson
 let user_id_to_yojson = string_to_yojson
@@ -170,6 +175,7 @@ let stream_processor_parameter_to_delete_to_yojson (x : stream_processor_paramet
   match x with
   | RegionsOfInterest -> `String "RegionsOfInterest"
   | ConnectedHomeMinConfidence -> `String "ConnectedHomeMinConfidence"
+  | Unknown_value v -> `String v
 
 let stream_processor_parameters_to_delete_to_yojson tree =
   list_to_yojson stream_processor_parameter_to_delete_to_yojson tree
@@ -285,6 +291,7 @@ let unsuccessful_face_disassociation_reason_to_yojson (x : unsuccessful_face_dis
   match x with
   | ASSOCIATED_TO_A_DIFFERENT_USER -> `String "ASSOCIATED_TO_A_DIFFERENT_USER"
   | FACE_NOT_FOUND -> `String "FACE_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let unsuccessful_face_disassociation_reasons_to_yojson tree =
   list_to_yojson unsuccessful_face_disassociation_reason_to_yojson tree
@@ -304,6 +311,7 @@ let unsuccessful_face_deletion_reason_to_yojson (x : unsuccessful_face_deletion_
   match x with
   | FACE_NOT_FOUND -> `String "FACE_NOT_FOUND"
   | ASSOCIATED_TO_AN_EXISTING_USER -> `String "ASSOCIATED_TO_AN_EXISTING_USER"
+  | Unknown_value v -> `String v
 
 let unsuccessful_face_deletion_reasons_to_yojson tree =
   list_to_yojson unsuccessful_face_deletion_reason_to_yojson tree
@@ -324,6 +332,7 @@ let unsuccessful_face_association_reason_to_yojson (x : unsuccessful_face_associ
   | LOW_MATCH_CONFIDENCE -> `String "LOW_MATCH_CONFIDENCE"
   | ASSOCIATED_TO_A_DIFFERENT_USER -> `String "ASSOCIATED_TO_A_DIFFERENT_USER"
   | FACE_NOT_FOUND -> `String "FACE_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let unsuccessful_face_association_reasons_to_yojson tree =
   list_to_yojson unsuccessful_face_association_reason_to_yojson tree
@@ -371,7 +380,7 @@ let sunglasses_to_yojson (x : sunglasses) =
     ]
 
 let gender_type_to_yojson (x : gender_type) =
-  match x with Female -> `String "Female" | Male -> `String "Male"
+  match x with Female -> `String "Female" | Male -> `String "Male" | Unknown_value v -> `String v
 
 let gender_to_yojson (x : gender) =
   assoc_to_yojson
@@ -419,6 +428,7 @@ let emotion_name_to_yojson (x : emotion_name) =
   | ANGRY -> `String "ANGRY"
   | SAD -> `String "SAD"
   | HAPPY -> `String "HAPPY"
+  | Unknown_value v -> `String v
 
 let emotion_to_yojson (x : emotion) =
   assoc_to_yojson
@@ -461,6 +471,7 @@ let landmark_type_to_yojson (x : landmark_type) =
   | Nose -> `String "nose"
   | EyeRight -> `String "eyeRight"
   | EyeLeft -> `String "eyeLeft"
+  | Unknown_value v -> `String v
 
 let landmark_to_yojson (x : landmark) =
   assoc_to_yojson
@@ -535,6 +546,7 @@ let unsearched_face_reason_to_yojson (x : unsearched_face_reason) =
   | EXTREME_POSE -> `String "EXTREME_POSE"
   | EXCEEDS_MAX_FACES -> `String "EXCEEDS_MAX_FACES"
   | FACE_NOT_LARGEST -> `String "FACE_NOT_LARGEST"
+  | Unknown_value v -> `String v
 
 let unsearched_face_reasons_to_yojson tree = list_to_yojson unsearched_face_reason_to_yojson tree
 
@@ -556,6 +568,7 @@ let reason_to_yojson (x : reason) =
   | LOW_BRIGHTNESS -> `String "LOW_BRIGHTNESS"
   | EXTREME_POSE -> `String "EXTREME_POSE"
   | EXCEEDS_MAX_FACES -> `String "EXCEEDS_MAX_FACES"
+  | Unknown_value v -> `String v
 
 let reasons_to_yojson tree = list_to_yojson reason_to_yojson tree
 
@@ -583,7 +596,7 @@ let timestamp_to_yojson = long_to_yojson
 let timecode_to_yojson = string_to_yojson
 
 let text_types_to_yojson (x : text_types) =
-  match x with WORD -> `String "WORD" | LINE -> `String "LINE"
+  match x with WORD -> `String "WORD" | LINE -> `String "LINE" | Unknown_value v -> `String v
 
 let geometry_to_yojson (x : geometry) =
   assoc_to_yojson
@@ -637,6 +650,7 @@ let technical_cue_type_to_yojson (x : technical_cue_type) =
   | BLACK_FRAMES -> `String "BlackFrames"
   | END_CREDITS -> `String "EndCredits"
   | COLOR_BARS -> `String "ColorBars"
+  | Unknown_value v -> `String v
 
 let segment_confidence_to_yojson = float_to_yojson
 
@@ -680,6 +694,7 @@ let stream_processor_status_to_yojson (x : stream_processor_status) =
   | RUNNING -> `String "RUNNING"
   | STARTING -> `String "STARTING"
   | STOPPED -> `String "STOPPED"
+  | Unknown_value v -> `String v
 
 let collection_id_to_yojson = string_to_yojson
 
@@ -798,6 +813,7 @@ let project_version_status_to_yojson (x : project_version_status) =
   | TRAINING_FAILED -> `String "TRAINING_FAILED"
   | TRAINING_COMPLETED -> `String "TRAINING_COMPLETED"
   | TRAINING_IN_PROGRESS -> `String "TRAINING_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let stop_project_version_response_to_yojson (x : stop_project_version_response) =
   assoc_to_yojson [ ("Status", option_to_yojson project_version_status_to_yojson x.status) ]
@@ -923,7 +939,10 @@ let start_segment_detection_filters_to_yojson (x : start_segment_detection_filte
     ]
 
 let segment_type_to_yojson (x : segment_type) =
-  match x with SHOT -> `String "SHOT" | TECHNICAL_CUE -> `String "TECHNICAL_CUE"
+  match x with
+  | SHOT -> `String "SHOT"
+  | TECHNICAL_CUE -> `String "TECHNICAL_CUE"
+  | Unknown_value v -> `String v
 
 let segment_types_to_yojson tree = list_to_yojson segment_type_to_yojson tree
 
@@ -1035,7 +1054,7 @@ let start_label_detection_response_to_yojson (x : start_label_detection_response
   assoc_to_yojson [ ("JobId", option_to_yojson job_id_to_yojson x.job_id) ]
 
 let label_detection_feature_name_to_yojson (x : label_detection_feature_name) =
-  match x with GENERAL_LABELS -> `String "GENERAL_LABELS"
+  match x with GENERAL_LABELS -> `String "GENERAL_LABELS" | Unknown_value v -> `String v
 
 let label_detection_feature_list_to_yojson tree =
   list_to_yojson label_detection_feature_name_to_yojson tree
@@ -1092,7 +1111,7 @@ let start_face_detection_response_to_yojson (x : start_face_detection_response) 
   assoc_to_yojson [ ("JobId", option_to_yojson job_id_to_yojson x.job_id) ]
 
 let face_attributes_to_yojson (x : face_attributes) =
-  match x with ALL -> `String "ALL" | DEFAULT -> `String "DEFAULT"
+  match x with ALL -> `String "ALL" | DEFAULT -> `String "DEFAULT" | Unknown_value v -> `String v
 
 let start_face_detection_request_to_yojson (x : start_face_detection_request) =
   assoc_to_yojson
@@ -1228,6 +1247,7 @@ let quality_filter_to_yojson (x : quality_filter) =
   | LOW -> `String "LOW"
   | AUTO -> `String "AUTO"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let search_users_by_image_request_to_yojson (x : search_users_by_image_request) =
   assoc_to_yojson
@@ -1348,6 +1368,7 @@ let known_gender_type_to_yojson (x : known_gender_type) =
   | Nonbinary -> `String "Nonbinary"
   | Female -> `String "Female"
   | Male -> `String "Male"
+  | Unknown_value v -> `String v
 
 let known_gender_to_yojson (x : known_gender) =
   assoc_to_yojson [ ("Type", option_to_yojson known_gender_type_to_yojson x.type_) ]
@@ -1372,6 +1393,7 @@ let orientation_correction_to_yojson (x : orientation_correction) =
   | ROTATE_180 -> `String "ROTATE_180"
   | ROTATE_90 -> `String "ROTATE_90"
   | ROTATE_0 -> `String "ROTATE_0"
+  | Unknown_value v -> `String v
 
 let recognize_celebrities_response_to_yojson (x : recognize_celebrities_response) =
   assoc_to_yojson
@@ -1512,6 +1534,7 @@ let media_analysis_job_status_to_yojson (x : media_analysis_job_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let media_analysis_job_failure_code_to_yojson (x : media_analysis_job_failure_code) =
   match x with
@@ -1524,6 +1547,7 @@ let media_analysis_job_failure_code_to_yojson (x : media_analysis_job_failure_co
   | INVALID_MANIFEST -> `String "INVALID_MANIFEST"
   | INVALID_S3_OBJECT -> `String "INVALID_S3_OBJECT"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let media_analysis_job_failure_details_to_yojson (x : media_analysis_job_failure_details) =
   assoc_to_yojson
@@ -1724,6 +1748,7 @@ let attribute_to_yojson (x : attribute) =
   | AGE_RANGE -> `String "AGE_RANGE"
   | ALL -> `String "ALL"
   | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let attributes_to_yojson tree = list_to_yojson attribute_to_yojson tree
 let max_faces_to_index_to_yojson = int_to_yojson
@@ -1829,7 +1854,10 @@ let get_person_tracking_response_to_yojson (x : get_person_tracking_response) =
     ]
 
 let person_tracking_sort_by_to_yojson (x : person_tracking_sort_by) =
-  match x with TIMESTAMP -> `String "TIMESTAMP" | INDEX -> `String "INDEX"
+  match x with
+  | TIMESTAMP -> `String "TIMESTAMP"
+  | INDEX -> `String "INDEX"
+  | Unknown_value v -> `String v
 
 let get_person_tracking_request_to_yojson (x : get_person_tracking_request) =
   assoc_to_yojson
@@ -1925,10 +1953,16 @@ let label_detection_to_yojson (x : label_detection) =
 let label_detections_to_yojson tree = list_to_yojson label_detection_to_yojson tree
 
 let label_detection_sort_by_to_yojson (x : label_detection_sort_by) =
-  match x with TIMESTAMP -> `String "TIMESTAMP" | NAME -> `String "NAME"
+  match x with
+  | TIMESTAMP -> `String "TIMESTAMP"
+  | NAME -> `String "NAME"
+  | Unknown_value v -> `String v
 
 let label_detection_aggregate_by_to_yojson (x : label_detection_aggregate_by) =
-  match x with SEGMENTS -> `String "SEGMENTS" | TIMESTAMPS -> `String "TIMESTAMPS"
+  match x with
+  | SEGMENTS -> `String "SEGMENTS"
+  | TIMESTAMPS -> `String "TIMESTAMPS"
+  | Unknown_value v -> `String v
 
 let get_label_detection_request_metadata_to_yojson (x : get_label_detection_request_metadata) =
   assoc_to_yojson
@@ -1987,7 +2021,10 @@ let get_face_search_response_to_yojson (x : get_face_search_response) =
     ]
 
 let face_search_sort_by_to_yojson (x : face_search_sort_by) =
-  match x with TIMESTAMP -> `String "TIMESTAMP" | INDEX -> `String "INDEX"
+  match x with
+  | TIMESTAMP -> `String "TIMESTAMP"
+  | INDEX -> `String "INDEX"
+  | Unknown_value v -> `String v
 
 let get_face_search_request_to_yojson (x : get_face_search_request) =
   assoc_to_yojson
@@ -2007,6 +2044,7 @@ let liveness_session_status_to_yojson (x : liveness_session_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let liveness_image_blob_to_yojson = blob_to_yojson
 
@@ -2024,6 +2062,7 @@ let challenge_type_to_yojson (x : challenge_type) =
   match x with
   | FACE_MOVEMENT_CHALLENGE -> `String "FaceMovementChallenge"
   | FACE_MOVEMENT_AND_LIGHT_CHALLENGE -> `String "FaceMovementAndLightChallenge"
+  | Unknown_value v -> `String v
 
 let challenge_to_yojson (x : challenge) =
   assoc_to_yojson
@@ -2111,10 +2150,16 @@ let content_moderation_detections_to_yojson tree =
   list_to_yojson content_moderation_detection_to_yojson tree
 
 let content_moderation_sort_by_to_yojson (x : content_moderation_sort_by) =
-  match x with TIMESTAMP -> `String "TIMESTAMP" | NAME -> `String "NAME"
+  match x with
+  | TIMESTAMP -> `String "TIMESTAMP"
+  | NAME -> `String "NAME"
+  | Unknown_value v -> `String v
 
 let content_moderation_aggregate_by_to_yojson (x : content_moderation_aggregate_by) =
-  match x with SEGMENTS -> `String "SEGMENTS" | TIMESTAMPS -> `String "TIMESTAMPS"
+  match x with
+  | SEGMENTS -> `String "SEGMENTS"
+  | TIMESTAMPS -> `String "TIMESTAMPS"
+  | Unknown_value v -> `String v
 
 let get_content_moderation_request_metadata_to_yojson (x : get_content_moderation_request_metadata)
     =
@@ -2186,7 +2231,10 @@ let get_celebrity_recognition_response_to_yojson (x : get_celebrity_recognition_
     ]
 
 let celebrity_recognition_sort_by_to_yojson (x : celebrity_recognition_sort_by) =
-  match x with TIMESTAMP -> `String "TIMESTAMP" | ID -> `String "ID"
+  match x with
+  | TIMESTAMP -> `String "TIMESTAMP"
+  | ID -> `String "ID"
+  | Unknown_value v -> `String v
 
 let get_celebrity_recognition_request_to_yojson (x : get_celebrity_recognition_request) =
   assoc_to_yojson
@@ -2282,12 +2330,14 @@ let body_part_to_yojson (x : body_part) =
   | LEFT_HAND -> `String "LEFT_HAND"
   | HEAD -> `String "HEAD"
   | FACE -> `String "FACE"
+  | Unknown_value v -> `String v
 
 let protective_equipment_type_to_yojson (x : protective_equipment_type) =
   match x with
   | HEAD_COVER -> `String "HEAD_COVER"
   | HAND_COVER -> `String "HAND_COVER"
   | FACE_COVER -> `String "FACE_COVER"
+  | Unknown_value v -> `String v
 
 let covers_body_part_to_yojson (x : covers_body_part) =
   assoc_to_yojson
@@ -2422,6 +2472,7 @@ let content_classifier_to_yojson (x : content_classifier) =
   match x with
   | FREE_OF_ADULT_CONTENT -> `String "FreeOfAdultContent"
   | FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION -> `String "FreeOfPersonallyIdentifiableInformation"
+  | Unknown_value v -> `String v
 
 let content_classifiers_to_yojson tree = list_to_yojson content_classifier_to_yojson tree
 
@@ -2494,6 +2545,7 @@ let detect_labels_feature_name_to_yojson (x : detect_labels_feature_name) =
   match x with
   | IMAGE_PROPERTIES -> `String "IMAGE_PROPERTIES"
   | GENERAL_LABELS -> `String "GENERAL_LABELS"
+  | Unknown_value v -> `String v
 
 let detect_labels_feature_list_to_yojson tree =
   list_to_yojson detect_labels_feature_name_to_yojson tree
@@ -2608,6 +2660,7 @@ let customization_feature_to_yojson (x : customization_feature) =
   match x with
   | CUSTOM_LABELS -> `String "CUSTOM_LABELS"
   | CONTENT_MODERATION -> `String "CONTENT_MODERATION"
+  | Unknown_value v -> `String v
 
 let customization_feature_content_moderation_config_to_yojson
     (x : customization_feature_content_moderation_config) =
@@ -2675,9 +2728,10 @@ let project_status_to_yojson (x : project_status) =
   | DELETING -> `String "DELETING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let dataset_type_to_yojson (x : dataset_type) =
-  match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN"
+  match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN" | Unknown_value v -> `String v
 
 let dataset_status_to_yojson (x : dataset_status) =
   match x with
@@ -2688,12 +2742,14 @@ let dataset_status_to_yojson (x : dataset_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_COMPLETE -> `String "CREATE_COMPLETE"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let dataset_status_message_code_to_yojson (x : dataset_status_message_code) =
   match x with
   | CLIENT_ERROR -> `String "CLIENT_ERROR"
   | SERVICE_ERROR -> `String "SERVICE_ERROR"
   | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let dataset_metadata_to_yojson (x : dataset_metadata) =
   assoc_to_yojson
@@ -2710,7 +2766,10 @@ let dataset_metadata_to_yojson (x : dataset_metadata) =
 let dataset_metadata_list_to_yojson tree = list_to_yojson dataset_metadata_to_yojson tree
 
 let project_auto_update_to_yojson (x : project_auto_update) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let project_description_to_yojson (x : project_description) =
   assoc_to_yojson

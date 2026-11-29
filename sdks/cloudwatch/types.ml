@@ -168,6 +168,7 @@ type nonrec status_code =
   | PARTIAL_DATA [@ocaml.doc ""]
   | INTERNAL_ERROR [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec statistic =
@@ -176,6 +177,7 @@ type nonrec statistic =
   | Sum [@ocaml.doc ""]
   | Average [@ocaml.doc ""]
   | SampleCount [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec statistics = statistic list [@@ocaml.doc ""]
@@ -192,6 +194,7 @@ type nonrec state_value =
   | INSUFFICIENT_DATA [@ocaml.doc ""]
   | ALARM [@ocaml.doc ""]
   | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_reason_data = string [@@ocaml.doc ""]
@@ -246,6 +249,7 @@ type nonrec standard_unit =
   | Milliseconds [@ocaml.doc ""]
   | Microseconds [@ocaml.doc ""]
   | Seconds [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sliding_window = unit [@@ocaml.doc ""]
@@ -452,7 +456,10 @@ type nonrec schedule = {
    one-time mute windows. When the schedule activates, the mute rule mutes alarm actions for the \
    specified duration."]
 
-type nonrec scan_by = TIMESTAMP_ASCENDING [@ocaml.doc ""] | TIMESTAMP_DESCENDING [@ocaml.doc ""]
+type nonrec scan_by =
+  | TIMESTAMP_ASCENDING [@ocaml.doc ""]
+  | TIMESTAMP_DESCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule = {
@@ -480,7 +487,10 @@ type nonrec resource_conflict = { message : error_message option [@ocaml.doc ""]
 
 type nonrec recovery_period = int [@@ocaml.doc ""]
 
-type nonrec recently_active = PT3H [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recently_active =
+  | PT3H [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec range = {
   end_time : timestamp;
@@ -537,6 +547,7 @@ type nonrec metric_stream_output_format =
   | OPEN_TELEMETRY_1_0 [@ocaml.doc ""]
   | OPEN_TELEMETRY_0_7 [@ocaml.doc ""]
   | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_stream_statistics_metric = {
@@ -847,6 +858,7 @@ type nonrec comparison_operator =
   | LessThanThreshold [@ocaml.doc ""]
   | GreaterThanThreshold [@ocaml.doc ""]
   | GreaterThanOrEqualToThreshold [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluate_low_sample_count_percentile = string [@@ocaml.doc ""]
@@ -1003,6 +1015,8 @@ type nonrec evaluation_window =
         "A wall clock window, which aligns the evaluated range to fixed clock boundaries that \
          match the alarm's period, such as the top of the hour, midnight, or the start of the \
          calendar week."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The evaluation window that an alarm uses to select the range of metric data that it evaluates \
    each time it runs. This is a union type. Set exactly one of its members, {!type-sliding_window} \
@@ -1036,6 +1050,8 @@ type nonrec alarm_prom_ql_criteria = {
 type nonrec evaluation_criteria =
   | PromQLCriteria of alarm_prom_ql_criteria
       [@ocaml.doc "The PromQL criteria for the alarm evaluation."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The evaluation criteria for an alarm. This is a union type that currently supports \
    [PromQLCriteria]."]
@@ -1944,7 +1960,10 @@ type nonrec owning_accounts = account_id list [@@ocaml.doc ""]
 
 type nonrec output_format = string [@@ocaml.doc ""]
 
-type nonrec o_tel_enrichment_status = STOPPED [@ocaml.doc ""] | RUNNING [@ocaml.doc ""]
+type nonrec o_tel_enrichment_status =
+  | STOPPED [@ocaml.doc ""]
+  | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The status of OTel enrichment for the account."]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -2035,6 +2054,7 @@ type nonrec evaluation_state =
   | EVALUATION_ERROR [@ocaml.doc ""]
   | EVALUATION_FAILURE [@ocaml.doc ""]
   | PARTIAL_DATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_alarm = {
@@ -2448,6 +2468,7 @@ type nonrec alarm_mute_rule_status =
   | EXPIRED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | SCHEDULED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alarm_mute_rule_summary = {
@@ -2706,6 +2727,7 @@ type nonrec history_item_type =
   | Action [@ocaml.doc ""]
   | StateUpdate [@ocaml.doc ""]
   | ConfigurationUpdate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec history_data = string [@@ocaml.doc ""]
@@ -3245,6 +3267,7 @@ type nonrec anomaly_detector_state_value =
   | TRAINED [@ocaml.doc ""]
   | TRAINED_INSUFFICIENT_DATA [@ocaml.doc ""]
   | PENDING_TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec anomaly_detector = {
@@ -3291,7 +3314,10 @@ type nonrec describe_anomaly_detectors_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec anomaly_detector_type = METRIC_MATH [@ocaml.doc ""] | SINGLE_METRIC [@ocaml.doc ""]
+type nonrec anomaly_detector_type =
+  | METRIC_MATH [@ocaml.doc ""]
+  | SINGLE_METRIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec anomaly_detector_types = anomaly_detector_type list [@@ocaml.doc ""]
@@ -3356,6 +3382,7 @@ type nonrec actions_suppressed_by =
   | Alarm [@ocaml.doc ""]
   | ExtensionPeriod [@ocaml.doc ""]
   | WaitPeriod [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec actions_suppressed_reason = string [@@ocaml.doc ""]
@@ -3449,6 +3476,7 @@ type nonrec alarm_type =
   | LogAlarm [@ocaml.doc ""]
   | MetricAlarm [@ocaml.doc ""]
   | CompositeAlarm [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alarm_types = alarm_type list [@@ocaml.doc ""]

@@ -6,6 +6,8 @@ type nonrec timestamp_segment = {
 
 type nonrec video_segment_configuration =
   | TimestampSegment of timestamp_segment [@ocaml.doc "Timestamp segment"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Delimits the segment of the input that will be processed"]
 
 type nonrec video_asset_processing_configuration = {
@@ -79,9 +81,13 @@ type nonrec semantic_modality =
   | AUDIO [@ocaml.doc ""]
   | IMAGE [@ocaml.doc ""]
   | DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Semantic modality enum"]
 
-type nonrec custom_output_status = NO_MATCH [@ocaml.doc ""] | MATCH [@ocaml.doc ""]
+type nonrec custom_output_status =
+  | NO_MATCH [@ocaml.doc ""]
+  | MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Custom output status enum"]
 
 type nonrec output_segment = {
@@ -127,7 +133,10 @@ type nonrec invoke_data_automation_response = {
 
 type nonrec data_automation_arn = string [@@ocaml.doc ""]
 
-type nonrec data_automation_stage = DEVELOPMENT [@ocaml.doc ""] | LIVE [@ocaml.doc ""]
+type nonrec data_automation_stage =
+  | DEVELOPMENT [@ocaml.doc ""]
+  | LIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Data automation stage."]
 
 type nonrec data_automation_configuration = {
@@ -140,7 +149,10 @@ type nonrec blueprint_arn = string [@@ocaml.doc ""]
 
 type nonrec blueprint_version = string [@@ocaml.doc ""]
 
-type nonrec blueprint_stage = LIVE [@ocaml.doc ""] | DEVELOPMENT [@ocaml.doc ""]
+type nonrec blueprint_stage =
+  | LIVE [@ocaml.doc ""]
+  | DEVELOPMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Blueprint stage enum."]
 
 type nonrec blueprint = {
@@ -225,6 +237,7 @@ type nonrec automation_job_status =
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "List of status supported by automation jobs"]
 
 type nonrec get_data_automation_status_response = {

@@ -5,6 +5,7 @@ let foo_union_to_query path (x : foo_union) =
   | Integer v -> Smaws_Lib.Protocols.AwsQuery.Serialize.int_field (List.append path [ "integer" ]) v
   | String v ->
       Smaws_Lib.Protocols.AwsQuery.Serialize.string_field (List.append path [ "string" ]) v
+  | Unknown_value _ -> Stdlib.invalid_arg "foo_union: Unknown_value has no value to serialise"
 
 let union_set_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" foo_union_to_query path xs
@@ -109,7 +110,11 @@ let integer_list_to_query path xs =
 
 let integer_enum_to_query path (x : integer_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with C -> string_of_int 3 | B -> string_of_int 2 | A -> string_of_int 1)
+    (match x with
+    | C -> string_of_int 3
+    | B -> string_of_int 2
+    | A -> string_of_int 1
+    | Unknown_value v -> string_of_int v)
 
 let integer_enum_set_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" integer_enum_to_query path xs
@@ -133,7 +138,13 @@ let greeting_list_to_query path xs =
 
 let foo_enum_to_query path (x : foo_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ZERO -> "0" | ONE -> "1" | BAR -> "Bar" | BAZ -> "Baz" | FOO -> "Foo")
+    (match x with
+    | ZERO -> "0"
+    | ONE -> "1"
+    | BAR -> "Bar"
+    | BAZ -> "Baz"
+    | FOO -> "Foo"
+    | Unknown_value v -> v)
 
 let foo_enum_set_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" foo_enum_to_query path xs

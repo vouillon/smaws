@@ -5,6 +5,7 @@ type nonrec x12_version =
   | VERSION_4050 [@ocaml.doc ""]
   | VERSION_4030 [@ocaml.doc ""]
   | VERSION_4010 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec element_id = string [@@ocaml.doc ""]
@@ -59,7 +60,10 @@ type nonrec x12_element_length_validation_rule = {
 
 type nonrec element_position = string [@@ocaml.doc ""]
 
-type nonrec element_requirement = MANDATORY [@ocaml.doc ""] | OPTIONAL [@ocaml.doc ""]
+type nonrec element_requirement =
+  | MANDATORY [@ocaml.doc ""]
+  | OPTIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec x12_element_requirement_validation_rule = {
@@ -96,6 +100,8 @@ type nonrec x12_validation_rule =
         "Specifies a code list validation rule that modifies the allowed code values for a \
          specific X12 element. This rule enables you to customize which codes are considered valid \
          for an element, allowing for trading partner-specific code requirements."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents a single validation rule that can be applied during X12 EDI processing. This is a \
    union type that can contain one of several specific validation rule types: code list validation \
@@ -468,14 +474,20 @@ type nonrec x12_transaction_set =
   | X12_102 [@ocaml.doc ""]
   | X12_101 [@ocaml.doc ""]
   | X12_100 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec x12_technical_acknowledgment =
   | GENERATE_ALL_SEGMENTS [@ocaml.doc ""]
   | DO_NOT_GENERATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec x12_split_by = TRANSACTION [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec x12_split_by =
+  | TRANSACTION [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec x12_split_options = {
   split_by : x12_split_by;
@@ -617,6 +629,7 @@ type nonrec x12gs05_time_format =
   | HHMMSSDD [@ocaml.doc ""]
   | HHMMSS [@ocaml.doc ""]
   | HHMM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the time format in the GS05 element (time) of the functional group header. The \
    following formats use 24-hour clock time:\n\n\
@@ -658,6 +671,7 @@ type nonrec x12_functional_acknowledgment =
   | GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP [@ocaml.doc ""]
   | GENERATE_ALL_SEGMENTS [@ocaml.doc ""]
   | DO_NOT_GENERATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec x12_acknowledgment_options = {
@@ -689,9 +703,14 @@ type nonrec wrap_format =
   | LINE_LENGTH [@ocaml.doc ""]
   | ONE_LINE [@ocaml.doc ""]
   | SEGMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec line_terminator = CR [@ocaml.doc ""] | LF [@ocaml.doc ""] | CRLF [@ocaml.doc ""]
+type nonrec line_terminator =
+  | CR [@ocaml.doc ""]
+  | LF [@ocaml.doc ""]
+  | CRLF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec line_length = int [@@ocaml.doc ""]
@@ -781,14 +800,21 @@ type nonrec resource_arn = string [@@ocaml.doc ""]
 
 type nonrec transformer_name = string [@@ocaml.doc ""]
 
-type nonrec transformer_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec transformer_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec created_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec modified_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec file_format = NOT_USED [@ocaml.doc ""] | JSON [@ocaml.doc ""] | XML [@ocaml.doc ""]
+type nonrec file_format =
+  | NOT_USED [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | XML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mapping_template = string [@@ocaml.doc ""]
@@ -799,6 +825,8 @@ type nonrec edi_type =
         "Returns the details for the EDI standard that is being used for the transformer. \
          Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
          that define specific business documents."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Specifies the details for the EDI standard that is being used for the transformer. Currently, \
    only X12 is supported. X12 is a set of standards and corresponding messages that define \
@@ -806,9 +834,15 @@ type nonrec edi_type =
 
 type nonrec file_location = string [@@ocaml.doc ""]
 
-type nonrec from_format = X12 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec from_format =
+  | X12 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec format_options = X12 of x12_details [@ocaml.doc ""]
+type nonrec format_options =
+  | X12 of x12_details [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A structure that contains the X12 transaction set and version."]
 
 type nonrec advanced_options = {
@@ -835,7 +869,10 @@ type nonrec input_conversion = {
   "Contains the input formatting options for an inbound transformer (takes an X12-formatted EDI \
    document as input and converts it to JSON or XML."]
 
-type nonrec mapping_template_language = JSONATA [@ocaml.doc ""] | XSLT [@ocaml.doc ""]
+type nonrec mapping_template_language =
+  | JSONATA [@ocaml.doc ""]
+  | XSLT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mapping = {
@@ -850,7 +887,10 @@ type nonrec mapping = {
   "Specifies the mapping template for the transformer. This template is used to map the parsed EDI \
    file using JSONata or XSLT."]
 
-type nonrec to_format = X12 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec to_format =
+  | X12 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec output_conversion = {
   advanced_options : advanced_options option; [@ocaml.doc ""]
@@ -1049,7 +1089,11 @@ type nonrec phone = string [@@ocaml.doc ""]
 
 type nonrec business_name = string [@@ocaml.doc ""]
 
-type nonrec logging = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec logging =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec log_group_name = string [@@ocaml.doc ""]
 
@@ -1095,6 +1139,8 @@ type nonrec partnership_capabilities = capability_id list [@@ocaml.doc ""]
 
 type nonrec outbound_edi_options =
   | X12 of x12_envelope [@ocaml.doc "A structure that contains an X12 envelope structure."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A container for outbound EDI options."]
 
 type nonrec inbound_edi_options = {
@@ -1164,9 +1210,15 @@ type nonrec update_partnership_request = {
 
 type nonrec capability_name = string [@@ocaml.doc ""]
 
-type nonrec capability_type = EDI [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec capability_type =
+  | EDI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec capability_direction = OUTBOUND [@ocaml.doc ""] | INBOUND [@ocaml.doc ""]
+type nonrec capability_direction =
+  | OUTBOUND [@ocaml.doc ""]
+  | INBOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_location = {
@@ -1200,6 +1252,8 @@ type nonrec edi_configuration = {
 type nonrec capability_configuration =
   | Edi of edi_configuration
       [@ocaml.doc "An EDI (electronic data interchange) configuration object."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A capability object. Currently, only EDI (electronic data interchange) capabilities are \
    supported. A trading capability contains the information required to transform incoming EDI \
@@ -1325,6 +1379,7 @@ type nonrec transformer_job_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transformer_job_id = string [@@ocaml.doc ""]
@@ -1418,12 +1473,18 @@ type nonrec test_conversion_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec conversion_source_format = XML [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec conversion_source_format =
+  | XML [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec input_file_source =
   | FileContent of Smaws_Lib.Smithy_api.Types.string_
       [@ocaml.doc
         "Specify the input contents, as a string, for the source of an outbound transformation."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The input file to use for an outbound transformation."]
 
 type nonrec conversion_source = {
@@ -1433,12 +1494,21 @@ type nonrec conversion_source = {
 }
 [@@ocaml.doc "Describes the input for an outbound transformation."]
 
-type nonrec conversion_target_format = X12 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec conversion_target_format =
+  | X12 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec conversion_target_format_details = X12 of x12_details [@ocaml.doc ""]
+type nonrec conversion_target_format_details =
+  | X12 of x12_details [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains a structure describing the X12 details for the conversion target."]
 
-type nonrec output_sample_file_source = FileLocation of s3_location [@ocaml.doc ""]
+type nonrec output_sample_file_source =
+  | FileLocation of s3_location [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Container for the location of a sample file used for outbound transformations."]
 
 type nonrec conversion_target = {
@@ -1462,7 +1532,10 @@ type nonrec test_conversion_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec template_details = X12 of x12_details [@ocaml.doc ""]
+type nonrec template_details =
+  | X12 of x12_details [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A data structure that contains the information to use when generating a mapping template."]
 
@@ -1575,7 +1648,11 @@ type nonrec page_token = string [@@ocaml.doc ""]
 
 type nonrec max_results = int [@@ocaml.doc ""]
 
-type nonrec mapping_type = XSLT [@ocaml.doc ""] | JSONATA [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mapping_type =
+  | XSLT [@ocaml.doc ""]
+  | JSONATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_transformers_response = {
   next_token : page_token option;

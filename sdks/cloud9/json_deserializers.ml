@@ -15,8 +15,7 @@ let managed_credentials_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLE" -> DISABLE
     | `String "ENABLE" -> ENABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ManagedCredentialsAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ManagedCredentialsAction")
      : managed_credentials_action)
     : managed_credentials_action)
@@ -41,7 +40,7 @@ let permissions_of_yojson (tree : t) path =
     | `String "read-only" -> READ_ONLY
     | `String "read-write" -> READ_WRITE
     | `String "owner" -> OWNER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Permissions" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Permissions")
      : permissions)
     : permissions)
@@ -57,7 +56,10 @@ let environment_member_of_yojson tree path =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
      user_id = value_for_key_or ~default:"" string__of_yojson "userId" _list path;
-     permissions = value_for_key permissions_of_yojson "permissions" _list path;
+     permissions =
+       value_for_key_or
+         ~default:(Unknown_value "" : permissions)
+         permissions_of_yojson "permissions" _list path;
    }
     : environment_member)
 
@@ -73,7 +75,7 @@ let member_permissions_of_yojson (tree : t) path =
   ((match tree with
     | `String "read-only" -> READ_ONLY
     | `String "read-write" -> READ_WRITE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MemberPermissions" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MemberPermissions")
      : member_permissions)
     : member_permissions)
@@ -81,7 +83,10 @@ let member_permissions_of_yojson (tree : t) path =
 let update_environment_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permissions = value_for_key member_permissions_of_yojson "permissions" _list path;
+     permissions =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_permissions)
+         member_permissions_of_yojson "permissions" _list path;
      user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
@@ -220,8 +225,7 @@ let managed_credentials_status_of_yojson (tree : t) path =
     | `String "DISABLED_BY_DEFAULT" -> DISABLED_BY_DEFAULT
     | `String "ENABLED_BY_OWNER" -> ENABLED_BY_OWNER
     | `String "ENABLED_ON_CREATE" -> ENABLED_ON_CREATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ManagedCredentialsStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ManagedCredentialsStatus")
      : managed_credentials_status)
     : managed_credentials_status)
@@ -264,7 +268,7 @@ let environment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ec2" -> EC2
     | `String "ssh" -> SSH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnvironmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnvironmentType")
      : environment_type)
     : environment_type)
@@ -278,7 +282,7 @@ let environment_status_of_yojson (tree : t) path =
     | `String "connecting" -> CONNECTING
     | `String "creating" -> CREATING
     | `String "error" -> ERROR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnvironmentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnvironmentStatus")
      : environment_status)
     : environment_status)
@@ -290,7 +294,7 @@ let connection_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONNECT_SSM" -> CONNECT_SSM
     | `String "CONNECT_SSH" -> CONNECT_SSH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionType")
      : connection_type)
     : connection_type)
@@ -302,8 +306,7 @@ let environment_lifecycle_status_of_yojson (tree : t) path =
     | `String "CREATE_FAILED" -> CREATE_FAILED
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EnvironmentLifecycleStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnvironmentLifecycleStatus")
      : environment_lifecycle_status)
     : environment_lifecycle_status)
@@ -332,7 +335,10 @@ let environment_of_yojson tree path =
      arn = value_for_key_or ~default:"" string__of_yojson "arn" _list path;
      connection_type =
        option_of_yojson (value_for_key connection_type_of_yojson "connectionType") _list path;
-     type_ = value_for_key environment_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : environment_type)
+         environment_type_of_yojson "type" _list path;
      description =
        option_of_yojson (value_for_key environment_description_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key environment_name_of_yojson "name") _list path;
@@ -366,7 +372,10 @@ let describe_environment_status_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
-     status = value_for_key environment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : environment_status)
+         environment_status_of_yojson "status" _list path;
    }
     : describe_environment_status_result)
 
@@ -427,13 +436,29 @@ let delete_environment_membership_request_of_yojson tree path =
 
 let create_environment_membership_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ membership = value_for_key environment_member_of_yojson "membership" _list path }
+  ({
+     membership =
+       value_for_key_or
+         ~default:
+           ({
+              last_access = None;
+              environment_id = "";
+              user_arn = "";
+              user_id = "";
+              permissions = (Unknown_value "" : permissions);
+            }
+             : environment_member)
+         environment_member_of_yojson "membership" _list path;
+   }
     : create_environment_membership_result)
 
 let create_environment_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permissions = value_for_key member_permissions_of_yojson "permissions" _list path;
+     permissions =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_permissions)
+         member_permissions_of_yojson "permissions" _list path;
      user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;

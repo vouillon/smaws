@@ -21,6 +21,7 @@ type nonrec validation_exception_reason =
   | CANNOT_UPDATE_COMPLETED_MAP_RUN [@ocaml.doc ""]
   | MISSING_REQUIRED_PARAMETER [@ocaml.doc ""]
   | API_DOES_NOT_SUPPORT_LABELED_ARNS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -39,11 +40,13 @@ type nonrec validate_state_machine_definition_truncated = bool [@@ocaml.doc ""]
 type nonrec validate_state_machine_definition_severity =
   | WARNING [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validate_state_machine_definition_result_code =
   | FAIL [@ocaml.doc ""]
   | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validate_state_machine_definition_code = string [@@ocaml.doc ""]
@@ -125,7 +128,10 @@ type nonrec validate_state_machine_definition_max_result = int [@@ocaml.doc ""]
 
 type nonrec definition = string [@@ocaml.doc ""]
 
-type nonrec state_machine_type = EXPRESS [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec state_machine_type =
+  | EXPRESS [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validate_state_machine_definition_input = {
@@ -173,6 +179,7 @@ type nonrec log_level =
   | FATAL [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec include_execution_data = bool [@@ocaml.doc ""]
@@ -227,6 +234,7 @@ type nonrec kms_data_key_reuse_period_seconds = int [@@ocaml.doc ""]
 type nonrec encryption_type =
   | CUSTOMER_MANAGED_KMS_KEY [@ocaml.doc ""]
   | AWS_OWNED_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_configuration = {
@@ -576,6 +584,7 @@ type nonrec test_execution_status =
   | RETRIABLE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec test_state_output = {
@@ -605,6 +614,7 @@ type nonrec inspection_level =
   | TRACE [@ocaml.doc ""]
   | DEBUG [@ocaml.doc ""]
   | INFO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reveal_secrets = bool [@@ocaml.doc ""]
@@ -624,6 +634,7 @@ type nonrec mock_response_validation_mode =
   | NONE [@ocaml.doc ""]
   | PRESENT [@ocaml.doc ""]
   | STRICT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mock_input = {
@@ -884,6 +895,7 @@ type nonrec sync_execution_status =
   | TIMED_OUT [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_execution_output = {
@@ -905,6 +917,7 @@ type nonrec kms_key_state =
   | PENDING_IMPORT [@ocaml.doc ""]
   | PENDING_DELETION [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_invalid_state_exception = {
@@ -934,7 +947,10 @@ type nonrec state_machine_version_list = state_machine_version_list_item list [@
 type nonrec state_machine_type_not_supported = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc "State machine type is not supported."]
 
-type nonrec state_machine_status = DELETING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec state_machine_status =
+  | DELETING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_machine_list_item = {
@@ -1086,7 +1102,10 @@ type nonrec start_sync_execution_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec included_data = METADATA_ONLY [@ocaml.doc ""] | ALL_DATA [@ocaml.doc ""]
+type nonrec included_data =
+  | METADATA_ONLY [@ocaml.doc ""]
+  | ALL_DATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_sync_execution_input = {
@@ -1323,6 +1342,7 @@ type nonrec map_run_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec map_run_started_event_details = {
@@ -1631,6 +1651,7 @@ type nonrec execution_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_list_item = {
@@ -1702,7 +1723,10 @@ type nonrec list_executions_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec execution_redrive_filter = NOT_REDRIVEN [@ocaml.doc ""] | REDRIVEN [@ocaml.doc ""]
+type nonrec execution_redrive_filter =
+  | NOT_REDRIVEN [@ocaml.doc ""]
+  | REDRIVEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_executions_input = {
@@ -1934,6 +1958,7 @@ type nonrec history_event_type =
   | ActivityScheduleFailed [@ocaml.doc ""]
   | ActivityScheduled [@ocaml.doc ""]
   | ActivityFailed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_id = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -2225,6 +2250,7 @@ type nonrec execution_redrive_status =
   | REDRIVABLE_BY_MAP_RUN [@ocaml.doc ""]
   | NOT_REDRIVABLE [@ocaml.doc ""]
   | REDRIVABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_state_machine_output = {

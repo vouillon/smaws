@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -27,7 +28,10 @@ let validation_exception_to_yojson (x : validation_exception) =
     ]
 
 let slurm_rest_mode_to_yojson (x : slurm_rest_mode) =
-  match x with NONE -> `String "NONE" | STANDARD -> `String "STANDARD"
+  match x with
+  | NONE -> `String "NONE"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let update_slurm_rest_request_to_yojson (x : update_slurm_rest_request) =
   assoc_to_yojson [ ("mode", option_to_yojson slurm_rest_mode_to_yojson x.mode) ]
@@ -69,6 +73,7 @@ let queue_status_to_yojson (x : queue_status) =
   | UPDATING -> `String "UPDATING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let compute_node_group_configuration_to_yojson (x : compute_node_group_configuration) =
   assoc_to_yojson
@@ -214,6 +219,7 @@ let compute_node_group_status_to_yojson (x : compute_node_group_status) =
   | UPDATING -> `String "UPDATING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let ami_id_to_yojson = string_to_yojson
 let subnet_id_to_yojson = string_to_yojson
@@ -225,6 +231,7 @@ let purchase_option_to_yojson (x : purchase_option) =
   | CAPACITY_BLOCK -> `String "CAPACITY_BLOCK"
   | SPOT -> `String "SPOT"
   | ONDEMAND -> `String "ONDEMAND"
+  | Unknown_value v -> `String v
 
 let custom_launch_template_to_yojson (x : custom_launch_template) =
   assoc_to_yojson
@@ -258,6 +265,7 @@ let spot_allocation_strategy_to_yojson (x : spot_allocation_strategy) =
   | PRICE_CAPACITY_OPTIMIZED -> `String "price-capacity-optimized"
   | CAPACITY_OPTIMIZED -> `String "capacity-optimized"
   | LOWEST_PRICE -> `String "lowest-price"
+  | Unknown_value v -> `String v
 
 let spot_options_to_yojson (x : spot_options) =
   assoc_to_yojson
@@ -367,7 +375,10 @@ let cgroup_custom_setting_to_yojson (x : cgroup_custom_setting) =
 let cgroup_custom_settings_to_yojson tree = list_to_yojson cgroup_custom_setting_to_yojson tree
 
 let accounting_mode_to_yojson (x : accounting_mode) =
-  match x with NONE -> `String "NONE" | STANDARD -> `String "STANDARD"
+  match x with
+  | NONE -> `String "NONE"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let update_accounting_request_to_yojson (x : update_accounting_request) =
   assoc_to_yojson
@@ -407,8 +418,10 @@ let cluster_status_to_yojson (x : cluster_status) =
   | UPDATING -> `String "UPDATING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
-let scheduler_type_to_yojson (x : scheduler_type) = match x with SLURM -> `String "SLURM"
+let scheduler_type_to_yojson (x : scheduler_type) =
+  match x with SLURM -> `String "SLURM" | Unknown_value v -> `String v
 
 let scheduler_to_yojson (x : scheduler) =
   assoc_to_yojson
@@ -418,7 +431,11 @@ let scheduler_to_yojson (x : scheduler) =
     ]
 
 let size_to_yojson (x : size) =
-  match x with LARGE -> `String "LARGE" | MEDIUM -> `String "MEDIUM" | SMALL -> `String "SMALL"
+  match x with
+  | LARGE -> `String "LARGE"
+  | MEDIUM -> `String "MEDIUM"
+  | SMALL -> `String "SMALL"
+  | Unknown_value v -> `String v
 
 let slurm_auth_key_to_yojson (x : slurm_auth_key) =
   assoc_to_yojson
@@ -473,7 +490,7 @@ let security_group_id_to_yojson = string_to_yojson
 let security_group_id_list_to_yojson tree = list_to_yojson security_group_id_to_yojson tree
 
 let network_type_to_yojson (x : network_type) =
-  match x with IPV6 -> `String "IPV6" | IPV4 -> `String "IPV4"
+  match x with IPV6 -> `String "IPV6" | IPV4 -> `String "IPV4" | Unknown_value v -> `String v
 
 let networking_to_yojson (x : networking) =
   assoc_to_yojson
@@ -488,6 +505,7 @@ let endpoint_type_to_yojson (x : endpoint_type) =
   | SLURMRESTD -> `String "SLURMRESTD"
   | SLURMDBD -> `String "SLURMDBD"
   | SLURMCTLD -> `String "SLURMCTLD"
+  | Unknown_value v -> `String v
 
 let endpoint_to_yojson (x : endpoint) =
   assoc_to_yojson

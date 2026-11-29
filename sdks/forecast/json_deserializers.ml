@@ -8,7 +8,7 @@ let evaluation_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "COMPUTED" -> COMPUTED
     | `String "SUMMARY" -> SUMMARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EvaluationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EvaluationType")
      : evaluation_type)
     : evaluation_type)
@@ -229,7 +229,7 @@ let operation_of_yojson (tree : t) path =
     | `String "MULTIPLY" -> MULTIPLY
     | `String "SUBTRACT" -> SUBTRACT
     | `String "ADD" -> ADD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Operation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Operation")
      : operation)
     : operation)
@@ -238,7 +238,10 @@ let action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:0. double_of_yojson "Value" _list path;
-     operation = value_for_key operation_of_yojson "Operation" _list path;
+     operation =
+       value_for_key_or
+         ~default:(Unknown_value "" : operation)
+         operation_of_yojson "Operation" _list path;
      attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
    }
     : action)
@@ -251,7 +254,7 @@ let condition_of_yojson (tree : t) path =
     | `String "LESS_THAN" -> LESS_THAN
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Condition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Condition")
      : condition)
     : condition)
@@ -259,7 +262,10 @@ let condition_of_yojson (tree : t) path =
 let time_series_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     condition = value_for_key condition_of_yojson "Condition" _list path;
+     condition =
+       value_for_key_or
+         ~default:(Unknown_value "" : condition)
+         condition_of_yojson "Condition" _list path;
      attribute_value =
        value_for_key_or ~default:"" attribute_value_of_yojson "AttributeValue" _list path;
      attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
@@ -300,7 +306,7 @@ let attribute_type_of_yojson (tree : t) path =
     | `String "float" -> FLOAT
     | `String "integer" -> INTEGER
     | `String "string" -> STRING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AttributeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AttributeType")
      : attribute_type)
     : attribute_type)
@@ -366,8 +372,7 @@ let time_series_granularity_of_yojson (tree : t) path =
   ((match tree with
     | `String "SPECIFIC" -> SPECIFIC
     | `String "ALL" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TimeSeriesGranularity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimeSeriesGranularity")
      : time_series_granularity)
     : time_series_granularity)
@@ -376,8 +381,7 @@ let time_point_granularity_of_yojson (tree : t) path =
   ((match tree with
     | `String "SPECIFIC" -> SPECIFIC
     | `String "ALL" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TimePointGranularity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimePointGranularity")
      : time_point_granularity)
     : time_point_granularity)
@@ -396,7 +400,7 @@ let month_of_yojson (tree : t) path =
     | `String "MARCH" -> MARCH
     | `String "FEBRUARY" -> FEBRUARY
     | `String "JANUARY" -> JANUARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Month" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Month")
      : month)
     : month)
@@ -412,7 +416,7 @@ let day_of_week_of_yojson (tree : t) path =
     | `String "WEDNESDAY" -> WEDNESDAY
     | `String "TUESDAY" -> TUESDAY
     | `String "MONDAY" -> MONDAY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DayOfWeek" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DayOfWeek")
      : day_of_week)
     : day_of_week)
@@ -516,7 +520,7 @@ let state_of_yojson (tree : t) path =
   ((match tree with
     | `String "Deleted" -> Deleted
     | `String "Active" -> Active
-    | `String value -> raise (deserialize_unknown_enum_value_error path "State" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "State")
      : state)
     : state)
@@ -527,7 +531,7 @@ let scaling_type_of_yojson (tree : t) path =
     | `String "Logarithmic" -> Logarithmic
     | `String "Linear" -> Linear
     | `String "Auto" -> Auto
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingType")
      : scaling_type)
     : scaling_type)
@@ -768,7 +772,7 @@ let optimization_metric_of_yojson (tree : t) path =
     | `String "AverageWeightedQuantileLoss" -> AverageWeightedQuantileLoss
     | `String "RMSE" -> RMSE
     | `String "WAPE" -> WAPE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OptimizationMetric" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OptimizationMetric")
      : optimization_metric)
     : optimization_metric)
@@ -820,8 +824,7 @@ let filter_condition_string_of_yojson (tree : t) path =
   ((match tree with
     | `String "IS_NOT" -> IS_NOT
     | `String "IS" -> IS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FilterConditionString" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterConditionString")
      : filter_condition_string)
     : filter_condition_string)
@@ -829,7 +832,10 @@ let filter_condition_string_of_yojson (tree : t) path =
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     condition = value_for_key filter_condition_string_of_yojson "Condition" _list path;
+     condition =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_condition_string)
+         filter_condition_string_of_yojson "Condition" _list path;
      value = value_for_key_or ~default:"" arn_of_yojson "Value" _list path;
      key = value_for_key_or ~default:"" string__of_yojson "Key" _list path;
    }
@@ -1095,9 +1101,13 @@ let explainability_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      time_point_granularity =
-       value_for_key time_point_granularity_of_yojson "TimePointGranularity" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : time_point_granularity)
+         time_point_granularity_of_yojson "TimePointGranularity" _list path;
      time_series_granularity =
-       value_for_key time_series_granularity_of_yojson "TimeSeriesGranularity" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : time_series_granularity)
+         time_series_granularity_of_yojson "TimeSeriesGranularity" _list path;
    }
     : explainability_config)
 
@@ -1146,7 +1156,7 @@ let dataset_type_of_yojson (tree : t) path =
     | `String "ITEM_METADATA" -> ITEM_METADATA
     | `String "RELATED_TIME_SERIES" -> RELATED_TIME_SERIES
     | `String "TARGET_TIME_SERIES" -> TARGET_TIME_SERIES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatasetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatasetType")
      : dataset_type)
     : dataset_type)
@@ -1160,7 +1170,7 @@ let domain_of_yojson (tree : t) path =
     | `String "INVENTORY_PLANNING" -> INVENTORY_PLANNING
     | `String "CUSTOM" -> CUSTOM
     | `String "RETAIL" -> RETAIL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Domain" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Domain")
      : domain)
     : domain)
@@ -1200,7 +1210,7 @@ let import_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "INCREMENTAL" -> INCREMENTAL
     | `String "FULL" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportMode")
      : import_mode)
     : import_mode)
@@ -1297,8 +1307,7 @@ let auto_ml_override_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "AccuracyOptimized" -> AccuracyOptimized
     | `String "LatencyOptimized" -> LatencyOptimized
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutoMLOverrideStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoMLOverrideStrategy")
      : auto_ml_override_strategy)
     : auto_ml_override_strategy)
@@ -1339,8 +1348,7 @@ let field_statistics_of_yojson tree path =
 let featurization_method_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "filling" -> Filling
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FeaturizationMethodName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FeaturizationMethodName")
      : featurization_method_name)
     : featurization_method_name)
@@ -1356,7 +1364,9 @@ let featurization_method_of_yojson tree path =
          (value_for_key featurization_method_parameters_of_yojson "FeaturizationMethodParameters")
          _list path;
      featurization_method_name =
-       value_for_key featurization_method_name_of_yojson "FeaturizationMethodName" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : featurization_method_name)
+         featurization_method_name_of_yojson "FeaturizationMethodName" _list path;
    }
     : featurization_method)
 
@@ -2264,7 +2274,14 @@ let create_explainability_request_of_yojson tree path =
      schema = option_of_yojson (value_for_key schema_of_yojson "Schema") _list path;
      data_source = option_of_yojson (value_for_key data_source_of_yojson "DataSource") _list path;
      explainability_config =
-       value_for_key explainability_config_of_yojson "ExplainabilityConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              time_point_granularity = (Unknown_value "" : time_point_granularity);
+              time_series_granularity = (Unknown_value "" : time_series_granularity);
+            }
+             : explainability_config)
+         explainability_config_of_yojson "ExplainabilityConfig" _list path;
      resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
      explainability_name =
        value_for_key_or ~default:"" name_of_yojson "ExplainabilityName" _list path;
@@ -2313,8 +2330,12 @@ let create_dataset_request_of_yojson tree path =
          schema_of_yojson "Schema" _list path;
      data_frequency =
        option_of_yojson (value_for_key frequency_of_yojson "DataFrequency") _list path;
-     dataset_type = value_for_key dataset_type_of_yojson "DatasetType" _list path;
-     domain = value_for_key domain_of_yojson "Domain" _list path;
+     dataset_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : dataset_type)
+         dataset_type_of_yojson "DatasetType" _list path;
+     domain =
+       value_for_key_or ~default:(Unknown_value "" : domain) domain_of_yojson "Domain" _list path;
      dataset_name = value_for_key_or ~default:"" name_of_yojson "DatasetName" _list path;
    }
     : create_dataset_request)
@@ -2366,7 +2387,8 @@ let create_dataset_group_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      dataset_arns = option_of_yojson (value_for_key arn_list_of_yojson "DatasetArns") _list path;
-     domain = value_for_key domain_of_yojson "Domain" _list path;
+     domain =
+       value_for_key_or ~default:(Unknown_value "" : domain) domain_of_yojson "Domain" _list path;
      dataset_group_name = value_for_key_or ~default:"" name_of_yojson "DatasetGroupName" _list path;
    }
     : create_dataset_group_request)

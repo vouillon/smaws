@@ -14,7 +14,10 @@ type nonrec workflow_type = {
 }
 [@@ocaml.doc "Represents a workflow type."]
 
-type nonrec registration_status = DEPRECATED [@ocaml.doc ""] | REGISTERED [@ocaml.doc ""]
+type nonrec registration_status =
+  | DEPRECATED [@ocaml.doc ""]
+  | REGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
@@ -71,6 +74,7 @@ type nonrec child_policy =
   | ABANDON [@ocaml.doc ""]
   | REQUEST_CANCEL [@ocaml.doc ""]
   | TERMINATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
@@ -161,7 +165,10 @@ type nonrec workflow_run_id = string [@@ocaml.doc ""]
 
 type nonrec workflow_id = string [@@ocaml.doc ""]
 
-type nonrec workflow_execution_timeout_type = START_TO_CLOSE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec workflow_execution_timeout_type =
+  | START_TO_CLOSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec workflow_execution_timed_out_event_attributes = {
   child_policy : child_policy;
@@ -187,6 +194,7 @@ type nonrec workflow_execution_terminated_cause =
   | OPERATOR_INITIATED [@ocaml.doc ""]
   | EVENT_LIMIT_EXCEEDED [@ocaml.doc ""]
   | CHILD_POLICY_APPLIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workflow_execution_terminated_event_attributes = {
@@ -325,7 +333,11 @@ type nonrec workflow_execution_open_counts = {
   "Contains the counts of open tasks, child workflow executions and timers for a workflow \
    execution."]
 
-type nonrec execution_status = CLOSED [@ocaml.doc ""] | OPEN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec execution_status =
+  | CLOSED [@ocaml.doc ""]
+  | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec close_status =
   | TIMED_OUT [@ocaml.doc ""]
@@ -334,6 +346,7 @@ type nonrec close_status =
   | CANCELED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec canceled = bool [@@ocaml.doc ""]
@@ -558,7 +571,9 @@ type nonrec workflow_execution_canceled_event_attributes = {
 }
 [@@ocaml.doc "Provides the details of the [WorkflowExecutionCanceled] event."]
 
-type nonrec workflow_execution_cancel_requested_cause = CHILD_POLICY_APPLIED [@ocaml.doc ""]
+type nonrec workflow_execution_cancel_requested_cause =
+  | CHILD_POLICY_APPLIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workflow_execution_cancel_requested_event_attributes = {
@@ -915,6 +930,7 @@ type nonrec start_timer_failed_cause =
   | TIMER_CREATION_RATE_EXCEEDED [@ocaml.doc ""]
   | OPEN_TIMERS_LIMIT_EXCEEDED [@ocaml.doc ""]
   | TIMER_ID_ALREADY_IN_USE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_timer_failed_event_attributes = {
@@ -967,7 +983,9 @@ type nonrec start_timer_decision_attributes = {
    policies, see {{: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html \
    }Using IAM to Manage Access to Amazon SWF Workflows} in the {i Amazon SWF Developer Guide}."]
 
-type nonrec start_lambda_function_failed_cause = ASSUME_ROLE_FAILED [@ocaml.doc ""]
+type nonrec start_lambda_function_failed_cause =
+  | ASSUME_ROLE_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cause_message = string [@@ocaml.doc ""]
@@ -1062,6 +1080,7 @@ type nonrec start_child_workflow_execution_failed_cause =
   | OPEN_CHILDREN_LIMIT_EXCEEDED [@ocaml.doc ""]
   | WORKFLOW_TYPE_DEPRECATED [@ocaml.doc ""]
   | WORKFLOW_TYPE_DOES_NOT_EXIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_child_workflow_execution_failed_event_attributes = {
@@ -1237,6 +1256,7 @@ type nonrec decision_type =
   | CompleteWorkflowExecution [@ocaml.doc ""]
   | RequestCancelActivityTask [@ocaml.doc ""]
   | ScheduleActivityTask [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec activity_id = string [@@ocaml.doc ""]
@@ -2112,11 +2132,13 @@ type nonrec event_type =
   | WorkflowExecutionCompleted [@ocaml.doc ""]
   | WorkflowExecutionCancelRequested [@ocaml.doc ""]
   | WorkflowExecutionStarted [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec complete_workflow_execution_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | UNHANDLED_DECISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec complete_workflow_execution_failed_event_attributes = {
@@ -2141,6 +2163,7 @@ type nonrec complete_workflow_execution_failed_event_attributes = {
 type nonrec fail_workflow_execution_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | UNHANDLED_DECISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fail_workflow_execution_failed_event_attributes = {
@@ -2165,6 +2188,7 @@ type nonrec fail_workflow_execution_failed_event_attributes = {
 type nonrec cancel_workflow_execution_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | UNHANDLED_DECISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cancel_workflow_execution_failed_event_attributes = {
@@ -2196,6 +2220,7 @@ type nonrec continue_as_new_workflow_execution_failed_cause =
   | WORKFLOW_TYPE_DOES_NOT_EXIST [@ocaml.doc ""]
   | WORKFLOW_TYPE_DEPRECATED [@ocaml.doc ""]
   | UNHANDLED_DECISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec continue_as_new_workflow_execution_failed_event_attributes = {
@@ -2277,6 +2302,7 @@ type nonrec decision_task_completed_event_attributes = {
 type nonrec decision_task_timeout_type =
   | SCHEDULE_TO_START [@ocaml.doc ""]
   | START_TO_CLOSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec decision_task_timed_out_event_attributes = {
@@ -2383,6 +2409,7 @@ type nonrec activity_task_timeout_type =
   | SCHEDULE_TO_CLOSE [@ocaml.doc ""]
   | SCHEDULE_TO_START [@ocaml.doc ""]
   | START_TO_CLOSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec activity_task_timed_out_event_attributes = {
@@ -2448,7 +2475,10 @@ type nonrec marker_recorded_event_attributes = {
 }
 [@@ocaml.doc "Provides the details of the [MarkerRecorded] event."]
 
-type nonrec record_marker_failed_cause = OPERATION_NOT_PERMITTED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec record_marker_failed_cause =
+  | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec record_marker_failed_event_attributes = {
   decision_task_completed_event_id : event_id;
@@ -2617,6 +2647,7 @@ type nonrec signal_external_workflow_execution_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED [@ocaml.doc ""]
   | UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec signal_external_workflow_execution_failed_event_attributes = {
@@ -2695,6 +2726,7 @@ type nonrec request_cancel_external_workflow_execution_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED [@ocaml.doc ""]
   | UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_cancel_external_workflow_execution_failed_event_attributes = {
@@ -2747,6 +2779,7 @@ type nonrec schedule_activity_task_failed_cause =
   | ACTIVITY_ID_ALREADY_IN_USE [@ocaml.doc ""]
   | ACTIVITY_TYPE_DOES_NOT_EXIST [@ocaml.doc ""]
   | ACTIVITY_TYPE_DEPRECATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schedule_activity_task_failed_event_attributes = {
@@ -2774,6 +2807,7 @@ type nonrec schedule_activity_task_failed_event_attributes = {
 type nonrec request_cancel_activity_task_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | ACTIVITY_ID_UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec request_cancel_activity_task_failed_event_attributes = {
@@ -2801,6 +2835,7 @@ type nonrec request_cancel_activity_task_failed_event_attributes = {
 type nonrec cancel_timer_failed_cause =
   | OPERATION_NOT_PERMITTED [@ocaml.doc ""]
   | TIMER_ID_UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cancel_timer_failed_event_attributes = {
@@ -2885,7 +2920,10 @@ type nonrec lambda_function_failed_event_attributes = {
 [@@ocaml.doc
   "Provides the details of the [LambdaFunctionFailed] event. It isn't set for other event types."]
 
-type nonrec lambda_function_timeout_type = START_TO_CLOSE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lambda_function_timeout_type =
+  | START_TO_CLOSE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec lambda_function_timed_out_event_attributes = {
   timeout_type : lambda_function_timeout_type option;
@@ -2908,6 +2946,7 @@ type nonrec schedule_lambda_function_failed_cause =
   | LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED [@ocaml.doc ""]
   | OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED [@ocaml.doc ""]
   | ID_ALREADY_IN_USE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schedule_lambda_function_failed_event_attributes = {

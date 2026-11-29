@@ -9,7 +9,7 @@ let setup_domain_name_to_yojson = string_to_yojson
 let setup_domain_name_list_to_yojson tree = list_to_yojson setup_domain_name_to_yojson tree
 
 let certificate_provider_to_yojson (x : certificate_provider) =
-  match x with LetsEncrypt -> `String "LetsEncrypt"
+  match x with LetsEncrypt -> `String "LetsEncrypt" | Unknown_value v -> `String v
 
 let setup_request_to_yojson (x : setup_request) =
   assoc_to_yojson
@@ -43,6 +43,7 @@ let region_name_to_yojson (x : region_name) =
   | US_WEST_1 -> `String "us-west-1"
   | US_EAST_2 -> `String "us-east-2"
   | US_EAST_1 -> `String "us-east-1"
+  | Unknown_value v -> `String v
 
 let resource_location_to_yojson (x : resource_location) =
   assoc_to_yojson
@@ -73,6 +74,7 @@ let resource_type_to_yojson (x : resource_type) =
   | StaticIp -> `String "StaticIp"
   | Instance -> `String "Instance"
   | ContainerService -> `String "ContainerService"
+  | Unknown_value v -> `String v
 
 let setup_history_resource_to_yojson (x : setup_history_resource) =
   assoc_to_yojson
@@ -89,6 +91,7 @@ let setup_status_to_yojson (x : setup_status) =
   | InProgress -> `String "inProgress"
   | Failed -> `String "failed"
   | Succeeded -> `String "succeeded"
+  | Unknown_value v -> `String v
 
 let setup_execution_details_to_yojson (x : setup_execution_details) =
   assoc_to_yojson
@@ -130,6 +133,7 @@ let viewer_minimum_tls_protocol_version_enum_to_yojson
   | TLSv12_2019 -> `String "TLSv1.2_2019"
   | TLSv12_2018 -> `String "TLSv1.2_2018"
   | TLSv11_2016 -> `String "TLSv1.1_2016"
+  | Unknown_value v -> `String v
 
 let operation_type_to_yojson (x : operation_type) =
   match x with
@@ -216,6 +220,7 @@ let operation_type_to_yojson (x : operation_type) =
   | CreateInstance -> `String "CreateInstance"
   | DeleteInstance -> `String "DeleteInstance"
   | DeleteKnownHostKeys -> `String "DeleteKnownHostKeys"
+  | Unknown_value v -> `String v
 
 let operation_status_to_yojson (x : operation_status) =
   match x with
@@ -224,6 +229,7 @@ let operation_status_to_yojson (x : operation_status) =
   | Failed -> `String "Failed"
   | Started -> `String "Started"
   | NotStarted -> `String "NotStarted"
+  | Unknown_value v -> `String v
 
 let operation_to_yojson (x : operation) =
   assoc_to_yojson
@@ -378,6 +384,7 @@ let load_balancer_attribute_name_to_yojson (x : load_balancer_attribute_name) =
       `String "SessionStickiness_LB_CookieDurationSeconds"
   | SessionStickinessEnabled -> `String "SessionStickinessEnabled"
   | HealthCheckPath -> `String "HealthCheckPath"
+  | Unknown_value v -> `String v
 
 let string_max256_to_yojson = string_to_yojson
 
@@ -394,13 +401,22 @@ let update_instance_metadata_options_result_to_yojson (x : update_instance_metad
   assoc_to_yojson [ ("operation", option_to_yojson operation_to_yojson x.operation) ]
 
 let http_tokens_to_yojson (x : http_tokens) =
-  match x with Required -> `String "required" | Optional -> `String "optional"
+  match x with
+  | Required -> `String "required"
+  | Optional -> `String "optional"
+  | Unknown_value v -> `String v
 
 let http_endpoint_to_yojson (x : http_endpoint) =
-  match x with Enabled -> `String "enabled" | Disabled -> `String "disabled"
+  match x with
+  | Enabled -> `String "enabled"
+  | Disabled -> `String "disabled"
+  | Unknown_value v -> `String v
 
 let http_protocol_ipv6_to_yojson (x : http_protocol_ipv6) =
-  match x with Enabled -> `String "enabled" | Disabled -> `String "disabled"
+  match x with
+  | Enabled -> `String "enabled"
+  | Disabled -> `String "disabled"
+  | Unknown_value v -> `String v
 
 let update_instance_metadata_options_request_to_yojson
     (x : update_instance_metadata_options_request) =
@@ -445,10 +461,17 @@ let update_distribution_result_to_yojson (x : update_distribution_result) =
   assoc_to_yojson [ ("operation", option_to_yojson operation_to_yojson x.operation) ]
 
 let origin_protocol_policy_enum_to_yojson (x : origin_protocol_policy_enum) =
-  match x with HTTPSOnly -> `String "https-only" | HTTPOnly -> `String "http-only"
+  match x with
+  | HTTPSOnly -> `String "https-only"
+  | HTTPOnly -> `String "http-only"
+  | Unknown_value v -> `String v
 
 let origin_ip_address_type_enum_to_yojson (x : origin_ip_address_type_enum) =
-  match x with DUALSTACK -> `String "dualstack" | IPV6 -> `String "ipv6" | IPV4 -> `String "ipv4"
+  match x with
+  | DUALSTACK -> `String "dualstack"
+  | IPV6 -> `String "ipv6"
+  | IPV4 -> `String "ipv4"
+  | Unknown_value v -> `String v
 
 let input_origin_to_yojson (x : input_origin) =
   assoc_to_yojson
@@ -461,13 +484,20 @@ let input_origin_to_yojson (x : input_origin) =
     ]
 
 let behavior_enum_to_yojson (x : behavior_enum) =
-  match x with CacheSetting -> `String "cache" | DontCacheSetting -> `String "dont-cache"
+  match x with
+  | CacheSetting -> `String "cache"
+  | DontCacheSetting -> `String "dont-cache"
+  | Unknown_value v -> `String v
 
 let cache_behavior_to_yojson (x : cache_behavior) =
   assoc_to_yojson [ ("behavior", option_to_yojson behavior_enum_to_yojson x.behavior) ]
 
 let forward_values_to_yojson (x : forward_values) =
-  match x with All -> `String "all" | AllowList -> `String "allow-list" | None_ -> `String "none"
+  match x with
+  | All -> `String "all"
+  | AllowList -> `String "allow-list"
+  | None_ -> `String "none"
+  | Unknown_value v -> `String v
 
 let string_list_to_yojson tree = list_to_yojson string__to_yojson tree
 
@@ -495,6 +525,7 @@ let header_enum_to_yojson (x : header_enum) =
   | AcceptDatetime -> `String "Accept-Datetime"
   | AcceptCharset -> `String "Accept-Charset"
   | Accept -> `String "Accept"
+  | Unknown_value v -> `String v
 
 let header_forward_list_to_yojson tree = list_to_yojson header_enum_to_yojson tree
 
@@ -582,6 +613,7 @@ let container_service_power_name_to_yojson (x : container_service_power_name) =
   | Small -> `String "small"
   | Micro -> `String "micro"
   | Nano -> `String "nano"
+  | Unknown_value v -> `String v
 
 let container_service_state_to_yojson (x : container_service_state) =
   match x with
@@ -592,6 +624,7 @@ let container_service_state_to_yojson (x : container_service_state) =
   | RUNNING -> `String "RUNNING"
   | READY -> `String "READY"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let container_service_state_detail_code_to_yojson (x : container_service_state_detail_code) =
   match x with
@@ -604,6 +637,7 @@ let container_service_state_detail_code_to_yojson (x : container_service_state_d
   | PROVISIONING_CERTIFICATE -> `String "PROVISIONING_CERTIFICATE"
   | CREATING_NETWORK_INFRASTRUCTURE -> `String "CREATING_NETWORK_INFRASTRUCTURE"
   | CREATING_SYSTEM_RESOURCES -> `String "CREATING_SYSTEM_RESOURCES"
+  | Unknown_value v -> `String v
 
 let container_service_state_detail_to_yojson (x : container_service_state_detail) =
   assoc_to_yojson
@@ -620,6 +654,7 @@ let container_service_deployment_state_to_yojson (x : container_service_deployme
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
   | ACTIVATING -> `String "ACTIVATING"
+  | Unknown_value v -> `String v
 
 let environment_to_yojson tree = map_to_yojson string__to_yojson string__to_yojson tree
 
@@ -629,6 +664,7 @@ let container_service_protocol_to_yojson (x : container_service_protocol) =
   | TCP -> `String "TCP"
   | HTTPS -> `String "HTTPS"
   | HTTP -> `String "HTTP"
+  | Unknown_value v -> `String v
 
 let port_map_to_yojson tree =
   map_to_yojson string__to_yojson container_service_protocol_to_yojson tree
@@ -754,7 +790,10 @@ let update_container_service_request_to_yojson (x : update_container_service_req
     ]
 
 let access_type_to_yojson (x : access_type) =
-  match x with Private -> `String "private" | Public -> `String "public"
+  match x with
+  | Private -> `String "private"
+  | Public -> `String "public"
+  | Unknown_value v -> `String v
 
 let access_rules_to_yojson (x : access_rules) =
   assoc_to_yojson
@@ -896,6 +935,7 @@ let treat_missing_data_to_yojson (x : treat_missing_data) =
   | Ignore -> `String "ignore"
   | NotBreaching -> `String "notBreaching"
   | Breaching -> `String "breaching"
+  | Unknown_value v -> `String v
 
 let time_period_to_yojson (x : time_period) =
   assoc_to_yojson
@@ -914,6 +954,7 @@ let alarm_state_to_yojson (x : alarm_state) =
   | INSUFFICIENT_DATA -> `String "INSUFFICIENT_DATA"
   | ALARM -> `String "ALARM"
   | OK -> `String "OK"
+  | Unknown_value v -> `String v
 
 let test_alarm_request_to_yojson (x : test_alarm_request) =
   assoc_to_yojson
@@ -970,7 +1011,10 @@ let stop_gui_session_request_to_yojson (x : stop_gui_session_request) =
   assoc_to_yojson [ ("resourceName", Some (resource_name_to_yojson x.resource_name)) ]
 
 let status_type_to_yojson (x : status_type) =
-  match x with Inactive -> `String "Inactive" | Active -> `String "Active"
+  match x with
+  | Inactive -> `String "Inactive"
+  | Active -> `String "Active"
+  | Unknown_value v -> `String v
 
 let status_to_yojson (x : status) =
   match x with
@@ -984,6 +1028,7 @@ let status_to_yojson (x : status) =
   | Started -> `String "started"
   | NotStarted -> `String "notStarted"
   | StartExpired -> `String "startExpired"
+  | Unknown_value v -> `String v
 
 let ip_address_to_yojson = string_to_yojson
 
@@ -1042,7 +1087,7 @@ let set_resource_access_for_bucket_result_to_yojson (x : set_resource_access_for
   assoc_to_yojson [ ("operations", option_to_yojson operation_list_to_yojson x.operations) ]
 
 let resource_bucket_access_to_yojson (x : resource_bucket_access) =
-  match x with Deny -> `String "deny" | Allow -> `String "allow"
+  match x with Deny -> `String "deny" | Allow -> `String "allow" | Unknown_value v -> `String v
 
 let set_resource_access_for_bucket_request_to_yojson (x : set_resource_access_for_bucket_request) =
   assoc_to_yojson
@@ -1056,7 +1101,11 @@ let set_ip_address_type_result_to_yojson (x : set_ip_address_type_result) =
   assoc_to_yojson [ ("operations", option_to_yojson operation_list_to_yojson x.operations) ]
 
 let ip_address_type_to_yojson (x : ip_address_type) =
-  match x with IPV6 -> `String "ipv6" | IPV4 -> `String "ipv4" | DUALSTACK -> `String "dualstack"
+  match x with
+  | IPV6 -> `String "ipv6"
+  | IPV4 -> `String "ipv4"
+  | DUALSTACK -> `String "dualstack"
+  | Unknown_value v -> `String v
 
 let set_ip_address_type_request_to_yojson (x : set_ip_address_type_request) =
   assoc_to_yojson
@@ -1085,7 +1134,7 @@ let send_contact_method_verification_result_to_yojson (x : send_contact_method_v
   assoc_to_yojson [ ("operations", option_to_yojson operation_list_to_yojson x.operations) ]
 
 let contact_method_verification_protocol_to_yojson (x : contact_method_verification_protocol) =
-  match x with Email -> `String "Email"
+  match x with Email -> `String "Email" | Unknown_value v -> `String v
 
 let send_contact_method_verification_request_to_yojson
     (x : send_contact_method_verification_request) =
@@ -1100,8 +1149,10 @@ let pricing_unit_to_yojson (x : pricing_unit) =
   | GBMo -> `String "GB-Mo"
   | Hrs -> `String "Hrs"
   | GB -> `String "GB"
+  | Unknown_value v -> `String v
 
-let currency_to_yojson (x : currency) = match x with USD -> `String "USD"
+let currency_to_yojson (x : currency) =
+  match x with USD -> `String "USD" | Unknown_value v -> `String v
 
 let estimate_by_time_to_yojson (x : estimate_by_time) =
   assoc_to_yojson
@@ -1166,6 +1217,7 @@ let dns_record_creation_state_code_to_yojson (x : dns_record_creation_state_code
   | Failed -> `String "FAILED"
   | Started -> `String "STARTED"
   | Succeeded -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let dns_record_creation_state_to_yojson (x : dns_record_creation_state) =
   assoc_to_yojson
@@ -1179,6 +1231,7 @@ let certificate_domain_validation_status_to_yojson (x : certificate_domain_valid
   | Success -> `String "SUCCESS"
   | Failed -> `String "FAILED"
   | PendingValidation -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let domain_validation_record_to_yojson (x : domain_validation_record) =
   assoc_to_yojson
@@ -1200,6 +1253,7 @@ let renewal_status_to_yojson (x : renewal_status) =
   | Success -> `String "Success"
   | PendingValidation -> `String "PendingValidation"
   | PendingAutoRenewal -> `String "PendingAutoRenewal"
+  | Unknown_value v -> `String v
 
 let renewal_status_reason_to_yojson = string_to_yojson
 
@@ -1252,6 +1306,7 @@ let relational_database_password_version_to_yojson (x : relational_database_pass
   | PENDING -> `String "PENDING"
   | PREVIOUS -> `String "PREVIOUS"
   | CURRENT -> `String "CURRENT"
+  | Unknown_value v -> `String v
 
 let relational_database_metric_name_to_yojson (x : relational_database_metric_name) =
   match x with
@@ -1261,6 +1316,7 @@ let relational_database_metric_name_to_yojson (x : relational_database_metric_na
   | DiskQueueDepth -> `String "DiskQueueDepth"
   | DatabaseConnections -> `String "DatabaseConnections"
   | CPUUtilization -> `String "CPUUtilization"
+  | Unknown_value v -> `String v
 
 let relational_database_hardware_to_yojson (x : relational_database_hardware) =
   assoc_to_yojson
@@ -1350,7 +1406,7 @@ let relational_database_event_list_to_yojson tree =
   list_to_yojson relational_database_event_to_yojson tree
 
 let relational_database_engine_to_yojson (x : relational_database_engine) =
-  match x with MYSQL -> `String "mysql"
+  match x with MYSQL -> `String "mysql" | Unknown_value v -> `String v
 
 let relational_database_bundle_to_yojson (x : relational_database_bundle) =
   assoc_to_yojson
@@ -1389,6 +1445,7 @@ let name_servers_update_state_code_to_yojson (x : name_servers_update_state_code
   | Failed -> `String "FAILED"
   | Pending -> `String "PENDING"
   | Succeeded -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let name_servers_update_state_to_yojson (x : name_servers_update_state) =
   assoc_to_yojson
@@ -1403,6 +1460,7 @@ let r53_hosted_zone_deletion_state_code_to_yojson (x : r53_hosted_zone_deletion_
   | Failed -> `String "FAILED"
   | Pending -> `String "PENDING"
   | Succeeded -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let r53_hosted_zone_deletion_state_to_yojson (x : r53_hosted_zone_deletion_state) =
   assoc_to_yojson
@@ -1472,6 +1530,7 @@ let record_state_to_yojson (x : record_state) =
   | Failed -> `String "Failed"
   | Succeeded -> `String "Succeeded"
   | Started -> `String "Started"
+  | Unknown_value v -> `String v
 
 let reboot_relational_database_result_to_yojson (x : reboot_relational_database_result) =
   assoc_to_yojson [ ("operations", option_to_yojson operation_list_to_yojson x.operations) ]
@@ -1498,6 +1557,7 @@ let network_protocol_to_yojson (x : network_protocol) =
   | UDP -> `String "udp"
   | ALL -> `String "all"
   | TCP -> `String "tcp"
+  | Unknown_value v -> `String v
 
 let port_info_to_yojson (x : port_info) =
   assoc_to_yojson
@@ -1549,6 +1609,7 @@ let metric_name_to_yojson (x : metric_name) =
   | NetworkOut -> `String "NetworkOut"
   | NetworkIn -> `String "NetworkIn"
   | CPUUtilization -> `String "CPUUtilization"
+  | Unknown_value v -> `String v
 
 let comparison_operator_to_yojson (x : comparison_operator) =
   match x with
@@ -1556,9 +1617,10 @@ let comparison_operator_to_yojson (x : comparison_operator) =
   | LessThanThreshold -> `String "LessThanThreshold"
   | GreaterThanThreshold -> `String "GreaterThanThreshold"
   | GreaterThanOrEqualToThreshold -> `String "GreaterThanOrEqualToThreshold"
+  | Unknown_value v -> `String v
 
 let contact_protocol_to_yojson (x : contact_protocol) =
-  match x with SMS -> `String "SMS" | Email -> `String "Email"
+  match x with SMS -> `String "SMS" | Email -> `String "Email" | Unknown_value v -> `String v
 
 let contact_protocols_list_to_yojson tree = list_to_yojson contact_protocol_to_yojson tree
 let notification_trigger_list_to_yojson tree = list_to_yojson alarm_state_to_yojson tree
@@ -1582,7 +1644,7 @@ let put_alarm_request_to_yojson (x : put_alarm_request) =
     ]
 
 let port_state_to_yojson (x : port_state) =
-  match x with Closed -> `String "closed" | Open -> `String "open"
+  match x with Closed -> `String "closed" | Open -> `String "open" | Unknown_value v -> `String v
 
 let port_list_to_yojson tree = list_to_yojson port_to_yojson tree
 
@@ -1592,9 +1654,13 @@ let port_info_source_type_to_yojson (x : port_info_source_type) =
   | None_ -> `String "NONE"
   | Instance -> `String "INSTANCE"
   | Default -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let port_access_type_to_yojson (x : port_access_type) =
-  match x with Private -> `String "Private" | Public -> `String "Public"
+  match x with
+  | Private -> `String "Private"
+  | Public -> `String "Public"
+  | Unknown_value v -> `String v
 
 let peer_vpc_result_to_yojson (x : peer_vpc_result) =
   assoc_to_yojson [ ("operation", option_to_yojson operation_to_yojson x.operation) ]
@@ -1670,6 +1736,7 @@ let metric_unit_to_yojson (x : metric_unit) =
   | Milliseconds -> `String "Milliseconds"
   | Microseconds -> `String "Microseconds"
   | Seconds -> `String "Seconds"
+  | Unknown_value v -> `String v
 
 let metric_statistic_to_yojson (x : metric_statistic) =
   match x with
@@ -1678,6 +1745,7 @@ let metric_statistic_to_yojson (x : metric_statistic) =
   | Sum -> `String "Sum"
   | Maximum -> `String "Maximum"
   | Minimum -> `String "Minimum"
+  | Unknown_value v -> `String v
 
 let metric_statistic_list_to_yojson tree = list_to_yojson metric_statistic_to_yojson tree
 let metric_period_to_yojson = int_to_yojson
@@ -1738,6 +1806,7 @@ let load_balancer_tls_certificate_status_to_yojson (x : load_balancer_tls_certif
   | Inactive -> `String "INACTIVE"
   | Issued -> `String "ISSUED"
   | PendingValidation -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_revocation_reason_to_yojson
     (x : load_balancer_tls_certificate_revocation_reason) =
@@ -1752,6 +1821,7 @@ let load_balancer_tls_certificate_revocation_reason_to_yojson
   | CaCompromise -> `String "CA_COMPROMISE"
   | KeyCompromise -> `String "KEY_COMPROMISE"
   | Unspecified -> `String "UNSPECIFIED"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_renewal_status_to_yojson
     (x : load_balancer_tls_certificate_renewal_status) =
@@ -1760,6 +1830,7 @@ let load_balancer_tls_certificate_renewal_status_to_yojson
   | Success -> `String "SUCCESS"
   | PendingValidation -> `String "PENDING_VALIDATION"
   | PendingAutoRenewal -> `String "PENDING_AUTO_RENEWAL"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_domain_status_to_yojson
     (x : load_balancer_tls_certificate_domain_status) =
@@ -1767,6 +1838,7 @@ let load_balancer_tls_certificate_domain_status_to_yojson
   | Success -> `String "SUCCESS"
   | Failed -> `String "FAILED"
   | PendingValidation -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_domain_validation_option_to_yojson
     (x : load_balancer_tls_certificate_domain_validation_option) =
@@ -1798,6 +1870,7 @@ let load_balancer_tls_certificate_dns_record_creation_state_code_to_yojson
   | Failed -> `String "FAILED"
   | Started -> `String "STARTED"
   | Succeeded -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_dns_record_creation_state_to_yojson
     (x : load_balancer_tls_certificate_dns_record_creation_state) =
@@ -1836,6 +1909,7 @@ let load_balancer_tls_certificate_failure_reason_to_yojson
   | DomainNotAllowed -> `String "DOMAIN_NOT_ALLOWED"
   | AdditionalVerificationRequired -> `String "ADDITIONAL_VERIFICATION_REQUIRED"
   | NoAvailableContacts -> `String "NO_AVAILABLE_CONTACTS"
+  | Unknown_value v -> `String v
 
 let load_balancer_tls_certificate_to_yojson (x : load_balancer_tls_certificate) =
   assoc_to_yojson
@@ -1884,9 +1958,13 @@ let load_balancer_state_to_yojson (x : load_balancer_state) =
   | ActiveImpaired -> `String "active_impaired"
   | Provisioning -> `String "provisioning"
   | Active -> `String "active"
+  | Unknown_value v -> `String v
 
 let load_balancer_protocol_to_yojson (x : load_balancer_protocol) =
-  match x with HTTP -> `String "HTTP" | HTTP_HTTPS -> `String "HTTP_HTTPS"
+  match x with
+  | HTTP -> `String "HTTP"
+  | HTTP_HTTPS -> `String "HTTP_HTTPS"
+  | Unknown_value v -> `String v
 
 let load_balancer_metric_name_to_yojson (x : load_balancer_metric_name) =
   match x with
@@ -1902,6 +1980,7 @@ let load_balancer_metric_name_to_yojson (x : load_balancer_metric_name) =
   | UnhealthyHostCount -> `String "UnhealthyHostCount"
   | HealthyHostCount -> `String "HealthyHostCount"
   | ClientTLSNegotiationErrorCount -> `String "ClientTLSNegotiationErrorCount"
+  | Unknown_value v -> `String v
 
 let instance_health_state_to_yojson (x : instance_health_state) =
   match x with
@@ -1911,6 +1990,7 @@ let instance_health_state_to_yojson (x : instance_health_state) =
   | Unhealthy -> `String "unhealthy"
   | Healthy -> `String "healthy"
   | Initial -> `String "initial"
+  | Unknown_value v -> `String v
 
 let instance_health_reason_to_yojson (x : instance_health_reason) =
   match x with
@@ -1925,6 +2005,7 @@ let instance_health_reason_to_yojson (x : instance_health_reason) =
   | LbInternalError -> `String "Lb.InternalError"
   | LbInitialHealthChecking -> `String "Lb.InitialHealthChecking"
   | LbRegistrationInProgress -> `String "Lb.RegistrationInProgress"
+  | Unknown_value v -> `String v
 
 let instance_health_summary_to_yojson (x : instance_health_summary) =
   assoc_to_yojson
@@ -2346,6 +2427,7 @@ let instance_snapshot_state_to_yojson (x : instance_snapshot_state) =
   | Available -> `String "available"
   | Error_ -> `String "error"
   | Pending -> `String "pending"
+  | Unknown_value v -> `String v
 
 let add_on_to_yojson (x : add_on) =
   assoc_to_yojson
@@ -2367,6 +2449,7 @@ let disk_state_to_yojson (x : disk_state) =
   | Available -> `String "available"
   | Error_ -> `String "error"
   | Pending -> `String "pending"
+  | Unknown_value v -> `String v
 
 let auto_mount_status_to_yojson (x : auto_mount_status) =
   match x with
@@ -2374,6 +2457,7 @@ let auto_mount_status_to_yojson (x : auto_mount_status) =
   | Mounted -> `String "Mounted"
   | Pending -> `String "Pending"
   | Failed -> `String "Failed"
+  | Unknown_value v -> `String v
 
 let disk_to_yojson (x : disk) =
   assoc_to_yojson
@@ -2453,7 +2537,10 @@ let instance_hardware_to_yojson (x : instance_hardware) =
     ]
 
 let access_direction_to_yojson (x : access_direction) =
-  match x with Outbound -> `String "outbound" | Inbound -> `String "inbound"
+  match x with
+  | Outbound -> `String "outbound"
+  | Inbound -> `String "inbound"
+  | Unknown_value v -> `String v
 
 let instance_port_info_to_yojson (x : instance_port_info) =
   assoc_to_yojson
@@ -2480,7 +2567,10 @@ let instance_networking_to_yojson (x : instance_networking) =
     ]
 
 let instance_metadata_state_to_yojson (x : instance_metadata_state) =
-  match x with Applied -> `String "applied" | Pending -> `String "pending"
+  match x with
+  | Applied -> `String "applied"
+  | Pending -> `String "pending"
+  | Unknown_value v -> `String v
 
 let instance_metadata_options_to_yojson (x : instance_metadata_options) =
   assoc_to_yojson
@@ -2563,6 +2653,7 @@ let instance_metric_name_to_yojson (x : instance_metric_name) =
   | NetworkOut -> `String "NetworkOut"
   | NetworkIn -> `String "NetworkIn"
   | CPUUtilization -> `String "CPUUtilization"
+  | Unknown_value v -> `String v
 
 let get_instance_metric_data_result_to_yojson (x : get_instance_metric_data_result) =
   assoc_to_yojson
@@ -2584,7 +2675,7 @@ let get_instance_metric_data_request_to_yojson (x : get_instance_metric_data_req
     ]
 
 let instance_access_protocol_to_yojson (x : instance_access_protocol) =
-  match x with Rdp -> `String "rdp" | Ssh -> `String "ssh"
+  match x with Rdp -> `String "rdp" | Ssh -> `String "ssh" | Unknown_value v -> `String v
 
 let host_key_attributes_to_yojson (x : host_key_attributes) =
   assoc_to_yojson
@@ -2637,6 +2728,7 @@ let export_snapshot_record_source_type_to_yojson (x : export_snapshot_record_sou
   match x with
   | DiskSnapshot -> `String "DiskSnapshot"
   | InstanceSnapshot -> `String "InstanceSnapshot"
+  | Unknown_value v -> `String v
 
 let disk_info_to_yojson (x : disk_info) =
   assoc_to_yojson
@@ -2795,6 +2887,7 @@ let distribution_metric_name_to_yojson (x : distribution_metric_name) =
   | BytesUploaded -> `String "BytesUploaded"
   | BytesDownloaded -> `String "BytesDownloaded"
   | Requests -> `String "Requests"
+  | Unknown_value v -> `String v
 
 let get_distribution_metric_data_result_to_yojson (x : get_distribution_metric_data_result) =
   assoc_to_yojson
@@ -2851,6 +2944,7 @@ let disk_snapshot_state_to_yojson (x : disk_snapshot_state) =
   | Error_ -> `String "error"
   | Completed -> `String "completed"
   | Pending -> `String "pending"
+  | Unknown_value v -> `String v
 
 let disk_snapshot_to_yojson (x : disk_snapshot) =
   assoc_to_yojson
@@ -2956,6 +3050,7 @@ let container_service_metric_name_to_yojson (x : container_service_metric_name) 
   match x with
   | MemoryUtilization -> `String "MemoryUtilization"
   | CPUUtilization -> `String "CPUUtilization"
+  | Unknown_value v -> `String v
 
 let get_container_service_metric_data_result_to_yojson
     (x : get_container_service_metric_data_result) =
@@ -3043,6 +3138,7 @@ let contact_method_status_to_yojson (x : contact_method_status) =
   | Invalid -> `String "Invalid"
   | Valid -> `String "Valid"
   | PendingVerification -> `String "PendingVerification"
+  | Unknown_value v -> `String v
 
 let contact_method_to_yojson (x : contact_method) =
   assoc_to_yojson
@@ -3070,7 +3166,9 @@ let get_contact_methods_request_to_yojson (x : get_contact_methods_request) =
 
 let cloud_formation_stack_record_source_type_to_yojson
     (x : cloud_formation_stack_record_source_type) =
-  match x with ExportSnapshotRecord -> `String "ExportSnapshotRecord"
+  match x with
+  | ExportSnapshotRecord -> `String "ExportSnapshotRecord"
+  | Unknown_value v -> `String v
 
 let cloud_formation_stack_record_source_info_to_yojson
     (x : cloud_formation_stack_record_source_info) =
@@ -3127,6 +3225,7 @@ let certificate_status_to_yojson (x : certificate_status) =
   | Inactive -> `String "INACTIVE"
   | Issued -> `String "ISSUED"
   | PendingValidation -> `String "PENDING_VALIDATION"
+  | Unknown_value v -> `String v
 
 let in_use_resource_count_to_yojson = int_to_yojson
 let key_algorithm_to_yojson = string_to_yojson
@@ -3197,10 +3296,16 @@ let get_certificates_request_to_yojson (x : get_certificates_request) =
     ]
 
 let instance_platform_to_yojson (x : instance_platform) =
-  match x with Windows -> `String "WINDOWS" | LinuxUnix -> `String "LINUX_UNIX"
+  match x with
+  | Windows -> `String "WINDOWS"
+  | LinuxUnix -> `String "LINUX_UNIX"
+  | Unknown_value v -> `String v
 
 let instance_platform_list_to_yojson tree = list_to_yojson instance_platform_to_yojson tree
-let app_category_to_yojson (x : app_category) = match x with LfR -> `String "LfR"
+
+let app_category_to_yojson (x : app_category) =
+  match x with LfR -> `String "LfR" | Unknown_value v -> `String v
+
 let app_category_list_to_yojson tree = list_to_yojson app_category_to_yojson tree
 
 let bundle_to_yojson (x : bundle) =
@@ -3247,6 +3352,7 @@ let account_level_bpa_sync_status_to_yojson (x : account_level_bpa_sync_status) 
   | NeverSynced -> `String "NeverSynced"
   | Failed -> `String "Failed"
   | InSync -> `String "InSync"
+  | Unknown_value v -> `String v
 
 let bpa_status_message_to_yojson (x : bpa_status_message) =
   match x with
@@ -3254,6 +3360,7 @@ let bpa_status_message_to_yojson (x : bpa_status_message) =
   | DEFAULTED_FOR_SLR_MISSING_ON_HOLD -> `String "DEFAULTED_FOR_SLR_MISSING_ON_HOLD"
   | SYNC_ON_HOLD -> `String "SYNC_ON_HOLD"
   | DEFAULTED_FOR_SLR_MISSING -> `String "DEFAULTED_FOR_SLR_MISSING"
+  | Unknown_value v -> `String v
 
 let account_level_bpa_sync_to_yojson (x : account_level_bpa_sync) =
   assoc_to_yojson
@@ -3287,6 +3394,7 @@ let bucket_metric_name_to_yojson (x : bucket_metric_name) =
   match x with
   | NumberOfObjects -> `String "NumberOfObjects"
   | BucketSizeBytes -> `String "BucketSizeBytes"
+  | Unknown_value v -> `String v
 
 let get_bucket_metric_data_result_to_yojson (x : get_bucket_metric_data_result) =
   assoc_to_yojson
@@ -3355,7 +3463,7 @@ let get_bucket_access_keys_request_to_yojson (x : get_bucket_access_keys_request
   assoc_to_yojson [ ("bucketName", Some (bucket_name_to_yojson x.bucket_name)) ]
 
 let blueprint_type_to_yojson (x : blueprint_type) =
-  match x with App -> `String "app" | Os -> `String "os"
+  match x with App -> `String "app" | Os -> `String "os" | Unknown_value v -> `String v
 
 let blueprint_to_yojson (x : blueprint) =
   assoc_to_yojson
@@ -3398,6 +3506,7 @@ let auto_snapshot_status_to_yojson (x : auto_snapshot_status) =
   | IN_PROGRESS -> `String "InProgress"
   | FAILED -> `String "Failed"
   | SUCCESS -> `String "Success"
+  | Unknown_value v -> `String v
 
 let attached_disk_to_yojson (x : attached_disk) =
   assoc_to_yojson
@@ -3498,6 +3607,7 @@ let add_on_type_to_yojson (x : add_on_type) =
   match x with
   | StopInstanceOnIdle -> `String "StopInstanceOnIdle"
   | AutoSnapshot -> `String "AutoSnapshot"
+  | Unknown_value v -> `String v
 
 let auto_snapshot_add_on_request_to_yojson (x : auto_snapshot_add_on_request) =
   assoc_to_yojson

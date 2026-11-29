@@ -9,7 +9,7 @@ let x12_version_of_yojson (tree : t) path =
     | `String "VERSION_4050" -> VERSION_4050
     | `String "VERSION_4030" -> VERSION_4030
     | `String "VERSION_4010" -> VERSION_4010
-    | `String value -> raise (deserialize_unknown_enum_value_error path "X12Version" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12Version")
      : x12_version)
     : x12_version)
@@ -48,7 +48,7 @@ let element_requirement_of_yojson (tree : t) path =
   ((match tree with
     | `String "MANDATORY" -> MANDATORY
     | `String "OPTIONAL" -> OPTIONAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ElementRequirement" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ElementRequirement")
      : element_requirement)
     : element_requirement)
@@ -56,7 +56,10 @@ let element_requirement_of_yojson (tree : t) path =
 let x12_element_requirement_validation_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     requirement = value_for_key element_requirement_of_yojson "requirement" _list path;
+     requirement =
+       value_for_key_or
+         ~default:(Unknown_value "" : element_requirement)
+         element_requirement_of_yojson "requirement" _list path;
      element_position =
        value_for_key_or ~default:"" element_position_of_yojson "elementPosition" _list path;
    }
@@ -72,7 +75,7 @@ let x12_validation_rule_of_yojson (tree : t) path =
        ElementLengthValidationRule (x12_element_length_validation_rule_of_yojson value_ path)
    | "codeListValidationRule" ->
        CodeListValidationRule (x12_code_list_validation_rule_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "X12ValidationRule" unknown)
+   | unknown -> Unknown_value unknown
     : x12_validation_rule)
 
 let x12_validation_rules_of_yojson tree path =
@@ -433,7 +436,7 @@ let x12_transaction_set_of_yojson (tree : t) path =
     | `String "X12_102" -> X12_102
     | `String "X12_101" -> X12_101
     | `String "X12_100" -> X12_100
-    | `String value -> raise (deserialize_unknown_enum_value_error path "X12TransactionSet" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12TransactionSet")
      : x12_transaction_set)
     : x12_transaction_set)
@@ -442,8 +445,7 @@ let x12_technical_acknowledgment_of_yojson (tree : t) path =
   ((match tree with
     | `String "GENERATE_ALL_SEGMENTS" -> GENERATE_ALL_SEGMENTS
     | `String "DO_NOT_GENERATE" -> DO_NOT_GENERATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "X12TechnicalAcknowledgment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12TechnicalAcknowledgment")
      : x12_technical_acknowledgment)
     : x12_technical_acknowledgment)
@@ -452,14 +454,20 @@ let x12_split_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TRANSACTION" -> TRANSACTION
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "X12SplitBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12SplitBy")
      : x12_split_by)
     : x12_split_by)
 
 let x12_split_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ split_by = value_for_key x12_split_by_of_yojson "splitBy" _list path } : x12_split_options)
+  ({
+     split_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : x12_split_by)
+         x12_split_by_of_yojson "splitBy" _list path;
+   }
+    : x12_split_options)
 
 let x12_sender_id_of_yojson = string_of_yojson
 let x12_segment_terminator_of_yojson = string_of_yojson
@@ -566,7 +574,7 @@ let x12gs05_time_format_of_yojson (tree : t) path =
     | `String "HHMMSSDD" -> HHMMSSDD
     | `String "HHMMSS" -> HHMMSS
     | `String "HHMM" -> HHMM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "X12GS05TimeFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12GS05TimeFormat")
      : x12gs05_time_format)
     : x12gs05_time_format)
@@ -598,8 +606,7 @@ let x12_functional_acknowledgment_of_yojson (tree : t) path =
         GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP
     | `String "GENERATE_ALL_SEGMENTS" -> GENERATE_ALL_SEGMENTS
     | `String "DO_NOT_GENERATE" -> DO_NOT_GENERATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "X12FunctionalAcknowledgment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "X12FunctionalAcknowledgment")
      : x12_functional_acknowledgment)
     : x12_functional_acknowledgment)
@@ -608,9 +615,13 @@ let x12_acknowledgment_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      technical_acknowledgment =
-       value_for_key x12_technical_acknowledgment_of_yojson "technicalAcknowledgment" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : x12_technical_acknowledgment)
+         x12_technical_acknowledgment_of_yojson "technicalAcknowledgment" _list path;
      functional_acknowledgment =
-       value_for_key x12_functional_acknowledgment_of_yojson "functionalAcknowledgment" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : x12_functional_acknowledgment)
+         x12_functional_acknowledgment_of_yojson "functionalAcknowledgment" _list path;
    }
     : x12_acknowledgment_options)
 
@@ -629,7 +640,7 @@ let wrap_format_of_yojson (tree : t) path =
     | `String "LINE_LENGTH" -> LINE_LENGTH
     | `String "ONE_LINE" -> ONE_LINE
     | `String "SEGMENT" -> SEGMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WrapFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WrapFormat")
      : wrap_format)
     : wrap_format)
@@ -639,7 +650,7 @@ let line_terminator_of_yojson (tree : t) path =
     | `String "CR" -> CR
     | `String "LF" -> LF
     | `String "CRLF" -> CRLF
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LineTerminator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LineTerminator")
      : line_terminator)
     : line_terminator)
@@ -652,7 +663,10 @@ let wrap_options_of_yojson tree path =
      line_length = option_of_yojson (value_for_key line_length_of_yojson "lineLength") _list path;
      line_terminator =
        option_of_yojson (value_for_key line_terminator_of_yojson "lineTerminator") _list path;
-     wrap_by = value_for_key wrap_format_of_yojson "wrapBy" _list path;
+     wrap_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : wrap_format)
+         wrap_format_of_yojson "wrapBy" _list path;
    }
     : wrap_options)
 
@@ -704,7 +718,7 @@ let transformer_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "inactive" -> INACTIVE
     | `String "active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TransformerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TransformerStatus")
      : transformer_status)
     : transformer_status)
@@ -717,7 +731,7 @@ let file_format_of_yojson (tree : t) path =
     | `String "NOT_USED" -> NOT_USED
     | `String "JSON" -> JSON
     | `String "XML" -> XML
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileFormat")
      : file_format)
     : file_format)
@@ -728,7 +742,7 @@ let edi_type_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12Details" -> X12Details (x12_details_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "EdiType" unknown)
+   | unknown -> Unknown_value unknown
     : edi_type)
 
 let file_location_of_yojson = string_of_yojson
@@ -736,7 +750,7 @@ let file_location_of_yojson = string_of_yojson
 let from_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "X12" -> X12
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FromFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FromFormat")
      : from_format)
     : from_format)
@@ -745,7 +759,7 @@ let format_options_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "FormatOptions" unknown)
+   | unknown -> Unknown_value unknown
     : format_options)
 
 let advanced_options_of_yojson tree path =
@@ -760,7 +774,10 @@ let input_conversion_of_yojson tree path =
        option_of_yojson (value_for_key advanced_options_of_yojson "advancedOptions") _list path;
      format_options =
        option_of_yojson (value_for_key format_options_of_yojson "formatOptions") _list path;
-     from_format = value_for_key from_format_of_yojson "fromFormat" _list path;
+     from_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : from_format)
+         from_format_of_yojson "fromFormat" _list path;
    }
     : input_conversion)
 
@@ -768,8 +785,7 @@ let mapping_template_language_of_yojson (tree : t) path =
   ((match tree with
     | `String "JSONATA" -> JSONATA
     | `String "XSLT" -> XSLT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MappingTemplateLanguage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MappingTemplateLanguage")
      : mapping_template_language)
     : mapping_template_language)
@@ -779,14 +795,16 @@ let mapping_of_yojson tree path =
   ({
      template = option_of_yojson (value_for_key mapping_template_of_yojson "template") _list path;
      template_language =
-       value_for_key mapping_template_language_of_yojson "templateLanguage" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : mapping_template_language)
+         mapping_template_language_of_yojson "templateLanguage" _list path;
    }
     : mapping)
 
 let to_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "X12" -> X12
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ToFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ToFormat")
      : to_format)
     : to_format)
@@ -798,7 +816,10 @@ let output_conversion_of_yojson tree path =
        option_of_yojson (value_for_key advanced_options_of_yojson "advancedOptions") _list path;
      format_options =
        option_of_yojson (value_for_key format_options_of_yojson "formatOptions") _list path;
-     to_format = value_for_key to_format_of_yojson "toFormat" _list path;
+     to_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : to_format)
+         to_format_of_yojson "toFormat" _list path;
    }
     : output_conversion)
 
@@ -847,7 +868,10 @@ let update_transformer_response_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          created_date_of_yojson "createdAt" _list path;
-     status = value_for_key transformer_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
      transformer_arn =
        value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
@@ -947,7 +971,7 @@ let logging_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Logging" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Logging")
      : logging)
     : logging)
@@ -995,7 +1019,7 @@ let outbound_edi_options_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_envelope_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "OutboundEdiOptions" unknown)
+   | unknown -> Unknown_value unknown
     : outbound_edi_options)
 
 let inbound_edi_options_of_yojson tree path =
@@ -1058,7 +1082,7 @@ let capability_name_of_yojson = string_of_yojson
 let capability_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "edi" -> EDI
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CapabilityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CapabilityType")
      : capability_type)
     : capability_type)
@@ -1067,7 +1091,7 @@ let capability_direction_of_yojson (tree : t) path =
   ((match tree with
     | `String "OUTBOUND" -> OUTBOUND
     | `String "INBOUND" -> INBOUND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CapabilityDirection" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CapabilityDirection")
      : capability_direction)
     : capability_direction)
@@ -1093,7 +1117,8 @@ let edi_configuration_of_yojson tree path =
        value_for_key_or
          ~default:({ key = None; bucket_name = None } : s3_location)
          s3_location_of_yojson "inputLocation" _list path;
-     type_ = value_for_key edi_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or ~default:(Unknown_value "" : edi_type) edi_type_of_yojson "type" _list path;
      capability_direction =
        option_of_yojson
          (value_for_key capability_direction_of_yojson "capabilityDirection")
@@ -1105,8 +1130,7 @@ let capability_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "edi" -> Edi (edi_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "CapabilityConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : capability_configuration)
 
 let instructions_documents_of_yojson tree path = list_of_yojson s3_location_of_yojson tree path
@@ -1123,8 +1147,14 @@ let update_capability_response_of_yojson tree path =
        option_of_yojson
          (value_for_key instructions_documents_of_yojson "instructionsDocuments")
          _list path;
-     configuration = value_for_key capability_configuration_of_yojson "configuration" _list path;
-     type_ = value_for_key capability_type_of_yojson "type" _list path;
+     configuration =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_configuration)
+         capability_configuration_of_yojson "configuration" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_type)
+         capability_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" capability_name_of_yojson "name" _list path;
      capability_arn = value_for_key_or ~default:"" resource_arn_of_yojson "capabilityArn" _list path;
      capability_id = value_for_key_or ~default:"" capability_id_of_yojson "capabilityId" _list path;
@@ -1181,7 +1211,10 @@ let transformer_summary_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          created_date_of_yojson "createdAt" _list path;
-     status = value_for_key transformer_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
      transformer_id =
        value_for_key_or ~default:"" transformer_id_of_yojson "transformerId" _list path;
@@ -1195,8 +1228,7 @@ let transformer_job_status_of_yojson (tree : t) path =
     | `String "failed" -> FAILED
     | `String "succeeded" -> SUCCEEDED
     | `String "running" -> RUNNING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TransformerJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TransformerJobStatus")
      : transformer_job_status)
     : transformer_job_status)
@@ -1228,8 +1260,14 @@ let test_parsing_request_of_yojson tree path =
   ({
      advanced_options =
        option_of_yojson (value_for_key advanced_options_of_yojson "advancedOptions") _list path;
-     edi_type = value_for_key edi_type_of_yojson "ediType" _list path;
-     file_format = value_for_key file_format_of_yojson "fileFormat" _list path;
+     edi_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : edi_type)
+         edi_type_of_yojson "ediType" _list path;
+     file_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_format)
+         file_format_of_yojson "fileFormat" _list path;
      input_file =
        value_for_key_or
          ~default:({ key = None; bucket_name = None } : s3_location)
@@ -1251,7 +1289,10 @@ let test_mapping_input_file_content_of_yojson = string_of_yojson
 let test_mapping_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     file_format = value_for_key file_format_of_yojson "fileFormat" _list path;
+     file_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_format)
+         file_format_of_yojson "fileFormat" _list path;
      mapping_template =
        value_for_key_or ~default:"" mapping_template_of_yojson "mappingTemplate" _list path;
      input_file_content =
@@ -1277,8 +1318,7 @@ let conversion_source_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "XML" -> XML
     | `String "JSON" -> JSON
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConversionSourceFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConversionSourceFormat")
      : conversion_source_format)
     : conversion_source_format)
@@ -1288,22 +1328,27 @@ let input_file_source_of_yojson (tree : t) path =
   (match key with
    | "fileContent" ->
        FileContent (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "InputFileSource" unknown)
+   | unknown -> Unknown_value unknown
     : input_file_source)
 
 let conversion_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     input_file = value_for_key input_file_source_of_yojson "inputFile" _list path;
-     file_format = value_for_key conversion_source_format_of_yojson "fileFormat" _list path;
+     input_file =
+       value_for_key_or
+         ~default:(Unknown_value "" : input_file_source)
+         input_file_source_of_yojson "inputFile" _list path;
+     file_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : conversion_source_format)
+         conversion_source_format_of_yojson "fileFormat" _list path;
    }
     : conversion_source)
 
 let conversion_target_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "X12" -> X12
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConversionTargetFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConversionTargetFormat")
      : conversion_target_format)
     : conversion_target_format)
@@ -1312,16 +1357,14 @@ let conversion_target_format_details_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ConversionTargetFormatDetails" unknown)
+   | unknown -> Unknown_value unknown
     : conversion_target_format_details)
 
 let output_sample_file_source_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "fileLocation" -> FileLocation (s3_location_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "OutputSampleFileSource" unknown)
+   | unknown -> Unknown_value unknown
     : output_sample_file_source)
 
 let conversion_target_of_yojson tree path =
@@ -1337,15 +1380,36 @@ let conversion_target_of_yojson tree path =
        option_of_yojson
          (value_for_key conversion_target_format_details_of_yojson "formatDetails")
          _list path;
-     file_format = value_for_key conversion_target_format_of_yojson "fileFormat" _list path;
+     file_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : conversion_target_format)
+         conversion_target_format_of_yojson "fileFormat" _list path;
    }
     : conversion_target)
 
 let test_conversion_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target = value_for_key conversion_target_of_yojson "target" _list path;
-     source = value_for_key conversion_source_of_yojson "source" _list path;
+     target =
+       value_for_key_or
+         ~default:
+           ({
+              advanced_options = None;
+              output_sample_file = None;
+              format_details = None;
+              file_format = (Unknown_value "" : conversion_target_format);
+            }
+             : conversion_target)
+         conversion_target_of_yojson "target" _list path;
+     source =
+       value_for_key_or
+         ~default:
+           ({
+              input_file = (Unknown_value "" : input_file_source);
+              file_format = (Unknown_value "" : conversion_source_format);
+            }
+             : conversion_source)
+         conversion_source_of_yojson "source" _list path;
    }
     : test_conversion_request)
 
@@ -1353,7 +1417,7 @@ let template_details_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "TemplateDetails" unknown)
+   | unknown -> Unknown_value unknown
     : template_details)
 
 let tag_value_of_yojson = string_of_yojson
@@ -1455,7 +1519,7 @@ let mapping_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "XSLT" -> XSLT
     | `String "JSONATA" -> JSONATA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MappingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MappingType")
      : mapping_type)
     : mapping_type)
@@ -1532,7 +1596,10 @@ let capability_summary_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          created_date_of_yojson "createdAt" _list path;
-     type_ = value_for_key capability_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_type)
+         capability_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" capability_name_of_yojson "name" _list path;
      capability_id = value_for_key_or ~default:"" capability_id_of_yojson "capabilityId" _list path;
    }
@@ -1577,7 +1644,10 @@ let get_transformer_response_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          created_date_of_yojson "createdAt" _list path;
-     status = value_for_key transformer_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
      transformer_arn =
        value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
@@ -1603,7 +1673,10 @@ let get_transformer_job_response_of_yojson tree path =
          _list path;
      output_files =
        option_of_yojson (value_for_key s3_location_list_of_yojson "outputFiles") _list path;
-     status = value_for_key transformer_job_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_job_status)
+         transformer_job_status_of_yojson "status" _list path;
    }
     : get_transformer_job_response)
 
@@ -1687,8 +1760,14 @@ let get_capability_response_of_yojson tree path =
        option_of_yojson
          (value_for_key instructions_documents_of_yojson "instructionsDocuments")
          _list path;
-     configuration = value_for_key capability_configuration_of_yojson "configuration" _list path;
-     type_ = value_for_key capability_type_of_yojson "type" _list path;
+     configuration =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_configuration)
+         capability_configuration_of_yojson "configuration" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_type)
+         capability_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" capability_name_of_yojson "name" _list path;
      capability_arn = value_for_key_or ~default:"" resource_arn_of_yojson "capabilityArn" _list path;
      capability_id = value_for_key_or ~default:"" capability_id_of_yojson "capabilityId" _list path;
@@ -1721,7 +1800,10 @@ let generate_mapping_output_file_content_of_yojson = string_of_yojson
 let generate_mapping_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mapping_type = value_for_key mapping_type_of_yojson "mappingType" _list path;
+     mapping_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : mapping_type)
+         mapping_type_of_yojson "mappingType" _list path;
      output_file_content =
        value_for_key_or ~default:"" generate_mapping_output_file_content_of_yojson
          "outputFileContent" _list path;
@@ -1779,7 +1861,10 @@ let create_transformer_response_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          created_date_of_yojson "createdAt" _list path;
-     status = value_for_key transformer_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
      transformer_arn =
        value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
@@ -1825,8 +1910,14 @@ let create_starter_mapping_template_response_of_yojson tree path =
 let create_starter_mapping_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     template_details = value_for_key template_details_of_yojson "templateDetails" _list path;
-     mapping_type = value_for_key mapping_type_of_yojson "mappingType" _list path;
+     template_details =
+       value_for_key_or
+         ~default:(Unknown_value "" : template_details)
+         template_details_of_yojson "templateDetails" _list path;
+     mapping_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : mapping_type)
+         mapping_type_of_yojson "mappingType" _list path;
      output_sample_location =
        option_of_yojson (value_for_key s3_location_of_yojson "outputSampleLocation") _list path;
    }
@@ -1859,7 +1950,8 @@ let create_profile_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "clientToken")
          _list path;
-     logging = value_for_key logging_of_yojson "logging" _list path;
+     logging =
+       value_for_key_or ~default:(Unknown_value "" : logging) logging_of_yojson "logging" _list path;
      business_name = value_for_key_or ~default:"" business_name_of_yojson "businessName" _list path;
      phone = value_for_key_or ~default:"" phone_of_yojson "phone" _list path;
      email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
@@ -1921,8 +2013,14 @@ let create_capability_response_of_yojson tree path =
        option_of_yojson
          (value_for_key instructions_documents_of_yojson "instructionsDocuments")
          _list path;
-     configuration = value_for_key capability_configuration_of_yojson "configuration" _list path;
-     type_ = value_for_key capability_type_of_yojson "type" _list path;
+     configuration =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_configuration)
+         capability_configuration_of_yojson "configuration" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_type)
+         capability_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" capability_name_of_yojson "name" _list path;
      capability_arn = value_for_key_or ~default:"" resource_arn_of_yojson "capabilityArn" _list path;
      capability_id = value_for_key_or ~default:"" capability_id_of_yojson "capabilityId" _list path;
@@ -1941,8 +2039,14 @@ let create_capability_request_of_yojson tree path =
        option_of_yojson
          (value_for_key instructions_documents_of_yojson "instructionsDocuments")
          _list path;
-     configuration = value_for_key capability_configuration_of_yojson "configuration" _list path;
-     type_ = value_for_key capability_type_of_yojson "type" _list path;
+     configuration =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_configuration)
+         capability_configuration_of_yojson "configuration" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : capability_type)
+         capability_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" capability_name_of_yojson "name" _list path;
    }
     : create_capability_request)

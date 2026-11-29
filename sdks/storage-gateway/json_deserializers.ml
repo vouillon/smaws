@@ -201,7 +201,7 @@ let error_code_of_yojson (tree : t) path =
     | `String "ActivationKeyNotFound" -> ActivationKeyNotFound
     | `String "ActivationKeyInvalid" -> ActivationKeyInvalid
     | `String "ActivationKeyExpired" -> ActivationKeyExpired
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCode")
      : error_code)
     : error_code)
@@ -277,7 +277,7 @@ let smb_security_strategy_of_yojson (tree : t) path =
     | `String "MandatoryEncryption" -> MandatoryEncryption
     | `String "MandatorySigning" -> MandatorySigning
     | `String "ClientSpecified" -> ClientSpecified
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SMBSecurityStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SMBSecurityStrategy")
      : smb_security_strategy)
     : smb_security_strategy)
@@ -286,7 +286,9 @@ let update_smb_security_strategy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      smb_security_strategy =
-       value_for_key smb_security_strategy_of_yojson "SMBSecurityStrategy" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : smb_security_strategy)
+         smb_security_strategy_of_yojson "SMBSecurityStrategy" _list path;
      gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
    }
     : update_smb_security_strategy_input)
@@ -350,7 +352,7 @@ let encryption_type_of_yojson (tree : t) path =
     | `String "DsseKms" -> DsseKms
     | `String "SseKms" -> SseKms
     | `String "SseS3" -> SseS3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionType")
      : encryption_type)
     : encryption_type)
@@ -367,7 +369,7 @@ let object_ac_l_of_yojson (tree : t) path =
     | `String "public-read-write" -> Public_read_write
     | `String "public-read" -> Public_read
     | `String "private" -> Private
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ObjectACL" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ObjectACL")
      : object_ac_l)
     : object_ac_l)
@@ -378,7 +380,7 @@ let case_sensitivity_of_yojson (tree : t) path =
   ((match tree with
     | `String "CaseSensitive" -> CaseSensitive
     | `String "ClientSpecified" -> ClientSpecified
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CaseSensitivity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CaseSensitivity")
      : case_sensitivity)
     : case_sensitivity)
@@ -524,8 +526,7 @@ let automatic_update_policy_of_yojson (tree : t) path =
   ((match tree with
     | `String "EMERGENCY_VERSIONS_ONLY" -> EMERGENCY_VERSIONS_ONLY
     | `String "ALL_VERSIONS" -> ALL_VERSIONS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutomaticUpdatePolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutomaticUpdatePolicy")
      : automatic_update_policy)
     : automatic_update_policy)
@@ -585,7 +586,7 @@ let gateway_capacity_of_yojson (tree : t) path =
     | `String "Large" -> Large
     | `String "Medium" -> Medium
     | `String "Small" -> Small
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GatewayCapacity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GatewayCapacity")
      : gateway_capacity)
     : gateway_capacity)
@@ -812,7 +813,7 @@ let tape_storage_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "GLACIER" -> GLACIER
     | `String "DEEP_ARCHIVE" -> DEEP_ARCHIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TapeStorageClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TapeStorageClass")
      : tape_storage_class)
     : tape_storage_class)
@@ -959,8 +960,7 @@ let cache_report_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "UploadFailureReason" -> UploadFailureReason
     | `String "UploadState" -> UploadState
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CacheReportFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CacheReportFilterName")
      : cache_report_filter_name)
     : cache_report_filter_name)
@@ -974,7 +974,10 @@ let cache_report_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] cache_report_filter_values_of_yojson "Values" _list path;
-     name = value_for_key cache_report_filter_name_of_yojson "Name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : cache_report_filter_name)
+         cache_report_filter_name_of_yojson "Name" _list path;
    }
     : cache_report_filter)
 
@@ -1239,7 +1242,7 @@ let retention_lock_type_of_yojson (tree : t) path =
     | `String "NONE" -> NONE
     | `String "GOVERNANCE" -> GOVERNANCE
     | `String "COMPLIANCE" -> COMPLIANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RetentionLockType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RetentionLockType")
      : retention_lock_type)
     : retention_lock_type)
@@ -1250,7 +1253,7 @@ let pool_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETED" -> DELETED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PoolStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PoolStatus")
      : pool_status)
     : pool_status)
@@ -1364,7 +1367,7 @@ let host_environment_of_yojson (tree : t) path =
     | `String "EC2" -> EC2
     | `String "HYPER-V" -> HYPER_V
     | `String "VMWARE" -> VMWARE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HostEnvironment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HostEnvironment")
      : host_environment)
     : host_environment)
@@ -1468,7 +1471,7 @@ let file_share_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SMB" -> SMB
     | `String "NFS" -> NFS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileShareType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileShareType")
      : file_share_type)
     : file_share_type)
@@ -1521,7 +1524,7 @@ let cache_report_status_of_yojson (tree : t) path =
     | `String "CANCELED" -> CANCELED
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CacheReportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CacheReportStatus")
      : cache_report_status)
     : cache_report_status)
@@ -1619,8 +1622,7 @@ let active_directory_status_of_yojson (tree : t) path =
     | `String "JOINED" -> JOINED
     | `String "DETACHED" -> DETACHED
     | `String "ACCESS_DENIED" -> ACCESS_DENIED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ActiveDirectoryStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActiveDirectoryStatus")
      : active_directory_status)
     : active_directory_status)
@@ -2403,8 +2405,7 @@ let availability_monitor_test_status_of_yojson (tree : t) path =
     | `String "PENDING" -> PENDING
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AvailabilityMonitorTestStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AvailabilityMonitorTestStatus")
      : availability_monitor_test_status)
     : availability_monitor_test_status)
@@ -2637,7 +2638,10 @@ let create_tape_pool_input_of_yojson tree path =
          _list path;
      retention_lock_type =
        option_of_yojson (value_for_key retention_lock_type_of_yojson "RetentionLockType") _list path;
-     storage_class = value_for_key tape_storage_class_of_yojson "StorageClass" _list path;
+     storage_class =
+       value_for_key_or
+         ~default:(Unknown_value "" : tape_storage_class)
+         tape_storage_class_of_yojson "StorageClass" _list path;
      pool_name = value_for_key_or ~default:"" pool_name_of_yojson "PoolName" _list path;
    }
     : create_tape_pool_input)

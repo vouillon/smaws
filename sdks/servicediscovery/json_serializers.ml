@@ -15,6 +15,7 @@ let record_type_to_yojson (x : record_type) =
   | AAAA -> `String "AAAA"
   | A -> `String "A"
   | SRV -> `String "SRV"
+  | Unknown_value v -> `String v
 
 let record_tt_l_to_yojson = long_to_yojson
 
@@ -28,7 +29,11 @@ let dns_config_change_to_yojson (x : dns_config_change) =
   assoc_to_yojson [ ("DnsRecords", Some (dns_record_list_to_yojson x.dns_records)) ]
 
 let health_check_type_to_yojson (x : health_check_type) =
-  match x with TCP -> `String "TCP" | HTTPS -> `String "HTTPS" | HTTP -> `String "HTTP"
+  match x with
+  | TCP -> `String "TCP"
+  | HTTPS -> `String "HTTPS"
+  | HTTP -> `String "HTTP"
+  | Unknown_value v -> `String v
 
 let resource_path_to_yojson = string_to_yojson
 let failure_threshold_to_yojson = int_to_yojson
@@ -155,7 +160,10 @@ let update_private_dns_namespace_request_to_yojson (x : update_private_dns_names
     ]
 
 let custom_health_status_to_yojson (x : custom_health_status) =
-  match x with UNHEALTHY -> `String "UNHEALTHY" | HEALTHY -> `String "HEALTHY"
+  match x with
+  | UNHEALTHY -> `String "UNHEALTHY"
+  | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let update_instance_custom_health_status_request_to_yojson
     (x : update_instance_custom_health_status_request) =
@@ -228,17 +236,25 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let service_type_option_to_yojson (x : service_type_option) = match x with HTTP -> `String "HTTP"
+let service_type_option_to_yojson (x : service_type_option) =
+  match x with HTTP -> `String "HTTP" | Unknown_value v -> `String v
 
 let service_type_to_yojson (x : service_type) =
-  match x with DNS -> `String "DNS" | DNS_HTTP -> `String "DNS_HTTP" | HTTP -> `String "HTTP"
+  match x with
+  | DNS -> `String "DNS"
+  | DNS_HTTP -> `String "DNS_HTTP"
+  | HTTP -> `String "HTTP"
+  | Unknown_value v -> `String v
 
 let aws_account_id_to_yojson = string_to_yojson
 let service_name_to_yojson = string_to_yojson
 let resource_count_to_yojson = int_to_yojson
 
 let routing_policy_to_yojson (x : routing_policy) =
-  match x with WEIGHTED -> `String "WEIGHTED" | MULTIVALUE -> `String "MULTIVALUE"
+  match x with
+  | WEIGHTED -> `String "WEIGHTED"
+  | MULTIVALUE -> `String "MULTIVALUE"
+  | Unknown_value v -> `String v
 
 let dns_config_to_yojson (x : dns_config) =
   assoc_to_yojson
@@ -273,7 +289,10 @@ let service_summary_to_yojson (x : service_summary) =
 let service_summaries_list_to_yojson tree = list_to_yojson service_summary_to_yojson tree
 
 let service_filter_name_to_yojson (x : service_filter_name) =
-  match x with RESOURCE_OWNER -> `String "RESOURCE_OWNER" | NAMESPACE_ID -> `String "NAMESPACE_ID"
+  match x with
+  | RESOURCE_OWNER -> `String "RESOURCE_OWNER"
+  | NAMESPACE_ID -> `String "NAMESPACE_ID"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -284,6 +303,7 @@ let filter_condition_to_yojson (x : filter_condition) =
   | BETWEEN -> `String "BETWEEN"
   | IN -> `String "IN"
   | EQ -> `String "EQ"
+  | Unknown_value v -> `String v
 
 let service_filter_to_yojson (x : service_filter) =
   assoc_to_yojson
@@ -390,6 +410,7 @@ let operation_status_to_yojson (x : operation_status) =
   | SUCCESS -> `String "SUCCESS"
   | PENDING -> `String "PENDING"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let operation_summary_to_yojson (x : operation_summary) =
   assoc_to_yojson
@@ -414,6 +435,7 @@ let operation_filter_name_to_yojson (x : operation_filter_name) =
   | STATUS -> `String "STATUS"
   | SERVICE_ID -> `String "SERVICE_ID"
   | NAMESPACE_ID -> `String "NAMESPACE_ID"
+  | Unknown_value v -> `String v
 
 let operation_filter_to_yojson (x : operation_filter) =
   assoc_to_yojson
@@ -440,6 +462,7 @@ let namespace_type_to_yojson (x : namespace_type) =
   | HTTP -> `String "HTTP"
   | DNS_PRIVATE -> `String "DNS_PRIVATE"
   | DNS_PUBLIC -> `String "DNS_PUBLIC"
+  | Unknown_value v -> `String v
 
 let dns_properties_to_yojson (x : dns_properties) =
   assoc_to_yojson
@@ -487,6 +510,7 @@ let namespace_filter_name_to_yojson (x : namespace_filter_name) =
   | HTTP_NAME -> `String "HTTP_NAME"
   | NAME -> `String "NAME"
   | TYPE -> `String "TYPE"
+  | Unknown_value v -> `String v
 
 let namespace_filter_to_yojson (x : namespace_filter) =
   assoc_to_yojson
@@ -556,6 +580,7 @@ let operation_type_to_yojson (x : operation_type) =
   | UPDATE_NAMESPACE -> `String "UPDATE_NAMESPACE"
   | DELETE_NAMESPACE -> `String "DELETE_NAMESPACE"
   | CREATE_NAMESPACE -> `String "CREATE_NAMESPACE"
+  | Unknown_value v -> `String v
 
 let message_to_yojson = string_to_yojson
 let code_to_yojson = string_to_yojson
@@ -565,6 +590,7 @@ let operation_target_type_to_yojson (x : operation_target_type) =
   | INSTANCE -> `String "INSTANCE"
   | SERVICE -> `String "SERVICE"
   | NAMESPACE -> `String "NAMESPACE"
+  | Unknown_value v -> `String v
 
 let operation_targets_map_to_yojson tree =
   map_to_yojson operation_target_type_to_yojson resource_id_to_yojson tree
@@ -619,6 +645,7 @@ let health_status_to_yojson (x : health_status) =
   | UNKNOWN -> `String "UNKNOWN"
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let instance_health_status_map_to_yojson tree =
   map_to_yojson resource_id_to_yojson health_status_to_yojson tree
@@ -710,6 +737,7 @@ let health_status_filter_to_yojson (x : health_status_filter) =
   | ALL -> `String "ALL"
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let discover_instances_request_to_yojson (x : discover_instances_request) =
   assoc_to_yojson

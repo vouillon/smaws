@@ -227,7 +227,7 @@ let sync_metadata_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "PARTIALLY_FAILED" -> PARTIALLY_FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SyncMetadataStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SyncMetadataStatus")
      : sync_metadata_status)
     : sync_metadata_status)
@@ -379,7 +379,7 @@ let hypervisor_state_of_yojson (tree : t) path =
     | `String "ONLINE" -> ONLINE
     | `String "OFFLINE" -> OFFLINE
     | `String "ERROR" -> ERROR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HypervisorState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HypervisorState")
      : hypervisor_state)
     : hypervisor_state)
@@ -417,7 +417,7 @@ let list_hypervisors_input_of_yojson tree path =
 let gateway_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BACKUP_VM" -> BACKUP_VM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GatewayType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GatewayType")
      : gateway_type)
     : gateway_type)
@@ -645,7 +645,10 @@ let create_gateway_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     gateway_type = value_for_key gateway_type_of_yojson "GatewayType" _list path;
+     gateway_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : gateway_type)
+         gateway_type_of_yojson "GatewayType" _list path;
      gateway_display_name =
        value_for_key_or ~default:"" name_of_yojson "GatewayDisplayName" _list path;
      activation_key =

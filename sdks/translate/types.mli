@@ -6,6 +6,7 @@ type nonrec parallel_data_status =
   | ACTIVE [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -29,7 +30,11 @@ type nonrec description = string [@@ocaml.doc ""]
 
 type nonrec s3_uri = string [@@ocaml.doc ""]
 
-type nonrec parallel_data_format = TMX [@ocaml.doc ""] | CSV [@ocaml.doc ""] | TSV [@ocaml.doc ""]
+type nonrec parallel_data_format =
+  | TMX [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | TSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parallel_data_config = {
@@ -137,11 +142,21 @@ type nonrec unsupported_display_language_code_exception = {
 
 type nonrec unbounded_length_string = string [@@ocaml.doc ""]
 
-type nonrec formality = INFORMAL [@ocaml.doc ""] | FORMAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec formality =
+  | INFORMAL [@ocaml.doc ""]
+  | FORMAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec profanity = MASK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec profanity =
+  | MASK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec brevity = ON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec brevity =
+  | ON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec translation_settings = {
   brevity : brevity option;
@@ -411,6 +426,7 @@ type nonrec job_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -458,7 +474,10 @@ type nonrec input_data_config = {
 }
 [@@ocaml.doc "The input configuration properties for requesting a batch translation job."]
 
-type nonrec encryption_key_type = KMS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encryption_key_type =
+  | KMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec encryption_key_i_d = string [@@ocaml.doc ""]
 
@@ -550,12 +569,17 @@ type nonrec terminology_arn = string [@@ocaml.doc ""]
 
 type nonrec language_code_string_list = language_code_string list [@@ocaml.doc ""]
 
-type nonrec directionality = MULTI [@ocaml.doc ""] | UNI [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec directionality =
+  | MULTI [@ocaml.doc ""]
+  | UNI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec terminology_data_format =
   | TSV [@ocaml.doc ""]
   | TMX [@ocaml.doc ""]
   | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec terminology_properties = {
@@ -856,7 +880,10 @@ type nonrec parallel_data_data_location = {
 
 type nonrec next_token = string [@@ocaml.doc ""]
 
-type nonrec merge_strategy = OVERWRITE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec merge_strategy =
+  | OVERWRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec max_results_integer = int [@@ocaml.doc ""]
 
@@ -961,6 +988,7 @@ type nonrec display_language_code =
   | ES [@ocaml.doc ""]
   | EN [@ocaml.doc ""]
   | DE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_languages_response = {

@@ -3,6 +3,7 @@ type nonrec workgroup_status =
   | AVAILABLE [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workgroup_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -92,7 +93,10 @@ type nonrec vpc_ids = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
 
 type nonrec ip_address_type = string [@@ocaml.doc ""]
 
-type nonrec performance_target_status = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec performance_target_status =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec performance_target = {
@@ -222,18 +226,21 @@ type nonrec validation_exception = { message : Smaws_Lib.Smithy_api.Types.string
 type nonrec usage_limit_usage_type =
   | SERVERLESS_COMPUTE [@ocaml.doc ""]
   | CROSS_REGION_DATASHARING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec usage_limit_period =
   | DAILY [@ocaml.doc ""]
   | WEEKLY [@ocaml.doc ""]
   | MONTHLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec usage_limit_breach_action =
   | LOG [@ocaml.doc ""]
   | EMIT_METRIC [@ocaml.doc ""]
   | DEACTIVATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec usage_limit = {
@@ -389,6 +396,7 @@ type nonrec snapshot_status =
   | CANCELLED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COPYING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_key_id = string [@@ocaml.doc ""]
@@ -524,13 +532,19 @@ type nonrec schedule =
         "The timestamp of when Amazon Redshift Serverless should run the scheduled action. \
          Timestamp is in UTC. Format of at expression is [yyyy-mm-ddThh:mm:ss]. For example, \
          [2016-03-04T17:27:00]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The schedule of when Amazon Redshift Serverless should run the scheduled action."]
 
 type nonrec next_invocations_list = Smaws_Lib.Smithy_api.Types.timestamp list [@@ocaml.doc ""]
 
 type nonrec iam_role_arn = string [@@ocaml.doc ""]
 
-type nonrec state = ACTIVE [@ocaml.doc ""] | DISABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec state =
+  | ACTIVE [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec snapshot_name_prefix = string [@@ocaml.doc ""]
 
@@ -574,6 +588,8 @@ type nonrec create_snapshot_schedule_action_parameters = {
 
 type nonrec target_action =
   | CreateSnapshot of create_snapshot_schedule_action_parameters [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The \
    following is an example of a target action.\n\n\
@@ -674,6 +690,7 @@ type nonrec log_export =
   | USER_ACTIVITY_LOG [@ocaml.doc ""]
   | USER_LOG [@ocaml.doc ""]
   | CONNECTION_LOG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_export_list = log_export list [@@ocaml.doc ""]
@@ -682,6 +699,7 @@ type nonrec namespace_status =
   | AVAILABLE [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec namespace = {
@@ -804,12 +822,18 @@ type nonrec update_lakehouse_configuration_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec lakehouse_registration = REGISTER [@ocaml.doc ""] | DEREGISTER [@ocaml.doc ""]
+type nonrec lakehouse_registration =
+  | REGISTER [@ocaml.doc ""]
+  | DEREGISTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec catalog_name_string = string [@@ocaml.doc ""]
 
-type nonrec lakehouse_idc_registration = ASSOCIATE [@ocaml.doc ""] | DISASSOCIATE [@ocaml.doc ""]
+type nonrec lakehouse_idc_registration =
+  | ASSOCIATE [@ocaml.doc ""]
+  | DISASSOCIATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_lakehouse_configuration_request = {
@@ -1175,7 +1199,10 @@ type nonrec charge = float [@@ocaml.doc ""]
 
 type nonrec currency_code = string [@@ocaml.doc ""]
 
-type nonrec offering_type = ALL_UPFRONT [@ocaml.doc ""] | NO_UPFRONT [@ocaml.doc ""]
+type nonrec offering_type =
+  | ALL_UPFRONT [@ocaml.doc ""]
+  | NO_UPFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reservation_offering = {
@@ -1534,6 +1561,7 @@ type nonrec managed_workgroup_status =
   | MODIFYING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_workgroup_list_item = {

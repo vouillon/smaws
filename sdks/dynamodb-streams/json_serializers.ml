@@ -17,6 +17,7 @@ let stream_view_type_to_yojson (x : stream_view_type) =
   | NEW_AND_OLD_IMAGES -> `String "NEW_AND_OLD_IMAGES"
   | OLD_IMAGE -> `String "OLD_IMAGE"
   | NEW_IMAGE -> `String "NEW_IMAGE"
+  | Unknown_value v -> `String v
 
 let stream_status_to_yojson (x : stream_status) =
   match x with
@@ -24,6 +25,7 @@ let stream_status_to_yojson (x : stream_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let date_to_yojson = timestamp_epoch_seconds_to_yojson
 let number_attribute_value_to_yojson = string_to_yojson
@@ -46,6 +48,7 @@ let rec attribute_value_to_yojson (x : attribute_value) =
   | B arg -> assoc_to_yojson [ ("B", Some (binary_attribute_value_to_yojson arg)) ]
   | N arg -> assoc_to_yojson [ ("N", Some (number_attribute_value_to_yojson arg)) ]
   | S arg -> assoc_to_yojson [ ("S", Some (string_attribute_value_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "attribute_value: Unknown_value has no value to serialise"
 
 and list_attribute_value_to_yojson tree = list_to_yojson attribute_value_to_yojson tree
 
@@ -85,7 +88,7 @@ let stream_list_to_yojson tree = list_to_yojson stream_to_yojson tree
 let key_schema_attribute_name_to_yojson = string_to_yojson
 
 let key_type_to_yojson (x : key_type) =
-  match x with RANGE -> `String "RANGE" | HASH -> `String "HASH"
+  match x with RANGE -> `String "RANGE" | HASH -> `String "HASH" | Unknown_value v -> `String v
 
 let key_schema_element_to_yojson (x : key_schema_element) =
   assoc_to_yojson
@@ -136,11 +139,12 @@ let shard_iterator_type_to_yojson (x : shard_iterator_type) =
   | AT_SEQUENCE_NUMBER -> `String "AT_SEQUENCE_NUMBER"
   | LATEST -> `String "LATEST"
   | TRIM_HORIZON -> `String "TRIM_HORIZON"
+  | Unknown_value v -> `String v
 
 let shard_iterator_to_yojson = string_to_yojson
 
 let shard_filter_type_to_yojson (x : shard_filter_type) =
-  match x with CHILD_SHARDS -> `String "CHILD_SHARDS"
+  match x with CHILD_SHARDS -> `String "CHILD_SHARDS" | Unknown_value v -> `String v
 
 let shard_filter_to_yojson (x : shard_filter) =
   assoc_to_yojson
@@ -157,6 +161,7 @@ let operation_type_to_yojson (x : operation_type) =
   | REMOVE -> `String "REMOVE"
   | MODIFY -> `String "MODIFY"
   | INSERT -> `String "INSERT"
+  | Unknown_value v -> `String v
 
 let identity_to_yojson (x : identity) =
   assoc_to_yojson

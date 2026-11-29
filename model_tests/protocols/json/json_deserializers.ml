@@ -19,7 +19,7 @@ let my_union_of_yojson (tree : t) path =
        BooleanValue (Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson value_ path)
    | "stringValue" ->
        StringValue (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "MyUnion" unknown)
+   | unknown -> Unknown_value unknown
     : my_union)
 
 let union_input_output_of_yojson tree path =

@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | OTHER -> `String "OTHER"
   | FIELD_VALIDATION_FAILED -> `String "FIELD_VALIDATION_FAILED"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -20,7 +21,10 @@ let validation_exception_field_list_to_yojson tree =
 let update_subscription_response_to_yojson = unit_to_yojson
 
 let auto_renew_to_yojson (x : auto_renew) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let update_subscription_request_to_yojson (x : update_subscription_request) =
   assoc_to_yojson [ ("AutoRenew", option_to_yojson auto_renew_to_yojson x.auto_renew) ]
@@ -53,13 +57,18 @@ let update_protection_group_response_to_yojson = unit_to_yojson
 let protection_group_id_to_yojson = string_to_yojson
 
 let protection_group_aggregation_to_yojson (x : protection_group_aggregation) =
-  match x with MAX -> `String "MAX" | MEAN -> `String "MEAN" | SUM -> `String "SUM"
+  match x with
+  | MAX -> `String "MAX"
+  | MEAN -> `String "MEAN"
+  | SUM -> `String "SUM"
+  | Unknown_value v -> `String v
 
 let protection_group_pattern_to_yojson (x : protection_group_pattern) =
   match x with
   | BY_RESOURCE_TYPE -> `String "BY_RESOURCE_TYPE"
   | ARBITRARY -> `String "ARBITRARY"
   | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let protected_resource_type_to_yojson (x : protected_resource_type) =
   match x with
@@ -69,6 +78,7 @@ let protected_resource_type_to_yojson (x : protected_resource_type) =
   | ELASTIC_IP_ALLOCATION -> `String "ELASTIC_IP_ALLOCATION"
   | ROUTE_53_HOSTED_ZONE -> `String "ROUTE_53_HOSTED_ZONE"
   | CLOUDFRONT_DISTRIBUTION -> `String "CLOUDFRONT_DISTRIBUTION"
+  | Unknown_value v -> `String v
 
 let resource_arn_to_yojson = string_to_yojson
 let protection_group_members_to_yojson tree = list_to_yojson resource_arn_to_yojson tree
@@ -148,6 +158,7 @@ let unit__to_yojson (x : unit_) =
   | PACKETS -> `String "PACKETS"
   | BYTES -> `String "BYTES"
   | BITS -> `String "BITS"
+  | Unknown_value v -> `String v
 
 let long_to_yojson = long_to_yojson
 
@@ -215,7 +226,10 @@ let summarized_attack_vector_list_to_yojson tree =
   list_to_yojson summarized_attack_vector_to_yojson tree
 
 let subscription_state_to_yojson (x : subscription_state) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let limit_to_yojson (x : limit) =
   assoc_to_yojson
@@ -263,6 +277,7 @@ let proactive_engagement_status_to_yojson (x : proactive_engagement_status) =
   | PENDING -> `String "PENDING"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let subscription_to_yojson (x : subscription) =
   assoc_to_yojson
@@ -280,7 +295,7 @@ let subscription_to_yojson (x : subscription) =
     ]
 
 let sub_resource_type_to_yojson (x : sub_resource_type) =
-  match x with URL -> `String "URL" | IP -> `String "IP"
+  match x with URL -> `String "URL" | IP -> `String "IP" | Unknown_value v -> `String v
 
 let sub_resource_summary_to_yojson (x : sub_resource_summary) =
   assoc_to_yojson
@@ -311,7 +326,10 @@ let health_check_ids_to_yojson tree = list_to_yojson health_check_id_to_yojson t
 
 let application_layer_automatic_response_status_to_yojson
     (x : application_layer_automatic_response_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let application_layer_automatic_response_configuration_to_yojson
     (x : application_layer_automatic_response_configuration) =
@@ -617,7 +635,10 @@ let describe_attack_statistics_request_to_yojson = unit_to_yojson
 let attack_id_to_yojson = string_to_yojson
 
 let attack_layer_to_yojson (x : attack_layer) =
-  match x with APPLICATION -> `String "APPLICATION" | NETWORK -> `String "NETWORK"
+  match x with
+  | APPLICATION -> `String "APPLICATION"
+  | NETWORK -> `String "NETWORK"
+  | Unknown_value v -> `String v
 
 let attack_property_identifier_to_yojson (x : attack_property_identifier) =
   match x with
@@ -629,6 +650,7 @@ let attack_property_identifier_to_yojson (x : attack_property_identifier) =
   | SOURCE_ASN -> `String "SOURCE_ASN"
   | REFERRER -> `String "REFERRER"
   | DESTINATION_URL -> `String "DESTINATION_URL"
+  | Unknown_value v -> `String v
 
 let attack_property_to_yojson (x : attack_property) =
   assoc_to_yojson

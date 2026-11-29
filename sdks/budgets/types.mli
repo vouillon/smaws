@@ -14,13 +14,17 @@ type nonrec account_id = string [@@ocaml.doc ""]
 
 type nonrec budget_name = string [@@ocaml.doc ""]
 
-type nonrec notification_type = FORECASTED [@ocaml.doc ""] | ACTUAL [@ocaml.doc ""]
+type nonrec notification_type =
+  | FORECASTED [@ocaml.doc ""]
+  | ACTUAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of a notification. It must be ACTUAL or FORECASTED."]
 
 type nonrec comparison_operator =
   | EQUAL_TO [@ocaml.doc ""]
   | LESS_THAN [@ocaml.doc ""]
   | GREATER_THAN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The comparison operator of a notification. Currently, the service supports the following \
    operators:\n\n\
@@ -28,10 +32,17 @@ type nonrec comparison_operator =
 
 type nonrec notification_threshold = float [@@ocaml.doc ""]
 
-type nonrec threshold_type = ABSOLUTE_VALUE [@ocaml.doc ""] | PERCENTAGE [@ocaml.doc ""]
+type nonrec threshold_type =
+  | ABSOLUTE_VALUE [@ocaml.doc ""]
+  | PERCENTAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of threshold for a notification."]
 
-type nonrec notification_state = ALARM [@ocaml.doc ""] | OK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec notification_state =
+  | ALARM [@ocaml.doc ""]
+  | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec notification = {
   notification_state : notification_state option;
@@ -68,7 +79,10 @@ type nonrec notification = {
    {ul {- A notificationType of [ACTUAL]} {- A [thresholdType] of [PERCENTAGE]} {- A \
    [comparisonOperator] of [GREATER_THAN]} {- A notification [threshold] of [80]}}"]
 
-type nonrec subscription_type = EMAIL [@ocaml.doc ""] | SNS [@ocaml.doc ""]
+type nonrec subscription_type =
+  | EMAIL [@ocaml.doc ""]
+  | SNS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The subscription type of the subscriber. It can be SMS or EMAIL."]
 
 type nonrec subscriber_address = string [@@ocaml.doc ""]
@@ -223,6 +237,7 @@ type nonrec time_unit =
   | QUARTERLY [@ocaml.doc ""]
   | MONTHLY [@ocaml.doc ""]
   | DAILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The time unit of the budget, such as MONTHLY or QUARTERLY."]
 
 type nonrec generic_timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -272,12 +287,16 @@ type nonrec budget_type =
   | RIUtilization [@ocaml.doc ""]
   | Cost [@ocaml.doc ""]
   | Usage [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The type of a budget. It must be one of the following types: \n\n\
   \  [COST], [USAGE], [RI_UTILIZATION], [RI_COVERAGE], [SAVINGS_PLANS_UTILIZATION], or \
    [SAVINGS_PLANS_COVERAGE]."]
 
-type nonrec auto_adjust_type = FORECAST [@ocaml.doc ""] | HISTORICAL [@ocaml.doc ""]
+type nonrec auto_adjust_type =
+  | FORECAST [@ocaml.doc ""]
+  | HISTORICAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec adjustment_period = int [@@ocaml.doc ""]
@@ -360,6 +379,7 @@ type nonrec dimension =
   | LINKED_ACCOUNT [@ocaml.doc ""]
   | INSTANCE_TYPE [@ocaml.doc ""]
   | AZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_option =
@@ -371,6 +391,7 @@ type nonrec match_option =
   | STARTS_WITH [@ocaml.doc ""]
   | ABSENT [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_options = match_option list [@@ocaml.doc ""]
@@ -431,13 +452,17 @@ type nonrec metric =
   | AMORTIZED_COST [@ocaml.doc ""]
   | UNBLENDED_COST [@ocaml.doc ""]
   | BLENDED_COST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metrics = metric list [@@ocaml.doc ""]
 
 type nonrec billing_view_arn = string [@@ocaml.doc ""]
 
-type nonrec health_status_value = UNHEALTHY [@ocaml.doc ""] | HEALTHY [@ocaml.doc ""]
+type nonrec health_status_value =
+  | UNHEALTHY [@ocaml.doc ""]
+  | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec health_status_reason =
@@ -445,6 +470,7 @@ type nonrec health_status_reason =
   | FILTER_INVALID [@ocaml.doc ""]
   | BILLING_VIEW_UNHEALTHY [@ocaml.doc ""]
   | BILLING_VIEW_NO_ACCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec health_status = {
@@ -582,7 +608,11 @@ type nonrec update_budget_request = {
 
 type nonrec action_id = string [@@ocaml.doc ""]
 
-type nonrec action_type = SSM [@ocaml.doc ""] | SCP [@ocaml.doc ""] | IAM [@ocaml.doc ""]
+type nonrec action_type =
+  | SSM [@ocaml.doc ""]
+  | SCP [@ocaml.doc ""]
+  | IAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_threshold = {
@@ -625,7 +655,11 @@ type nonrec scp_action_definition = {
 }
 [@@ocaml.doc "The service control policies (SCP) action definition details."]
 
-type nonrec action_sub_type = STOP_RDS [@ocaml.doc ""] | STOP_EC2 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec action_sub_type =
+  | STOP_RDS [@ocaml.doc ""]
+  | STOP_EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec region = string [@@ocaml.doc ""]
 
@@ -652,7 +686,11 @@ type nonrec definition = {
 
 type nonrec role_arn = string [@@ocaml.doc ""]
 
-type nonrec approval_model = MANUAL [@ocaml.doc ""] | AUTO [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec approval_model =
+  | MANUAL [@ocaml.doc ""]
+  | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec action_status =
   | Reset_Failure [@ocaml.doc ""]
@@ -665,6 +703,7 @@ type nonrec action_status =
   | Execution_In_Progress [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Standby [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subscribers = subscriber list [@@ocaml.doc ""]
@@ -804,6 +843,7 @@ type nonrec execution_type =
   | ReverseBudgetAction [@ocaml.doc ""]
   | RetryBudgetAction [@ocaml.doc ""]
   | ApproveBudgetAction [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execute_budget_action_response = {
@@ -830,6 +870,7 @@ type nonrec event_type =
   | DeleteAction [@ocaml.doc ""]
   | CreateAction [@ocaml.doc ""]
   | System [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_subscribers_for_notification_response = {

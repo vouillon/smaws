@@ -5,7 +5,7 @@ let rs_of_yojson (tree : t) path =
   ((match tree with
     | `String "SINGLE_REGION" -> SINGLE_REGION
     | `String "MULTI_REGION" -> MULTI_REGION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "rs" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "rs")
      : rs)
     : rs)
@@ -17,8 +17,7 @@ let warm_throughput_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "AVAILABLE" -> AVAILABLE
     | `String "UPDATING" -> UPDATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WarmThroughputStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WarmThroughputStatus")
      : warm_throughput_status)
     : warm_throughput_status)
@@ -26,7 +25,10 @@ let warm_throughput_status_of_yojson (tree : t) path =
 let warm_throughput_specification_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key warm_throughput_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : warm_throughput_status)
+         warm_throughput_status_of_yojson "status" _list path;
      write_units_per_second =
        value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
          "writeUnitsPerSecond" _list path;
@@ -56,7 +58,7 @@ let view_type_of_yojson (tree : t) path =
     | `String "OLD_IMAGE" -> OLD_IMAGE
     | `String "KEYS_ONLY" -> KEYS_ONLY
     | `String "NEW_AND_OLD_IMAGES" -> NEW_AND_OLD_IMAGES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ViewType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ViewType")
      : view_type)
     : view_type)
@@ -97,7 +99,7 @@ let throughput_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "PAY_PER_REQUEST" -> PAY_PER_REQUEST
     | `String "PROVISIONED" -> PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ThroughputMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ThroughputMode")
      : throughput_mode)
     : throughput_mode)
@@ -111,7 +113,10 @@ let capacity_specification_of_yojson tree path =
        option_of_yojson (value_for_key capacity_units_of_yojson "writeCapacityUnits") _list path;
      read_capacity_units =
        option_of_yojson (value_for_key capacity_units_of_yojson "readCapacityUnits") _list path;
-     throughput_mode = value_for_key throughput_mode_of_yojson "throughputMode" _list path;
+     throughput_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : throughput_mode)
+         throughput_mode_of_yojson "throughputMode" _list path;
    }
     : capacity_specification)
 
@@ -119,7 +124,7 @@ let encryption_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER_MANAGED_KMS_KEY" -> CUSTOMER_MANAGED_KMS_KEY
     | `String "AWS_OWNED_KMS_KEY" -> AWS_OWNED_KMS_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionType")
      : encryption_type)
     : encryption_type)
@@ -129,7 +134,10 @@ let encryption_specification_of_yojson tree path =
   ({
      kms_key_identifier =
        option_of_yojson (value_for_key kms_key_ar_n_of_yojson "kmsKeyIdentifier") _list path;
-     type_ = value_for_key encryption_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_type)
+         encryption_type_of_yojson "type" _list path;
    }
     : encryption_specification)
 
@@ -137,43 +145,57 @@ let point_in_time_recovery_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PointInTimeRecoveryStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PointInTimeRecoveryStatus")
      : point_in_time_recovery_status)
     : point_in_time_recovery_status)
 
 let point_in_time_recovery_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key point_in_time_recovery_status_of_yojson "status" _list path }
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : point_in_time_recovery_status)
+         point_in_time_recovery_status_of_yojson "status" _list path;
+   }
     : point_in_time_recovery)
 
 let time_to_live_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TimeToLiveStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimeToLiveStatus")
      : time_to_live_status)
     : time_to_live_status)
 
 let time_to_live_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key time_to_live_status_of_yojson "status" _list path } : time_to_live)
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : time_to_live_status)
+         time_to_live_status_of_yojson "status" _list path;
+   }
+    : time_to_live)
 
 let default_time_to_live_of_yojson = int_of_yojson
 
 let client_side_timestamps_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClientSideTimestampsStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientSideTimestampsStatus")
      : client_side_timestamps_status)
     : client_side_timestamps_status)
 
 let client_side_timestamps_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key client_side_timestamps_status_of_yojson "status" _list path }
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : client_side_timestamps_status)
+         client_side_timestamps_status_of_yojson "status" _list path;
+   }
     : client_side_timestamps)
 
 let boolean_object_of_yojson = bool_of_yojson
@@ -255,7 +277,7 @@ let cdc_status_of_yojson (tree : t) path =
     | `String "ENABLING" -> ENABLING
     | `String "DISABLED" -> DISABLED
     | `String "DISABLING" -> DISABLING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CdcStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CdcStatus")
      : cdc_status)
     : cdc_status)
@@ -277,7 +299,7 @@ let cdc_propagate_tags_of_yojson (tree : t) path =
   ((match tree with
     | `String "TABLE" -> TABLE
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CdcPropagateTags" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CdcPropagateTags")
      : cdc_propagate_tags)
     : cdc_propagate_tags)
@@ -289,7 +311,10 @@ let cdc_specification_of_yojson tree path =
        option_of_yojson (value_for_key cdc_propagate_tags_of_yojson "propagateTags") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      view_type = option_of_yojson (value_for_key view_type_of_yojson "viewType") _list path;
-     status = value_for_key cdc_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cdc_status)
+         cdc_status_of_yojson "status" _list path;
    }
     : cdc_specification)
 
@@ -400,7 +425,10 @@ let replication_specification_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      region_list = option_of_yojson (value_for_key region_list_of_yojson "regionList") _list path;
-     replication_strategy = value_for_key rs_of_yojson "replicationStrategy" _list path;
+     replication_strategy =
+       value_for_key_or
+         ~default:(Unknown_value "" : rs)
+         rs_of_yojson "replicationStrategy" _list path;
    }
     : replication_specification)
 
@@ -412,7 +440,11 @@ let update_keyspace_request_of_yojson tree path =
          (value_for_key client_side_timestamps_of_yojson "clientSideTimestamps")
          _list path;
      replication_specification =
-       value_for_key replication_specification_of_yojson "replicationSpecification" _list path;
+       value_for_key_or
+         ~default:
+           ({ region_list = None; replication_strategy = (Unknown_value "" : rs) }
+             : replication_specification)
+         replication_specification_of_yojson "replicationSpecification" _list path;
      keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : update_keyspace_request)
@@ -435,7 +467,7 @@ let type_status_of_yojson (tree : t) path =
     | `String "CREATING" -> CREATING
     | `String "DELETING" -> DELETING
     | `String "RESTORING" -> RESTORING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TypeStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TypeStatus")
      : type_status)
     : type_status)
@@ -478,7 +510,7 @@ let table_status_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "RESTORING" -> RESTORING
     | `String "INACCESSIBLE_ENCRYPTION_CREDENTIALS" -> INACCESSIBLE_ENCRYPTION_CREDENTIALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TableStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TableStatus")
      : table_status)
     : table_status)
@@ -497,7 +529,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "ASC" -> ASC
     | `String "DESC" -> DESC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -512,7 +544,10 @@ let partition_key_list_of_yojson tree path = list_of_yojson partition_key_of_yoj
 let clustering_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     order_by = value_for_key sort_order_of_yojson "orderBy" _list path;
+     order_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "orderBy" _list path;
      name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path;
    }
     : clustering_key)
@@ -583,7 +618,7 @@ let keyspace_status_of_yojson (tree : t) path =
     | `String "CREATING" -> CREATING
     | `String "UPDATING" -> UPDATING
     | `String "DELETING" -> DELETING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyspaceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyspaceStatus")
      : keyspace_status)
     : keyspace_status)
@@ -595,7 +630,10 @@ let replication_group_status_of_yojson tree path =
        option_of_yojson
          (value_for_key tables_replication_progress_of_yojson "tablesReplicationProgress")
          _list path;
-     keyspace_status = value_for_key keyspace_status_of_yojson "keyspaceStatus" _list path;
+     keyspace_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : keyspace_status)
+         keyspace_status_of_yojson "keyspaceStatus" _list path;
      region = value_for_key_or ~default:"" region_of_yojson "region" _list path;
    }
     : replication_group_status)
@@ -614,7 +652,10 @@ let capacity_specification_summary_of_yojson tree path =
        option_of_yojson (value_for_key capacity_units_of_yojson "writeCapacityUnits") _list path;
      read_capacity_units =
        option_of_yojson (value_for_key capacity_units_of_yojson "readCapacityUnits") _list path;
-     throughput_mode = value_for_key throughput_mode_of_yojson "throughputMode" _list path;
+     throughput_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : throughput_mode)
+         throughput_mode_of_yojson "throughputMode" _list path;
    }
     : capacity_specification_summary)
 
@@ -657,7 +698,10 @@ let point_in_time_recovery_summary_of_yojson tree path =
   ({
      earliest_restorable_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "earliestRestorableTimestamp") _list path;
-     status = value_for_key point_in_time_recovery_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : point_in_time_recovery_status)
+         point_in_time_recovery_status_of_yojson "status" _list path;
    }
     : point_in_time_recovery_summary)
 
@@ -720,7 +764,10 @@ let keyspace_summary_of_yojson tree path =
   ({
      replication_regions =
        option_of_yojson (value_for_key region_list_of_yojson "replicationRegions") _list path;
-     replication_strategy = value_for_key rs_of_yojson "replicationStrategy" _list path;
+     replication_strategy =
+       value_for_key_or
+         ~default:(Unknown_value "" : rs)
+         rs_of_yojson "replicationStrategy" _list path;
      resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
      keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
@@ -821,7 +868,10 @@ let cdc_specification_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      view_type = option_of_yojson (value_for_key view_type_of_yojson "viewType") _list path;
-     status = value_for_key cdc_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cdc_status)
+         cdc_status_of_yojson "status" _list path;
    }
     : cdc_specification_summary)
 
@@ -893,7 +943,10 @@ let get_keyspace_response_of_yojson tree path =
          _list path;
      replication_regions =
        option_of_yojson (value_for_key region_list_of_yojson "replicationRegions") _list path;
-     replication_strategy = value_for_key rs_of_yojson "replicationStrategy" _list path;
+     replication_strategy =
+       value_for_key_or
+         ~default:(Unknown_value "" : rs)
+         rs_of_yojson "replicationStrategy" _list path;
      resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
      keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }

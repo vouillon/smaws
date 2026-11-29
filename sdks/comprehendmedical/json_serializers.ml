@@ -15,6 +15,7 @@ let entity_type_to_yojson (x : entity_type) =
   | PROTECTED_HEALTH_INFORMATION -> `String "PROTECTED_HEALTH_INFORMATION"
   | MEDICAL_CONDITION -> `String "MEDICAL_CONDITION"
   | MEDICATION -> `String "MEDICATION"
+  | Unknown_value v -> `String v
 
 let entity_sub_type_to_yojson (x : entity_sub_type) =
   match x with
@@ -63,6 +64,7 @@ let entity_sub_type_to_yojson (x : entity_sub_type) =
   | DOSAGE -> `String "DOSAGE"
   | DX_NAME -> `String "DX_NAME"
   | NAME -> `String "NAME"
+  | Unknown_value v -> `String v
 
 let float__to_yojson = float_to_yojson
 
@@ -90,6 +92,7 @@ let relationship_type_to_yojson (x : relationship_type) =
   | ADMINISTERED_VIA -> `String "ADMINISTERED_VIA"
   | WITH_DOSAGE -> `String "WITH_DOSAGE"
   | EVERY -> `String "EVERY"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 
@@ -104,6 +107,7 @@ let attribute_name_to_yojson (x : attribute_name) =
   | DIAGNOSIS -> `String "DIAGNOSIS"
   | SYMPTOM -> `String "SYMPTOM"
   | SIGN -> `String "SIGN"
+  | Unknown_value v -> `String v
 
 let trait_to_yojson (x : trait) =
   assoc_to_yojson
@@ -212,7 +216,9 @@ let iam_role_arn_to_yojson = string_to_yojson
 let job_name_to_yojson = string_to_yojson
 let client_request_token_string_to_yojson = string_to_yojson
 let kms_key_to_yojson = string_to_yojson
-let language_code_to_yojson (x : language_code) = match x with EN -> `String "en"
+
+let language_code_to_yojson (x : language_code) =
+  match x with EN -> `String "en" | Unknown_value v -> `String v
 
 let start_snomedct_inference_job_request_to_yojson (x : start_snomedct_inference_job_request) =
   assoc_to_yojson
@@ -317,6 +323,7 @@ let snomedct_trait_name_to_yojson (x : snomedct_trait_name) =
   | SIGN -> `String "SIGN"
   | DIAGNOSIS -> `String "DIAGNOSIS"
   | NEGATION -> `String "NEGATION"
+  | Unknown_value v -> `String v
 
 let snomedct_trait_to_yojson (x : snomedct_trait) =
   assoc_to_yojson
@@ -336,6 +343,7 @@ let snomedct_relationship_type_to_yojson (x : snomedct_relationship_type) =
   | TEST_VALUE -> `String "TEST_VALUE"
   | QUALITY -> `String "QUALITY"
   | ACUITY -> `String "ACUITY"
+  | Unknown_value v -> `String v
 
 let snomedct_entity_type_to_yojson (x : snomedct_entity_type) =
   match x with
@@ -343,6 +351,7 @@ let snomedct_entity_type_to_yojson (x : snomedct_entity_type) =
   | PROCEDURE_NAME -> `String "PROCEDURE_NAME"
   | TEST_NAME -> `String "TEST_NAME"
   | DX_NAME -> `String "DX_NAME"
+  | Unknown_value v -> `String v
 
 let ontology_linking_bounded_length_string_to_yojson = string_to_yojson
 
@@ -351,6 +360,7 @@ let snomedct_entity_category_to_yojson (x : snomedct_entity_category) =
   | TEST_TREATMENT_PROCEDURE -> `String "TEST_TREATMENT_PROCEDURE"
   | ANATOMY -> `String "ANATOMY"
   | MEDICAL_CONDITION -> `String "MEDICAL_CONDITION"
+  | Unknown_value v -> `String v
 
 let snomedct_attribute_type_to_yojson (x : snomedct_attribute_type) =
   match x with
@@ -360,6 +370,7 @@ let snomedct_attribute_type_to_yojson (x : snomedct_attribute_type) =
   | DIRECTION -> `String "DIRECTION"
   | QUALITY -> `String "QUALITY"
   | ACUITY -> `String "ACUITY"
+  | Unknown_value v -> `String v
 
 let snomedct_concept_to_yojson (x : snomedct_concept) =
   assoc_to_yojson
@@ -415,7 +426,10 @@ let snomedct_details_to_yojson (x : snomedct_details) =
     ]
 
 let rx_norm_trait_name_to_yojson (x : rx_norm_trait_name) =
-  match x with PAST_HISTORY -> `String "PAST_HISTORY" | NEGATION -> `String "NEGATION"
+  match x with
+  | PAST_HISTORY -> `String "PAST_HISTORY"
+  | NEGATION -> `String "NEGATION"
+  | Unknown_value v -> `String v
 
 let rx_norm_trait_to_yojson (x : rx_norm_trait) =
   assoc_to_yojson
@@ -427,10 +441,13 @@ let rx_norm_trait_to_yojson (x : rx_norm_trait) =
 let rx_norm_trait_list_to_yojson tree = list_to_yojson rx_norm_trait_to_yojson tree
 
 let rx_norm_entity_type_to_yojson (x : rx_norm_entity_type) =
-  match x with GENERIC_NAME -> `String "GENERIC_NAME" | BRAND_NAME -> `String "BRAND_NAME"
+  match x with
+  | GENERIC_NAME -> `String "GENERIC_NAME"
+  | BRAND_NAME -> `String "BRAND_NAME"
+  | Unknown_value v -> `String v
 
 let rx_norm_entity_category_to_yojson (x : rx_norm_entity_category) =
-  match x with MEDICATION -> `String "MEDICATION"
+  match x with MEDICATION -> `String "MEDICATION" | Unknown_value v -> `String v
 
 let rx_norm_attribute_type_to_yojson (x : rx_norm_attribute_type) =
   match x with
@@ -441,6 +458,7 @@ let rx_norm_attribute_type_to_yojson (x : rx_norm_attribute_type) =
   | FORM -> `String "FORM"
   | DURATION -> `String "DURATION"
   | DOSAGE -> `String "DOSAGE"
+  | Unknown_value v -> `String v
 
 let rx_norm_attribute_to_yojson (x : rx_norm_attribute) =
   assoc_to_yojson
@@ -496,6 +514,7 @@ let job_status_to_yojson (x : job_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let any_length_string_to_yojson = string_to_yojson
 
@@ -650,10 +669,13 @@ let infer_rx_norm_request_to_yojson (x : infer_rx_norm_request) =
   assoc_to_yojson [ ("Text", Some (ontology_linking_bounded_length_string_to_yojson x.text)) ]
 
 let icd10cm_entity_category_to_yojson (x : icd10cm_entity_category) =
-  match x with MEDICAL_CONDITION -> `String "MEDICAL_CONDITION"
+  match x with MEDICAL_CONDITION -> `String "MEDICAL_CONDITION" | Unknown_value v -> `String v
 
 let icd10cm_entity_type_to_yojson (x : icd10cm_entity_type) =
-  match x with TIME_EXPRESSION -> `String "TIME_EXPRESSION" | DX_NAME -> `String "DX_NAME"
+  match x with
+  | TIME_EXPRESSION -> `String "TIME_EXPRESSION"
+  | DX_NAME -> `String "DX_NAME"
+  | Unknown_value v -> `String v
 
 let icd10cm_attribute_type_to_yojson (x : icd10cm_attribute_type) =
   match x with
@@ -664,6 +686,7 @@ let icd10cm_attribute_type_to_yojson (x : icd10cm_attribute_type) =
   | SYSTEM_ORGAN_SITE -> `String "SYSTEM_ORGAN_SITE"
   | DIRECTION -> `String "DIRECTION"
   | ACUITY -> `String "ACUITY"
+  | Unknown_value v -> `String v
 
 let icd10cm_trait_name_to_yojson (x : icd10cm_trait_name) =
   match x with
@@ -674,6 +697,7 @@ let icd10cm_trait_name_to_yojson (x : icd10cm_trait_name) =
   | SIGN -> `String "SIGN"
   | DIAGNOSIS -> `String "DIAGNOSIS"
   | NEGATION -> `String "NEGATION"
+  | Unknown_value v -> `String v
 
 let icd10cm_trait_to_yojson (x : icd10cm_trait) =
   assoc_to_yojson
@@ -689,6 +713,7 @@ let icd10cm_relationship_type_to_yojson (x : icd10cm_relationship_type) =
   | QUALITY -> `String "QUALITY"
   | SYSTEM_ORGAN_SITE -> `String "SYSTEM_ORGAN_SITE"
   | OVERLAP -> `String "OVERLAP"
+  | Unknown_value v -> `String v
 
 let icd10cm_attribute_to_yojson (x : icd10cm_attribute) =
   assoc_to_yojson

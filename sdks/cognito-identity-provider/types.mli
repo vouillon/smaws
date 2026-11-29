@@ -40,6 +40,7 @@ type nonrec web_authn_mfa_settings_type = {
 type nonrec web_authn_factor_configuration_type =
   | MULTI_FACTOR_WITH_USER_VERIFICATION [@ocaml.doc ""]
   | SINGLE_FACTOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The configuration of passkey authentication as a single factor or a multi-factor authentication \
    (MFA) method. When set to [MULTI_FACTOR_WITH_USER_VERIFICATION], your user pool requires \
@@ -98,7 +99,10 @@ type nonrec web_authn_credential_description_list_type = web_authn_credential_de
 
 type nonrec relying_party_id_type = string [@@ocaml.doc ""]
 
-type nonrec user_verification_type = PREFERRED [@ocaml.doc ""] | REQUIRED [@ocaml.doc ""]
+type nonrec user_verification_type =
+  | PREFERRED [@ocaml.doc ""]
+  | REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec web_authn_configuration_type = {
@@ -286,7 +290,10 @@ type nonrec alias_exists_exception = {
    exception indicates that an account with this email address or phone already exists in a user \
    pool that you've configured to use email address or phone number as a sign-in alias."]
 
-type nonrec verify_software_token_response_type = ERROR [@ocaml.doc ""] | SUCCESS [@ocaml.doc ""]
+type nonrec verify_software_token_response_type =
+  | ERROR [@ocaml.doc ""]
+  | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec session_type = string [@@ocaml.doc ""]
@@ -338,7 +345,10 @@ type nonrec enable_software_token_mfa_exception = { message : message_type optio
   "This exception is thrown when there is a code mismatch and the service fails to configure the \
    software token TOTP multi-factor authentication (MFA)."]
 
-type nonrec verified_attribute_type = EMAIL [@ocaml.doc ""] | PHONE_NUMBER [@ocaml.doc ""]
+type nonrec verified_attribute_type =
+  | EMAIL [@ocaml.doc ""]
+  | PHONE_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verified_attributes_list_type = verified_attribute_type list [@@ocaml.doc ""]
@@ -356,6 +366,7 @@ type nonrec email_verification_subject_by_link_type = string [@@ocaml.doc ""]
 type nonrec default_email_option_type =
   | CONFIRM_WITH_CODE [@ocaml.doc ""]
   | CONFIRM_WITH_LINK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verification_message_template_type = {
@@ -444,9 +455,14 @@ type nonrec user_status_type =
   | ARCHIVED [@ocaml.doc ""]
   | CONFIRMED [@ocaml.doc ""]
   | UNCONFIRMED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec delivery_medium_type = EMAIL [@ocaml.doc ""] | SMS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec delivery_medium_type =
+  | EMAIL [@ocaml.doc ""]
+  | SMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec mfa_option_type = {
   attribute_name : attribute_name_type option;
@@ -525,7 +541,10 @@ type nonrec username_configuration_type = {
 }
 [@@ocaml.doc "The configuration of a user pool for username case sensitivity."]
 
-type nonrec username_attribute_type = EMAIL [@ocaml.doc ""] | PHONE_NUMBER [@ocaml.doc ""]
+type nonrec username_attribute_type =
+  | EMAIL [@ocaml.doc ""]
+  | PHONE_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec username_attributes_list_type = username_attribute_type list [@@ocaml.doc ""]
@@ -585,6 +604,7 @@ type nonrec auth_factor_type =
   | SMS_OTP [@ocaml.doc ""]
   | EMAIL_OTP [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allowed_first_auth_factors_list_type = auth_factor_type list [@@ocaml.doc ""]
@@ -613,7 +633,10 @@ type nonrec user_pool_policy_type = {
 [@@ocaml.doc
   "A list of user pool policies. Contains the policy that sets password-complexity requirements."]
 
-type nonrec deletion_protection_type = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec deletion_protection_type =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec arn_type = string [@@ocaml.doc ""]
@@ -622,6 +645,7 @@ type nonrec pre_token_generation_lambda_version_type =
   | V3_0 [@ocaml.doc ""]
   | V2_0 [@ocaml.doc ""]
   | V1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pre_token_generation_version_config_type = {
@@ -639,7 +663,10 @@ type nonrec pre_token_generation_version_config_type = {
 }
 [@@ocaml.doc "The properties of a pre token generation Lambda trigger."]
 
-type nonrec custom_sms_sender_lambda_version_type = V1_0 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec custom_sms_sender_lambda_version_type =
+  | V1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec custom_sms_lambda_version_config_type = {
   lambda_arn : arn_type;
@@ -655,7 +682,10 @@ type nonrec custom_sms_lambda_version_config_type = {
 }
 [@@ocaml.doc "The properties of a custom SMS sender Lambda trigger."]
 
-type nonrec custom_email_sender_lambda_version_type = V1_0 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec custom_email_sender_lambda_version_type =
+  | V1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec custom_email_lambda_version_config_type = {
   lambda_arn : arn_type;
@@ -671,7 +701,10 @@ type nonrec custom_email_lambda_version_config_type = {
 }
 [@@ocaml.doc "The properties of a custom email sender Lambda trigger."]
 
-type nonrec inbound_federation_lambda_version_type = V1_0 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec inbound_federation_lambda_version_type =
+  | V1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec inbound_federation_lambda_type = {
   lambda_arn : arn_type;
@@ -787,7 +820,11 @@ type nonrec lambda_config_type = {
    stages of user pool operations. Triggers can modify the outcome of the operations that invoked \
    them."]
 
-type nonrec status_type = Disabled [@ocaml.doc ""] | Enabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec status_type =
+  | Disabled [@ocaml.doc ""]
+  | Enabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec custom_attribute_name_type = string [@@ocaml.doc ""]
 
@@ -796,6 +833,7 @@ type nonrec attribute_data_type =
   | DATETIME [@ocaml.doc ""]
   | NUMBER [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec number_attribute_constraints_type = {
@@ -883,6 +921,7 @@ type nonrec alias_attribute_type =
   | PREFERRED_USERNAME [@ocaml.doc ""]
   | EMAIL [@ocaml.doc ""]
   | PHONE_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alias_attributes_list_type = alias_attribute_type list [@@ocaml.doc ""]
@@ -920,6 +959,7 @@ type nonrec user_pool_mfa_type =
   | OPTIONAL [@ocaml.doc ""]
   | ON [@ocaml.doc ""]
   | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_configuration_type = {
@@ -952,6 +992,7 @@ type nonrec email_address_type = string [@@ocaml.doc ""]
 type nonrec email_sending_account_type =
   | DEVELOPER [@ocaml.doc ""]
   | COGNITO_DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ses_configuration_set = string [@@ocaml.doc ""]
@@ -1146,9 +1187,13 @@ type nonrec advanced_security_mode_type =
   | ENFORCED [@ocaml.doc ""]
   | AUDIT [@ocaml.doc ""]
   | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec advanced_security_enabled_mode_type = ENFORCED [@ocaml.doc ""] | AUDIT [@ocaml.doc ""]
+type nonrec advanced_security_enabled_mode_type =
+  | ENFORCED [@ocaml.doc ""]
+  | AUDIT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec advanced_security_additional_flows_type = {
@@ -1190,6 +1235,7 @@ type nonrec recovery_option_name_type =
   | ADMIN_ONLY [@ocaml.doc ""]
   | VERIFIED_PHONE_NUMBER [@ocaml.doc ""]
   | VERIFIED_EMAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recovery_option_type = {
@@ -1227,11 +1273,13 @@ type nonrec user_pool_tier_type =
   | PLUS [@ocaml.doc ""]
   | ESSENTIALS [@ocaml.doc ""]
   | LITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_key_type =
   | CUSTOMER_MANAGED_KEY [@ocaml.doc ""]
   | AWS_OWNED_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_key_arn_type = string [@@ocaml.doc ""]
@@ -1253,7 +1301,11 @@ type nonrec key_configuration_type = {
   "Specifies the key configuration for a user pool. Contains settings for encryption keys used to \
    secure user pool data."]
 
-type nonrec issuer_type = UPDATED [@ocaml.doc ""] | ORIGINAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec issuer_type =
+  | UPDATED [@ocaml.doc ""]
+  | ORIGINAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec issuer_configuration_type = {
   type_ : issuer_type option;
@@ -1473,9 +1525,13 @@ type nonrec replica_status_type =
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec replica_role_type = SECONDARY [@ocaml.doc ""] | PRIMARY [@ocaml.doc ""]
+type nonrec replica_role_type =
+  | SECONDARY [@ocaml.doc ""]
+  | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_pool_replica_type = {
@@ -1551,6 +1607,7 @@ type nonrec time_units_type =
   | HOURS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
   | SECONDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec token_validity_units_type = {
@@ -1589,6 +1646,7 @@ type nonrec explicit_auth_flows_type =
   | USER_PASSWORD_AUTH [@ocaml.doc ""]
   | CUSTOM_AUTH_FLOW_ONLY [@ocaml.doc ""]
   | ADMIN_NO_SRP_AUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec explicit_auth_flows_list_type = explicit_auth_flows_type list [@@ocaml.doc ""]
@@ -1607,6 +1665,7 @@ type nonrec o_auth_flow_type =
   | Client_credentials [@ocaml.doc ""]
   | Implicit [@ocaml.doc ""]
   | Code [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec o_auth_flows_type = o_auth_flow_type list [@@ocaml.doc ""]
@@ -1651,12 +1710,19 @@ type nonrec analytics_configuration_type = {
    https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html#cognito-user-pools-find-region-mappings \
    }Amazon Cognito and Amazon Pinpoint Region availability}."]
 
-type nonrec prevent_user_existence_error_types = ENABLED [@ocaml.doc ""] | LEGACY [@ocaml.doc ""]
+type nonrec prevent_user_existence_error_types =
+  | ENABLED [@ocaml.doc ""]
+  | LEGACY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auth_session_validity_type = int [@@ocaml.doc ""]
 
-type nonrec feature_type = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec feature_type =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec retry_grace_period_seconds_type = int [@@ocaml.doc ""]
 
@@ -1983,6 +2049,7 @@ type nonrec user_import_job_status_type =
   | InProgress [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Created [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long_type = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -2209,7 +2276,10 @@ type nonrec update_user_pool_replica_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec update_replica_status_type = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec update_replica_status_type =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_user_pool_replica_request = {
@@ -2272,6 +2342,7 @@ type nonrec security_policy_type =
   | TLS_V1_3_2025 [@ocaml.doc ""]
   | TLS_V1_2_2021 [@ocaml.doc ""]
   | TLS_V1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_domain_config_type = {
@@ -2735,9 +2806,15 @@ type nonrec terms_id_type = string [@@ocaml.doc ""]
 
 type nonrec terms_name_type = string [@@ocaml.doc ""]
 
-type nonrec terms_source_type = LINK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec terms_source_type =
+  | LINK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec terms_enforcement_type = NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec terms_enforcement_type =
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec link_url_type = string [@@ocaml.doc ""]
 
@@ -2879,7 +2956,10 @@ type nonrec update_resource_server_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec limit_class = API_CATEGORY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec limit_class =
+  | API_CATEGORY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec string_to_string_map_type = (string_type * string_type) list [@@ocaml.doc ""]
 
@@ -2946,12 +3026,14 @@ type nonrec asset_category_type =
   | EMAIL_GRAPHIC [@ocaml.doc ""]
   | FAVICON_SVG [@ocaml.doc ""]
   | FAVICON_ICO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec color_scheme_mode_type =
   | DYNAMIC [@ocaml.doc ""]
   | DARK [@ocaml.doc ""]
   | LIGHT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec asset_extension_type =
@@ -2960,6 +3042,7 @@ type nonrec asset_extension_type =
   | PNG [@ocaml.doc ""]
   | JPEG [@ocaml.doc ""]
   | ICO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec asset_bytes_type = bytes [@@ocaml.doc ""]
@@ -3071,6 +3154,7 @@ type nonrec identity_provider_type_type =
   | Google [@ocaml.doc ""]
   | Facebook [@ocaml.doc ""]
   | SAML [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provider_details_type = (string_type * string_type) list [@@ocaml.doc ""]
@@ -3400,6 +3484,7 @@ type nonrec device_key_type = string [@@ocaml.doc ""]
 type nonrec device_remembered_status_type =
   | NOT_REMEMBERED [@ocaml.doc ""]
   | REMEMBERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_device_status_request = {
@@ -3422,7 +3507,11 @@ type nonrec update_auth_event_feedback_response = unit [@@ocaml.doc ""]
 
 type nonrec event_id_type = string [@@ocaml.doc ""]
 
-type nonrec feedback_value_type = INVALID [@ocaml.doc ""] | VALID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec feedback_value_type =
+  | INVALID [@ocaml.doc ""]
+  | VALID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_auth_event_feedback_request = {
   feedback_value : feedback_value_type;
@@ -3987,6 +4076,7 @@ type nonrec event_filter_type =
   | SIGN_UP [@ocaml.doc ""]
   | PASSWORD_CHANGE [@ocaml.doc ""]
   | SIGN_IN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_filters_type = event_filter_type list [@@ocaml.doc ""]
@@ -3994,6 +4084,7 @@ type nonrec event_filters_type = event_filter_type list [@@ocaml.doc ""]
 type nonrec compromised_credentials_event_action_type =
   | NO_ACTION [@ocaml.doc ""]
   | BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compromised_credentials_actions_type = {
@@ -4079,6 +4170,7 @@ type nonrec account_takeover_event_action_type =
   | MFA_REQUIRED [@ocaml.doc ""]
   | MFA_IF_CONFIGURED [@ocaml.doc ""]
   | BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_takeover_action_type = {
@@ -4224,11 +4316,16 @@ type nonrec set_risk_configuration_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec log_level = INFO [@ocaml.doc ""] | ERROR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_level =
+  | INFO [@ocaml.doc ""]
+  | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec event_source_name =
   | USER_AUTH_EVENTS [@ocaml.doc ""]
   | USER_NOTIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_logs_configuration_type = {
@@ -4343,13 +4440,18 @@ type nonrec search_pagination_token_type = string [@@ocaml.doc ""]
 
 type nonrec s3_bucket_type = string [@@ocaml.doc ""]
 
-type nonrec risk_level_type = High [@ocaml.doc ""] | Medium [@ocaml.doc ""] | Low [@ocaml.doc ""]
+type nonrec risk_level_type =
+  | High [@ocaml.doc ""]
+  | Medium [@ocaml.doc ""]
+  | Low [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec risk_decision_type =
   | Block [@ocaml.doc ""]
   | AccountTakeover [@ocaml.doc ""]
   | NoRisk [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec revoke_token_response = unit [@@ocaml.doc ""]
@@ -4380,6 +4482,7 @@ type nonrec challenge_name_type =
   | SOFTWARE_TOKEN_MFA [@ocaml.doc ""]
   | EMAIL_OTP [@ocaml.doc ""]
   | SMS_MFA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec challenge_parameters_type = (string_type * string_type) list [@@ocaml.doc ""]
@@ -4817,7 +4920,10 @@ type nonrec pagination_key_type = string [@@ocaml.doc ""]
 
 type nonrec pagination_key = string [@@ocaml.doc ""]
 
-type nonrec message_action_type = SUPPRESS [@ocaml.doc ""] | RESEND [@ocaml.doc ""]
+type nonrec message_action_type =
+  | SUPPRESS [@ocaml.doc ""]
+  | RESEND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_login_branding_exists_exception = {
@@ -5433,6 +5539,7 @@ type nonrec auth_flow_type =
   | REFRESH_TOKEN [@ocaml.doc ""]
   | REFRESH_TOKEN_AUTH [@ocaml.doc ""]
   | USER_SRP_AUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auth_parameters_type = (string_type * string_type) list [@@ocaml.doc ""]
@@ -5992,6 +6099,7 @@ type nonrec event_type =
   | ForgotPassword [@ocaml.doc ""]
   | SignUp [@ocaml.doc ""]
   | SignIn [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_risk_type = {
@@ -6016,6 +6124,7 @@ type nonrec event_response_type =
   | InProgress [@ocaml.doc ""]
   | Fail [@ocaml.doc ""]
   | Pass [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_feedback_type = {
@@ -6060,6 +6169,7 @@ type nonrec domain_status_type =
   | UPDATING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_account_id_type = string [@@ocaml.doc ""]
@@ -7452,9 +7562,16 @@ type nonrec change_password_request = {
 }
 [@@ocaml.doc "Represents the request to change a user password."]
 
-type nonrec challenge_name = Mfa [@ocaml.doc ""] | Password [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec challenge_name =
+  | Mfa [@ocaml.doc ""]
+  | Password [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec challenge_response = Failure [@ocaml.doc ""] | Success [@ocaml.doc ""]
+type nonrec challenge_response =
+  | Failure [@ocaml.doc ""]
+  | Success [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec challenge_response_type = {

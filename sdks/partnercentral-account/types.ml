@@ -1,6 +1,7 @@
 type nonrec verification_type =
   | REGISTRANT_VERIFICATION [@ocaml.doc ""]
   | BUSINESS_VERIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verification_status_reason = string [@@ocaml.doc ""]
@@ -11,6 +12,7 @@ type nonrec verification_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING_CUSTOMER_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec legal_name = string [@@ocaml.doc ""]
@@ -87,6 +89,8 @@ type nonrec verification_response_details =
       [@ocaml.doc
         "The response details from a business verification process, including verification results \
          and any additional business information discovered."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A union structure containing the response details specific to different types of verification \
    processes, providing type-specific information and results."]
@@ -102,6 +106,8 @@ type nonrec verification_details =
       [@ocaml.doc
         "The business verification details to be used when starting a business verification \
          process."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A union structure containing the specific details required for different types of verification \
    processes supported by AWS Partner Central."]
@@ -109,6 +115,7 @@ type nonrec verification_details =
 type nonrec validation_exception_reason =
   | BUSINESS_VALIDATION_FAILED [@ocaml.doc ""]
   | REQUEST_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field_validation_code =
@@ -119,6 +126,7 @@ type nonrec field_validation_code =
   | INVALID_VALUE [@ocaml.doc ""]
   | DUPLICATE_VALUE [@ocaml.doc ""]
   | REQUIRED_FIELD_MISSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field_validation_error = {
@@ -141,6 +149,7 @@ type nonrec business_validation_code =
   | INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS [@ocaml.doc ""]
   | INCOMPATIBLE_LEGAL_NAME [@ocaml.doc ""]
   | INCOMPATIBLE_CONNECTION_INVITATION_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec business_validation_error = {
@@ -157,6 +166,8 @@ type nonrec validation_error =
       [@ocaml.doc "Details about a business rule validation error, if applicable."]
   | FieldValidationError of field_validation_error
       [@ocaml.doc "Details about a field-level validation error, if applicable."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains information about a validation error, which can be either a field-level or business \
    rule validation error."]
@@ -183,6 +194,7 @@ type nonrec access_type =
   | ALLOW_BY_DEFAULT_DENY_SOME [@ocaml.doc ""]
   | DENY_ALL [@ocaml.doc ""]
   | ALLOW_ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec participant_identifier = string [@@ocaml.doc ""]
@@ -248,6 +260,7 @@ type nonrec conflict_exception_reason =
   | INCOMPATIBLE_PROFILE_STATE [@ocaml.doc ""]
   | DUPLICATE_PARTNER [@ocaml.doc ""]
   | CONFLICT_CLIENT_TOKEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conflict_exception = {
@@ -262,6 +275,7 @@ type nonrec conflict_exception = {
 type nonrec access_denied_exception_reason =
   | INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE [@ocaml.doc ""]
   | ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -297,6 +311,7 @@ type nonrec resource_not_found_exception_reason =
   | PARTNER_PROFILE_TASK_NOT_FOUND [@ocaml.doc ""]
   | PARTNER_PROFILE_NOT_FOUND [@ocaml.doc ""]
   | PARTNER_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -321,6 +336,7 @@ type nonrec primary_solution_type =
   | PROFESSIONAL_SERVICES [@ocaml.doc ""]
   | CONSULTING_SERVICES [@ocaml.doc ""]
   | SOFTWARE_PRODUCTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec industry_segment =
@@ -361,6 +377,7 @@ type nonrec industry_segment =
   | BUSINESS_CONSUMER_SERVICES [@ocaml.doc ""]
   | BIOTECHNOLOGY [@ocaml.doc ""]
   | AGRICULTURE_MINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec industry_segment_list = industry_segment list [@@ocaml.doc ""]
@@ -465,6 +482,7 @@ type nonrec service_quota_exceeded_exception_reason =
   | LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY [@ocaml.doc ""]
   | LIMIT_EXCEEDED_NUMBER_OF_DOMAIN [@ocaml.doc ""]
   | LIMIT_EXCEEDED_NUMBER_OF_EMAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_quota_exceeded_exception = {
@@ -487,6 +505,7 @@ type nonrec profile_task_status =
   | SUCCEEDED [@ocaml.doc ""]
   | CANCELED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec profile_validation_error_reason =
@@ -497,6 +516,7 @@ type nonrec profile_validation_error_reason =
   | INVALID_LOGO [@ocaml.doc ""]
   | DUPLICATE_PROFILE [@ocaml.doc ""]
   | INVALID_CONTENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_detail = {
@@ -572,9 +592,14 @@ type nonrec connection_id = string [@@ocaml.doc ""]
 type nonrec connection_type =
   | SUBSIDIARY [@ocaml.doc ""]
   | OPPORTUNITY_COLLABORATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec participant_type = RECEIVER [@ocaml.doc ""] | SENDER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec participant_type =
+  | RECEIVER [@ocaml.doc ""]
+  | SENDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec invitation_status =
   | EXPIRED [@ocaml.doc ""]
@@ -582,6 +607,7 @@ type nonrec invitation_status =
   | REJECTED [@ocaml.doc ""]
   | ACCEPTED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reject_connection_invitation_response = {
@@ -629,7 +655,11 @@ type nonrec reject_connection_invitation_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec profile_visibility = PUBLIC [@ocaml.doc ""] | PRIVATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec profile_visibility =
+  | PUBLIC [@ocaml.doc ""]
+  | PRIVATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec partner_profile_id = string [@@ocaml.doc ""]
 
@@ -796,6 +826,8 @@ type nonrec participant =
       [@ocaml.doc "The seller profile information for the participant."]
   | PartnerProfile of partner_profile_summary
       [@ocaml.doc "The partner profile information for the participant."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Represents a participant in a partner connection, containing their profile and account \
    information."]
@@ -825,7 +857,10 @@ type nonrec connection_arn = string [@@ocaml.doc ""]
 
 type nonrec aws_account_id = string [@@ocaml.doc ""]
 
-type nonrec connection_type_status = CANCELED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec connection_type_status =
+  | CANCELED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_type_summary = {

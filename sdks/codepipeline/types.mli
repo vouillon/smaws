@@ -40,6 +40,7 @@ type nonrec webhook_authentication_type =
   | UNAUTHENTICATED [@ocaml.doc ""]
   | IP [@ocaml.doc ""]
   | GITHUB_HMAC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec webhook_auth_configuration_allowed_ip_range = string [@@ocaml.doc ""]
@@ -167,13 +168,19 @@ type nonrec url = string [@@ocaml.doc ""]
 
 type nonrec role_arn = string [@@ocaml.doc ""]
 
-type nonrec artifact_store_type = S3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec artifact_store_type =
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec artifact_store_location = string [@@ocaml.doc ""]
 
 type nonrec encryption_key_id = string [@@ocaml.doc ""]
 
-type nonrec encryption_key_type = KMS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encryption_key_type =
+  | KMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec encryption_key = {
   type_ : encryption_key_type;
@@ -220,7 +227,10 @@ type nonrec stage_name = string [@@ocaml.doc ""]
 
 type nonrec blocker_name = string [@@ocaml.doc ""]
 
-type nonrec blocker_type = Schedule [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec blocker_type =
+  | Schedule [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec blocker_declaration = {
   type_ : blocker_type; [@ocaml.doc "Reserved for future use."]
@@ -238,12 +248,14 @@ type nonrec action_category =
   | Deploy [@ocaml.doc ""]
   | Build [@ocaml.doc ""]
   | Source [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_owner =
   | Custom [@ocaml.doc ""]
   | ThirdParty [@ocaml.doc ""]
   | AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_provider = string [@@ocaml.doc ""]
@@ -347,6 +359,7 @@ type nonrec environment_variable_value = string [@@ocaml.doc ""]
 type nonrec environment_variable_type =
   | SECRETS_MANAGER [@ocaml.doc ""]
   | PLAINTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_variable = {
@@ -430,9 +443,13 @@ type nonrec result_ =
   | RETRY [@ocaml.doc ""]
   | FAIL [@ocaml.doc ""]
   | ROLLBACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec stage_retry_mode = ALL_ACTIONS [@ocaml.doc ""] | FAILED_ACTIONS [@ocaml.doc ""]
+type nonrec stage_retry_mode =
+  | ALL_ACTIONS [@ocaml.doc ""]
+  | FAILED_ACTIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retry_configuration = {
@@ -447,9 +464,15 @@ type nonrec retry_configuration = {
 
 type nonrec rule_name = string [@@ocaml.doc ""]
 
-type nonrec rule_category = Rule [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_category =
+  | Rule [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec rule_owner = AWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_owner =
+  | AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rule_provider = string [@@ocaml.doc ""]
 
@@ -619,9 +642,14 @@ type nonrec execution_mode =
   | PARALLEL [@ocaml.doc ""]
   | SUPERSEDED [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec pipeline_type = V2 [@ocaml.doc ""] | V1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec pipeline_type =
+  | V2 [@ocaml.doc ""]
+  | V1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pipeline_variable_name = string [@@ocaml.doc ""]
 
@@ -642,7 +670,9 @@ type nonrec pipeline_variable_declaration = {
 
 type nonrec pipeline_variable_declaration_list = pipeline_variable_declaration list [@@ocaml.doc ""]
 
-type nonrec pipeline_trigger_provider_type = CodeStarSourceConnection [@ocaml.doc ""]
+type nonrec pipeline_trigger_provider_type =
+  | CodeStarSourceConnection [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec git_tag_name_pattern = string [@@ocaml.doc ""]
@@ -715,6 +745,7 @@ type nonrec git_pull_request_event_type =
   | CLOSED [@ocaml.doc ""]
   | UPDATED [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec git_pull_request_event_type_list = git_pull_request_event_type list [@@ocaml.doc ""]
@@ -926,7 +957,11 @@ type nonrec executor_configuration = {
   "The action engine, or executor, related to the supported integration model used to create and \
    update the action type. The available executor types are [Lambda] and [JobWorker]."]
 
-type nonrec executor_type = Lambda [@ocaml.doc ""] | JobWorker [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec executor_type =
+  | Lambda [@ocaml.doc ""]
+  | JobWorker [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec policy_statements_template = string [@@ocaml.doc ""]
 
@@ -1148,6 +1183,7 @@ type nonrec trigger_type =
   | PollForSourceChanges [@ocaml.doc ""]
   | StartPipelineExecution [@ocaml.doc ""]
   | CreatePipeline [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trigger_detail = string [@@ocaml.doc ""]
@@ -1244,7 +1280,10 @@ type nonrec pipeline_context = {
 
 type nonrec revision = string [@@ocaml.doc ""]
 
-type nonrec artifact_location_type = S3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec artifact_location_type =
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_bucket_name = string [@@ocaml.doc ""]
 
@@ -1357,7 +1396,10 @@ type nonrec target_filter_value = string [@@ocaml.doc ""]
 
 type nonrec target_filter_value_list = target_filter_value list [@@ocaml.doc ""]
 
-type nonrec target_filter_name = TARGET_STATUS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_filter_name =
+  | TARGET_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_filter = {
   values : target_filter_value_list option; [@ocaml.doc "The values on which to filter."]
@@ -1441,7 +1483,11 @@ type nonrec stop_execution_trigger = {
 }
 [@@ocaml.doc "The interaction that stopped a pipeline execution."]
 
-type nonrec start_time_range = All [@ocaml.doc ""] | Latest [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec start_time_range =
+  | All [@ocaml.doc ""]
+  | Latest [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_pipeline_execution_output = {
   pipeline_execution_id : pipeline_execution_id option;
@@ -1464,6 +1510,7 @@ type nonrec source_revision_type =
   | S3_OBJECT_VERSION_ID [@ocaml.doc ""]
   | IMAGE_DIGEST [@ocaml.doc ""]
   | COMMIT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_revision_override = {
@@ -1510,7 +1557,10 @@ type nonrec concurrent_pipeline_executions_limit_exceeded_exception = {
 }
 [@@ocaml.doc "The pipeline has reached the limit for concurrent pipeline executions."]
 
-type nonrec stage_transition_type = Outbound [@ocaml.doc ""] | Inbound [@ocaml.doc ""]
+type nonrec stage_transition_type =
+  | Outbound [@ocaml.doc ""]
+  | Inbound [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stage_execution_status =
@@ -1521,9 +1571,14 @@ type nonrec stage_execution_status =
   | Failed [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | Cancelled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec execution_type = ROLLBACK [@ocaml.doc ""] | STANDARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec execution_type =
+  | ROLLBACK [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stage_execution = {
   type_ : execution_type option;
@@ -1563,6 +1618,7 @@ type nonrec action_execution_status =
   | Succeeded [@ocaml.doc ""]
   | Abandoned [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_summary = string [@@ocaml.doc ""]
@@ -1645,6 +1701,7 @@ type nonrec condition_execution_status =
   | Errored [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stage_conditions_execution = {
@@ -1684,6 +1741,7 @@ type nonrec rule_execution_status =
   | Succeeded [@ocaml.doc ""]
   | Abandoned [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_execution_token = string [@@ocaml.doc ""]
@@ -1751,7 +1809,10 @@ type nonrec stage_condition_state = {
 
 type nonrec retry_attempt = int [@@ocaml.doc ""]
 
-type nonrec retry_trigger = ManualStageRetry [@ocaml.doc ""] | AutomatedStageRetry [@ocaml.doc ""]
+type nonrec retry_trigger =
+  | ManualStageRetry [@ocaml.doc ""]
+  | AutomatedStageRetry [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retry_stage_metadata = {
@@ -1876,6 +1937,7 @@ type nonrec rule_configuration_property_type =
   | Boolean [@ocaml.doc ""]
   | Number [@ocaml.doc ""]
   | String [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_configuration_property = {
@@ -2236,6 +2298,7 @@ type nonrec failure_type =
   | PermissionError [@ocaml.doc ""]
   | ConfigurationError [@ocaml.doc ""]
   | JobFailed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failure_details = {
@@ -2311,7 +2374,11 @@ type nonrec put_approval_result_output = {
 
 type nonrec approval_summary = string [@@ocaml.doc ""]
 
-type nonrec approval_status = Rejected [@ocaml.doc ""] | Approved [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec approval_status =
+  | Rejected [@ocaml.doc ""]
+  | Approved [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec approval_result = {
   status : approval_status;
@@ -2539,6 +2606,7 @@ type nonrec pipeline_execution_status =
   | Stopped [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | Cancelled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pipeline_execution_status_summary = string [@@ocaml.doc ""]
@@ -2685,7 +2753,10 @@ type nonrec pipeline_execution = {
 }
 [@@ocaml.doc "Represents information about an execution of a pipeline."]
 
-type nonrec condition_type = ON_SUCCESS [@ocaml.doc ""] | BEFORE_ENTRY [@ocaml.doc ""]
+type nonrec condition_type =
+  | ON_SUCCESS [@ocaml.doc ""]
+  | BEFORE_ENTRY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec override_stage_condition_input = {
@@ -2948,6 +3019,7 @@ type nonrec action_configuration_property_type =
   | Boolean [@ocaml.doc ""]
   | Number [@ocaml.doc ""]
   | String [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_configuration_property = {
@@ -3145,6 +3217,7 @@ type nonrec job_status =
   | Dispatched [@ocaml.doc ""]
   | Queued [@ocaml.doc ""]
   | Created [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_details = {

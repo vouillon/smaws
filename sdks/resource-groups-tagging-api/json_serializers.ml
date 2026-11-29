@@ -7,6 +7,7 @@ let error_code_to_yojson (x : error_code) =
   match x with
   | INVALID_PARAMETER_EXCEPTION -> `String "InvalidParameterException"
   | INTERNAL_SERVICE_EXCEPTION -> `String "InternalServiceException"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -52,7 +53,11 @@ let internal_service_exception_to_yojson (x : internal_service_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let target_id_type_to_yojson (x : target_id_type) =
-  match x with ROOT -> `String "ROOT" | OU -> `String "OU" | ACCOUNT -> `String "ACCOUNT"
+  match x with
+  | ROOT -> `String "ROOT"
+  | OU -> `String "OU"
+  | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let target_id_to_yojson = string_to_yojson
 let target_id_filter_list_to_yojson tree = list_to_yojson target_id_to_yojson tree
@@ -257,6 +262,7 @@ let group_by_attribute_to_yojson (x : group_by_attribute) =
   | RESOURCE_TYPE -> `String "RESOURCE_TYPE"
   | REGION -> `String "REGION"
   | TARGET_ID -> `String "TARGET_ID"
+  | Unknown_value v -> `String v
 
 let group_by_to_yojson tree = list_to_yojson group_by_attribute_to_yojson tree
 let max_results_get_compliance_summary_to_yojson = int_to_yojson

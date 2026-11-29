@@ -2,7 +2,7 @@ open Smaws_Lib.Json.SerializeHelpers
 open Types
 
 let order_string_to_yojson (x : order_string) =
-  match x with DESC -> `String "DESC" | ASC -> `String "ASC"
+  match x with DESC -> `String "DESC" | ASC -> `String "ASC" | Unknown_value v -> `String v
 
 let warning_text_to_yojson = string_to_yojson
 let warning_code_to_yojson = int_to_yojson
@@ -56,10 +56,16 @@ let to_delete_identifier_list_to_yojson tree = list_to_yojson import_task_identi
 let time_stamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let term_length_to_yojson (x : term_length) =
-  match x with THREE_YEAR -> `String "THREE_YEAR" | ONE_YEAR -> `String "ONE_YEAR"
+  match x with
+  | THREE_YEAR -> `String "THREE_YEAR"
+  | ONE_YEAR -> `String "ONE_YEAR"
+  | Unknown_value v -> `String v
 
 let tenancy_to_yojson (x : tenancy) =
-  match x with SHARED -> `String "SHARED" | DEDICATED -> `String "DEDICATED"
+  match x with
+  | SHARED -> `String "SHARED"
+  | DEDICATED -> `String "DEDICATED"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
@@ -150,6 +156,7 @@ let import_status_to_yojson (x : import_status) =
   | IMPORT_COMPLETE_WITH_ERRORS -> `String "IMPORT_COMPLETE_WITH_ERRORS"
   | IMPORT_COMPLETE -> `String "IMPORT_COMPLETE"
   | IMPORT_IN_PROGRESS -> `String "IMPORT_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let file_classification_to_yojson (x : file_classification) =
   match x with
@@ -157,6 +164,7 @@ let file_classification_to_yojson (x : file_classification) =
   | VMWARE_NSX_EXPORT -> `String "VMWARE_NSX_EXPORT"
   | RVTOOLS_EXPORT -> `String "RVTOOLS_EXPORT"
   | MODELIZEIT_EXPORT -> `String "MODELIZEIT_EXPORT"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 let s3_presigned_url_to_yojson = string_to_yojson
@@ -198,7 +206,9 @@ let start_import_task_request_to_yojson (x : start_import_task_request) =
 let start_export_task_response_to_yojson (x : start_export_task_response) =
   assoc_to_yojson [ ("exportId", option_to_yojson configurations_export_id_to_yojson x.export_id) ]
 
-let export_data_format_to_yojson (x : export_data_format) = match x with CSV -> `String "CSV"
+let export_data_format_to_yojson (x : export_data_format) =
+  match x with CSV -> `String "CSV" | Unknown_value v -> `String v
+
 let export_data_formats_to_yojson tree = list_to_yojson export_data_format_to_yojson tree
 let condition_to_yojson = string_to_yojson
 
@@ -220,9 +230,13 @@ let purchasing_option_to_yojson (x : purchasing_option) =
   | NO_UPFRONT -> `String "NO_UPFRONT"
   | PARTIAL_UPFRONT -> `String "PARTIAL_UPFRONT"
   | ALL_UPFRONT -> `String "ALL_UPFRONT"
+  | Unknown_value v -> `String v
 
 let offering_class_to_yojson (x : offering_class) =
-  match x with CONVERTIBLE -> `String "CONVERTIBLE" | STANDARD -> `String "STANDARD"
+  match x with
+  | CONVERTIBLE -> `String "CONVERTIBLE"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let reserved_instance_options_to_yojson (x : reserved_instance_options) =
   assoc_to_yojson
@@ -256,6 +270,8 @@ let export_preferences_to_yojson (x : export_preferences) =
           ( "ec2RecommendationsPreferences",
             Some (ec2_recommendations_export_preferences_to_yojson arg) );
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "export_preferences: Unknown_value has no value to serialise"
 
 let start_export_task_request_to_yojson (x : start_export_task_request) =
   assoc_to_yojson
@@ -280,7 +296,10 @@ let start_data_collection_by_agent_ids_request_to_yojson
   assoc_to_yojson [ ("agentIds", Some (agent_ids_to_yojson x.agent_ids)) ]
 
 let s3_bucket_to_yojson = string_to_yojson
-let data_source_to_yojson (x : data_source) = match x with AGENT -> `String "AGENT"
+
+let data_source_to_yojson (x : data_source) =
+  match x with AGENT -> `String "AGENT" | Unknown_value v -> `String v
+
 let database_name_to_yojson = string_to_yojson
 
 let schema_storage_config_to_yojson tree =
@@ -307,7 +326,7 @@ let start_batch_delete_configuration_task_response_to_yojson
   assoc_to_yojson [ ("taskId", option_to_yojson uui_d_to_yojson x.task_id) ]
 
 let deletion_configuration_item_type_to_yojson (x : deletion_configuration_item_type) =
-  match x with SERVER -> `String "SERVER"
+  match x with SERVER -> `String "SERVER" | Unknown_value v -> `String v
 
 let configuration_id_to_yojson = string_to_yojson
 let configuration_id_list_to_yojson tree = list_to_yojson configuration_id_to_yojson tree
@@ -384,6 +403,7 @@ let configuration_item_type_to_yojson (x : configuration_item_type) =
   | CONNECTIONS -> `String "CONNECTION"
   | PROCESS -> `String "PROCESS"
   | SERVER -> `String "SERVER"
+  | Unknown_value v -> `String v
 
 let filter_to_yojson (x : filter) =
   assoc_to_yojson
@@ -417,6 +437,7 @@ let import_task_filter_name_to_yojson (x : import_task_filter_name) =
   | NAME -> `String "NAME"
   | STATUS -> `String "STATUS"
   | IMPORT_TASK_ID -> `String "IMPORT_TASK_ID"
+  | Unknown_value v -> `String v
 
 let import_task_filter_to_yojson (x : import_task_filter) =
   assoc_to_yojson
@@ -509,6 +530,7 @@ let export_status_to_yojson (x : export_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let export_status_message_to_yojson = string_to_yojson
 let configurations_download_url_to_yojson = string_to_yojson
@@ -632,6 +654,7 @@ let continuous_export_status_to_yojson (x : continuous_export_status) =
   | ACTIVE -> `String "ACTIVE"
   | START_FAILED -> `String "START_FAILED"
   | START_IN_PROGRESS -> `String "START_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let continuous_export_description_to_yojson (x : continuous_export_description) =
   assoc_to_yojson
@@ -693,6 +716,7 @@ let batch_delete_configuration_task_status_to_yojson (x : batch_delete_configura
   | DELETING -> `String "DELETING"
   | VALIDATING -> `String "VALIDATING"
   | INITIALIZING -> `String "INITIALIZING"
+  | Unknown_value v -> `String v
 
 let deletion_warning_to_yojson (x : deletion_warning) =
   assoc_to_yojson
@@ -747,6 +771,7 @@ let agent_status_to_yojson (x : agent_status) =
   | RUNNING -> `String "RUNNING"
   | UNHEALTHY -> `String "UNHEALTHY"
   | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let agent_info_to_yojson (x : agent_info) =
   assoc_to_yojson
@@ -812,6 +837,7 @@ let delete_agent_error_code_to_yojson (x : delete_agent_error_code) =
   | AGENT_IN_USE -> `String "AGENT_IN_USE"
   | INTERNAL_SERVER_ERROR -> `String "INTERNAL_SERVER_ERROR"
   | NOT_FOUND -> `String "NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let create_tags_response_to_yojson = unit_to_yojson
 
@@ -838,6 +864,7 @@ let batch_delete_import_data_error_code_to_yojson (x : batch_delete_import_data_
   | OVER_LIMIT -> `String "OVER_LIMIT"
   | INTERNAL_SERVER_ERROR -> `String "INTERNAL_SERVER_ERROR"
   | NOT_FOUND -> `String "NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let batch_delete_import_data_error_description_to_yojson = string_to_yojson
 

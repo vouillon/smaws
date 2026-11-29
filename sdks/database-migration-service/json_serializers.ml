@@ -20,6 +20,7 @@ let version_status_to_yojson (x : version_status) =
   | UNSUPPORTED -> `String "UNSUPPORTED"
   | OUTDATED -> `String "OUTDATED"
   | UP_TO_DATE -> `String "UP_TO_DATE"
+  | Unknown_value v -> `String v
 
 let exception_message_to_yojson = string_to_yojson
 
@@ -48,6 +49,7 @@ let tlog_access_mode_to_yojson (x : tlog_access_mode) =
   | PreferTlog -> `String "PreferTlog"
   | PreferBackup -> `String "PreferBackup"
   | BackupOnly -> `String "BackupOnly"
+  | Unknown_value v -> `String v
 
 let integer_optional_to_yojson = int_to_yojson
 
@@ -97,12 +99,14 @@ let target_db_type_to_yojson (x : target_db_type) =
   match x with
   | MULTIPLE_DATABASES -> `String "multiple-databases"
   | SPECIFIC_DATABASE -> `String "specific-database"
+  | Unknown_value v -> `String v
 
 let table_preparation_mode_to_yojson (x : table_preparation_mode) =
   match x with
   | DROP_TABLES_ON_TARGET -> `String "drop-tables-on-target"
   | TRUNCATE -> `String "truncate"
   | DO_NOTHING -> `String "do-nothing"
+  | Unknown_value v -> `String v
 
 let target_data_setting_to_yojson (x : target_data_setting) =
   assoc_to_yojson
@@ -192,6 +196,7 @@ let dms_ssl_mode_value_to_yojson (x : dms_ssl_mode_value) =
   | VERIFY_CA -> `String "verify-ca"
   | REQUIRE -> `String "require"
   | NONE -> `String "none"
+  | Unknown_value v -> `String v
 
 let sybase_ase_data_provider_settings_to_yojson (x : sybase_ase_data_provider_settings) =
   assoc_to_yojson
@@ -207,7 +212,10 @@ let sybase_ase_data_provider_settings_to_yojson (x : sybase_ase_data_provider_se
 let boolean__to_yojson = bool_to_yojson
 
 let replication_endpoint_type_value_to_yojson (x : replication_endpoint_type_value) =
-  match x with TARGET -> `String "target" | SOURCE -> `String "source"
+  match x with
+  | TARGET -> `String "target"
+  | SOURCE -> `String "source"
+  | Unknown_value v -> `String v
 
 let supported_endpoint_type_to_yojson (x : supported_endpoint_type) =
   assoc_to_yojson
@@ -251,6 +259,7 @@ let migration_type_value_to_yojson (x : migration_type_value) =
   | FULL_LOAD_AND_CDC -> `String "full-load-and-cdc"
   | CDC -> `String "cdc"
   | FULL_LOAD -> `String "full-load"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 
@@ -500,6 +509,7 @@ let start_replication_task_type_value_to_yojson (x : start_replication_task_type
   | RELOAD_TARGET -> `String "reload-target"
   | RESUME_PROCESSING -> `String "resume-processing"
   | START_REPLICATION -> `String "start-replication"
+  | Unknown_value v -> `String v
 
 let start_replication_task_response_to_yojson (x : start_replication_task_response) =
   assoc_to_yojson
@@ -616,6 +626,7 @@ let start_replication_migration_type_value_to_yojson (x : start_replication_migr
   | START_REPLICATION -> `String "start-replication"
   | RESUME_PROCESSING -> `String "resume-processing"
   | RELOAD_TARGET -> `String "reload-target"
+  | Unknown_value v -> `String v
 
 let start_replication_message_to_yojson (x : start_replication_message) =
   assoc_to_yojson
@@ -659,7 +670,10 @@ let start_metadata_model_import_response_to_yojson (x : start_metadata_model_imp
 let migration_project_identifier_to_yojson = string_to_yojson
 
 let origin_type_value_to_yojson (x : origin_type_value) =
-  match x with TARGET -> `String "TARGET" | SOURCE -> `String "SOURCE"
+  match x with
+  | TARGET -> `String "TARGET"
+  | SOURCE -> `String "SOURCE"
+  | Unknown_value v -> `String v
 
 let start_metadata_model_import_message_to_yojson (x : start_metadata_model_import_message) =
   assoc_to_yojson
@@ -708,6 +722,8 @@ let metadata_model_properties_to_yojson (x : metadata_model_properties) =
   match x with
   | StatementProperties arg ->
       assoc_to_yojson [ ("StatementProperties", Some (statement_properties_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "metadata_model_properties: Unknown_value has no value to serialise"
 
 let start_metadata_model_creation_message_to_yojson (x : start_metadata_model_creation_message) =
   assoc_to_yojson
@@ -771,13 +787,21 @@ let invalid_operation_fault_to_yojson (x : invalid_operation_fault) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let ssl_security_protocol_value_to_yojson (x : ssl_security_protocol_value) =
-  match x with SSL_ENCRYPTION -> `String "ssl-encryption" | PLAINTEXT -> `String "plaintext"
+  match x with
+  | SSL_ENCRYPTION -> `String "ssl-encryption"
+  | PLAINTEXT -> `String "plaintext"
+  | Unknown_value v -> `String v
 
 let sql_server_authentication_method_to_yojson (x : sql_server_authentication_method) =
-  match x with Kerberos -> `String "kerberos" | Password -> `String "password"
+  match x with
+  | Kerberos -> `String "kerberos"
+  | Password -> `String "password"
+  | Unknown_value v -> `String v
 
 let source_type_to_yojson (x : source_type) =
-  match x with Replication_instance -> `String "replication-instance"
+  match x with
+  | Replication_instance -> `String "replication-instance"
+  | Unknown_value v -> `String v
 
 let source_ids_list_to_yojson tree = list_to_yojson string__to_yojson tree
 
@@ -832,6 +856,7 @@ let error_details_to_yojson (x : error_details) =
   match x with
   | DefaultErrorDetails arg ->
       assoc_to_yojson [ ("defaultErrorDetails", Some (default_error_details_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "error_details: Unknown_value has no value to serialise"
 
 let export_sql_details_to_yojson (x : export_sql_details) =
   assoc_to_yojson
@@ -876,6 +901,7 @@ let safeguard_policy_to_yojson (x : safeguard_policy) =
   | SHARED_AUTOMATIC_TRUNCATION -> `String "shared-automatic-truncation"
   | EXCLUSIVE_AUTOMATIC_TRUNCATION -> `String "exclusive-automatic-truncation"
   | RELY_ON_SQL_SERVER_REPLICATION_AGENT -> `String "rely-on-sql-server-replication-agent"
+  | Unknown_value v -> `String v
 
 let sns_no_authorization_fault_to_yojson (x : sns_no_authorization_fault) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
@@ -891,22 +917,29 @@ let sc_application_attributes_to_yojson (x : sc_application_attributes) =
     ]
 
 let compression_type_value_to_yojson (x : compression_type_value) =
-  match x with GZIP -> `String "gzip" | NONE -> `String "none"
+  match x with GZIP -> `String "gzip" | NONE -> `String "none" | Unknown_value v -> `String v
 
 let encryption_mode_value_to_yojson (x : encryption_mode_value) =
-  match x with SSE_KMS -> `String "sse-kms" | SSE_S3 -> `String "sse-s3"
+  match x with
+  | SSE_KMS -> `String "sse-kms"
+  | SSE_S3 -> `String "sse-s3"
+  | Unknown_value v -> `String v
 
 let data_format_value_to_yojson (x : data_format_value) =
-  match x with PARQUET -> `String "parquet" | CSV -> `String "csv"
+  match x with PARQUET -> `String "parquet" | CSV -> `String "csv" | Unknown_value v -> `String v
 
 let encoding_type_value_to_yojson (x : encoding_type_value) =
   match x with
   | RLE_DICTIONARY -> `String "rle-dictionary"
   | PLAIN_DICTIONARY -> `String "plain-dictionary"
   | PLAIN -> `String "plain"
+  | Unknown_value v -> `String v
 
 let parquet_version_value_to_yojson (x : parquet_version_value) =
-  match x with PARQUET_2_0 -> `String "parquet-2-0" | PARQUET_1_0 -> `String "parquet-1-0"
+  match x with
+  | PARQUET_2_0 -> `String "parquet-2-0"
+  | PARQUET_1_0 -> `String "parquet-1-0"
+  | Unknown_value v -> `String v
 
 let date_partition_sequence_value_to_yojson (x : date_partition_sequence_value) =
   match x with
@@ -915,6 +948,7 @@ let date_partition_sequence_value_to_yojson (x : date_partition_sequence_value) 
   | YYYYMM -> `String "YYYYMM"
   | YYYYMMDDHH -> `String "YYYYMMDDHH"
   | YYYYMMDD -> `String "YYYYMMDD"
+  | Unknown_value v -> `String v
 
 let date_partition_delimiter_value_to_yojson (x : date_partition_delimiter_value) =
   match x with
@@ -922,6 +956,7 @@ let date_partition_delimiter_value_to_yojson (x : date_partition_delimiter_value
   | DASH -> `String "DASH"
   | UNDERSCORE -> `String "UNDERSCORE"
   | SLASH -> `String "SLASH"
+  | Unknown_value v -> `String v
 
 let canned_acl_for_objects_value_to_yojson (x : canned_acl_for_objects_value) =
   match x with
@@ -933,6 +968,7 @@ let canned_acl_for_objects_value_to_yojson (x : canned_acl_for_objects_value) =
   | PUBLIC_READ -> `String "public-read"
   | PRIVATE -> `String "private"
   | NONE -> `String "none"
+  | Unknown_value v -> `String v
 
 let s3_settings_to_yojson (x : s3_settings) =
   assoc_to_yojson
@@ -1224,7 +1260,10 @@ let reload_tables_response_to_yojson (x : reload_tables_response) =
     [ ("ReplicationTaskArn", option_to_yojson string__to_yojson x.replication_task_arn) ]
 
 let reload_option_value_to_yojson (x : reload_option_value) =
-  match x with VALIDATE_ONLY -> `String "validate-only" | DATA_RELOAD -> `String "data-reload"
+  match x with
+  | VALIDATE_ONLY -> `String "validate-only"
+  | DATA_RELOAD -> `String "data-reload"
+  | Unknown_value v -> `String v
 
 let reload_tables_message_to_yojson (x : reload_tables_message) =
   assoc_to_yojson
@@ -1247,13 +1286,14 @@ let reload_replication_tables_message_to_yojson (x : reload_replication_tables_m
     ]
 
 let release_status_values_to_yojson (x : release_status_values) =
-  match x with PROD -> `String "prod" | BETA -> `String "beta"
+  match x with PROD -> `String "prod" | BETA -> `String "beta" | Unknown_value v -> `String v
 
 let refresh_schemas_status_type_value_to_yojson (x : refresh_schemas_status_type_value) =
   match x with
   | REFRESHING -> `String "refreshing"
   | FAILED -> `String "failed"
   | SUCCESSFUL -> `String "successful"
+  | Unknown_value v -> `String v
 
 let refresh_schemas_status_to_yojson (x : refresh_schemas_status) =
   assoc_to_yojson
@@ -1333,6 +1373,7 @@ let redis_auth_type_value_to_yojson (x : redis_auth_type_value) =
   | AUTH_TOKEN -> `String "auth-token"
   | AUTH_ROLE -> `String "auth-role"
   | NONE -> `String "none"
+  | Unknown_value v -> `String v
 
 let redis_settings_to_yojson (x : redis_settings) =
   assoc_to_yojson
@@ -1428,15 +1469,26 @@ let plugin_name_value_to_yojson (x : plugin_name_value) =
   | PGLOGICAL -> `String "pglogical"
   | TEST_DECODING -> `String "test-decoding"
   | NO_PREFERENCE -> `String "no-preference"
+  | Unknown_value v -> `String v
 
 let long_varchar_mapping_type_to_yojson (x : long_varchar_mapping_type) =
-  match x with NCLOB -> `String "nclob" | CLOB -> `String "clob" | WSTRING -> `String "wstring"
+  match x with
+  | NCLOB -> `String "nclob"
+  | CLOB -> `String "clob"
+  | WSTRING -> `String "wstring"
+  | Unknown_value v -> `String v
 
 let database_mode_to_yojson (x : database_mode) =
-  match x with BABELFISH -> `String "babelfish" | DEFAULT -> `String "default"
+  match x with
+  | BABELFISH -> `String "babelfish"
+  | DEFAULT -> `String "default"
+  | Unknown_value v -> `String v
 
 let postgre_sql_authentication_method_to_yojson (x : postgre_sql_authentication_method) =
-  match x with IAM -> `String "iam" | Password -> `String "password"
+  match x with
+  | IAM -> `String "iam"
+  | Password -> `String "password"
+  | Unknown_value v -> `String v
 
 let postgre_sql_settings_to_yojson (x : postgre_sql_settings) =
   assoc_to_yojson
@@ -1501,10 +1553,17 @@ let orderable_replication_instance_list_to_yojson tree =
 let integer_list_to_yojson tree = list_to_yojson integer_to_yojson tree
 
 let char_length_semantics_to_yojson (x : char_length_semantics) =
-  match x with BYTE -> `String "byte" | CHAR -> `String "char" | DEFAULT -> `String "default"
+  match x with
+  | BYTE -> `String "byte"
+  | CHAR -> `String "char"
+  | DEFAULT -> `String "default"
+  | Unknown_value v -> `String v
 
 let oracle_authentication_method_to_yojson (x : oracle_authentication_method) =
-  match x with Kerberos -> `String "kerberos" | Password -> `String "password"
+  match x with
+  | Kerberos -> `String "kerberos"
+  | Password -> `String "password"
+  | Unknown_value v -> `String v
 
 let oracle_settings_to_yojson (x : oracle_settings) =
   assoc_to_yojson
@@ -1597,7 +1656,7 @@ let oracle_data_provider_settings_to_yojson (x : oracle_data_provider_settings) 
     ]
 
 let nesting_level_value_to_yojson (x : nesting_level_value) =
-  match x with ONE -> `String "one" | NONE -> `String "none"
+  match x with ONE -> `String "one" | NONE -> `String "none" | Unknown_value v -> `String v
 
 let neptune_settings_to_yojson (x : neptune_settings) =
   assoc_to_yojson
@@ -1623,7 +1682,10 @@ let my_sql_data_provider_settings_to_yojson (x : my_sql_data_provider_settings) 
     ]
 
 let my_sql_authentication_method_to_yojson (x : my_sql_authentication_method) =
-  match x with IAM -> `String "iam" | Password -> `String "password"
+  match x with
+  | IAM -> `String "iam"
+  | Password -> `String "password"
+  | Unknown_value v -> `String v
 
 let my_sql_settings_to_yojson (x : my_sql_settings) =
   assoc_to_yojson
@@ -1662,13 +1724,14 @@ let move_replication_task_message_to_yojson (x : move_replication_task_message) 
     ]
 
 let auth_type_value_to_yojson (x : auth_type_value) =
-  match x with PASSWORD -> `String "password" | NO -> `String "no"
+  match x with PASSWORD -> `String "password" | NO -> `String "no" | Unknown_value v -> `String v
 
 let auth_mechanism_value_to_yojson (x : auth_mechanism_value) =
   match x with
   | SCRAM_SHA_1 -> `String "scram_sha_1"
   | MONGODB_CR -> `String "mongodb_cr"
   | DEFAULT -> `String "default"
+  | Unknown_value v -> `String v
 
 let mongo_db_settings_to_yojson (x : mongo_db_settings) =
   assoc_to_yojson
@@ -1948,7 +2011,10 @@ let dms_transfer_settings_to_yojson (x : dms_transfer_settings) =
     ]
 
 let message_format_value_to_yojson (x : message_format_value) =
-  match x with JSON_UNFORMATTED -> `String "json-unformatted" | JSON -> `String "json"
+  match x with
+  | JSON_UNFORMATTED -> `String "json-unformatted"
+  | JSON -> `String "json"
+  | Unknown_value v -> `String v
 
 let kinesis_settings_to_yojson (x : kinesis_settings) =
   assoc_to_yojson
@@ -1977,13 +2043,17 @@ let kafka_security_protocol_to_yojson (x : kafka_security_protocol) =
   | SSL_ENCRYPTION -> `String "ssl-encryption"
   | SSL_AUTHENTICATION -> `String "ssl-authentication"
   | PLAINTEXT -> `String "plaintext"
+  | Unknown_value v -> `String v
 
 let kafka_sasl_mechanism_to_yojson (x : kafka_sasl_mechanism) =
-  match x with PLAIN -> `String "plain" | SCRAM_SHA_512 -> `String "scram-sha-512"
+  match x with
+  | PLAIN -> `String "plain"
+  | SCRAM_SHA_512 -> `String "scram-sha-512"
+  | Unknown_value v -> `String v
 
 let kafka_ssl_endpoint_identification_algorithm_to_yojson
     (x : kafka_ssl_endpoint_identification_algorithm) =
-  match x with HTTPS -> `String "https" | NONE -> `String "none"
+  match x with HTTPS -> `String "https" | NONE -> `String "none" | Unknown_value v -> `String v
 
 let kafka_settings_to_yojson (x : kafka_settings) =
   assoc_to_yojson
@@ -2304,6 +2374,8 @@ let data_provider_settings_to_yojson (x : data_provider_settings) =
         [ ("PostgreSqlSettings", Some (postgre_sql_data_provider_settings_to_yojson arg)) ]
   | RedshiftSettings arg ->
       assoc_to_yojson [ ("RedshiftSettings", Some (redshift_data_provider_settings_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "data_provider_settings: Unknown_value has no value to serialise"
 
 let data_provider_to_yojson (x : data_provider) =
   assoc_to_yojson
@@ -2516,7 +2588,7 @@ let export_metadata_model_assessment_response_to_yojson
     ]
 
 let assessment_report_type_to_yojson (x : assessment_report_type) =
-  match x with CSV -> `String "csv" | PDF -> `String "pdf"
+  match x with CSV -> `String "csv" | PDF -> `String "pdf" | Unknown_value v -> `String v
 
 let assessment_report_types_list_to_yojson tree =
   list_to_yojson assessment_report_type_to_yojson tree
@@ -2578,6 +2650,7 @@ let endpoint_setting_type_value_to_yojson (x : endpoint_setting_type_value) =
   | INTEGER -> `String "integer"
   | BOOLEAN -> `String "boolean"
   | STRING -> `String "string"
+  | Unknown_value v -> `String v
 
 let endpoint_setting_enum_values_to_yojson tree = list_to_yojson string__to_yojson tree
 
@@ -3183,7 +3256,10 @@ let describe_fleet_advisor_databases_request_to_yojson
     ]
 
 let collector_status_to_yojson (x : collector_status) =
-  match x with ACTIVE -> `String "ACTIVE" | UNREGISTERED -> `String "UNREGISTERED"
+  match x with
+  | ACTIVE -> `String "ACTIVE"
+  | UNREGISTERED -> `String "UNREGISTERED"
+  | Unknown_value v -> `String v
 
 let collector_health_check_to_yojson (x : collector_health_check) =
   assoc_to_yojson

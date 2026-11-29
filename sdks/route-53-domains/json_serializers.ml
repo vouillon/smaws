@@ -28,6 +28,7 @@ let operation_type_to_yojson (x : operation_type) =
   | TRANSFER_IN_DOMAIN -> `String "TRANSFER_IN_DOMAIN"
   | DELETE_DOMAIN -> `String "DELETE_DOMAIN"
   | REGISTER_DOMAIN -> `String "REGISTER_DOMAIN"
+  | Unknown_value v -> `String v
 
 let invoice_id_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -147,6 +148,7 @@ let contact_type_to_yojson (x : contact_type) =
   | ASSOCIATION -> `String "ASSOCIATION"
   | COMPANY -> `String "COMPANY"
   | PERSON -> `String "PERSON"
+  | Unknown_value v -> `String v
 
 let address_line_to_yojson = string_to_yojson
 let city_to_yojson = string_to_yojson
@@ -405,6 +407,7 @@ let country_code_to_yojson (x : country_code) =
   | AE -> `String "AE"
   | AD -> `String "AD"
   | AC -> `String "AC"
+  | Unknown_value v -> `String v
 
 let contact_number_to_yojson = string_to_yojson
 let email_to_yojson = string_to_yojson
@@ -445,6 +448,7 @@ let extra_param_name_to_yojson (x : extra_param_name) =
   | BIRTH_DEPARTMENT -> `String "BIRTH_DEPARTMENT"
   | BRAND_NUMBER -> `String "BRAND_NUMBER"
   | DUNS_NUMBER -> `String "DUNS_NUMBER"
+  | Unknown_value v -> `String v
 
 let extra_param_value_to_yojson = string_to_yojson
 
@@ -519,6 +523,7 @@ let transferable_to_yojson (x : transferable) =
   | DONT_KNOW -> `String "DONT_KNOW"
   | UNTRANSFERABLE -> `String "UNTRANSFERABLE"
   | TRANSFERABLE -> `String "TRANSFERABLE"
+  | Unknown_value v -> `String v
 
 let password_to_yojson = string_to_yojson
 
@@ -592,12 +597,16 @@ let status_flag_to_yojson (x : status_flag) =
   | PENDING_AUTHORIZATION -> `String "PENDING_AUTHORIZATION"
   | PENDING_CUSTOMER_ACTION -> `String "PENDING_CUSTOMER_ACTION"
   | PENDING_ACCEPTANCE -> `String "PENDING_ACCEPTANCE"
+  | Unknown_value v -> `String v
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESC -> `String "DESC" | ASC -> `String "ASC"
+  match x with DESC -> `String "DESC" | ASC -> `String "ASC" | Unknown_value v -> `String v
 
 let list_domains_attribute_name_to_yojson (x : list_domains_attribute_name) =
-  match x with Expiry -> `String "Expiry" | DomainName -> `String "DomainName"
+  match x with
+  | Expiry -> `String "Expiry"
+  | DomainName -> `String "DomainName"
+  | Unknown_value v -> `String v
 
 let sort_condition_to_yojson (x : sort_condition) =
   assoc_to_yojson
@@ -734,6 +743,7 @@ let operation_status_to_yojson (x : operation_status) =
   | ERROR -> `String "ERROR"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let operation_summary_to_yojson (x : operation_summary) =
   assoc_to_yojson
@@ -761,7 +771,7 @@ let operation_status_list_to_yojson tree = list_to_yojson operation_status_to_yo
 let operation_type_list_to_yojson tree = list_to_yojson operation_type_to_yojson tree
 
 let list_operations_sort_attribute_name_to_yojson (x : list_operations_sort_attribute_name) =
-  match x with SubmittedDate -> `String "SubmittedDate"
+  match x with SubmittedDate -> `String "SubmittedDate" | Unknown_value v -> `String v
 
 let list_operations_request_to_yojson (x : list_operations_request) =
   assoc_to_yojson
@@ -794,7 +804,11 @@ let list_domains_response_to_yojson (x : list_domains_response) =
     ]
 
 let operator_to_yojson (x : operator) =
-  match x with BEGINS_WITH -> `String "BEGINS_WITH" | GE -> `String "GE" | LE -> `String "LE"
+  match x with
+  | BEGINS_WITH -> `String "BEGINS_WITH"
+  | GE -> `String "GE"
+  | LE -> `String "LE"
+  | Unknown_value v -> `String v
 
 let filter_condition_to_yojson (x : filter_condition) =
   assoc_to_yojson
@@ -916,6 +930,7 @@ let reachability_status_to_yojson (x : reachability_status) =
   | EXPIRED -> `String "EXPIRED"
   | DONE -> `String "DONE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let get_contact_reachability_status_response_to_yojson
     (x : get_contact_reachability_status_response) =
@@ -1009,6 +1024,7 @@ let domain_availability_to_yojson (x : domain_availability) =
   | AVAILABLE_PREORDER -> `String "AVAILABLE_PREORDER"
   | AVAILABLE_RESERVED -> `String "AVAILABLE_RESERVED"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let check_domain_availability_response_to_yojson (x : check_domain_availability_response) =
   assoc_to_yojson

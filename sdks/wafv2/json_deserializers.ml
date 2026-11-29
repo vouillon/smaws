@@ -30,7 +30,7 @@ let oversize_handling_of_yojson (tree : t) path =
     | `String "NO_MATCH" -> NO_MATCH
     | `String "MATCH" -> MATCH
     | `String "CONTINUE" -> CONTINUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OversizeHandling" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OversizeHandling")
      : oversize_handling)
     : oversize_handling)
@@ -68,7 +68,7 @@ let json_match_scope_of_yojson (tree : t) path =
     | `String "VALUE" -> VALUE
     | `String "KEY" -> KEY
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JsonMatchScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JsonMatchScope")
      : json_match_scope)
     : json_match_scope)
@@ -78,8 +78,7 @@ let body_parsing_fallback_behavior_of_yojson (tree : t) path =
     | `String "EVALUATE_AS_STRING" -> EVALUATE_AS_STRING
     | `String "NO_MATCH" -> NO_MATCH
     | `String "MATCH" -> MATCH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BodyParsingFallbackBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BodyParsingFallbackBehavior")
      : body_parsing_fallback_behavior)
     : body_parsing_fallback_behavior)
@@ -93,7 +92,10 @@ let json_body_of_yojson tree path =
        option_of_yojson
          (value_for_key body_parsing_fallback_behavior_of_yojson "InvalidFallbackBehavior")
          _list path;
-     match_scope = value_for_key json_match_scope_of_yojson "MatchScope" _list path;
+     match_scope =
+       value_for_key_or
+         ~default:(Unknown_value "" : json_match_scope)
+         json_match_scope_of_yojson "MatchScope" _list path;
      match_pattern =
        value_for_key_or
          ~default:({ included_paths = None; all = None } : json_match_pattern)
@@ -119,7 +121,7 @@ let map_match_scope_of_yojson (tree : t) path =
     | `String "VALUE" -> VALUE
     | `String "KEY" -> KEY
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MapMatchScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MapMatchScope")
      : map_match_scope)
     : map_match_scope)
@@ -127,8 +129,14 @@ let map_match_scope_of_yojson (tree : t) path =
 let headers_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     oversize_handling = value_for_key oversize_handling_of_yojson "OversizeHandling" _list path;
-     match_scope = value_for_key map_match_scope_of_yojson "MatchScope" _list path;
+     oversize_handling =
+       value_for_key_or
+         ~default:(Unknown_value "" : oversize_handling)
+         oversize_handling_of_yojson "OversizeHandling" _list path;
+     match_scope =
+       value_for_key_or
+         ~default:(Unknown_value "" : map_match_scope)
+         map_match_scope_of_yojson "MatchScope" _list path;
      match_pattern =
        value_for_key_or
          ~default:
@@ -154,8 +162,14 @@ let cookie_match_pattern_of_yojson tree path =
 let cookies_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     oversize_handling = value_for_key oversize_handling_of_yojson "OversizeHandling" _list path;
-     match_scope = value_for_key map_match_scope_of_yojson "MatchScope" _list path;
+     oversize_handling =
+       value_for_key_or
+         ~default:(Unknown_value "" : oversize_handling)
+         oversize_handling_of_yojson "OversizeHandling" _list path;
+     match_scope =
+       value_for_key_or
+         ~default:(Unknown_value "" : map_match_scope)
+         map_match_scope_of_yojson "MatchScope" _list path;
      match_pattern =
        value_for_key_or
          ~default:
@@ -166,26 +180,41 @@ let cookies_of_yojson tree path =
 
 let header_order_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ oversize_handling = value_for_key oversize_handling_of_yojson "OversizeHandling" _list path }
+  ({
+     oversize_handling =
+       value_for_key_or
+         ~default:(Unknown_value "" : oversize_handling)
+         oversize_handling_of_yojson "OversizeHandling" _list path;
+   }
     : header_order)
 
 let fallback_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "NO_MATCH" -> NO_MATCH
     | `String "MATCH" -> MATCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FallbackBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FallbackBehavior")
      : fallback_behavior)
     : fallback_behavior)
 
 let ja3_fingerprint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path }
+  ({
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
+   }
     : ja3_fingerprint)
 
 let ja4_fingerprint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path }
+  ({
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
+   }
     : ja4_fingerprint)
 
 let uri_fragment_of_yojson tree path =
@@ -248,8 +277,7 @@ let text_transformation_type_of_yojson (tree : t) path =
     | `String "HTML_ENTITY_DECODE" -> HTML_ENTITY_DECODE
     | `String "COMPRESS_WHITE_SPACE" -> COMPRESS_WHITE_SPACE
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TextTransformationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TextTransformationType")
      : text_transformation_type)
     : text_transformation_type)
@@ -257,7 +285,10 @@ let text_transformation_type_of_yojson (tree : t) path =
 let text_transformation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key text_transformation_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation_type)
+         text_transformation_type_of_yojson "Type" _list path;
      priority =
        value_for_key_or ~default:0 text_transformation_priority_of_yojson "Priority" _list path;
    }
@@ -384,8 +415,7 @@ let positional_constraint_of_yojson (tree : t) path =
     | `String "ENDS_WITH" -> ENDS_WITH
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "EXACTLY" -> EXACTLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PositionalConstraint" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PositionalConstraint")
      : positional_constraint)
     : positional_constraint)
@@ -394,7 +424,9 @@ let byte_match_statement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      positional_constraint =
-       value_for_key positional_constraint_of_yojson "PositionalConstraint" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : positional_constraint)
+         positional_constraint_of_yojson "PositionalConstraint" _list path;
      text_transformations =
        value_for_key_or ~default:[] text_transformations_of_yojson "TextTransformations" _list path;
      field_to_match =
@@ -428,7 +460,7 @@ let sensitivity_level_of_yojson (tree : t) path =
   ((match tree with
     | `String "HIGH" -> HIGH
     | `String "LOW" -> LOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SensitivityLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SensitivityLevel")
      : sensitivity_level)
     : sensitivity_level)
@@ -472,7 +504,7 @@ let comparison_operator_of_yojson (tree : t) path =
     | `String "LE" -> LE
     | `String "NE" -> NE
     | `String "EQ" -> EQ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ComparisonOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComparisonOperator")
      : comparison_operator)
     : comparison_operator)
@@ -486,7 +518,9 @@ let size_constraint_statement_of_yojson tree path =
        value_for_key_or ~default:[] text_transformations_of_yojson "TextTransformations" _list path;
      size = value_for_key_or ~default:0L size_of_yojson "Size" _list path;
      comparison_operator =
-       value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : comparison_operator)
+         comparison_operator_of_yojson "ComparisonOperator" _list path;
      field_to_match =
        value_for_key_or
          ~default:
@@ -763,7 +797,7 @@ let country_code_of_yojson (tree : t) path =
     | `String "AL" -> AL
     | `String "AX" -> AX
     | `String "AF" -> AF
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CountryCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CountryCode")
      : country_code)
     : country_code)
@@ -774,7 +808,10 @@ let forwarded_ip_header_name_of_yojson = string_of_yojson
 let forwarded_ip_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path;
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
      header_name =
        value_for_key_or ~default:"" forwarded_ip_header_name_of_yojson "HeaderName" _list path;
    }
@@ -889,7 +926,7 @@ let forwarded_ip_position_of_yojson (tree : t) path =
     | `String "ANY" -> ANY
     | `String "LAST" -> LAST
     | `String "FIRST" -> FIRST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ForwardedIPPosition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ForwardedIPPosition")
      : forwarded_ip_position)
     : forwarded_ip_position)
@@ -897,8 +934,14 @@ let forwarded_ip_position_of_yojson (tree : t) path =
 let ip_set_forwarded_ip_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     position = value_for_key forwarded_ip_position_of_yojson "Position" _list path;
-     fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path;
+     position =
+       value_for_key_or
+         ~default:(Unknown_value "" : forwarded_ip_position)
+         forwarded_ip_position_of_yojson "Position" _list path;
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
      header_name =
        value_for_key_or ~default:"" forwarded_ip_header_name_of_yojson "HeaderName" _list path;
    }
@@ -954,8 +997,7 @@ let rate_based_statement_aggregate_key_type_of_yojson (tree : t) path =
     | `String "CUSTOM_KEYS" -> CUSTOM_KEYS
     | `String "FORWARDED_IP" -> FORWARDED_IP
     | `String "IP" -> IP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RateBasedStatementAggregateKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RateBasedStatementAggregateKeyType")
      : rate_based_statement_aggregate_key_type)
     : rate_based_statement_aggregate_key_type)
@@ -1024,12 +1066,22 @@ let rate_limit_uri_path_of_yojson tree path =
 
 let rate_limit_ja3_fingerprint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path }
+  ({
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
+   }
     : rate_limit_ja3_fingerprint)
 
 let rate_limit_ja4_fingerprint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fallback_behavior = value_for_key fallback_behavior_of_yojson "FallbackBehavior" _list path }
+  ({
+     fallback_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : fallback_behavior)
+         fallback_behavior_of_yojson "FallbackBehavior" _list path;
+   }
     : rate_limit_ja4_fingerprint)
 
 let rate_limit_asn_of_yojson tree path =
@@ -1080,7 +1132,7 @@ let payload_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FORM_ENCODED" -> FORM_ENCODED
     | `String "JSON" -> JSON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PayloadType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PayloadType")
      : payload_type)
     : payload_type)
@@ -1101,7 +1153,7 @@ let inspection_level_of_yojson (tree : t) path =
   ((match tree with
     | `String "TARGETED" -> TARGETED
     | `String "COMMON" -> COMMON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InspectionLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InspectionLevel")
      : inspection_level)
     : inspection_level)
@@ -1115,7 +1167,10 @@ let aws_managed_rules_bot_control_rule_set_of_yojson tree path =
        Some
          (value_for_key_or ~default:true enable_machine_learning_of_yojson "EnableMachineLearning"
             _list path);
-     inspection_level = value_for_key inspection_level_of_yojson "InspectionLevel" _list path;
+     inspection_level =
+       value_for_key_or
+         ~default:(Unknown_value "" : inspection_level)
+         inspection_level_of_yojson "InspectionLevel" _list path;
    }
     : aws_managed_rules_bot_control_rule_set)
 
@@ -1132,7 +1187,10 @@ let request_inspection_of_yojson tree path =
        value_for_key_or
          ~default:({ identifier = "" } : username_field)
          username_field_of_yojson "UsernameField" _list path;
-     payload_type = value_for_key payload_type_of_yojson "PayloadType" _list path;
+     payload_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : payload_type)
+         payload_type_of_yojson "PayloadType" _list path;
    }
     : request_inspection)
 
@@ -1287,7 +1345,10 @@ let request_inspection_acf_p_of_yojson tree path =
        option_of_yojson (value_for_key password_field_of_yojson "PasswordField") _list path;
      username_field =
        option_of_yojson (value_for_key username_field_of_yojson "UsernameField") _list path;
-     payload_type = value_for_key payload_type_of_yojson "PayloadType" _list path;
+     payload_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : payload_type)
+         payload_type_of_yojson "PayloadType" _list path;
    }
     : request_inspection_acf_p)
 
@@ -1301,7 +1362,18 @@ let aws_managed_rules_acfp_rule_set_of_yojson tree path =
          (value_for_key response_inspection_of_yojson "ResponseInspection")
          _list path;
      request_inspection =
-       value_for_key request_inspection_acf_p_of_yojson "RequestInspection" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              address_fields = None;
+              phone_number_fields = None;
+              email_field = None;
+              password_field = None;
+              username_field = None;
+              payload_type = (Unknown_value "" : payload_type);
+            }
+             : request_inspection_acf_p)
+         request_inspection_acf_p_of_yojson "RequestInspection" _list path;
      registration_page_path =
        value_for_key_or ~default:"" registration_page_path_string_of_yojson "RegistrationPagePath"
          _list path;
@@ -1314,7 +1386,7 @@ let usage_of_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UsageOfAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UsageOfAction")
      : usage_of_action)
     : usage_of_action)
@@ -1324,7 +1396,7 @@ let sensitivity_to_act_of_yojson (tree : t) path =
     | `String "HIGH" -> HIGH
     | `String "MEDIUM" -> MEDIUM
     | `String "LOW" -> LOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SensitivityToAct" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SensitivityToAct")
      : sensitivity_to_act)
     : sensitivity_to_act)
@@ -1350,13 +1422,27 @@ let client_side_action_of_yojson tree path =
          _list path;
      sensitivity =
        option_of_yojson (value_for_key sensitivity_to_act_of_yojson "Sensitivity") _list path;
-     usage_of_action = value_for_key usage_of_action_of_yojson "UsageOfAction" _list path;
+     usage_of_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : usage_of_action)
+         usage_of_action_of_yojson "UsageOfAction" _list path;
    }
     : client_side_action)
 
 let client_side_action_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ challenge = value_for_key client_side_action_of_yojson "Challenge" _list path }
+  ({
+     challenge =
+       value_for_key_or
+         ~default:
+           ({
+              exempt_uri_regular_expressions = None;
+              sensitivity = None;
+              usage_of_action = (Unknown_value "" : usage_of_action);
+            }
+             : client_side_action)
+         client_side_action_of_yojson "Challenge" _list path;
+   }
     : client_side_action_config)
 
 let aws_managed_rules_anti_d_do_s_rule_set_of_yojson tree path =
@@ -1365,7 +1451,19 @@ let aws_managed_rules_anti_d_do_s_rule_set_of_yojson tree path =
      sensitivity_to_block =
        option_of_yojson (value_for_key sensitivity_to_act_of_yojson "SensitivityToBlock") _list path;
      client_side_action_config =
-       value_for_key client_side_action_config_of_yojson "ClientSideActionConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              challenge =
+                ({
+                   exempt_uri_regular_expressions = None;
+                   sensitivity = None;
+                   usage_of_action = (Unknown_value "" : usage_of_action);
+                 }
+                  : client_side_action);
+            }
+             : client_side_action_config)
+         client_side_action_config_of_yojson "ClientSideActionConfig" _list path;
    }
     : aws_managed_rules_anti_d_do_s_rule_set)
 
@@ -1407,7 +1505,7 @@ let label_match_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "NAMESPACE" -> NAMESPACE
     | `String "LABEL" -> LABEL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LabelMatchScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LabelMatchScope")
      : label_match_scope)
     : label_match_scope)
@@ -1418,7 +1516,10 @@ let label_match_statement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      key = value_for_key_or ~default:"" label_match_key_of_yojson "Key" _list path;
-     scope = value_for_key label_match_scope_of_yojson "Scope" _list path;
+     scope =
+       value_for_key_or
+         ~default:(Unknown_value "" : label_match_scope)
+         label_match_scope_of_yojson "Scope" _list path;
    }
     : label_match_statement)
 
@@ -1537,7 +1638,9 @@ and rate_based_statement_of_yojson tree path =
      scope_down_statement =
        option_of_yojson (value_for_key statement_of_yojson "ScopeDownStatement") _list path;
      aggregate_key_type =
-       value_for_key rate_based_statement_aggregate_key_type_of_yojson "AggregateKeyType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : rate_based_statement_aggregate_key_type)
+         rate_based_statement_aggregate_key_type_of_yojson "AggregateKeyType" _list path;
      evaluation_window_sec =
        Some
          (value_for_key_or ~default:0L evaluation_window_sec_of_yojson "EvaluationWindowSec" _list
@@ -1726,7 +1829,7 @@ let field_to_protect_type_of_yojson (tree : t) path =
     | `String "SINGLE_QUERY_ARGUMENT" -> SINGLE_QUERY_ARGUMENT
     | `String "SINGLE_COOKIE" -> SINGLE_COOKIE
     | `String "SINGLE_HEADER" -> SINGLE_HEADER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FieldToProtectType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FieldToProtectType")
      : field_to_protect_type)
     : field_to_protect_type)
@@ -1741,7 +1844,10 @@ let field_to_protect_of_yojson tree path =
   ({
      field_keys =
        option_of_yojson (value_for_key field_to_protect_keys_of_yojson "FieldKeys") _list path;
-     field_type = value_for_key field_to_protect_type_of_yojson "FieldType" _list path;
+     field_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : field_to_protect_type)
+         field_to_protect_type_of_yojson "FieldType" _list path;
    }
     : field_to_protect)
 
@@ -1749,8 +1855,7 @@ let data_protection_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "HASH" -> HASH
     | `String "SUBSTITUTION" -> SUBSTITUTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataProtectionAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataProtectionAction")
      : data_protection_action)
     : data_protection_action)
@@ -1764,8 +1869,16 @@ let data_protection_of_yojson tree path =
      exclude_rule_match_details =
        Some
          (value_for_key_or ~default:false boolean__of_yojson "ExcludeRuleMatchDetails" _list path);
-     action = value_for_key data_protection_action_of_yojson "Action" _list path;
-     field = value_for_key field_to_protect_of_yojson "Field" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_protection_action)
+         data_protection_action_of_yojson "Action" _list path;
+     field =
+       value_for_key_or
+         ~default:
+           ({ field_keys = None; field_type = (Unknown_value "" : field_to_protect_type) }
+             : field_to_protect)
+         field_to_protect_of_yojson "Field" _list path;
    }
     : data_protection)
 
@@ -1831,7 +1944,7 @@ let response_content_type_of_yojson (tree : t) path =
     | `String "APPLICATION_JSON" -> APPLICATION_JSON
     | `String "TEXT_HTML" -> TEXT_HTML
     | `String "TEXT_PLAIN" -> TEXT_PLAIN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResponseContentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResponseContentType")
      : response_content_type)
     : response_content_type)
@@ -1842,7 +1955,10 @@ let custom_response_body_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      content = value_for_key_or ~default:"" response_content_of_yojson "Content" _list path;
-     content_type = value_for_key response_content_type_of_yojson "ContentType" _list path;
+     content_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : response_content_type)
+         response_content_type_of_yojson "ContentType" _list path;
    }
     : custom_response_body)
 
@@ -1858,7 +1974,7 @@ let size_inspection_limit_of_yojson (tree : t) path =
     | `String "KB_48" -> KB_48
     | `String "KB_32" -> KB_32
     | `String "KB_16" -> KB_16
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SizeInspectionLimit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SizeInspectionLimit")
      : size_inspection_limit)
     : size_inspection_limit)
@@ -1867,7 +1983,9 @@ let request_body_associated_resource_type_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_size_inspection_limit =
-       value_for_key size_inspection_limit_of_yojson "DefaultSizeInspectionLimit" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : size_inspection_limit)
+         size_inspection_limit_of_yojson "DefaultSizeInspectionLimit" _list path;
    }
     : request_body_associated_resource_type_config)
 
@@ -1879,8 +1997,7 @@ let associated_resource_type_of_yojson (tree : t) path =
     | `String "COGNITO_USER_POOL" -> COGNITO_USER_POOL
     | `String "API_GATEWAY" -> API_GATEWAY
     | `String "CLOUDFRONT" -> CLOUDFRONT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AssociatedResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssociatedResourceType")
      : associated_resource_type)
     : associated_resource_type)
@@ -1900,7 +2017,7 @@ let low_reputation_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALWAYS_ON" -> ALWAYS_ON
     | `String "ACTIVE_UNDER_DDOS" -> ACTIVE_UNDER_DDOS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LowReputationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LowReputationMode")
      : low_reputation_mode)
     : low_reputation_mode)
@@ -1909,7 +2026,9 @@ let on_source_d_do_s_protection_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      alb_low_reputation_mode =
-       value_for_key low_reputation_mode_of_yojson "ALBLowReputationMode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : low_reputation_mode)
+         low_reputation_mode_of_yojson "ALBLowReputationMode" _list path;
    }
     : on_source_d_do_s_protection_config)
 
@@ -1942,7 +2061,7 @@ let blockchain_chain_of_yojson (tree : t) path =
     | `String "BASE_SEPOLIA" -> BASE_SEPOLIA
     | `String "SOLANA" -> SOLANA
     | `String "BASE" -> BASE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BlockchainChain" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BlockchainChain")
      : blockchain_chain)
     : blockchain_chain)
@@ -1953,7 +2072,7 @@ let price_amount_of_yojson = string_of_yojson
 let crypto_currency_of_yojson (tree : t) path =
   ((match tree with
     | `String "USDC" -> USDC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CryptoCurrency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CryptoCurrency")
      : crypto_currency)
     : crypto_currency)
@@ -1961,7 +2080,10 @@ let crypto_currency_of_yojson (tree : t) path =
 let price_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     currency = value_for_key crypto_currency_of_yojson "Currency" _list path;
+     currency =
+       value_for_key_or
+         ~default:(Unknown_value "" : crypto_currency)
+         crypto_currency_of_yojson "Currency" _list path;
      amount = value_for_key_or ~default:"" price_amount_of_yojson "Amount" _list path;
    }
     : price)
@@ -1974,7 +2096,10 @@ let payment_network_of_yojson tree path =
      prices = value_for_key_or ~default:[] prices_of_yojson "Prices" _list path;
      wallet_address =
        value_for_key_or ~default:"" wallet_address_of_yojson "WalletAddress" _list path;
-     chain = value_for_key blockchain_chain_of_yojson "Chain" _list path;
+     chain =
+       value_for_key_or
+         ~default:(Unknown_value "" : blockchain_chain)
+         blockchain_chain_of_yojson "Chain" _list path;
    }
     : payment_network)
 
@@ -1992,7 +2117,7 @@ let currency_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "TEST" -> TEST
     | `String "REAL" -> REAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyMode")
      : currency_mode)
     : currency_mode)
@@ -2224,8 +2349,7 @@ let parameter_exception_field_of_yojson (tree : t) path =
     | `String "REGEX_PATTERN_SET" -> REGEX_PATTERN_SET
     | `String "RULE_GROUP" -> RULE_GROUP
     | `String "WEB_ACL" -> WEB_ACL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ParameterExceptionField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParameterExceptionField")
      : parameter_exception_field)
     : parameter_exception_field)
@@ -2334,7 +2458,7 @@ let scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "REGIONAL" -> REGIONAL
     | `String "CLOUDFRONT" -> CLOUDFRONT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Scope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Scope")
      : scope)
     : scope)
@@ -2387,7 +2511,7 @@ let update_web_acl_request_of_yojson tree path =
          ~default:({ allow = None; block = None } : default_action)
          default_action_of_yojson "DefaultAction" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : update_web_acl_request)
@@ -2426,7 +2550,7 @@ let update_rule_group_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : update_rule_group_request)
@@ -2449,7 +2573,7 @@ let update_regex_pattern_set_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : update_regex_pattern_set_request)
@@ -2479,7 +2603,7 @@ let update_managed_rule_set_version_expiry_date_request_of_yojson tree path =
        value_for_key_or ~default:"" version_key_string_of_yojson "VersionToExpire" _list path;
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : update_managed_rule_set_version_expiry_date_request)
@@ -2503,7 +2627,7 @@ let update_ip_set_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : update_ip_set_request)
@@ -2543,8 +2667,7 @@ let time_series_statistic_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PAYMENT_TRAFFIC" -> PAYMENT_TRAFFIC
     | `String "DATE_HISTOGRAM" -> DATE_HISTOGRAM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TimeSeriesStatisticType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimeSeriesStatisticType")
      : time_series_statistic_type)
     : time_series_statistic_type)
@@ -2613,7 +2736,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESC" -> DESC
     | `String "ASC" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -2628,7 +2751,7 @@ let settlement_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "PENDING" -> PENDING
     | `String "SETTLED" -> SETTLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SettlementStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SettlementStatus")
      : settlement_status)
     : settlement_status)
@@ -2639,7 +2762,7 @@ let settlement_sort_by_of_yojson (tree : t) path =
     | `String "NAME" -> NAME
     | `String "AMOUNT" -> AMOUNT
     | `String "TIMESTAMP" -> TIMESTAMP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SettlementSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SettlementSortBy")
      : settlement_sort_by)
     : settlement_sort_by)
@@ -2649,7 +2772,7 @@ let settlement_filter_string_of_yojson = string_of_yojson
 let currency_of_yojson (tree : t) path =
   ((match tree with
     | `String "USDC" -> USDC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Currency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Currency")
      : currency)
     : currency)
@@ -2680,7 +2803,10 @@ let settlement_record_of_yojson tree path =
        option_of_yojson (value_for_key settlement_filter_string_of_yojson "Network") _list path;
      currency = option_of_yojson (value_for_key currency_of_yojson "Currency") _list path;
      amount = value_for_key_or ~default:"" monetization_amount_value_of_yojson "Amount" _list path;
-     status = value_for_key settlement_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : settlement_status)
+         settlement_status_of_yojson "Status" _list path;
      wallet_address =
        option_of_yojson
          (value_for_key settlement_filter_string_of_yojson "WalletAddress")
@@ -2737,7 +2863,7 @@ let failure_reason_of_yojson (tree : t) path =
     | `String "TOKEN_INVALID" -> TOKEN_INVALID
     | `String "TOKEN_EXPIRED" -> TOKEN_EXPIRED
     | `String "TOKEN_MISSING" -> TOKEN_MISSING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FailureReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailureReason")
      : failure_reason)
     : failure_reason)
@@ -2919,7 +3045,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "APPSYNC" -> APPSYNC
     | `String "API_GATEWAY" -> API_GATEWAY
     | `String "APPLICATION_LOAD_BALANCER" -> APPLICATION_LOAD_BALANCER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -2974,7 +3100,7 @@ let ip_address_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "IPV6" -> IPV6
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IPAddressVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IPAddressVersion")
      : ip_address_version)
     : ip_address_version)
@@ -2992,8 +3118,7 @@ let ranking_statistic_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TOP_PATHS_BY_REVENUE" -> TOP_PATHS_BY_REVENUE
     | `String "TOP_SOURCES_BY_REVENUE" -> TOP_SOURCES_BY_REVENUE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RankingStatisticType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RankingStatisticType")
      : ranking_statistic_type)
     : ranking_statistic_type)
@@ -3003,7 +3128,7 @@ let ranking_sort_by_of_yojson (tree : t) path =
     | `String "NAME" -> NAME
     | `String "PERCENTAGE" -> PERCENTAGE
     | `String "REVENUE" -> REVENUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RankingSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RankingSortBy")
      : ranking_sort_by)
     : ranking_sort_by)
@@ -3039,7 +3164,7 @@ let put_managed_rule_set_versions_request_of_yojson tree path =
        option_of_yojson (value_for_key version_key_string_of_yojson "RecommendedVersion") _list path;
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : put_managed_rule_set_versions_request)
@@ -3050,7 +3175,7 @@ let filter_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "DROP" -> DROP
     | `String "KEEP" -> KEEP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterBehavior")
      : filter_behavior)
     : filter_behavior)
@@ -3059,7 +3184,7 @@ let filter_requirement_of_yojson (tree : t) path =
   ((match tree with
     | `String "MEETS_ANY" -> MEETS_ANY
     | `String "MEETS_ALL" -> MEETS_ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterRequirement" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterRequirement")
      : filter_requirement)
     : filter_requirement)
@@ -3073,14 +3198,20 @@ let action_value_of_yojson (tree : t) path =
     | `String "COUNT" -> COUNT
     | `String "BLOCK" -> BLOCK
     | `String "ALLOW" -> ALLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionValue" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionValue")
      : action_value)
     : action_value)
 
 let action_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ action = value_for_key action_value_of_yojson "Action" _list path } : action_condition)
+  ({
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : action_value)
+         action_value_of_yojson "Action" _list path;
+   }
+    : action_condition)
 
 let label_name_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3105,8 +3236,14 @@ let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      conditions = value_for_key_or ~default:[] conditions_of_yojson "Conditions" _list path;
-     requirement = value_for_key filter_requirement_of_yojson "Requirement" _list path;
-     behavior = value_for_key filter_behavior_of_yojson "Behavior" _list path;
+     requirement =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_requirement)
+         filter_requirement_of_yojson "Requirement" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_behavior)
+         filter_behavior_of_yojson "Behavior" _list path;
    }
     : filter)
 
@@ -3115,7 +3252,10 @@ let filters_of_yojson tree path = list_of_yojson filter_of_yojson tree path
 let logging_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     default_behavior = value_for_key filter_behavior_of_yojson "DefaultBehavior" _list path;
+     default_behavior =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_behavior)
+         filter_behavior_of_yojson "DefaultBehavior" _list path;
      filters = value_for_key_or ~default:[] filters_of_yojson "Filters" _list path;
    }
     : logging_filter)
@@ -3123,7 +3263,7 @@ let logging_filter_of_yojson tree path =
 let log_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WAF_LOGS" -> WAF_LOGS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogType")
      : log_type)
     : log_type)
@@ -3133,7 +3273,7 @@ let log_scope_of_yojson (tree : t) path =
     | `String "CLOUDWATCH_TELEMETRY_RULE_MANAGED" -> CLOUDWATCH_TELEMETRY_RULE_MANAGED
     | `String "SECURITY_LAKE" -> SECURITY_LAKE
     | `String "CUSTOMER" -> CUSTOMER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogScope")
      : log_scope)
     : log_scope)
@@ -3217,7 +3357,7 @@ let platform_of_yojson (tree : t) path =
   ((match tree with
     | `String "ANDROID" -> ANDROID
     | `String "IOS" -> IOS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Platform" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Platform")
      : platform)
     : platform)
@@ -3398,7 +3538,7 @@ let list_web_ac_ls_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_web_ac_ls_request)
 
@@ -3440,8 +3580,11 @@ let list_settlement_records_request_of_yojson tree path =
      sort_by = option_of_yojson (value_for_key settlement_sort_by_of_yojson "SortBy") _list path;
      filters =
        option_of_yojson (value_for_key monetization_filter_list_of_yojson "Filters") _list path;
-     currency = value_for_key currency_of_yojson "Currency" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     currency =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency)
+         currency_of_yojson "Currency" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      time_window =
        value_for_key_or
          ~default:
@@ -3468,7 +3611,7 @@ let list_rule_groups_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_rule_groups_request)
 
@@ -3505,7 +3648,7 @@ let list_regex_pattern_sets_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_regex_pattern_sets_request)
 
@@ -3523,7 +3666,10 @@ let list_mobile_sdk_releases_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     platform = value_for_key platform_of_yojson "Platform" _list path;
+     platform =
+       value_for_key_or
+         ~default:(Unknown_value "" : platform)
+         platform_of_yojson "Platform" _list path;
    }
     : list_mobile_sdk_releases_request)
 
@@ -3545,7 +3691,7 @@ let list_managed_rule_sets_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_managed_rule_sets_request)
 
@@ -3566,7 +3712,7 @@ let list_logging_configurations_request_of_yojson tree path =
      log_scope = option_of_yojson (value_for_key log_scope_of_yojson "LogScope") _list path;
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_logging_configurations_request)
 
@@ -3597,7 +3743,7 @@ let list_ip_sets_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_ip_sets_request)
 
@@ -3617,7 +3763,7 @@ let list_available_managed_rule_groups_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_available_managed_rule_groups_request)
 
@@ -3639,7 +3785,7 @@ let list_available_managed_rule_group_versions_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
      vendor_name = value_for_key_or ~default:"" vendor_name_of_yojson "VendorName" _list path;
    }
@@ -3678,7 +3824,7 @@ let list_api_keys_request_of_yojson tree path =
   ({
      limit = option_of_yojson (value_for_key pagination_limit_of_yojson "Limit") _list path;
      next_marker = option_of_yojson (value_for_key next_marker_of_yojson "NextMarker") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : list_api_keys_request)
 
@@ -3688,7 +3834,7 @@ let interval_type_of_yojson (tree : t) path =
     | `String "HOURLY" -> HOURLY
     | `String "FIVE_MINUTELY" -> FIVE_MINUTELY
     | `String "MINUTELY" -> MINUTELY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IntervalType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IntervalType")
      : interval_type)
     : interval_type)
@@ -3697,7 +3843,10 @@ let ip_set_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      addresses = value_for_key_or ~default:[] ip_addresses_of_yojson "Addresses" _list path;
-     ip_address_version = value_for_key ip_address_version_of_yojson "IPAddressVersion" _list path;
+     ip_address_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : ip_address_version)
+         ip_address_version_of_yojson "IPAddressVersion" _list path;
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
      ar_n = value_for_key_or ~default:"" resource_arn_of_yojson "ARN" _list path;
@@ -3713,7 +3862,7 @@ let group_by_type_of_yojson (tree : t) path =
     | `String "INTENT" -> INTENT
     | `String "CATEGORY" -> CATEGORY
     | `String "NAME" -> NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GroupByType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GroupByType")
      : group_by_type)
     : group_by_type)
@@ -3785,7 +3934,7 @@ let get_top_path_statistics_by_traffic_request_of_yojson tree path =
          time_window_of_yojson "TimeWindow" _list path;
      uri_path_prefix =
        option_of_yojson (value_for_key uri_path_prefix_string_of_yojson "UriPathPrefix") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      web_acl_arn = value_for_key_or ~default:"" resource_arn_of_yojson "WebAclArn" _list path;
    }
     : get_top_path_statistics_by_traffic_request)
@@ -3814,7 +3963,7 @@ let get_sampled_requests_request_of_yojson tree path =
             }
              : time_window)
          time_window_of_yojson "TimeWindow" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      rule_metric_name =
        value_for_key_or ~default:"" metric_name_of_yojson "RuleMetricName" _list path;
      web_acl_arn = value_for_key_or ~default:"" resource_arn_of_yojson "WebAclArn" _list path;
@@ -3875,9 +4024,15 @@ let get_revenue_statistics_time_series_request_of_yojson tree path =
      filters =
        option_of_yojson (value_for_key monetization_filter_list_of_yojson "Filters") _list path;
      group_by = option_of_yojson (value_for_key group_by_type_of_yojson "GroupBy") _list path;
-     currency = value_for_key currency_of_yojson "Currency" _list path;
-     interval = value_for_key interval_type_of_yojson "Interval" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     currency =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency)
+         currency_of_yojson "Currency" _list path;
+     interval =
+       value_for_key_or
+         ~default:(Unknown_value "" : interval_type)
+         interval_type_of_yojson "Interval" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      time_window =
        value_for_key_or
          ~default:
@@ -3887,7 +4042,10 @@ let get_revenue_statistics_time_series_request_of_yojson tree path =
             }
              : time_window)
          time_window_of_yojson "TimeWindow" _list path;
-     statistic_type = value_for_key time_series_statistic_type_of_yojson "StatisticType" _list path;
+     statistic_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : time_series_statistic_type)
+         time_series_statistic_type_of_yojson "StatisticType" _list path;
    }
     : get_revenue_statistics_time_series_request)
 
@@ -3904,8 +4062,11 @@ let get_revenue_statistics_summary_request_of_yojson tree path =
   ({
      filters =
        option_of_yojson (value_for_key monetization_filter_list_of_yojson "Filters") _list path;
-     currency = value_for_key currency_of_yojson "Currency" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     currency =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency)
+         currency_of_yojson "Currency" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      time_window =
        value_for_key_or
          ~default:
@@ -3943,8 +4104,11 @@ let get_revenue_statistics_request_of_yojson tree path =
      filters =
        option_of_yojson (value_for_key monetization_filter_list_of_yojson "Filters") _list path;
      group_by = option_of_yojson (value_for_key group_by_type_of_yojson "GroupBy") _list path;
-     currency = value_for_key currency_of_yojson "Currency" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     currency =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency)
+         currency_of_yojson "Currency" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      time_window =
        value_for_key_or
          ~default:
@@ -3954,7 +4118,10 @@ let get_revenue_statistics_request_of_yojson tree path =
             }
              : time_window)
          time_window_of_yojson "TimeWindow" _list path;
-     statistic_type = value_for_key ranking_statistic_type_of_yojson "StatisticType" _list path;
+     statistic_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : ranking_statistic_type)
+         ranking_statistic_type_of_yojson "StatisticType" _list path;
    }
     : get_revenue_statistics_request)
 
@@ -3971,7 +4138,7 @@ let get_regex_pattern_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : get_regex_pattern_set_request)
@@ -3998,7 +4165,7 @@ let get_rate_based_statement_managed_keys_request_of_yojson tree path =
        option_of_yojson (value_for_key entity_name_of_yojson "RuleGroupRuleName") _list path;
      web_acl_id = value_for_key_or ~default:"" entity_id_of_yojson "WebACLId" _list path;
      web_acl_name = value_for_key_or ~default:"" entity_name_of_yojson "WebACLName" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : get_rate_based_statement_managed_keys_request)
 
@@ -4025,7 +4192,10 @@ let get_mobile_sdk_release_request_of_yojson tree path =
   ({
      release_version =
        value_for_key_or ~default:"" version_key_string_of_yojson "ReleaseVersion" _list path;
-     platform = value_for_key platform_of_yojson "Platform" _list path;
+     platform =
+       value_for_key_or
+         ~default:(Unknown_value "" : platform)
+         platform_of_yojson "Platform" _list path;
    }
     : get_mobile_sdk_release_request)
 
@@ -4042,7 +4212,7 @@ let get_managed_rule_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : get_managed_rule_set_request)
@@ -4078,7 +4248,7 @@ let get_ip_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : get_ip_set_request)
@@ -4097,7 +4267,7 @@ let get_decrypted_api_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      api_key = value_for_key_or ~default:"" api_key_of_yojson "APIKey" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : get_decrypted_api_key_request)
 
@@ -4113,7 +4283,10 @@ let generate_mobile_sdk_release_url_request_of_yojson tree path =
   ({
      release_version =
        value_for_key_or ~default:"" version_key_string_of_yojson "ReleaseVersion" _list path;
-     platform = value_for_key platform_of_yojson "Platform" _list path;
+     platform =
+       value_for_key_or
+         ~default:(Unknown_value "" : platform)
+         platform_of_yojson "Platform" _list path;
    }
     : generate_mobile_sdk_release_url_request)
 
@@ -4149,7 +4322,7 @@ let describe_managed_rule_group_request_of_yojson tree path =
   ({
      version_name =
        option_of_yojson (value_for_key version_key_string_of_yojson "VersionName") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
      vendor_name = value_for_key_or ~default:"" vendor_name_of_yojson "VendorName" _list path;
    }
@@ -4168,7 +4341,7 @@ let describe_managed_products_by_vendor_response_of_yojson tree path =
 let describe_managed_products_by_vendor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      vendor_name = value_for_key_or ~default:"" vendor_name_of_yojson "VendorName" _list path;
    }
     : describe_managed_products_by_vendor_request)
@@ -4185,7 +4358,9 @@ let describe_all_managed_products_response_of_yojson tree path =
 
 let describe_all_managed_products_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ scope = value_for_key scope_of_yojson "Scope" _list path }
+  ({
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
+   }
     : describe_all_managed_products_request)
 
 let delete_web_acl_response_of_yojson tree path =
@@ -4197,7 +4372,7 @@ let delete_web_acl_request_of_yojson tree path =
   ({
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : delete_web_acl_request)
@@ -4211,7 +4386,7 @@ let delete_rule_group_request_of_yojson tree path =
   ({
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : delete_rule_group_request)
@@ -4225,7 +4400,7 @@ let delete_regex_pattern_set_request_of_yojson tree path =
   ({
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : delete_regex_pattern_set_request)
@@ -4261,7 +4436,7 @@ let delete_ip_set_request_of_yojson tree path =
   ({
      lock_token = value_for_key_or ~default:"" lock_token_of_yojson "LockToken" _list path;
      id = value_for_key_or ~default:"" entity_id_of_yojson "Id" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : delete_ip_set_request)
@@ -4291,7 +4466,7 @@ let delete_api_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      api_key = value_for_key_or ~default:"" api_key_of_yojson "APIKey" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : delete_api_key_request)
 
@@ -4347,7 +4522,7 @@ let create_web_acl_request_of_yojson tree path =
        value_for_key_or
          ~default:({ allow = None; block = None } : default_action)
          default_action_of_yojson "DefaultAction" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : create_web_acl_request)
@@ -4383,7 +4558,7 @@ let create_rule_group_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
      capacity = value_for_key_or ~default:0L capacity_unit_of_yojson "Capacity" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : create_rule_group_request)
@@ -4405,7 +4580,7 @@ let create_regex_pattern_set_request_of_yojson tree path =
          path;
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : create_regex_pattern_set_request)
@@ -4420,10 +4595,13 @@ let create_ip_set_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      addresses = value_for_key_or ~default:[] ip_addresses_of_yojson "Addresses" _list path;
-     ip_address_version = value_for_key ip_address_version_of_yojson "IPAddressVersion" _list path;
+     ip_address_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : ip_address_version)
+         ip_address_version_of_yojson "IPAddressVersion" _list path;
      description =
        option_of_yojson (value_for_key entity_description_of_yojson "Description") _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
      name = value_for_key_or ~default:"" entity_name_of_yojson "Name" _list path;
    }
     : create_ip_set_request)
@@ -4440,7 +4618,7 @@ let create_api_key_request_of_yojson tree path =
   ({
      token_domains =
        value_for_key_or ~default:[] api_key_token_domains_of_yojson "TokenDomains" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : create_api_key_request)
 
@@ -4456,7 +4634,7 @@ let check_capacity_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rules = value_for_key_or ~default:[] rules_of_yojson "Rules" _list path;
-     scope = value_for_key scope_of_yojson "Scope" _list path;
+     scope = value_for_key_or ~default:(Unknown_value "" : scope) scope_of_yojson "Scope" _list path;
    }
     : check_capacity_request)
 

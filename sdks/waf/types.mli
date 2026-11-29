@@ -8,6 +8,7 @@ type nonrec match_field_type =
   | HEADER [@ocaml.doc ""]
   | QUERY_STRING [@ocaml.doc ""]
   | URI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_field_data = string [@@ocaml.doc ""]
@@ -64,6 +65,7 @@ type nonrec text_transformation =
   | HTML_ENTITY_DECODE [@ocaml.doc ""]
   | COMPRESS_WHITE_SPACE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec xss_match_tuple = {
@@ -121,7 +123,11 @@ type nonrec xss_match_tuple = {
 
 type nonrec xss_match_tuples = xss_match_tuple list [@@ocaml.doc ""]
 
-type nonrec change_action = DELETE [@ocaml.doc ""] | INSERT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec change_action =
+  | DELETE [@ocaml.doc ""]
+  | INSERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec xss_match_set_update = {
   xss_match_tuple : xss_match_tuple;
@@ -214,6 +220,7 @@ type nonrec waf_action_type =
   | COUNT [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
   | BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec waf_action = {
@@ -241,7 +248,10 @@ type nonrec waf_action = {
    take when a web request doesn't match all of the conditions in any of the rules in a \
    {!type-web_ac_l}."]
 
-type nonrec waf_override_action_type = COUNT [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec waf_override_action_type =
+  | COUNT [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec waf_override_action = {
@@ -264,6 +274,7 @@ type nonrec waf_rule_type =
   | GROUP [@ocaml.doc ""]
   | RATE_BASED [@ocaml.doc ""]
   | REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec excluded_rule = {
@@ -589,6 +600,7 @@ type nonrec parameter_exception_field =
   | WAF_OVERRIDE_ACTION [@ocaml.doc ""]
   | WAF_ACTION [@ocaml.doc ""]
   | CHANGE_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter_exception_parameter = string [@@ocaml.doc ""]
@@ -598,6 +610,7 @@ type nonrec parameter_exception_reason =
   | ILLEGAL_ARGUMENT [@ocaml.doc ""]
   | ILLEGAL_COMBINATION [@ocaml.doc ""]
   | INVALID_OPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec waf_invalid_parameter_exception = {
@@ -648,6 +661,7 @@ type nonrec migration_error_type =
   | S3_BUCKET_NO_PERMISSION [@ocaml.doc ""]
   | ENTITY_NOT_FOUND [@ocaml.doc ""]
   | ENTITY_NOT_SUPPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_reason = string [@@ocaml.doc ""]
@@ -867,6 +881,7 @@ type nonrec comparison_operator =
   | LE [@ocaml.doc ""]
   | NE [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec size = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1032,6 +1047,7 @@ type nonrec predicate_type =
   | SQL_INJECTION_MATCH [@ocaml.doc ""]
   | BYTE_MATCH [@ocaml.doc ""]
   | IP_MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predicate = {
@@ -1381,7 +1397,11 @@ type nonrec update_ip_set_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ip_set_descriptor_type = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_set_descriptor_type =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ip_set_descriptor_value = string [@@ocaml.doc ""]
 
@@ -1466,7 +1486,10 @@ type nonrec update_geo_match_set_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec geo_match_constraint_type = Country [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec geo_match_constraint_type =
+  | Country [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec geo_match_constraint_value =
   | ZW [@ocaml.doc ""]
@@ -1718,6 +1741,7 @@ type nonrec geo_match_constraint_value =
   | AL [@ocaml.doc ""]
   | AX [@ocaml.doc ""]
   | AF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec geo_match_constraint = {
@@ -1796,6 +1820,7 @@ type nonrec positional_constraint =
   | ENDS_WITH [@ocaml.doc ""]
   | STARTS_WITH [@ocaml.doc ""]
   | EXACTLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec byte_match_tuple = {
@@ -2618,7 +2643,10 @@ type nonrec regex_match_set = {
 
 type nonrec redacted_fields = field_to_match list [@@ocaml.doc ""]
 
-type nonrec rate_key = IP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rate_key =
+  | IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rate_based_rule = {
   rate_limit : rate_limit;
@@ -3755,6 +3783,7 @@ type nonrec change_token_status =
   | INSYNC [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_change_token_status_response = {

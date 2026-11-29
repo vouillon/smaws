@@ -10,6 +10,7 @@ let parallel_data_status_to_yojson (x : parallel_data_status) =
   | ACTIVE -> `String "ACTIVE"
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -27,7 +28,11 @@ let description_to_yojson = string_to_yojson
 let s3_uri_to_yojson = string_to_yojson
 
 let parallel_data_format_to_yojson (x : parallel_data_format) =
-  match x with TMX -> `String "TMX" | CSV -> `String "CSV" | TSV -> `String "TSV"
+  match x with
+  | TMX -> `String "TMX"
+  | CSV -> `String "CSV"
+  | TSV -> `String "TSV"
+  | Unknown_value v -> `String v
 
 let parallel_data_config_to_yojson (x : parallel_data_config) =
   assoc_to_yojson
@@ -107,10 +112,16 @@ let unsupported_display_language_code_exception_to_yojson
 let unbounded_length_string_to_yojson = string_to_yojson
 
 let formality_to_yojson (x : formality) =
-  match x with INFORMAL -> `String "INFORMAL" | FORMAL -> `String "FORMAL"
+  match x with
+  | INFORMAL -> `String "INFORMAL"
+  | FORMAL -> `String "FORMAL"
+  | Unknown_value v -> `String v
 
-let profanity_to_yojson (x : profanity) = match x with MASK -> `String "MASK"
-let brevity_to_yojson (x : brevity) = match x with ON -> `String "ON"
+let profanity_to_yojson (x : profanity) =
+  match x with MASK -> `String "MASK" | Unknown_value v -> `String v
+
+let brevity_to_yojson (x : brevity) =
+  match x with ON -> `String "ON" | Unknown_value v -> `String v
 
 let translation_settings_to_yojson (x : translation_settings) =
   assoc_to_yojson
@@ -233,6 +244,7 @@ let job_status_to_yojson (x : job_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 
@@ -254,7 +266,9 @@ let input_data_config_to_yojson (x : input_data_config) =
       ("S3Uri", Some (s3_uri_to_yojson x.s3_uri));
     ]
 
-let encryption_key_type_to_yojson (x : encryption_key_type) = match x with KMS -> `String "KMS"
+let encryption_key_type_to_yojson (x : encryption_key_type) =
+  match x with KMS -> `String "KMS" | Unknown_value v -> `String v
+
 let encryption_key_i_d_to_yojson = string_to_yojson
 
 let encryption_key_to_yojson (x : encryption_key) =
@@ -310,10 +324,14 @@ let terminology_arn_to_yojson = string_to_yojson
 let language_code_string_list_to_yojson tree = list_to_yojson language_code_string_to_yojson tree
 
 let directionality_to_yojson (x : directionality) =
-  match x with MULTI -> `String "MULTI" | UNI -> `String "UNI"
+  match x with MULTI -> `String "MULTI" | UNI -> `String "UNI" | Unknown_value v -> `String v
 
 let terminology_data_format_to_yojson (x : terminology_data_format) =
-  match x with TSV -> `String "TSV" | TMX -> `String "TMX" | CSV -> `String "CSV"
+  match x with
+  | TSV -> `String "TSV"
+  | TMX -> `String "TMX"
+  | CSV -> `String "CSV"
+  | Unknown_value v -> `String v
 
 let terminology_properties_to_yojson (x : terminology_properties) =
   assoc_to_yojson
@@ -442,7 +460,10 @@ let parallel_data_data_location_to_yojson (x : parallel_data_data_location) =
     ]
 
 let next_token_to_yojson = string_to_yojson
-let merge_strategy_to_yojson (x : merge_strategy) = match x with OVERWRITE -> `String "OVERWRITE"
+
+let merge_strategy_to_yojson (x : merge_strategy) =
+  match x with OVERWRITE -> `String "OVERWRITE" | Unknown_value v -> `String v
+
 let max_results_integer_to_yojson = int_to_yojson
 let localized_name_string_to_yojson = string_to_yojson
 
@@ -523,6 +544,7 @@ let display_language_code_to_yojson (x : display_language_code) =
   | ES -> `String "es"
   | EN -> `String "en"
   | DE -> `String "de"
+  | Unknown_value v -> `String v
 
 let list_languages_response_to_yojson (x : list_languages_response) =
   assoc_to_yojson

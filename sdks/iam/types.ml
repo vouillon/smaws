@@ -14,7 +14,10 @@ type nonrec arn_type = string [@@ocaml.doc ""]
 
 type nonrec date_type = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec permissions_boundary_attachment_type = Policy [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec permissions_boundary_attachment_type =
+  | Policy [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attached_permissions_boundary = {
   permissions_boundary_arn : arn_type option;
@@ -253,6 +256,7 @@ type nonrec summary_state_type =
   | NOT_SUPPORTED [@ocaml.doc ""]
   | NOT_AVAILABLE [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec summary_key_type =
@@ -290,6 +294,7 @@ type nonrec summary_key_type =
   | Groups [@ocaml.doc ""]
   | UsersQuota [@ocaml.doc ""]
   | Users [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec summary_map_type = (summary_key_type * summary_value_type) list [@@ocaml.doc ""]
@@ -302,6 +307,7 @@ type nonrec status_type =
   | Expired [@ocaml.doc ""]
   | Inactive [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_type =
@@ -312,6 +318,7 @@ type nonrec state_type =
   | PENDING_APPROVAL [@ocaml.doc ""]
   | ASSIGNED [@ocaml.doc ""]
   | UNASSIGNED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_key_type =
@@ -319,6 +326,7 @@ type nonrec sort_key_type =
   | LAST_AUTHENTICATED_TIME_ASCENDING [@ocaml.doc ""]
   | SERVICE_NAMESPACE_DESCENDING [@ocaml.doc ""]
   | SERVICE_NAMESPACE_ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec session_duration_type = int [@@ocaml.doc ""]
@@ -613,9 +621,17 @@ type nonrec private_key_list = saml_private_key list [@@ocaml.doc ""]
 
 type nonrec policy_version_id_type = string [@@ocaml.doc ""]
 
-type nonrec policy_type = MANAGED [@ocaml.doc ""] | INLINE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_type =
+  | MANAGED [@ocaml.doc ""]
+  | INLINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec policy_scope_type = Local [@ocaml.doc ""] | AWS [@ocaml.doc ""] | All [@ocaml.doc ""]
+type nonrec policy_scope_type =
+  | Local [@ocaml.doc ""]
+  | AWS [@ocaml.doc ""]
+  | All [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_path_type = string [@@ocaml.doc ""]
@@ -626,7 +642,10 @@ type nonrec policy_parameter_values_list_type = policy_parameter_value_type list
 
 type nonrec policy_parameter_name_type = string [@@ocaml.doc ""]
 
-type nonrec policy_parameter_type_enum = STRING_LIST [@ocaml.doc ""] | STRING [@ocaml.doc ""]
+type nonrec policy_parameter_type_enum =
+  | STRING_LIST [@ocaml.doc ""]
+  | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_parameter = {
@@ -645,6 +664,7 @@ type nonrec policy_owner_entity_type =
   | GROUP [@ocaml.doc ""]
   | ROLE [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_not_attachable_message = string [@@ocaml.doc ""]
@@ -817,12 +837,14 @@ type nonrec permission_check_status_type =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec permission_check_result_type =
   | UNSURE [@ocaml.doc ""]
   | DENIED [@ocaml.doc ""]
   | ALLOWED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec path_prefix_type = string [@@ocaml.doc ""]
@@ -913,6 +935,7 @@ type nonrec job_status_type =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_id_type = string [@@ocaml.doc ""]
@@ -993,7 +1016,10 @@ type nonrec group_detail = {
 
 type nonrec group_detail_list_type = group_detail list [@@ocaml.doc ""]
 
-type nonrec global_endpoint_token_version = V2Token [@ocaml.doc ""] | V1Token [@ocaml.doc ""]
+type nonrec global_endpoint_token_version =
+  | V2Token [@ocaml.doc ""]
+  | V1Token [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec existing_user_name_type = string [@@ocaml.doc ""]
@@ -1006,6 +1032,7 @@ type nonrec entity_type =
   | Group [@ocaml.doc ""]
   | Role [@ocaml.doc ""]
   | User [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_list_type = entity_type list [@@ocaml.doc ""]
@@ -1052,7 +1079,11 @@ type nonrec entity_details_list_type = entity_details list [@@ocaml.doc ""]
 
 type nonrec entity_already_exists_message = string [@@ocaml.doc ""]
 
-type nonrec encoding_type = PEM [@ocaml.doc ""] | SSH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encoding_type =
+  | PEM [@ocaml.doc ""]
+  | SSH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec duplicate_ssh_public_key_message = string [@@ocaml.doc ""]
 
@@ -1209,9 +1240,13 @@ type nonrec assignment_status_type =
   | Any [@ocaml.doc ""]
   | Unassigned [@ocaml.doc ""]
   | Assigned [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec assertion_encryption_mode_type = Allowed [@ocaml.doc ""] | Required [@ocaml.doc ""]
+type nonrec assertion_encryption_mode_type =
+  | Allowed [@ocaml.doc ""]
+  | Required [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec all_users = bool [@@ocaml.doc ""]
@@ -2164,6 +2199,7 @@ type nonrec policy_source_type =
   | ROLE [@ocaml.doc ""]
   | GROUP [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec line_number = int [@@ocaml.doc ""]
@@ -2225,6 +2261,7 @@ type nonrec context_key_type_enum =
   | NUMERIC [@ocaml.doc ""]
   | STRING_LIST [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec context_entry = {
@@ -2437,6 +2474,7 @@ type nonrec policy_evaluation_decision_type =
   | IMPLICIT_DENY [@ocaml.doc ""]
   | EXPLICIT_DENY [@ocaml.doc ""]
   | ALLOWED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec context_key_names_result_list_type = context_key_name_type list [@@ocaml.doc ""]
@@ -3086,6 +3124,7 @@ type nonrec report_state_type =
   | COMPLETE [@ocaml.doc ""]
   | INPROGRESS [@ocaml.doc ""]
   | STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_state_description_type = string [@@ocaml.doc ""]
@@ -3097,7 +3136,10 @@ type nonrec report_generation_limit_exceeded_exception = {
   "The request failed because the maximum number of concurrent requests for this account are \
    already running."]
 
-type nonrec report_format_type = Text_csv [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec report_format_type =
+  | Text_csv [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec report_content_type = bytes [@@ocaml.doc ""]
 
@@ -3319,6 +3361,7 @@ type nonrec policy_user_list_type = policy_user list [@@ocaml.doc ""]
 type nonrec policy_usage_type =
   | PermissionsBoundary [@ocaml.doc ""]
   | PermissionsPolicy [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The policy usage type that indicates whether the policy is used as a permissions policy or as \
    the permissions boundary for an entity.\n\n\
@@ -4417,6 +4460,7 @@ type nonrec list_policies_granting_service_access_request = {
 type nonrec feature_type =
   | ROOT_SESSIONS [@ocaml.doc ""]
   | ROOT_CREDENTIALS_MANAGEMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec features_list_type = feature_type list [@@ocaml.doc ""]
@@ -5375,6 +5419,7 @@ type nonrec deletion_task_status_type =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deletion_task_failure_reason_type = {
@@ -5504,6 +5549,7 @@ type nonrec get_service_last_accessed_details_with_entities_request = {
 type nonrec access_advisor_usage_granularity_type =
   | ACTION_LEVEL [@ocaml.doc ""]
   | SERVICE_LEVEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_service_last_accessed_details_response = {

@@ -8,7 +8,10 @@ type nonrec environment_name = string [@@ocaml.doc ""]
 
 type nonrec environment_description = string [@@ocaml.doc ""]
 
-type nonrec managed_credentials_action = DISABLE [@ocaml.doc ""] | ENABLE [@ocaml.doc ""]
+type nonrec managed_credentials_action =
+  | DISABLE [@ocaml.doc ""]
+  | ENABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_environment_request = {
@@ -32,6 +35,7 @@ type nonrec permissions =
   | READ_ONLY [@ocaml.doc ""]
   | READ_WRITE [@ocaml.doc ""]
   | OWNER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -64,7 +68,10 @@ type nonrec update_environment_membership_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec member_permissions = READ_ONLY [@ocaml.doc ""] | READ_WRITE [@ocaml.doc ""]
+type nonrec member_permissions =
+  | READ_ONLY [@ocaml.doc ""]
+  | READ_WRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_environment_membership_request = {
@@ -207,6 +214,7 @@ type nonrec managed_credentials_status =
   | DISABLED_BY_DEFAULT [@ocaml.doc ""]
   | ENABLED_BY_OWNER [@ocaml.doc ""]
   | ENABLED_ON_CREATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
@@ -251,7 +259,11 @@ type nonrec instance_type = string [@@ocaml.doc ""]
 
 type nonrec image_id = string [@@ocaml.doc ""]
 
-type nonrec environment_type = EC2 [@ocaml.doc ""] | SSH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec environment_type =
+  | EC2 [@ocaml.doc ""]
+  | SSH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec environment_status =
   | DELETING [@ocaml.doc ""]
@@ -261,11 +273,15 @@ type nonrec environment_status =
   | CONNECTING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_members_list = environment_member list [@@ocaml.doc ""]
 
-type nonrec connection_type = CONNECT_SSM [@ocaml.doc ""] | CONNECT_SSH [@ocaml.doc ""]
+type nonrec connection_type =
+  | CONNECT_SSM [@ocaml.doc ""]
+  | CONNECT_SSH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_lifecycle_status =
@@ -274,6 +290,7 @@ type nonrec environment_lifecycle_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_lifecycle = {

@@ -35,7 +35,7 @@ let model_type_enum_of_yojson (tree : t) path =
     | `String "ACCOUNT_TAKEOVER_INSIGHTS" -> ACCOUNT_TAKEOVER_INSIGHTS
     | `String "TRANSACTION_FRAUD_INSIGHTS" -> TRANSACTION_FRAUD_INSIGHTS
     | `String "ONLINE_FRAUD_INSIGHTS" -> ONLINE_FRAUD_INSIGHTS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelTypeEnum")
      : model_type_enum)
     : model_type_enum)
@@ -46,8 +46,7 @@ let training_data_source_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "INGESTED_EVENTS" -> INGESTED_EVENTS
     | `String "EXTERNAL_EVENTS" -> EXTERNAL_EVENTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TrainingDataSourceEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrainingDataSourceEnum")
      : training_data_source_enum)
     : training_data_source_enum)
@@ -63,8 +62,7 @@ let unlabeled_events_treatment_of_yojson (tree : t) path =
     | `String "LEGIT" -> LEGIT
     | `String "FRAUD" -> FRAUD
     | `String "IGNORE" -> IGNORE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UnlabeledEventsTreatment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UnlabeledEventsTreatment")
      : unlabeled_events_treatment)
     : unlabeled_events_treatment)
@@ -500,7 +498,7 @@ let event_ingestion_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventIngestion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventIngestion")
      : event_ingestion)
     : event_ingestion)
@@ -590,7 +588,7 @@ let data_type_of_yojson (tree : t) path =
     | `String "FLOAT" -> FLOAT
     | `String "INTEGER" -> INTEGER
     | `String "STRING" -> STRING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataType")
      : data_type)
     : data_type)
@@ -600,7 +598,7 @@ let data_source_of_yojson (tree : t) path =
     | `String "EXTERNAL_MODEL_SCORE" -> EXTERNAL_MODEL_SCORE
     | `String "MODEL_SCORE" -> MODEL_SCORE
     | `String "EVENT" -> EVENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataSource")
      : data_source)
     : data_source)
@@ -701,7 +699,7 @@ let update_rule_version_result_of_yojson tree path =
 let language_of_yojson (tree : t) path =
   ((match tree with
     | `String "DETECTORPL" -> DETECTORPL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Language" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Language")
      : language)
     : language)
@@ -712,7 +710,10 @@ let update_rule_version_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      outcomes =
        value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "outcomes" _list path;
-     language = value_for_key language_of_yojson "language" _list path;
+     language =
+       value_for_key_or
+         ~default:(Unknown_value "" : language)
+         language_of_yojson "language" _list path;
      expression = value_for_key_or ~default:"" rule_expression_of_yojson "expression" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      rule =
@@ -746,7 +747,7 @@ let model_version_status_of_yojson (tree : t) path =
     | `String "TRAINING_CANCELLED" -> TRAINING_CANCELLED
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelVersionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelVersionStatus")
      : model_version_status)
     : model_version_status)
@@ -754,10 +755,16 @@ let model_version_status_of_yojson (tree : t) path =
 let update_model_version_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key model_version_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_version_status)
+         model_version_status_of_yojson "status" _list path;
      model_version_number =
        value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_version_status_request)
@@ -790,7 +797,10 @@ let update_model_version_request_of_yojson tree path =
      major_version_number =
        value_for_key_or ~default:"" whole_number_version_string_of_yojson "majorVersionNumber" _list
          path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_version_request)
@@ -803,7 +813,10 @@ let update_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_request)
@@ -820,7 +833,7 @@ let list_update_mode_of_yojson (tree : t) path =
     | `String "REMOVE" -> REMOVE
     | `String "APPEND" -> APPEND
     | `String "REPLACE" -> REPLACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ListUpdateMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListUpdateMode")
      : list_update_mode)
     : list_update_mode)
@@ -862,8 +875,7 @@ let detector_version_status_of_yojson (tree : t) path =
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
     | `String "DRAFT" -> DRAFT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DetectorVersionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DetectorVersionStatus")
      : detector_version_status)
     : detector_version_status)
@@ -871,7 +883,10 @@ let detector_version_status_of_yojson (tree : t) path =
 let update_detector_version_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key detector_version_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : detector_version_status)
+         detector_version_status_of_yojson "status" _list path;
      detector_version_id =
        value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
          path;
@@ -891,7 +906,10 @@ let model_version_of_yojson tree path =
      arn = option_of_yojson (value_for_key fraud_detector_arn_of_yojson "arn") _list path;
      model_version_number =
        value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : model_version)
@@ -902,7 +920,7 @@ let rule_execution_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "FIRST_MATCHED" -> FIRST_MATCHED
     | `String "ALL_MATCHED" -> ALL_MATCHED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleExecutionMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleExecutionMode")
      : rule_execution_mode)
     : rule_execution_mode)
@@ -1078,7 +1096,7 @@ let put_external_model_result_of_yojson tree path =
 let model_source_of_yojson (tree : t) path =
   ((match tree with
     | `String "SAGEMAKER" -> SAGEMAKER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelSource")
      : model_source)
     : model_source)
@@ -1087,8 +1105,7 @@ let model_input_data_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "APPLICATION_JSON" -> JSON
     | `String "TEXT_CSV" -> CSV
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ModelInputDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelInputDataFormat")
      : model_input_data_format)
     : model_input_data_format)
@@ -1114,8 +1131,7 @@ let model_output_data_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "APPLICATION_JSONLINES" -> JSONLINES
     | `String "TEXT_CSV" -> CSV
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ModelOutputDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelOutputDataFormat")
      : model_output_data_format)
     : model_output_data_format)
@@ -1137,7 +1153,10 @@ let model_output_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key json_key_to_variable_map_of_yojson "jsonKeyToVariableMap")
          _list path;
-     format = value_for_key model_output_data_format_of_yojson "format" _list path;
+     format =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_output_data_format)
+         model_output_data_format_of_yojson "format" _list path;
    }
     : model_output_configuration)
 
@@ -1145,7 +1164,7 @@ let model_endpoint_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISSOCIATED" -> DISSOCIATED
     | `String "ASSOCIATED" -> ASSOCIATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ModelEndpointStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ModelEndpointStatus")
      : model_endpoint_status)
     : model_endpoint_status)
@@ -1155,9 +1174,19 @@ let put_external_model_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      model_endpoint_status =
-       value_for_key model_endpoint_status_of_yojson "modelEndpointStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : model_endpoint_status)
+         model_endpoint_status_of_yojson "modelEndpointStatus" _list path;
      output_configuration =
-       value_for_key model_output_configuration_of_yojson "outputConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              csv_index_to_variable_map = None;
+              json_key_to_variable_map = None;
+              format = (Unknown_value "" : model_output_data_format);
+            }
+             : model_output_configuration)
+         model_output_configuration_of_yojson "outputConfiguration" _list path;
      input_configuration =
        value_for_key_or
          ~default:
@@ -1172,7 +1201,10 @@ let put_external_model_request_of_yojson tree path =
          model_input_configuration_of_yojson "inputConfiguration" _list path;
      invoke_model_endpoint_role_arn =
        value_for_key_or ~default:"" string__of_yojson "invokeModelEndpointRoleArn" _list path;
-     model_source = value_for_key model_source_of_yojson "modelSource" _list path;
+     model_source =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_source)
+         model_source_of_yojson "modelSource" _list path;
      model_endpoint =
        value_for_key_or ~default:"" sage_maker_endpoint_identifier_of_yojson "modelEndpoint" _list
          path;
@@ -1602,7 +1634,10 @@ let get_model_version_request_of_yojson tree path =
   ({
      model_version_number =
        value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : get_model_version_request)
@@ -1994,7 +2029,7 @@ let async_job_status_of_yojson (tree : t) path =
     | `String "CANCEL_IN_PROGRESS" -> CANCEL_IN_PROGRESS
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "IN_PROGRESS_INITIALIZING" -> IN_PROGRESS_INITIALIZING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AsyncJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AsyncJobStatus")
      : async_job_status)
     : async_job_status)
@@ -2228,7 +2263,10 @@ let delete_model_version_request_of_yojson tree path =
   ({
      model_version_number =
        value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : delete_model_version_request)
@@ -2240,7 +2278,10 @@ let delete_model_result_of_yojson tree path =
 let delete_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : delete_model_request)
@@ -2381,8 +2422,14 @@ let create_variable_request_of_yojson tree path =
      variable_type = option_of_yojson (value_for_key string__of_yojson "variableType") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "description") _list path;
      default_value = value_for_key_or ~default:"" string__of_yojson "defaultValue" _list path;
-     data_source = value_for_key data_source_of_yojson "dataSource" _list path;
-     data_type = value_for_key data_type_of_yojson "dataType" _list path;
+     data_source =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_source)
+         data_source_of_yojson "dataSource" _list path;
+     data_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_type)
+         data_type_of_yojson "dataType" _list path;
      name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
    }
     : create_variable_request)
@@ -2398,7 +2445,10 @@ let create_rule_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      outcomes =
        value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "outcomes" _list path;
-     language = value_for_key language_of_yojson "language" _list path;
+     language =
+       value_for_key_or
+         ~default:(Unknown_value "" : language)
+         language_of_yojson "language" _list path;
      expression = value_for_key_or ~default:"" rule_expression_of_yojson "expression" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
@@ -2436,8 +2486,13 @@ let create_model_version_request_of_yojson tree path =
          ~default:({ label_schema = None; model_variables = [] } : training_data_schema)
          training_data_schema_of_yojson "trainingDataSchema" _list path;
      training_data_source =
-       value_for_key training_data_source_enum_of_yojson "trainingDataSource" _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : training_data_source_enum)
+         training_data_source_enum_of_yojson "trainingDataSource" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : create_model_version_request)
@@ -2452,7 +2507,10 @@ let create_model_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      event_type_name = value_for_key_or ~default:"" string__of_yojson "eventTypeName" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
+     model_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : model_type_enum)
+         model_type_enum_of_yojson "modelType" _list path;
      model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : create_model_request)

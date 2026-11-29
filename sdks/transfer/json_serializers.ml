@@ -8,6 +8,7 @@ let workflow_step_type_to_yojson (x : workflow_step_type) =
   | TAG -> `String "TAG"
   | CUSTOM -> `String "CUSTOM"
   | COPY -> `String "COPY"
+  | Unknown_value v -> `String v
 
 let workflow_step_name_to_yojson = string_to_yojson
 let s3_bucket_to_yojson = string_to_yojson
@@ -38,7 +39,7 @@ let input_file_location_to_yojson (x : input_file_location) =
     ]
 
 let overwrite_existing_to_yojson (x : overwrite_existing) =
-  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE"
+  match x with FALSE -> `String "FALSE" | TRUE -> `String "TRUE" | Unknown_value v -> `String v
 
 let source_file_location_to_yojson = string_to_yojson
 
@@ -88,7 +89,8 @@ let tag_step_details_to_yojson (x : tag_step_details) =
       ("Name", option_to_yojson workflow_step_name_to_yojson x.name);
     ]
 
-let encryption_type_to_yojson (x : encryption_type) = match x with PGP -> `String "PGP"
+let encryption_type_to_yojson (x : encryption_type) =
+  match x with PGP -> `String "PGP" | Unknown_value v -> `String v
 
 let decrypt_step_details_to_yojson (x : decrypt_step_details) =
   assoc_to_yojson
@@ -138,7 +140,10 @@ let workflow_details_to_yojson (x : workflow_details) =
 let workflow_description_to_yojson = string_to_yojson
 
 let web_app_vpc_endpoint_ip_address_type_to_yojson (x : web_app_vpc_endpoint_ip_address_type) =
-  match x with DUALSTACK -> `String "DUALSTACK" | IPV4 -> `String "IPV4"
+  match x with
+  | DUALSTACK -> `String "DUALSTACK"
+  | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
 let subnet_id_to_yojson = string_to_yojson
 let subnet_ids_to_yojson tree = list_to_yojson subnet_id_to_yojson tree
@@ -161,6 +166,7 @@ let web_app_unit_count_to_yojson = int_to_yojson
 let web_app_units_to_yojson (x : web_app_units) =
   match x with
   | Provisioned arg -> assoc_to_yojson [ ("Provisioned", Some (web_app_unit_count_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "web_app_units: Unknown_value has no value to serialise"
 
 let web_app_title_to_yojson = string_to_yojson
 let web_app_logo_file_to_yojson = blob_to_yojson
@@ -177,18 +183,27 @@ let web_app_identity_provider_details_to_yojson (x : web_app_identity_provider_d
   match x with
   | IdentityCenterConfig arg ->
       assoc_to_yojson [ ("IdentityCenterConfig", Some (identity_center_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "web_app_identity_provider_details: Unknown_value has no value to serialise"
 
 let web_app_id_to_yojson = string_to_yojson
 let web_app_favicon_file_to_yojson = blob_to_yojson
 
 let web_app_endpoint_type_to_yojson (x : web_app_endpoint_type) =
-  match x with VPC -> `String "VPC" | PUBLIC -> `String "PUBLIC"
+  match x with VPC -> `String "VPC" | PUBLIC -> `String "PUBLIC" | Unknown_value v -> `String v
 
 let web_app_endpoint_policy_to_yojson (x : web_app_endpoint_policy) =
-  match x with STANDARD -> `String "STANDARD" | FIPS -> `String "FIPS"
+  match x with
+  | STANDARD -> `String "STANDARD"
+  | FIPS -> `String "FIPS"
+  | Unknown_value v -> `String v
 
 let web_app_endpoint_details_to_yojson (x : web_app_endpoint_details) =
-  match x with Vpc arg -> assoc_to_yojson [ ("Vpc", Some (web_app_vpc_config_to_yojson arg)) ]
+  match x with
+  | Vpc arg -> assoc_to_yojson [ ("Vpc", Some (web_app_vpc_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "web_app_endpoint_details: Unknown_value has no value to serialise"
 
 let web_app_endpoint_to_yojson = string_to_yojson
 let web_app_access_endpoint_to_yojson = string_to_yojson
@@ -230,10 +245,15 @@ let update_web_app_identity_provider_details_to_yojson
   | IdentityCenterConfig arg ->
       assoc_to_yojson
         [ ("IdentityCenterConfig", Some (update_web_app_identity_center_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "update_web_app_identity_provider_details: Unknown_value has no value to serialise"
 
 let update_web_app_endpoint_details_to_yojson (x : update_web_app_endpoint_details) =
   match x with
   | Vpc arg -> assoc_to_yojson [ ("Vpc", Some (update_web_app_vpc_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "update_web_app_endpoint_details: Unknown_value has no value to serialise"
 
 let update_web_app_request_to_yojson (x : update_web_app_request) =
   assoc_to_yojson
@@ -302,13 +322,19 @@ let update_user_response_to_yojson (x : update_user_response) =
 let home_directory_to_yojson = string_to_yojson
 
 let home_directory_type_to_yojson (x : home_directory_type) =
-  match x with LOGICAL -> `String "LOGICAL" | PATH -> `String "PATH"
+  match x with
+  | LOGICAL -> `String "LOGICAL"
+  | PATH -> `String "PATH"
+  | Unknown_value v -> `String v
 
 let map_entry_to_yojson = string_to_yojson
 let map_target_to_yojson = string_to_yojson
 
 let map_type_to_yojson (x : map_type) =
-  match x with DIRECTORY -> `String "DIRECTORY" | FILE -> `String "FILE"
+  match x with
+  | DIRECTORY -> `String "DIRECTORY"
+  | FILE -> `String "FILE"
+  | Unknown_value v -> `String v
 
 let home_directory_map_entry_to_yojson (x : home_directory_map_entry) =
   assoc_to_yojson
@@ -359,11 +385,17 @@ let tls_session_resumption_mode_to_yojson (x : tls_session_resumption_mode) =
   | ENFORCED -> `String "ENFORCED"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let set_stat_option_to_yojson (x : set_stat_option) =
-  match x with ENABLE_NO_OP -> `String "ENABLE_NO_OP" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | ENABLE_NO_OP -> `String "ENABLE_NO_OP"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
-let as2_transport_to_yojson (x : as2_transport) = match x with HTTP -> `String "HTTP"
+let as2_transport_to_yojson (x : as2_transport) =
+  match x with HTTP -> `String "HTTP" | Unknown_value v -> `String v
+
 let as2_transports_to_yojson tree = list_to_yojson as2_transport_to_yojson tree
 
 let protocol_details_to_yojson (x : protocol_details) =
@@ -395,6 +427,7 @@ let endpoint_type_to_yojson (x : endpoint_type) =
   | VPC_ENDPOINT -> `String "VPC_ENDPOINT"
   | VPC -> `String "VPC"
   | PUBLIC -> `String "PUBLIC"
+  | Unknown_value v -> `String v
 
 let host_key_to_yojson = string_to_yojson
 let directory_id_to_yojson = string_to_yojson
@@ -406,6 +439,7 @@ let sftp_authentication_methods_to_yojson (x : sftp_authentication_methods) =
   | PUBLIC_KEY_OR_PASSWORD -> `String "PUBLIC_KEY_OR_PASSWORD"
   | PUBLIC_KEY -> `String "PUBLIC_KEY"
   | PASSWORD -> `String "PASSWORD"
+  | Unknown_value v -> `String v
 
 let identity_provider_details_to_yojson (x : identity_provider_details) =
   assoc_to_yojson
@@ -428,6 +462,7 @@ let protocol_to_yojson (x : protocol) =
   | FTPS -> `String "FTPS"
   | FTP -> `String "FTP"
   | SFTP -> `String "SFTP"
+  | Unknown_value v -> `String v
 
 let protocols_to_yojson tree = list_to_yojson protocol_to_yojson tree
 let security_policy_name_to_yojson = string_to_yojson
@@ -435,7 +470,10 @@ let arn_to_yojson = string_to_yojson
 let structured_log_destinations_to_yojson tree = list_to_yojson arn_to_yojson tree
 
 let directory_listing_optimization_to_yojson (x : directory_listing_optimization) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let s3_storage_options_to_yojson (x : s3_storage_options) =
   assoc_to_yojson
@@ -446,7 +484,10 @@ let s3_storage_options_to_yojson (x : s3_storage_options) =
     ]
 
 let ip_address_type_to_yojson (x : ip_address_type) =
-  match x with DUALSTACK -> `String "DUALSTACK" | IPV4 -> `String "IPV4"
+  match x with
+  | DUALSTACK -> `String "DUALSTACK"
+  | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
 let identity_provider_type_to_yojson (x : identity_provider_type) =
   match x with
@@ -454,6 +495,7 @@ let identity_provider_type_to_yojson (x : identity_provider_type) =
   | AWS_DIRECTORY_SERVICE -> `String "AWS_DIRECTORY_SERVICE"
   | API_GATEWAY -> `String "API_GATEWAY"
   | SERVICE_MANAGED -> `String "SERVICE_MANAGED"
+  | Unknown_value v -> `String v
 
 let update_server_request_to_yojson (x : update_server_request) =
   assoc_to_yojson
@@ -546,7 +588,10 @@ let update_connector_response_to_yojson (x : update_connector_response) =
 let message_subject_to_yojson = string_to_yojson
 
 let compression_enum_to_yojson (x : compression_enum) =
-  match x with DISABLED -> `String "DISABLED" | ZLIB -> `String "ZLIB"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ZLIB -> `String "ZLIB"
+  | Unknown_value v -> `String v
 
 let encryption_alg_to_yojson (x : encryption_alg) =
   match x with
@@ -555,6 +600,7 @@ let encryption_alg_to_yojson (x : encryption_alg) =
   | AES256_CBC -> `String "AES256_CBC"
   | AES192_CBC -> `String "AES192_CBC"
   | AES128_CBC -> `String "AES128_CBC"
+  | Unknown_value v -> `String v
 
 let signing_alg_to_yojson (x : signing_alg) =
   match x with
@@ -563,6 +609,7 @@ let signing_alg_to_yojson (x : signing_alg) =
   | SHA512 -> `String "SHA512"
   | SHA384 -> `String "SHA384"
   | SHA256 -> `String "SHA256"
+  | Unknown_value v -> `String v
 
 let mdn_signing_alg_to_yojson (x : mdn_signing_alg) =
   match x with
@@ -572,14 +619,22 @@ let mdn_signing_alg_to_yojson (x : mdn_signing_alg) =
   | SHA512 -> `String "SHA512"
   | SHA384 -> `String "SHA384"
   | SHA256 -> `String "SHA256"
+  | Unknown_value v -> `String v
 
 let mdn_response_to_yojson (x : mdn_response) =
-  match x with ASYNC -> `String "ASYNC" | NONE -> `String "NONE" | SYNC -> `String "SYNC"
+  match x with
+  | ASYNC -> `String "ASYNC"
+  | NONE -> `String "NONE"
+  | SYNC -> `String "SYNC"
+  | Unknown_value v -> `String v
 
 let as2_connector_secret_id_to_yojson = string_to_yojson
 
 let preserve_content_type_to_yojson (x : preserve_content_type) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let as2_async_mdn_server_ids_to_yojson tree = list_to_yojson server_id_to_yojson tree
 
@@ -634,9 +689,14 @@ let update_connector_egress_config_to_yojson (x : update_connector_egress_config
   | VpcLattice arg ->
       assoc_to_yojson
         [ ("VpcLattice", Some (update_connector_vpc_lattice_egress_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "update_connector_egress_config: Unknown_value has no value to serialise"
 
 let connectors_ip_address_type_to_yojson (x : connectors_ip_address_type) =
-  match x with DUALSTACK -> `String "DUALSTACK" | IPV4 -> `String "IPV4"
+  match x with
+  | DUALSTACK -> `String "DUALSTACK"
+  | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
 let update_connector_request_to_yojson (x : update_connector_request) =
   assoc_to_yojson
@@ -674,13 +734,22 @@ let update_agreement_response_to_yojson (x : update_agreement_response) =
   assoc_to_yojson [ ("AgreementId", Some (agreement_id_to_yojson x.agreement_id)) ]
 
 let agreement_status_type_to_yojson (x : agreement_status_type) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let preserve_filename_type_to_yojson (x : preserve_filename_type) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let enforce_message_signing_type_to_yojson (x : enforce_message_signing_type) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let custom_directories_type_to_yojson (x : custom_directories_type) =
   assoc_to_yojson
@@ -745,6 +814,7 @@ let transfer_table_status_to_yojson (x : transfer_table_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let response_to_yojson = string_to_yojson
 let status_code_to_yojson = int_to_yojson
@@ -888,7 +958,10 @@ let execution_id_to_yojson = string_to_yojson
 let callback_token_to_yojson = string_to_yojson
 
 let custom_step_status_to_yojson (x : custom_step_status) =
-  match x with FAILURE -> `String "FAILURE" | SUCCESS -> `String "SUCCESS"
+  match x with
+  | FAILURE -> `String "FAILURE"
+  | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let send_workflow_step_state_request_to_yojson (x : send_workflow_step_state_request) =
   assoc_to_yojson
@@ -1030,6 +1103,7 @@ let execution_status_to_yojson (x : execution_status) =
   | EXCEPTION -> `String "EXCEPTION"
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let listed_execution_to_yojson (x : listed_execution) =
   assoc_to_yojson
@@ -1126,10 +1200,13 @@ let security_policy_option_to_yojson = string_to_yojson
 let security_policy_options_to_yojson tree = list_to_yojson security_policy_option_to_yojson tree
 
 let security_policy_resource_type_to_yojson (x : security_policy_resource_type) =
-  match x with CONNECTOR -> `String "CONNECTOR" | SERVER -> `String "SERVER"
+  match x with
+  | CONNECTOR -> `String "CONNECTOR"
+  | SERVER -> `String "SERVER"
+  | Unknown_value v -> `String v
 
 let security_policy_protocol_to_yojson (x : security_policy_protocol) =
-  match x with FTPS -> `String "FTPS" | SFTP -> `String "SFTP"
+  match x with FTPS -> `String "FTPS" | SFTP -> `String "SFTP" | Unknown_value v -> `String v
 
 let security_policy_protocols_to_yojson tree =
   list_to_yojson security_policy_protocol_to_yojson tree
@@ -1200,6 +1277,7 @@ let execution_error_type_to_yojson (x : execution_error_type) =
   | THROTTLED -> `String "THROTTLED"
   | CUSTOM_STEP_FAILED -> `String "CUSTOM_STEP_FAILED"
   | PERMISSION_DENIED -> `String "PERMISSION_DENIED"
+  | Unknown_value v -> `String v
 
 let execution_error_message_to_yojson = string_to_yojson
 
@@ -1333,6 +1411,7 @@ let state_to_yojson (x : state) =
   | STARTING -> `String "STARTING"
   | ONLINE -> `String "ONLINE"
   | OFFLINE -> `String "OFFLINE"
+  | Unknown_value v -> `String v
 
 let ssh_public_key_to_yojson (x : ssh_public_key) =
   assoc_to_yojson
@@ -1350,7 +1429,10 @@ let service_managed_egress_ip_addresses_to_yojson tree =
   list_to_yojson service_managed_egress_ip_address_to_yojson tree
 
 let profile_type_to_yojson (x : profile_type) =
-  match x with PARTNER -> `String "PARTNER" | LOCAL -> `String "LOCAL"
+  match x with
+  | PARTNER -> `String "PARTNER"
+  | LOCAL -> `String "LOCAL"
+  | Unknown_value v -> `String v
 
 let private_key_type_to_yojson = string_to_yojson
 
@@ -1388,7 +1470,9 @@ let listed_user_to_yojson (x : listed_user) =
     ]
 
 let listed_users_to_yojson tree = list_to_yojson listed_user_to_yojson tree
-let domain_to_yojson (x : domain) = match x with EFS -> `String "EFS" | S3 -> `String "S3"
+
+let domain_to_yojson (x : domain) =
+  match x with EFS -> `String "EFS" | S3 -> `String "S3" | Unknown_value v -> `String v
 
 let listed_server_to_yojson (x : listed_server) =
   assoc_to_yojson
@@ -1433,17 +1517,20 @@ let certificate_usage_type_to_yojson (x : certificate_usage_type) =
   | TLS -> `String "TLS"
   | ENCRYPTION -> `String "ENCRYPTION"
   | SIGNING -> `String "SIGNING"
+  | Unknown_value v -> `String v
 
 let certificate_status_type_to_yojson (x : certificate_status_type) =
   match x with
   | INACTIVE -> `String "INACTIVE"
   | PENDING_ROTATION -> `String "PENDING_ROTATION"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let certificate_type_to_yojson (x : certificate_type) =
   match x with
   | CERTIFICATE_WITH_PRIVATE_KEY -> `String "CERTIFICATE_WITH_PRIVATE_KEY"
   | CERTIFICATE -> `String "CERTIFICATE"
+  | Unknown_value v -> `String v
 
 let listed_certificate_to_yojson (x : listed_certificate) =
   assoc_to_yojson
@@ -1645,10 +1732,16 @@ let described_web_app_identity_provider_details_to_yojson
   | IdentityCenterConfig arg ->
       assoc_to_yojson
         [ ("IdentityCenterConfig", Some (described_identity_center_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "described_web_app_identity_provider_details: Unknown_value has no value to serialise"
 
 let described_web_app_endpoint_details_to_yojson (x : described_web_app_endpoint_details) =
   match x with
   | Vpc arg -> assoc_to_yojson [ ("Vpc", Some (described_web_app_vpc_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "described_web_app_endpoint_details: Unknown_value has no value to serialise"
 
 let described_web_app_customization_to_yojson (x : described_web_app_customization) =
   assoc_to_yojson
@@ -1758,9 +1851,15 @@ let described_connector_egress_config_to_yojson (x : described_connector_egress_
   | VpcLattice arg ->
       assoc_to_yojson
         [ ("VpcLattice", Some (described_connector_vpc_lattice_egress_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "described_connector_egress_config: Unknown_value has no value to serialise"
 
 let connector_egress_type_to_yojson (x : connector_egress_type) =
-  match x with VPC_LATTICE -> `String "VPC_LATTICE" | SERVICE_MANAGED -> `String "SERVICE_MANAGED"
+  match x with
+  | VPC_LATTICE -> `String "VPC_LATTICE"
+  | SERVICE_MANAGED -> `String "SERVICE_MANAGED"
+  | Unknown_value v -> `String v
 
 let connector_error_message_to_yojson = string_to_yojson
 
@@ -1769,6 +1868,7 @@ let connector_status_to_yojson (x : connector_status) =
   | PENDING -> `String "PENDING"
   | ERRORED -> `String "ERRORED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let described_connector_to_yojson (x : described_connector) =
   assoc_to_yojson
@@ -2050,6 +2150,8 @@ let connector_egress_config_to_yojson (x : connector_egress_config) =
   match x with
   | VpcLattice arg ->
       assoc_to_yojson [ ("VpcLattice", Some (connector_vpc_lattice_egress_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "connector_egress_config: Unknown_value has no value to serialise"
 
 let create_connector_request_to_yojson (x : create_connector_request) =
   assoc_to_yojson

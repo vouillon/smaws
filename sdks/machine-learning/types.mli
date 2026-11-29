@@ -130,6 +130,7 @@ type nonrec taggable_resource_type =
   | EVALUATION [@ocaml.doc ""]
   | DATASOURCE [@ocaml.doc ""]
   | BATCH_PREDICTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -155,7 +156,10 @@ type nonrec tag_limit_exceeded_exception = { message : error_message option [@oc
 
 type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
 
-type nonrec sort_order = DSC [@ocaml.doc ""] | ASC [@ocaml.doc ""]
+type nonrec sort_order =
+  | DSC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The sort order specified in a listing condition. Possible values include the following:\n\n\
   \ \n\
@@ -411,6 +415,7 @@ type nonrec realtime_endpoint_status =
   | UPDATING [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_type = int [@@ocaml.doc ""]
@@ -636,7 +641,10 @@ type nonrec predictor_not_mounted_exception = { message : error_message option [
 
 type nonrec details_value = string [@@ocaml.doc ""]
 
-type nonrec details_attributes = ALGORITHM [@ocaml.doc ""] | PREDICTIVE_MODEL_TYPE [@ocaml.doc ""]
+type nonrec details_attributes =
+  | ALGORITHM [@ocaml.doc ""]
+  | PREDICTIVE_MODEL_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Contains the key values of {!type-details_map}:\n\n\
   \ \n\
@@ -718,6 +726,7 @@ type nonrec entity_status =
   | FAILED [@ocaml.doc ""]
   | INPROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Object status with the following possible values:\n\n\
   \ \n\
@@ -725,7 +734,9 @@ type nonrec entity_status =
 
 type nonrec long_type = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec algorithm = SGD [@ocaml.doc ""]
+type nonrec algorithm =
+  | SGD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The function used to train an {!type-ml_model}. Training choices supported by Amazon ML include \
    the following:\n\n\
@@ -737,6 +748,7 @@ type nonrec ml_model_type =
   | MULTICLASS [@ocaml.doc ""]
   | BINARY [@ocaml.doc ""]
   | REGRESSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ml_model = {
@@ -844,6 +856,7 @@ type nonrec ml_model_filter_variable =
   | STATUS [@ocaml.doc ""]
   | LAST_UPDATED_AT [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_tag_exception = { message : error_message option [@ocaml.doc ""] }
@@ -1306,6 +1319,7 @@ type nonrec evaluation_filter_variable =
   | STATUS [@ocaml.doc ""]
   | LAST_UPDATED_AT [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "A list of the variables to use in searching or filtering {!type-evaluation}.\n\n\
   \ \n\
@@ -1576,6 +1590,7 @@ type nonrec data_source_filter_variable =
   | STATUS [@ocaml.doc ""]
   | LAST_UPDATED_AT [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "A list of the variables to use in searching or filtering {!type-data_source}.\n\n\
   \ \n\
@@ -1734,6 +1749,7 @@ type nonrec batch_prediction_filter_variable =
   | STATUS [@ocaml.doc ""]
   | LAST_UPDATED_AT [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "A list of the variables to use in searching or filtering {!type-batch_prediction}.\n\n\
   \ \n\

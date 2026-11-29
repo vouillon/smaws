@@ -43,6 +43,7 @@ let web_crawler_mode_to_yojson (x : web_crawler_mode) =
   | EVERYTHING -> `String "EVERYTHING"
   | SUBDOMAINS -> `String "SUBDOMAINS"
   | HOST_ONLY -> `String "HOST_ONLY"
+  | Unknown_value v -> `String v
 
 let seed_url_to_yojson = string_to_yojson
 let seed_url_list_to_yojson tree = list_to_yojson seed_url_to_yojson tree
@@ -129,7 +130,9 @@ let web_crawler_configuration_to_yojson (x : web_crawler_configuration) =
 let warning_message_to_yojson = string_to_yojson
 
 let warning_code_to_yojson (x : warning_code) =
-  match x with QUERY_LANGUAGE_INVALID_SYNTAX -> `String "QUERY_LANGUAGE_INVALID_SYNTAX"
+  match x with
+  | QUERY_LANGUAGE_INVALID_SYNTAX -> `String "QUERY_LANGUAGE_INVALID_SYNTAX"
+  | Unknown_value v -> `String v
 
 let warning_to_yojson (x : warning) =
   assoc_to_yojson
@@ -153,7 +156,10 @@ let validation_exception_to_yojson (x : validation_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let key_location_to_yojson (x : key_location) =
-  match x with SECRET_MANAGER -> `String "SECRET_MANAGER" | URL -> `String "URL"
+  match x with
+  | SECRET_MANAGER -> `String "SECRET_MANAGER"
+  | URL -> `String "URL"
+  | Unknown_value v -> `String v
 
 let url_to_yojson = string_to_yojson
 let role_arn_to_yojson = string_to_yojson
@@ -209,7 +215,10 @@ let user_identity_configuration_to_yojson (x : user_identity_configuration) =
 let user_id_to_yojson = string_to_yojson
 
 let user_group_resolution_mode_to_yojson (x : user_group_resolution_mode) =
-  match x with NONE -> `String "NONE" | AWS_SSO -> `String "AWS_SSO"
+  match x with
+  | NONE -> `String "NONE"
+  | AWS_SSO -> `String "AWS_SSO"
+  | Unknown_value v -> `String v
 
 let user_group_resolution_configuration_to_yojson (x : user_group_resolution_configuration) =
   assoc_to_yojson
@@ -219,7 +228,10 @@ let user_group_resolution_configuration_to_yojson (x : user_group_resolution_con
     ]
 
 let user_context_policy_to_yojson (x : user_context_policy) =
-  match x with USER_TOKEN -> `String "USER_TOKEN" | ATTRIBUTE_FILTER -> `String "ATTRIBUTE_FILTER"
+  match x with
+  | USER_TOKEN -> `String "USER_TOKEN"
+  | ATTRIBUTE_FILTER -> `String "ATTRIBUTE_FILTER"
+  | Unknown_value v -> `String v
 
 let token_to_yojson = string_to_yojson
 let principal_name_to_yojson = string_to_yojson
@@ -286,7 +298,10 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let mode_to_yojson (x : mode) =
-  match x with LEARN_ONLY -> `String "LEARN_ONLY" | ENABLED -> `String "ENABLED"
+  match x with
+  | LEARN_ONLY -> `String "LEARN_ONLY"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 let object_boolean_to_yojson = bool_to_yojson
@@ -304,7 +319,10 @@ let suggestable_config_to_yojson (x : suggestable_config) =
 let suggestable_config_list_to_yojson tree = list_to_yojson suggestable_config_to_yojson tree
 
 let attribute_suggestions_mode_to_yojson (x : attribute_suggestions_mode) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let attribute_suggestions_update_config_to_yojson (x : attribute_suggestions_update_config) =
   assoc_to_yojson
@@ -358,12 +376,16 @@ let document_attribute_value_type_to_yojson (x : document_attribute_value_type) 
   | LONG_VALUE -> `String "LONG_VALUE"
   | STRING_LIST_VALUE -> `String "STRING_LIST_VALUE"
   | STRING_VALUE -> `String "STRING_VALUE"
+  | Unknown_value v -> `String v
 
 let document_metadata_boolean_to_yojson = bool_to_yojson
 let duration_to_yojson = string_to_yojson
 
 let order_to_yojson (x : order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let relevance_to_yojson (x : relevance) =
   assoc_to_yojson
@@ -433,7 +455,10 @@ let featured_results_set_name_to_yojson = string_to_yojson
 let featured_results_set_description_to_yojson = string_to_yojson
 
 let featured_results_set_status_to_yojson (x : featured_results_set_status) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let query_text_to_yojson = string_to_yojson
 let query_text_list_to_yojson tree = list_to_yojson query_text_to_yojson tree
@@ -562,6 +587,7 @@ let share_point_version_to_yojson (x : share_point_version) =
   | SHAREPOINT_ONLINE -> `String "SHAREPOINT_ONLINE"
   | SHAREPOINT_2016 -> `String "SHAREPOINT_2016"
   | SHAREPOINT_2013 -> `String "SHAREPOINT_2013"
+  | Unknown_value v -> `String v
 
 let share_point_url_list_to_yojson tree = list_to_yojson url_to_yojson tree
 let subnet_id_to_yojson = string_to_yojson
@@ -576,7 +602,10 @@ let data_source_vpc_configuration_to_yojson (x : data_source_vpc_configuration) 
     ]
 
 let share_point_online_authentication_type_to_yojson (x : share_point_online_authentication_type) =
-  match x with OAUTH2 -> `String "OAUTH2" | HTTP_BASIC -> `String "HTTP_BASIC"
+  match x with
+  | OAUTH2 -> `String "OAUTH2"
+  | HTTP_BASIC -> `String "HTTP_BASIC"
+  | Unknown_value v -> `String v
 
 let share_point_configuration_to_yojson (x : share_point_configuration) =
   assoc_to_yojson
@@ -609,6 +638,7 @@ let database_engine_type_to_yojson (x : database_engine_type) =
   | RDS_MYSQL -> `String "RDS_MYSQL"
   | RDS_AURORA_POSTGRESQL -> `String "RDS_AURORA_POSTGRESQL"
   | RDS_AURORA_MYSQL -> `String "RDS_AURORA_MYSQL"
+  | Unknown_value v -> `String v
 
 let database_host_to_yojson = string_to_yojson
 let database_port_to_yojson = int_to_yojson
@@ -646,7 +676,10 @@ let acl_configuration_to_yojson (x : acl_configuration) =
     [ ("AllowedGroupsColumnName", Some (column_name_to_yojson x.allowed_groups_column_name)) ]
 
 let query_identifiers_enclosing_option_to_yojson (x : query_identifiers_enclosing_option) =
-  match x with NONE -> `String "NONE" | DOUBLE_QUOTES -> `String "DOUBLE_QUOTES"
+  match x with
+  | NONE -> `String "NONE"
+  | DOUBLE_QUOTES -> `String "DOUBLE_QUOTES"
+  | Unknown_value v -> `String v
 
 let sql_configuration_to_yojson (x : sql_configuration) =
   assoc_to_yojson
@@ -688,6 +721,7 @@ let salesforce_standard_object_name_to_yojson (x : salesforce_standard_object_na
   | CASE -> `String "CASE"
   | CAMPAIGN -> `String "CAMPAIGN"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let salesforce_standard_object_configuration_to_yojson
     (x : salesforce_standard_object_configuration) =
@@ -709,6 +743,7 @@ let salesforce_knowledge_article_state_to_yojson (x : salesforce_knowledge_artic
   | ARCHIVED -> `String "ARCHIVED"
   | PUBLISHED -> `String "PUBLISHED"
   | DRAFT -> `String "DRAFT"
+  | Unknown_value v -> `String v
 
 let salesforce_knowledge_article_state_list_to_yojson tree =
   list_to_yojson salesforce_knowledge_article_state_to_yojson tree
@@ -756,7 +791,10 @@ let salesforce_knowledge_article_configuration_to_yojson
 
 let salesforce_chatter_feed_include_filter_type_to_yojson
     (x : salesforce_chatter_feed_include_filter_type) =
-  match x with STANDARD_USER -> `String "STANDARD_USER" | ACTIVE_USER -> `String "ACTIVE_USER"
+  match x with
+  | STANDARD_USER -> `String "STANDARD_USER"
+  | ACTIVE_USER -> `String "ACTIVE_USER"
+  | Unknown_value v -> `String v
 
 let salesforce_chatter_feed_include_filter_types_to_yojson tree =
   list_to_yojson salesforce_chatter_feed_include_filter_type_to_yojson tree
@@ -839,7 +877,10 @@ let one_drive_configuration_to_yojson (x : one_drive_configuration) =
 let service_now_host_url_to_yojson = string_to_yojson
 
 let service_now_build_version_type_to_yojson (x : service_now_build_version_type) =
-  match x with OTHERS -> `String "OTHERS" | LONDON -> `String "LONDON"
+  match x with
+  | OTHERS -> `String "OTHERS"
+  | LONDON -> `String "LONDON"
+  | Unknown_value v -> `String v
 
 let service_now_knowledge_article_filter_query_to_yojson = string_to_yojson
 
@@ -882,7 +923,10 @@ let service_now_service_catalog_configuration_to_yojson
     ]
 
 let service_now_authentication_type_to_yojson (x : service_now_authentication_type) =
-  match x with OAUTH2 -> `String "OAUTH2" | HTTP_BASIC -> `String "HTTP_BASIC"
+  match x with
+  | OAUTH2 -> `String "OAUTH2"
+  | HTTP_BASIC -> `String "HTTP_BASIC"
+  | Unknown_value v -> `String v
 
 let service_now_configuration_to_yojson (x : service_now_configuration) =
   assoc_to_yojson
@@ -902,7 +946,10 @@ let service_now_configuration_to_yojson (x : service_now_configuration) =
     ]
 
 let confluence_version_to_yojson (x : confluence_version) =
-  match x with SERVER -> `String "SERVER" | CLOUD -> `String "CLOUD"
+  match x with
+  | SERVER -> `String "SERVER"
+  | CLOUD -> `String "CLOUD"
+  | Unknown_value v -> `String v
 
 let confluence_space_identifier_to_yojson = string_to_yojson
 let confluence_space_list_to_yojson tree = list_to_yojson confluence_space_identifier_to_yojson tree
@@ -913,6 +960,7 @@ let confluence_space_field_name_to_yojson (x : confluence_space_field_name) =
   | SPACE_KEY -> `String "SPACE_KEY"
   | ITEM_TYPE -> `String "ITEM_TYPE"
   | DISPLAY_URL -> `String "DISPLAY_URL"
+  | Unknown_value v -> `String v
 
 let confluence_space_to_index_field_mapping_to_yojson (x : confluence_space_to_index_field_mapping)
     =
@@ -953,6 +1001,7 @@ let confluence_page_field_name_to_yojson (x : confluence_page_field_name) =
   | CREATED_DATE -> `String "CREATED_DATE"
   | CONTENT_STATUS -> `String "CONTENT_STATUS"
   | AUTHOR -> `String "AUTHOR"
+  | Unknown_value v -> `String v
 
 let confluence_page_to_index_field_mapping_to_yojson (x : confluence_page_to_index_field_mapping) =
   assoc_to_yojson
@@ -985,6 +1034,7 @@ let confluence_blog_field_name_to_yojson (x : confluence_blog_field_name) =
   | ITEM_TYPE -> `String "ITEM_TYPE"
   | DISPLAY_URL -> `String "DISPLAY_URL"
   | AUTHOR -> `String "AUTHOR"
+  | Unknown_value v -> `String v
 
 let confluence_blog_to_index_field_mapping_to_yojson (x : confluence_blog_to_index_field_mapping) =
   assoc_to_yojson
@@ -1019,6 +1069,7 @@ let confluence_attachment_field_name_to_yojson (x : confluence_attachment_field_
   | CREATED_DATE -> `String "CREATED_DATE"
   | CONTENT_TYPE -> `String "CONTENT_TYPE"
   | AUTHOR -> `String "AUTHOR"
+  | Unknown_value v -> `String v
 
 let confluence_attachment_to_index_field_mapping_to_yojson
     (x : confluence_attachment_to_index_field_mapping) =
@@ -1044,7 +1095,10 @@ let confluence_attachment_configuration_to_yojson (x : confluence_attachment_con
     ]
 
 let confluence_authentication_type_to_yojson (x : confluence_authentication_type) =
-  match x with PAT -> `String "PAT" | HTTP_BASIC -> `String "HTTP_BASIC"
+  match x with
+  | PAT -> `String "PAT"
+  | HTTP_BASIC -> `String "HTTP_BASIC"
+  | Unknown_value v -> `String v
 
 let confluence_configuration_to_yojson (x : confluence_configuration) =
   assoc_to_yojson
@@ -1097,7 +1151,7 @@ let google_drive_configuration_to_yojson (x : google_drive_configuration) =
 let file_system_id_to_yojson = string_to_yojson
 
 let fsx_file_system_type_to_yojson (x : fsx_file_system_type) =
-  match x with WINDOWS -> `String "WINDOWS"
+  match x with WINDOWS -> `String "WINDOWS" | Unknown_value v -> `String v
 
 let fsx_configuration_to_yojson (x : fsx_configuration) =
   assoc_to_yojson
@@ -1122,6 +1176,7 @@ let slack_entity_to_yojson (x : slack_entity) =
   | GROUP_MESSAGE -> `String "GROUP_MESSAGE"
   | PRIVATE_CHANNEL -> `String "PRIVATE_CHANNEL"
   | PUBLIC_CHANNEL -> `String "PUBLIC_CHANNEL"
+  | Unknown_value v -> `String v
 
 let slack_entity_list_to_yojson tree = list_to_yojson slack_entity_to_yojson tree
 let since_crawl_date_to_yojson = string_to_yojson
@@ -1223,6 +1278,7 @@ let issue_sub_entity_to_yojson (x : issue_sub_entity) =
   | WORKLOGS -> `String "WORKLOGS"
   | ATTACHMENTS -> `String "ATTACHMENTS"
   | COMMENTS -> `String "COMMENTS"
+  | Unknown_value v -> `String v
 
 let issue_sub_entity_filter_to_yojson tree = list_to_yojson issue_sub_entity_to_yojson tree
 
@@ -1277,7 +1333,10 @@ let on_premise_configuration_to_yojson (x : on_premise_configuration) =
     ]
 
 let type__to_yojson (x : type_) =
-  match x with ON_PREMISE -> `String "ON_PREMISE" | SAAS -> `String "SAAS"
+  match x with
+  | ON_PREMISE -> `String "ON_PREMISE"
+  | SAAS -> `String "SAAS"
+  | Unknown_value v -> `String v
 
 let git_hub_document_crawl_properties_to_yojson (x : git_hub_document_crawl_properties) =
   assoc_to_yojson
@@ -1358,6 +1417,7 @@ let alfresco_entity_to_yojson (x : alfresco_entity) =
   | DocumentLibrary -> `String "documentLibrary"
   | Blog -> `String "blog"
   | Wiki -> `String "wiki"
+  | Unknown_value v -> `String v
 
 let entity_filter_to_yojson tree = list_to_yojson alfresco_entity_to_yojson tree
 
@@ -1442,6 +1502,7 @@ let condition_operator_to_yojson (x : condition_operator) =
   | LessThan -> `String "LessThan"
   | GreaterThanOrEquals -> `String "GreaterThanOrEquals"
   | GreaterThan -> `String "GreaterThan"
+  | Unknown_value v -> `String v
 
 let document_attribute_string_value_to_yojson = string_to_yojson
 let document_attribute_string_list_value_to_yojson tree = list_to_yojson string__to_yojson tree
@@ -1537,10 +1598,10 @@ let access_control_configuration_id_to_yojson = string_to_yojson
 let access_control_configuration_name_to_yojson = string_to_yojson
 
 let principal_type_to_yojson (x : principal_type) =
-  match x with GROUP -> `String "GROUP" | USER -> `String "USER"
+  match x with GROUP -> `String "GROUP" | USER -> `String "USER" | Unknown_value v -> `String v
 
 let read_access_type_to_yojson (x : read_access_type) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let principal_to_yojson (x : principal) =
   assoc_to_yojson
@@ -1605,6 +1666,7 @@ let thesaurus_status_to_yojson (x : thesaurus_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let thesaurus_summary_to_yojson (x : thesaurus_summary) =
   assoc_to_yojson
@@ -1619,7 +1681,10 @@ let thesaurus_summary_to_yojson (x : thesaurus_summary) =
 let thesaurus_summary_items_to_yojson tree = list_to_yojson thesaurus_summary_to_yojson tree
 
 let highlight_type_to_yojson (x : highlight_type) =
-  match x with THESAURUS_SYNONYM -> `String "THESAURUS_SYNONYM" | STANDARD -> `String "STANDARD"
+  match x with
+  | THESAURUS_SYNONYM -> `String "THESAURUS_SYNONYM"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let highlight_to_yojson (x : highlight) =
   assoc_to_yojson
@@ -1709,7 +1774,10 @@ let suggestion_value_to_yojson (x : suggestion_value) =
   assoc_to_yojson [ ("Text", option_to_yojson suggestion_text_with_highlights_to_yojson x.text) ]
 
 let suggestion_type_to_yojson (x : suggestion_type) =
-  match x with DOCUMENT_ATTRIBUTES -> `String "DOCUMENT_ATTRIBUTES" | QUERY -> `String "QUERY"
+  match x with
+  | DOCUMENT_ATTRIBUTES -> `String "DOCUMENT_ATTRIBUTES"
+  | QUERY -> `String "QUERY"
+  | Unknown_value v -> `String v
 
 let suggestion_types_to_yojson tree = list_to_yojson suggestion_type_to_yojson tree
 let suggestion_query_text_to_yojson = string_to_yojson
@@ -1761,7 +1829,10 @@ let click_feedback_to_yojson (x : click_feedback) =
 let click_feedback_list_to_yojson tree = list_to_yojson click_feedback_to_yojson tree
 
 let relevance_type_to_yojson (x : relevance_type) =
-  match x with NOT_RELEVANT -> `String "NOT_RELEVANT" | RELEVANT -> `String "RELEVANT"
+  match x with
+  | NOT_RELEVANT -> `String "NOT_RELEVANT"
+  | RELEVANT -> `String "RELEVANT"
+  | Unknown_value v -> `String v
 
 let relevance_feedback_to_yojson (x : relevance_feedback) =
   assoc_to_yojson
@@ -1796,6 +1867,7 @@ let document_status_to_yojson (x : document_status) =
   | INDEXED -> `String "INDEXED"
   | PROCESSING -> `String "PROCESSING"
   | NOT_FOUND -> `String "NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let status_to_yojson (x : status) =
   assoc_to_yojson
@@ -1846,7 +1918,7 @@ let spell_corrected_query_to_yojson (x : spell_corrected_query) =
 let spell_corrected_query_list_to_yojson tree = list_to_yojson spell_corrected_query_to_yojson tree
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with ASC -> `String "ASC" | DESC -> `String "DESC"
+  match x with ASC -> `String "ASC" | DESC -> `String "DESC" | Unknown_value v -> `String v
 
 let sorting_configuration_to_yojson (x : sorting_configuration) =
   assoc_to_yojson
@@ -1871,6 +1943,7 @@ let score_confidence_to_yojson (x : score_confidence) =
   | MEDIUM -> `String "MEDIUM"
   | HIGH -> `String "HIGH"
   | VERY_HIGH -> `String "VERY_HIGH"
+  | Unknown_value v -> `String v
 
 let score_attributes_to_yojson (x : score_attributes) =
   assoc_to_yojson
@@ -1948,7 +2021,10 @@ let resource_already_exist_exception_to_yojson (x : resource_already_exist_excep
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let query_suggestions_status_to_yojson (x : query_suggestions_status) =
-  match x with UPDATING -> `String "UPDATING" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | UPDATING -> `String "UPDATING"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let query_suggestions_id_to_yojson = string_to_yojson
 
@@ -1960,6 +2036,7 @@ let query_suggestions_block_list_status_to_yojson (x : query_suggestions_block_l
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let query_suggestions_block_list_summary_to_yojson (x : query_suggestions_block_list_summary) =
   assoc_to_yojson
@@ -1980,12 +2057,15 @@ let query_result_type_to_yojson (x : query_result_type) =
   | ANSWER -> `String "ANSWER"
   | QUESTION_ANSWER -> `String "QUESTION_ANSWER"
   | DOCUMENT -> `String "DOCUMENT"
+  | Unknown_value v -> `String v
 
 let query_result_format_to_yojson (x : query_result_format) =
-  match x with TEXT -> `String "TEXT" | TABLE -> `String "TABLE"
+  match x with TEXT -> `String "TEXT" | TABLE -> `String "TABLE" | Unknown_value v -> `String v
 
 let additional_result_attribute_value_type_to_yojson (x : additional_result_attribute_value_type) =
-  match x with TEXT_WITH_HIGHLIGHTS_VALUE -> `String "TEXT_WITH_HIGHLIGHTS_VALUE"
+  match x with
+  | TEXT_WITH_HIGHLIGHTS_VALUE -> `String "TEXT_WITH_HIGHLIGHTS_VALUE"
+  | Unknown_value v -> `String v
 
 let additional_result_attribute_value_to_yojson (x : additional_result_attribute_value) =
   assoc_to_yojson
@@ -2126,6 +2206,7 @@ let missing_attribute_key_strategy_to_yojson (x : missing_attribute_key_strategy
   | EXPAND -> `String "EXPAND"
   | COLLAPSE -> `String "COLLAPSE"
   | IGNORE -> `String "IGNORE"
+  | Unknown_value v -> `String v
 
 let expand_configuration_to_yojson (x : expand_configuration) =
   assoc_to_yojson
@@ -2221,11 +2302,15 @@ let principal_mapping_status_to_yojson (x : principal_mapping_status) =
   | PROCESSING -> `String "PROCESSING"
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let entity_id_to_yojson = string_to_yojson
 
 let persona_to_yojson (x : persona) =
-  match x with VIEWER -> `String "VIEWER" | OWNER -> `String "OWNER"
+  match x with
+  | VIEWER -> `String "VIEWER"
+  | OWNER -> `String "OWNER"
+  | Unknown_value v -> `String v
 
 let personas_summary_to_yojson (x : personas_summary) =
   assoc_to_yojson
@@ -2249,6 +2334,7 @@ let metric_type_to_yojson (x : metric_type) =
   | QUERIES_BY_ZERO_RESULT_RATE -> `String "QUERIES_BY_ZERO_RESULT_RATE"
   | QUERIES_BY_ZERO_CLICK_RATE -> `String "QUERIES_BY_ZERO_CLICK_RATE"
   | QUERIES_BY_COUNT -> `String "QUERIES_BY_COUNT"
+  | Unknown_value v -> `String v
 
 let max_results_integer_for_list_thesauri_request_to_yojson = int_to_yojson
 let max_results_integer_for_list_query_suggestions_block_lists_to_yojson = int_to_yojson
@@ -2320,6 +2406,7 @@ let index_edition_to_yojson (x : index_edition) =
   | GEN_AI_ENTERPRISE_EDITION -> `String "GEN_AI_ENTERPRISE_EDITION"
   | ENTERPRISE_EDITION -> `String "ENTERPRISE_EDITION"
   | DEVELOPER_EDITION -> `String "DEVELOPER_EDITION"
+  | Unknown_value v -> `String v
 
 let index_status_to_yojson (x : index_status) =
   match x with
@@ -2329,6 +2416,7 @@ let index_status_to_yojson (x : index_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let index_configuration_summary_to_yojson (x : index_configuration_summary) =
   assoc_to_yojson
@@ -2424,12 +2512,14 @@ let faq_status_to_yojson (x : faq_status) =
   | ACTIVE -> `String "ACTIVE"
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let faq_file_format_to_yojson (x : faq_file_format) =
   match x with
   | JSON -> `String "JSON"
   | CSV_WITH_HEADER -> `String "CSV_WITH_HEADER"
   | CSV -> `String "CSV"
+  | Unknown_value v -> `String v
 
 let faq_summary_to_yojson (x : faq_summary) =
   assoc_to_yojson
@@ -2467,8 +2557,11 @@ let experience_status_to_yojson (x : experience_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
-let endpoint_type_to_yojson (x : endpoint_type) = match x with HOME -> `String "HOME"
+let endpoint_type_to_yojson (x : endpoint_type) =
+  match x with HOME -> `String "HOME" | Unknown_value v -> `String v
+
 let endpoint_to_yojson = string_to_yojson
 
 let experience_endpoint_to_yojson (x : experience_endpoint) =
@@ -2509,7 +2602,7 @@ let list_experiences_request_to_yojson (x : list_experiences_request) =
     ]
 
 let entity_type_to_yojson (x : entity_type) =
-  match x with GROUP -> `String "GROUP" | USER -> `String "USER"
+  match x with GROUP -> `String "GROUP" | USER -> `String "USER" | Unknown_value v -> `String v
 
 let entity_display_data_to_yojson (x : entity_display_data) =
   assoc_to_yojson
@@ -2586,6 +2679,7 @@ let data_source_type_to_yojson (x : data_source_type) =
   | DATABASE -> `String "DATABASE"
   | SHAREPOINT -> `String "SHAREPOINT"
   | S3 -> `String "S3"
+  | Unknown_value v -> `String v
 
 let data_source_status_to_yojson (x : data_source_status) =
   match x with
@@ -2594,6 +2688,7 @@ let data_source_status_to_yojson (x : data_source_status) =
   | FAILED -> `String "FAILED"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let data_source_summary_to_yojson (x : data_source_summary) =
   assoc_to_yojson
@@ -2635,11 +2730,13 @@ let data_source_sync_job_status_to_yojson (x : data_source_sync_job_status) =
   | SYNCING -> `String "SYNCING"
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let error_code_to_yojson (x : error_code) =
   match x with
   | INVALID_REQUEST -> `String "InvalidRequest"
   | INTERNAL_ERROR -> `String "InternalError"
+  | Unknown_value v -> `String v
 
 let data_source_sync_job_metrics_to_yojson (x : data_source_sync_job_metrics) =
   assoc_to_yojson
@@ -2726,6 +2823,7 @@ let interval_to_yojson (x : interval) =
   | ONE_WEEK_AGO -> `String "ONE_WEEK_AGO"
   | THIS_WEEK -> `String "THIS_WEEK"
   | THIS_MONTH -> `String "THIS_MONTH"
+  | Unknown_value v -> `String v
 
 let indexed_question_answers_count_to_yojson = int_to_yojson
 
@@ -2874,6 +2972,7 @@ let content_type_to_yojson (x : content_type) =
   | MS_WORD -> `String "MS_WORD"
   | HTML -> `String "HTML"
   | PDF -> `String "PDF"
+  | Unknown_value v -> `String v
 
 let document_to_yojson (x : document) =
   assoc_to_yojson

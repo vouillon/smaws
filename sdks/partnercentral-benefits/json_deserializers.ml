@@ -8,8 +8,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -26,8 +25,7 @@ let validation_exception_error_code_of_yojson (tree : t) path =
     | `String "INVALID_STRING_FORMAT" -> INVALID_STRING_FORMAT
     | `String "INVALID_ENUM_VALUE" -> INVALID_ENUM_VALUE
     | `String "REQUIRED_FIELD_MISSING" -> REQUIRED_FIELD_MISSING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionErrorCode")
      : validation_exception_error_code)
     : validation_exception_error_code)
@@ -56,7 +54,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_field_list_of_yojson "FieldList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "Reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "Reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Message" _list path;
@@ -276,8 +277,7 @@ let benefit_application_status_of_yojson (tree : t) path =
     | `String "ACTION_REQUIRED" -> ACTION_REQUIRED
     | `String "IN_REVIEW" -> IN_REVIEW
     | `String "PENDING_SUBMISSION" -> PENDING_SUBMISSION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BenefitApplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BenefitApplicationStatus")
      : benefit_application_status)
     : benefit_application_status)
@@ -292,7 +292,7 @@ let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BENEFIT_ALLOCATION" -> BENEFIT_ALLOCATION
     | `String "OPPORTUNITY" -> OPPORTUNITY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -338,7 +338,7 @@ let fulfillment_type_of_yojson (tree : t) path =
     | `String "ACCESS" -> ACCESS
     | `String "CASH" -> CASH
     | `String "CREDITS" -> CREDITS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FulfillmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FulfillmentType")
      : fulfillment_type)
     : fulfillment_type)
@@ -349,7 +349,7 @@ let benefit_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BenefitStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BenefitStatus")
      : benefit_status)
     : benefit_status)
@@ -524,8 +524,7 @@ let benefit_allocation_status_of_yojson (tree : t) path =
     | `String "FULFILLED" -> FULFILLED
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BenefitAllocationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BenefitAllocationStatus")
      : benefit_allocation_status)
     : benefit_allocation_status)
@@ -625,7 +624,7 @@ let file_type_of_yojson (tree : t) path =
     | `String "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" -> XLSX
     | `String "application/vnd.openxmlformats-officedocument.wordprocessingml.document" -> DOCX
     | `String "application/msword" -> DOC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileType")
      : file_type)
     : file_type)
@@ -814,7 +813,7 @@ let currency_code_of_yojson (tree : t) path =
     | `String "ARS" -> ARS
     | `String "AMD" -> AMD
     | `String "AED" -> AED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyCode")
      : currency_code)
     : currency_code)
@@ -822,7 +821,10 @@ let currency_code_of_yojson (tree : t) path =
 let monetary_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     currency_code = value_for_key currency_code_of_yojson "CurrencyCode" _list path;
+     currency_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency_code)
+         currency_code_of_yojson "CurrencyCode" _list path;
      amount =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Amount" _list path;
@@ -877,11 +879,18 @@ let credit_code_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "IssuedAt" _list path;
-     status = value_for_key benefit_allocation_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : benefit_allocation_status)
+         benefit_allocation_status_of_yojson "Status" _list path;
      aws_credit_code =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "AwsCreditCode" _list path;
-     value = value_for_key monetary_value_of_yojson "Value" _list path;
+     value =
+       value_for_key_or
+         ~default:
+           ({ currency_code = (Unknown_value "" : currency_code); amount = "" } : monetary_value)
+         monetary_value_of_yojson "Value" _list path;
      aws_account_id =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "AwsAccountId" _list path;
@@ -894,8 +903,16 @@ let credit_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      codes = value_for_key_or ~default:[] credit_codes_of_yojson "Codes" _list path;
-     issued_amount = value_for_key monetary_value_of_yojson "IssuedAmount" _list path;
-     allocated_amount = value_for_key monetary_value_of_yojson "AllocatedAmount" _list path;
+     issued_amount =
+       value_for_key_or
+         ~default:
+           ({ currency_code = (Unknown_value "" : currency_code); amount = "" } : monetary_value)
+         monetary_value_of_yojson "IssuedAmount" _list path;
+     allocated_amount =
+       value_for_key_or
+         ~default:
+           ({ currency_code = (Unknown_value "" : currency_code); amount = "" } : monetary_value)
+         monetary_value_of_yojson "AllocatedAmount" _list path;
    }
     : credit_details)
 
@@ -916,7 +933,7 @@ let fulfillment_details_of_yojson (tree : t) path =
    | "CreditDetails" -> CreditDetails (credit_details_of_yojson value_ path)
    | "ConsumableDetails" -> ConsumableDetails (consumable_details_of_yojson value_ path)
    | "DisbursementDetails" -> DisbursementDetails (disbursement_details_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "FulfillmentDetails" unknown)
+   | unknown -> Unknown_value unknown
     : fulfillment_details)
 
 let get_benefit_allocation_output_of_yojson tree path =

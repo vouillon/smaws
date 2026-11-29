@@ -11,7 +11,10 @@ type nonrec traffic_policy_id = string [@@ocaml.doc ""]
 
 type nonrec traffic_policy_name = string [@@ocaml.doc ""]
 
-type nonrec ingress_string_email_attribute = RECIPIENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ingress_string_email_attribute =
+  | RECIPIENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec analyzer_arn = string [@@ocaml.doc ""]
 
@@ -31,6 +34,8 @@ type nonrec ingress_string_to_evaluate =
         "The structure type for a string condition stating the Add On ARN and its returned value."]
   | Attribute of ingress_string_email_attribute
       [@ocaml.doc "The enum type representing the allowed attribute types for a string condition."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The union type representing the allowed types for the left hand side of a string condition."]
 
@@ -40,6 +45,7 @@ type nonrec ingress_string_operator =
   | STARTS_WITH [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
@@ -54,14 +60,22 @@ type nonrec ingress_string_expression = {
 }
 [@@ocaml.doc "The structure for a string based condition matching on the incoming mail."]
 
-type nonrec ingress_ipv4_attribute = SENDER_IP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ingress_ipv4_attribute =
+  | SENDER_IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ingress_ip_to_evaluate =
   | Attribute of ingress_ipv4_attribute
       [@ocaml.doc "An enum type representing the allowed attribute types for an IP condition."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The structure for an IP based condition matching on the incoming mail."]
 
-type nonrec ingress_ip_operator = NOT_CIDR_MATCHES [@ocaml.doc ""] | CIDR_MATCHES [@ocaml.doc ""]
+type nonrec ingress_ip_operator =
+  | NOT_CIDR_MATCHES [@ocaml.doc ""]
+  | CIDR_MATCHES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipv4_cidr = string [@@ocaml.doc ""]
@@ -78,11 +92,16 @@ type nonrec ingress_ipv4_expression = {
 [@@ocaml.doc
   "The union type representing the allowed types for the left hand side of an IP condition."]
 
-type nonrec ingress_ipv6_attribute = SENDER_IPV6 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ingress_ipv6_attribute =
+  | SENDER_IPV6 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ingress_ipv6_to_evaluate =
   | Attribute of ingress_ipv6_attribute
       [@ocaml.doc "An enum type representing the allowed attribute types for an IPv6 condition."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The structure for an IPv6 based condition matching on the incoming mail."]
 
 type nonrec ipv6_cidr = string [@@ocaml.doc ""]
@@ -99,20 +118,29 @@ type nonrec ingress_ipv6_expression = {
 [@@ocaml.doc
   "The union type representing the allowed types for the left hand side of an IPv6 condition."]
 
-type nonrec ingress_tls_attribute = TLS_PROTOCOL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ingress_tls_attribute =
+  | TLS_PROTOCOL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ingress_tls_protocol_to_evaluate =
   | Attribute of ingress_tls_attribute
       [@ocaml.doc "The enum type representing the allowed attribute types for the TLS condition."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The union type representing the allowed types for the left hand side of a TLS condition."]
 
 type nonrec ingress_tls_protocol_operator =
   | IS [@ocaml.doc ""]
   | MINIMUM_TLS_VERSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ingress_tls_protocol_attribute = TLS1_3 [@ocaml.doc ""] | TLS1_2 [@ocaml.doc ""]
+type nonrec ingress_tls_protocol_attribute =
+  | TLS1_3 [@ocaml.doc ""]
+  | TLS1_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ingress_tls_protocol_expression = {
@@ -125,7 +153,10 @@ type nonrec ingress_tls_protocol_expression = {
 }
 [@@ocaml.doc "The structure for a TLS related condition matching on the incoming mail."]
 
-type nonrec ingress_address_list_email_attribute = RECIPIENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ingress_address_list_email_attribute =
+  | RECIPIENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec address_list_arn = string [@@ocaml.doc ""]
 
@@ -149,9 +180,14 @@ type nonrec ingress_boolean_to_evaluate =
   | Analysis of ingress_analysis
       [@ocaml.doc
         "The structure type for a boolean condition stating the Add On ARN and its returned value."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The union type representing the allowed types of operands for a boolean condition."]
 
-type nonrec ingress_boolean_operator = IS_FALSE [@ocaml.doc ""] | IS_TRUE [@ocaml.doc ""]
+type nonrec ingress_boolean_operator =
+  | IS_FALSE [@ocaml.doc ""]
+  | IS_TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ingress_boolean_expression = {
@@ -188,12 +224,18 @@ type nonrec policy_condition =
         "This represents a string based condition matching on the incoming mail. It performs the \
          string operation configured in 'Operator' and evaluates the 'Protocol' object against the \
          'Value'."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The email traffic filtering conditions which are contained in a traffic policy resource."]
 
 type nonrec policy_conditions = policy_condition list [@@ocaml.doc ""]
 
-type nonrec accept_action = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec accept_action =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec policy_statement = {
   action : accept_action;
@@ -248,6 +290,7 @@ type nonrec rule_boolean_email_attribute =
   | TLS_WRAPPED [@ocaml.doc ""]
   | TLS [@ocaml.doc ""]
   | READ_RECEIPT_REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analysis = {
@@ -265,6 +308,7 @@ type nonrec rule_address_list_email_attribute =
   | SENDER [@ocaml.doc ""]
   | MAIL_FROM [@ocaml.doc ""]
   | RECIPIENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_address_list_arn_list = address_list_arn list [@@ocaml.doc ""]
@@ -289,9 +333,14 @@ type nonrec rule_boolean_to_evaluate =
         "The Add On ARN and its returned value to evaluate in a boolean condition expression."]
   | Attribute of rule_boolean_email_attribute
       [@ocaml.doc "The boolean type representing the allowed attribute types for an email."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The union type representing the allowed types of operands for a boolean condition."]
 
-type nonrec rule_boolean_operator = IS_FALSE [@ocaml.doc ""] | IS_TRUE [@ocaml.doc ""]
+type nonrec rule_boolean_operator =
+  | IS_FALSE [@ocaml.doc ""]
+  | IS_TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_boolean_expression = {
@@ -311,6 +360,7 @@ type nonrec rule_string_email_attribute =
   | RECIPIENT [@ocaml.doc ""]
   | HELO [@ocaml.doc ""]
   | MAIL_FROM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mime_header_attribute = string [@@ocaml.doc ""]
@@ -324,6 +374,7 @@ type nonrec rule_client_certificate_attribute =
   | SAN_DNS_NAME [@ocaml.doc ""]
   | SAN_RFC822_NAME [@ocaml.doc ""]
   | CN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The client certificate attribute to evaluate in a rule condition. These attributes are \
    extracted from the client certificate presented during mutual TLS authentication."]
@@ -338,6 +389,8 @@ type nonrec rule_string_to_evaluate =
       [@ocaml.doc "The email MIME X-Header attribute to evaluate in a string condition expression."]
   | Attribute of rule_string_email_attribute
       [@ocaml.doc "The email attribute to evaluate in a string condition expression."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The string to evaluate in a string condition expression."]
 
 type nonrec rule_string_operator =
@@ -346,6 +399,7 @@ type nonrec rule_string_operator =
   | STARTS_WITH [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_string_value = string [@@ocaml.doc ""]
@@ -367,11 +421,16 @@ type nonrec rule_string_expression = {
 }
 [@@ocaml.doc "A string expression is evaluated against strings or substrings of the email."]
 
-type nonrec rule_number_email_attribute = MESSAGE_SIZE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_number_email_attribute =
+  | MESSAGE_SIZE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rule_number_to_evaluate =
   | Attribute of rule_number_email_attribute
       [@ocaml.doc "An email attribute that is used as the number to evaluate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The number to evaluate in a numeric condition expression."]
 
 type nonrec rule_number_operator =
@@ -381,6 +440,7 @@ type nonrec rule_number_operator =
   | LESS_THAN [@ocaml.doc ""]
   | NOT_EQUALS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_number_expression = {
@@ -393,13 +453,21 @@ type nonrec rule_number_expression = {
 [@@ocaml.doc
   "A number expression to match numeric conditions with integers from the incoming email."]
 
-type nonrec rule_ip_email_attribute = SOURCE_IP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_ip_email_attribute =
+  | SOURCE_IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rule_ip_to_evaluate =
   | Attribute of rule_ip_email_attribute [@ocaml.doc "The attribute of the email to evaluate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The IP address to evaluate for this condition."]
 
-type nonrec rule_ip_operator = NOT_CIDR_MATCHES [@ocaml.doc ""] | CIDR_MATCHES [@ocaml.doc ""]
+type nonrec rule_ip_operator =
+  | NOT_CIDR_MATCHES [@ocaml.doc ""]
+  | CIDR_MATCHES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_ip_string_value = string [@@ocaml.doc ""]
@@ -421,7 +489,11 @@ type nonrec rule_ip_expression = {
 [@@ocaml.doc
   "An IP address expression matching certain IP addresses within a given range of IP addresses."]
 
-type nonrec rule_verdict_attribute = DKIM [@ocaml.doc ""] | SPF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rule_verdict_attribute =
+  | DKIM [@ocaml.doc ""]
+  | SPF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rule_verdict_to_evaluate =
   | Analysis of analysis
@@ -429,9 +501,14 @@ type nonrec rule_verdict_to_evaluate =
         "The Add On ARN and its returned value to evaluate in a verdict condition expression."]
   | Attribute of rule_verdict_attribute
       [@ocaml.doc "The email verdict attribute to evaluate in a string verdict expression."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The verdict to evaluate in a verdict condition expression."]
 
-type nonrec rule_verdict_operator = NOT_EQUALS [@ocaml.doc ""] | EQUALS [@ocaml.doc ""]
+type nonrec rule_verdict_operator =
+  | NOT_EQUALS [@ocaml.doc ""]
+  | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_verdict =
@@ -439,6 +516,7 @@ type nonrec rule_verdict =
   | GRAY [@ocaml.doc ""]
   | FAIL [@ocaml.doc ""]
   | PASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_verdict_value_list = rule_verdict list [@@ocaml.doc ""]
@@ -458,13 +536,17 @@ type nonrec rule_verdict_expression = {
 }
 [@@ocaml.doc "A verdict expression is evaluated against verdicts of the email."]
 
-type nonrec rule_dmarc_operator = NOT_EQUALS [@ocaml.doc ""] | EQUALS [@ocaml.doc ""]
+type nonrec rule_dmarc_operator =
+  | NOT_EQUALS [@ocaml.doc ""]
+  | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_dmarc_policy =
   | REJECT [@ocaml.doc ""]
   | QUARANTINE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_dmarc_value_list = rule_dmarc_policy list [@@ocaml.doc ""]
@@ -497,6 +579,8 @@ type nonrec rule_condition =
       [@ocaml.doc "The condition applies to a string expression passed in this field."]
   | BooleanExpression of rule_boolean_expression
       [@ocaml.doc "The condition applies to a boolean expression passed in this field."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The conditional expression used to evaluate an email for determining if a rule action should be \
    taken."]
@@ -505,12 +589,19 @@ type nonrec rule_conditions = rule_condition list [@@ocaml.doc ""]
 
 type nonrec drop_action = unit [@@ocaml.doc ""]
 
-type nonrec action_failure_policy = DROP [@ocaml.doc ""] | CONTINUE [@ocaml.doc ""]
+type nonrec action_failure_policy =
+  | DROP [@ocaml.doc ""]
+  | CONTINUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec id_or_arn = string [@@ocaml.doc ""]
 
-type nonrec mail_from = PRESERVE [@ocaml.doc ""] | REPLACE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mail_from =
+  | PRESERVE [@ocaml.doc ""]
+  | REPLACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec relay_action = {
   mail_from : mail_from option;
@@ -648,10 +739,16 @@ type nonrec deliver_to_q_business_action = {
 
 type nonrec sns_topic_arn = string [@@ocaml.doc ""]
 
-type nonrec sns_notification_encoding = BASE64 [@ocaml.doc ""] | UTF_8 [@ocaml.doc ""]
+type nonrec sns_notification_encoding =
+  | BASE64 [@ocaml.doc ""]
+  | UTF_8 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sns_notification_payload_type = CONTENT [@ocaml.doc ""] | HEADERS [@ocaml.doc ""]
+type nonrec sns_notification_payload_type =
+  | CONTENT [@ocaml.doc ""]
+  | HEADERS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sns_action = {
@@ -717,7 +814,10 @@ type nonrec bounce_action = {
 
 type nonrec lambda_function_arn = string [@@ocaml.doc ""]
 
-type nonrec lambda_invocation_type = REQUEST_RESPONSE [@ocaml.doc ""] | EVENT [@ocaml.doc ""]
+type nonrec lambda_invocation_type =
+  | REQUEST_RESPONSE [@ocaml.doc ""]
+  | EVENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_retry_time_minutes = int [@@ocaml.doc ""]
@@ -772,6 +872,8 @@ type nonrec rule_action =
   | Relay of relay_action [@ocaml.doc "This action relays the email to another SMTP server."]
   | Drop of drop_action
       [@ocaml.doc "This action terminates the evaluation of rules in the rule set."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The action for a rule to take. Only one of the contained actions can be set."]
 
 type nonrec rule_actions = rule_action list [@@ocaml.doc ""]
@@ -836,6 +938,8 @@ type nonrec relay_authentication =
       [@ocaml.doc
         "The ARN of the secret created in secrets manager where the relay server's SMTP \
          credentials are stored."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Authentication for the relay destination server\226\128\148specify the secretARN where the SMTP \
    credentials are stored, or specify an empty NoAuthentication structure if the relay destination \
@@ -859,7 +963,10 @@ type nonrec ingress_point_id = string [@@ocaml.doc ""]
 
 type nonrec ingress_point_name = string [@@ocaml.doc ""]
 
-type nonrec ingress_point_status_to_update = CLOSED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec ingress_point_status_to_update =
+  | CLOSED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec smtp_password = string [@@ocaml.doc ""]
@@ -898,12 +1005,15 @@ type nonrec ingress_point_configuration =
   | SecretArn of secret_arn
       [@ocaml.doc "The SecretsManager::Secret ARN of the ingress endpoint resource."]
   | SmtpPassword of smtp_password [@ocaml.doc "The password of the ingress endpoint resource."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The configuration of the ingress endpoint resource."]
 
 type nonrec tls_policy =
   | FIPS [@ocaml.doc ""]
   | OPTIONAL [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_ingress_point_request = {
@@ -955,11 +1065,14 @@ type nonrec retention_period =
   | NINE_MONTHS [@ocaml.doc ""]
   | SIX_MONTHS [@ocaml.doc ""]
   | THREE_MONTHS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive_retention =
   | RetentionPeriod of retention_period
       [@ocaml.doc "The enum value sets the period for retaining emails in an archive."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The retention policy for an email archive that specifies how long emails are kept before being \
    automatically deleted."]
@@ -1001,7 +1114,10 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec trust_store_response_option = INCLUDE [@ocaml.doc ""] | EXCLUDE [@ocaml.doc ""]
+type nonrec trust_store_response_option =
+  | INCLUDE [@ocaml.doc ""]
+  | EXCLUDE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Specifies whether to include trust store contents in the GetIngressPoint response."]
 
 type nonrec traffic_policy_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -1093,14 +1209,20 @@ type nonrec archive_string_email_attribute =
   | CC [@ocaml.doc ""]
   | FROM [@ocaml.doc ""]
   | TO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive_string_to_evaluate =
   | Attribute of archive_string_email_attribute
       [@ocaml.doc "The name of the email attribute to evaluate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Specifies the email attribute to evaluate in a string expression."]
 
-type nonrec archive_string_operator = CONTAINS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec archive_string_operator =
+  | CONTAINS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec archive_string_expression = {
   values : string_value_list;
@@ -1112,14 +1234,22 @@ type nonrec archive_string_expression = {
 [@@ocaml.doc
   "A string expression to evaluate an email attribute value against one or more string values."]
 
-type nonrec archive_boolean_email_attribute = HAS_ATTACHMENTS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec archive_boolean_email_attribute =
+  | HAS_ATTACHMENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec archive_boolean_to_evaluate =
   | Attribute of archive_boolean_email_attribute
       [@ocaml.doc "The name of the email attribute to evaluate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The attribute to evaluate in a boolean expression."]
 
-type nonrec archive_boolean_operator = IS_FALSE [@ocaml.doc ""] | IS_TRUE [@ocaml.doc ""]
+type nonrec archive_boolean_operator =
+  | IS_FALSE [@ocaml.doc ""]
+  | IS_TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive_boolean_expression = {
@@ -1133,6 +1263,8 @@ type nonrec archive_filter_condition =
       [@ocaml.doc "A boolean expression to evaluate against email attributes."]
   | StringExpression of archive_string_expression
       [@ocaml.doc "A string expression to evaluate against email attributes."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A filter condition used to include or exclude emails when exporting from or searching an \
    archive."]
@@ -1179,6 +1311,8 @@ type nonrec s3_export_destination_configuration = {
 type nonrec export_destination_configuration =
   | S3 of s3_export_destination_configuration
       [@ocaml.doc "Configuration for delivering to an Amazon S3 bucket."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The destination configuration for delivering exported email data."]
 
 type nonrec start_archive_export_request = {
@@ -1213,6 +1347,7 @@ type nonrec search_state =
   | COMPLETED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec search_status = {
@@ -1349,7 +1484,11 @@ type nonrec register_member_to_address_list_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ip_type = DUAL_STACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_type =
+  | DUAL_STACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec public_network_configuration = {
   ip_type : ip_type;
@@ -1376,6 +1515,8 @@ type nonrec network_configuration =
       [@ocaml.doc "Specifies the network configuration for the private ingress point."]
   | PublicNetworkConfiguration of public_network_configuration
       [@ocaml.doc "Specifies the network configuration for the public ingress point."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The network type (IPv4-only, Dual-Stack, PrivateLink) of the ingress endpoint resource."]
 
@@ -1508,6 +1649,7 @@ type nonrec export_state =
   | PROCESSING [@ocaml.doc ""]
   | PREPROCESSING [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_status = {
@@ -1558,11 +1700,16 @@ type nonrec import_job_status =
   | COMPLETED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_items_count = int [@@ocaml.doc ""]
 
-type nonrec import_data_type = JSON [@ocaml.doc ""] | CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec import_data_type =
+  | JSON [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec import_data_format = {
   import_data_type : import_data_type;
@@ -1848,12 +1995,14 @@ type nonrec ingress_point_status =
   | UPDATING [@ocaml.doc ""]
   | DEPROVISIONING [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ingress_point_type =
   | MTLS [@ocaml.doc ""]
   | AUTH [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ingress_point_a_record = string [@@ocaml.doc ""]
@@ -1896,7 +2045,10 @@ type nonrec list_ingress_points_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec archive_state = PENDING_DELETION [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec archive_state =
+  | PENDING_DELETION [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive = {

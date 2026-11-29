@@ -58,8 +58,7 @@ let xks_proxy_connectivity_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VPC_ENDPOINT_SERVICE" -> VPC_ENDPOINT_SERVICE
     | `String "PUBLIC_ENDPOINT" -> PUBLIC_ENDPOINT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "XksProxyConnectivityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "XksProxyConnectivityType")
      : xks_proxy_connectivity_type)
     : xks_proxy_connectivity_type)
@@ -137,7 +136,7 @@ let wrapping_key_spec_of_yojson (tree : t) path =
     | `String "RSA_4096" -> RSA_4096
     | `String "RSA_3072" -> RSA_3072
     | `String "RSA_2048" -> RSA_2048
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WrappingKeySpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WrappingKeySpec")
      : wrapping_key_spec)
     : wrapping_key_spec)
@@ -160,8 +159,7 @@ let signing_algorithm_spec_of_yojson (tree : t) path =
     | `String "RSASSA_PSS_SHA_512" -> RSASSA_PSS_SHA_512
     | `String "RSASSA_PSS_SHA_384" -> RSASSA_PSS_SHA_384
     | `String "RSASSA_PSS_SHA_256" -> RSASSA_PSS_SHA_256
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SigningAlgorithmSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SigningAlgorithmSpec")
      : signing_algorithm_spec)
     : signing_algorithm_spec)
@@ -186,7 +184,7 @@ let message_type_of_yojson (tree : t) path =
     | `String "EXTERNAL_MU" -> EXTERNAL_MU
     | `String "DIGEST" -> DIGEST
     | `String "RAW" -> RAW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MessageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MessageType")
      : message_type)
     : message_type)
@@ -203,7 +201,9 @@ let verify_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      signing_algorithm =
-       value_for_key signing_algorithm_spec_of_yojson "SigningAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_algorithm_spec)
+         signing_algorithm_spec_of_yojson "SigningAlgorithm" _list path;
      signature =
        value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "Signature" _list path;
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
@@ -219,7 +219,7 @@ let mac_algorithm_spec_of_yojson (tree : t) path =
     | `String "HMAC_SHA_384" -> HMAC_SHA_384
     | `String "HMAC_SHA_256" -> HMAC_SHA_256
     | `String "HMAC_SHA_224" -> HMAC_SHA_224
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MacAlgorithmSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MacAlgorithmSpec")
      : mac_algorithm_spec)
     : mac_algorithm_spec)
@@ -241,7 +241,10 @@ let verify_mac_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      mac = value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "Mac" _list path;
-     mac_algorithm = value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
+     mac_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : mac_algorithm_spec)
+         mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      message =
        value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
@@ -492,7 +495,9 @@ let sign_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
      signing_algorithm =
-       value_for_key signing_algorithm_spec_of_yojson "SigningAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_algorithm_spec)
+         signing_algorithm_spec_of_yojson "SigningAlgorithm" _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
@@ -514,7 +519,7 @@ let key_state_of_yojson (tree : t) path =
     | `String "Disabled" -> Disabled
     | `String "Enabled" -> Enabled
     | `String "Creating" -> Creating
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyState")
      : key_state)
     : key_state)
@@ -606,7 +611,7 @@ let key_usage_type_of_yojson (tree : t) path =
     | `String "GENERATE_VERIFY_MAC" -> GENERATE_VERIFY_MAC
     | `String "ENCRYPT_DECRYPT" -> ENCRYPT_DECRYPT
     | `String "SIGN_VERIFY" -> SIGN_VERIFY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyUsageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyUsageType")
      : key_usage_type)
     : key_usage_type)
@@ -617,7 +622,7 @@ let origin_type_of_yojson (tree : t) path =
     | `String "AWS_CLOUDHSM" -> AWS_CLOUDHSM
     | `String "EXTERNAL" -> EXTERNAL
     | `String "AWS_KMS" -> AWS_KMS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OriginType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OriginType")
      : origin_type)
     : origin_type)
@@ -626,7 +631,7 @@ let expiration_model_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "KEY_MATERIAL_DOES_NOT_EXPIRE" -> KEY_MATERIAL_DOES_NOT_EXPIRE
     | `String "KEY_MATERIAL_EXPIRES" -> KEY_MATERIAL_EXPIRES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExpirationModelType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExpirationModelType")
      : expiration_model_type)
     : expiration_model_type)
@@ -635,7 +640,7 @@ let key_manager_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER" -> CUSTOMER
     | `String "AWS" -> AWS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyManagerType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyManagerType")
      : key_manager_type)
     : key_manager_type)
@@ -655,8 +660,7 @@ let customer_master_key_spec_of_yojson (tree : t) path =
     | `String "RSA_4096" -> RSA_4096
     | `String "RSA_3072" -> RSA_3072
     | `String "RSA_2048" -> RSA_2048
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomerMasterKeySpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomerMasterKeySpec")
      : customer_master_key_spec)
     : customer_master_key_spec)
@@ -680,7 +684,7 @@ let key_spec_of_yojson (tree : t) path =
     | `String "RSA_4096" -> RSA_4096
     | `String "RSA_3072" -> RSA_3072
     | `String "RSA_2048" -> RSA_2048
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeySpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeySpec")
      : key_spec)
     : key_spec)
@@ -691,8 +695,7 @@ let encryption_algorithm_spec_of_yojson (tree : t) path =
     | `String "RSAES_OAEP_SHA_256" -> RSAES_OAEP_SHA_256
     | `String "RSAES_OAEP_SHA_1" -> RSAES_OAEP_SHA_1
     | `String "SYMMETRIC_DEFAULT" -> SYMMETRIC_DEFAULT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EncryptionAlgorithmSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionAlgorithmSpec")
      : encryption_algorithm_spec)
     : encryption_algorithm_spec)
@@ -706,8 +709,7 @@ let signing_algorithm_spec_list_of_yojson tree path =
 let key_agreement_algorithm_spec_of_yojson (tree : t) path =
   ((match tree with
     | `String "ECDH" -> ECDH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyAgreementAlgorithmSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyAgreementAlgorithmSpec")
      : key_agreement_algorithm_spec)
     : key_agreement_algorithm_spec)
@@ -719,7 +721,7 @@ let multi_region_key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "REPLICA" -> REPLICA
     | `String "PRIMARY" -> PRIMARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MultiRegionKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MultiRegionKeyType")
      : multi_region_key_type)
     : multi_region_key_type)
@@ -895,7 +897,7 @@ let encryption_context_type_of_yojson tree path =
 let dry_run_modifier_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "IGNORE_CIPHERTEXT" -> IGNORE_CIPHERTEXT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DryRunModifierType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DryRunModifierType")
      : dry_run_modifier_type)
     : dry_run_modifier_type)
@@ -978,7 +980,7 @@ let grant_operation_of_yojson (tree : t) path =
     | `String "GenerateDataKey" -> GenerateDataKey
     | `String "Encrypt" -> Encrypt
     | `String "Decrypt" -> Decrypt
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GrantOperation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GrantOperation")
      : grant_operation)
     : grant_operation)
@@ -1116,7 +1118,7 @@ let import_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "PENDING_IMPORT" -> PENDING_IMPORT
     | `String "IMPORTED" -> IMPORTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportState")
      : import_state)
     : import_state)
@@ -1127,7 +1129,7 @@ let key_material_state_of_yojson (tree : t) path =
     | `String "PENDING_ROTATION" -> PENDING_ROTATION
     | `String "CURRENT" -> CURRENT
     | `String "NON_CURRENT" -> NON_CURRENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyMaterialState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyMaterialState")
      : key_material_state)
     : key_material_state)
@@ -1136,7 +1138,7 @@ let rotation_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ON_DEMAND" -> ON_DEMAND
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RotationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RotationType")
      : rotation_type)
     : rotation_type)
@@ -1179,7 +1181,7 @@ let include_key_material_of_yojson (tree : t) path =
   ((match tree with
     | `String "ROTATIONS_ONLY" -> ROTATIONS_ONLY
     | `String "ALL_KEY_MATERIAL" -> ALL_KEY_MATERIAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IncludeKeyMaterial" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IncludeKeyMaterial")
      : include_key_material)
     : include_key_material)
@@ -1296,7 +1298,7 @@ let import_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXISTING_KEY_MATERIAL" -> EXISTING_KEY_MATERIAL
     | `String "NEW_KEY_MATERIAL" -> NEW_KEY_MATERIAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportType")
      : import_type)
     : import_type)
@@ -1381,7 +1383,7 @@ let algorithm_spec_of_yojson (tree : t) path =
     | `String "RSAES_OAEP_SHA_256" -> RSAES_OAEP_SHA_256
     | `String "RSAES_OAEP_SHA_1" -> RSAES_OAEP_SHA_1
     | `String "RSAES_PKCS1_V1_5" -> RSAES_PKCS1_V1_5
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AlgorithmSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AlgorithmSpec")
      : algorithm_spec)
     : algorithm_spec)
@@ -1389,8 +1391,14 @@ let algorithm_spec_of_yojson (tree : t) path =
 let get_parameters_for_import_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     wrapping_key_spec = value_for_key wrapping_key_spec_of_yojson "WrappingKeySpec" _list path;
-     wrapping_algorithm = value_for_key algorithm_spec_of_yojson "WrappingAlgorithm" _list path;
+     wrapping_key_spec =
+       value_for_key_or
+         ~default:(Unknown_value "" : wrapping_key_spec)
+         wrapping_key_spec_of_yojson "WrappingKeySpec" _list path;
+     wrapping_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : algorithm_spec)
+         algorithm_spec_of_yojson "WrappingAlgorithm" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : get_parameters_for_import_request)
@@ -1451,8 +1459,7 @@ let key_last_usage_tracking_operation_of_yojson (tree : t) path =
     | `String "Encrypt" -> Encrypt
     | `String "DeriveSharedSecret" -> DeriveSharedSecret
     | `String "Decrypt" -> Decrypt
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyLastUsageTrackingOperation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyLastUsageTrackingOperation")
      : key_last_usage_tracking_operation)
     : key_last_usage_tracking_operation)
@@ -1511,8 +1518,7 @@ let number_of_bytes_type_of_yojson = int_of_yojson
 let key_encryption_mechanism_of_yojson (tree : t) path =
   ((match tree with
     | `String "RSAES_OAEP_SHA_256" -> RSAES_OAEP_SHA_256
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyEncryptionMechanism" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyEncryptionMechanism")
      : key_encryption_mechanism)
     : key_encryption_mechanism)
@@ -1562,7 +1568,10 @@ let generate_mac_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     mac_algorithm = value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
+     mac_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : mac_algorithm_spec)
+         mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      message =
        value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
@@ -1584,7 +1593,7 @@ let data_key_spec_of_yojson (tree : t) path =
   ((match tree with
     | `String "AES_128" -> AES_128
     | `String "AES_256" -> AES_256
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataKeySpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataKeySpec")
      : data_key_spec)
     : data_key_spec)
@@ -1617,7 +1626,7 @@ let data_key_pair_spec_of_yojson (tree : t) path =
     | `String "RSA_4096" -> RSA_4096
     | `String "RSA_3072" -> RSA_3072
     | `String "RSA_2048" -> RSA_2048
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataKeyPairSpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataKeyPairSpec")
      : data_key_pair_spec)
     : data_key_pair_spec)
@@ -1644,7 +1653,10 @@ let generate_data_key_pair_without_plaintext_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     key_pair_spec = value_for_key data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
+     key_pair_spec =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_key_pair_spec)
+         data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      encryption_context =
        option_of_yojson
@@ -1682,7 +1694,10 @@ let generate_data_key_pair_request_of_yojson tree path =
      recipient = option_of_yojson (value_for_key recipient_info_of_yojson "Recipient") _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     key_pair_spec = value_for_key data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
+     key_pair_spec =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_key_pair_spec)
+         data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      encryption_context =
        option_of_yojson
@@ -1819,7 +1834,7 @@ let connection_state_type_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "CONNECTING" -> CONNECTING
     | `String "CONNECTED" -> CONNECTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionStateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionStateType")
      : connection_state_type)
     : connection_state_type)
@@ -1845,8 +1860,7 @@ let connection_error_code_type_of_yojson (tree : t) path =
     | `String "NETWORK_ERRORS" -> NETWORK_ERRORS
     | `String "CLUSTER_NOT_FOUND" -> CLUSTER_NOT_FOUND
     | `String "INVALID_CREDENTIALS" -> INVALID_CREDENTIALS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConnectionErrorCodeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionErrorCodeType")
      : connection_error_code_type)
     : connection_error_code_type)
@@ -1855,7 +1869,7 @@ let custom_key_store_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXTERNAL_KEY_STORE" -> EXTERNAL_KEY_STORE
     | `String "AWS_CLOUDHSM" -> AWS_CLOUDHSM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CustomKeyStoreType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomKeyStoreType")
      : custom_key_store_type)
     : custom_key_store_type)
@@ -1957,7 +1971,9 @@ let derive_shared_secret_request_of_yojson tree path =
      public_key =
        value_for_key_or ~default:Stdlib.Bytes.empty public_key_type_of_yojson "PublicKey" _list path;
      key_agreement_algorithm =
-       value_for_key key_agreement_algorithm_spec_of_yojson "KeyAgreementAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_agreement_algorithm_spec)
+         key_agreement_algorithm_spec_of_yojson "KeyAgreementAlgorithm" _list path;
      key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : derive_shared_secret_request)

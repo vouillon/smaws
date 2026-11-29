@@ -43,13 +43,17 @@ let windows_deployment_type_to_yojson (x : windows_deployment_type) =
   | SINGLE_AZ_2 -> `String "SINGLE_AZ_2"
   | SINGLE_AZ_1 -> `String "SINGLE_AZ_1"
   | MULTI_AZ_1 -> `String "MULTI_AZ_1"
+  | Unknown_value v -> `String v
 
 let dns_name_to_yojson = string_to_yojson
 let subnet_id_to_yojson = string_to_yojson
 let megabytes_per_second_to_yojson = int_to_yojson
 
 let file_system_maintenance_operation_to_yojson (x : file_system_maintenance_operation) =
-  match x with BACKING_UP -> `String "BACKING_UP" | PATCHING -> `String "PATCHING"
+  match x with
+  | BACKING_UP -> `String "BACKING_UP"
+  | PATCHING -> `String "PATCHING"
+  | Unknown_value v -> `String v
 
 let file_system_maintenance_operations_to_yojson tree =
   list_to_yojson file_system_maintenance_operation_to_yojson tree
@@ -66,6 +70,7 @@ let alias_lifecycle_to_yojson (x : alias_lifecycle) =
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let alias_to_yojson (x : alias) =
   assoc_to_yojson
@@ -82,6 +87,7 @@ let windows_access_audit_log_level_to_yojson (x : windows_access_audit_log_level
   | FAILURE_ONLY -> `String "FAILURE_ONLY"
   | SUCCESS_ONLY -> `String "SUCCESS_ONLY"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let windows_audit_log_configuration_to_yojson (x : windows_audit_log_configuration) =
   assoc_to_yojson
@@ -94,7 +100,10 @@ let windows_audit_log_configuration_to_yojson (x : windows_audit_log_configurati
     ]
 
 let disk_iops_configuration_mode_to_yojson (x : disk_iops_configuration_mode) =
-  match x with USER_PROVISIONED -> `String "USER_PROVISIONED" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | USER_PROVISIONED -> `String "USER_PROVISIONED"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let iops_to_yojson = long_to_yojson
 
@@ -162,16 +171,25 @@ let volume_lifecycle_to_yojson (x : volume_lifecycle) =
   | DELETING -> `String "DELETING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let volume_name_to_yojson = string_to_yojson
 
 let flex_cache_endpoint_type_to_yojson (x : flex_cache_endpoint_type) =
-  match x with CACHE -> `String "CACHE" | ORIGIN -> `String "ORIGIN" | NONE -> `String "NONE"
+  match x with
+  | CACHE -> `String "CACHE"
+  | ORIGIN -> `String "ORIGIN"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let junction_path_to_yojson = string_to_yojson
 
 let security_style_to_yojson (x : security_style) =
-  match x with MIXED -> `String "MIXED" | NTFS -> `String "NTFS" | UNIX -> `String "UNIX"
+  match x with
+  | MIXED -> `String "MIXED"
+  | NTFS -> `String "NTFS"
+  | UNIX -> `String "UNIX"
+  | Unknown_value v -> `String v
 
 let volume_capacity_to_yojson = int_to_yojson
 let storage_virtual_machine_id_to_yojson = string_to_yojson
@@ -183,6 +201,7 @@ let tiering_policy_name_to_yojson (x : tiering_policy_name) =
   | ALL -> `String "ALL"
   | AUTO -> `String "AUTO"
   | SNAPSHOT_ONLY -> `String "SNAPSHOT_ONLY"
+  | Unknown_value v -> `String v
 
 let tiering_policy_to_yojson (x : tiering_policy) =
   assoc_to_yojson
@@ -194,7 +213,11 @@ let tiering_policy_to_yojson (x : tiering_policy) =
 let uui_d_to_yojson = string_to_yojson
 
 let ontap_volume_type_to_yojson (x : ontap_volume_type) =
-  match x with LS -> `String "LS" | DP -> `String "DP" | RW -> `String "RW"
+  match x with
+  | LS -> `String "LS"
+  | DP -> `String "DP"
+  | RW -> `String "RW"
+  | Unknown_value v -> `String v
 
 let snapshot_policy_to_yojson = string_to_yojson
 
@@ -206,6 +229,7 @@ let autocommit_period_type_to_yojson (x : autocommit_period_type) =
   | DAYS -> `String "DAYS"
   | HOURS -> `String "HOURS"
   | MINUTES -> `String "MINUTES"
+  | Unknown_value v -> `String v
 
 let autocommit_period_value_to_yojson = int_to_yojson
 
@@ -221,6 +245,7 @@ let privileged_delete_to_yojson (x : privileged_delete) =
   | PERMANENTLY_DISABLED -> `String "PERMANENTLY_DISABLED"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let retention_period_type_to_yojson (x : retention_period_type) =
   match x with
@@ -232,6 +257,7 @@ let retention_period_type_to_yojson (x : retention_period_type) =
   | HOURS -> `String "HOURS"
   | MINUTES -> `String "MINUTES"
   | SECONDS -> `String "SECONDS"
+  | Unknown_value v -> `String v
 
 let retention_period_value_to_yojson = int_to_yojson
 
@@ -251,7 +277,10 @@ let snaplock_retention_period_to_yojson (x : snaplock_retention_period) =
     ]
 
 let snaplock_type_to_yojson (x : snaplock_type) =
-  match x with ENTERPRISE -> `String "ENTERPRISE" | COMPLIANCE -> `String "COMPLIANCE"
+  match x with
+  | ENTERPRISE -> `String "ENTERPRISE"
+  | COMPLIANCE -> `String "COMPLIANCE"
+  | Unknown_value v -> `String v
 
 let snaplock_configuration_to_yojson (x : snaplock_configuration) =
   assoc_to_yojson
@@ -265,7 +294,10 @@ let snaplock_configuration_to_yojson (x : snaplock_configuration) =
     ]
 
 let volume_style_to_yojson (x : volume_style) =
-  match x with FLEXGROUP -> `String "FLEXGROUP" | FLEXVOL -> `String "FLEXVOL"
+  match x with
+  | FLEXGROUP -> `String "FLEXGROUP"
+  | FLEXVOL -> `String "FLEXVOL"
+  | Unknown_value v -> `String v
 
 let aggregate_to_yojson = string_to_yojson
 let aggregates_to_yojson tree = list_to_yojson aggregate_to_yojson tree
@@ -317,7 +349,10 @@ let tags_to_yojson tree = list_to_yojson tag_to_yojson tree
 let volume_id_to_yojson = string_to_yojson
 
 let volume_type_to_yojson (x : volume_type) =
-  match x with OPENZFS -> `String "OPENZFS" | ONTAP -> `String "ONTAP"
+  match x with
+  | OPENZFS -> `String "OPENZFS"
+  | ONTAP -> `String "ONTAP"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -341,6 +376,7 @@ let administrative_action_type_to_yojson (x : administrative_action_type) =
   | FILE_SYSTEM_ALIAS_ASSOCIATION -> `String "FILE_SYSTEM_ALIAS_ASSOCIATION"
   | STORAGE_OPTIMIZATION -> `String "STORAGE_OPTIMIZATION"
   | FILE_SYSTEM_UPDATE -> `String "FILE_SYSTEM_UPDATE"
+  | Unknown_value v -> `String v
 
 let progress_percent_to_yojson = int_to_yojson
 let request_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -355,6 +391,7 @@ let status_to_yojson (x : status) =
   | PENDING -> `String "PENDING"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let aws_account_id_to_yojson = string_to_yojson
 
@@ -364,6 +401,7 @@ let file_system_type_to_yojson (x : file_system_type) =
   | ONTAP -> `String "ONTAP"
   | LUSTRE -> `String "LUSTRE"
   | WINDOWS -> `String "WINDOWS"
+  | Unknown_value v -> `String v
 
 let file_system_lifecycle_to_yojson (x : file_system_lifecycle) =
   match x with
@@ -374,6 +412,7 @@ let file_system_lifecycle_to_yojson (x : file_system_lifecycle) =
   | FAILED -> `String "FAILED"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let file_system_failure_details_to_yojson (x : file_system_failure_details) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
@@ -385,6 +424,7 @@ let storage_type_to_yojson (x : storage_type) =
   | INTELLIGENT_TIERING -> `String "INTELLIGENT_TIERING"
   | HDD -> `String "HDD"
   | SSD -> `String "SSD"
+  | Unknown_value v -> `String v
 
 let subnet_ids_to_yojson tree = list_to_yojson subnet_id_to_yojson tree
 let network_interface_id_to_yojson = string_to_yojson
@@ -399,6 +439,7 @@ let data_repository_lifecycle_to_yojson (x : data_repository_lifecycle) =
   | MISCONFIGURED -> `String "MISCONFIGURED"
   | AVAILABLE -> `String "AVAILABLE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let archive_path_to_yojson = string_to_yojson
 let megabytes_to_yojson = int_to_yojson
@@ -409,6 +450,7 @@ let auto_import_policy_type_to_yojson (x : auto_import_policy_type) =
   | NEW_CHANGED -> `String "NEW_CHANGED"
   | NEW -> `String "NEW"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let data_repository_failure_details_to_yojson (x : data_repository_failure_details) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
@@ -431,15 +473,16 @@ let lustre_deployment_type_to_yojson (x : lustre_deployment_type) =
   | PERSISTENT_1 -> `String "PERSISTENT_1"
   | SCRATCH_2 -> `String "SCRATCH_2"
   | SCRATCH_1 -> `String "SCRATCH_1"
+  | Unknown_value v -> `String v
 
 let per_unit_storage_throughput_to_yojson = int_to_yojson
 let lustre_file_system_mount_name_to_yojson = string_to_yojson
 
 let drive_cache_type_to_yojson (x : drive_cache_type) =
-  match x with READ -> `String "READ" | NONE -> `String "NONE"
+  match x with READ -> `String "READ" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let data_compression_type_to_yojson (x : data_compression_type) =
-  match x with LZ4 -> `String "LZ4" | NONE -> `String "NONE"
+  match x with LZ4 -> `String "LZ4" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let lustre_access_audit_log_level_to_yojson (x : lustre_access_audit_log_level) =
   match x with
@@ -447,6 +490,7 @@ let lustre_access_audit_log_level_to_yojson (x : lustre_access_audit_log_level) 
   | ERROR_ONLY -> `String "ERROR_ONLY"
   | WARN_ONLY -> `String "WARN_ONLY"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let lustre_log_configuration_to_yojson (x : lustre_log_configuration) =
   assoc_to_yojson
@@ -469,7 +513,10 @@ let lustre_root_squash_configuration_to_yojson (x : lustre_root_squash_configura
 let metadata_iops_to_yojson = int_to_yojson
 
 let metadata_configuration_mode_to_yojson (x : metadata_configuration_mode) =
-  match x with USER_PROVISIONED -> `String "USER_PROVISIONED" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | USER_PROVISIONED -> `String "USER_PROVISIONED"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let file_system_lustre_metadata_configuration_to_yojson
     (x : file_system_lustre_metadata_configuration) =
@@ -486,6 +533,7 @@ let lustre_read_cache_sizing_mode_to_yojson (x : lustre_read_cache_sizing_mode) 
   | PROPORTIONAL_TO_THROUGHPUT_CAPACITY -> `String "PROPORTIONAL_TO_THROUGHPUT_CAPACITY"
   | USER_PROVISIONED -> `String "USER_PROVISIONED"
   | NO_CACHE -> `String "NO_CACHE"
+  | Unknown_value v -> `String v
 
 let lustre_read_cache_configuration_to_yojson (x : lustre_read_cache_configuration) =
   assoc_to_yojson
@@ -534,6 +582,7 @@ let ontap_deployment_type_to_yojson (x : ontap_deployment_type) =
   | SINGLE_AZ_2 -> `String "SINGLE_AZ_2"
   | SINGLE_AZ_1 -> `String "SINGLE_AZ_1"
   | MULTI_AZ_1 -> `String "MULTI_AZ_1"
+  | Unknown_value v -> `String v
 
 let ip_address_range_to_yojson = string_to_yojson
 let ontap_endpoint_ip_addresses_to_yojson tree = list_to_yojson ip_address_to_yojson tree
@@ -597,12 +646,14 @@ let open_zfs_deployment_type_to_yojson (x : open_zfs_deployment_type) =
   | SINGLE_AZ_HA_1 -> `String "SINGLE_AZ_HA_1"
   | SINGLE_AZ_2 -> `String "SINGLE_AZ_2"
   | SINGLE_AZ_1 -> `String "SINGLE_AZ_1"
+  | Unknown_value v -> `String v
 
 let open_zfs_read_cache_sizing_mode_to_yojson (x : open_zfs_read_cache_sizing_mode) =
   match x with
   | PROPORTIONAL_TO_THROUGHPUT_CAPACITY -> `String "PROPORTIONAL_TO_THROUGHPUT_CAPACITY"
   | USER_PROVISIONED -> `String "USER_PROVISIONED"
   | NO_CACHE -> `String "NO_CACHE"
+  | Unknown_value v -> `String v
 
 let open_zfs_read_cache_configuration_to_yojson (x : open_zfs_read_cache_configuration) =
   assoc_to_yojson
@@ -641,7 +692,7 @@ let open_zfs_file_system_configuration_to_yojson (x : open_zfs_file_system_confi
     ]
 
 let network_type_to_yojson (x : network_type) =
-  match x with DUAL -> `String "DUAL" | IPV4 -> `String "IPV4"
+  match x with DUAL -> `String "DUAL" | IPV4 -> `String "IPV4" | Unknown_value v -> `String v
 
 let administrative_action_failure_details_to_yojson (x : administrative_action_failure_details) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
@@ -655,6 +706,7 @@ let snapshot_lifecycle_to_yojson (x : snapshot_lifecycle) =
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let total_transfer_bytes_to_yojson = long_to_yojson
 let remaining_transfer_bytes_to_yojson = long_to_yojson
@@ -663,13 +715,18 @@ let integer_no_max_to_yojson = int_to_yojson
 let integer_record_size_ki_b_to_yojson = int_to_yojson
 
 let open_zfs_data_compression_type_to_yojson (x : open_zfs_data_compression_type) =
-  match x with LZ4 -> `String "LZ4" | ZSTD -> `String "ZSTD" | NONE -> `String "NONE"
+  match x with
+  | LZ4 -> `String "LZ4"
+  | ZSTD -> `String "ZSTD"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let open_zfs_copy_strategy_to_yojson (x : open_zfs_copy_strategy) =
   match x with
   | INCREMENTAL_COPY -> `String "INCREMENTAL_COPY"
   | FULL_COPY -> `String "FULL_COPY"
   | CLONE -> `String "CLONE"
+  | Unknown_value v -> `String v
 
 let open_zfs_origin_snapshot_configuration_to_yojson (x : open_zfs_origin_snapshot_configuration) =
   assoc_to_yojson
@@ -705,7 +762,7 @@ let open_zfs_nfs_export_to_yojson (x : open_zfs_nfs_export) =
 let open_zfs_nfs_exports_to_yojson tree = list_to_yojson open_zfs_nfs_export_to_yojson tree
 
 let open_zfs_quota_type_to_yojson (x : open_zfs_quota_type) =
-  match x with GROUP -> `String "GROUP" | USER -> `String "USER"
+  match x with GROUP -> `String "GROUP" | USER -> `String "USER" | Unknown_value v -> `String v
 
 let open_zfs_user_or_group_quota_to_yojson (x : open_zfs_user_or_group_quota) =
   assoc_to_yojson
@@ -849,6 +906,7 @@ let volume_filter_name_to_yojson (x : volume_filter_name) =
   match x with
   | STORAGE_VIRTUAL_MACHINE_ID -> `String "storage-virtual-machine-id"
   | FILE_SYSTEM_ID -> `String "file-system-id"
+  | Unknown_value v -> `String v
 
 let volume_filter_value_to_yojson = string_to_yojson
 let volume_filter_values_to_yojson tree = list_to_yojson volume_filter_value_to_yojson tree
@@ -1013,6 +1071,7 @@ let storage_virtual_machine_lifecycle_to_yojson (x : storage_virtual_machine_lif
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let storage_virtual_machine_name_to_yojson = string_to_yojson
 
@@ -1022,10 +1081,15 @@ let storage_virtual_machine_subtype_to_yojson (x : storage_virtual_machine_subty
   | SYNC_DESTINATION -> `String "SYNC_DESTINATION"
   | DP_DESTINATION -> `String "DP_DESTINATION"
   | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let storage_virtual_machine_root_volume_security_style_to_yojson
     (x : storage_virtual_machine_root_volume_security_style) =
-  match x with MIXED -> `String "MIXED" | NTFS -> `String "NTFS" | UNIX -> `String "UNIX"
+  match x with
+  | MIXED -> `String "MIXED"
+  | NTFS -> `String "NTFS"
+  | UNIX -> `String "UNIX"
+  | Unknown_value v -> `String v
 
 let storage_virtual_machine_to_yojson (x : storage_virtual_machine) =
   assoc_to_yojson
@@ -1124,6 +1188,7 @@ let update_open_zfs_volume_option_to_yojson (x : update_open_zfs_volume_option) 
   | DELETE_INTERMEDIATE_DATA -> `String "DELETE_INTERMEDIATE_DATA"
   | DELETE_CLONED_VOLUMES -> `String "DELETE_CLONED_VOLUMES"
   | DELETE_INTERMEDIATE_SNAPSHOTS -> `String "DELETE_INTERMEDIATE_SNAPSHOTS"
+  | Unknown_value v -> `String v
 
 let update_open_zfs_volume_options_to_yojson tree =
   list_to_yojson update_open_zfs_volume_option_to_yojson tree
@@ -1285,6 +1350,7 @@ let service_limit_to_yojson (x : service_limit) =
   | TOTAL_STORAGE -> `String "TOTAL_STORAGE"
   | TOTAL_THROUGHPUT_CAPACITY -> `String "TOTAL_THROUGHPUT_CAPACITY"
   | FILE_SYSTEM_COUNT -> `String "FILE_SYSTEM_COUNT"
+  | Unknown_value v -> `String v
 
 let service_limit_exceeded_to_yojson (x : service_limit_exceeded) =
   assoc_to_yojson
@@ -1312,7 +1378,9 @@ let file_system_not_found_to_yojson (x : file_system_not_found) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let file_cache_id_to_yojson = string_to_yojson
-let file_cache_type_to_yojson (x : file_cache_type) = match x with LUSTRE -> `String "LUSTRE"
+
+let file_cache_type_to_yojson (x : file_cache_type) =
+  match x with LUSTRE -> `String "LUSTRE" | Unknown_value v -> `String v
 
 let file_cache_lifecycle_to_yojson (x : file_cache_lifecycle) =
   match x with
@@ -1321,12 +1389,13 @@ let file_cache_lifecycle_to_yojson (x : file_cache_lifecycle) =
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let file_cache_failure_details_to_yojson (x : file_cache_failure_details) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let file_cache_lustre_deployment_type_to_yojson (x : file_cache_lustre_deployment_type) =
-  match x with CACHE_1 -> `String "CACHE_1"
+  match x with CACHE_1 -> `String "CACHE_1" | Unknown_value v -> `String v
 
 let metadata_storage_capacity_to_yojson = int_to_yojson
 
@@ -1414,7 +1483,11 @@ let namespace_to_yojson = string_to_yojson
 let batch_import_meta_data_on_create_to_yojson = bool_to_yojson
 
 let event_type_to_yojson (x : event_type) =
-  match x with DELETED -> `String "DELETED" | CHANGED -> `String "CHANGED" | NEW -> `String "NEW"
+  match x with
+  | DELETED -> `String "DELETED"
+  | CHANGED -> `String "CHANGED"
+  | NEW -> `String "NEW"
+  | Unknown_value v -> `String v
 
 let event_types_to_yojson tree = list_to_yojson event_type_to_yojson tree
 
@@ -1432,7 +1505,10 @@ let s3_data_repository_configuration_to_yojson (x : s3_data_repository_configura
     ]
 
 let sub_directories_paths_to_yojson tree = list_to_yojson namespace_to_yojson tree
-let nfs_version_to_yojson (x : nfs_version) = match x with NFS3 -> `String "NFS3"
+
+let nfs_version_to_yojson (x : nfs_version) =
+  match x with NFS3 -> `String "NFS3" | Unknown_value v -> `String v
+
 let repository_dns_ips_to_yojson tree = list_to_yojson ip_address_to_yojson tree
 
 let nfs_data_repository_configuration_to_yojson (x : nfs_data_repository_configuration) =
@@ -1520,7 +1596,9 @@ let not_service_resource_error_to_yojson (x : not_service_resource_error) =
       ("ResourceARN", Some (resource_ar_n_to_yojson x.resource_ar_n));
     ]
 
-let unit__to_yojson (x : unit_) = match x with DAYS -> `String "DAYS"
+let unit__to_yojson (x : unit_) =
+  match x with DAYS -> `String "DAYS" | Unknown_value v -> `String v
+
 let total_count_to_yojson = long_to_yojson
 let error_code_to_yojson = string_to_yojson
 
@@ -1549,7 +1627,7 @@ let storage_virtual_machine_ids_to_yojson tree =
   list_to_yojson storage_virtual_machine_id_to_yojson tree
 
 let storage_virtual_machine_filter_name_to_yojson (x : storage_virtual_machine_filter_name) =
-  match x with FILE_SYSTEM_ID -> `String "file-system-id"
+  match x with FILE_SYSTEM_ID -> `String "file-system-id" | Unknown_value v -> `String v
 
 let storage_virtual_machine_filter_value_to_yojson = string_to_yojson
 
@@ -1597,7 +1675,10 @@ let snapshots_to_yojson tree = list_to_yojson snapshot_to_yojson tree
 let snapshot_ids_to_yojson tree = list_to_yojson snapshot_id_to_yojson tree
 
 let snapshot_filter_name_to_yojson (x : snapshot_filter_name) =
-  match x with VOLUME_ID -> `String "volume-id" | FILE_SYSTEM_ID -> `String "file-system-id"
+  match x with
+  | VOLUME_ID -> `String "volume-id"
+  | FILE_SYSTEM_ID -> `String "file-system-id"
+  | Unknown_value v -> `String v
 
 let snapshot_filter_value_to_yojson = string_to_yojson
 let snapshot_filter_values_to_yojson tree = list_to_yojson snapshot_filter_value_to_yojson tree
@@ -1637,7 +1718,7 @@ let s3_access_point_vpc_configuration_to_yojson (x : s3_access_point_vpc_configu
   assoc_to_yojson [ ("VpcId", option_to_yojson vpc_id_to_yojson x.vpc_id) ]
 
 let open_zfs_file_system_user_type_to_yojson (x : open_zfs_file_system_user_type) =
-  match x with POSIX -> `String "POSIX"
+  match x with POSIX -> `String "POSIX" | Unknown_value v -> `String v
 
 let file_system_ui_d_to_yojson = long_to_yojson
 let file_system_gi_d_to_yojson = long_to_yojson
@@ -1667,7 +1748,10 @@ let s3_access_point_open_zfs_configuration_to_yojson (x : s3_access_point_open_z
     ]
 
 let ontap_file_system_user_type_to_yojson (x : ontap_file_system_user_type) =
-  match x with WINDOWS -> `String "WINDOWS" | UNIX -> `String "UNIX"
+  match x with
+  | WINDOWS -> `String "WINDOWS"
+  | UNIX -> `String "UNIX"
+  | Unknown_value v -> `String v
 
 let ontap_file_system_user_name_to_yojson = string_to_yojson
 
@@ -1699,6 +1783,7 @@ let s3_access_point_attachments_filter_name_to_yojson (x : s3_access_point_attac
   | TYPE -> `String "type"
   | VOLUME_ID -> `String "volume-id"
   | FILE_SYSTEM_ID -> `String "file-system-id"
+  | Unknown_value v -> `String v
 
 let s3_access_point_attachments_filter_value_to_yojson = string_to_yojson
 
@@ -1723,11 +1808,15 @@ let s3_access_point_attachment_lifecycle_to_yojson (x : s3_access_point_attachme
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let s3_access_point_attachment_name_to_yojson = string_to_yojson
 
 let s3_access_point_attachment_type_to_yojson (x : s3_access_point_attachment_type) =
-  match x with ONTAP -> `String "ONTAP" | OPENZFS -> `String "OPENZFS"
+  match x with
+  | ONTAP -> `String "ONTAP"
+  | OPENZFS -> `String "OPENZFS"
+  | Unknown_value v -> `String v
 
 let s3_access_point_alias_to_yojson = string_to_yojson
 
@@ -1779,6 +1868,7 @@ let restore_open_zfs_volume_option_to_yojson (x : restore_open_zfs_volume_option
   match x with
   | DELETE_CLONED_VOLUMES -> `String "DELETE_CLONED_VOLUMES"
   | DELETE_INTERMEDIATE_SNAPSHOTS -> `String "DELETE_INTERMEDIATE_SNAPSHOTS"
+  | Unknown_value v -> `String v
 
 let restore_open_zfs_volume_options_to_yojson tree =
   list_to_yojson restore_open_zfs_volume_option_to_yojson tree
@@ -1796,13 +1886,16 @@ let restore_volume_from_snapshot_request_to_yojson (x : restore_volume_from_snap
     ]
 
 let resource_type_to_yojson (x : resource_type) =
-  match x with VOLUME -> `String "VOLUME" | FILE_SYSTEM -> `String "FILE_SYSTEM"
+  match x with
+  | VOLUME -> `String "VOLUME"
+  | FILE_SYSTEM -> `String "FILE_SYSTEM"
+  | Unknown_value v -> `String v
 
 let report_scope_to_yojson (x : report_scope) =
-  match x with FAILED_FILES_ONLY -> `String "FAILED_FILES_ONLY"
+  match x with FAILED_FILES_ONLY -> `String "FAILED_FILES_ONLY" | Unknown_value v -> `String v
 
 let report_format_to_yojson (x : report_format) =
-  match x with REPORT_CSV_20191124 -> `String "REPORT_CSV_20191124"
+  match x with REPORT_CSV_20191124 -> `String "REPORT_CSV_20191124" | Unknown_value v -> `String v
 
 let released_capacity_to_yojson = long_to_yojson
 
@@ -1908,7 +2001,7 @@ let invalid_access_point_to_yojson (x : invalid_access_point) =
     ]
 
 let input_ontap_volume_type_to_yojson (x : input_ontap_volume_type) =
-  match x with DP -> `String "DP" | RW -> `String "RW"
+  match x with DP -> `String "DP" | RW -> `String "RW" | Unknown_value v -> `String v
 
 let incompatible_region_for_multi_a_z_to_yojson (x : incompatible_region_for_multi_a_z) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
@@ -1924,6 +2017,7 @@ let filter_name_to_yojson (x : filter_name) =
   | FILE_SYSTEM_TYPE -> `String "file-system-type"
   | BACKUP_TYPE -> `String "backup-type"
   | FILE_SYSTEM_ID -> `String "file-system-id"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -2171,6 +2265,7 @@ let data_repository_task_lifecycle_to_yojson (x : data_repository_task_lifecycle
   | FAILED -> `String "FAILED"
   | EXECUTING -> `String "EXECUTING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let data_repository_task_type_to_yojson (x : data_repository_task_type) =
   match x with
@@ -2178,6 +2273,7 @@ let data_repository_task_type_to_yojson (x : data_repository_task_type) =
   | EVICTION -> `String "RELEASE_DATA_FROM_FILESYSTEM"
   | IMPORT -> `String "IMPORT_METADATA_FROM_REPOSITORY"
   | EXPORT -> `String "EXPORT_TO_REPOSITORY"
+  | Unknown_value v -> `String v
 
 let data_repository_task_path_to_yojson = string_to_yojson
 
@@ -2248,6 +2344,7 @@ let data_repository_task_filter_name_to_yojson (x : data_repository_task_filter_
   | DATA_REPO_ASSOCIATION_ID -> `String "data-repository-association-id"
   | TASK_LIFECYCLE -> `String "task-lifecycle"
   | FILE_SYSTEM_ID -> `String "file-system-id"
+  | Unknown_value v -> `String v
 
 let data_repository_task_filter_value_to_yojson = string_to_yojson
 
@@ -2307,6 +2404,7 @@ let backup_lifecycle_to_yojson (x : backup_lifecycle) =
   | TRANSFERRING -> `String "TRANSFERRING"
   | CREATING -> `String "CREATING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let backup_failure_details_to_yojson (x : backup_failure_details) =
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
@@ -2316,6 +2414,7 @@ let backup_type_to_yojson (x : backup_type) =
   | AWS_BACKUP -> `String "AWS_BACKUP"
   | USER_INITIATED -> `String "USER_INITIATED"
   | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let active_directory_backup_attributes_to_yojson (x : active_directory_backup_attributes) =
   assoc_to_yojson
@@ -2396,7 +2495,9 @@ let delete_volume_ontap_configuration_to_yojson (x : delete_volume_ontap_configu
     ]
 
 let delete_open_zfs_volume_option_to_yojson (x : delete_open_zfs_volume_option) =
-  match x with DELETE_CHILD_VOLUMES_AND_SNAPSHOTS -> `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS"
+  match x with
+  | DELETE_CHILD_VOLUMES_AND_SNAPSHOTS -> `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS"
+  | Unknown_value v -> `String v
 
 let delete_open_zfs_volume_options_to_yojson tree =
   list_to_yojson delete_open_zfs_volume_option_to_yojson tree
@@ -2507,7 +2608,9 @@ let delete_file_system_lustre_configuration_to_yojson (x : delete_file_system_lu
     ]
 
 let delete_file_system_open_zfs_option_to_yojson (x : delete_file_system_open_zfs_option) =
-  match x with DELETE_CHILD_VOLUMES_AND_SNAPSHOTS -> `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS"
+  match x with
+  | DELETE_CHILD_VOLUMES_AND_SNAPSHOTS -> `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS"
+  | Unknown_value v -> `String v
 
 let delete_file_system_open_zfs_options_to_yojson tree =
   list_to_yojson delete_file_system_open_zfs_option_to_yojson tree
@@ -2773,6 +2876,7 @@ let active_directory_error_type_to_yojson (x : active_directory_error_type) =
   | WRONG_VPC -> `String "WRONG_VPC"
   | INCOMPATIBLE_DOMAIN_MODE -> `String "INCOMPATIBLE_DOMAIN_MODE"
   | DOMAIN_NOT_FOUND -> `String "DOMAIN_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let active_directory_error_to_yojson (x : active_directory_error) =
   assoc_to_yojson

@@ -55,8 +55,7 @@ let windows_deployment_type_of_yojson (tree : t) path =
     | `String "SINGLE_AZ_2" -> SINGLE_AZ_2
     | `String "SINGLE_AZ_1" -> SINGLE_AZ_1
     | `String "MULTI_AZ_1" -> MULTI_AZ_1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WindowsDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WindowsDeploymentType")
      : windows_deployment_type)
     : windows_deployment_type)
@@ -69,8 +68,7 @@ let file_system_maintenance_operation_of_yojson (tree : t) path =
   ((match tree with
     | `String "BACKING_UP" -> BACKING_UP
     | `String "PATCHING" -> PATCHING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FileSystemMaintenanceOperation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileSystemMaintenanceOperation")
      : file_system_maintenance_operation)
     : file_system_maintenance_operation)
@@ -90,7 +88,7 @@ let alias_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AliasLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AliasLifecycle")
      : alias_lifecycle)
     : alias_lifecycle)
@@ -111,8 +109,7 @@ let windows_access_audit_log_level_of_yojson (tree : t) path =
     | `String "FAILURE_ONLY" -> FAILURE_ONLY
     | `String "SUCCESS_ONLY" -> SUCCESS_ONLY
     | `String "DISABLED" -> DISABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WindowsAccessAuditLogLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WindowsAccessAuditLogLevel")
      : windows_access_audit_log_level)
     : windows_access_audit_log_level)
@@ -123,10 +120,13 @@ let windows_audit_log_configuration_of_yojson tree path =
      audit_log_destination =
        option_of_yojson (value_for_key general_ar_n_of_yojson "AuditLogDestination") _list path;
      file_share_access_audit_log_level =
-       value_for_key windows_access_audit_log_level_of_yojson "FileShareAccessAuditLogLevel" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : windows_access_audit_log_level)
+         windows_access_audit_log_level_of_yojson "FileShareAccessAuditLogLevel" _list path;
      file_access_audit_log_level =
-       value_for_key windows_access_audit_log_level_of_yojson "FileAccessAuditLogLevel" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : windows_access_audit_log_level)
+         windows_access_audit_log_level_of_yojson "FileAccessAuditLogLevel" _list path;
    }
     : windows_audit_log_configuration)
 
@@ -134,8 +134,7 @@ let disk_iops_configuration_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "USER_PROVISIONED" -> USER_PROVISIONED
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DiskIopsConfigurationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DiskIopsConfigurationMode")
      : disk_iops_configuration_mode)
     : disk_iops_configuration_mode)
@@ -218,10 +217,13 @@ let windows_audit_log_create_configuration_of_yojson tree path =
      audit_log_destination =
        option_of_yojson (value_for_key general_ar_n_of_yojson "AuditLogDestination") _list path;
      file_share_access_audit_log_level =
-       value_for_key windows_access_audit_log_level_of_yojson "FileShareAccessAuditLogLevel" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : windows_access_audit_log_level)
+         windows_access_audit_log_level_of_yojson "FileShareAccessAuditLogLevel" _list path;
      file_access_audit_log_level =
-       value_for_key windows_access_audit_log_level_of_yojson "FileAccessAuditLogLevel" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : windows_access_audit_log_level)
+         windows_access_audit_log_level_of_yojson "FileAccessAuditLogLevel" _list path;
    }
     : windows_audit_log_create_configuration)
 
@@ -238,7 +240,7 @@ let volume_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VolumeLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VolumeLifecycle")
      : volume_lifecycle)
     : volume_lifecycle)
@@ -250,8 +252,7 @@ let flex_cache_endpoint_type_of_yojson (tree : t) path =
     | `String "CACHE" -> CACHE
     | `String "ORIGIN" -> ORIGIN
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FlexCacheEndpointType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FlexCacheEndpointType")
      : flex_cache_endpoint_type)
     : flex_cache_endpoint_type)
@@ -263,7 +264,7 @@ let security_style_of_yojson (tree : t) path =
     | `String "MIXED" -> MIXED
     | `String "NTFS" -> NTFS
     | `String "UNIX" -> UNIX
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SecurityStyle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SecurityStyle")
      : security_style)
     : security_style)
@@ -278,7 +279,7 @@ let tiering_policy_name_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "AUTO" -> AUTO
     | `String "SNAPSHOT_ONLY" -> SNAPSHOT_ONLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TieringPolicyName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TieringPolicyName")
      : tiering_policy_name)
     : tiering_policy_name)
@@ -299,7 +300,7 @@ let ontap_volume_type_of_yojson (tree : t) path =
     | `String "LS" -> LS
     | `String "DP" -> DP
     | `String "RW" -> RW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OntapVolumeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OntapVolumeType")
      : ontap_volume_type)
     : ontap_volume_type)
@@ -314,8 +315,7 @@ let autocommit_period_type_of_yojson (tree : t) path =
     | `String "DAYS" -> DAYS
     | `String "HOURS" -> HOURS
     | `String "MINUTES" -> MINUTES
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutocommitPeriodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutocommitPeriodType")
      : autocommit_period_type)
     : autocommit_period_type)
@@ -326,7 +326,10 @@ let autocommit_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key autocommit_period_value_of_yojson "Value") _list path;
-     type_ = value_for_key autocommit_period_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : autocommit_period_type)
+         autocommit_period_type_of_yojson "Type" _list path;
    }
     : autocommit_period)
 
@@ -335,7 +338,7 @@ let privileged_delete_of_yojson (tree : t) path =
     | `String "PERMANENTLY_DISABLED" -> PERMANENTLY_DISABLED
     | `String "ENABLED" -> ENABLED
     | `String "DISABLED" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PrivilegedDelete" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PrivilegedDelete")
      : privileged_delete)
     : privileged_delete)
@@ -350,7 +353,7 @@ let retention_period_type_of_yojson (tree : t) path =
     | `String "HOURS" -> HOURS
     | `String "MINUTES" -> MINUTES
     | `String "SECONDS" -> SECONDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RetentionPeriodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RetentionPeriodType")
      : retention_period_type)
     : retention_period_type)
@@ -361,16 +364,31 @@ let retention_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key retention_period_value_of_yojson "Value") _list path;
-     type_ = value_for_key retention_period_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : retention_period_type)
+         retention_period_type_of_yojson "Type" _list path;
    }
     : retention_period)
 
 let snaplock_retention_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     maximum_retention = value_for_key retention_period_of_yojson "MaximumRetention" _list path;
-     minimum_retention = value_for_key retention_period_of_yojson "MinimumRetention" _list path;
-     default_retention = value_for_key retention_period_of_yojson "DefaultRetention" _list path;
+     maximum_retention =
+       value_for_key_or
+         ~default:
+           ({ value = None; type_ = (Unknown_value "" : retention_period_type) } : retention_period)
+         retention_period_of_yojson "MaximumRetention" _list path;
+     minimum_retention =
+       value_for_key_or
+         ~default:
+           ({ value = None; type_ = (Unknown_value "" : retention_period_type) } : retention_period)
+         retention_period_of_yojson "MinimumRetention" _list path;
+     default_retention =
+       value_for_key_or
+         ~default:
+           ({ value = None; type_ = (Unknown_value "" : retention_period_type) } : retention_period)
+         retention_period_of_yojson "DefaultRetention" _list path;
    }
     : snaplock_retention_period)
 
@@ -378,7 +396,7 @@ let snaplock_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENTERPRISE" -> ENTERPRISE
     | `String "COMPLIANCE" -> COMPLIANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnaplockType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnaplockType")
      : snaplock_type)
     : snaplock_type)
@@ -406,7 +424,7 @@ let volume_style_of_yojson (tree : t) path =
   ((match tree with
     | `String "FLEXGROUP" -> FLEXGROUP
     | `String "FLEXVOL" -> FLEXVOL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VolumeStyle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VolumeStyle")
      : volume_style)
     : volume_style)
@@ -489,7 +507,7 @@ let volume_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPENZFS" -> OPENZFS
     | `String "ONTAP" -> ONTAP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VolumeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VolumeType")
      : volume_type)
     : volume_type)
@@ -518,8 +536,7 @@ let administrative_action_type_of_yojson (tree : t) path =
     | `String "FILE_SYSTEM_ALIAS_ASSOCIATION" -> FILE_SYSTEM_ALIAS_ASSOCIATION
     | `String "STORAGE_OPTIMIZATION" -> STORAGE_OPTIMIZATION
     | `String "FILE_SYSTEM_UPDATE" -> FILE_SYSTEM_UPDATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AdministrativeActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AdministrativeActionType")
      : administrative_action_type)
     : administrative_action_type)
@@ -537,7 +554,7 @@ let status_of_yojson (tree : t) path =
     | `String "PENDING" -> PENDING
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "FAILED" -> FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Status" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Status")
      : status)
     : status)
@@ -550,7 +567,7 @@ let file_system_type_of_yojson (tree : t) path =
     | `String "ONTAP" -> ONTAP
     | `String "LUSTRE" -> LUSTRE
     | `String "WINDOWS" -> WINDOWS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileSystemType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileSystemType")
      : file_system_type)
     : file_system_type)
@@ -564,7 +581,7 @@ let file_system_lifecycle_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "CREATING" -> CREATING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileSystemLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileSystemLifecycle")
      : file_system_lifecycle)
     : file_system_lifecycle)
@@ -581,7 +598,7 @@ let storage_type_of_yojson (tree : t) path =
     | `String "INTELLIGENT_TIERING" -> INTELLIGENT_TIERING
     | `String "HDD" -> HDD
     | `String "SSD" -> SSD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StorageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageType")
      : storage_type)
     : storage_type)
@@ -602,8 +619,7 @@ let data_repository_lifecycle_of_yojson (tree : t) path =
     | `String "MISCONFIGURED" -> MISCONFIGURED
     | `String "AVAILABLE" -> AVAILABLE
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataRepositoryLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataRepositoryLifecycle")
      : data_repository_lifecycle)
     : data_repository_lifecycle)
@@ -617,8 +633,7 @@ let auto_import_policy_type_of_yojson (tree : t) path =
     | `String "NEW_CHANGED" -> NEW_CHANGED
     | `String "NEW" -> NEW
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutoImportPolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoImportPolicyType")
      : auto_import_policy_type)
     : auto_import_policy_type)
@@ -654,8 +669,7 @@ let lustre_deployment_type_of_yojson (tree : t) path =
     | `String "PERSISTENT_1" -> PERSISTENT_1
     | `String "SCRATCH_2" -> SCRATCH_2
     | `String "SCRATCH_1" -> SCRATCH_1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LustreDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LustreDeploymentType")
      : lustre_deployment_type)
     : lustre_deployment_type)
@@ -667,7 +681,7 @@ let drive_cache_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "READ" -> READ
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DriveCacheType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DriveCacheType")
      : drive_cache_type)
     : drive_cache_type)
@@ -676,7 +690,7 @@ let data_compression_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "LZ4" -> LZ4
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataCompressionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataCompressionType")
      : data_compression_type)
     : data_compression_type)
@@ -687,8 +701,7 @@ let lustre_access_audit_log_level_of_yojson (tree : t) path =
     | `String "ERROR_ONLY" -> ERROR_ONLY
     | `String "WARN_ONLY" -> WARN_ONLY
     | `String "DISABLED" -> DISABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LustreAccessAuditLogLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LustreAccessAuditLogLevel")
      : lustre_access_audit_log_level)
     : lustre_access_audit_log_level)
@@ -697,7 +710,10 @@ let lustre_log_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      destination = option_of_yojson (value_for_key general_ar_n_of_yojson "Destination") _list path;
-     level = value_for_key lustre_access_audit_log_level_of_yojson "Level" _list path;
+     level =
+       value_for_key_or
+         ~default:(Unknown_value "" : lustre_access_audit_log_level)
+         lustre_access_audit_log_level_of_yojson "Level" _list path;
    }
     : lustre_log_configuration)
 
@@ -723,8 +739,7 @@ let metadata_configuration_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "USER_PROVISIONED" -> USER_PROVISIONED
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MetadataConfigurationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetadataConfigurationMode")
      : metadata_configuration_mode)
     : metadata_configuration_mode)
@@ -732,7 +747,10 @@ let metadata_configuration_mode_of_yojson (tree : t) path =
 let file_system_lustre_metadata_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mode = value_for_key metadata_configuration_mode_of_yojson "Mode" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : metadata_configuration_mode)
+         metadata_configuration_mode_of_yojson "Mode" _list path;
      iops = option_of_yojson (value_for_key metadata_iops_of_yojson "Iops") _list path;
    }
     : file_system_lustre_metadata_configuration)
@@ -744,8 +762,7 @@ let lustre_read_cache_sizing_mode_of_yojson (tree : t) path =
     | `String "PROPORTIONAL_TO_THROUGHPUT_CAPACITY" -> PROPORTIONAL_TO_THROUGHPUT_CAPACITY
     | `String "USER_PROVISIONED" -> USER_PROVISIONED
     | `String "NO_CACHE" -> NO_CACHE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LustreReadCacheSizingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LustreReadCacheSizingMode")
      : lustre_read_cache_sizing_mode)
     : lustre_read_cache_sizing_mode)
@@ -828,7 +845,7 @@ let ontap_deployment_type_of_yojson (tree : t) path =
     | `String "SINGLE_AZ_2" -> SINGLE_AZ_2
     | `String "SINGLE_AZ_1" -> SINGLE_AZ_1
     | `String "MULTI_AZ_1" -> MULTI_AZ_1
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OntapDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OntapDeploymentType")
      : ontap_deployment_type)
     : ontap_deployment_type)
@@ -926,8 +943,7 @@ let open_zfs_deployment_type_of_yojson (tree : t) path =
     | `String "SINGLE_AZ_HA_1" -> SINGLE_AZ_HA_1
     | `String "SINGLE_AZ_2" -> SINGLE_AZ_2
     | `String "SINGLE_AZ_1" -> SINGLE_AZ_1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OpenZFSDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSDeploymentType")
      : open_zfs_deployment_type)
     : open_zfs_deployment_type)
@@ -937,8 +953,7 @@ let open_zfs_read_cache_sizing_mode_of_yojson (tree : t) path =
     | `String "PROPORTIONAL_TO_THROUGHPUT_CAPACITY" -> PROPORTIONAL_TO_THROUGHPUT_CAPACITY
     | `String "USER_PROVISIONED" -> USER_PROVISIONED
     | `String "NO_CACHE" -> NO_CACHE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OpenZFSReadCacheSizingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSReadCacheSizingMode")
      : open_zfs_read_cache_sizing_mode)
     : open_zfs_read_cache_sizing_mode)
@@ -1013,7 +1028,7 @@ let network_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUAL" -> DUAL
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -1032,7 +1047,7 @@ let snapshot_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotLifecycle")
      : snapshot_lifecycle)
     : snapshot_lifecycle)
@@ -1048,8 +1063,7 @@ let open_zfs_data_compression_type_of_yojson (tree : t) path =
     | `String "LZ4" -> LZ4
     | `String "ZSTD" -> ZSTD
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OpenZFSDataCompressionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSDataCompressionType")
      : open_zfs_data_compression_type)
     : open_zfs_data_compression_type)
@@ -1059,7 +1073,7 @@ let open_zfs_copy_strategy_of_yojson (tree : t) path =
     | `String "INCREMENTAL_COPY" -> INCREMENTAL_COPY
     | `String "FULL_COPY" -> FULL_COPY
     | `String "CLONE" -> CLONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OpenZFSCopyStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSCopyStrategy")
      : open_zfs_copy_strategy)
     : open_zfs_copy_strategy)
@@ -1109,7 +1123,7 @@ let open_zfs_quota_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "GROUP" -> GROUP
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OpenZFSQuotaType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSQuotaType")
      : open_zfs_quota_type)
     : open_zfs_quota_type)
@@ -1120,7 +1134,10 @@ let open_zfs_user_or_group_quota_of_yojson tree path =
      storage_capacity_quota_gi_b =
        value_for_key_or ~default:0 integer_no_max_of_yojson "StorageCapacityQuotaGiB" _list path;
      id = value_for_key_or ~default:0 integer_no_max_of_yojson "Id" _list path;
-     type_ = value_for_key open_zfs_quota_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : open_zfs_quota_type)
+         open_zfs_quota_type_of_yojson "Type" _list path;
    }
     : open_zfs_user_or_group_quota)
 
@@ -1343,7 +1360,7 @@ let volume_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "storage-virtual-machine-id" -> STORAGE_VIRTUAL_MACHINE_ID
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VolumeFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VolumeFilterName")
      : volume_filter_name)
     : volume_filter_name)
@@ -1582,8 +1599,7 @@ let storage_virtual_machine_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "CREATED" -> CREATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StorageVirtualMachineLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageVirtualMachineLifecycle")
      : storage_virtual_machine_lifecycle)
     : storage_virtual_machine_lifecycle)
@@ -1596,8 +1612,7 @@ let storage_virtual_machine_subtype_of_yojson (tree : t) path =
     | `String "SYNC_DESTINATION" -> SYNC_DESTINATION
     | `String "DP_DESTINATION" -> DP_DESTINATION
     | `String "DEFAULT" -> DEFAULT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StorageVirtualMachineSubtype" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageVirtualMachineSubtype")
      : storage_virtual_machine_subtype)
     : storage_virtual_machine_subtype)
@@ -1607,10 +1622,7 @@ let storage_virtual_machine_root_volume_security_style_of_yojson (tree : t) path
     | `String "MIXED" -> MIXED
     | `String "NTFS" -> NTFS
     | `String "UNIX" -> UNIX
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "StorageVirtualMachineRootVolumeSecurityStyle"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageVirtualMachineRootVolumeSecurityStyle")
      : storage_virtual_machine_root_volume_security_style)
     : storage_virtual_machine_root_volume_security_style)
@@ -1748,8 +1760,7 @@ let update_open_zfs_volume_option_of_yojson (tree : t) path =
     | `String "DELETE_INTERMEDIATE_DATA" -> DELETE_INTERMEDIATE_DATA
     | `String "DELETE_CLONED_VOLUMES" -> DELETE_CLONED_VOLUMES
     | `String "DELETE_INTERMEDIATE_SNAPSHOTS" -> DELETE_INTERMEDIATE_SNAPSHOTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UpdateOpenZFSVolumeOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateOpenZFSVolumeOption")
      : update_open_zfs_volume_option)
     : update_open_zfs_volume_option)
@@ -1805,7 +1816,10 @@ let lustre_log_create_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      destination = option_of_yojson (value_for_key general_ar_n_of_yojson "Destination") _list path;
-     level = value_for_key lustre_access_audit_log_level_of_yojson "Level" _list path;
+     level =
+       value_for_key_or
+         ~default:(Unknown_value "" : lustre_access_audit_log_level)
+         lustre_access_audit_log_level_of_yojson "Level" _list path;
    }
     : lustre_log_create_configuration)
 
@@ -1999,7 +2013,7 @@ let service_limit_of_yojson (tree : t) path =
     | `String "TOTAL_STORAGE" -> TOTAL_STORAGE
     | `String "TOTAL_THROUGHPUT_CAPACITY" -> TOTAL_THROUGHPUT_CAPACITY
     | `String "FILE_SYSTEM_COUNT" -> FILE_SYSTEM_COUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceLimit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceLimit")
      : service_limit)
     : service_limit)
@@ -2008,7 +2022,10 @@ let service_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path;
-     limit = value_for_key service_limit_of_yojson "Limit" _list path;
+     limit =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_limit)
+         service_limit_of_yojson "Limit" _list path;
    }
     : service_limit_exceeded)
 
@@ -2044,7 +2061,7 @@ let file_cache_id_of_yojson = string_of_yojson
 let file_cache_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "LUSTRE" -> LUSTRE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileCacheType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileCacheType")
      : file_cache_type)
     : file_cache_type)
@@ -2056,7 +2073,7 @@ let file_cache_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileCacheLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileCacheLifecycle")
      : file_cache_lifecycle)
     : file_cache_lifecycle)
@@ -2069,8 +2086,7 @@ let file_cache_failure_details_of_yojson tree path =
 let file_cache_lustre_deployment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CACHE_1" -> CACHE_1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FileCacheLustreDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileCacheLustreDeploymentType")
      : file_cache_lustre_deployment_type)
     : file_cache_lustre_deployment_type)
@@ -2211,7 +2227,7 @@ let event_type_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "CHANGED" -> CHANGED
     | `String "NEW" -> NEW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventType")
      : event_type)
     : event_type)
@@ -2243,7 +2259,7 @@ let sub_directories_paths_of_yojson tree path = list_of_yojson namespace_of_yojs
 let nfs_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "NFS3" -> NFS3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NfsVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NfsVersion")
      : nfs_version)
     : nfs_version)
@@ -2256,7 +2272,10 @@ let nfs_data_repository_configuration_of_yojson tree path =
      auto_export_policy =
        option_of_yojson (value_for_key auto_export_policy_of_yojson "AutoExportPolicy") _list path;
      dns_ips = option_of_yojson (value_for_key repository_dns_ips_of_yojson "DnsIps") _list path;
-     version = value_for_key nfs_version_of_yojson "Version" _list path;
+     version =
+       value_for_key_or
+         ~default:(Unknown_value "" : nfs_version)
+         nfs_version_of_yojson "Version" _list path;
    }
     : nfs_data_repository_configuration)
 
@@ -2378,7 +2397,7 @@ let not_service_resource_error_of_yojson tree path =
 let unit__of_yojson (tree : t) path =
   ((match tree with
     | `String "DAYS" -> DAYS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Unit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Unit")
      : unit_)
     : unit_)
@@ -2420,8 +2439,7 @@ let storage_virtual_machine_ids_of_yojson tree path =
 let storage_virtual_machine_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StorageVirtualMachineFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageVirtualMachineFilterName")
      : storage_virtual_machine_filter_name)
     : storage_virtual_machine_filter_name)
@@ -2485,7 +2503,7 @@ let snapshot_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "volume-id" -> VOLUME_ID
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotFilterName")
      : snapshot_filter_name)
     : snapshot_filter_name)
@@ -2543,8 +2561,7 @@ let s3_access_point_vpc_configuration_of_yojson tree path =
 let open_zfs_file_system_user_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "POSIX" -> POSIX
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OpenZFSFileSystemUserType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenZFSFileSystemUserType")
      : open_zfs_file_system_user_type)
     : open_zfs_file_system_user_type)
@@ -2574,7 +2591,10 @@ let open_zfs_file_system_identity_of_yojson tree path =
        option_of_yojson
          (value_for_key open_zfs_posix_file_system_user_of_yojson "PosixUser")
          _list path;
-     type_ = value_for_key open_zfs_file_system_user_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : open_zfs_file_system_user_type)
+         open_zfs_file_system_user_type_of_yojson "Type" _list path;
    }
     : open_zfs_file_system_identity)
 
@@ -2593,8 +2613,7 @@ let ontap_file_system_user_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WINDOWS" -> WINDOWS
     | `String "UNIX" -> UNIX
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OntapFileSystemUserType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OntapFileSystemUserType")
      : ontap_file_system_user_type)
     : ontap_file_system_user_type)
@@ -2620,7 +2639,10 @@ let ontap_file_system_identity_of_yojson tree path =
          _list path;
      unix_user =
        option_of_yojson (value_for_key ontap_unix_file_system_user_of_yojson "UnixUser") _list path;
-     type_ = value_for_key ontap_file_system_user_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ontap_file_system_user_type)
+         ontap_file_system_user_type_of_yojson "Type" _list path;
    }
     : ontap_file_system_identity)
 
@@ -2640,8 +2662,7 @@ let s3_access_point_attachments_filter_name_of_yojson (tree : t) path =
     | `String "type" -> TYPE
     | `String "volume-id" -> VOLUME_ID
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "S3AccessPointAttachmentsFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3AccessPointAttachmentsFilterName")
      : s3_access_point_attachments_filter_name)
     : s3_access_point_attachments_filter_name)
@@ -2676,8 +2697,7 @@ let s3_access_point_attachment_lifecycle_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATING" -> CREATING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "S3AccessPointAttachmentLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3AccessPointAttachmentLifecycle")
      : s3_access_point_attachment_lifecycle)
     : s3_access_point_attachment_lifecycle)
@@ -2688,8 +2708,7 @@ let s3_access_point_attachment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ONTAP" -> ONTAP
     | `String "OPENZFS" -> OPENZFS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "S3AccessPointAttachmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3AccessPointAttachmentType")
      : s3_access_point_attachment_type)
     : s3_access_point_attachment_type)
@@ -2766,8 +2785,7 @@ let restore_open_zfs_volume_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETE_CLONED_VOLUMES" -> DELETE_CLONED_VOLUMES
     | `String "DELETE_INTERMEDIATE_SNAPSHOTS" -> DELETE_INTERMEDIATE_SNAPSHOTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RestoreOpenZFSVolumeOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RestoreOpenZFSVolumeOption")
      : restore_open_zfs_volume_option)
     : restore_open_zfs_volume_option)
@@ -2795,7 +2813,7 @@ let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VOLUME" -> VOLUME
     | `String "FILE_SYSTEM" -> FILE_SYSTEM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -2803,7 +2821,7 @@ let resource_type_of_yojson (tree : t) path =
 let report_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "FAILED_FILES_ONLY" -> FAILED_FILES_ONLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportScope")
      : report_scope)
     : report_scope)
@@ -2811,7 +2829,7 @@ let report_scope_of_yojson (tree : t) path =
 let report_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "REPORT_CSV_20191124" -> REPORT_CSV_20191124
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportFormat")
      : report_format)
     : report_format)
@@ -2956,8 +2974,7 @@ let input_ontap_volume_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DP" -> DP
     | `String "RW" -> RW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InputOntapVolumeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InputOntapVolumeType")
      : input_ontap_volume_type)
     : input_ontap_volume_type)
@@ -2978,7 +2995,7 @@ let filter_name_of_yojson (tree : t) path =
     | `String "file-system-type" -> FILE_SYSTEM_TYPE
     | `String "backup-type" -> BACKUP_TYPE
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterName")
      : filter_name)
     : filter_name)
@@ -3003,7 +3020,10 @@ let file_cache_nfs_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dns_ips = option_of_yojson (value_for_key repository_dns_ips_of_yojson "DnsIps") _list path;
-     version = value_for_key nfs_version_of_yojson "Version" _list path;
+     version =
+       value_for_key_or
+         ~default:(Unknown_value "" : nfs_version)
+         nfs_version_of_yojson "Version" _list path;
    }
     : file_cache_nfs_configuration)
 
@@ -3292,8 +3312,7 @@ let data_repository_task_lifecycle_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "EXECUTING" -> EXECUTING
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataRepositoryTaskLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataRepositoryTaskLifecycle")
      : data_repository_task_lifecycle)
     : data_repository_task_lifecycle)
@@ -3304,8 +3323,7 @@ let data_repository_task_type_of_yojson (tree : t) path =
     | `String "RELEASE_DATA_FROM_FILESYSTEM" -> EVICTION
     | `String "IMPORT_METADATA_FROM_REPOSITORY" -> IMPORT
     | `String "EXPORT_TO_REPOSITORY" -> EXPORT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataRepositoryTaskType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataRepositoryTaskType")
      : data_repository_task_type)
     : data_repository_task_type)
@@ -3377,8 +3395,14 @@ let data_repository_task_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          creation_time_of_yojson "CreationTime" _list path;
-     type_ = value_for_key data_repository_task_type_of_yojson "Type" _list path;
-     lifecycle = value_for_key data_repository_task_lifecycle_of_yojson "Lifecycle" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_repository_task_type)
+         data_repository_task_type_of_yojson "Type" _list path;
+     lifecycle =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_repository_task_lifecycle)
+         data_repository_task_lifecycle_of_yojson "Lifecycle" _list path;
      task_id = value_for_key_or ~default:"" task_id_of_yojson "TaskId" _list path;
    }
     : data_repository_task)
@@ -3403,8 +3427,7 @@ let data_repository_task_filter_name_of_yojson (tree : t) path =
     | `String "data-repository-association-id" -> DATA_REPO_ASSOCIATION_ID
     | `String "task-lifecycle" -> TASK_LIFECYCLE
     | `String "file-system-id" -> FILE_SYSTEM_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataRepositoryTaskFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataRepositoryTaskFilterName")
      : data_repository_task_filter_name)
     : data_repository_task_filter_name)
@@ -3482,7 +3505,7 @@ let backup_lifecycle_of_yojson (tree : t) path =
     | `String "TRANSFERRING" -> TRANSFERRING
     | `String "CREATING" -> CREATING
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BackupLifecycle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BackupLifecycle")
      : backup_lifecycle)
     : backup_lifecycle)
@@ -3497,7 +3520,7 @@ let backup_type_of_yojson (tree : t) path =
     | `String "AWS_BACKUP" -> AWS_BACKUP
     | `String "USER_INITIATED" -> USER_INITIATED
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BackupType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BackupType")
      : backup_type)
     : backup_type)
@@ -3572,10 +3595,16 @@ let backup_of_yojson tree path =
          creation_time_of_yojson "CreationTime" _list path;
      progress_percent =
        option_of_yojson (value_for_key progress_percent_of_yojson "ProgressPercent") _list path;
-     type_ = value_for_key backup_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : backup_type)
+         backup_type_of_yojson "Type" _list path;
      failure_details =
        option_of_yojson (value_for_key backup_failure_details_of_yojson "FailureDetails") _list path;
-     lifecycle = value_for_key backup_lifecycle_of_yojson "Lifecycle" _list path;
+     lifecycle =
+       value_for_key_or
+         ~default:(Unknown_value "" : backup_lifecycle)
+         backup_lifecycle_of_yojson "Lifecycle" _list path;
      backup_id = value_for_key_or ~default:"" backup_id_of_yojson "BackupId" _list path;
    }
     : backup)
@@ -3646,8 +3675,7 @@ let delete_volume_ontap_configuration_of_yojson tree path =
 let delete_open_zfs_volume_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS" -> DELETE_CHILD_VOLUMES_AND_SNAPSHOTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeleteOpenZFSVolumeOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeleteOpenZFSVolumeOption")
      : delete_open_zfs_volume_option)
     : delete_open_zfs_volume_option)
@@ -3806,8 +3834,7 @@ let delete_file_system_lustre_configuration_of_yojson tree path =
 let delete_file_system_open_zfs_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETE_CHILD_VOLUMES_AND_SNAPSHOTS" -> DELETE_CHILD_VOLUMES_AND_SNAPSHOTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeleteFileSystemOpenZFSOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeleteFileSystemOpenZFSOption")
      : delete_file_system_open_zfs_option)
     : delete_file_system_open_zfs_option)
@@ -3970,7 +3997,10 @@ let create_snaplock_configuration_of_yojson tree path =
   ({
      volume_append_mode_enabled =
        option_of_yojson (value_for_key flag_of_yojson "VolumeAppendModeEnabled") _list path;
-     snaplock_type = value_for_key snaplock_type_of_yojson "SnaplockType" _list path;
+     snaplock_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : snaplock_type)
+         snaplock_type_of_yojson "SnaplockType" _list path;
      retention_period =
        option_of_yojson
          (value_for_key snaplock_retention_period_of_yojson "RetentionPeriod")
@@ -4037,7 +4067,10 @@ let create_ontap_volume_configuration_of_yojson tree path =
 let create_open_zfs_origin_snapshot_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     copy_strategy = value_for_key open_zfs_copy_strategy_of_yojson "CopyStrategy" _list path;
+     copy_strategy =
+       value_for_key_or
+         ~default:(Unknown_value "" : open_zfs_copy_strategy)
+         open_zfs_copy_strategy_of_yojson "CopyStrategy" _list path;
      snapshot_ar_n = value_for_key_or ~default:"" resource_ar_n_of_yojson "SnapshotARN" _list path;
    }
     : create_open_zfs_origin_snapshot_configuration)
@@ -4091,7 +4124,10 @@ let create_volume_request_of_yojson tree path =
          (value_for_key create_ontap_volume_configuration_of_yojson "OntapConfiguration")
          _list path;
      name = value_for_key_or ~default:"" volume_name_of_yojson "Name" _list path;
-     volume_type = value_for_key volume_type_of_yojson "VolumeType" _list path;
+     volume_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : volume_type)
+         volume_type_of_yojson "VolumeType" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "ClientRequestToken")
@@ -4176,8 +4212,7 @@ let active_directory_error_type_of_yojson (tree : t) path =
     | `String "WRONG_VPC" -> WRONG_VPC
     | `String "INCOMPATIBLE_DOMAIN_MODE" -> INCOMPATIBLE_DOMAIN_MODE
     | `String "DOMAIN_NOT_FOUND" -> DOMAIN_NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ActiveDirectoryErrorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActiveDirectoryErrorType")
      : active_directory_error_type)
     : active_directory_error_type)
@@ -4267,7 +4302,10 @@ let create_file_system_response_of_yojson tree path =
 let create_file_system_lustre_metadata_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mode = value_for_key metadata_configuration_mode_of_yojson "Mode" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : metadata_configuration_mode)
+         metadata_configuration_mode_of_yojson "Mode" _list path;
      iops = option_of_yojson (value_for_key metadata_iops_of_yojson "Iops") _list path;
    }
     : create_file_system_lustre_metadata_configuration)
@@ -4368,7 +4406,10 @@ let create_file_system_ontap_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key ip_address_range_of_yojson "EndpointIpAddressRange")
          _list path;
-     deployment_type = value_for_key ontap_deployment_type_of_yojson "DeploymentType" _list path;
+     deployment_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : ontap_deployment_type)
+         ontap_deployment_type_of_yojson "DeploymentType" _list path;
      daily_automatic_backup_start_time =
        option_of_yojson
          (value_for_key daily_time_of_yojson "DailyAutomaticBackupStartTime")
@@ -4414,7 +4455,10 @@ let create_file_system_open_zfs_configuration_of_yojson tree path =
          _list path;
      throughput_capacity =
        value_for_key_or ~default:0 megabytes_per_second_of_yojson "ThroughputCapacity" _list path;
-     deployment_type = value_for_key open_zfs_deployment_type_of_yojson "DeploymentType" _list path;
+     deployment_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : open_zfs_deployment_type)
+         open_zfs_deployment_type_of_yojson "DeploymentType" _list path;
      daily_automatic_backup_start_time =
        option_of_yojson
          (value_for_key daily_time_of_yojson "DailyAutomaticBackupStartTime")
@@ -4462,7 +4506,10 @@ let create_file_system_request_of_yojson tree path =
      storage_type = option_of_yojson (value_for_key storage_type_of_yojson "StorageType") _list path;
      storage_capacity =
        option_of_yojson (value_for_key storage_capacity_of_yojson "StorageCapacity") _list path;
-     file_system_type = value_for_key file_system_type_of_yojson "FileSystemType" _list path;
+     file_system_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_system_type)
+         file_system_type_of_yojson "FileSystemType" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "ClientRequestToken")
@@ -4531,7 +4578,9 @@ let create_file_cache_lustre_configuration_of_yojson tree path =
          (value_for_key weekly_time_of_yojson "WeeklyMaintenanceStartTime")
          _list path;
      deployment_type =
-       value_for_key file_cache_lustre_deployment_type_of_yojson "DeploymentType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : file_cache_lustre_deployment_type)
+         file_cache_lustre_deployment_type_of_yojson "DeploymentType" _list path;
      per_unit_storage_throughput =
        value_for_key_or ~default:0 per_unit_storage_throughput_of_yojson "PerUnitStorageThroughput"
          _list path;
@@ -4568,7 +4617,10 @@ let create_file_cache_request_of_yojson tree path =
      file_cache_type_version =
        value_for_key_or ~default:"" file_system_type_version_of_yojson "FileCacheTypeVersion" _list
          path;
-     file_cache_type = value_for_key file_cache_type_of_yojson "FileCacheType" _list path;
+     file_cache_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_cache_type)
+         file_cache_type_of_yojson "FileCacheType" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "ClientRequestToken")
@@ -4609,7 +4661,10 @@ let create_data_repository_task_request_of_yojson tree path =
        value_for_key_or ~default:"" file_system_id_of_yojson "FileSystemId" _list path;
      paths =
        option_of_yojson (value_for_key data_repository_task_paths_of_yojson "Paths") _list path;
-     type_ = value_for_key data_repository_task_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_repository_task_type)
+         data_repository_task_type_of_yojson "Type" _list path;
    }
     : create_data_repository_task_request)
 
@@ -4694,7 +4749,11 @@ let create_and_attach_s3_access_point_open_zfs_configuration_of_yojson tree path
   let _list = assoc_of_yojson tree path in
   ({
      file_system_identity =
-       value_for_key open_zfs_file_system_identity_of_yojson "FileSystemIdentity" _list path;
+       value_for_key_or
+         ~default:
+           ({ posix_user = None; type_ = (Unknown_value "" : open_zfs_file_system_user_type) }
+             : open_zfs_file_system_identity)
+         open_zfs_file_system_identity_of_yojson "FileSystemIdentity" _list path;
      volume_id = value_for_key_or ~default:"" volume_id_of_yojson "VolumeId" _list path;
    }
     : create_and_attach_s3_access_point_open_zfs_configuration)
@@ -4703,7 +4762,15 @@ let create_and_attach_s3_access_point_ontap_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      file_system_identity =
-       value_for_key ontap_file_system_identity_of_yojson "FileSystemIdentity" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              windows_user = None;
+              unix_user = None;
+              type_ = (Unknown_value "" : ontap_file_system_user_type);
+            }
+             : ontap_file_system_identity)
+         ontap_file_system_identity_of_yojson "FileSystemIdentity" _list path;
      volume_id = value_for_key_or ~default:"" volume_id_of_yojson "VolumeId" _list path;
    }
     : create_and_attach_s3_access_point_ontap_configuration)
@@ -4725,7 +4792,10 @@ let create_and_attach_s3_access_point_request_of_yojson tree path =
          (value_for_key create_and_attach_s3_access_point_open_zfs_configuration_of_yojson
             "OpenZFSConfiguration")
          _list path;
-     type_ = value_for_key s3_access_point_attachment_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : s3_access_point_attachment_type)
+         s3_access_point_attachment_type_of_yojson "Type" _list path;
      name = value_for_key_or ~default:"" s3_access_point_attachment_name_of_yojson "Name" _list path;
      client_request_token =
        option_of_yojson

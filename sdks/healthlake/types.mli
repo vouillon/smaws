@@ -2,6 +2,7 @@ type nonrec validation_level =
   | MINIMAL [@ocaml.doc ""]
   | STRUCTURE_ONLY [@ocaml.doc ""]
   | STRICT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -23,13 +24,21 @@ type nonrec datastore_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec fhir_version = R4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fhir_version =
+  | R4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec cmk_type = AO_CMK [@ocaml.doc ""] | CM_CMK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cmk_type =
+  | AO_CMK [@ocaml.doc ""]
+  | CM_CMK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec encryption_key_i_d = string [@@ocaml.doc ""]
 
@@ -52,7 +61,10 @@ type nonrec sse_configuration = {
 }
 [@@ocaml.doc "The server-side encryption key configuration for a customer-provided encryption key."]
 
-type nonrec preload_data_type = SYNTHEA [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec preload_data_type =
+  | SYNTHEA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec preload_data_config = {
   preload_data_type : preload_data_type;
@@ -64,6 +76,7 @@ type nonrec authorization_strategy =
   | AWS_AUTH [@ocaml.doc ""]
   | SMART_ON_FHIR [@ocaml.doc ""]
   | SMARTV1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
@@ -112,7 +125,10 @@ type nonrec identity_provider_configuration = {
 
 type nonrec error_message = string [@@ocaml.doc ""]
 
-type nonrec error_category = NON_RETRYABLE_ERROR [@ocaml.doc ""] | RETRYABLE_ERROR [@ocaml.doc ""]
+type nonrec error_category =
+  | NON_RETRYABLE_ERROR [@ocaml.doc ""]
+  | RETRYABLE_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_cause = {
@@ -127,6 +143,7 @@ type nonrec nlp_status =
   | ENABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nlp_configuration = {
@@ -141,6 +158,7 @@ type nonrec analytics_status =
   | DISABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analytics_configuration = {
@@ -273,6 +291,7 @@ type nonrec job_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_fhir_import_job_response = {
@@ -291,6 +310,8 @@ type nonrec input_data_config =
       [@ocaml.doc
         "The {!type-s3_uri} is the user-specified S3 location of the FHIR data to be imported into \
          AWS HealthLake."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The import job input properties."]
 
 type nonrec s3_configuration = {
@@ -308,6 +329,8 @@ type nonrec s3_configuration = {
 type nonrec output_data_config =
   | S3Configuration of s3_configuration
       [@ocaml.doc "The output data configuration supplied when the export job was created."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The output data configuration supplied when the export job was created."]
 
 type nonrec iam_role_arn = string [@@ocaml.doc ""]

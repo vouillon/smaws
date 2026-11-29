@@ -1,10 +1,17 @@
-type nonrec rs = SINGLE_REGION [@ocaml.doc ""] | MULTI_REGION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rs =
+  | SINGLE_REGION [@ocaml.doc ""]
+  | MULTI_REGION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec region = string [@@ocaml.doc ""]
 
 type nonrec kms_key_ar_n = string [@@ocaml.doc ""]
 
-type nonrec warm_throughput_status = AVAILABLE [@ocaml.doc ""] | UPDATING [@ocaml.doc ""]
+type nonrec warm_throughput_status =
+  | AVAILABLE [@ocaml.doc ""]
+  | UPDATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec warm_throughput_specification_summary = {
@@ -46,6 +53,7 @@ type nonrec view_type =
   | OLD_IMAGE [@ocaml.doc ""]
   | KEYS_ONLY [@ocaml.doc ""]
   | NEW_AND_OLD_IMAGES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception = {
@@ -81,7 +89,10 @@ type nonrec column_definition = {
 
 type nonrec column_definition_list = column_definition list [@@ocaml.doc ""]
 
-type nonrec throughput_mode = PAY_PER_REQUEST [@ocaml.doc ""] | PROVISIONED [@ocaml.doc ""]
+type nonrec throughput_mode =
+  | PAY_PER_REQUEST [@ocaml.doc ""]
+  | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_units = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -121,6 +132,7 @@ type nonrec capacity_specification = {
 type nonrec encryption_type =
   | CUSTOMER_MANAGED_KMS_KEY [@ocaml.doc ""]
   | AWS_OWNED_KMS_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_specification = {
@@ -158,7 +170,10 @@ type nonrec encryption_specification = {
    https://docs.aws.amazon.com/keyspaces/latest/devguide/EncryptionAtRest.html }KMS management \
    service concepts} in the {i Key Management Service Developer Guide}."]
 
-type nonrec point_in_time_recovery_status = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec point_in_time_recovery_status =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec point_in_time_recovery = {
@@ -172,7 +187,10 @@ type nonrec point_in_time_recovery = {
    https://docs.aws.amazon.com/keyspaces/latest/devguide/PointInTimeRecovery.html }Point-in-time \
    recovery} in the {i Amazon Keyspaces Developer Guide}."]
 
-type nonrec time_to_live_status = ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec time_to_live_status =
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec time_to_live = {
   status : time_to_live_status;
@@ -187,7 +205,10 @@ type nonrec time_to_live = {
 
 type nonrec default_time_to_live = int [@@ocaml.doc ""]
 
-type nonrec client_side_timestamps_status = ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec client_side_timestamps_status =
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec client_side_timestamps = {
   status : client_side_timestamps_status;
@@ -341,6 +362,7 @@ type nonrec cdc_status =
   | ENABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | DISABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_key = string [@@ocaml.doc ""]
@@ -369,7 +391,11 @@ type nonrec tag = {
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
-type nonrec cdc_propagate_tags = TABLE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cdc_propagate_tags =
+  | TABLE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cdc_specification = {
   propagate_tags : cdc_propagate_tags option;
@@ -589,6 +615,7 @@ type nonrec type_status =
   | CREATING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | RESTORING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec type_name = string [@@ocaml.doc ""]
@@ -630,6 +657,7 @@ type nonrec table_status =
   | DELETED [@ocaml.doc ""]
   | RESTORING [@ocaml.doc ""]
   | INACCESSIBLE_ENCRYPTION_CREDENTIALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec table_name_list = table_name list [@@ocaml.doc ""]
@@ -643,7 +671,11 @@ type nonrec static_column = { name : generic_string [@ocaml.doc "The name of the
 
 type nonrec static_column_list = static_column list [@@ocaml.doc ""]
 
-type nonrec sort_order = ASC [@ocaml.doc ""] | DESC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | ASC [@ocaml.doc ""]
+  | DESC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec partition_key = {
   name : generic_string; [@ocaml.doc "The name(s) of the partition key column(s)."]
@@ -749,6 +781,7 @@ type nonrec keyspace_status =
   | CREATING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replication_group_status = {

@@ -3,6 +3,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -29,7 +30,11 @@ type nonrec validation_exception = {
    failure.} {- AMI type is [CUSTOM] and the launch template doesn't define the AMI ID, or the AMI \
    type is AL2 and the launch template defines the AMI.}}"]
 
-type nonrec slurm_rest_mode = NONE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec slurm_rest_mode =
+  | NONE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_slurm_rest_request = {
   mode : slurm_rest_mode option;
@@ -91,6 +96,7 @@ type nonrec queue_status =
   | UPDATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compute_node_group_configuration = {
@@ -281,6 +287,7 @@ type nonrec compute_node_group_status =
   | UPDATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ami_id = string [@@ocaml.doc ""]
@@ -294,6 +301,7 @@ type nonrec purchase_option =
   | CAPACITY_BLOCK [@ocaml.doc ""]
   | SPOT [@ocaml.doc ""]
   | ONDEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_launch_template = {
@@ -329,6 +337,7 @@ type nonrec spot_allocation_strategy =
   | PRICE_CAPACITY_OPTIMIZED [@ocaml.doc ""]
   | CAPACITY_OPTIMIZED [@ocaml.doc ""]
   | LOWEST_PRICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spot_options = {
@@ -531,7 +540,11 @@ type nonrec cgroup_custom_setting = {
 
 type nonrec cgroup_custom_settings = cgroup_custom_setting list [@@ocaml.doc ""]
 
-type nonrec accounting_mode = NONE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec accounting_mode =
+  | NONE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_accounting_request = {
   mode : accounting_mode option;
@@ -580,9 +593,13 @@ type nonrec cluster_status =
   | UPDATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec scheduler_type = SLURM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scheduler_type =
+  | SLURM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scheduler = {
   version : Smaws_Lib.Smithy_api.Types.string_;
@@ -600,7 +617,11 @@ type nonrec scheduler = {
 }
 [@@ocaml.doc "The cluster management and job scheduling software associated with the cluster."]
 
-type nonrec size = LARGE [@ocaml.doc ""] | MEDIUM [@ocaml.doc ""] | SMALL [@ocaml.doc ""]
+type nonrec size =
+  | LARGE [@ocaml.doc ""]
+  | MEDIUM [@ocaml.doc ""]
+  | SMALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec slurm_auth_key = {
@@ -682,7 +703,11 @@ type nonrec security_group_id = string [@@ocaml.doc ""]
 
 type nonrec security_group_id_list = security_group_id list [@@ocaml.doc ""]
 
-type nonrec network_type = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec network_type =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec networking = {
   network_type : network_type option;
@@ -715,6 +740,7 @@ type nonrec endpoint_type =
   | SLURMRESTD [@ocaml.doc ""]
   | SLURMDBD [@ocaml.doc ""]
   | SLURMCTLD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint = {

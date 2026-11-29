@@ -89,7 +89,10 @@ type nonrec start_access_logging_input = {
 
 type nonrec put_metric_policy_output = unit [@@ocaml.doc ""]
 
-type nonrec container_level_metrics = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec container_level_metrics =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec object_group = string [@@ocaml.doc ""]
@@ -177,6 +180,7 @@ type nonrec method_name =
   | DELETE [@ocaml.doc ""]
   | GET [@ocaml.doc ""]
   | PUT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allowed_methods = method_name list [@@ocaml.doc ""]
@@ -272,6 +276,7 @@ type nonrec container_status =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_access_logging_enabled = bool [@@ocaml.doc ""]

@@ -3,6 +3,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generic_string = string [@@ocaml.doc ""]
@@ -62,15 +63,25 @@ type nonrec s3_output_type =
   | REDSHIFT [@ocaml.doc ""]
   | ATHENA [@ocaml.doc ""]
   | CUSTOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec format_option = PARQUET [@ocaml.doc ""] | TEXT_OR_CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec format_option =
+  | PARQUET [@ocaml.doc ""]
+  | TEXT_OR_CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec compression_option = PARQUET [@ocaml.doc ""] | GZIP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compression_option =
+  | PARQUET [@ocaml.doc ""]
+  | GZIP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec overwrite_option =
   | OVERWRITE_REPORT [@ocaml.doc ""]
   | CREATE_NEW_REPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_output_configurations = {
@@ -108,7 +119,10 @@ type nonrec destination_configurations = {
 }
 [@@ocaml.doc "The destinations used for data exports."]
 
-type nonrec frequency_option = SYNCHRONOUS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec frequency_option =
+  | SYNCHRONOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec refresh_cadence = {
   frequency : frequency_option;
@@ -267,13 +281,17 @@ type nonrec list_tables_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec export_status_code = UNHEALTHY [@ocaml.doc ""] | HEALTHY [@ocaml.doc ""]
+type nonrec export_status_code =
+  | UNHEALTHY [@ocaml.doc ""]
+  | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_status_reason =
   | INTERNAL_FAILURE [@ocaml.doc ""]
   | BILL_OWNER_CHANGED [@ocaml.doc ""]
   | INSUFFICIENT_PERMISSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_status = {
@@ -320,6 +338,7 @@ type nonrec execution_status_code =
   | QUERY_IN_PROCESS [@ocaml.doc ""]
   | QUERY_QUEUED [@ocaml.doc ""]
   | INITIATION_IN_PROCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_status = {

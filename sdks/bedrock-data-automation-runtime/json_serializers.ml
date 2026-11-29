@@ -14,6 +14,8 @@ let video_segment_configuration_to_yojson (x : video_segment_configuration) =
   match x with
   | TimestampSegment arg ->
       assoc_to_yojson [ ("timestampSegment", Some (timestamp_segment_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "video_segment_configuration: Unknown_value has no value to serialise"
 
 let video_asset_processing_configuration_to_yojson (x : video_asset_processing_configuration) =
   assoc_to_yojson
@@ -88,9 +90,13 @@ let semantic_modality_to_yojson (x : semantic_modality) =
   | AUDIO -> `String "AUDIO"
   | IMAGE -> `String "IMAGE"
   | DOCUMENT -> `String "DOCUMENT"
+  | Unknown_value v -> `String v
 
 let custom_output_status_to_yojson (x : custom_output_status) =
-  match x with NO_MATCH -> `String "NO_MATCH" | MATCH -> `String "MATCH"
+  match x with
+  | NO_MATCH -> `String "NO_MATCH"
+  | MATCH -> `String "MATCH"
+  | Unknown_value v -> `String v
 
 let output_segment_to_yojson (x : output_segment) =
   assoc_to_yojson
@@ -141,7 +147,10 @@ let invoke_data_automation_response_to_yojson (x : invoke_data_automation_respon
 let data_automation_arn_to_yojson = string_to_yojson
 
 let data_automation_stage_to_yojson (x : data_automation_stage) =
-  match x with DEVELOPMENT -> `String "DEVELOPMENT" | LIVE -> `String "LIVE"
+  match x with
+  | DEVELOPMENT -> `String "DEVELOPMENT"
+  | LIVE -> `String "LIVE"
+  | Unknown_value v -> `String v
 
 let data_automation_configuration_to_yojson (x : data_automation_configuration) =
   assoc_to_yojson
@@ -155,7 +164,10 @@ let blueprint_arn_to_yojson = string_to_yojson
 let blueprint_version_to_yojson = string_to_yojson
 
 let blueprint_stage_to_yojson (x : blueprint_stage) =
-  match x with LIVE -> `String "LIVE" | DEVELOPMENT -> `String "DEVELOPMENT"
+  match x with
+  | LIVE -> `String "LIVE"
+  | DEVELOPMENT -> `String "DEVELOPMENT"
+  | Unknown_value v -> `String v
 
 let blueprint_to_yojson (x : blueprint) =
   assoc_to_yojson
@@ -243,6 +255,7 @@ let automation_job_status_to_yojson (x : automation_job_status) =
   | SUCCESS -> `String "Success"
   | IN_PROGRESS -> `String "InProgress"
   | CREATED -> `String "Created"
+  | Unknown_value v -> `String v
 
 let get_data_automation_status_response_to_yojson (x : get_data_automation_status_response) =
   assoc_to_yojson

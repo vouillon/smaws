@@ -3,6 +3,7 @@ type nonrec wait_time_in_seconds = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 type nonrec minimum_healthy_hosts_per_zone_type =
   | FLEET_PERCENT [@ocaml.doc ""]
   | HOST_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec minimum_healthy_hosts_per_zone_value = int [@@ocaml.doc ""]
@@ -126,6 +127,7 @@ type nonrec ec2_tag_filter_type =
   | KEY_AND_VALUE [@ocaml.doc ""]
   | VALUE_ONLY [@ocaml.doc ""]
   | KEY_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_tag_filter = {
@@ -146,6 +148,7 @@ type nonrec tag_filter_type =
   | KEY_AND_VALUE [@ocaml.doc ""]
   | VALUE_ONLY [@ocaml.doc ""]
   | KEY_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_filter = {
@@ -180,6 +183,7 @@ type nonrec trigger_event_type =
   | DEPLOYMENT_FAILURE [@ocaml.doc ""]
   | DEPLOYMENT_SUCCESS [@ocaml.doc ""]
   | DEPLOYMENT_START [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trigger_event_type_list = trigger_event_type list [@@ocaml.doc ""]
@@ -232,6 +236,7 @@ type nonrec auto_rollback_event =
   | DEPLOYMENT_STOP_ON_REQUEST [@ocaml.doc ""]
   | DEPLOYMENT_STOP_ON_ALARM [@ocaml.doc ""]
   | DEPLOYMENT_FAILURE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_rollback_events_list = auto_rollback_event list [@@ocaml.doc ""]
@@ -247,15 +252,22 @@ type nonrec auto_rollback_configuration = {
   "Information about a configuration for automatically rolling back to a previous version of an \
    application revision when a deployment is not completed successfully."]
 
-type nonrec outdated_instances_strategy = Ignore [@ocaml.doc ""] | Update [@ocaml.doc ""]
+type nonrec outdated_instances_strategy =
+  | Ignore [@ocaml.doc ""]
+  | Update [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec deployment_type = BLUE_GREEN [@ocaml.doc ""] | IN_PLACE [@ocaml.doc ""]
+type nonrec deployment_type =
+  | BLUE_GREEN [@ocaml.doc ""]
+  | IN_PLACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_option =
   | WITHOUT_TRAFFIC_CONTROL [@ocaml.doc ""]
   | WITH_TRAFFIC_CONTROL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_style = {
@@ -268,7 +280,10 @@ type nonrec deployment_style = {
   "Information about the type of deployment, either in-place or blue/green, you want to run and \
    whether to route deployment traffic behind a load balancer."]
 
-type nonrec instance_action = KEEP_ALIVE [@ocaml.doc ""] | TERMINATE [@ocaml.doc ""]
+type nonrec instance_action =
+  | KEEP_ALIVE [@ocaml.doc ""]
+  | TERMINATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec duration = int [@@ocaml.doc ""]
@@ -299,6 +314,7 @@ type nonrec blue_instance_termination_option = {
 type nonrec deployment_ready_action =
   | STOP_DEPLOYMENT [@ocaml.doc ""]
   | CONTINUE_DEPLOYMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_ready_option = {
@@ -326,6 +342,7 @@ type nonrec deployment_ready_option = {
 type nonrec green_fleet_provisioning_action =
   | COPY_AUTO_SCALING_GROUP [@ocaml.doc ""]
   | DISCOVER_EXISTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec green_fleet_provisioning_option = {
@@ -884,6 +901,7 @@ type nonrec traffic_routing_type =
   | AllAtOnce [@ocaml.doc ""]
   | TimeBasedLinear [@ocaml.doc ""]
   | TimeBasedCanary [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec percentage = int [@@ocaml.doc ""]
@@ -963,9 +981,14 @@ type nonrec target_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec target_label = GREEN [@ocaml.doc ""] | BLUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_label =
+  | GREEN [@ocaml.doc ""]
+  | BLUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_instances = {
   ec2_tag_set : ec2_tag_set option;
@@ -999,6 +1022,7 @@ type nonrec filter_value_list = filter_value list [@@ocaml.doc ""]
 type nonrec target_filter_name =
   | SERVER_INSTANCE_LABEL [@ocaml.doc ""]
   | TARGET_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_filters = (target_filter_name * filter_value_list) list [@@ocaml.doc ""]
@@ -1031,7 +1055,11 @@ type nonrec tag_limit_exceeded_exception = {
 }
 [@@ocaml.doc "The maximum allowed number of tags was exceeded."]
 
-type nonrec stop_status = SUCCEEDED [@ocaml.doc ""] | PENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec stop_status =
+  | SUCCEEDED [@ocaml.doc ""]
+  | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stop_deployment_output = {
   status_message : message option; [@ocaml.doc "An accompanying status message."]
@@ -1079,7 +1107,11 @@ type nonrec deployment_already_completed_exception = {
 }
 [@@ocaml.doc "The deployment is already complete."]
 
-type nonrec sort_order = Descending [@ocaml.doc ""] | Ascending [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | Descending [@ocaml.doc ""]
+  | Ascending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec skip_wait_time_for_instance_termination_input = {
   deployment_id : deployment_id option;
@@ -1107,6 +1139,7 @@ type nonrec bundle_type =
   | Zip [@ocaml.doc ""]
   | TarGZip [@ocaml.doc ""]
   | Tar [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec e_tag = string [@@ocaml.doc ""]
@@ -1170,6 +1203,7 @@ type nonrec revision_location_type =
   | String [@ocaml.doc ""]
   | GitHub [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository = string [@@ocaml.doc ""]
@@ -1333,7 +1367,10 @@ type nonrec related_deployments = {
 }
 [@@ocaml.doc "Information about deployments related to the specified deployment."]
 
-type nonrec registration_status = Deregistered [@ocaml.doc ""] | Registered [@ocaml.doc ""]
+type nonrec registration_status =
+  | Deregistered [@ocaml.doc ""]
+  | Registered [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_session_arn = string [@@ocaml.doc ""]
@@ -1443,6 +1480,7 @@ type nonrec lifecycle_event_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_lifecycle_event_hook_execution_status_input = {
@@ -1497,6 +1535,7 @@ type nonrec minimum_healthy_hosts_value = int [@@ocaml.doc ""]
 type nonrec minimum_healthy_hosts_type =
   | FLEET_PERCENT [@ocaml.doc ""]
   | HOST_COUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec minimum_healthy_hosts = {
@@ -1559,6 +1598,7 @@ type nonrec list_state_filter_action =
   | Ignore [@ocaml.doc ""]
   | Exclude [@ocaml.doc ""]
   | Include [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_on_premises_instances_output = {
@@ -1652,6 +1692,7 @@ type nonrec deployment_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_status_list = deployment_status list [@@ocaml.doc ""]
@@ -1787,11 +1828,16 @@ type nonrec instance_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_status_list = instance_status list [@@ocaml.doc ""]
 
-type nonrec instance_type = GREEN [@ocaml.doc ""] | BLUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec instance_type =
+  | GREEN [@ocaml.doc ""]
+  | BLUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec instance_type_list = instance_type list [@@ocaml.doc ""]
 
@@ -1907,6 +1953,7 @@ type nonrec application_revision_sort_by =
   | LastUsedTime [@ocaml.doc ""]
   | FirstUsedTime [@ocaml.doc ""]
   | RegisterTime [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_application_revisions_input = {
@@ -1999,6 +2046,7 @@ type nonrec lifecycle_error_code =
   | SCRIPT_NOT_EXECUTABLE [@ocaml.doc ""]
   | SCRIPT_MISSING [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec diagnostics = {
@@ -2291,6 +2339,7 @@ type nonrec deployment_target_type =
   | ECS_TARGET [@ocaml.doc ""]
   | LAMBDA_TARGET [@ocaml.doc ""]
   | INSTANCE_TARGET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_task_set_identifier = string [@@ocaml.doc ""]
@@ -2473,6 +2522,7 @@ type nonrec error_code =
   | APPLICATION_MISSING [@ocaml.doc ""]
   | ALARM_ACTIVE [@ocaml.doc ""]
   | AGENT_ISSUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -2536,6 +2586,7 @@ type nonrec deployment_creator =
   | CodeDeployRollback [@ocaml.doc ""]
   | Autoscaling [@ocaml.doc ""]
   | User [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec additional_deployment_status_info = string [@@ocaml.doc ""]
@@ -2544,6 +2595,7 @@ type nonrec file_exists_behavior =
   | RETAIN [@ocaml.doc ""]
   | OVERWRITE [@ocaml.doc ""]
   | DISALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_status_message_list = error_message list [@@ocaml.doc ""]
@@ -2552,6 +2604,7 @@ type nonrec compute_platform =
   | ECS [@ocaml.doc ""]
   | LAMBDA [@ocaml.doc ""]
   | SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_info = {
@@ -2888,7 +2941,10 @@ type nonrec deregister_on_premises_instance_input = {
 
 type nonrec deployments_info_list = deployment_info list [@@ocaml.doc ""]
 
-type nonrec deployment_wait_type = TERMINATION_WAIT [@ocaml.doc ""] | READY_WAIT [@ocaml.doc ""]
+type nonrec deployment_wait_type =
+  | TERMINATION_WAIT [@ocaml.doc ""]
+  | READY_WAIT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_target_list_size_exceeded_exception = {

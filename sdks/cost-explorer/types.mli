@@ -158,7 +158,9 @@ type nonrec update_cost_category_definition_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec cost_category_rule_version = CostCategoryExpressionV1 [@ocaml.doc ""]
+type nonrec cost_category_rule_version =
+  | CostCategoryExpressionV1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The rule schema version in this particular cost category."]
 
 type nonrec cost_category_value = string [@@ocaml.doc ""]
@@ -199,6 +201,7 @@ type nonrec dimension =
   | LINKED_ACCOUNT [@ocaml.doc ""]
   | INSTANCE_TYPE [@ocaml.doc ""]
   | AZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_option =
@@ -210,6 +213,7 @@ type nonrec match_option =
   | STARTS_WITH [@ocaml.doc ""]
   | ABSENT [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec match_options = match_option list [@@ocaml.doc ""]
@@ -358,6 +362,7 @@ and expressions = expression list [@@ocaml.doc ""]
 type nonrec cost_category_inherited_value_dimension_name =
   | TAG [@ocaml.doc ""]
   | LINKED_ACCOUNT_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_inherited_value_dimension = {
@@ -377,7 +382,10 @@ type nonrec cost_category_inherited_value_dimension = {
    dynamically group costs that are based on the value of a specific tag key. First, choose an \
    inherited value rule type, and then choose the tag dimension and specify the tag key to use."]
 
-type nonrec cost_category_rule_type = INHERITED_VALUE [@ocaml.doc ""] | REGULAR [@ocaml.doc ""]
+type nonrec cost_category_rule_type =
+  | INHERITED_VALUE [@ocaml.doc ""]
+  | REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_rule = {
@@ -419,10 +427,12 @@ type nonrec cost_category_split_charge_method =
   | EVEN [@ocaml.doc ""]
   | PROPORTIONAL [@ocaml.doc ""]
   | FIXED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_split_charge_rule_parameter_type =
   | ALLOCATION_PERCENTAGES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_split_charge_rule_parameter_values_list = generic_string list
@@ -528,7 +538,10 @@ type nonrec update_cost_allocation_tags_status_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec cost_allocation_tag_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec cost_allocation_tag_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_allocation_tag_status_entry = {
@@ -559,15 +572,23 @@ type nonrec anomaly_subscription_frequency =
   | WEEKLY [@ocaml.doc ""]
   | IMMEDIATE [@ocaml.doc ""]
   | DAILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitor_arn_list = arn list [@@ocaml.doc ""]
 
 type nonrec subscriber_address = string [@@ocaml.doc ""]
 
-type nonrec subscriber_type = SNS [@ocaml.doc ""] | EMAIL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec subscriber_type =
+  | SNS [@ocaml.doc ""]
+  | EMAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec subscriber_status = DECLINED [@ocaml.doc ""] | CONFIRMED [@ocaml.doc ""]
+type nonrec subscriber_status =
+  | DECLINED [@ocaml.doc ""]
+  | CONFIRMED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subscriber = {
@@ -686,6 +707,7 @@ type nonrec numeric_operator =
   | LESS_THAN_OR_EQUAL [@ocaml.doc ""]
   | GREATER_THAN_OR_EQUAL [@ocaml.doc ""]
   | EQUAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generic_double = float [@@ocaml.doc ""]
@@ -716,7 +738,10 @@ type nonrec terminate_recommendation_detail = {
 }
 [@@ocaml.doc "Details on termination recommendation."]
 
-type nonrec term_in_years = THREE_YEARS [@ocaml.doc ""] | ONE_YEAR [@ocaml.doc ""]
+type nonrec term_in_years =
+  | THREE_YEARS [@ocaml.doc ""]
+  | ONE_YEAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generic_boolean = bool [@@ocaml.doc ""]
@@ -826,6 +851,7 @@ type nonrec platform_difference =
   | STORAGE_INTERFACE [@ocaml.doc ""]
   | NETWORK_INTERFACE [@ocaml.doc ""]
   | HYPERVISOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec platform_differences = platform_difference list [@@ocaml.doc ""]
@@ -908,6 +934,7 @@ type nonrec supported_savings_plans_type =
   | SAGEMAKER_SP [@ocaml.doc ""]
   | EC2_INSTANCE_SP [@ocaml.doc ""]
   | COMPUTE_SP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recommendation_id = string [@@ocaml.doc ""]
@@ -934,6 +961,7 @@ type nonrec cost_allocation_tag_backfill_status =
   | FAILED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_allocation_tag_backfill_request = {
@@ -980,7 +1008,11 @@ type nonrec start_commitment_purchase_analysis_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec account_scope = LINKED [@ocaml.doc ""] | PAYER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec account_scope =
+  | LINKED [@ocaml.doc ""]
+  | PAYER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec account_id = string [@@ocaml.doc ""]
 
@@ -988,6 +1020,7 @@ type nonrec analysis_type =
   | TARGET_AVERAGE_COVERAGE [@ocaml.doc ""]
   | CUSTOM_COMMITMENT [@ocaml.doc ""]
   | MAX_SAVINGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec payment_option =
@@ -997,6 +1030,7 @@ type nonrec payment_option =
   | ALL_UPFRONT [@ocaml.doc ""]
   | PARTIAL_UPFRONT [@ocaml.doc ""]
   | NO_UPFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec savings_plans_commitment = float [@@ocaml.doc ""]
@@ -1061,7 +1095,11 @@ type nonrec start_commitment_purchase_analysis_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_definition_key = string [@@ocaml.doc ""]
 
@@ -1073,7 +1111,10 @@ type nonrec sort_definition = {
 
 type nonrec sort_definitions = sort_definition list [@@ocaml.doc ""]
 
-type nonrec offering_class = CONVERTIBLE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec offering_class =
+  | CONVERTIBLE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_specification = {
@@ -1351,6 +1392,7 @@ type nonrec lookback_period_in_days =
   | SIXTY_DAYS [@ocaml.doc ""]
   | THIRTY_DAYS [@ocaml.doc ""]
   | SEVEN_DAYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec savings_plans_purchase_recommendation = {
@@ -1462,6 +1504,7 @@ type nonrec savings_plans_data_type =
   | AMORTIZED_COMMITMENT [@ocaml.doc ""]
   | UTILIZATION [@ocaml.doc ""]
   | ATTRIBUTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec savings_plans_data_types = savings_plans_data_type list [@@ocaml.doc ""]
@@ -1525,7 +1568,11 @@ type nonrec root_cause = {
 
 type nonrec root_causes = root_cause list [@@ocaml.doc ""]
 
-type nonrec rightsizing_type = MODIFY [@ocaml.doc ""] | TERMINATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rightsizing_type =
+  | MODIFY [@ocaml.doc ""]
+  | TERMINATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rightsizing_recommendation_summary = {
   savings_percentage : generic_string option;
@@ -1607,6 +1654,7 @@ type nonrec finding_reason_code =
   | MEMORY_OVER_PROVISIONED [@ocaml.doc ""]
   | CPU_UNDER_PROVISIONED [@ocaml.doc ""]
   | CPU_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec finding_reason_codes = finding_reason_code list [@@ocaml.doc ""]
@@ -1632,6 +1680,7 @@ type nonrec rightsizing_recommendation_list = rightsizing_recommendation list [@
 type nonrec recommendation_target =
   | CROSS_INSTANCE_FAMILY [@ocaml.doc ""]
   | SAME_INSTANCE_FAMILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rightsizing_recommendation_configuration = {
@@ -2176,6 +2225,7 @@ type nonrec anomaly_feedback_type =
   | PLANNED_ACTIVITY [@ocaml.doc ""]
   | NO [@ocaml.doc ""]
   | YES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provide_anomaly_feedback_request = {
@@ -2196,13 +2246,18 @@ type nonrec non_negative_integer = int [@@ocaml.doc ""]
 
 type nonrec next_page_token = string [@@ocaml.doc ""]
 
-type nonrec monitor_type = CUSTOM [@ocaml.doc ""] | DIMENSIONAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec monitor_type =
+  | CUSTOM [@ocaml.doc ""]
+  | DIMENSIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec monitor_dimension =
   | COST_CATEGORY [@ocaml.doc ""]
   | TAG [@ocaml.doc ""]
   | LINKED_ACCOUNT [@ocaml.doc ""]
   | SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_names = metric_name list [@@ocaml.doc ""]
@@ -2215,6 +2270,7 @@ type nonrec metric =
   | AMORTIZED_COST [@ocaml.doc ""]
   | UNBLENDED_COST [@ocaml.doc ""]
   | BLENDED_COST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec max_results = int [@@ocaml.doc ""]
@@ -2239,6 +2295,7 @@ type nonrec generation_status =
   | FAILED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generation_summary = {
@@ -2321,9 +2378,15 @@ type nonrec list_cost_category_resource_associations_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec cost_category_status_component = COST_EXPLORER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cost_category_status_component =
+  | COST_EXPLORER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec cost_category_status = APPLIED [@ocaml.doc ""] | PROCESSING [@ocaml.doc ""]
+type nonrec cost_category_status =
+  | APPLIED [@ocaml.doc ""]
+  | PROCESSING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_processing_status = {
@@ -2397,6 +2460,7 @@ type nonrec list_cost_category_definitions_request = {
 type nonrec cost_allocation_tag_type =
   | USER_DEFINED [@ocaml.doc ""]
   | AWS_GENERATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_allocation_tag = {
@@ -2483,6 +2547,7 @@ type nonrec analysis_status =
   | FAILED [@ocaml.doc ""]
   | PROCESSING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_code =
@@ -2491,6 +2556,7 @@ type nonrec error_code =
   | INVALID_SAVINGS_PLANS_TO_ADD [@ocaml.doc ""]
   | INTERNAL_FAILURE [@ocaml.doc ""]
   | NO_USAGE_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analysis_summary = {
@@ -2559,6 +2625,7 @@ type nonrec group_definition_type =
   | COST_CATEGORY [@ocaml.doc ""]
   | TAG [@ocaml.doc ""]
   | DIMENSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_definition_key = string [@@ocaml.doc ""]
@@ -2574,7 +2641,11 @@ type nonrec group_definition = {
 
 type nonrec group_definitions = group_definition list [@@ocaml.doc ""]
 
-type nonrec granularity = HOURLY [@ocaml.doc ""] | MONTHLY [@ocaml.doc ""] | DAILY [@ocaml.doc ""]
+type nonrec granularity =
+  | HOURLY [@ocaml.doc ""]
+  | MONTHLY [@ocaml.doc ""]
+  | DAILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec forecast_result = {
@@ -3263,6 +3334,7 @@ type nonrec context =
   | SAVINGS_PLANS [@ocaml.doc ""]
   | RESERVATIONS [@ocaml.doc ""]
   | COST_AND_USAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_dimension_values_request = {
@@ -3879,7 +3951,10 @@ type nonrec get_approximate_usage_records_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec approximation_dimension = RESOURCE [@ocaml.doc ""] | SERVICE [@ocaml.doc ""]
+type nonrec approximation_dimension =
+  | RESOURCE [@ocaml.doc ""]
+  | SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_approximate_usage_records_request = {

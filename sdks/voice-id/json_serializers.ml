@@ -59,6 +59,7 @@ let resource_type_to_yojson (x : resource_type) =
   | SESSION -> `String "SESSION"
   | SPEAKER -> `String "SPEAKER"
   | WATCHLIST -> `String "WATCHLIST"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -83,6 +84,7 @@ let conflict_type_to_yojson (x : conflict_type) =
   | CANNOT_DELETE_NON_EMPTY_WATCHLIST -> `String "CANNOT_DELETE_NON_EMPTY_WATCHLIST"
   | FRAUDSTER_MUST_BELONG_TO_AT_LEAST_ONE_WATCHLIST ->
       `String "FRAUDSTER_MUST_BELONG_TO_AT_LEAST_ONE_WATCHLIST"
+  | Unknown_value v -> `String v
 
 let conflict_exception_to_yojson (x : conflict_exception) =
   assoc_to_yojson
@@ -147,14 +149,18 @@ let speaker_enrollment_job_status_to_yojson (x : speaker_enrollment_job_status) 
   | COMPLETED -> `String "COMPLETED"
   | COMPLETED_WITH_ERRORS -> `String "COMPLETED_WITH_ERRORS"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let iam_role_arn_to_yojson = string_to_yojson
 
 let existing_enrollment_action_to_yojson (x : existing_enrollment_action) =
-  match x with SKIP -> `String "SKIP" | OVERWRITE -> `String "OVERWRITE"
+  match x with
+  | SKIP -> `String "SKIP"
+  | OVERWRITE -> `String "OVERWRITE"
+  | Unknown_value v -> `String v
 
 let fraud_detection_action_to_yojson (x : fraud_detection_action) =
-  match x with IGNORE -> `String "IGNORE" | FAIL -> `String "FAIL"
+  match x with IGNORE -> `String "IGNORE" | FAIL -> `String "FAIL" | Unknown_value v -> `String v
 
 let enrollment_job_fraud_detection_config_watchlist_ids_to_yojson tree =
   list_to_yojson watchlist_id_to_yojson tree
@@ -249,9 +255,13 @@ let fraudster_registration_job_status_to_yojson (x : fraudster_registration_job_
   | COMPLETED -> `String "COMPLETED"
   | COMPLETED_WITH_ERRORS -> `String "COMPLETED_WITH_ERRORS"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let duplicate_registration_action_to_yojson (x : duplicate_registration_action) =
-  match x with SKIP -> `String "SKIP" | REGISTER_AS_NEW -> `String "REGISTER_AS_NEW"
+  match x with
+  | SKIP -> `String "SKIP"
+  | REGISTER_AS_NEW -> `String "REGISTER_AS_NEW"
+  | Unknown_value v -> `String v
 
 let registration_config_watchlist_ids_to_yojson tree = list_to_yojson watchlist_id_to_yojson tree
 
@@ -311,6 +321,7 @@ let speaker_status_to_yojson (x : speaker_status) =
   | EXPIRED -> `String "EXPIRED"
   | OPTED_OUT -> `String "OPTED_OUT"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let speaker_to_yojson (x : speaker) =
   assoc_to_yojson
@@ -495,6 +506,7 @@ let streaming_status_to_yojson (x : streaming_status) =
   | PENDING_CONFIGURATION -> `String "PENDING_CONFIGURATION"
   | ONGOING -> `String "ONGOING"
   | ENDED -> `String "ENDED"
+  | Unknown_value v -> `String v
 
 let unique_id_large_to_yojson = string_to_yojson
 
@@ -507,6 +519,7 @@ let authentication_decision_to_yojson (x : authentication_decision) =
   | SPEAKER_OPTED_OUT -> `String "SPEAKER_OPTED_OUT"
   | SPEAKER_ID_NOT_PROVIDED -> `String "SPEAKER_ID_NOT_PROVIDED"
   | SPEAKER_EXPIRED -> `String "SPEAKER_EXPIRED"
+  | Unknown_value v -> `String v
 
 let authentication_configuration_to_yojson (x : authentication_configuration) =
   assoc_to_yojson [ ("AcceptanceThreshold", Some (score_to_yojson x.acceptance_threshold)) ]
@@ -538,11 +551,13 @@ let fraud_detection_decision_to_yojson (x : fraud_detection_decision) =
   | HIGH_RISK -> `String "HIGH_RISK"
   | LOW_RISK -> `String "LOW_RISK"
   | NOT_ENOUGH_SPEECH -> `String "NOT_ENOUGH_SPEECH"
+  | Unknown_value v -> `String v
 
 let fraud_detection_reason_to_yojson (x : fraud_detection_reason) =
   match x with
   | KNOWN_FRAUDSTER -> `String "KNOWN_FRAUDSTER"
   | VOICE_SPOOFING -> `String "VOICE_SPOOFING"
+  | Unknown_value v -> `String v
 
 let fraud_detection_reasons_to_yojson tree = list_to_yojson fraud_detection_reason_to_yojson tree
 
@@ -730,6 +745,7 @@ let domain_status_to_yojson (x : domain_status) =
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
   | SUSPENDED -> `String "SUSPENDED"
+  | Unknown_value v -> `String v
 
 let server_side_encryption_configuration_to_yojson (x : server_side_encryption_configuration) =
   assoc_to_yojson [ ("KmsKeyId", Some (kms_key_id_to_yojson x.kms_key_id)) ]
@@ -739,6 +755,7 @@ let server_side_encryption_update_status_to_yojson (x : server_side_encryption_u
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | COMPLETED -> `String "COMPLETED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let server_side_encryption_update_details_to_yojson (x : server_side_encryption_update_details) =
   assoc_to_yojson

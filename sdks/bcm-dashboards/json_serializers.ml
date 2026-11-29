@@ -20,11 +20,15 @@ let metric_name_to_yojson (x : metric_name) =
   | NetAmortizedCost -> `String "NetAmortizedCost"
   | BlendedCost -> `String "BlendedCost"
   | AmortizedCost -> `String "AmortizedCost"
+  | Unknown_value v -> `String v
 
 let metric_names_to_yojson tree = list_to_yojson metric_name_to_yojson tree
 
 let date_time_type_to_yojson (x : date_time_type) =
-  match x with RELATIVE -> `String "RELATIVE" | ABSOLUTE -> `String "ABSOLUTE"
+  match x with
+  | RELATIVE -> `String "RELATIVE"
+  | ABSOLUTE -> `String "ABSOLUTE"
+  | Unknown_value v -> `String v
 
 let generic_string_to_yojson = string_to_yojson
 
@@ -47,12 +51,14 @@ let granularity_to_yojson (x : granularity) =
   | MONTHLY -> `String "MONTHLY"
   | DAILY -> `String "DAILY"
   | HOURLY -> `String "HOURLY"
+  | Unknown_value v -> `String v
 
 let group_definition_type_to_yojson (x : group_definition_type) =
   match x with
   | COST_CATEGORY -> `String "COST_CATEGORY"
   | TAG -> `String "TAG"
   | DIMENSION -> `String "DIMENSION"
+  | Unknown_value v -> `String v
 
 let group_definition_to_yojson (x : group_definition) =
   assoc_to_yojson
@@ -91,6 +97,7 @@ let dimension_to_yojson (x : dimension) =
   | LINKED_ACCOUNT -> `String "LINKED_ACCOUNT"
   | INSTANCE_TYPE -> `String "INSTANCE_TYPE"
   | AZ -> `String "AZ"
+  | Unknown_value v -> `String v
 
 let string_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -105,6 +112,7 @@ let match_option_to_yojson (x : match_option) =
   | STARTS_WITH -> `String "STARTS_WITH"
   | ABSENT -> `String "ABSENT"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let match_options_to_yojson tree = list_to_yojson match_option_to_yojson tree
 
@@ -207,9 +215,15 @@ let query_parameters_to_yojson (x : query_parameters) =
         [ ("savingsPlansCoverage", Some (savings_plans_coverage_query_to_yojson arg)) ]
   | CostAndUsage arg ->
       assoc_to_yojson [ ("costAndUsage", Some (cost_and_usage_query_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "query_parameters: Unknown_value has no value to serialise"
 
 let visual_type_to_yojson (x : visual_type) =
-  match x with STACK -> `String "STACK" | BAR -> `String "BAR" | LINE -> `String "LINE"
+  match x with
+  | STACK -> `String "STACK"
+  | BAR -> `String "BAR"
+  | LINE -> `String "LINE"
+  | Unknown_value v -> `String v
 
 let graph_display_config_to_yojson (x : graph_display_config) =
   assoc_to_yojson [ ("visualType", Some (visual_type_to_yojson x.visual_type)) ]
@@ -223,6 +237,7 @@ let display_config_to_yojson (x : display_config) =
   match x with
   | Table arg -> assoc_to_yojson [ ("table", Some (table_display_config_struct_to_yojson arg)) ]
   | Graph arg -> assoc_to_yojson [ ("graph", Some (graph_display_config_map_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "display_config: Unknown_value has no value to serialise"
 
 let widget_config_to_yojson (x : widget_config) =
   assoc_to_yojson
@@ -273,7 +288,10 @@ let schedule_period_to_yojson (x : schedule_period) =
     ]
 
 let schedule_state_to_yojson (x : schedule_state) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let schedule_config_to_yojson (x : schedule_config) =
   assoc_to_yojson
@@ -375,6 +393,7 @@ let status_reason_to_yojson (x : status_reason) =
   | EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS -> `String "EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS"
   | EXECUTION_ROLE_ASSUME_FAILED -> `String "EXECUTION_ROLE_ASSUME_FAILED"
   | DATA_SOURCE_ACCESS_DENIED -> `String "DATA_SOURCE_ACCESS_DENIED"
+  | Unknown_value v -> `String v
 
 let status_reason_list_to_yojson tree = list_to_yojson status_reason_to_yojson tree
 
@@ -382,7 +401,10 @@ let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_excep
   assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
 
 let health_status_code_to_yojson (x : health_status_code) =
-  match x with UNHEALTHY -> `String "UNHEALTHY" | HEALTHY -> `String "HEALTHY"
+  match x with
+  | UNHEALTHY -> `String "UNHEALTHY"
+  | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let health_status_to_yojson (x : health_status) =
   assoc_to_yojson
@@ -465,7 +487,8 @@ let list_scheduled_reports_request_to_yojson (x : list_scheduled_reports_request
       ("nextToken", option_to_yojson next_page_token_to_yojson x.next_token);
     ]
 
-let dashboard_type_to_yojson (x : dashboard_type) = match x with CUSTOM -> `String "CUSTOM"
+let dashboard_type_to_yojson (x : dashboard_type) =
+  match x with CUSTOM -> `String "CUSTOM" | Unknown_value v -> `String v
 
 let dashboard_reference_to_yojson (x : dashboard_reference) =
   assoc_to_yojson

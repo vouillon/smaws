@@ -10,7 +10,7 @@ let write_forwarding_status_of_xml i =
    | "enabling" -> ENABLING
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : write_forwarding_status)
 
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -444,7 +444,7 @@ let auth_user_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let auth_scheme_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "SECRETS" -> SECRETS | _ -> failwith "unknown enum value" : auth_scheme)
+  (match s with "SECRETS" -> SECRETS | _ -> Unknown_value s : auth_scheme)
 
 let arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -454,7 +454,7 @@ let iam_auth_mode_of_xml i =
    | "ENABLED" -> ENABLED
    | "REQUIRED" -> REQUIRED
    | "DISABLED" -> DISABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : iam_auth_mode)
 
 let client_password_auth_type_of_xml i =
@@ -465,7 +465,7 @@ let client_password_auth_type_of_xml i =
    | "POSTGRES_SCRAM_SHA_256" -> POSTGRES_SCRAM_SHA_256
    | "MYSQL_CACHING_SHA2_PASSWORD" -> MYSQL_CACHING_SHA2_PASSWORD
    | "MYSQL_NATIVE_PASSWORD" -> MYSQL_NATIVE_PASSWORD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : client_password_auth_type)
 
 let user_auth_config_of_xml i =
@@ -577,11 +577,7 @@ let user_auth_config_info_list_of_xml i =
 
 let upgrade_rollout_order_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "last" -> LAST
-   | "second" -> SECOND
-   | "first" -> FIRST
-   | _ -> failwith "unknown enum value"
+  (match s with "last" -> LAST | "second" -> SECOND | "first" -> FIRST | _ -> Unknown_value s
     : upgrade_rollout_order)
 
 let unsupported_db_engine_version_fault_of_xml i =
@@ -872,7 +868,7 @@ let target_type_of_xml i =
    | "TRACKED_CLUSTER" -> TRACKED_CLUSTER
    | "RDS_SERVERLESS_ENDPOINT" -> RDS_SERVERLESS_ENDPOINT
    | "RDS_INSTANCE" -> RDS_INSTANCE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_type)
 
 let target_storage_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -884,7 +880,7 @@ let target_state_of_xml i =
    | "UNAVAILABLE" -> Unavailable
    | "AVAILABLE" -> Available
    | "REGISTERING" -> Registering
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_state)
 
 let target_role_of_xml i =
@@ -893,7 +889,7 @@ let target_role_of_xml i =
    | "UNKNOWN" -> UNKNOWN
    | "READ_ONLY" -> READ_ONLY
    | "READ_WRITE" -> READ_WRITE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_role)
 
 let target_health_reason_of_xml i =
@@ -905,7 +901,7 @@ let target_health_reason_of_xml i =
    | "AUTH_FAILURE" -> AUTH_FAILURE
    | "CONNECTION_FAILED" -> CONNECTION_FAILED
    | "UNREACHABLE" -> UNREACHABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_health_reason)
 
 let target_health_of_xml i =
@@ -1140,7 +1136,7 @@ let target_db_cluster_parameter_group_name_of_xml i = Smaws_Lib.Xml.Parse.Read.d
 
 let target_connection_network_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "IPV6" -> IPV6 | "IPV4" -> IPV4 | _ -> failwith "unknown enum value"
+  (match s with "IPV6" -> IPV6 | "IPV4" -> IPV4 | _ -> Unknown_value s
     : target_connection_network_type)
 
 let tag_specification_of_xml i =
@@ -1435,7 +1431,7 @@ let processor_feature_list_of_xml i =
 
 let automation_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "all-paused" -> ALL_PAUSED | "full" -> FULL | _ -> failwith "unknown enum value"
+  (match s with "all-paused" -> ALL_PAUSED | "full" -> FULL | _ -> Unknown_value s
     : automation_mode)
 
 let additional_storage_volume_of_xml i =
@@ -1720,10 +1716,7 @@ let read_replica_db_cluster_identifier_list_of_xml i =
 
 let replica_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "mounted" -> MOUNTED
-   | "open-read-only" -> OPEN_READ_ONLY
-   | _ -> failwith "unknown enum value"
+  (match s with "mounted" -> MOUNTED | "open-read-only" -> OPEN_READ_ONLY | _ -> Unknown_value s
     : replica_mode)
 
 let option_group_membership_of_xml i =
@@ -1785,11 +1778,7 @@ let db_instance_status_info_list_of_xml i =
 
 let storage_encryption_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "sse-rds" -> SSE
-   | "sse-kms" -> CMK
-   | "none" -> UNENCRYPTED
-   | _ -> failwith "unknown enum value"
+  (match s with "sse-rds" -> SSE | "sse-kms" -> CMK | "none" -> UNENCRYPTED | _ -> Unknown_value s
     : storage_encryption_type)
 
 let domain_membership_of_xml i =
@@ -1846,10 +1835,7 @@ let domain_membership_list_of_xml i =
 
 let database_insights_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "advanced" -> ADVANCED
-   | "standard" -> STANDARD
-   | _ -> failwith "unknown enum value"
+  (match s with "advanced" -> ADVANCED | "standard" -> STANDARD | _ -> Unknown_value s
     : database_insights_mode)
 
 let db_instance_role_of_xml i =
@@ -1882,13 +1868,12 @@ let activity_stream_status_of_xml i =
    | "started" -> Started
    | "starting" -> Starting
    | "stopped" -> Stopped
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : activity_stream_status)
 
 let activity_stream_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "async" -> Async | "sync" -> Sync | _ -> failwith "unknown enum value"
-    : activity_stream_mode)
+  (match s with "async" -> Async | "sync" -> Sync | _ -> Unknown_value s : activity_stream_mode)
 
 let db_instance_automated_backups_replication_of_xml i =
   let r_db_instance_automated_backups_arn = ref None in
@@ -1916,7 +1901,7 @@ let activity_stream_policy_status_of_xml i =
    | "locking-policy" -> Locking_policy
    | "unlocked" -> Unlocked
    | "locked" -> Locked
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : activity_stream_policy_status)
 
 let certificate_details_of_xml i =
@@ -2899,7 +2884,7 @@ let global_cluster_member_synchronization_status_of_xml i =
   (match s with
    | "pending-resync" -> PENDING_RESYNC
    | "connected" -> CONNECTED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : global_cluster_member_synchronization_status)
 
 let global_cluster_member_of_xml i =
@@ -2960,7 +2945,7 @@ let failover_status_of_xml i =
    | "cancelling" -> CANCELLING
    | "failing-over" -> FAILING_OVER
    | "pending" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : failover_status)
 
 let failover_state_of_xml i =
@@ -3483,7 +3468,7 @@ let lifecycle_support_name_of_xml i =
   (match s with
    | "open-source-rds-extended-support" -> OPEN_SOURCE_RDS_EXTENDED_SUPPORT
    | "open-source-rds-standard-support" -> OPEN_SOURCE_RDS_STANDARD_SUPPORT
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : lifecycle_support_name)
 
 let supported_engine_lifecycle_of_xml i =
@@ -3522,7 +3507,8 @@ let supported_engine_lifecycle_of_xml i =
          (( ! ) r_lifecycle_support_start_date)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      lifecycle_support_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleSupportName" (( ! ) r_lifecycle_support_name) i;
+       Stdlib.Option.value (( ! ) r_lifecycle_support_name)
+         ~default:(Unknown_value "" : lifecycle_support_name);
    }
     : supported_engine_lifecycle)
 
@@ -4433,7 +4419,7 @@ let local_write_forwarding_status_of_xml i =
    | "enabling" -> ENABLING
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : local_write_forwarding_status)
 
 let limitless_database_status_of_xml i =
@@ -4447,7 +4433,7 @@ let limitless_database_status_of_xml i =
    | "enabled" -> ENABLED
    | "not-in-use" -> NOT_IN_USE
    | "active" -> ACTIVE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : limitless_database_status)
 
 let limitless_database_of_xml i =
@@ -4472,10 +4458,7 @@ let limitless_database_of_xml i =
 
 let cluster_scalability_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "limitless" -> LIMITLESS
-   | "standard" -> STANDARD
-   | _ -> failwith "unknown enum value"
+  (match s with "limitless" -> LIMITLESS | "standard" -> STANDARD | _ -> Unknown_value s
     : cluster_scalability_type)
 
 let db_cluster_of_xml i =
@@ -5552,7 +5535,7 @@ let db_cluster_snapshot_not_found_fault_of_xml i =
 
 let export_source_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "CLUSTER" -> CLUSTER | "SNAPSHOT" -> SNAPSHOT | _ -> failwith "unknown enum value"
+  (match s with "CLUSTER" -> CLUSTER | "SNAPSHOT" -> SNAPSHOT | _ -> Unknown_value s
     : export_source_type)
 
 let export_task_of_xml i =
@@ -6003,7 +5986,7 @@ let start_activity_stream_request_of_xml i =
      engine_native_audit_fields_included = ( ! ) r_engine_native_audit_fields_included;
      apply_immediately = ( ! ) r_apply_immediately;
      kms_key_id = Stdlib.Option.value (( ! ) r_kms_key_id) ~default:"";
-     mode = Smaws_Lib.Xml.Parse.required "Mode" (( ! ) r_mode) i;
+     mode = Stdlib.Option.value (( ! ) r_mode) ~default:(Unknown_value "" : activity_stream_mode);
      resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
    }
     : start_activity_stream_request)
@@ -6022,7 +6005,7 @@ let source_type_of_xml i =
    | "db-security-group" -> Db_security_group
    | "db-parameter-group" -> Db_parameter_group
    | "db-instance" -> Db_instance
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : source_type)
 
 let source_region_of_xml i =
@@ -9488,7 +9471,7 @@ let apply_method_of_xml i =
   (match s with
    | "pending-reboot" -> Pending_reboot
    | "immediate" -> Immediate
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : apply_method)
 
 let parameter_of_xml i =
@@ -12669,7 +12652,7 @@ let integration_status_of_xml i =
    | "modifying" -> MODIFYING
    | "active" -> ACTIVE
    | "creating" -> CREATING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : integration_status)
 
 let integration_error_of_xml i =
@@ -13939,16 +13922,12 @@ let db_proxy_status_of_xml i =
    | "incompatible-network" -> INCOMPATIBLE_NETWORK
    | "modifying" -> MODIFYING
    | "available" -> AVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : db_proxy_status)
 
 let endpoint_network_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "DUAL" -> DUAL
-   | "IPV6" -> IPV6
-   | "IPV4" -> IPV4
-   | _ -> failwith "unknown enum value"
+  (match s with "DUAL" -> DUAL | "IPV6" -> IPV6 | "IPV4" -> IPV4 | _ -> Unknown_value s
     : endpoint_network_type)
 
 let db_proxy_of_xml i =
@@ -14116,7 +14095,7 @@ let modify_db_proxy_response_of_xml i =
 
 let default_auth_scheme_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "NONE" -> NONE | "IAM_AUTH" -> IAM_AUTH | _ -> failwith "unknown enum value"
+  (match s with "NONE" -> NONE | "IAM_AUTH" -> IAM_AUTH | _ -> Unknown_value s
     : default_auth_scheme)
 
 let modify_db_proxy_request_of_xml i =
@@ -14220,15 +14199,12 @@ let db_proxy_endpoint_status_of_xml i =
    | "incompatible-network" -> INCOMPATIBLE_NETWORK
    | "modifying" -> MODIFYING
    | "available" -> AVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : db_proxy_endpoint_status)
 
 let db_proxy_endpoint_target_role_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "READ_ONLY" -> READ_ONLY
-   | "READ_WRITE" -> READ_WRITE
-   | _ -> failwith "unknown enum value"
+  (match s with "READ_ONLY" -> READ_ONLY | "READ_WRITE" -> READ_WRITE | _ -> Unknown_value s
     : db_proxy_endpoint_target_role)
 
 let db_proxy_endpoint_of_xml i =
@@ -14565,10 +14541,7 @@ let modify_additional_storage_volumes_list_of_xml i =
 
 let master_user_authentication_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "iam-db-auth" -> IAM_DB_AUTH
-   | "password" -> PASSWORD
-   | _ -> failwith "unknown enum value"
+  (match s with "iam-db-auth" -> IAM_DB_AUTH | "password" -> PASSWORD | _ -> Unknown_value s
     : master_user_authentication_type)
 
 let modify_db_instance_message_of_xml i =
@@ -15899,7 +15872,7 @@ let custom_engine_version_status_of_xml i =
    | "inactive-except-restore" -> Inactive_except_restore
    | "inactive" -> Inactive
    | "available" -> Available
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : custom_engine_version_status)
 
 let modify_custom_db_engine_version_message_of_xml i =
@@ -16614,10 +16587,7 @@ let modify_activity_stream_response_of_xml i =
 
 let audit_policy_state_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "unlocked" -> UNLOCKED_POLICY
-   | "locked" -> LOCKED_POLICY
-   | _ -> failwith "unknown enum value"
+  (match s with "unlocked" -> UNLOCKED_POLICY | "locked" -> LOCKED_POLICY | _ -> Unknown_value s
     : audit_policy_state)
 
 let modify_activity_stream_request_of_xml i =
@@ -17132,7 +17102,7 @@ let engine_family_of_xml i =
    | "SQLSERVER" -> SQLSERVER
    | "POSTGRESQL" -> POSTGRESQL
    | "MYSQL" -> MYSQL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : engine_family)
 
 let engine_defaults_of_xml i =
@@ -22895,7 +22865,8 @@ let create_db_proxy_request_of_xml i =
      role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
      auth = ( ! ) r_auth;
      default_auth_scheme = ( ! ) r_default_auth_scheme;
-     engine_family = Smaws_Lib.Xml.Parse.required "EngineFamily" (( ! ) r_engine_family) i;
+     engine_family =
+       Stdlib.Option.value (( ! ) r_engine_family) ~default:(Unknown_value "" : engine_family);
      db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
    }
     : create_db_proxy_request)

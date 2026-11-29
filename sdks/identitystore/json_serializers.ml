@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | KMS_INVALID_STATE -> `String "KMS_INVALID_STATE"
   | KMS_INVALID_KEY_USAGE -> `String "KMS_INVALID_KEY_USAGE"
   | KMS_INVALID_ARN -> `String "KMS_INVALID_ARN"
+  | Unknown_value v -> `String v
 
 let exception_message_to_yojson = string_to_yojson
 let request_id_to_yojson = string_to_yojson
@@ -84,7 +85,10 @@ let phone_number_to_yojson (x : phone_number) =
 let phone_numbers_to_yojson tree = list_to_yojson phone_number_to_yojson tree
 
 let user_status_to_yojson (x : user_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let photo_to_yojson (x : photo) =
   assoc_to_yojson
@@ -180,9 +184,10 @@ let resource_type_to_yojson (x : resource_type) =
   | IDENTITY_STORE -> `String "IDENTITY_STORE"
   | USER -> `String "USER"
   | GROUP -> `String "GROUP"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_reason_to_yojson (x : resource_not_found_exception_reason) =
-  match x with KMS_KEY_NOT_FOUND -> `String "KMS_KEY_NOT_FOUND"
+  match x with KMS_KEY_NOT_FOUND -> `String "KMS_KEY_NOT_FOUND" | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -198,6 +203,7 @@ let conflict_exception_reason_to_yojson (x : conflict_exception_reason) =
   match x with
   | CONCURRENT_MODIFICATION -> `String "CONCURRENT_MODIFICATION"
   | UNIQUENESS_CONSTRAINT_VIOLATION -> `String "UNIQUENESS_CONSTRAINT_VIOLATION"
+  | Unknown_value v -> `String v
 
 let conflict_exception_to_yojson (x : conflict_exception) =
   assoc_to_yojson
@@ -225,7 +231,7 @@ let unique_attribute_to_yojson (x : unique_attribute) =
     ]
 
 let throttling_exception_reason_to_yojson (x : throttling_exception_reason) =
-  match x with KMS_THROTTLING -> `String "KMS_THROTTLING"
+  match x with KMS_THROTTLING -> `String "KMS_THROTTLING" | Unknown_value v -> `String v
 
 let retry_after_seconds_to_yojson = int_to_yojson
 
@@ -241,7 +247,9 @@ let throttling_exception_to_yojson (x : throttling_exception) =
 let next_token_to_yojson = string_to_yojson
 
 let member_id_to_yojson (x : member_id) =
-  match x with UserId arg -> assoc_to_yojson [ ("UserId", Some (resource_id_to_yojson arg)) ]
+  match x with
+  | UserId arg -> assoc_to_yojson [ ("UserId", Some (resource_id_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "member_id: Unknown_value has no value to serialise"
 
 let max_results_to_yojson = int_to_yojson
 
@@ -400,6 +408,8 @@ let alternate_identifier_to_yojson (x : alternate_identifier) =
   | UniqueAttribute arg ->
       assoc_to_yojson [ ("UniqueAttribute", Some (unique_attribute_to_yojson arg)) ]
   | ExternalId arg -> assoc_to_yojson [ ("ExternalId", Some (external_id_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "alternate_identifier: Unknown_value has no value to serialise"
 
 let get_user_id_request_to_yojson (x : get_user_id_request) =
   assoc_to_yojson
@@ -606,7 +616,7 @@ let create_group_membership_request_to_yojson (x : create_group_membership_reque
     ]
 
 let access_denied_exception_reason_to_yojson (x : access_denied_exception_reason) =
-  match x with KMS_ACCESS_DENIED -> `String "KMS_ACCESS_DENIED"
+  match x with KMS_ACCESS_DENIED -> `String "KMS_ACCESS_DENIED" | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson

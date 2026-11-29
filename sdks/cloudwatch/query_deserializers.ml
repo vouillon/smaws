@@ -256,7 +256,7 @@ let status_code_of_xml i =
    | "PartialData" -> PARTIAL_DATA
    | "InternalError" -> INTERNAL_ERROR
    | "Complete" -> COMPLETE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : status_code)
 
 let statistic_of_xml i =
@@ -267,7 +267,7 @@ let statistic_of_xml i =
    | "Sum" -> Sum
    | "Average" -> Average
    | "SampleCount" -> SampleCount
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : statistic)
 
 let statistics_of_xml i =
@@ -318,7 +318,7 @@ let state_value_of_xml i =
    | "INSUFFICIENT_DATA" -> INSUFFICIENT_DATA
    | "ALARM" -> ALARM
    | "OK" -> OK
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : state_value)
 
 let state_reason_data_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -378,7 +378,7 @@ let standard_unit_of_xml i =
    | "Milliseconds" -> Milliseconds
    | "Microseconds" -> Microseconds
    | "Seconds" -> Seconds
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : standard_unit)
 
 let sliding_window_of_xml i = ()
@@ -499,7 +499,8 @@ let set_alarm_state_input_of_xml i =
   ({
      state_reason_data = ( ! ) r_state_reason_data;
      state_reason = Stdlib.Option.value (( ! ) r_state_reason) ~default:"";
-     state_value = Smaws_Lib.Xml.Parse.required "StateValue" (( ! ) r_state_value) i;
+     state_value =
+       Stdlib.Option.value (( ! ) r_state_value) ~default:(Unknown_value "" : state_value);
      alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
    }
     : set_alarm_state_input)
@@ -685,7 +686,7 @@ let scan_by_of_xml i =
   (match s with
    | "TimestampAscending" -> TIMESTAMP_ASCENDING
    | "TimestampDescending" -> TIMESTAMP_DESCENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : scan_by)
 
 let rule_of_xml i =
@@ -727,7 +728,7 @@ let recovery_period_of_xml i =
 
 let recently_active_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PT3H" -> PT3H | _ -> failwith "unknown enum value" : recently_active)
+  (match s with "PT3H" -> PT3H | _ -> Unknown_value s : recently_active)
 
 let range_of_xml i =
   let r_end_time = ref None in
@@ -806,7 +807,7 @@ let metric_stream_output_format_of_xml i =
    | "opentelemetry1.0" -> OPEN_TELEMETRY_1_0
    | "opentelemetry0.7" -> OPEN_TELEMETRY_0_7
    | "json" -> JSON
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : metric_stream_output_format)
 
 let metric_stream_statistics_metric_of_xml i =
@@ -972,7 +973,9 @@ let put_metric_stream_input_of_xml i =
      include_linked_accounts_metrics = ( ! ) r_include_linked_accounts_metrics;
      statistics_configurations = ( ! ) r_statistics_configurations;
      tags = ( ! ) r_tags;
-     output_format = Smaws_Lib.Xml.Parse.required "OutputFormat" (( ! ) r_output_format) i;
+     output_format =
+       Stdlib.Option.value (( ! ) r_output_format)
+         ~default:(Unknown_value "" : metric_stream_output_format);
      role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
      firehose_arn = Stdlib.Option.value (( ! ) r_firehose_arn) ~default:"";
      exclude_filters = ( ! ) r_exclude_filters;
@@ -1271,7 +1274,7 @@ let comparison_operator_of_xml i =
    | "LessThanThreshold" -> LessThanThreshold
    | "GreaterThanThreshold" -> GreaterThanThreshold
    | "GreaterThanOrEqualToThreshold" -> GreaterThanOrEqualToThreshold
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : comparison_operator)
 
 let evaluate_low_sample_count_percentile_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1398,6 +1401,7 @@ let metric_data_queries_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> metric_data_query_of_xml i) ()
 
 let evaluation_window_of_xml i =
+  let unknown__ = ref None in
   let r_sliding_window = ref None in
   let r_wall_clock_window = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SlidingWindow"; "WallClockWindow" ] (fun tag _ ->
@@ -1414,13 +1418,18 @@ let evaluation_window_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "WallClockWindow"
                  (fun i _ -> wall_clock_window_of_xml i)
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_sliding_window with
    | Some v -> SlidingWindow v
    | None -> (
        match ( ! ) r_wall_clock_window with
        | Some v -> WallClockWindow v
-       | None -> failwith "no union member present in xml response")
+       | None -> (
+           match !unknown__ with
+           | Some tag -> Unknown_value tag
+           | None -> failwith "no union member present in xml response"))
     : evaluation_window)
 
 let pending_period_of_xml i =
@@ -1457,6 +1466,7 @@ let alarm_prom_ql_criteria_of_xml i =
     : alarm_prom_ql_criteria)
 
 let evaluation_criteria_of_xml i =
+  let unknown__ = ref None in
   let r_prom_ql_criteria = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PromQLCriteria" ] (fun tag _ ->
       match tag with
@@ -1466,10 +1476,15 @@ let evaluation_criteria_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "PromQLCriteria"
                  (fun i _ -> alarm_prom_ql_criteria_of_xml i)
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_prom_ql_criteria with
    | Some v -> PromQLCriteria v
-   | None -> failwith "no union member present in xml response"
+   | None -> (
+       match !unknown__ with
+       | Some tag -> Unknown_value tag
+       | None -> failwith "no union member present in xml response")
     : evaluation_criteria)
 
 let evaluation_interval_of_xml i =
@@ -1981,7 +1996,8 @@ let put_log_alarm_input_of_xml i =
      tags = ( ! ) r_tags;
      treat_missing_data = ( ! ) r_treat_missing_data;
      comparison_operator =
-       Smaws_Lib.Xml.Parse.required "ComparisonOperator" (( ! ) r_comparison_operator) i;
+       Stdlib.Option.value (( ! ) r_comparison_operator)
+         ~default:(Unknown_value "" : comparison_operator);
      threshold = Stdlib.Option.value (( ! ) r_threshold) ~default:0.;
      query_results_to_alarm = Stdlib.Option.value (( ! ) r_query_results_to_alarm) ~default:0;
      query_results_to_evaluate = Stdlib.Option.value (( ! ) r_query_results_to_evaluate) ~default:0;
@@ -2536,7 +2552,7 @@ let output_format_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let o_tel_enrichment_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Stopped" -> STOPPED | "Running" -> RUNNING | _ -> failwith "unknown enum value"
+  (match s with "Stopped" -> STOPPED | "Running" -> RUNNING | _ -> Unknown_value s
     : o_tel_enrichment_status)
 
 let next_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2713,7 +2729,7 @@ let evaluation_state_of_xml i =
    | "EVALUATION_ERROR" -> EVALUATION_ERROR
    | "EVALUATION_FAILURE" -> EVALUATION_FAILURE
    | "PARTIAL_DATA" -> PARTIAL_DATA
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : evaluation_state)
 
 let metric_alarm_of_xml i =
@@ -3654,7 +3670,7 @@ let alarm_mute_rule_status_of_xml i =
    | "EXPIRED" -> EXPIRED
    | "ACTIVE" -> ACTIVE
    | "SCHEDULED" -> SCHEDULED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : alarm_mute_rule_status)
 
 let alarm_mute_rule_summary_of_xml i =
@@ -4086,7 +4102,7 @@ let history_item_type_of_xml i =
    | "Action" -> Action
    | "StateUpdate" -> StateUpdate
    | "ConfigurationUpdate" -> ConfigurationUpdate
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : history_item_type)
 
 let history_data_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4102,7 +4118,10 @@ let get_o_tel_enrichment_output_of_xml i =
                  (fun i _ -> o_tel_enrichment_status_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i }
+  ({
+     status =
+       Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : o_tel_enrichment_status);
+   }
     : get_o_tel_enrichment_output)
 
 let get_o_tel_enrichment_input_of_xml i = ()
@@ -5107,7 +5126,7 @@ let anomaly_detector_state_value_of_xml i =
    | "TRAINED" -> TRAINED
    | "TRAINED_INSUFFICIENT_DATA" -> TRAINED_INSUFFICIENT_DATA
    | "PENDING_TRAINING" -> PENDING_TRAINING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : anomaly_detector_state_value)
 
 let anomaly_detector_of_xml i =
@@ -5230,7 +5249,7 @@ let anomaly_detector_type_of_xml i =
   (match s with
    | "METRIC_MATH" -> METRIC_MATH
    | "SINGLE_METRIC" -> SINGLE_METRIC
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : anomaly_detector_type)
 
 let anomaly_detector_types_of_xml i =
@@ -5373,7 +5392,7 @@ let actions_suppressed_by_of_xml i =
    | "Alarm" -> Alarm
    | "ExtensionPeriod" -> ExtensionPeriod
    | "WaitPeriod" -> WaitPeriod
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : actions_suppressed_by)
 
 let actions_suppressed_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5618,7 +5637,7 @@ let alarm_type_of_xml i =
    | "LogAlarm" -> LogAlarm
    | "MetricAlarm" -> MetricAlarm
    | "CompositeAlarm" -> CompositeAlarm
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : alarm_type)
 
 let alarm_types_of_xml i =

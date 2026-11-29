@@ -9,6 +9,7 @@ type nonrec vpc_security_group_id_list = vpc_security_group_id list [@@ocaml.doc
 type nonrec validation_exception_reason =
   | OTHER [@ocaml.doc ""]
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception = {
@@ -38,11 +39,16 @@ type nonrec status =
   | DELETING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port = int [@@ocaml.doc ""]
 
-type nonrec network_type = DUAL [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec network_type =
+  | DUAL [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec db_instance_type =
   | DB_INFLUX_24XLARGE [@ocaml.doc ""]
@@ -54,17 +60,22 @@ type nonrec db_instance_type =
   | DB_INFLUX_XLARGE [@ocaml.doc ""]
   | DB_INFLUX_LARGE [@ocaml.doc ""]
   | DB_INFLUX_MEDIUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_storage_type =
   | INFLUX_IO_INCLUDED_T3 [@ocaml.doc ""]
   | INFLUX_IO_INCLUDED_T2 [@ocaml.doc ""]
   | INFLUX_IO_INCLUDED_T1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec allocated_storage = int [@@ocaml.doc ""]
 
-type nonrec deployment_type = WITH_MULTIAZ_STANDBY [@ocaml.doc ""] | SINGLE_AZ [@ocaml.doc ""]
+type nonrec deployment_type =
+  | WITH_MULTIAZ_STANDBY [@ocaml.doc ""]
+  | SINGLE_AZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_parameter_group_identifier = string [@@ocaml.doc ""]
@@ -92,6 +103,7 @@ type nonrec instance_mode =
   | REPLICA [@ocaml.doc ""]
   | STANDBY [@ocaml.doc ""]
   | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_mode_list = instance_mode list [@@ocaml.doc ""]
@@ -261,6 +273,7 @@ type nonrec cluster_status =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_db_cluster_output = {
@@ -268,7 +281,10 @@ type nonrec update_db_cluster_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec failover_mode = NO_FAILOVER [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""]
+type nonrec failover_mode =
+  | NO_FAILOVER [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_db_cluster_input = {
@@ -299,7 +315,11 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec tracing_type = DISABLED [@ocaml.doc ""] | JAEGER [@ocaml.doc ""] | LOG [@ocaml.doc ""]
+type nonrec tracing_type =
+  | DISABLED [@ocaml.doc ""]
+  | JAEGER [@ocaml.doc ""]
+  | LOG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -406,11 +426,17 @@ type nonrec percent_or_absolute_long =
   | Absolute of Smaws_Lib.Smithy_api.Types.long
       [@ocaml.doc "Absolute long for InfluxDB parameters."]
   | Percent of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc "Percent for InfluxDB parameters."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Percent or Absolute Long for InfluxDB parameters"]
 
 type nonrec password = string [@@ocaml.doc ""]
 
-type nonrec log_level = ERROR [@ocaml.doc ""] | INFO [@ocaml.doc ""] | DEBUG [@ocaml.doc ""]
+type nonrec log_level =
+  | ERROR [@ocaml.doc ""]
+  | INFO [@ocaml.doc ""]
+  | DEBUG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec duration_type =
@@ -419,6 +445,7 @@ type nonrec duration_type =
   | SECONDS [@ocaml.doc ""]
   | MINUTES [@ocaml.doc ""]
   | HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec duration = {
@@ -600,11 +627,15 @@ type nonrec influx_d_bv2_parameters = {
 }
 [@@ocaml.doc "All the customer-modifiable InfluxDB v2 parameters in Timestream for InfluxDB."]
 
-type nonrec log_formats = FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_formats =
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec data_fusion_runtime_type =
   | MULTI_THREAD_ALT [@ocaml.doc ""]
   | MULTI_THREAD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec influx_d_bv3_core_parameters = {
@@ -962,6 +993,8 @@ type nonrec parameters =
         "All the customer-modifiable InfluxDB v3 Core parameters in Timestream for InfluxDB."]
   | InfluxDBv2 of influx_d_bv2_parameters
       [@ocaml.doc "All the customer-modifiable InfluxDB v2 parameters in Timestream for InfluxDB."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The parameters that comprise the parameter group."]
 
 type nonrec organization = string [@@ocaml.doc ""]
@@ -1134,12 +1167,16 @@ type nonrec list_db_instances_for_cluster_input = {
 
 type nonrec db_cluster_name = string [@@ocaml.doc ""]
 
-type nonrec cluster_deployment_type = MULTI_NODE_READ_REPLICAS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cluster_deployment_type =
+  | MULTI_NODE_READ_REPLICAS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec engine_type =
   | INFLUXDB_V3_ENTERPRISE [@ocaml.doc ""]
   | INFLUXDB_V3_CORE [@ocaml.doc ""]
   | INFLUXDB_V2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_cluster_summary = {

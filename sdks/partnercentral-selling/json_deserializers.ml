@@ -7,7 +7,7 @@ let visibility_of_yojson (tree : t) path =
   ((match tree with
     | `String "Limited" -> LIMITED
     | `String "Full" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Visibility" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Visibility")
      : visibility)
     : visibility)
@@ -16,8 +16,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "BUSINESS_VALIDATION_FAILED" -> BUSINESS_VALIDATION_FAILED
     | `String "REQUEST_VALIDATION_FAILED" -> REQUEST_VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -34,8 +33,7 @@ let validation_exception_error_code_of_yojson (tree : t) path =
     | `String "INVALID_STRING_FORMAT" -> INVALID_STRING_FORMAT
     | `String "INVALID_ENUM_VALUE" -> INVALID_ENUM_VALUE
     | `String "REQUIRED_FIELD_MISSING" -> REQUIRED_FIELD_MISSING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionErrorCode")
      : validation_exception_error_code)
     : validation_exception_error_code)
@@ -43,7 +41,10 @@ let validation_exception_error_code_of_yojson (tree : t) path =
 let validation_exception_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = value_for_key validation_exception_error_code_of_yojson "Code" _list path;
+     code =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_error_code)
+         validation_exception_error_code_of_yojson "Code" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Message" _list path;
@@ -64,7 +65,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_error_list_of_yojson "ErrorList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "Reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "Reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Message" _list path;
@@ -101,7 +105,7 @@ let primary_need_from_aws_of_yojson (tree : t) path =
     | `String "Co-Sell - Competitive Information" -> CO_SELL_COMPETITIVE_INFORMATION
     | `String "Co-Sell - Business Presentation" -> CO_SELL_BUSINESS_PRESENTATION
     | `String "Co-Sell - Architectural Validation" -> CO_SELL_ARCHITECTURAL_VALIDATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PrimaryNeedFromAws" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PrimaryNeedFromAws")
      : primary_need_from_aws)
     : primary_need_from_aws)
@@ -113,7 +117,7 @@ let national_security_of_yojson (tree : t) path =
   ((match tree with
     | `String "No" -> NO
     | `String "Yes" -> YES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NationalSecurity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NationalSecurity")
      : national_security)
     : national_security)
@@ -148,7 +152,7 @@ let industry_of_yojson (tree : t) path =
     | `String "Automotive" -> AUTOMOTIVE
     | `String "Agriculture" -> AGRICULTURE
     | `String "Aerospace" -> AEROSPACE_SATELLITE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Industry" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Industry")
      : industry)
     : industry)
@@ -408,7 +412,7 @@ let country_code_of_yojson (tree : t) path =
     | `String "AX" -> AX
     | `String "AF" -> AF
     | `String "US" -> US
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CountryCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CountryCode")
      : country_code)
     : country_code)
@@ -480,7 +484,7 @@ let delivery_model_of_yojson (tree : t) path =
     | `String "Managed Services" -> MANAGED_SERVICES
     | `String "BYOL or AMI" -> BYOL_OR_AMI
     | `String "SaaS or PaaS" -> SAAS_OR_PAAS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeliveryModel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryModel")
      : delivery_model)
     : delivery_model)
@@ -658,7 +662,7 @@ let currency_code_of_yojson (tree : t) path =
     | `String "GBP" -> GBP
     | `String "EUR" -> EUR
     | `String "USD" -> USD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyCode")
      : currency_code)
     : currency_code)
@@ -666,7 +670,7 @@ let currency_code_of_yojson (tree : t) path =
 let payment_frequency_of_yojson (tree : t) path =
   ((match tree with
     | `String "Monthly" -> MONTHLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PaymentFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PaymentFrequency")
      : payment_frequency)
     : payment_frequency)
@@ -681,8 +685,14 @@ let expected_customer_spend_of_yojson tree path =
      target_company =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "TargetCompany" _list path;
-     frequency = value_for_key payment_frequency_of_yojson "Frequency" _list path;
-     currency_code = value_for_key currency_code_of_yojson "CurrencyCode" _list path;
+     frequency =
+       value_for_key_or
+         ~default:(Unknown_value "" : payment_frequency)
+         payment_frequency_of_yojson "Frequency" _list path;
+     currency_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency_code)
+         currency_code_of_yojson "CurrencyCode" _list path;
      amount = option_of_yojson (value_for_key amount_of_yojson "Amount") _list path;
    }
     : expected_customer_spend)
@@ -693,8 +703,7 @@ let expected_customer_spend_list_of_yojson tree path =
 let expected_contract_duration_term_of_yojson (tree : t) path =
   ((match tree with
     | `String "Months" -> MONTHS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExpectedContractDurationTerm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExpectedContractDurationTerm")
      : expected_contract_duration_term)
     : expected_contract_duration_term)
@@ -705,7 +714,10 @@ let expected_contract_duration_of_yojson tree path =
      value =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Value" _list path;
-     term = value_for_key expected_contract_duration_term_of_yojson "Term" _list path;
+     term =
+       value_for_key_or
+         ~default:(Unknown_value "" : expected_contract_duration_term)
+         expected_contract_duration_term_of_yojson "Term" _list path;
    }
     : expected_contract_duration)
 
@@ -724,7 +736,7 @@ let sales_activity_of_yojson (tree : t) path =
     | `String "Conducted POC / Demo" -> CONDUCTED_POC_DEMO
     | `String "Customer has shown interest in solution" -> CUSTOMER_HAS_SHOWN_INTEREST
     | `String "Initialized discussions with customer" -> INITIALIZED_DISCUSSIONS_WITH_CUSTOMER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SalesActivity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SalesActivity")
      : sales_activity)
     : sales_activity)
@@ -744,7 +756,7 @@ let competitor_name_of_yojson (tree : t) path =
     | `String "Co-location" -> CO_LOCATION
     | `String "On-Prem" -> ON_PREM
     | `String "Oracle Cloud" -> ORACLE_CLOUD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CompetitorName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CompetitorName")
      : competitor_name)
     : competitor_name)
@@ -752,7 +764,7 @@ let competitor_name_of_yojson (tree : t) path =
 let aws_partition_of_yojson (tree : t) path =
   ((match tree with
     | `String "aws-eusc" -> AWS_EUSC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AwsPartition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AwsPartition")
      : aws_partition)
     : aws_partition)
@@ -808,7 +820,7 @@ let opportunity_type_of_yojson (tree : t) path =
     | `String "Expansion" -> EXPANSION
     | `String "Flat Renewal" -> FLAT_RENEWAL
     | `String "Net New Business" -> NET_NEW_BUSINESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OpportunityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpportunityType")
      : opportunity_type)
     : opportunity_type)
@@ -817,7 +829,7 @@ let marketing_source_of_yojson (tree : t) path =
   ((match tree with
     | `String "None" -> NONE
     | `String "Marketing Activity" -> MARKETING_ACTIVITY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MarketingSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MarketingSource")
      : marketing_source)
     : marketing_source)
@@ -837,7 +849,7 @@ let channel_of_yojson (tree : t) path =
     | `String "Display" -> DISPLAY
     | `String "Content Syndication" -> CONTENT_SYNDICATION
     | `String "AWS Marketing Central" -> AWS_MARKETING_CENTRAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Channel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Channel")
      : channel)
     : channel)
@@ -848,7 +860,7 @@ let aws_funding_used_of_yojson (tree : t) path =
   ((match tree with
     | `String "No" -> NO
     | `String "Yes" -> YES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AwsFundingUsed" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AwsFundingUsed")
      : aws_funding_used)
     : aws_funding_used)
@@ -873,7 +885,7 @@ let revenue_model_of_yojson (tree : t) path =
     | `String "Subscription" -> SUBSCRIPTION
     | `String "Pay-as-you-go" -> PAY_AS_YOU_GO
     | `String "Contract" -> CONTRACT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RevenueModel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RevenueModel")
      : revenue_model)
     : revenue_model)
@@ -881,7 +893,10 @@ let revenue_model_of_yojson (tree : t) path =
 let monetary_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     currency_code = value_for_key currency_code_of_yojson "CurrencyCode" _list path;
+     currency_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency_code)
+         currency_code_of_yojson "CurrencyCode" _list path;
      amount =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Amount" _list path;
@@ -910,7 +925,7 @@ let stage_of_yojson (tree : t) path =
     | `String "Technical Validation" -> TECHNICAL_VALIDATION
     | `String "Qualified" -> QUALIFIED
     | `String "Prospect" -> PROSPECT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Stage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Stage")
      : stage)
     : stage)
@@ -936,7 +951,7 @@ let closed_lost_reason_of_yojson (tree : t) path =
     | `String "Legal / Tax / Regulatory" -> LEGAL_TAX_REGULATORY
     | `String "Delay / Cancellation of Project" -> DELAY_CANCELLATION_OF_PROJECT
     | `String "Customer Deficiency" -> CUSTOMER_DEFICIENCY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClosedLostReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClosedLostReason")
      : closed_lost_reason)
     : closed_lost_reason)
@@ -949,7 +964,7 @@ let review_status_of_yojson (tree : t) path =
     | `String "In review" -> IN_REVIEW
     | `String "Submitted" -> SUBMITTED
     | `String "Pending Submission" -> PENDING_SUBMISSION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReviewStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReviewStatus")
      : review_status)
     : review_status)
@@ -1069,8 +1084,7 @@ let conflict_exception_of_yojson tree path =
 let access_denied_exception_error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE" -> INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessDeniedExceptionErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedExceptionErrorCode")
      : access_denied_exception_error_code)
     : access_denied_exception_error_code)
@@ -1113,7 +1127,7 @@ let market_segment_of_yojson (tree : t) path =
     | `String "Medium" -> MEDIUM
     | `String "Large" -> LARGE
     | `String "Enterprise" -> ENTERPRISE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MarketSegment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MarketSegment")
      : market_segment)
     : market_segment)
@@ -1245,8 +1259,7 @@ let engagement_context_type_of_yojson (tree : t) path =
     | `String "ProspectingResult" -> PROSPECTING_RESULT
     | `String "Lead" -> LEAD
     | `String "CustomerProject" -> CUSTOMER_PROJECT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EngagementContextType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngagementContextType")
      : engagement_context_type)
     : engagement_context_type)
@@ -1254,11 +1267,17 @@ let engagement_context_type_of_yojson (tree : t) path =
 let engagement_customer_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     country_code = value_for_key country_code_of_yojson "CountryCode" _list path;
+     country_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : country_code)
+         country_code_of_yojson "CountryCode" _list path;
      website_url =
        value_for_key_or ~default:"" company_website_url_of_yojson "WebsiteUrl" _list path;
      company_name = value_for_key_or ~default:"" company_name_of_yojson "CompanyName" _list path;
-     industry = value_for_key industry_of_yojson "Industry" _list path;
+     industry =
+       value_for_key_or
+         ~default:(Unknown_value "" : industry)
+         industry_of_yojson "Industry" _list path;
    }
     : engagement_customer)
 
@@ -1384,15 +1403,20 @@ let update_engagement_context_payload_of_yojson (tree : t) path =
    | "ProspectingResult" -> ProspectingResult (prospecting_result_of_yojson value_ path)
    | "CustomerProject" -> CustomerProject (customer_projects_context_of_yojson value_ path)
    | "Lead" -> Lead (update_lead_context_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "UpdateEngagementContextPayload" unknown)
+   | unknown -> Unknown_value unknown
     : update_engagement_context_payload)
 
 let update_engagement_context_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     payload = value_for_key update_engagement_context_payload_of_yojson "Payload" _list path;
-     type_ = value_for_key engagement_context_type_of_yojson "Type" _list path;
+     payload =
+       value_for_key_or
+         ~default:(Unknown_value "" : update_engagement_context_payload)
+         update_engagement_context_payload_of_yojson "Payload" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : engagement_context_type)
+         engagement_context_type_of_yojson "Type" _list path;
      engagement_last_modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1439,7 +1463,7 @@ let task_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TaskStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaskStatus")
      : task_status)
     : task_status)
@@ -1493,8 +1517,7 @@ let sales_involvement_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Co-Sell" -> CO_SELL
     | `String "For Visibility Only" -> FOR_VISIBILITY_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SalesInvolvementType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SalesInvolvementType")
      : sales_involvement_type)
     : sales_involvement_type)
@@ -1503,7 +1526,10 @@ let submit_opportunity_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      visibility = option_of_yojson (value_for_key visibility_of_yojson "Visibility") _list path;
-     involvement_type = value_for_key sales_involvement_type_of_yojson "InvolvementType" _list path;
+     involvement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : sales_involvement_type)
+         sales_involvement_type_of_yojson "InvolvementType" _list path;
      identifier =
        value_for_key_or ~default:"" opportunity_identifier_of_yojson "Identifier" _list path;
      catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
@@ -1546,8 +1572,7 @@ let prospecting_task_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProspectingTaskStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProspectingTaskStatus")
      : prospecting_task_status)
     : prospecting_task_status)
@@ -1555,7 +1580,10 @@ let prospecting_task_status_of_yojson (tree : t) path =
 let start_prospecting_from_engagement_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     task_status = value_for_key prospecting_task_status_of_yojson "TaskStatus" _list path;
+     task_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : prospecting_task_status)
+         prospecting_task_status_of_yojson "TaskStatus" _list path;
      task_arn = option_of_yojson (value_for_key prospecting_task_arn_of_yojson "TaskArn") _list path;
      task_id =
        option_of_yojson (value_for_key prospecting_task_identifier_of_yojson "TaskId") _list path;
@@ -1614,7 +1642,7 @@ let reason_code_of_yojson (tree : t) path =
     | `String "EngagementAccessDenied" -> ENGAGEMENT_ACCESS_DENIED
     | `String "InvitationValidationFailed" -> INVITATION_VALIDATION_FAILED
     | `String "InvitationAccessDenied" -> INVITATION_ACCESS_DENIED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReasonCode")
      : reason_code)
     : reason_code)
@@ -1692,7 +1720,10 @@ let aws_submission_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      visibility = option_of_yojson (value_for_key visibility_of_yojson "Visibility") _list path;
-     involvement_type = value_for_key sales_involvement_type_of_yojson "InvolvementType" _list path;
+     involvement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : sales_involvement_type)
+         sales_involvement_type_of_yojson "InvolvementType" _list path;
    }
     : aws_submission)
 
@@ -1700,7 +1731,12 @@ let start_engagement_from_opportunity_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     aws_submission = value_for_key aws_submission_of_yojson "AwsSubmission" _list path;
+     aws_submission =
+       value_for_key_or
+         ~default:
+           ({ visibility = None; involvement_type = (Unknown_value "" : sales_involvement_type) }
+             : aws_submission)
+         aws_submission_of_yojson "AwsSubmission" _list path;
      identifier =
        value_for_key_or ~default:"" opportunity_identifier_of_yojson "Identifier" _list path;
      client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
@@ -1751,7 +1787,7 @@ let sort_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESCENDING" -> DESCENDING
     | `String "ASCENDING" -> ASCENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortOrder")
      : sort_order)
     : sort_order)
@@ -1759,7 +1795,7 @@ let sort_order_of_yojson (tree : t) path =
 let sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "CreatedDate" -> CREATED_DATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortBy")
      : sort_by)
     : sort_by)
@@ -1777,7 +1813,7 @@ let solution_status_of_yojson (tree : t) path =
     | `String "Draft" -> DRAFT
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SolutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SolutionStatus")
      : solution_status)
     : solution_status)
@@ -1789,7 +1825,7 @@ let solution_sort_name_of_yojson (tree : t) path =
     | `String "Status" -> STATUS
     | `String "Name" -> NAME
     | `String "Identifier" -> IDENTIFIER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SolutionSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SolutionSortName")
      : solution_sort_name)
     : solution_sort_name)
@@ -1797,8 +1833,14 @@ let solution_sort_name_of_yojson (tree : t) path =
 let solution_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key solution_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : solution_sort_name)
+         solution_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : solution_sort)
 
@@ -1820,7 +1862,10 @@ let solution_base_of_yojson tree path =
      category =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "Category" _list path;
-     status = value_for_key solution_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : solution_status)
+         solution_status_of_yojson "Status" _list path;
      name =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name"
          _list path;
@@ -1854,7 +1899,7 @@ let sender_contact_list_of_yojson tree path = list_of_yojson sender_contact_of_y
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Opportunity" -> OPPORTUNITY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -2003,7 +2048,7 @@ let opportunity_origin_of_yojson (tree : t) path =
   ((match tree with
     | `String "Partner Referral" -> PARTNER_REFERRAL
     | `String "AWS Referral" -> AWS_REFERRAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OpportunityOrigin" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpportunityOrigin")
      : opportunity_origin)
     : opportunity_origin)
@@ -2058,7 +2103,7 @@ let aws_closed_lost_reason_of_yojson (tree : t) path =
     | `String "Company Acquired/Dissolved" -> COMPANY_ACQUIRED_DISSOLVED
     | `String "Business Associate Agreement" -> BUSINESS_ASSOCIATE_AGREEMENT
     | `String "Administrative" -> ADMINISTRATIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AwsClosedLostReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AwsClosedLostReason")
      : aws_closed_lost_reason)
     : aws_closed_lost_reason)
@@ -2089,7 +2134,7 @@ let aws_opportunity_stage_of_yojson (tree : t) path =
     | `String "Prospect" -> PROSPECT
     | `String "In Progress" -> IN_PROGRESS
     | `String "Not Started" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AwsOpportunityStage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AwsOpportunityStage")
      : aws_opportunity_stage)
     : aws_opportunity_stage)
@@ -2136,8 +2181,7 @@ let aws_member_business_title_of_yojson (tree : t) path =
     | `String "WWPSPDM" -> WWPSPDM
     | `String "AWSAccountOwner" -> AWS_ACCOUNT_OWNER
     | `String "AWSSalesRep" -> AWS_SALES_REP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AwsMemberBusinessTitle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AwsMemberBusinessTitle")
      : aws_member_business_title)
     : aws_member_business_title)
@@ -2163,7 +2207,7 @@ let engagement_score_of_yojson (tree : t) path =
     | `String "Low" -> LOW
     | `String "Medium" -> MEDIUM
     | `String "High" -> HIGH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EngagementScore" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngagementScore")
      : engagement_score)
     : engagement_score)
@@ -2229,8 +2273,14 @@ let aws_product_insights_of_yojson tree path =
        option_of_yojson (value_for_key monetary_amount_of_yojson "TotalOptimizedAmount") _list path;
      total_amount =
        option_of_yojson (value_for_key monetary_amount_of_yojson "TotalAmount") _list path;
-     frequency = value_for_key payment_frequency_of_yojson "Frequency" _list path;
-     currency_code = value_for_key currency_code_of_yojson "CurrencyCode" _list path;
+     frequency =
+       value_for_key_or
+         ~default:(Unknown_value "" : payment_frequency)
+         payment_frequency_of_yojson "Frequency" _list path;
+     currency_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : currency_code)
+         currency_code_of_yojson "CurrencyCode" _list path;
    }
     : aws_product_insights)
 
@@ -2308,8 +2358,7 @@ let involvement_type_change_reason_of_yojson (tree : t) path =
     | `String "Customer Requested" -> CUSTOMER_REQUESTED
     | `String "Change in Deal Information" -> CHANGE_IN_DEAL_INFORMATION
     | `String "Expansion Opportunity" -> EXPANSION_OPPORTUNITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InvolvementTypeChangeReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvolvementTypeChangeReason")
      : involvement_type_change_reason)
     : involvement_type_change_reason)
@@ -2398,8 +2447,7 @@ let resource_snapshot_payload_of_yojson (tree : t) path =
    | "AwsOpportunitySummaryFullView" ->
        AwsOpportunitySummaryFullView (aws_opportunity_summary_full_view_of_yojson value_ path)
    | "OpportunitySummary" -> OpportunitySummary (opportunity_summary_view_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ResourceSnapshotPayload" unknown)
+   | unknown -> Unknown_value unknown
     : resource_snapshot_payload)
 
 let resource_snapshot_job_arn_of_yojson = string_of_yojson
@@ -2408,8 +2456,7 @@ let resource_snapshot_job_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Stopped" -> STOPPED
     | `String "Running" -> RUNNING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResourceSnapshotJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceSnapshotJobStatus")
      : resource_snapshot_job_status)
     : resource_snapshot_job_status)
@@ -2442,7 +2489,7 @@ let related_entity_type_of_yojson (tree : t) path =
     | `String "AwsMarketplaceOffers" -> AWS_MARKETPLACE_OFFERS
     | `String "AwsProducts" -> AWS_PRODUCTS
     | `String "Solutions" -> SOLUTIONS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RelatedEntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RelatedEntityType")
      : related_entity_type)
     : related_entity_type)
@@ -2474,8 +2521,7 @@ let receiver_responsibility_of_yojson (tree : t) path =
     | `String "Hardware Partner" -> HARDWARE_PARTNER
     | `String "Reseller" -> RESELLER
     | `String "Distributor" -> DISTRIBUTOR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ReceiverResponsibility" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReceiverResponsibility")
      : receiver_responsibility)
     : receiver_responsibility)
@@ -2497,7 +2543,7 @@ let receiver_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Account" -> Account (account_receiver_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Receiver" unknown)
+   | unknown -> Unknown_value unknown
     : receiver)
 
 let put_selling_system_settings_response_of_yojson tree path =
@@ -2555,9 +2601,7 @@ let prospecting_from_engagement_task_sort_name_of_yojson (tree : t) path =
     | `String "FailedEngagementCount" -> FailedEngagementCount
     | `String "TaskName" -> TaskName
     | `String "StartTime" -> StartTime
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ProspectingFromEngagementTaskSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProspectingFromEngagementTaskSortName")
      : prospecting_from_engagement_task_sort_name)
     : prospecting_from_engagement_task_sort_name)
@@ -2566,8 +2610,13 @@ let prospecting_from_engagement_task_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sort_by =
-       value_for_key prospecting_from_engagement_task_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : prospecting_from_engagement_task_sort_name)
+         prospecting_from_engagement_task_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : prospecting_from_engagement_task_sort)
 
@@ -2618,7 +2667,17 @@ let opportunity_invitation_payload_of_yojson tree path =
             }
              : project_details)
          project_details_of_yojson "Project" _list path;
-     customer = value_for_key engagement_customer_of_yojson "Customer" _list path;
+     customer =
+       value_for_key_or
+         ~default:
+           ({
+              country_code = (Unknown_value "" : country_code);
+              website_url = "";
+              company_name = "";
+              industry = (Unknown_value "" : industry);
+            }
+             : engagement_customer)
+         engagement_customer_of_yojson "Customer" _list path;
      receiver_responsibilities =
        value_for_key_or ~default:[] receiver_responsibility_list_of_yojson
          "ReceiverResponsibilities" _list path;
@@ -2633,7 +2692,10 @@ let lead_invitation_customer_of_yojson tree path =
      market_segment =
        option_of_yojson (value_for_key market_segment_of_yojson "MarketSegment") _list path;
      aws_maturity = option_of_yojson (value_for_key aws_maturity_of_yojson "AwsMaturity") _list path;
-     country_code = value_for_key country_code_of_yojson "CountryCode" _list path;
+     country_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : country_code)
+         country_code_of_yojson "CountryCode" _list path;
      website_url =
        option_of_yojson (value_for_key company_website_url_of_yojson "WebsiteUrl") _list path;
      company_name = value_for_key_or ~default:"" company_name_of_yojson "CompanyName" _list path;
@@ -2668,7 +2730,19 @@ let lead_invitation_payload_of_yojson tree path =
             }
              : lead_invitation_interaction)
          lead_invitation_interaction_of_yojson "Interaction" _list path;
-     customer = value_for_key lead_invitation_customer_of_yojson "Customer" _list path;
+     customer =
+       value_for_key_or
+         ~default:
+           ({
+              market_segment = None;
+              aws_maturity = None;
+              country_code = (Unknown_value "" : country_code);
+              website_url = None;
+              company_name = "";
+              industry = None;
+            }
+             : lead_invitation_customer)
+         lead_invitation_customer_of_yojson "Customer" _list path;
    }
     : lead_invitation_payload)
 
@@ -2678,14 +2752,14 @@ let payload_of_yojson (tree : t) path =
    | "LeadInvitation" -> LeadInvitation (lead_invitation_payload_of_yojson value_ path)
    | "OpportunityInvitation" ->
        OpportunityInvitation (opportunity_invitation_payload_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Payload" unknown)
+   | unknown -> Unknown_value unknown
     : payload)
 
 let participant_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECEIVER" -> RECEIVER
     | `String "SENDER" -> SENDER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParticipantType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParticipantType")
      : participant_type)
     : participant_type)
@@ -2768,7 +2842,7 @@ let opportunity_sort_name_of_yojson (tree : t) path =
     | `String "CustomerCompanyName" -> CUSTOMER_COMPANY_NAME
     | `String "Identifier" -> IDENTIFIER
     | `String "LastModifiedDate" -> LAST_MODIFIEDDATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OpportunitySortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpportunitySortName")
      : opportunity_sort_name)
     : opportunity_sort_name)
@@ -2776,8 +2850,14 @@ let opportunity_sort_name_of_yojson (tree : t) path =
 let opportunity_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key opportunity_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : opportunity_sort_name)
+         opportunity_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : opportunity_sort)
 
@@ -2787,9 +2867,7 @@ let opportunity_identifiers_of_yojson tree path =
 let opportunity_engagement_invitation_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "InvitationDate" -> INVITATION_DATE
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "OpportunityEngagementInvitationSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpportunityEngagementInvitationSortName")
      : opportunity_engagement_invitation_sort_name)
     : opportunity_engagement_invitation_sort_name)
@@ -2798,8 +2876,13 @@ let opportunity_engagement_invitation_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sort_by =
-       value_for_key opportunity_engagement_invitation_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : opportunity_engagement_invitation_sort_name)
+         opportunity_engagement_invitation_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : opportunity_engagement_invitation_sort)
 
@@ -2809,7 +2892,7 @@ let member_company_name_of_yojson = string_of_yojson
 let list_tasks_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "StartTime" -> START_TIME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ListTasksSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListTasksSortName")
      : list_tasks_sort_name)
     : list_tasks_sort_name)
@@ -2817,8 +2900,14 @@ let list_tasks_sort_name_of_yojson (tree : t) path =
 let list_tasks_sort_base_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key list_tasks_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_tasks_sort_name)
+         list_tasks_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : list_tasks_sort_base)
 
@@ -3175,7 +3264,7 @@ let aws_account_list_of_yojson tree path = list_of_yojson aws_account_of_yojson 
 let engagement_sort_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "CreatedDate" -> CreatedDate
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EngagementSortName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngagementSortName")
      : engagement_sort_name)
     : engagement_sort_name)
@@ -3183,8 +3272,14 @@ let engagement_sort_name_of_yojson (tree : t) path =
 let engagement_sort_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sort_by = value_for_key engagement_sort_name_of_yojson "SortBy" _list path;
-     sort_order = value_for_key sort_order_of_yojson "SortOrder" _list path;
+     sort_by =
+       value_for_key_or
+         ~default:(Unknown_value "" : engagement_sort_name)
+         engagement_sort_name_of_yojson "SortBy" _list path;
+     sort_order =
+       value_for_key_or
+         ~default:(Unknown_value "" : sort_order)
+         sort_order_of_yojson "SortOrder" _list path;
    }
     : engagement_sort)
 
@@ -3318,8 +3413,7 @@ let engagement_invitation_payload_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "LeadInvitation" -> LEAD_INVITATION
     | `String "OpportunityInvitation" -> OPPORTUNITY_INVITATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EngagementInvitationPayloadType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngagementInvitationPayloadType")
      : engagement_invitation_payload_type)
     : engagement_invitation_payload_type)
@@ -3330,7 +3424,7 @@ let invitation_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "PENDING" -> PENDING
     | `String "ACCEPTED" -> ACCEPTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InvitationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvitationStatus")
      : invitation_status)
     : invitation_status)
@@ -3410,7 +3504,10 @@ let list_engagement_invitations_request_of_yojson tree path =
          (value_for_key engagement_identifiers_of_yojson "EngagementIdentifier")
          _list path;
      status = option_of_yojson (value_for_key invitation_status_list_of_yojson "Status") _list path;
-     participant_type = value_for_key participant_type_of_yojson "ParticipantType" _list path;
+     participant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant_type)
+         participant_type_of_yojson "ParticipantType" _list path;
      payload_type =
        option_of_yojson
          (value_for_key engagement_invitations_payload_type_of_yojson "PayloadType")
@@ -3607,8 +3704,12 @@ let invitation_message_of_yojson = string_of_yojson
 let invitation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     payload = value_for_key payload_of_yojson "Payload" _list path;
-     receiver = value_for_key receiver_of_yojson "Receiver" _list path;
+     payload =
+       value_for_key_or ~default:(Unknown_value "" : payload) payload_of_yojson "Payload" _list path;
+     receiver =
+       value_for_key_or
+         ~default:(Unknown_value "" : receiver)
+         receiver_of_yojson "Receiver" _list path;
      message = value_for_key_or ~default:"" invitation_message_of_yojson "Message" _list path;
    }
     : invitation)
@@ -3667,7 +3768,10 @@ let get_resource_snapshot_request_of_yojson tree path =
          "ResourceSnapshotTemplateIdentifier" _list path;
      resource_identifier =
        value_for_key_or ~default:"" resource_identifier_of_yojson "ResourceIdentifier" _list path;
-     resource_type = value_for_key resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "ResourceType" _list path;
      engagement_identifier =
        value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
          path;
@@ -3726,7 +3830,10 @@ let engagement_prospecting_result_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ReasonCode")
          _list path;
-     status = value_for_key prospecting_task_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : prospecting_task_status)
+         prospecting_task_status_of_yojson "Status" _list path;
      engagement_context_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -3839,8 +3946,7 @@ let engagement_context_payload_of_yojson (tree : t) path =
    | "ProspectingResult" -> ProspectingResult (prospecting_result_of_yojson value_ path)
    | "Lead" -> Lead (lead_context_of_yojson value_ path)
    | "CustomerProject" -> CustomerProject (customer_projects_context_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "EngagementContextPayload" unknown)
+   | unknown -> Unknown_value unknown
     : engagement_context_payload)
 
 let engagement_context_details_of_yojson tree path =
@@ -3848,7 +3954,10 @@ let engagement_context_details_of_yojson tree path =
   ({
      payload =
        option_of_yojson (value_for_key engagement_context_payload_of_yojson "Payload") _list path;
-     type_ = value_for_key engagement_context_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : engagement_context_type)
+         engagement_context_type_of_yojson "Type" _list path;
      id = option_of_yojson (value_for_key engagement_context_identifier_of_yojson "Id") _list path;
    }
     : engagement_context_details)
@@ -4020,7 +4129,9 @@ let disassociate_opportunity_request_of_yojson tree path =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RelatedEntityIdentifier" _list path;
      related_entity_type =
-       value_for_key related_entity_type_of_yojson "RelatedEntityType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : related_entity_type)
+         related_entity_type_of_yojson "RelatedEntityType" _list path;
      opportunity_identifier =
        value_for_key_or ~default:"" opportunity_identifier_of_yojson "OpportunityIdentifier" _list
          path;
@@ -4056,7 +4167,10 @@ let create_resource_snapshot_request_of_yojson tree path =
          "ResourceSnapshotTemplateIdentifier" _list path;
      resource_identifier =
        value_for_key_or ~default:"" resource_identifier_of_yojson "ResourceIdentifier" _list path;
-     resource_type = value_for_key resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "ResourceType" _list path;
      engagement_identifier =
        value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
          path;
@@ -4082,7 +4196,10 @@ let create_resource_snapshot_job_request_of_yojson tree path =
          "ResourceSnapshotTemplateIdentifier" _list path;
      resource_identifier =
        value_for_key_or ~default:"" resource_identifier_of_yojson "ResourceIdentifier" _list path;
-     resource_type = value_for_key resource_type_of_yojson "ResourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "ResourceType" _list path;
      engagement_identifier =
        value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
          path;
@@ -4170,7 +4287,16 @@ let create_engagement_invitation_response_of_yojson tree path =
 let create_engagement_invitation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     invitation = value_for_key invitation_of_yojson "Invitation" _list path;
+     invitation =
+       value_for_key_or
+         ~default:
+           ({
+              payload = (Unknown_value "" : payload);
+              receiver = (Unknown_value "" : receiver);
+              message = "";
+            }
+             : invitation)
+         invitation_of_yojson "Invitation" _list path;
      engagement_identifier =
        value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
          path;
@@ -4198,8 +4324,14 @@ let create_engagement_context_response_of_yojson tree path =
 let create_engagement_context_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     payload = value_for_key engagement_context_payload_of_yojson "Payload" _list path;
-     type_ = value_for_key engagement_context_type_of_yojson "Type" _list path;
+     payload =
+       value_for_key_or
+         ~default:(Unknown_value "" : engagement_context_payload)
+         engagement_context_payload_of_yojson "Payload" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : engagement_context_type)
+         engagement_context_type_of_yojson "Type" _list path;
      client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
      engagement_identifier =
        value_for_key_or ~default:"" engagement_arn_or_identifier_of_yojson "EngagementIdentifier"
@@ -4215,7 +4347,9 @@ let associate_opportunity_request_of_yojson tree path =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RelatedEntityIdentifier" _list path;
      related_entity_type =
-       value_for_key related_entity_type_of_yojson "RelatedEntityType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : related_entity_type)
+         related_entity_type_of_yojson "RelatedEntityType" _list path;
      opportunity_identifier =
        value_for_key_or ~default:"" opportunity_identifier_of_yojson "OpportunityIdentifier" _list
          path;

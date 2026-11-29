@@ -31,7 +31,7 @@ let username_password_to_yojson (x : username_password) =
 let uri_string_to_yojson = string_to_yojson
 
 let identity_type_to_yojson (x : identity_type) =
-  match x with GROUP -> `String "GROUP" | USER -> `String "USER"
+  match x with GROUP -> `String "GROUP" | USER -> `String "USER" | Unknown_value v -> `String v
 
 let update_studio_session_mapping_input_to_yojson (x : update_studio_session_mapping_input) =
   assoc_to_yojson
@@ -99,6 +99,7 @@ let unit__to_yojson (x : unit_) =
   | MICRO_SECONDS -> `String "MICRO_SECONDS"
   | SECONDS -> `String "SECONDS"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let cluster_id_to_yojson = string_to_yojson
 let session_id_to_yojson = string_to_yojson
@@ -113,6 +114,7 @@ let session_state_to_yojson (x : session_state) =
   | STARTED -> `String "STARTED"
   | STARTING -> `String "STARTING"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let terminate_session_output_to_yojson (x : terminate_session_output) =
   assoc_to_yojson
@@ -171,7 +173,9 @@ let supported_instance_type_to_yojson (x : supported_instance_type) =
 let supported_instance_types_list_to_yojson tree =
   list_to_yojson supported_instance_type_to_yojson tree
 
-let auth_mode_to_yojson (x : auth_mode) = match x with IAM -> `String "IAM" | SSO -> `String "SSO"
+let auth_mode_to_yojson (x : auth_mode) =
+  match x with IAM -> `String "IAM" | SSO -> `String "SSO" | Unknown_value v -> `String v
+
 let date_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let studio_summary_to_yojson (x : studio_summary) =
@@ -191,7 +195,10 @@ let arn_type_to_yojson = string_to_yojson
 let boolean_object_to_yojson = bool_to_yojson
 
 let idc_user_assignment_to_yojson (x : idc_user_assignment) =
-  match x with OPTIONAL -> `String "OPTIONAL" | REQUIRED -> `String "REQUIRED"
+  match x with
+  | OPTIONAL -> `String "OPTIONAL"
+  | REQUIRED -> `String "REQUIRED"
+  | Unknown_value v -> `String v
 
 let studio_to_yojson (x : studio) =
   assoc_to_yojson
@@ -255,6 +262,7 @@ let action_on_failure_to_yojson (x : action_on_failure) =
   | CANCEL_AND_WAIT -> `String "CANCEL_AND_WAIT"
   | TERMINATE_CLUSTER -> `String "TERMINATE_CLUSTER"
   | TERMINATE_JOB_FLOW -> `String "TERMINATE_JOB_FLOW"
+  | Unknown_value v -> `String v
 
 let step_state_to_yojson (x : step_state) =
   match x with
@@ -265,9 +273,10 @@ let step_state_to_yojson (x : step_state) =
   | RUNNING -> `String "RUNNING"
   | CANCEL_PENDING -> `String "CANCEL_PENDING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let step_state_change_reason_code_to_yojson (x : step_state_change_reason_code) =
-  match x with NONE -> `String "NONE"
+  match x with NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let step_state_change_reason_to_yojson (x : step_state_change_reason) =
   assoc_to_yojson
@@ -334,6 +343,7 @@ let step_execution_state_to_yojson (x : step_execution_state) =
   | CONTINUE -> `String "CONTINUE"
   | RUNNING -> `String "RUNNING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let step_execution_status_detail_to_yojson (x : step_execution_status_detail) =
   assoc_to_yojson
@@ -388,6 +398,7 @@ let step_cancellation_option_to_yojson (x : step_cancellation_option) =
   match x with
   | TERMINATE_PROCESS -> `String "TERMINATE_PROCESS"
   | SEND_INTERRUPT -> `String "SEND_INTERRUPT"
+  | Unknown_value v -> `String v
 
 let optional_arn_type_to_yojson = string_to_yojson
 
@@ -411,6 +422,7 @@ let statistic_to_yojson (x : statistic) =
   | SUM -> `String "SUM"
   | AVERAGE -> `String "AVERAGE"
   | SAMPLE_COUNT -> `String "SAMPLE_COUNT"
+  | Unknown_value v -> `String v
 
 let start_session_output_to_yojson (x : start_session_output) =
   assoc_to_yojson
@@ -502,7 +514,7 @@ let start_notebook_execution_output_to_yojson (x : start_notebook_execution_outp
     ]
 
 let execution_engine_type_to_yojson (x : execution_engine_type) =
-  match x with EMR -> `String "EMR"
+  match x with EMR -> `String "EMR" | Unknown_value v -> `String v
 
 let execution_engine_config_to_yojson (x : execution_engine_config) =
   assoc_to_yojson
@@ -529,7 +541,7 @@ let output_notebook_s3_location_from_input_to_yojson (x : output_notebook_s3_loc
     ]
 
 let output_notebook_format_to_yojson (x : output_notebook_format) =
-  match x with HTML -> `String "HTML"
+  match x with HTML -> `String "HTML" | Unknown_value v -> `String v
 
 let environment_variables_map_to_yojson tree =
   map_to_yojson xml_string_max_len256_to_yojson xml_string_to_yojson tree
@@ -565,6 +577,7 @@ let spot_provisioning_allocation_strategy_to_yojson (x : spot_provisioning_alloc
   | LOWEST_PRICE -> `String "lowest-price"
   | PRICE_CAPACITY_OPTIMIZED -> `String "price-capacity-optimized"
   | CAPACITY_OPTIMIZED -> `String "capacity-optimized"
+  | Unknown_value v -> `String v
 
 let spot_resizing_specification_to_yojson (x : spot_resizing_specification) =
   assoc_to_yojson
@@ -578,6 +591,7 @@ let spot_provisioning_timeout_action_to_yojson (x : spot_provisioning_timeout_ac
   match x with
   | TERMINATE_CLUSTER -> `String "TERMINATE_CLUSTER"
   | SWITCH_TO_ON_DEMAND -> `String "SWITCH_TO_ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let spot_provisioning_specification_to_yojson (x : spot_provisioning_specification) =
   assoc_to_yojson
@@ -604,6 +618,7 @@ let adjustment_type_to_yojson (x : adjustment_type) =
   | EXACT_CAPACITY -> `String "EXACT_CAPACITY"
   | PERCENT_CHANGE_IN_CAPACITY -> `String "PERCENT_CHANGE_IN_CAPACITY"
   | CHANGE_IN_CAPACITY -> `String "CHANGE_IN_CAPACITY"
+  | Unknown_value v -> `String v
 
 let simple_scaling_policy_configuration_to_yojson (x : simple_scaling_policy_configuration) =
   assoc_to_yojson
@@ -753,6 +768,7 @@ let comparison_operator_to_yojson (x : comparison_operator) =
   | LESS_THAN -> `String "LESS_THAN"
   | GREATER_THAN -> `String "GREATER_THAN"
   | GREATER_THAN_OR_EQUAL -> `String "GREATER_THAN_OR_EQUAL"
+  | Unknown_value v -> `String v
 
 let non_negative_double_to_yojson = double_to_yojson
 
@@ -787,10 +803,16 @@ let scaling_trigger_to_yojson (x : scaling_trigger) =
     ]
 
 let scaling_strategy_to_yojson (x : scaling_strategy) =
-  match x with ADVANCED -> `String "ADVANCED" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | ADVANCED -> `String "ADVANCED"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let market_type_to_yojson (x : market_type) =
-  match x with SPOT -> `String "SPOT" | ON_DEMAND -> `String "ON_DEMAND"
+  match x with
+  | SPOT -> `String "SPOT"
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let scaling_action_to_yojson (x : scaling_action) =
   assoc_to_yojson
@@ -823,18 +845,21 @@ let scale_down_behavior_to_yojson (x : scale_down_behavior) =
   match x with
   | TERMINATE_AT_TASK_COMPLETION -> `String "TERMINATE_AT_TASK_COMPLETION"
   | TERMINATE_AT_INSTANCE_HOUR -> `String "TERMINATE_AT_INSTANCE_HOUR"
+  | Unknown_value v -> `String v
 
 let log_upload_policy_value_to_yojson (x : log_upload_policy_value) =
   match x with
   | DISABLED -> `String "disabled"
   | ON_CUSTOMER_S3ONLY -> `String "on-customer-s3only"
   | EMR_MANAGED -> `String "emr-managed"
+  | Unknown_value v -> `String v
 
 let log_type_to_yojson (x : log_type) =
   match x with
   | PERSISTENT_UI_LOGS -> `String "persistent-ui-logs"
   | APPLICATION_LOGS -> `String "application-logs"
   | SYSTEM_LOGS -> `String "system-logs"
+  | Unknown_value v -> `String v
 
 let log_type_map_to_yojson tree =
   map_to_yojson log_type_to_yojson log_upload_policy_value_to_yojson tree
@@ -853,7 +878,11 @@ let run_job_flow_output_to_yojson (x : run_job_flow_output) =
 let instance_type_to_yojson = string_to_yojson
 
 let instance_role_type_to_yojson (x : instance_role_type) =
-  match x with TASK -> `String "TASK" | CORE -> `String "CORE" | MASTER -> `String "MASTER"
+  match x with
+  | TASK -> `String "TASK"
+  | CORE -> `String "CORE"
+  | MASTER -> `String "MASTER"
+  | Unknown_value v -> `String v
 
 let ebs_block_device_config_to_yojson (x : ebs_block_device_config) =
   assoc_to_yojson
@@ -898,7 +927,11 @@ let instance_group_config_to_yojson (x : instance_group_config) =
 let instance_group_config_list_to_yojson tree = list_to_yojson instance_group_config_to_yojson tree
 
 let instance_fleet_type_to_yojson (x : instance_fleet_type) =
-  match x with TASK -> `String "TASK" | CORE -> `String "CORE" | MASTER -> `String "MASTER"
+  match x with
+  | TASK -> `String "TASK"
+  | CORE -> `String "CORE"
+  | MASTER -> `String "MASTER"
+  | Unknown_value v -> `String v
 
 let instance_type_config_to_yojson (x : instance_type_config) =
   assoc_to_yojson
@@ -919,15 +952,20 @@ let instance_type_config_list_to_yojson tree = list_to_yojson instance_type_conf
 
 let on_demand_provisioning_allocation_strategy_to_yojson
     (x : on_demand_provisioning_allocation_strategy) =
-  match x with PRIORITIZED -> `String "prioritized" | LOWEST_PRICE -> `String "lowest-price"
+  match x with
+  | PRIORITIZED -> `String "prioritized"
+  | LOWEST_PRICE -> `String "lowest-price"
+  | Unknown_value v -> `String v
 
 let on_demand_capacity_reservation_usage_strategy_to_yojson
     (x : on_demand_capacity_reservation_usage_strategy) =
-  match x with USE_CAPACITY_RESERVATIONS_FIRST -> `String "use-capacity-reservations-first"
+  match x with
+  | USE_CAPACITY_RESERVATIONS_FIRST -> `String "use-capacity-reservations-first"
+  | Unknown_value v -> `String v
 
 let on_demand_capacity_reservation_preference_to_yojson
     (x : on_demand_capacity_reservation_preference) =
-  match x with NONE -> `String "none" | OPEN -> `String "open"
+  match x with NONE -> `String "none" | OPEN -> `String "open" | Unknown_value v -> `String v
 
 let on_demand_capacity_reservation_options_to_yojson (x : on_demand_capacity_reservation_options) =
   assoc_to_yojson
@@ -1067,7 +1105,10 @@ let application_to_yojson (x : application) =
 let application_list_to_yojson tree = list_to_yojson application_to_yojson tree
 
 let repo_upgrade_on_boot_to_yojson (x : repo_upgrade_on_boot) =
-  match x with NONE -> `String "NONE" | SECURITY -> `String "SECURITY"
+  match x with
+  | NONE -> `String "NONE"
+  | SECURITY -> `String "SECURITY"
+  | Unknown_value v -> `String v
 
 let kerberos_attributes_to_yojson (x : kerberos_attributes) =
   assoc_to_yojson
@@ -1086,6 +1127,7 @@ let compute_limits_unit_type_to_yojson (x : compute_limits_unit_type) =
   | VCPU -> `String "VCPU"
   | Instances -> `String "Instances"
   | InstanceFleetUnits -> `String "InstanceFleetUnits"
+  | Unknown_value v -> `String v
 
 let compute_limits_to_yojson (x : compute_limits) =
   assoc_to_yojson
@@ -1114,6 +1156,7 @@ let placement_group_strategy_to_yojson (x : placement_group_strategy) =
   | CLUSTER -> `String "CLUSTER"
   | PARTITION -> `String "PARTITION"
   | SPREAD -> `String "SPREAD"
+  | Unknown_value v -> `String v
 
 let placement_group_config_to_yojson (x : placement_group_config) =
   assoc_to_yojson
@@ -1232,7 +1275,10 @@ let release_label_filter_to_yojson (x : release_label_filter) =
     ]
 
 let reconfiguration_type_to_yojson (x : reconfiguration_type) =
-  match x with MERGE -> `String "MERGE" | OVERWRITE -> `String "OVERWRITE"
+  match x with
+  | MERGE -> `String "MERGE"
+  | OVERWRITE -> `String "OVERWRITE"
+  | Unknown_value v -> `String v
 
 let put_managed_scaling_policy_output_to_yojson = unit_to_yojson
 
@@ -1293,6 +1339,7 @@ let auto_scaling_policy_state_to_yojson (x : auto_scaling_policy_state) =
   | ATTACHED -> `String "ATTACHED"
   | ATTACHING -> `String "ATTACHING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let auto_scaling_policy_state_change_reason_code_to_yojson
     (x : auto_scaling_policy_state_change_reason_code) =
@@ -1300,6 +1347,7 @@ let auto_scaling_policy_state_change_reason_code_to_yojson
   | CLEANUP_FAILURE -> `String "CLEANUP_FAILURE"
   | PROVISION_FAILURE -> `String "PROVISION_FAILURE"
   | USER_REQUEST -> `String "USER_REQUEST"
+  | Unknown_value v -> `String v
 
 let auto_scaling_policy_state_change_reason_to_yojson (x : auto_scaling_policy_state_change_reason)
     =
@@ -1344,10 +1392,18 @@ let put_auto_scaling_policy_input_to_yojson (x : put_auto_scaling_policy_input) 
     ]
 
 let profiler_type_to_yojson (x : profiler_type) =
-  match x with YTS -> `String "YTS" | TEZUI -> `String "TEZUI" | SHS -> `String "SHS"
+  match x with
+  | YTS -> `String "YTS"
+  | TEZUI -> `String "TEZUI"
+  | SHS -> `String "SHS"
+  | Unknown_value v -> `String v
 
 let persistent_app_ui_type_to_yojson (x : persistent_app_ui_type) =
-  match x with YTS -> `String "YTS" | TEZ -> `String "TEZ" | SHS -> `String "SHS"
+  match x with
+  | YTS -> `String "YTS"
+  | TEZ -> `String "TEZ"
+  | SHS -> `String "SHS"
+  | Unknown_value v -> `String v
 
 let persistent_app_ui_type_list_to_yojson tree =
   list_to_yojson persistent_app_ui_type_to_yojson tree
@@ -1382,6 +1438,7 @@ let on_cluster_app_ui_type_to_yojson (x : on_cluster_app_ui_type) =
   | TezUI -> `String "TezUI"
   | YarnTimelineService -> `String "YarnTimelineService"
   | SparkHistoryServer -> `String "SparkHistoryServer"
+  | Unknown_value v -> `String v
 
 let os_release_to_yojson (x : os_release) =
   assoc_to_yojson [ ("Label", option_to_yojson string__to_yojson x.label) ]
@@ -1407,6 +1464,7 @@ let notebook_execution_status_to_yojson (x : notebook_execution_status) =
   | RUNNING -> `String "RUNNING"
   | STARTING -> `String "STARTING"
   | START_PENDING -> `String "START_PENDING"
+  | Unknown_value v -> `String v
 
 let notebook_execution_summary_to_yojson (x : notebook_execution_summary) =
   assoc_to_yojson
@@ -1647,6 +1705,7 @@ let instance_state_to_yojson (x : instance_state) =
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
   | PROVISIONING -> `String "PROVISIONING"
   | AWAITING_FULFILLMENT -> `String "AWAITING_FULFILLMENT"
+  | Unknown_value v -> `String v
 
 let instance_state_change_reason_code_to_yojson (x : instance_state_change_reason_code) =
   match x with
@@ -1655,6 +1714,7 @@ let instance_state_change_reason_code_to_yojson (x : instance_state_change_reaso
   | INSTANCE_FAILURE -> `String "INSTANCE_FAILURE"
   | VALIDATION_ERROR -> `String "VALIDATION_ERROR"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let instance_state_change_reason_to_yojson (x : instance_state_change_reason) =
   assoc_to_yojson
@@ -1716,7 +1776,11 @@ let list_instances_output_to_yojson (x : list_instances_output) =
     ]
 
 let instance_group_type_to_yojson (x : instance_group_type) =
-  match x with TASK -> `String "TASK" | CORE -> `String "CORE" | MASTER -> `String "MASTER"
+  match x with
+  | TASK -> `String "TASK"
+  | CORE -> `String "CORE"
+  | MASTER -> `String "MASTER"
+  | Unknown_value v -> `String v
 
 let instance_group_type_list_to_yojson tree = list_to_yojson instance_group_type_to_yojson tree
 let instance_state_list_to_yojson tree = list_to_yojson instance_state_to_yojson tree
@@ -1747,6 +1811,7 @@ let instance_group_state_to_yojson (x : instance_group_state) =
   | RUNNING -> `String "RUNNING"
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
   | PROVISIONING -> `String "PROVISIONING"
+  | Unknown_value v -> `String v
 
 let instance_group_state_change_reason_code_to_yojson (x : instance_group_state_change_reason_code)
     =
@@ -1755,6 +1820,7 @@ let instance_group_state_change_reason_code_to_yojson (x : instance_group_state_
   | INSTANCE_FAILURE -> `String "INSTANCE_FAILURE"
   | VALIDATION_ERROR -> `String "VALIDATION_ERROR"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let instance_group_state_change_reason_to_yojson (x : instance_group_state_change_reason) =
   assoc_to_yojson
@@ -1841,6 +1907,7 @@ let instance_fleet_state_to_yojson (x : instance_fleet_state) =
   | RUNNING -> `String "RUNNING"
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
   | PROVISIONING -> `String "PROVISIONING"
+  | Unknown_value v -> `String v
 
 let instance_fleet_state_change_reason_code_to_yojson (x : instance_fleet_state_change_reason_code)
     =
@@ -1849,6 +1916,7 @@ let instance_fleet_state_change_reason_code_to_yojson (x : instance_fleet_state_
   | INSTANCE_FAILURE -> `String "INSTANCE_FAILURE"
   | VALIDATION_ERROR -> `String "VALIDATION_ERROR"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let instance_fleet_state_change_reason_to_yojson (x : instance_fleet_state_change_reason) =
   assoc_to_yojson
@@ -1942,6 +2010,7 @@ let cluster_state_to_yojson (x : cluster_state) =
   | RUNNING -> `String "RUNNING"
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let cluster_state_change_reason_code_to_yojson (x : cluster_state_change_reason_code) =
   match x with
@@ -1953,6 +2022,7 @@ let cluster_state_change_reason_code_to_yojson (x : cluster_state_change_reason_
   | INSTANCE_FAILURE -> `String "INSTANCE_FAILURE"
   | VALIDATION_ERROR -> `String "VALIDATION_ERROR"
   | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
+  | Unknown_value v -> `String v
 
 let cluster_state_change_reason_to_yojson (x : cluster_state_change_reason) =
   assoc_to_yojson
@@ -2099,6 +2169,7 @@ let job_flow_execution_state_to_yojson (x : job_flow_execution_state) =
   | RUNNING -> `String "RUNNING"
   | BOOTSTRAPPING -> `String "BOOTSTRAPPING"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let job_flow_execution_status_detail_to_yojson (x : job_flow_execution_status_detail) =
   assoc_to_yojson
@@ -2153,6 +2224,7 @@ let instance_collection_type_to_yojson (x : instance_collection_type) =
   match x with
   | INSTANCE_GROUP -> `String "INSTANCE_GROUP"
   | INSTANCE_FLEET -> `String "INSTANCE_FLEET"
+  | Unknown_value v -> `String v
 
 let get_studio_session_mapping_output_to_yojson (x : get_studio_session_mapping_output) =
   assoc_to_yojson
@@ -2181,6 +2253,7 @@ let credentials_to_yojson (x : credentials) =
   match x with
   | UsernamePassword arg ->
       assoc_to_yojson [ ("UsernamePassword", Some (username_password_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "credentials: Unknown_value has no value to serialise"
 
 let get_session_endpoint_output_to_yojson (x : get_session_endpoint_output) =
   assoc_to_yojson
@@ -2537,7 +2610,10 @@ let create_persistent_app_ui_input_to_yojson (x : create_persistent_app_ui_input
     ]
 
 let cancel_steps_request_status_to_yojson (x : cancel_steps_request_status) =
-  match x with FAILED -> `String "FAILED" | SUBMITTED -> `String "SUBMITTED"
+  match x with
+  | FAILED -> `String "FAILED"
+  | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let cancel_steps_info_to_yojson (x : cancel_steps_info) =
   assoc_to_yojson

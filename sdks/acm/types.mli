@@ -66,6 +66,8 @@ type nonrec general_name =
          certificate. The entity can be a user, computer, device, or service. The [Subject] must \
          contain an X.500 distinguished name (DN). A DN is a sequence of relative distinguished \
          names (RDNs). The RDNs are separated by commas in the certificate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Describes an ASN.1 X.400 {!type-general_name} as defined in {{: \
    https://datatracker.ietf.org/doc/html/rfc5280 }RFC 5280}. Only one of the following naming \
@@ -86,6 +88,7 @@ type nonrec extended_key_usage_name =
   | CODE_SIGNING [@ocaml.doc ""]
   | TLS_WEB_CLIENT_AUTHENTICATION [@ocaml.doc ""]
   | TLS_WEB_SERVER_AUTHENTICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec extended_key_usage_names = extended_key_usage_name list [@@ocaml.doc ""]
@@ -98,6 +101,7 @@ type nonrec key_algorithm =
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
   | RSA_1024 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_usage_name =
@@ -112,6 +116,7 @@ type nonrec key_usage_name =
   | KEY_ENCIPHERMENT [@ocaml.doc ""]
   | NON_REPUDATION [@ocaml.doc ""]
   | DIGITAL_SIGNATURE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_usage_names = key_usage_name list [@@ocaml.doc ""]
@@ -152,7 +157,10 @@ type nonrec x509_attributes = {
 
 type nonrec filter_string = string [@@ocaml.doc ""]
 
-type nonrec comparison_operator = EQUALS [@ocaml.doc ""] | CONTAINS [@ocaml.doc ""]
+type nonrec comparison_operator =
+  | EQUALS [@ocaml.doc ""]
+  | CONTAINS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The comparison operator to use for string filters. Valid values are [CONTAINS] and [EQUALS]."]
 
@@ -164,6 +172,8 @@ type nonrec common_name_filter = {
 
 type nonrec subject_filter =
   | CommonName of common_name_filter [@ocaml.doc "Filter by common name in the subject."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Filters certificates by subject attributes."]
 
 type nonrec dns_name_filter = {
@@ -174,6 +184,8 @@ type nonrec dns_name_filter = {
 
 type nonrec subject_alternative_name_filter =
   | DnsName of dns_name_filter [@ocaml.doc "Filter by DNS name in subject alternative names."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Filters certificates by subject alternative name attributes."]
 
 type nonrec timestamp_range = {
@@ -194,9 +206,15 @@ type nonrec x509_attribute_filter =
   | SubjectAlternativeName of subject_alternative_name_filter
       [@ocaml.doc "Filter by subject alternative names."]
   | Subject of subject_filter [@ocaml.doc "Filter by certificate subject."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Filters certificates by X.509 attributes."]
 
-type nonrec validation_method = HTTP [@ocaml.doc ""] | DNS [@ocaml.doc ""] | EMAIL [@ocaml.doc ""]
+type nonrec validation_method =
+  | HTTP [@ocaml.doc ""]
+  | DNS [@ocaml.doc ""]
+  | EMAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_message = string [@@ocaml.doc ""]
@@ -211,9 +229,13 @@ type nonrec arn = string [@@ocaml.doc ""]
 type nonrec certificate_transparency_logging_preference =
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec certificate_export = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec certificate_export =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_options = {
@@ -271,15 +293,22 @@ type nonrec invalid_arn_exception = { message : string_ option [@ocaml.doc ""] }
 
 type nonrec acme_endpoint_arn = string [@@ocaml.doc ""]
 
-type nonrec acme_authorization_behavior = PRE_APPROVED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec acme_authorization_behavior =
+  | PRE_APPROVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec acme_contact = NOT_REQUIRED [@ocaml.doc ""] | REQUIRED [@ocaml.doc ""]
+type nonrec acme_contact =
+  | NOT_REQUIRED [@ocaml.doc ""]
+  | REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec public_key_algorithm =
   | EC_SECP384_R1 [@ocaml.doc ""]
   | EC_PRIME256_V1 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec public_key_algorithm_list = public_key_algorithm list [@@ocaml.doc ""]
@@ -294,6 +323,8 @@ type nonrec public_certificate_authority = {
 type nonrec certificate_authority =
   | PublicCertificateAuthority of public_certificate_authority
       [@ocaml.doc "Configuration for using a public certificate authority."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Defines the certificate authority to use for an ACME endpoint."]
 
 type nonrec update_acme_endpoint_request = {
@@ -346,7 +377,10 @@ type nonrec access_denied_exception = { message : service_error_message option [
 
 type nonrec acme_domain_validation_arn = string [@@ocaml.doc ""]
 
-type nonrec domain_scope_option = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec domain_scope_option =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain_scope = {
@@ -370,6 +404,8 @@ type nonrec dns_prevalidation_options = {
 
 type nonrec prevalidation_options =
   | DnsPrevalidation of dns_prevalidation_options [@ocaml.doc "DNS-based prevalidation options."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Specifies prevalidation options for domain validation."]
 
 type nonrec update_acme_domain_validation_request = {
@@ -393,7 +429,11 @@ type nonrec untag_resource_request = {
 type nonrec too_many_tags_exception = { message : string_ option [@ocaml.doc ""] }
 [@@ocaml.doc "The request contains too many tags. Try the request again with fewer tags."]
 
-type nonrec time_type = DAYS [@ocaml.doc ""] | HOURS [@ocaml.doc ""] | MINUTES [@ocaml.doc ""]
+type nonrec time_type =
+  | DAYS [@ocaml.doc ""]
+  | HOURS [@ocaml.doc ""]
+  | MINUTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
@@ -418,15 +458,23 @@ type nonrec service_quota_exceeded_exception = { message : string_ option [@ocam
 type nonrec tag_policy_exception = { message : string_ option [@ocaml.doc ""] }
 [@@ocaml.doc "A specified tag did not comply with an existing tag policy and was rejected."]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_by = CREATED_AT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_by =
+  | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec search_max_results = int [@@ocaml.doc ""]
 
 type nonrec search_certificates_sort_order =
   | DESCENDING [@ocaml.doc ""]
   | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The order to sort search results."]
 
 type nonrec search_certificates_sort_by =
@@ -451,11 +499,15 @@ type nonrec search_certificates_sort_by =
   | STATUS [@ocaml.doc ""]
   | NOT_AFTER [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The field to sort search results by."]
 
 type nonrec nullable_boolean = bool [@@ocaml.doc ""]
 
-type nonrec renewal_eligibility = INELIGIBLE [@ocaml.doc ""] | ELIGIBLE [@ocaml.doc ""]
+type nonrec renewal_eligibility =
+  | INELIGIBLE [@ocaml.doc ""]
+  | ELIGIBLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_status =
@@ -466,6 +518,7 @@ type nonrec certificate_status =
   | INACTIVE [@ocaml.doc ""]
   | ISSUED [@ocaml.doc ""]
   | PENDING_VALIDATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec renewal_status =
@@ -473,20 +526,26 @@ type nonrec renewal_status =
   | SUCCESS [@ocaml.doc ""]
   | PENDING_VALIDATION [@ocaml.doc ""]
   | PENDING_AUTO_RENEWAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_type =
   | PRIVATE [@ocaml.doc ""]
   | AMAZON_ISSUED [@ocaml.doc ""]
   | IMPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec certificate_managed_by = CLOUDFRONT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec certificate_managed_by =
+  | CLOUDFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec certificate_key_pair_origin =
   | CUSTOMER_PROVIDED [@ocaml.doc ""]
   | ACME [@ocaml.doc ""]
   | AWS_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The origin of the certificate's key pair."]
 
 type nonrec acme_account_id = string [@@ocaml.doc ""]
@@ -556,6 +615,8 @@ type nonrec acm_certificate_metadata = {
 type nonrec certificate_metadata =
   | AcmCertificateMetadata of acm_certificate_metadata
       [@ocaml.doc "Metadata for an ACM certificate."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains metadata about a certificate. Currently supports ACM certificate metadata."]
 
 type nonrec certificate_search_result = {
@@ -600,6 +661,8 @@ type nonrec acm_certificate_metadata_filter =
   | Type of certificate_type [@ocaml.doc "Filter by certificate type."]
   | RenewalStatus of renewal_status [@ocaml.doc "Filter by certificate renewal status."]
   | Status of certificate_status [@ocaml.doc "Filter by certificate status."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Filters certificates by ACM metadata."]
 
 type nonrec certificate_filter =
@@ -608,6 +671,8 @@ type nonrec certificate_filter =
   | X509AttributeFilter of x509_attribute_filter
       [@ocaml.doc "Filter by X.509 certificate attributes."]
   | CertificateArn of arn [@ocaml.doc "Filter by certificate ARN."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Defines a filter for searching certificates by ARN, X.509 attributes, or ACM metadata."]
 
@@ -618,6 +683,8 @@ type certificate_filter_statement =
       [@ocaml.doc "A list of filter statements where at least one must be true."]
   | And of certificate_filter_statement_list
       [@ocaml.doc "A list of filter statements that must all be true."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A filter statement used to search for certificates. Can contain AND, OR, NOT logical operators \
    or a single filter."]
@@ -669,6 +736,7 @@ type nonrec revocation_reason =
   | CA_COMPROMISE [@ocaml.doc ""]
   | KEY_COMPROMISE [@ocaml.doc ""]
   | UNSPECIFIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec revoke_certificate_request = {
@@ -702,7 +770,10 @@ type nonrec revoke_acme_account_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec record_type = CNAME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec record_type =
+  | CNAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_record = {
   value : string_;
@@ -901,6 +972,7 @@ type nonrec domain_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | PENDING_VALIDATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec http_redirect = {
@@ -973,6 +1045,7 @@ type nonrec failure_reason =
   | DOMAIN_NOT_ALLOWED [@ocaml.doc ""]
   | ADDITIONAL_VERIFICATION_REQUIRED [@ocaml.doc ""]
   | NO_AVAILABLE_CONTACTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec renewal_summary = {
@@ -1051,7 +1124,10 @@ type nonrec private_key_blob = bytes [@@ocaml.doc ""]
 
 type nonrec private_key = string [@@ocaml.doc ""]
 
-type nonrec prevalidation_type = DNS_PREVALIDATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec prevalidation_type =
+  | DNS_PREVALIDATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dns_prevalidation_details = {
   resource_record : resource_record option;
@@ -1065,6 +1141,8 @@ type nonrec dns_prevalidation_details = {
 
 type nonrec prevalidation_details =
   | DnsPrevalidation of dns_prevalidation_details [@ocaml.doc "DNS-based prevalidation details."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains details about the prevalidation configuration."]
 
 type nonrec passphrase_blob = bytes [@@ocaml.doc ""]
@@ -1334,6 +1412,7 @@ type nonrec acme_endpoint_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec acme_endpoint_summary = {
@@ -1382,6 +1461,7 @@ type nonrec acme_domain_validation_status =
   | INVALID [@ocaml.doc ""]
   | VALID [@ocaml.doc ""]
   | VALIDATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec acme_domain_validation_failure_reason =
@@ -1394,6 +1474,7 @@ type nonrec acme_domain_validation_failure_reason =
   | DOMAIN_NOT_ALLOWED [@ocaml.doc ""]
   | DOMAIN_MISMATCH [@ocaml.doc ""]
   | ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failure_details = {
@@ -1444,6 +1525,7 @@ type nonrec acme_account_status =
   | REVOKED [@ocaml.doc ""]
   | DEACTIVATED [@ocaml.doc ""]
   | VALID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec contact_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]

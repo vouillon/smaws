@@ -183,6 +183,7 @@ type nonrec task_status =
   | FALSE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | FINISHED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pipeline_object_map = (id * pipeline_object) list [@@ocaml.doc ""]
@@ -258,6 +259,7 @@ type nonrec operator_type =
   | LessThanOrEqual [@ocaml.doc ""]
   | ReferenceEqual [@ocaml.doc ""]
   | Equal [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operator = {

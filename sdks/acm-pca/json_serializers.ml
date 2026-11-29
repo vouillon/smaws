@@ -8,6 +8,7 @@ let validity_period_type_to_yojson (x : validity_period_type) =
   | DAYS -> `String "DAYS"
   | ABSOLUTE -> `String "ABSOLUTE"
   | END_DATE -> `String "END_DATE"
+  | Unknown_value v -> `String v
 
 let positive_long_to_yojson = long_to_yojson
 
@@ -28,13 +29,17 @@ let s3_object_acl_to_yojson (x : s3_object_acl) =
   match x with
   | BUCKET_OWNER_FULL_CONTROL -> `String "BUCKET_OWNER_FULL_CONTROL"
   | PUBLIC_READ -> `String "PUBLIC_READ"
+  | Unknown_value v -> `String v
 
 let crl_distribution_point_extension_configuration_to_yojson
     (x : crl_distribution_point_extension_configuration) =
   assoc_to_yojson [ ("OmitExtension", Some (boolean__to_yojson x.omit_extension)) ]
 
 let crl_type_to_yojson (x : crl_type) =
-  match x with PARTITIONED -> `String "PARTITIONED" | COMPLETE -> `String "COMPLETE"
+  match x with
+  | PARTITIONED -> `String "PARTITIONED"
+  | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let crl_path_string_to_yojson = string_to_yojson
 
@@ -76,6 +81,7 @@ let certificate_authority_status_to_yojson (x : certificate_authority_status) =
   | ACTIVE -> `String "ACTIVE"
   | PENDING_CERTIFICATE -> `String "PENDING_CERTIFICATE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let update_certificate_authority_request_to_yojson (x : update_certificate_authority_request) =
   assoc_to_yojson
@@ -162,6 +168,7 @@ let signing_algorithm_to_yojson (x : signing_algorithm) =
   | SHA512WITHECDSA -> `String "SHA512WITHECDSA"
   | SHA384WITHECDSA -> `String "SHA384WITHECDSA"
   | SHA256WITHECDSA -> `String "SHA256WITHECDSA"
+  | Unknown_value v -> `String v
 
 let s3_key_to_yojson = string_to_yojson
 let s3_bucket_name_to_yojson = string_to_yojson
@@ -176,6 +183,7 @@ let revocation_reason_to_yojson (x : revocation_reason) =
   | CERTIFICATE_AUTHORITY_COMPROMISE -> `String "CERTIFICATE_AUTHORITY_COMPROMISE"
   | KEY_COMPROMISE -> `String "KEY_COMPROMISE"
   | UNSPECIFIED -> `String "UNSPECIFIED"
+  | Unknown_value v -> `String v
 
 let revoke_certificate_request_to_yojson (x : revoke_certificate_request) =
   assoc_to_yojson
@@ -204,7 +212,10 @@ let restore_certificate_authority_request_to_yojson (x : restore_certificate_aut
   assoc_to_yojson [ ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn)) ]
 
 let resource_owner_to_yojson (x : resource_owner) =
-  match x with OTHER_ACCOUNTS -> `String "OTHER_ACCOUNTS" | SELF -> `String "SELF"
+  match x with
+  | OTHER_ACCOUNTS -> `String "OTHER_ACCOUNTS"
+  | SELF -> `String "SELF"
+  | Unknown_value v -> `String v
 
 let qualifier_to_yojson (x : qualifier) =
   assoc_to_yojson [ ("CpsUri", Some (string256_to_yojson x.cps_uri)) ]
@@ -222,7 +233,9 @@ let lockout_prevented_exception_to_yojson (x : lockout_prevented_exception) =
   assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
 
 let principal_to_yojson = string_to_yojson
-let policy_qualifier_id_to_yojson (x : policy_qualifier_id) = match x with CPS -> `String "CPS"
+
+let policy_qualifier_id_to_yojson (x : policy_qualifier_id) =
+  match x with CPS -> `String "CPS" | Unknown_value v -> `String v
 
 let policy_qualifier_info_to_yojson (x : policy_qualifier_info) =
   assoc_to_yojson
@@ -248,6 +261,7 @@ let action_type_to_yojson (x : action_type) =
   | ListPermissions -> `String "ListPermissions"
   | GetCertificate -> `String "GetCertificate"
   | IssueCertificate -> `String "IssueCertificate"
+  | Unknown_value v -> `String v
 
 let action_list_to_yojson tree = list_to_yojson action_type_to_yojson tree
 
@@ -319,13 +333,17 @@ let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
   assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
 
 let certificate_authority_type_to_yojson (x : certificate_authority_type) =
-  match x with SUBORDINATE -> `String "SUBORDINATE" | ROOT -> `String "ROOT"
+  match x with
+  | SUBORDINATE -> `String "SUBORDINATE"
+  | ROOT -> `String "ROOT"
+  | Unknown_value v -> `String v
 
 let failure_reason_to_yojson (x : failure_reason) =
   match x with
   | OTHER -> `String "OTHER"
   | UNSUPPORTED_ALGORITHM -> `String "UNSUPPORTED_ALGORITHM"
   | REQUEST_TIMED_OUT -> `String "REQUEST_TIMED_OUT"
+  | Unknown_value v -> `String v
 
 let key_algorithm_to_yojson (x : key_algorithm) =
   match x with
@@ -339,6 +357,7 @@ let key_algorithm_to_yojson (x : key_algorithm) =
   | RSA_4096 -> `String "RSA_4096"
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let country_code_string_to_yojson = string_to_yojson
 let asn1_printable_string64_to_yojson = string_to_yojson
@@ -392,6 +411,7 @@ let access_method_type_to_yojson (x : access_method_type) =
   | RESOURCE_PKI_NOTIFY -> `String "RESOURCE_PKI_NOTIFY"
   | RESOURCE_PKI_MANIFEST -> `String "RESOURCE_PKI_MANIFEST"
   | CA_REPOSITORY -> `String "CA_REPOSITORY"
+  | Unknown_value v -> `String v
 
 let access_method_to_yojson (x : access_method) =
   assoc_to_yojson
@@ -453,11 +473,13 @@ let key_storage_security_standard_to_yojson (x : key_storage_security_standard) 
   | CCPC_LEVEL_1_OR_HIGHER -> `String "CCPC_LEVEL_1_OR_HIGHER"
   | FIPS_140_2_LEVEL_3_OR_HIGHER -> `String "FIPS_140_2_LEVEL_3_OR_HIGHER"
   | FIPS_140_2_LEVEL_2_OR_HIGHER -> `String "FIPS_140_2_LEVEL_2_OR_HIGHER"
+  | Unknown_value v -> `String v
 
 let certificate_authority_usage_mode_to_yojson (x : certificate_authority_usage_mode) =
   match x with
   | SHORT_LIVED_CERTIFICATE -> `String "SHORT_LIVED_CERTIFICATE"
   | GENERAL_PURPOSE -> `String "GENERAL_PURPOSE"
+  | Unknown_value v -> `String v
 
 let certificate_authority_to_yojson (x : certificate_authority) =
   assoc_to_yojson
@@ -517,6 +539,7 @@ let extended_key_usage_type_to_yojson (x : extended_key_usage_type) =
   | CODE_SIGNING -> `String "CODE_SIGNING"
   | CLIENT_AUTH -> `String "CLIENT_AUTH"
   | SERVER_AUTH -> `String "SERVER_AUTH"
+  | Unknown_value v -> `String v
 
 let extended_key_usage_to_yojson (x : extended_key_usage) =
   assoc_to_yojson
@@ -651,6 +674,7 @@ let audit_report_status_to_yojson (x : audit_report_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let describe_certificate_authority_audit_report_response_to_yojson
     (x : describe_certificate_authority_audit_report_response) =
@@ -731,7 +755,7 @@ let create_certificate_authority_audit_report_response_to_yojson
     ]
 
 let audit_report_response_format_to_yojson (x : audit_report_response_format) =
-  match x with CSV -> `String "CSV" | JSON -> `String "JSON"
+  match x with CSV -> `String "CSV" | JSON -> `String "JSON" | Unknown_value v -> `String v
 
 let create_certificate_authority_audit_report_request_to_yojson
     (x : create_certificate_authority_audit_report_request) =

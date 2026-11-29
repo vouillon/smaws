@@ -69,7 +69,7 @@ let workflow_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETING" -> DELETING
     | `String "READY" -> READY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WorkflowStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowStatus")
      : workflow_status)
     : workflow_status)
@@ -101,7 +101,7 @@ let run_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SCHEDULED" -> SCHEDULED
     | `String "ON_DEMAND" -> ON_DEMAND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RunType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RunType")
      : run_type)
     : run_type)
@@ -116,7 +116,7 @@ let workflow_run_status_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "QUEUED" -> QUEUED
     | `String "STARTING" -> STARTING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WorkflowRunStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowRunStatus")
      : workflow_run_status)
     : workflow_run_status)
@@ -185,8 +185,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -211,7 +210,10 @@ let validation_exception_of_yojson tree path =
   ({
      field_list =
        option_of_yojson (value_for_key validation_exception_fields_of_yojson "FieldList") _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "Reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "Reason" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
    }
     : validation_exception)
@@ -242,7 +244,7 @@ let logging_configuration_of_yojson tree path =
 let engine_version_of_yojson (tree : t) path =
   ((match tree with
     | `Int 1 -> ONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EngineVersion" value)
+    | `Int value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngineVersion")
      : engine_version)
     : engine_version)
@@ -408,7 +410,7 @@ let task_instance_status_of_yojson (tree : t) path =
     | `String "SCHEDULED" -> SCHEDULED
     | `String "FAILED" -> FAILED
     | `String "QUEUED" -> QUEUED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TaskInstanceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaskInstanceStatus")
      : task_instance_status)
     : task_instance_status)
@@ -650,7 +652,7 @@ let encryption_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER_MANAGED_KEY" -> CUSTOMER_MANAGED_KEY
     | `String "AWS_MANAGED_KEY" -> AWS_MANAGED_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionType")
      : encryption_type)
     : encryption_type)
@@ -662,7 +664,10 @@ let encryption_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "KmsKeyId")
          _list path;
-     type_ = value_for_key encryption_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_type)
+         encryption_type_of_yojson "Type" _list path;
    }
     : encryption_configuration)
 

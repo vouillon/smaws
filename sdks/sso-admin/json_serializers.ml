@@ -6,6 +6,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | KMS_DISABLED_EXCEPTION -> `String "KMS_DisabledException"
   | KMS_INVALID_STATE_EXCEPTION -> `String "KMS_InvalidStateException"
   | KMS_INVALID_KEY_USAGE_EXCEPTION -> `String "KMS_InvalidKeyUsageException"
+  | Unknown_value v -> `String v
 
 let validation_exception_message_to_yojson = string_to_yojson
 
@@ -18,7 +19,10 @@ let validation_exception_to_yojson (x : validation_exception) =
 
 let user_background_session_application_status_to_yojson
     (x : user_background_session_application_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let update_trusted_token_issuer_response_to_yojson = unit_to_yojson
 let trusted_token_issuer_arn_to_yojson = string_to_yojson
@@ -27,7 +31,7 @@ let claim_attribute_path_to_yojson = string_to_yojson
 let jmes_path_to_yojson = string_to_yojson
 
 let jwks_retrieval_option_to_yojson (x : jwks_retrieval_option) =
-  match x with OPEN_ID_DISCOVERY -> `String "OPEN_ID_DISCOVERY"
+  match x with OPEN_ID_DISCOVERY -> `String "OPEN_ID_DISCOVERY" | Unknown_value v -> `String v
 
 let oidc_jwt_update_configuration_to_yojson (x : oidc_jwt_update_configuration) =
   assoc_to_yojson
@@ -45,6 +49,9 @@ let trusted_token_issuer_update_configuration_to_yojson
   | OidcJwtConfiguration arg ->
       assoc_to_yojson
         [ ("OidcJwtConfiguration", Some (oidc_jwt_update_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "trusted_token_issuer_update_configuration: Unknown_value has no value to serialise"
 
 let update_trusted_token_issuer_request_to_yojson (x : update_trusted_token_issuer_request) =
   assoc_to_yojson
@@ -59,7 +66,9 @@ let update_trusted_token_issuer_request_to_yojson (x : update_trusted_token_issu
 let throttling_exception_message_to_yojson = string_to_yojson
 
 let throttling_exception_reason_to_yojson (x : throttling_exception_reason) =
-  match x with KMS_THROTTLING_EXCEPTION -> `String "KMS_ThrottlingException"
+  match x with
+  | KMS_THROTTLING_EXCEPTION -> `String "KMS_ThrottlingException"
+  | Unknown_value v -> `String v
 
 let throttling_exception_to_yojson (x : throttling_exception) =
   assoc_to_yojson
@@ -71,7 +80,9 @@ let throttling_exception_to_yojson (x : throttling_exception) =
 let resource_not_found_message_to_yojson = string_to_yojson
 
 let resource_not_found_exception_reason_to_yojson (x : resource_not_found_exception_reason) =
-  match x with KMS_NOT_FOUND_EXCEPTION -> `String "KMS_NotFoundException"
+  match x with
+  | KMS_NOT_FOUND_EXCEPTION -> `String "KMS_NotFoundException"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -93,7 +104,9 @@ let conflict_exception_to_yojson (x : conflict_exception) =
 let access_denied_exception_message_to_yojson = string_to_yojson
 
 let access_denied_exception_reason_to_yojson (x : access_denied_exception_reason) =
-  match x with KMS_ACCESS_DENIED_EXCEPTION -> `String "KMS_AccessDeniedException"
+  match x with
+  | KMS_ACCESS_DENIED_EXCEPTION -> `String "KMS_AccessDeniedException"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -126,6 +139,7 @@ let kms_key_type_to_yojson (x : kms_key_type) =
   match x with
   | CUSTOMER_MANAGED_KEY -> `String "CUSTOMER_MANAGED_KEY"
   | AWS_OWNED_KMS_KEY -> `String "AWS_OWNED_KMS_KEY"
+  | Unknown_value v -> `String v
 
 let kms_key_arn_to_yojson = string_to_yojson
 
@@ -191,10 +205,16 @@ let application_name_type_to_yojson = string_to_yojson
 let description_to_yojson = string_to_yojson
 
 let application_status_to_yojson (x : application_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let sign_in_origin_to_yojson (x : sign_in_origin) =
-  match x with APPLICATION -> `String "APPLICATION" | IDENTITY_CENTER -> `String "IDENTITY_CENTER"
+  match x with
+  | APPLICATION -> `String "APPLICATION"
+  | IDENTITY_CENTER -> `String "IDENTITY_CENTER"
+  | Unknown_value v -> `String v
 
 let application_url_to_yojson = string_to_yojson
 
@@ -238,7 +258,7 @@ let ur_i_to_yojson = string_to_yojson
 let trusted_token_issuer_url_to_yojson = string_to_yojson
 
 let trusted_token_issuer_type_to_yojson (x : trusted_token_issuer_type) =
-  match x with OIDC_JWT -> `String "OIDC_JWT"
+  match x with OIDC_JWT -> `String "OIDC_JWT" | Unknown_value v -> `String v
 
 let trusted_token_issuer_metadata_to_yojson (x : trusted_token_issuer_metadata) =
   assoc_to_yojson
@@ -266,12 +286,18 @@ let trusted_token_issuer_configuration_to_yojson (x : trusted_token_issuer_confi
   match x with
   | OidcJwtConfiguration arg ->
       assoc_to_yojson [ ("OidcJwtConfiguration", Some (oidc_jwt_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "trusted_token_issuer_configuration: Unknown_value has no value to serialise"
 
 let token_issuer_audience_to_yojson = string_to_yojson
 let token_issuer_audiences_to_yojson tree = list_to_yojson token_issuer_audience_to_yojson tree
 let token_exchange_grant_to_yojson = unit_to_yojson
 let token_to_yojson = string_to_yojson
-let target_type_to_yojson (x : target_type) = match x with AWS_ACCOUNT -> `String "AWS_ACCOUNT"
+
+let target_type_to_yojson (x : target_type) =
+  match x with AWS_ACCOUNT -> `String "AWS_ACCOUNT" | Unknown_value v -> `String v
+
 let target_id_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
 let tag_resource_response_to_yojson = unit_to_yojson
@@ -301,6 +327,7 @@ let status_values_to_yojson (x : status_values) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let scope_to_yojson = string_to_yojson
 let scope_target_to_yojson = string_to_yojson
@@ -320,6 +347,7 @@ let region_status_to_yojson (x : region_status) =
   | REMOVING -> `String "REMOVING"
   | ADDING -> `String "ADDING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let remove_region_response_to_yojson (x : remove_region_response) =
   assoc_to_yojson [ ("Status", option_to_yojson region_status_to_yojson x.status) ]
@@ -426,6 +454,7 @@ let provision_target_type_to_yojson (x : provision_target_type) =
   match x with
   | ALL_PROVISIONED_ACCOUNTS -> `String "ALL_PROVISIONED_ACCOUNTS"
   | AWS_ACCOUNT -> `String "AWS_ACCOUNT"
+  | Unknown_value v -> `String v
 
 let provision_permission_set_request_to_yojson (x : provision_permission_set_request) =
   assoc_to_yojson
@@ -511,6 +540,7 @@ let provisioning_status_to_yojson (x : provisioning_status) =
   match x with
   | LATEST_PERMISSION_SET_NOT_PROVISIONED -> `String "LATEST_PERMISSION_SET_NOT_PROVISIONED"
   | LATEST_PERMISSION_SET_PROVISIONED -> `String "LATEST_PERMISSION_SET_PROVISIONED"
+  | Unknown_value v -> `String v
 
 let list_permission_sets_provisioned_to_account_request_to_yojson
     (x : list_permission_sets_provisioned_to_account_request) =
@@ -612,6 +642,7 @@ let instance_status_to_yojson (x : instance_status) =
   | DELETE_IN_PROGRESS -> `String "DELETE_IN_PROGRESS"
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let instance_metadata_to_yojson (x : instance_metadata) =
   assoc_to_yojson
@@ -670,7 +701,10 @@ let application_provider_arn_to_yojson = string_to_yojson
 let identity_store_arn_to_yojson = string_to_yojson
 
 let application_visibility_to_yojson (x : application_visibility) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let portal_options_to_yojson (x : portal_options) =
   assoc_to_yojson
@@ -723,7 +757,7 @@ let list_applications_request_to_yojson (x : list_applications_request) =
     ]
 
 let federation_protocol_to_yojson (x : federation_protocol) =
-  match x with OAUTH -> `String "OAUTH" | SAML -> `String "SAML"
+  match x with OAUTH -> `String "OAUTH" | SAML -> `String "SAML" | Unknown_value v -> `String v
 
 let icon_url_to_yojson = string_to_yojson
 
@@ -781,7 +815,7 @@ let list_application_providers_request_to_yojson (x : list_application_providers
 let principal_id_to_yojson = string_to_yojson
 
 let principal_type_to_yojson (x : principal_type) =
-  match x with GROUP -> `String "GROUP" | USER -> `String "USER"
+  match x with GROUP -> `String "GROUP" | USER -> `String "USER" | Unknown_value v -> `String v
 
 let application_assignment_for_principal_to_yojson (x : application_assignment_for_principal) =
   assoc_to_yojson
@@ -1140,6 +1174,7 @@ let instance_access_control_attribute_configuration_status_to_yojson
   | CREATION_FAILED -> `String "CREATION_FAILED"
   | CREATION_IN_PROGRESS -> `String "CREATION_IN_PROGRESS"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let instance_access_control_attribute_configuration_status_reason_to_yojson = string_to_yojson
 
@@ -1167,6 +1202,7 @@ let kms_key_status_to_yojson (x : kms_key_status) =
   | UPDATE_FAILED -> `String "UPDATE_FAILED"
   | ENABLED -> `String "ENABLED"
   | UPDATING -> `String "UPDATING"
+  | Unknown_value v -> `String v
 
 let encryption_configuration_details_to_yojson (x : encryption_configuration_details) =
   assoc_to_yojson
@@ -1545,6 +1581,7 @@ let grant_type_to_yojson (x : grant_type) =
   | JWT_BEARER -> `String "urn:ietf:params:oauth:grant-type:jwt-bearer"
   | REFRESH_TOKEN -> `String "refresh_token"
   | AUTHORIZATION_CODE -> `String "authorization_code"
+  | Unknown_value v -> `String v
 
 let authorization_code_grant_to_yojson (x : authorization_code_grant) =
   assoc_to_yojson [ ("RedirectUris", option_to_yojson redirect_uris_to_yojson x.redirect_uris) ]
@@ -1576,6 +1613,7 @@ let grant_to_yojson (x : grant) =
   | JwtBearer arg -> assoc_to_yojson [ ("JwtBearer", Some (jwt_bearer_grant_to_yojson arg)) ]
   | AuthorizationCode arg ->
       assoc_to_yojson [ ("AuthorizationCode", Some (authorization_code_grant_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "grant: Unknown_value has no value to serialise"
 
 let put_application_grant_request_to_yojson (x : put_application_grant_request) =
   assoc_to_yojson
@@ -1586,7 +1624,7 @@ let put_application_grant_request_to_yojson (x : put_application_grant_request) 
     ]
 
 let authentication_method_type_to_yojson (x : authentication_method_type) =
-  match x with IAM -> `String "IAM"
+  match x with IAM -> `String "IAM" | Unknown_value v -> `String v
 
 let actor_policy_document_to_yojson = json_to_yojson
 
@@ -1596,6 +1634,8 @@ let iam_authentication_method_to_yojson (x : iam_authentication_method) =
 let authentication_method_to_yojson (x : authentication_method) =
   match x with
   | Iam arg -> assoc_to_yojson [ ("Iam", Some (iam_authentication_method_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "authentication_method: Unknown_value has no value to serialise"
 
 let put_application_authentication_method_request_to_yojson
     (x : put_application_authentication_method_request) =

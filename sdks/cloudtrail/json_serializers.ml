@@ -187,6 +187,7 @@ let event_data_store_status_to_yojson (x : event_data_store_status) =
   | PENDING_DELETION -> `String "PENDING_DELETION"
   | ENABLED -> `String "ENABLED"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let selector_name_to_yojson = string_to_yojson
 let selector_field_to_yojson = string_to_yojson
@@ -224,6 +225,7 @@ let billing_mode_to_yojson (x : billing_mode) =
   match x with
   | FIXED_RETENTION_PRICING -> `String "FIXED_RETENTION_PRICING"
   | EXTENDABLE_RETENTION_PRICING -> `String "EXTENDABLE_RETENTION_PRICING"
+  | Unknown_value v -> `String v
 
 let federation_status_to_yojson (x : federation_status) =
   match x with
@@ -231,6 +233,7 @@ let federation_status_to_yojson (x : federation_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let federation_role_arn_to_yojson = string_to_yojson
 
@@ -297,10 +300,13 @@ let dashboard_arn_to_yojson = string_to_yojson
 let dashboard_name_to_yojson = string_to_yojson
 
 let dashboard_type_to_yojson (x : dashboard_type) =
-  match x with CUSTOM -> `String "CUSTOM" | MANAGED -> `String "MANAGED"
+  match x with
+  | CUSTOM -> `String "CUSTOM"
+  | MANAGED -> `String "MANAGED"
+  | Unknown_value v -> `String v
 
 let refresh_schedule_frequency_unit_to_yojson (x : refresh_schedule_frequency_unit) =
-  match x with DAYS -> `String "DAYS" | HOURS -> `String "HOURS"
+  match x with DAYS -> `String "DAYS" | HOURS -> `String "HOURS" | Unknown_value v -> `String v
 
 let refresh_schedule_frequency_value_to_yojson = int_to_yojson
 
@@ -312,7 +318,10 @@ let refresh_schedule_frequency_to_yojson (x : refresh_schedule_frequency) =
     ]
 
 let refresh_schedule_status_to_yojson (x : refresh_schedule_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let time_of_day_to_yojson = string_to_yojson
 
@@ -377,6 +386,7 @@ let destination_type_to_yojson (x : destination_type) =
   match x with
   | AWS_SERVICE -> `String "AWS_SERVICE"
   | EVENT_DATA_STORE -> `String "EVENT_DATA_STORE"
+  | Unknown_value v -> `String v
 
 let location_to_yojson = string_to_yojson
 
@@ -422,7 +432,10 @@ let channel_already_exists_exception_to_yojson (x : channel_already_exists_excep
 let uui_d_to_yojson = string_to_yojson
 
 let type__to_yojson (x : type_) =
-  match x with RequestContext -> `String "RequestContext" | TagContext -> `String "TagContext"
+  match x with
+  | RequestContext -> `String "RequestContext"
+  | TagContext -> `String "TagContext"
+  | Unknown_value v -> `String v
 
 let trail_info_to_yojson (x : trail_info) =
   assoc_to_yojson
@@ -470,6 +483,7 @@ let template_to_yojson (x : template) =
   | USER_ACTIONS -> `String "USER_ACTIONS"
   | RESOURCE_ACCESS -> `String "RESOURCE_ACCESS"
   | API_ACTIVITY -> `String "API_ACTIVITY"
+  | Unknown_value v -> `String v
 
 let templates_to_yojson tree = list_to_yojson template_to_yojson tree
 let tag_key_to_yojson = string_to_yojson
@@ -512,6 +526,7 @@ let import_status_to_yojson (x : import_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | INITIALIZING -> `String "INITIALIZING"
+  | Unknown_value v -> `String v
 
 let long_to_yojson = long_to_yojson
 
@@ -641,7 +656,10 @@ let start_dashboard_refresh_request_to_yojson (x : start_dashboard_refresh_reque
     ]
 
 let source_event_category_to_yojson (x : source_event_category) =
-  match x with Data -> `String "Data" | Management -> `String "Management"
+  match x with
+  | Data -> `String "Data"
+  | Management -> `String "Management"
+  | Unknown_value v -> `String v
 
 let source_event_categories_to_yojson tree = list_to_yojson source_event_category_to_yojson tree
 
@@ -797,6 +815,7 @@ let read_write_type_to_yojson (x : read_write_type) =
   | All -> `String "All"
   | WriteOnly -> `String "WriteOnly"
   | ReadOnly -> `String "ReadOnly"
+  | Unknown_value v -> `String v
 
 let query_status_to_yojson (x : query_status) =
   match x with
@@ -806,6 +825,7 @@ let query_status_to_yojson (x : query_status) =
   | FINISHED -> `String "FINISHED"
   | RUNNING -> `String "RUNNING"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 
@@ -869,6 +889,7 @@ let insight_type_to_yojson (x : insight_type) =
   match x with
   | ApiErrorRateInsight -> `String "ApiErrorRateInsight"
   | ApiCallRateInsight -> `String "ApiCallRateInsight"
+  | Unknown_value v -> `String v
 
 let insight_selector_to_yojson (x : insight_selector) =
   assoc_to_yojson
@@ -941,7 +962,10 @@ let put_event_selectors_request_to_yojson (x : put_event_selectors_request) =
     ]
 
 let max_event_size_to_yojson (x : max_event_size) =
-  match x with Large -> `String "Large" | Standard -> `String "Standard"
+  match x with
+  | Large -> `String "Large"
+  | Standard -> `String "Standard"
+  | Unknown_value v -> `String v
 
 let operator_target_list_member_to_yojson = string_to_yojson
 let operator_target_list_to_yojson tree = list_to_yojson operator_target_list_member_to_yojson tree
@@ -956,7 +980,7 @@ let context_key_selector_to_yojson (x : context_key_selector) =
 let context_key_selectors_to_yojson tree = list_to_yojson context_key_selector_to_yojson tree
 
 let event_category_aggregation_to_yojson (x : event_category_aggregation) =
-  match x with Data -> `String "Data"
+  match x with Data -> `String "Data" | Unknown_value v -> `String v
 
 let aggregation_configuration_to_yojson (x : aggregation_configuration) =
   assoc_to_yojson
@@ -1058,6 +1082,7 @@ let lookup_attribute_key_to_yojson (x : lookup_attribute_key) =
   | READ_ONLY -> `String "ReadOnly"
   | EVENT_NAME -> `String "EventName"
   | EVENT_ID -> `String "EventId"
+  | Unknown_value v -> `String v
 
 let lookup_attribute_value_to_yojson = string_to_yojson
 
@@ -1069,7 +1094,9 @@ let lookup_attribute_to_yojson (x : lookup_attribute) =
     ]
 
 let lookup_attributes_list_to_yojson tree = list_to_yojson lookup_attribute_to_yojson tree
-let event_category_to_yojson (x : event_category) = match x with Insight -> `String "insight"
+
+let event_category_to_yojson (x : event_category) =
+  match x with Insight -> `String "insight" | Unknown_value v -> `String v
 
 let lookup_events_request_to_yojson (x : lookup_events_request) =
   assoc_to_yojson
@@ -1188,7 +1215,10 @@ let list_insights_metric_data_response_to_yojson (x : list_insights_metric_data_
 let insights_metric_period_to_yojson = int_to_yojson
 
 let insights_metric_data_type_to_yojson (x : insights_metric_data_type) =
-  match x with NON_ZERO_DATA -> `String "NonZeroData" | FILL_WITH_ZEROS -> `String "FillWithZeros"
+  match x with
+  | NON_ZERO_DATA -> `String "NonZeroData"
+  | FILL_WITH_ZEROS -> `String "FillWithZeros"
+  | Unknown_value v -> `String v
 
 let insights_metric_max_results_to_yojson = int_to_yojson
 
@@ -1209,7 +1239,7 @@ let list_insights_metric_data_request_to_yojson (x : list_insights_metric_data_r
     ]
 
 let list_insights_data_type_to_yojson (x : list_insights_data_type) =
-  match x with INSIGHTS_EVENTS -> `String "InsightsEvents"
+  match x with INSIGHTS_EVENTS -> `String "InsightsEvents" | Unknown_value v -> `String v
 
 let list_insights_data_response_to_yojson (x : list_insights_data_response) =
   assoc_to_yojson
@@ -1225,6 +1255,7 @@ let list_insights_data_dimension_key_to_yojson (x : list_insights_data_dimension
   | EVENT_SOURCE -> `String "EventSource"
   | EVENT_NAME -> `String "EventName"
   | EVENT_ID -> `String "EventId"
+  | Unknown_value v -> `String v
 
 let list_insights_data_dimensions_to_yojson tree =
   map_to_yojson list_insights_data_dimension_key_to_yojson
@@ -1279,6 +1310,7 @@ let import_failure_status_to_yojson (x : import_failure_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | RETRY -> `String "RETRY"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let import_failure_list_item_to_yojson (x : import_failure_list_item) =
   assoc_to_yojson
@@ -1588,6 +1620,7 @@ let dashboard_status_to_yojson (x : dashboard_status) =
   | UPDATING -> `String "UPDATING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let get_dashboard_response_to_yojson (x : get_dashboard_response) =
   assoc_to_yojson
@@ -1705,6 +1738,7 @@ let delivery_status_to_yojson (x : delivery_status) =
   | FAILED_SIGNING_FILE -> `String "FAILED_SIGNING_FILE"
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let describe_query_response_to_yojson (x : describe_query_response) =
   assoc_to_yojson

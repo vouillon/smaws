@@ -20,8 +20,7 @@ let qualification_type_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> Inactive
     | `String "Active" -> Active
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "QualificationTypeStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QualificationTypeStatus")
      : qualification_type_status)
     : qualification_type_status)
@@ -116,8 +115,7 @@ let notification_transport_of_yojson (tree : t) path =
     | `String "SNS" -> SNS
     | `String "SQS" -> SQS
     | `String "Email" -> Email
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NotificationTransport" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NotificationTransport")
      : notification_transport)
     : notification_transport)
@@ -136,7 +134,7 @@ let event_type_of_yojson (tree : t) path =
     | `String "AssignmentReturned" -> AssignmentReturned
     | `String "AssignmentAbandoned" -> AssignmentAbandoned
     | `String "AssignmentAccepted" -> AssignmentAccepted
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventType")
      : event_type)
     : event_type)
@@ -148,7 +146,10 @@ let notification_specification_of_yojson tree path =
   ({
      event_types = value_for_key_or ~default:[] event_type_list_of_yojson "EventTypes" _list path;
      version = value_for_key_or ~default:"" string__of_yojson "Version" _list path;
-     transport = value_for_key notification_transport_of_yojson "Transport" _list path;
+     transport =
+       value_for_key_or
+         ~default:(Unknown_value "" : notification_transport)
+         notification_transport_of_yojson "Transport" _list path;
      destination = value_for_key_or ~default:"" string__of_yojson "Destination" _list path;
    }
     : notification_specification)
@@ -213,8 +214,21 @@ let send_test_event_notification_response_of_yojson tree path =
 let send_test_event_notification_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     test_event_type = value_for_key event_type_of_yojson "TestEventType" _list path;
-     notification = value_for_key notification_specification_of_yojson "Notification" _list path;
+     test_event_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : event_type)
+         event_type_of_yojson "TestEventType" _list path;
+     notification =
+       value_for_key_or
+         ~default:
+           ({
+              event_types = [];
+              version = "";
+              transport = (Unknown_value "" : notification_transport);
+              destination = "";
+            }
+             : notification_specification)
+         notification_specification_of_yojson "Notification" _list path;
    }
     : send_test_event_notification_request)
 
@@ -241,7 +255,7 @@ let reviewable_hit_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Reviewing" -> Reviewing
     | `String "Reviewable" -> Reviewable
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReviewableHITStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReviewableHITStatus")
      : reviewable_hit_status)
     : reviewable_hit_status)
@@ -267,7 +281,7 @@ let review_action_status_of_yojson (tree : t) path =
     | `String "Failed" -> Failed
     | `String "Succeeded" -> Succeeded
     | `String "Intended" -> Intended
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReviewActionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReviewActionStatus")
      : review_action_status)
     : review_action_status)
@@ -307,7 +321,7 @@ let review_policy_level_of_yojson (tree : t) path =
   ((match tree with
     | `String "HIT" -> HIT
     | `String "Assignment" -> Assignment
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReviewPolicyLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReviewPolicyLevel")
      : review_policy_level)
     : review_policy_level)
@@ -382,7 +396,7 @@ let qualification_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Revoked" -> Revoked
     | `String "Granted" -> Granted
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QualificationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QualificationStatus")
      : qualification_status)
     : qualification_status)
@@ -399,7 +413,7 @@ let comparator_of_yojson (tree : t) path =
     | `String "GreaterThan" -> GreaterThan
     | `String "LessThanOrEqualTo" -> LessThanOrEqualTo
     | `String "LessThan" -> LessThan
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Comparator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Comparator")
      : comparator)
     : comparator)
@@ -423,7 +437,7 @@ let hit_access_actions_of_yojson (tree : t) path =
     | `String "DiscoverPreviewAndAccept" -> DiscoverPreviewAndAccept
     | `String "PreviewAndAccept" -> PreviewAndAccept
     | `String "Accept" -> Accept
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HITAccessActions" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HITAccessActions")
      : hit_access_actions)
     : hit_access_actions)
@@ -439,7 +453,10 @@ let qualification_requirement_of_yojson tree path =
        option_of_yojson (value_for_key locale_list_of_yojson "LocaleValues") _list path;
      integer_values =
        option_of_yojson (value_for_key integer_list_of_yojson "IntegerValues") _list path;
-     comparator = value_for_key comparator_of_yojson "Comparator" _list path;
+     comparator =
+       value_for_key_or
+         ~default:(Unknown_value "" : comparator)
+         comparator_of_yojson "Comparator" _list path;
      qualification_type_id =
        value_for_key_or ~default:"" string__of_yojson "QualificationTypeId" _list path;
    }
@@ -485,8 +502,7 @@ let notify_workers_failure_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "HardFailure" -> HardFailure
     | `String "SoftFailure" -> SoftFailure
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NotifyWorkersFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NotifyWorkersFailureCode")
      : notify_workers_failure_code)
     : notify_workers_failure_code)
@@ -605,7 +621,7 @@ let hit_status_of_yojson (tree : t) path =
     | `String "Reviewable" -> Reviewable
     | `String "Unassignable" -> Unassignable
     | `String "Assignable" -> Assignable
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HITStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HITStatus")
      : hit_status)
     : hit_status)
@@ -616,7 +632,7 @@ let hit_review_status_of_yojson (tree : t) path =
     | `String "ReviewedAppropriate" -> ReviewedAppropriate
     | `String "MarkedForReview" -> MarkedForReview
     | `String "NotReviewed" -> NotReviewed
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HITReviewStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HITReviewStatus")
      : hit_review_status)
     : hit_review_status)
@@ -802,7 +818,7 @@ let assignment_status_of_yojson (tree : t) path =
     | `String "Rejected" -> Rejected
     | `String "Approved" -> Approved
     | `String "Submitted" -> Submitted
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssignmentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssignmentStatus")
      : assignment_status)
     : assignment_status)
@@ -1023,7 +1039,9 @@ let create_qualification_type_request_of_yojson tree path =
      retry_delay_in_seconds =
        option_of_yojson (value_for_key long_of_yojson "RetryDelayInSeconds") _list path;
      qualification_type_status =
-       value_for_key qualification_type_status_of_yojson "QualificationTypeStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : qualification_type_status)
+         qualification_type_status_of_yojson "QualificationTypeStatus" _list path;
      description = value_for_key_or ~default:"" string__of_yojson "Description" _list path;
      keywords = option_of_yojson (value_for_key string__of_yojson "Keywords") _list path;
      name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;

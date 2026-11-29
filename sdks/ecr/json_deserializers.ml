@@ -110,7 +110,7 @@ let upstream_registry_of_yojson (tree : t) path =
     | `String "quay" -> Quay
     | `String "ecr-public" -> EcrPublic
     | `String "ecr" -> Ecr
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpstreamRegistry" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpstreamRegistry")
      : upstream_registry)
     : upstream_registry)
@@ -195,7 +195,7 @@ let encryption_type_of_yojson (tree : t) path =
     | `String "KMS_DSSE" -> KMS_DSSE
     | `String "KMS" -> KMS
     | `String "AES256" -> AES256
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionType")
      : encryption_type)
     : encryption_type)
@@ -209,7 +209,10 @@ let encryption_configuration_for_repository_creation_template_of_yojson tree pat
        option_of_yojson
          (value_for_key kms_key_for_repository_creation_template_of_yojson "kmsKey")
          _list path;
-     encryption_type = value_for_key encryption_type_of_yojson "encryptionType" _list path;
+     encryption_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_type)
+         encryption_type_of_yojson "encryptionType" _list path;
    }
     : encryption_configuration_for_repository_creation_template)
 
@@ -232,7 +235,7 @@ let image_tag_mutability_of_yojson (tree : t) path =
     | `String "IMMUTABLE_WITH_EXCLUSION" -> IMMUTABLE_WITH_EXCLUSION
     | `String "IMMUTABLE" -> IMMUTABLE
     | `String "MUTABLE" -> MUTABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageTagMutability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageTagMutability")
      : image_tag_mutability)
     : image_tag_mutability)
@@ -240,9 +243,7 @@ let image_tag_mutability_of_yojson (tree : t) path =
 let image_tag_mutability_exclusion_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WILDCARD" -> WILDCARD
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ImageTagMutabilityExclusionFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageTagMutabilityExclusionFilterType")
      : image_tag_mutability_exclusion_filter_type)
     : image_tag_mutability_exclusion_filter_type)
@@ -256,7 +257,9 @@ let image_tag_mutability_exclusion_filter_of_yojson tree path =
        value_for_key_or ~default:"" image_tag_mutability_exclusion_filter_value_of_yojson "filter"
          _list path;
      filter_type =
-       value_for_key image_tag_mutability_exclusion_filter_type_of_yojson "filterType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : image_tag_mutability_exclusion_filter_type)
+         image_tag_mutability_exclusion_filter_type_of_yojson "filterType" _list path;
    }
     : image_tag_mutability_exclusion_filter)
 
@@ -271,7 +274,7 @@ let rct_applied_for_of_yojson (tree : t) path =
     | `String "CREATE_ON_PUSH" -> CREATE_ON_PUSH
     | `String "PULL_THROUGH_CACHE" -> PULL_THROUGH_CACHE
     | `String "REPLICATION" -> REPLICATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RCTAppliedFor" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RCTAppliedFor")
      : rct_applied_for)
     : rct_applied_for)
@@ -442,7 +445,7 @@ let image_status_of_yojson (tree : t) path =
     | `String "ACTIVATING" -> ACTIVATING
     | `String "ARCHIVED" -> ARCHIVED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageStatus")
      : image_status)
     : image_status)
@@ -462,7 +465,7 @@ let target_storage_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "ARCHIVE" -> ARCHIVE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetStorageClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetStorageClass")
      : target_storage_class)
     : target_storage_class)
@@ -471,7 +474,9 @@ let update_image_storage_class_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_storage_class =
-       value_for_key target_storage_class_of_yojson "targetStorageClass" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : target_storage_class)
+         target_storage_class_of_yojson "targetStorageClass" _list path;
      image_id =
        value_for_key_or
          ~default:({ image_tag = None; image_digest = None } : image_identifier)
@@ -547,8 +552,7 @@ let type__of_yojson = string_of_yojson
 let lifecycle_policy_target_storage_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "ARCHIVE" -> ARCHIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LifecyclePolicyTargetStorageClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LifecyclePolicyTargetStorageClass")
      : lifecycle_policy_target_storage_class)
     : lifecycle_policy_target_storage_class)
@@ -584,7 +588,7 @@ let tag_status_of_yojson (tree : t) path =
     | `String "ANY" -> ANY
     | `String "UNTAGGED" -> UNTAGGED
     | `String "TAGGED" -> TAGGED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TagStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TagStatus")
      : tag_status)
     : tag_status)
@@ -616,8 +620,7 @@ let lifecycle_policy_preview_status_of_yojson (tree : t) path =
     | `String "EXPIRED" -> EXPIRED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LifecyclePolicyPreviewStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LifecyclePolicyPreviewStatus")
      : lifecycle_policy_preview_status)
     : lifecycle_policy_preview_status)
@@ -674,7 +677,7 @@ let scan_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScanStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScanStatus")
      : scan_status)
     : scan_status)
@@ -729,7 +732,7 @@ let signing_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SigningStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SigningStatus")
      : signing_status)
     : signing_status)
@@ -740,8 +743,7 @@ let signing_repository_filter_value_of_yojson = string_of_yojson
 let signing_repository_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WILDCARD_MATCH" -> WILDCARD_MATCH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SigningRepositoryFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SigningRepositoryFilterType")
      : signing_repository_filter_type)
     : signing_repository_filter_type)
@@ -749,7 +751,10 @@ let signing_repository_filter_type_of_yojson (tree : t) path =
 let signing_repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     filter_type = value_for_key signing_repository_filter_type_of_yojson "filterType" _list path;
+     filter_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_repository_filter_type)
+         signing_repository_filter_type_of_yojson "filterType" _list path;
      filter =
        value_for_key_or ~default:"" signing_repository_filter_value_of_yojson "filter" _list path;
    }
@@ -852,8 +857,7 @@ let scanning_repository_filter_value_of_yojson = string_of_yojson
 let scanning_repository_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WILDCARD" -> WILDCARD
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScanningRepositoryFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScanningRepositoryFilterType")
      : scanning_repository_filter_type)
     : scanning_repository_filter_type)
@@ -861,7 +865,10 @@ let scanning_repository_filter_type_of_yojson (tree : t) path =
 let scanning_repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     filter_type = value_for_key scanning_repository_filter_type_of_yojson "filterType" _list path;
+     filter_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : scanning_repository_filter_type)
+         scanning_repository_filter_type_of_yojson "filterType" _list path;
      filter =
        value_for_key_or ~default:"" scanning_repository_filter_value_of_yojson "filter" _list path;
    }
@@ -878,8 +885,7 @@ let scanning_configuration_failure_reason_of_yojson = string_of_yojson
 let scanning_configuration_failure_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "REPOSITORY_NOT_FOUND" -> REPOSITORY_NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScanningConfigurationFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScanningConfigurationFailureCode")
      : scanning_configuration_failure_code)
     : scanning_configuration_failure_code)
@@ -888,7 +894,7 @@ let scan_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENHANCED" -> ENHANCED
     | `String "BASIC" -> BASIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScanType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScanType")
      : scan_type)
     : scan_type)
@@ -906,7 +912,7 @@ let scan_frequency_of_yojson (tree : t) path =
     | `String "MANUAL" -> MANUAL
     | `String "CONTINUOUS_SCAN" -> CONTINUOUS_SCAN
     | `String "SCAN_ON_PUSH" -> SCAN_ON_PUSH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScanFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScanFrequency")
      : scan_frequency)
     : scan_frequency)
@@ -1023,7 +1029,10 @@ let encryption_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "kmsKey") _list path;
-     encryption_type = value_for_key encryption_type_of_yojson "encryptionType" _list path;
+     encryption_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_type)
+         encryption_type_of_yojson "encryptionType" _list path;
    }
     : encryption_configuration)
 
@@ -1063,8 +1072,7 @@ let repository_filter_value_of_yojson = string_of_yojson
 let repository_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PREFIX_MATCH" -> PREFIX_MATCH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RepositoryFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RepositoryFilterType")
      : repository_filter_type)
     : repository_filter_type)
@@ -1072,7 +1080,10 @@ let repository_filter_type_of_yojson (tree : t) path =
 let repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     filter_type = value_for_key repository_filter_type_of_yojson "filterType" _list path;
+     filter_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : repository_filter_type)
+         repository_filter_type_of_yojson "filterType" _list path;
      filter = value_for_key_or ~default:"" repository_filter_value_of_yojson "filter" _list path;
    }
     : repository_filter)
@@ -1093,7 +1104,7 @@ let replication_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReplicationStatus")
      : replication_status)
     : replication_status)
@@ -1160,7 +1171,10 @@ let registry_scanning_rule_of_yojson tree path =
      repository_filters =
        value_for_key_or ~default:[] scanning_repository_filter_list_of_yojson "repositoryFilters"
          _list path;
-     scan_frequency = value_for_key scan_frequency_of_yojson "scanFrequency" _list path;
+     scan_frequency =
+       value_for_key_or
+         ~default:(Unknown_value "" : scan_frequency)
+         scan_frequency_of_yojson "scanFrequency" _list path;
    }
     : registry_scanning_rule)
 
@@ -1347,7 +1361,9 @@ let put_image_tag_mutability_request_of_yojson tree path =
             "imageTagMutabilityExclusionFilters")
          _list path;
      image_tag_mutability =
-       value_for_key image_tag_mutability_of_yojson "imageTagMutability" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : image_tag_mutability)
+         image_tag_mutability_of_yojson "imageTagMutability" _list path;
      repository_name =
        value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
@@ -1594,7 +1610,7 @@ let image_status_filter_of_yojson (tree : t) path =
     | `String "ACTIVATING" -> ACTIVATING
     | `String "ARCHIVED" -> ARCHIVED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageStatusFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageStatusFilter")
      : image_status_filter)
     : image_status_filter)
@@ -1629,7 +1645,7 @@ let artifact_status_of_yojson (tree : t) path =
     | `String "ACTIVATING" -> ACTIVATING
     | `String "ARCHIVED" -> ARCHIVED
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ArtifactStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArtifactStatus")
      : artifact_status)
     : artifact_status)
@@ -1667,8 +1683,7 @@ let artifact_status_filter_of_yojson (tree : t) path =
     | `String "ACTIVATING" -> ACTIVATING
     | `String "ARCHIVED" -> ARCHIVED
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ArtifactStatusFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArtifactStatusFilter")
      : artifact_status_filter)
     : artifact_status_filter)
@@ -1709,8 +1724,7 @@ let lifecycle_policy_storage_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "STANDARD" -> STANDARD
     | `String "ARCHIVE" -> ARCHIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LifecyclePolicyStorageClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LifecyclePolicyStorageClass")
      : lifecycle_policy_storage_class)
     : lifecycle_policy_storage_class)
@@ -1721,7 +1735,7 @@ let image_action_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TRANSITION" -> TRANSITION
     | `String "EXPIRE" -> EXPIRE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageActionType")
      : image_action_type)
     : image_action_type)
@@ -1798,7 +1812,7 @@ let layer_availability_of_yojson (tree : t) path =
     | `String "ARCHIVED" -> ARCHIVED
     | `String "UNAVAILABLE" -> UNAVAILABLE
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LayerAvailability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LayerAvailability")
      : layer_availability)
     : layer_availability)
@@ -1829,7 +1843,7 @@ let layer_failure_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "MissingLayerDigest" -> MissingLayerDigest
     | `String "InvalidLayerDigest" -> InvalidLayerDigest
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LayerFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LayerFailureCode")
      : layer_failure_code)
     : layer_failure_code)
@@ -1909,7 +1923,7 @@ let finding_severity_of_yojson (tree : t) path =
     | `String "MEDIUM" -> MEDIUM
     | `String "LOW" -> LOW
     | `String "INFORMATIONAL" -> INFORMATIONAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FindingSeverity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FindingSeverity")
      : finding_severity)
     : finding_severity)
@@ -2056,7 +2070,7 @@ let image_failure_code_of_yojson (tree : t) path =
     | `String "ImageTagDoesNotMatchDigest" -> ImageTagDoesNotMatchDigest
     | `String "InvalidImageTag" -> InvalidImageTag
     | `String "InvalidImageDigest" -> InvalidImageDigest
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageFailureCode")
      : image_failure_code)
     : image_failure_code)

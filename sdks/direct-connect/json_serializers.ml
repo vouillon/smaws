@@ -17,7 +17,7 @@ let amazon_address_to_yojson = string_to_yojson
 let customer_address_to_yojson = string_to_yojson
 
 let address_family_to_yojson (x : address_family) =
-  match x with IPv6 -> `String "ipv6" | IPv4 -> `String "ipv4"
+  match x with IPv6 -> `String "ipv6" | IPv4 -> `String "ipv4" | Unknown_value v -> `String v
 
 let virtual_interface_state_to_yojson (x : virtual_interface_state) =
   match x with
@@ -31,6 +31,7 @@ let virtual_interface_state_to_yojson (x : virtual_interface_state) =
   | Pending -> `String "pending"
   | Verifying -> `String "verifying"
   | Confirming -> `String "confirming"
+  | Unknown_value v -> `String v
 
 let router_config_to_yojson = string_to_yojson
 let mt_u_to_yojson = int_to_yojson
@@ -52,9 +53,14 @@ let bgp_peer_state_to_yojson (x : bgp_peer_state) =
   | Available -> `String "available"
   | Pending -> `String "pending"
   | Verifying -> `String "verifying"
+  | Unknown_value v -> `String v
 
 let bgp_status_to_yojson (x : bgp_status) =
-  match x with Unknown -> `String "unknown" | Down -> `String "down" | Up -> `String "up"
+  match x with
+  | Unknown -> `String "unknown"
+  | Down -> `String "down"
+  | Up -> `String "up"
+  | Unknown_value v -> `String v
 
 let aws_device_v2_to_yojson = string_to_yojson
 let aws_logical_device_id_to_yojson = string_to_yojson
@@ -230,6 +236,7 @@ let lag_state_to_yojson (x : lag_state) =
   | Available -> `String "available"
   | Pending -> `String "pending"
   | Requested -> `String "requested"
+  | Unknown_value v -> `String v
 
 let aws_device_to_yojson = string_to_yojson
 let connection_name_to_yojson = string_to_yojson
@@ -245,12 +252,17 @@ let connection_state_to_yojson (x : connection_state) =
   | Pending -> `String "pending"
   | Requested -> `String "requested"
   | Ordering -> `String "ordering"
+  | Unknown_value v -> `String v
 
 let partner_name_to_yojson = string_to_yojson
 let loa_issue_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let has_logical_redundancy_to_yojson (x : has_logical_redundancy) =
-  match x with No -> `String "no" | Yes -> `String "yes" | Unknown -> `String "unknown"
+  match x with
+  | No -> `String "no"
+  | Yes -> `String "yes"
+  | Unknown -> `String "unknown"
+  | Unknown_value v -> `String v
 
 let provider_name_to_yojson = string_to_yojson
 let mac_sec_capable_to_yojson = bool_to_yojson
@@ -357,6 +369,7 @@ let direct_connect_gateway_state_to_yojson (x : direct_connect_gateway_state) =
   | Deleting -> `String "deleting"
   | Available -> `String "available"
   | Pending -> `String "pending"
+  | Unknown_value v -> `String v
 
 let state_change_error_to_yojson = string_to_yojson
 
@@ -399,6 +412,7 @@ let direct_connect_gateway_association_state_to_yojson
   | Disassociating -> `String "disassociating"
   | Associated -> `String "associated"
   | Associating -> `String "associating"
+  | Unknown_value v -> `String v
 
 let gateway_identifier_to_yojson = string_to_yojson
 
@@ -406,6 +420,7 @@ let gateway_type_to_yojson (x : gateway_type) =
   match x with
   | TransitGateway -> `String "transitGateway"
   | VirtualPrivateGateway -> `String "virtualPrivateGateway"
+  | Unknown_value v -> `String v
 
 let associated_gateway_to_yojson (x : associated_gateway) =
   assoc_to_yojson
@@ -673,7 +688,7 @@ let locations_to_yojson (x : locations) =
 let loa_content_to_yojson = blob_to_yojson
 
 let loa_content_type_to_yojson (x : loa_content_type) =
-  match x with PDF -> `String "application/pdf"
+  match x with PDF -> `String "application/pdf" | Unknown_value v -> `String v
 
 let loa_to_yojson (x : loa) =
   assoc_to_yojson
@@ -719,6 +734,7 @@ let interconnect_state_to_yojson (x : interconnect_state) =
   | Available -> `String "available"
   | Pending -> `String "pending"
   | Requested -> `String "requested"
+  | Unknown_value v -> `String v
 
 let interconnect_to_yojson (x : interconnect) =
   assoc_to_yojson
@@ -819,11 +835,13 @@ let direct_connect_gateway_attachment_state_to_yojson (x : direct_connect_gatewa
   | Detaching -> `String "detaching"
   | Attached -> `String "attached"
   | Attaching -> `String "attaching"
+  | Unknown_value v -> `String v
 
 let direct_connect_gateway_attachment_type_to_yojson (x : direct_connect_gateway_attachment_type) =
   match x with
   | PrivateVirtualInterface -> `String "PrivateVirtualInterface"
   | TransitVirtualInterface -> `String "TransitVirtualInterface"
+  | Unknown_value v -> `String v
 
 let direct_connect_gateway_attachment_to_yojson (x : direct_connect_gateway_attachment) =
   assoc_to_yojson
@@ -904,6 +922,7 @@ let direct_connect_gateway_association_proposal_state_to_yojson
   | Deleted -> `String "deleted"
   | Accepted -> `String "accepted"
   | Requested -> `String "requested"
+  | Unknown_value v -> `String v
 
 let direct_connect_gateway_association_proposal_to_yojson
     (x : direct_connect_gateway_association_proposal) =
@@ -966,7 +985,11 @@ let customer_agreement_to_yojson (x : customer_agreement) =
 let agreement_list_to_yojson tree = list_to_yojson customer_agreement_to_yojson tree
 
 let nni_partner_type_to_yojson (x : nni_partner_type) =
-  match x with NonPartner -> `String "nonPartner" | V2 -> `String "v2" | V1 -> `String "v1"
+  match x with
+  | NonPartner -> `String "nonPartner"
+  | V2 -> `String "v2"
+  | V1 -> `String "v1"
+  | Unknown_value v -> `String v
 
 let describe_customer_metadata_response_to_yojson (x : describe_customer_metadata_response) =
   assoc_to_yojson

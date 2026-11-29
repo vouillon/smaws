@@ -45,6 +45,7 @@ type nonrec provider_type =
   | GITHUB_ENTERPRISE_SERVER [@ocaml.doc ""]
   | GITHUB [@ocaml.doc ""]
   | BITBUCKET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_link_id = string [@@ocaml.doc ""]
@@ -55,15 +56,27 @@ type nonrec resource_name = string [@@ocaml.doc ""]
 
 type nonrec iam_role_arn = string [@@ocaml.doc ""]
 
-type nonrec sync_configuration_type = CFN_STACK_SYNC [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec publish_deployment_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec sync_configuration_type =
+  | CFN_STACK_SYNC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec trigger_resource_update_on = FILE_CHANGE [@ocaml.doc ""] | ANY_CHANGE [@ocaml.doc ""]
+type nonrec publish_deployment_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec pull_request_comment = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec trigger_resource_update_on =
+  | FILE_CHANGE [@ocaml.doc ""]
+  | ANY_CHANGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec pull_request_comment =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sync_configuration = {
@@ -165,9 +178,16 @@ type nonrec access_denied_exception = { message : error_message option [@ocaml.d
 
 type nonrec id = string [@@ocaml.doc ""]
 
-type nonrec blocker_type = AUTOMATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec blocker_type =
+  | AUTOMATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec blocker_status = RESOLVED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec blocker_status =
+  | RESOLVED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec created_reason = string [@@ocaml.doc ""]
 
@@ -400,6 +420,7 @@ type nonrec resource_sync_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | INITIATED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event = string [@@ocaml.doc ""]
@@ -451,6 +472,7 @@ type nonrec repository_sync_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | INITIATED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_sync_event = {
@@ -650,6 +672,7 @@ type nonrec connection_status =
   | ERROR [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection = {

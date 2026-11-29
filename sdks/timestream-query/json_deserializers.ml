@@ -14,7 +14,7 @@ let scheduled_query_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScheduledQueryState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduledQueryState")
      : scheduled_query_state)
     : scheduled_query_state)
@@ -22,7 +22,10 @@ let scheduled_query_state_of_yojson (tree : t) path =
 let update_scheduled_query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state = value_for_key scheduled_query_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduled_query_state)
+         scheduled_query_state_of_yojson "State" _list path;
      scheduled_query_arn =
        value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
    }
@@ -69,7 +72,7 @@ let query_pricing_model_of_yojson (tree : t) path =
   ((match tree with
     | `String "COMPUTE_UNITS" -> COMPUTE_UNITS
     | `String "BYTES_SCANNED" -> BYTES_SCANNED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueryPricingModel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueryPricingModel")
      : query_pricing_model)
     : query_pricing_model)
@@ -78,7 +81,7 @@ let compute_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "PROVISIONED" -> PROVISIONED
     | `String "ON_DEMAND" -> ON_DEMAND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ComputeMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComputeMode")
      : compute_mode)
     : compute_mode)
@@ -104,7 +107,7 @@ let last_update_status_of_yojson (tree : t) path =
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "FAILED" -> FAILED
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LastUpdateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LastUpdateStatus")
      : last_update_status)
     : last_update_status)
@@ -223,7 +226,7 @@ let scalar_type_of_yojson (tree : t) path =
     | `String "BIGINT" -> BIGINT
     | `String "BOOLEAN" -> BOOLEAN
     | `String "VARCHAR" -> VARCHAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalarType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalarType")
      : scalar_type)
     : scalar_type)
@@ -447,14 +450,20 @@ let query_insights_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED_WITH_RATE_CONTROL" -> ENABLED_WITH_RATE_CONTROL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueryInsightsMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueryInsightsMode")
      : query_insights_mode)
     : query_insights_mode)
 
 let query_insights_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ mode = value_for_key query_insights_mode_of_yojson "Mode" _list path } : query_insights)
+  ({
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : query_insights_mode)
+         query_insights_mode_of_yojson "Mode" _list path;
+   }
+    : query_insights)
 
 let query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -565,7 +574,7 @@ let s3_encryption_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "SSE_KMS" -> SSE_KMS
     | `String "SSE_S3" -> SSE_S3
-    | `String value -> raise (deserialize_unknown_enum_value_error path "S3EncryptionOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3EncryptionOption")
      : s3_encryption_option)
     : s3_encryption_option)
@@ -618,8 +627,7 @@ let scheduled_query_run_status_of_yojson (tree : t) path =
     | `String "MANUAL_TRIGGER_SUCCESS" -> MANUAL_TRIGGER_SUCCESS
     | `String "AUTO_TRIGGER_FAILURE" -> AUTO_TRIGGER_FAILURE
     | `String "AUTO_TRIGGER_SUCCESS" -> AUTO_TRIGGER_SUCCESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScheduledQueryRunStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduledQueryRunStatus")
      : scheduled_query_run_status)
     : scheduled_query_run_status)
@@ -641,7 +649,10 @@ let scheduled_query_of_yojson tree path =
        option_of_yojson (value_for_key time_of_yojson "NextInvocationTime") _list path;
      previous_invocation_time =
        option_of_yojson (value_for_key time_of_yojson "PreviousInvocationTime") _list path;
-     state = value_for_key scheduled_query_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduled_query_state)
+         scheduled_query_state_of_yojson "State" _list path;
      creation_time = option_of_yojson (value_for_key time_of_yojson "CreationTime") _list path;
      name = value_for_key_or ~default:"" scheduled_query_name_of_yojson "Name" _list path;
      arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "Arn" _list path;
@@ -685,15 +696,19 @@ let scheduled_query_insights_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED_WITH_RATE_CONTROL" -> ENABLED_WITH_RATE_CONTROL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScheduledQueryInsightsMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduledQueryInsightsMode")
      : scheduled_query_insights_mode)
     : scheduled_query_insights_mode)
 
 let scheduled_query_insights_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ mode = value_for_key scheduled_query_insights_mode_of_yojson "Mode" _list path }
+  ({
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduled_query_insights_mode)
+         scheduled_query_insights_mode_of_yojson "Mode" _list path;
+   }
     : scheduled_query_insights)
 
 let execute_scheduled_query_request_of_yojson tree path =
@@ -738,7 +753,7 @@ let schema_name_of_yojson = string_of_yojson
 let dimension_value_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VARCHAR" -> VARCHAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DimensionValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DimensionValueType")
      : dimension_value_type)
     : dimension_value_type)
@@ -747,7 +762,9 @@ let dimension_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dimension_value_type =
-       value_for_key dimension_value_type_of_yojson "DimensionValueType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : dimension_value_type)
+         dimension_value_type_of_yojson "DimensionValueType" _list path;
      name = value_for_key_or ~default:"" schema_name_of_yojson "Name" _list path;
    }
     : dimension_mapping)
@@ -762,8 +779,7 @@ let scalar_measure_value_type_of_yojson (tree : t) path =
     | `String "DOUBLE" -> DOUBLE
     | `String "BOOLEAN" -> BOOLEAN
     | `String "BIGINT" -> BIGINT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScalarMeasureValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalarMeasureValueType")
      : scalar_measure_value_type)
     : scalar_measure_value_type)
@@ -772,7 +788,9 @@ let multi_measure_attribute_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      measure_value_type =
-       value_for_key scalar_measure_value_type_of_yojson "MeasureValueType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : scalar_measure_value_type)
+         scalar_measure_value_type_of_yojson "MeasureValueType" _list path;
      target_multi_measure_attribute_name =
        option_of_yojson
          (value_for_key schema_name_of_yojson "TargetMultiMeasureAttributeName")
@@ -802,7 +820,7 @@ let measure_value_type_of_yojson (tree : t) path =
     | `String "DOUBLE" -> DOUBLE
     | `String "BOOLEAN" -> BOOLEAN
     | `String "BIGINT" -> BIGINT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MeasureValueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MeasureValueType")
      : measure_value_type)
     : measure_value_type)
@@ -815,7 +833,10 @@ let mixed_measure_mapping_of_yojson tree path =
          (value_for_key multi_measure_attribute_mapping_list_of_yojson
             "MultiMeasureAttributeMappings")
          _list path;
-     measure_value_type = value_for_key measure_value_type_of_yojson "MeasureValueType" _list path;
+     measure_value_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : measure_value_type)
+         measure_value_type_of_yojson "MeasureValueType" _list path;
      target_measure_name =
        option_of_yojson (value_for_key schema_name_of_yojson "TargetMeasureName") _list path;
      source_column =
@@ -985,7 +1006,10 @@ let scheduled_query_description_of_yojson tree path =
        option_of_yojson (value_for_key time_of_yojson "NextInvocationTime") _list path;
      previous_invocation_time =
        option_of_yojson (value_for_key time_of_yojson "PreviousInvocationTime") _list path;
-     state = value_for_key scheduled_query_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduled_query_state)
+         scheduled_query_state_of_yojson "State" _list path;
      creation_time = option_of_yojson (value_for_key time_of_yojson "CreationTime") _list path;
      query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
      name = value_for_key_or ~default:"" scheduled_query_name_of_yojson "Name" _list path;
@@ -997,7 +1021,29 @@ let describe_scheduled_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scheduled_query =
-       value_for_key scheduled_query_description_of_yojson "ScheduledQuery" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              recently_failed_runs = None;
+              last_run_summary = None;
+              error_report_configuration = None;
+              kms_key_id = None;
+              scheduled_query_execution_role_arn = None;
+              target_configuration = None;
+              notification_configuration =
+                ({ sns_configuration = ({ topic_arn = "" } : sns_configuration) }
+                  : notification_configuration);
+              schedule_configuration = ({ schedule_expression = "" } : schedule_configuration);
+              next_invocation_time = None;
+              previous_invocation_time = None;
+              state = (Unknown_value "" : scheduled_query_state);
+              creation_time = None;
+              query_string = "";
+              name = "";
+              arn = "";
+            }
+             : scheduled_query_description)
+         scheduled_query_description_of_yojson "ScheduledQuery" _list path;
    }
     : describe_scheduled_query_response)
 

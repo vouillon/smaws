@@ -30,6 +30,7 @@ let my_union_to_yojson (x : my_union) =
   | StringValue arg ->
       assoc_to_yojson
         [ ("stringValue", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "my_union: Unknown_value has no value to serialise"
 
 let union_input_output_to_yojson (x : union_input_output) =
   assoc_to_yojson [ ("contents", option_to_yojson my_union_to_yojson x.contents) ]

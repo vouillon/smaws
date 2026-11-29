@@ -6,7 +6,7 @@ let responsibility_transfer_name_to_yojson = string_to_yojson
 let responsibility_transfer_id_to_yojson = string_to_yojson
 
 let responsibility_transfer_type_to_yojson (x : responsibility_transfer_type) =
-  match x with BILLING -> `String "BILLING"
+  match x with BILLING -> `String "BILLING" | Unknown_value v -> `String v
 
 let responsibility_transfer_status_to_yojson (x : responsibility_transfer_status) =
   match x with
@@ -16,6 +16,7 @@ let responsibility_transfer_status_to_yojson (x : responsibility_transfer_status
   | CANCELED -> `String "CANCELED"
   | DECLINED -> `String "DECLINED"
   | REQUESTED -> `String "REQUESTED"
+  | Unknown_value v -> `String v
 
 let account_id_to_yojson = string_to_yojson
 let email_to_yojson = string_to_yojson
@@ -125,6 +126,7 @@ let invalid_input_exception_reason_to_yojson (x : invalid_input_exception_reason
   | INVALID_SYNTAX_POLICY -> `String "INVALID_SYNTAX_POLICY_ID"
   | INVALID_SYNTAX_ORGANIZATION -> `String "INVALID_SYNTAX_ORGANIZATION_ARN"
   | INVALID_PARTY_TYPE_TARGET -> `String "INVALID_PARTY_TYPE_TARGET"
+  | Unknown_value v -> `String v
 
 let invalid_input_exception_to_yojson (x : invalid_input_exception) =
   assoc_to_yojson
@@ -197,6 +199,7 @@ let constraint_violation_exception_reason_to_yojson (x : constraint_violation_ex
   | OU_NUMBER_LIMIT_EXCEEDED -> `String "OU_NUMBER_LIMIT_EXCEEDED"
   | HANDSHAKE_RATE_LIMIT_EXCEEDED -> `String "HANDSHAKE_RATE_LIMIT_EXCEEDED"
   | ACCOUNT_NUMBER_LIMIT_EXCEEDED -> `String "ACCOUNT_NUMBER_LIMIT_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let constraint_violation_exception_to_yojson (x : constraint_violation_exception) =
   assoc_to_yojson
@@ -231,6 +234,7 @@ let policy_type_to_yojson (x : policy_type) =
   | TAG_POLICY -> `String "TAG_POLICY"
   | RESOURCE_CONTROL_POLICY -> `String "RESOURCE_CONTROL_POLICY"
   | SERVICE_CONTROL_POLICY -> `String "SERVICE_CONTROL_POLICY"
+  | Unknown_value v -> `String v
 
 let aws_managed_policy_to_yojson = bool_to_yojson
 
@@ -357,6 +361,7 @@ let target_type_to_yojson (x : target_type) =
   | ROOT -> `String "ROOT"
   | ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let target_name_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -387,6 +392,7 @@ let policy_type_status_to_yojson (x : policy_type_status) =
   | PENDING_DISABLE -> `String "PENDING_DISABLE"
   | PENDING_ENABLE -> `String "PENDING_ENABLE"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let policy_type_summary_to_yojson (x : policy_type_summary) =
   assoc_to_yojson
@@ -506,7 +512,10 @@ let path_to_error_to_yojson = string_to_yojson
 let parent_id_to_yojson = string_to_yojson
 
 let parent_type_to_yojson (x : parent_type) =
-  match x with ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT" | ROOT -> `String "ROOT"
+  match x with
+  | ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT"
+  | ROOT -> `String "ROOT"
+  | Unknown_value v -> `String v
 
 let parent_to_yojson (x : parent) =
   assoc_to_yojson
@@ -532,7 +541,10 @@ let organization_not_empty_exception_to_yojson (x : organization_not_empty_excep
 let organization_id_to_yojson = string_to_yojson
 
 let organization_feature_set_to_yojson (x : organization_feature_set) =
-  match x with CONSOLIDATED_BILLING -> `String "CONSOLIDATED_BILLING" | ALL -> `String "ALL"
+  match x with
+  | CONSOLIDATED_BILLING -> `String "CONSOLIDATED_BILLING"
+  | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let organization_arn_to_yojson = string_to_yojson
 let account_arn_to_yojson = string_to_yojson
@@ -723,6 +735,7 @@ let handshake_party_type_to_yojson (x : handshake_party_type) =
   | EMAIL -> `String "EMAIL"
   | ORGANIZATION -> `String "ORGANIZATION"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let handshake_party_to_yojson (x : handshake_party) =
   assoc_to_yojson
@@ -741,6 +754,7 @@ let handshake_state_to_yojson (x : handshake_state) =
   | CANCELED -> `String "CANCELED"
   | OPEN -> `String "OPEN"
   | REQUESTED -> `String "REQUESTED"
+  | Unknown_value v -> `String v
 
 let action_type_to_yojson (x : action_type) =
   match x with
@@ -749,6 +763,7 @@ let action_type_to_yojson (x : action_type) =
   | APPROVE_ALL_FEATURES -> `String "APPROVE_ALL_FEATURES"
   | ENABLE_ALL_FEATURES -> `String "ENABLE_ALL_FEATURES"
   | INVITE_ACCOUNT_TO_ORGANIZATION -> `String "INVITE"
+  | Unknown_value v -> `String v
 
 let handshake_resource_value_to_yojson = string_to_yojson
 
@@ -768,6 +783,7 @@ let handshake_resource_type_to_yojson (x : handshake_resource_type) =
   | ORGANIZATION_FEATURE_SET -> `String "ORGANIZATION_FEATURE_SET"
   | ORGANIZATION -> `String "ORGANIZATION"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let rec handshake_resource_to_yojson (x : handshake_resource) =
   assoc_to_yojson
@@ -846,6 +862,7 @@ let effective_policy_type_to_yojson (x : effective_policy_type) =
   | AISERVICES_OPT_OUT_POLICY -> `String "AISERVICES_OPT_OUT_POLICY"
   | BACKUP_POLICY -> `String "BACKUP_POLICY"
   | TAG_POLICY -> `String "TAG_POLICY"
+  | Unknown_value v -> `String v
 
 let error_code_to_yojson = string_to_yojson
 let error_message_to_yojson = string_to_yojson
@@ -925,6 +942,7 @@ let account_status_to_yojson (x : account_status) =
   | PENDING_CLOSURE -> `String "PENDING_CLOSURE"
   | SUSPENDED -> `String "SUSPENDED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let account_state_to_yojson (x : account_state) =
   match x with
@@ -933,9 +951,13 @@ let account_state_to_yojson (x : account_state) =
   | SUSPENDED -> `String "SUSPENDED"
   | ACTIVE -> `String "ACTIVE"
   | PENDING_ACTIVATION -> `String "PENDING_ACTIVATION"
+  | Unknown_value v -> `String v
 
 let account_joined_method_to_yojson (x : account_joined_method) =
-  match x with CREATED -> `String "CREATED" | INVITED -> `String "INVITED"
+  match x with
+  | CREATED -> `String "CREATED"
+  | INVITED -> `String "INVITED"
+  | Unknown_value v -> `String v
 
 let delegated_administrator_to_yojson (x : delegated_administrator) =
   assoc_to_yojson
@@ -977,6 +999,7 @@ let create_account_state_to_yojson (x : create_account_state) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let create_account_failure_reason_to_yojson (x : create_account_failure_reason) =
   match x with
@@ -996,6 +1019,7 @@ let create_account_failure_reason_to_yojson (x : create_account_failure_reason) 
   | INVALID_ADDRESS -> `String "INVALID_ADDRESS"
   | EMAIL_ALREADY_EXISTS -> `String "EMAIL_ALREADY_EXISTS"
   | ACCOUNT_LIMIT_EXCEEDED -> `String "ACCOUNT_LIMIT_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let create_account_status_to_yojson (x : create_account_status) =
   assoc_to_yojson
@@ -1031,7 +1055,10 @@ let list_create_account_status_request_to_yojson (x : list_create_account_status
     ]
 
 let child_type_to_yojson (x : child_type) =
-  match x with ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT" | ACCOUNT -> `String "ACCOUNT"
+  match x with
+  | ORGANIZATIONAL_UNIT -> `String "ORGANIZATIONAL_UNIT"
+  | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let child_to_yojson (x : child) =
   assoc_to_yojson
@@ -1187,6 +1214,7 @@ let handshake_constraint_violation_exception_reason_to_yojson
   | ALREADY_IN_AN_ORGANIZATION -> `String "ALREADY_IN_AN_ORGANIZATION"
   | HANDSHAKE_RATE_LIMIT_EXCEEDED -> `String "HANDSHAKE_RATE_LIMIT_EXCEEDED"
   | ACCOUNT_NUMBER_LIMIT_EXCEEDED -> `String "ACCOUNT_NUMBER_LIMIT_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let handshake_constraint_violation_exception_to_yojson
     (x : handshake_constraint_violation_exception) =
@@ -1221,7 +1249,7 @@ let invalid_handshake_transition_exception_to_yojson (x : invalid_handshake_tran
   assoc_to_yojson [ ("Message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let iam_user_access_to_billing_to_yojson (x : iam_user_access_to_billing) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let handshake_not_found_exception_to_yojson (x : handshake_not_found_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson exception_message_to_yojson x.message) ]
@@ -1415,6 +1443,7 @@ let access_denied_for_dependency_exception_reason_to_yojson
   match x with
   | ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE ->
       `String "ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE"
+  | Unknown_value v -> `String v
 
 let access_denied_for_dependency_exception_to_yojson (x : access_denied_for_dependency_exception) =
   assoc_to_yojson

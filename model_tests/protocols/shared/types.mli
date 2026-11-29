@@ -1,6 +1,8 @@
 type foo_union =
   | Integer of Smaws_Lib.Smithy_api.Types.integer [@ocaml.doc ""]
   | String of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
 type union_set = foo_union list [@@ocaml.doc ""] [@@deriving show, eq]
@@ -58,7 +60,11 @@ type integer_set = Smaws_Lib.Smithy_api.Types.integer list [@@ocaml.doc ""] [@@d
 
 type integer_list = Smaws_Lib.Smithy_api.Types.integer list [@@ocaml.doc ""] [@@deriving show, eq]
 
-type integer_enum = C [@ocaml.doc ""] | B [@ocaml.doc ""] | A [@ocaml.doc ""]
+type integer_enum =
+  | C [@ocaml.doc ""]
+  | B [@ocaml.doc ""]
+  | A [@ocaml.doc ""]
+  | Unknown_value of int [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
 type integer_enum_set = integer_enum list [@@ocaml.doc ""] [@@deriving show, eq]
@@ -80,6 +86,7 @@ type foo_enum =
   | BAR [@ocaml.doc ""]
   | BAZ [@ocaml.doc ""]
   | FOO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
 type foo_enum_set = foo_enum list [@@ocaml.doc ""] [@@deriving show, eq]

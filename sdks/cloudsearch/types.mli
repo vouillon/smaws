@@ -21,6 +21,7 @@ type nonrec option_state =
   | Active [@ocaml.doc ""]
   | Processing [@ocaml.doc ""]
   | RequiresIndexDocuments [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The state of processing a change to an option. One of:\n\n\
   \ \n\
@@ -129,6 +130,7 @@ type nonrec partition_instance_type =
   | Search_m2_xlarge [@ocaml.doc ""]
   | Search_m1_large [@ocaml.doc ""]
   | Search_m1_small [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The instance type (such as [search.m1.small]) on which an index partition is hosted."]
 
 type nonrec scaling_parameters = {
@@ -169,6 +171,7 @@ type nonrec update_scaling_parameters_request = {
 type nonrec tls_security_policy =
   | POLICY_MIN_TLS_1_2_2019_07 [@ocaml.doc ""]
   | POLICY_MIN_TLS_1_0_2019_07 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The minimum required TLS version."]
 
 type nonrec domain_endpoint_options = {
@@ -285,6 +288,7 @@ type nonrec suggester_fuzzy_matching =
   | High [@ocaml.doc ""]
   | Low [@ocaml.doc ""]
   | None_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -467,6 +471,7 @@ type nonrec index_field_type =
   | Literal [@ocaml.doc ""]
   | Double [@ocaml.doc ""]
   | Int [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The type of field. The valid options for a field depend on the field type. For more information \
    about the supported field types, see {{: \
@@ -852,6 +857,7 @@ type nonrec analysis_scheme_language =
   | Ca [@ocaml.doc ""]
   | Bg [@ocaml.doc ""]
   | Ar [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "An {{: http://tools.ietf.org/html/rfc4646 }IETF RFC 4646} language code or [mul] for multiple \
    languages."]
@@ -861,6 +867,7 @@ type nonrec algorithmic_stemming =
   | Light [@ocaml.doc ""]
   | Minimal [@ocaml.doc ""]
   | None_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analysis_options = {

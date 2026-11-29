@@ -113,6 +113,7 @@ type nonrec get_entitlement_filter_name =
   | CUSTOMER_AWS_ACCOUNT_ID [@ocaml.doc ""]
   | DIMENSION [@ocaml.doc ""]
   | CUSTOMER_IDENTIFIER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_entitlement_filters = (get_entitlement_filter_name * filter_value_list) list

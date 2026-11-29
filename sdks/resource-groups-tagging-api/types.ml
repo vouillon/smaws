@@ -3,6 +3,7 @@ type nonrec status_code = int [@@ocaml.doc ""]
 type nonrec error_code =
   | INVALID_PARAMETER_EXCEPTION [@ocaml.doc ""]
   | INTERNAL_SERVICE_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
@@ -98,7 +99,11 @@ type nonrec internal_service_exception = { message : exception_message option [@
   "The request processing failed because of an unknown error, exception, or failure. You can retry \
    the request."]
 
-type nonrec target_id_type = ROOT [@ocaml.doc ""] | OU [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""]
+type nonrec target_id_type =
+  | ROOT [@ocaml.doc ""]
+  | OU [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_id = string [@@ocaml.doc ""]
@@ -536,6 +541,7 @@ type nonrec group_by_attribute =
   | RESOURCE_TYPE [@ocaml.doc ""]
   | REGION [@ocaml.doc ""]
   | TARGET_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_by = group_by_attribute list [@@ocaml.doc ""]

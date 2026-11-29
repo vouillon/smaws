@@ -6,6 +6,7 @@ type nonrec zero_etl_integration_status =
   | MODIFYING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -56,9 +57,13 @@ type nonrec usage_limit_feature_type =
   | CROSS_REGION_DATASHARING [@ocaml.doc ""]
   | CONCURRENCY_SCALING [@ocaml.doc ""]
   | SPECTRUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec usage_limit_limit_type = DATA_SCANNED [@ocaml.doc ""] | TIME [@ocaml.doc ""]
+type nonrec usage_limit_limit_type =
+  | DATA_SCANNED [@ocaml.doc ""]
+  | TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -67,12 +72,14 @@ type nonrec usage_limit_period =
   | MONTHLY [@ocaml.doc ""]
   | WEEKLY [@ocaml.doc ""]
   | DAILY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec usage_limit_breach_action =
   | DISABLE [@ocaml.doc ""]
   | EMIT_METRIC [@ocaml.doc ""]
   | LOG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag = {
@@ -166,6 +173,7 @@ type nonrec partner_integration_status =
   | RuntimeFailure [@ocaml.doc ""]
   | Inactive [@ocaml.doc ""]
   | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_integration_status_message = string [@@ocaml.doc ""]
@@ -299,6 +307,7 @@ type nonrec table_restore_status_type =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec t_stamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -422,6 +431,7 @@ type nonrec source_type =
   | Cluster_security_group [@ocaml.doc ""]
   | Cluster_parameter_group [@ocaml.doc ""]
   | Cluster [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
@@ -431,13 +441,17 @@ type nonrec source_ids_list = string_ list [@@ocaml.doc ""]
 
 type nonrec source_arn = string [@@ocaml.doc ""]
 
-type nonrec sort_by_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""]
+type nonrec sort_by_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_attribute_to_sort_by =
   | CREATE_TIME [@ocaml.doc ""]
   | TOTAL_SIZE [@ocaml.doc ""]
   | SOURCE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_sorting_entity = {
@@ -473,6 +487,7 @@ type nonrec schedule_state =
   | FAILED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_associated_to_schedule = {
@@ -731,7 +746,10 @@ type nonrec snapshot_copy_already_disabled_fault = {
 }
 [@@ocaml.doc "The cluster already has cross-region snapshot copy disabled."]
 
-type nonrec service_authorization = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec service_authorization =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lake_formation_query = {
@@ -742,6 +760,8 @@ type nonrec lake_formation_query = {
 
 type nonrec lake_formation_scope_union =
   | LakeFormationQuery of lake_formation_query [@ocaml.doc "The Lake Formation scope."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A list of scopes set up for Lake Formation integration."]
 
 type nonrec lake_formation_service_integrations = lake_formation_scope_union list [@@ocaml.doc ""]
@@ -754,6 +774,8 @@ type nonrec read_write_access = {
 
 type nonrec s3_access_grants_scope_union =
   | ReadWriteAccess of read_write_access [@ocaml.doc "The S3 Access Grants scope."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A list of scopes set up for S3 Access Grants integration."]
 
 type nonrec s3_access_grants_service_integrations = s3_access_grants_scope_union list
@@ -772,6 +794,8 @@ type nonrec redshift_scope_union =
       [@ocaml.doc
         "The Amazon Redshift connect integration scope configuration. Defines authorization \
          settings for Amazon Redshift connect service integration."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A union structure that defines the scope of Amazon Redshift service integrations. Contains \
    configuration for different integration types such as Amazon Redshift."]
@@ -785,6 +809,8 @@ type nonrec service_integrations_union =
       [@ocaml.doc "A list of scopes set up for S3 Access Grants integration."]
   | LakeFormation of lake_formation_service_integrations
       [@ocaml.doc "A list of scopes set up for Lake Formation integration."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A list of service integrations."]
 
 type nonrec service_integration_list = service_integrations_union list [@@ocaml.doc ""]
@@ -874,7 +900,10 @@ type nonrec scheduled_action_type = {
   "The action type that specifies an Amazon Redshift API operation that is supported by the Amazon \
    Redshift scheduler."]
 
-type nonrec scheduled_action_state = DISABLED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec scheduled_action_state =
+  | DISABLED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_action_time_list = t_stamp list [@@ocaml.doc ""]
@@ -946,6 +975,7 @@ type nonrec scheduled_action_type_values =
   | RESUME_CLUSTER [@ocaml.doc ""]
   | PAUSE_CLUSTER [@ocaml.doc ""]
   | RESIZE_CLUSTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_action_type_unsupported_fault = {
@@ -966,6 +996,7 @@ type nonrec scheduled_action_not_found_fault = {
 type nonrec scheduled_action_filter_name =
   | IAM_ROLE [@ocaml.doc ""]
   | CLUSTER_IDENTIFIER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scheduled_action_filter = {
@@ -1238,12 +1269,14 @@ type nonrec aqua_status =
   | APPLYING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aqua_configuration_status =
   | AUTO [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aqua_configuration = {
@@ -1267,6 +1300,7 @@ type nonrec reserved_node_exchange_status_type =
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_node_exchange_status = {
@@ -1600,7 +1634,10 @@ type nonrec endpoint_authorization_not_found_fault = {
 }
 [@@ocaml.doc "The authorization for this endpoint can't be found."]
 
-type nonrec authorization_status = REVOKING [@ocaml.doc ""] | AUTHORIZED [@ocaml.doc ""]
+type nonrec authorization_status =
+  | REVOKING [@ocaml.doc ""]
+  | AUTHORIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_authorization = {
@@ -2205,7 +2242,10 @@ type nonrec resize_not_found_fault = { message : exception_message option [@ocam
 
 type nonrec resize_cluster_result = { cluster : cluster option [@ocaml.doc ""] } [@@ocaml.doc ""]
 
-type nonrec parameter_apply_type = Dynamic [@ocaml.doc ""] | Static [@ocaml.doc ""]
+type nonrec parameter_apply_type =
+  | Dynamic [@ocaml.doc ""]
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {
@@ -2281,7 +2321,10 @@ type nonrec recurring_charge = {
 
 type nonrec recurring_charge_list = recurring_charge list [@@ocaml.doc ""]
 
-type nonrec reserved_node_offering_type = Upgradable [@ocaml.doc ""] | Regular [@ocaml.doc ""]
+type nonrec reserved_node_offering_type =
+  | Upgradable [@ocaml.doc ""]
+  | Regular [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_node = {
@@ -2396,6 +2439,7 @@ type nonrec reserved_node_exchange_not_found_fault = {
 type nonrec reserved_node_exchange_action_type =
   | RESIZE_CLUSTER [@ocaml.doc ""]
   | RESTORE_CLUSTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_node_configuration_option = {
@@ -2425,6 +2469,7 @@ type nonrec data_share_status =
   | AUTHORIZED [@ocaml.doc ""]
   | PENDING_AUTHORIZATION [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_share_association = {
@@ -2450,7 +2495,10 @@ type nonrec data_share_association = {
 
 type nonrec data_share_association_list = data_share_association list [@@ocaml.doc ""]
 
-type nonrec data_share_type = INTERNAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_share_type =
+  | INTERNAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec data_share = {
   data_share_type : data_share_type option;
@@ -2475,6 +2523,7 @@ type nonrec data_share = {
 type nonrec namespace_registration_status =
   | DEREGISTERING [@ocaml.doc ""]
   | REGISTERING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec register_namespace_output_message = {
@@ -2493,6 +2542,8 @@ type nonrec namespace_identifier_union =
       [@ocaml.doc "The identifier for a provisioned cluster."]
   | ServerlessIdentifier of serverless_identifier
       [@ocaml.doc "The identifier for a serverless namespace."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Object to store union of values for a provisioned cluster or serverless namespace\226\128\153s \
    identifier."]
@@ -2690,7 +2741,11 @@ type nonrec authorized_token_issuer = {
 
 type nonrec authorized_token_issuer_list = authorized_token_issuer list [@@ocaml.doc ""]
 
-type nonrec application_type = LAKEHOUSE [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec application_type =
+  | LAKEHOUSE [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec redshift_idc_application = {
   sso_tag_keys : tag_key_list option;
@@ -2785,10 +2840,16 @@ type nonrec lakehouse_configuration = {
   "Contains configuration information for lakehouse integration, including the cluster identifier, \
    catalog ARN, and registration status."]
 
-type nonrec lakehouse_registration = DEREGISTER [@ocaml.doc ""] | REGISTER [@ocaml.doc ""]
+type nonrec lakehouse_registration =
+  | DEREGISTER [@ocaml.doc ""]
+  | REGISTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec lakehouse_idc_registration = DISASSOCIATE [@ocaml.doc ""] | ASSOCIATE [@ocaml.doc ""]
+type nonrec lakehouse_idc_registration =
+  | DISASSOCIATE [@ocaml.doc ""]
+  | ASSOCIATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_lakehouse_configuration_message = {
@@ -3516,9 +3577,14 @@ type nonrec impact_ranking_type =
   | LOW [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | HIGH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec recommended_action_type = CLI [@ocaml.doc ""] | SQL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recommended_action_type =
+  | CLI [@ocaml.doc ""]
+  | SQL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec recommended_action = {
   type_ : recommended_action_type option; [@ocaml.doc "The type of command."]
@@ -3927,7 +3993,10 @@ type nonrec insufficient_s3_bucket_policy_fault = {
 type nonrec bucket_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc "Could not find the specified S3 bucket."]
 
-type nonrec log_destination_type = CLOUDWATCH [@ocaml.doc ""] | S3 [@ocaml.doc ""]
+type nonrec log_destination_type =
+  | CLOUDWATCH [@ocaml.doc ""]
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_type_list = string_ list [@@ocaml.doc ""]
@@ -4483,7 +4552,11 @@ type nonrec describe_orderable_cluster_options_message = {
 }
 [@@ocaml.doc ""]
 
-type nonrec mode = HIGH_PERFORMANCE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mode =
+  | HIGH_PERFORMANCE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec node_configuration_option = {
   mode : mode option; [@ocaml.doc "The category of the node configuration recommendation."]
@@ -4514,6 +4587,7 @@ type nonrec action_type =
   | RESIZE_CLUSTER [@ocaml.doc ""]
   | RECOMMEND_NODE_CONFIG [@ocaml.doc ""]
   | RESTORE_CLUSTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_configuration_options_filter_name =
@@ -4521,6 +4595,7 @@ type nonrec node_configuration_options_filter_name =
   | ESTIMATED_DISK_UTILIZATION_PERCENT [@ocaml.doc ""]
   | NUM_NODES [@ocaml.doc ""]
   | NODE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operator_type =
@@ -4531,6 +4606,7 @@ type nonrec operator_type =
   | GT [@ocaml.doc ""]
   | LT [@ocaml.doc ""]
   | EQ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_configuration_options_filter = {
@@ -4625,6 +4701,7 @@ type nonrec describe_integrations_filter_name =
   | SOURCE_TYPES [@ocaml.doc ""]
   | SOURCE_ARN [@ocaml.doc ""]
   | INTEGRATION_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_integrations_filter_value_list = string_ list [@@ocaml.doc ""]
@@ -5195,6 +5272,7 @@ type nonrec data_share_status_for_producer =
   | PENDING_AUTHORIZATION [@ocaml.doc ""]
   | AUTHORIZED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_data_shares_for_producer_message = {
@@ -5240,7 +5318,10 @@ type nonrec describe_data_shares_for_consumer_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec data_share_status_for_consumer = AVAILABLE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec data_share_status_for_consumer =
+  | AVAILABLE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_data_shares_for_consumer_message = {

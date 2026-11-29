@@ -19,7 +19,7 @@ let video_color_range_of_yojson (tree : t) path =
   ((match tree with
     | `String "LIMITED" -> LIMITED
     | `String "FULL" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VideoColorRange" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VideoColorRange")
      : video_color_range)
     : video_color_range)
@@ -45,7 +45,7 @@ let video_job_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VideoJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VideoJobStatus")
      : video_job_status)
     : video_job_status)
@@ -110,7 +110,7 @@ let user_status_of_yojson (tree : t) path =
     | `String "CREATING" -> CREATING
     | `String "UPDATING" -> UPDATING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UserStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UserStatus")
      : user_status)
     : user_status)
@@ -218,8 +218,7 @@ let stream_processor_parameter_to_delete_of_yojson (tree : t) path =
   ((match tree with
     | `String "RegionsOfInterest" -> RegionsOfInterest
     | `String "ConnectedHomeMinConfidence" -> ConnectedHomeMinConfidence
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StreamProcessorParameterToDelete" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamProcessorParameterToDelete")
      : stream_processor_parameter_to_delete)
     : stream_processor_parameter_to_delete)
@@ -370,9 +369,7 @@ let unsuccessful_face_disassociation_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "ASSOCIATED_TO_A_DIFFERENT_USER" -> ASSOCIATED_TO_A_DIFFERENT_USER
     | `String "FACE_NOT_FOUND" -> FACE_NOT_FOUND
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "UnsuccessfulFaceDisassociationReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UnsuccessfulFaceDisassociationReason")
      : unsuccessful_face_disassociation_reason)
     : unsuccessful_face_disassociation_reason)
@@ -399,8 +396,7 @@ let unsuccessful_face_deletion_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "FACE_NOT_FOUND" -> FACE_NOT_FOUND
     | `String "ASSOCIATED_TO_AN_EXISTING_USER" -> ASSOCIATED_TO_AN_EXISTING_USER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UnsuccessfulFaceDeletionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UnsuccessfulFaceDeletionReason")
      : unsuccessful_face_deletion_reason)
     : unsuccessful_face_deletion_reason)
@@ -428,8 +424,7 @@ let unsuccessful_face_association_reason_of_yojson (tree : t) path =
     | `String "LOW_MATCH_CONFIDENCE" -> LOW_MATCH_CONFIDENCE
     | `String "ASSOCIATED_TO_A_DIFFERENT_USER" -> ASSOCIATED_TO_A_DIFFERENT_USER
     | `String "FACE_NOT_FOUND" -> FACE_NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UnsuccessfulFaceAssociationReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UnsuccessfulFaceAssociationReason")
      : unsuccessful_face_association_reason)
     : unsuccessful_face_association_reason)
@@ -491,7 +486,7 @@ let gender_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Female" -> Female
     | `String "Male" -> Male
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GenderType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GenderType")
      : gender_type)
     : gender_type)
@@ -547,7 +542,7 @@ let emotion_name_of_yojson (tree : t) path =
     | `String "ANGRY" -> ANGRY
     | `String "SAD" -> SAD
     | `String "HAPPY" -> HAPPY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EmotionName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EmotionName")
      : emotion_name)
     : emotion_name)
@@ -594,7 +589,7 @@ let landmark_type_of_yojson (tree : t) path =
     | `String "nose" -> Nose
     | `String "eyeRight" -> EyeRight
     | `String "eyeLeft" -> EyeLeft
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LandmarkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LandmarkType")
      : landmark_type)
     : landmark_type)
@@ -680,8 +675,7 @@ let unsearched_face_reason_of_yojson (tree : t) path =
     | `String "EXTREME_POSE" -> EXTREME_POSE
     | `String "EXCEEDS_MAX_FACES" -> EXCEEDS_MAX_FACES
     | `String "FACE_NOT_LARGEST" -> FACE_NOT_LARGEST
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UnsearchedFaceReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UnsearchedFaceReason")
      : unsearched_face_reason)
     : unsearched_face_reason)
@@ -709,7 +703,7 @@ let reason_of_yojson (tree : t) path =
     | `String "LOW_BRIGHTNESS" -> LOW_BRIGHTNESS
     | `String "EXTREME_POSE" -> EXTREME_POSE
     | `String "EXCEEDS_MAX_FACES" -> EXCEEDS_MAX_FACES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Reason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Reason")
      : reason)
     : reason)
@@ -747,7 +741,7 @@ let text_types_of_yojson (tree : t) path =
   ((match tree with
     | `String "WORD" -> WORD
     | `String "LINE" -> LINE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TextTypes" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TextTypes")
      : text_types)
     : text_types)
@@ -812,7 +806,7 @@ let technical_cue_type_of_yojson (tree : t) path =
     | `String "BlackFrames" -> BLACK_FRAMES
     | `String "EndCredits" -> END_CREDITS
     | `String "ColorBars" -> COLOR_BARS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TechnicalCueType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TechnicalCueType")
      : technical_cue_type)
     : technical_cue_type)
@@ -869,8 +863,7 @@ let stream_processor_status_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "STARTING" -> STARTING
     | `String "STOPPED" -> STOPPED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StreamProcessorStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamProcessorStatus")
      : stream_processor_status)
     : stream_processor_status)
@@ -1027,8 +1020,7 @@ let project_version_status_of_yojson (tree : t) path =
     | `String "TRAINING_FAILED" -> TRAINING_FAILED
     | `String "TRAINING_COMPLETED" -> TRAINING_COMPLETED
     | `String "TRAINING_IN_PROGRESS" -> TRAINING_IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProjectVersionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProjectVersionStatus")
      : project_version_status)
     : project_version_status)
@@ -1221,7 +1213,7 @@ let segment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SHOT" -> SHOT
     | `String "TECHNICAL_CUE" -> TECHNICAL_CUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SegmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SegmentType")
      : segment_type)
     : segment_type)
@@ -1401,8 +1393,7 @@ let start_label_detection_response_of_yojson tree path =
 let label_detection_feature_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "GENERAL_LABELS" -> GENERAL_LABELS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LabelDetectionFeatureName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LabelDetectionFeatureName")
      : label_detection_feature_name)
     : label_detection_feature_name)
@@ -1501,7 +1492,7 @@ let face_attributes_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL" -> ALL
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FaceAttributes" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FaceAttributes")
      : face_attributes)
     : face_attributes)
@@ -1702,7 +1693,7 @@ let quality_filter_of_yojson (tree : t) path =
     | `String "LOW" -> LOW
     | `String "AUTO" -> AUTO
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QualityFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QualityFilter")
      : quality_filter)
     : quality_filter)
@@ -1857,7 +1848,7 @@ let known_gender_type_of_yojson (tree : t) path =
     | `String "Nonbinary" -> Nonbinary
     | `String "Female" -> Female
     | `String "Male" -> Male
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KnownGenderType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KnownGenderType")
      : known_gender_type)
     : known_gender_type)
@@ -1889,8 +1880,7 @@ let orientation_correction_of_yojson (tree : t) path =
     | `String "ROTATE_180" -> ROTATE_180
     | `String "ROTATE_90" -> ROTATE_90
     | `String "ROTATE_0" -> ROTATE_0
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OrientationCorrection" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrientationCorrection")
      : orientation_correction)
     : orientation_correction)
@@ -2086,8 +2076,7 @@ let media_analysis_job_status_of_yojson (tree : t) path =
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "QUEUED" -> QUEUED
     | `String "CREATED" -> CREATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MediaAnalysisJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MediaAnalysisJobStatus")
      : media_analysis_job_status)
     : media_analysis_job_status)
@@ -2103,8 +2092,7 @@ let media_analysis_job_failure_code_of_yojson (tree : t) path =
     | `String "INVALID_MANIFEST" -> INVALID_MANIFEST
     | `String "INVALID_S3_OBJECT" -> INVALID_S3_OBJECT
     | `String "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MediaAnalysisJobFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MediaAnalysisJobFailureCode")
      : media_analysis_job_failure_code)
     : media_analysis_job_failure_code)
@@ -2169,7 +2157,10 @@ let media_analysis_job_description_of_yojson tree path =
        option_of_yojson
          (value_for_key media_analysis_job_failure_details_of_yojson "FailureDetails")
          _list path;
-     status = value_for_key media_analysis_job_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : media_analysis_job_status)
+         media_analysis_job_status_of_yojson "Status" _list path;
      operations_config =
        value_for_key_or
          ~default:({ detect_moderation_labels = None } : media_analysis_operations_config)
@@ -2388,7 +2379,7 @@ let attribute_of_yojson (tree : t) path =
     | `String "AGE_RANGE" -> AGE_RANGE
     | `String "ALL" -> ALL
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Attribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Attribute")
      : attribute)
     : attribute)
@@ -2527,8 +2518,7 @@ let person_tracking_sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIMESTAMP" -> TIMESTAMP
     | `String "INDEX" -> INDEX
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PersonTrackingSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PersonTrackingSortBy")
      : person_tracking_sort_by)
     : person_tracking_sort_by)
@@ -2574,7 +2564,10 @@ let get_media_analysis_job_response_of_yojson tree path =
        option_of_yojson
          (value_for_key media_analysis_job_failure_details_of_yojson "FailureDetails")
          _list path;
-     status = value_for_key media_analysis_job_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : media_analysis_job_status)
+         media_analysis_job_status_of_yojson "Status" _list path;
      operations_config =
        value_for_key_or
          ~default:({ detect_moderation_labels = None } : media_analysis_operations_config)
@@ -2668,8 +2661,7 @@ let label_detection_sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIMESTAMP" -> TIMESTAMP
     | `String "NAME" -> NAME
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LabelDetectionSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LabelDetectionSortBy")
      : label_detection_sort_by)
     : label_detection_sort_by)
@@ -2678,8 +2670,7 @@ let label_detection_aggregate_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "SEGMENTS" -> SEGMENTS
     | `String "TIMESTAMPS" -> TIMESTAMPS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LabelDetectionAggregateBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LabelDetectionAggregateBy")
      : label_detection_aggregate_by)
     : label_detection_aggregate_by)
@@ -2765,7 +2756,7 @@ let face_search_sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIMESTAMP" -> TIMESTAMP
     | `String "INDEX" -> INDEX
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FaceSearchSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FaceSearchSortBy")
      : face_search_sort_by)
     : face_search_sort_by)
@@ -2789,8 +2780,7 @@ let liveness_session_status_of_yojson (tree : t) path =
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "CREATED" -> CREATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LivenessSessionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LivenessSessionStatus")
      : liveness_session_status)
     : liveness_session_status)
@@ -2812,7 +2802,7 @@ let challenge_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FaceMovementChallenge" -> FACE_MOVEMENT_CHALLENGE
     | `String "FaceMovementAndLightChallenge" -> FACE_MOVEMENT_AND_LIGHT_CHALLENGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChallengeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChallengeType")
      : challenge_type)
     : challenge_type)
@@ -2821,7 +2811,10 @@ let challenge_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = value_for_key_or ~default:"" version_of_yojson "Version" _list path;
-     type_ = value_for_key challenge_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : challenge_type)
+         challenge_type_of_yojson "Type" _list path;
    }
     : challenge)
 
@@ -2833,7 +2826,10 @@ let get_face_liveness_session_results_response_of_yojson tree path =
      reference_image =
        option_of_yojson (value_for_key audit_image_of_yojson "ReferenceImage") _list path;
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     status = value_for_key liveness_session_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : liveness_session_status)
+         liveness_session_status_of_yojson "Status" _list path;
      session_id = value_for_key_or ~default:"" liveness_session_id_of_yojson "SessionId" _list path;
    }
     : get_face_liveness_session_results_response)
@@ -2924,8 +2920,7 @@ let content_moderation_sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIMESTAMP" -> TIMESTAMP
     | `String "NAME" -> NAME
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ContentModerationSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContentModerationSortBy")
      : content_moderation_sort_by)
     : content_moderation_sort_by)
@@ -2934,8 +2929,7 @@ let content_moderation_aggregate_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "SEGMENTS" -> SEGMENTS
     | `String "TIMESTAMPS" -> TIMESTAMPS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ContentModerationAggregateBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContentModerationAggregateBy")
      : content_moderation_aggregate_by)
     : content_moderation_aggregate_by)
@@ -3037,8 +3031,7 @@ let celebrity_recognition_sort_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIMESTAMP" -> TIMESTAMP
     | `String "ID" -> ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CelebrityRecognitionSortBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CelebrityRecognitionSortBy")
      : celebrity_recognition_sort_by)
     : celebrity_recognition_sort_by)
@@ -3171,7 +3164,7 @@ let body_part_of_yojson (tree : t) path =
     | `String "LEFT_HAND" -> LEFT_HAND
     | `String "HEAD" -> HEAD
     | `String "FACE" -> FACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BodyPart" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BodyPart")
      : body_part)
     : body_part)
@@ -3181,8 +3174,7 @@ let protective_equipment_type_of_yojson (tree : t) path =
     | `String "HEAD_COVER" -> HEAD_COVER
     | `String "HAND_COVER" -> HAND_COVER
     | `String "FACE_COVER" -> FACE_COVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProtectiveEquipmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProtectiveEquipmentType")
      : protective_equipment_type)
     : protective_equipment_type)
@@ -3363,7 +3355,7 @@ let content_classifier_of_yojson (tree : t) path =
     | `String "FreeOfAdultContent" -> FREE_OF_ADULT_CONTENT
     | `String "FreeOfPersonallyIdentifiableInformation" ->
         FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ContentClassifier" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContentClassifier")
      : content_classifier)
     : content_classifier)
@@ -3479,8 +3471,7 @@ let detect_labels_feature_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "IMAGE_PROPERTIES" -> IMAGE_PROPERTIES
     | `String "GENERAL_LABELS" -> GENERAL_LABELS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DetectLabelsFeatureName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DetectLabelsFeatureName")
      : detect_labels_feature_name)
     : detect_labels_feature_name)
@@ -3645,8 +3636,7 @@ let customization_feature_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOM_LABELS" -> CUSTOM_LABELS
     | `String "CONTENT_MODERATION" -> CONTENT_MODERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomizationFeature" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomizationFeature")
      : customization_feature)
     : customization_feature)
@@ -3754,7 +3744,7 @@ let project_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProjectStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProjectStatus")
      : project_status)
     : project_status)
@@ -3763,7 +3753,7 @@ let dataset_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TEST" -> TEST
     | `String "TRAIN" -> TRAIN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatasetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatasetType")
      : dataset_type)
     : dataset_type)
@@ -3777,7 +3767,7 @@ let dataset_status_of_yojson (tree : t) path =
     | `String "CREATE_FAILED" -> CREATE_FAILED
     | `String "CREATE_COMPLETE" -> CREATE_COMPLETE
     | `String "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatasetStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatasetStatus")
      : dataset_status)
     : dataset_status)
@@ -3787,8 +3777,7 @@ let dataset_status_message_code_of_yojson (tree : t) path =
     | `String "CLIENT_ERROR" -> CLIENT_ERROR
     | `String "SERVICE_ERROR" -> SERVICE_ERROR
     | `String "SUCCESS" -> SUCCESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DatasetStatusMessageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatasetStatusMessageCode")
      : dataset_status_message_code)
     : dataset_status_message_code)
@@ -3816,7 +3805,7 @@ let project_auto_update_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProjectAutoUpdate" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProjectAutoUpdate")
      : project_auto_update)
     : project_auto_update)
@@ -4176,7 +4165,10 @@ let challenge_preference_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      versions = option_of_yojson (value_for_key versions_of_yojson "Versions") _list path;
-     type_ = value_for_key challenge_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : challenge_type)
+         challenge_type_of_yojson "Type" _list path;
    }
     : challenge_preference)
 
@@ -4233,7 +4225,10 @@ let create_dataset_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_map_of_yojson "Tags") _list path;
      project_arn = value_for_key_or ~default:"" project_arn_of_yojson "ProjectArn" _list path;
-     dataset_type = value_for_key dataset_type_of_yojson "DatasetType" _list path;
+     dataset_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : dataset_type)
+         dataset_type_of_yojson "DatasetType" _list path;
      dataset_source =
        option_of_yojson (value_for_key dataset_source_of_yojson "DatasetSource") _list path;
    }

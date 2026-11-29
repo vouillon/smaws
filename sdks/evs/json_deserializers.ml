@@ -11,7 +11,7 @@ let connector_id_of_yojson = string_of_yojson
 let entitlement_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WINDOWS_SERVER" -> WINDOWS_SERVER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntitlementType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntitlementType")
      : entitlement_type)
     : entitlement_type)
@@ -24,7 +24,7 @@ let entitlement_status_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntitlementStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntitlementStatus")
      : entitlement_status)
     : entitlement_status)
@@ -79,7 +79,7 @@ let vlan_state_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VlanState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VlanState")
      : vlan_state)
     : vlan_state)
@@ -151,7 +151,7 @@ let vcf_version_of_yojson (tree : t) path =
     | `String "SELF_DEPLOYED" -> SELF_DEPLOYED
     | `String "VCF-5.2.2" -> VCF_5_2_2
     | `String "VCF-5.2.1" -> VCF_5_2_1
-    | `String value -> raise (deserialize_unknown_enum_value_error path "VcfVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "VcfVersion")
      : vcf_version)
     : vcf_version)
@@ -160,7 +160,7 @@ let instance_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "i7i.metal-24xl" -> I7I_METAL_24XL
     | `String "i4i.metal" -> I4I_METAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceType")
      : instance_type)
     : instance_type)
@@ -178,7 +178,10 @@ let vcf_version_info_of_yojson tree path =
      status =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "status" _list path;
-     vcf_version = value_for_key vcf_version_of_yojson "vcfVersion" _list path;
+     vcf_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : vcf_version)
+         vcf_version_of_yojson "vcfVersion" _list path;
    }
     : vcf_version_info)
 
@@ -206,8 +209,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -234,7 +236,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_field_list_of_yojson "fieldList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
@@ -248,7 +253,7 @@ let connector_type_of_yojson (tree : t) path =
     | `String "VCENTER" -> VCENTER
     | `String "SDDC_MANAGER" -> SDDC_MANAGER
     | `String "OPERATIONS_MANAGER" -> OPERATIONS_MANAGER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectorType")
      : connector_type)
     : connector_type)
@@ -265,7 +270,7 @@ let connector_state_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATE_FAILED" -> CREATE_FAILED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectorState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectorState")
      : connector_state)
     : connector_state)
@@ -275,7 +280,7 @@ let check_result_of_yojson (tree : t) path =
     | `String "UNKNOWN" -> UNKNOWN
     | `String "FAILED" -> FAILED
     | `String "PASSED" -> PASSED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CheckResult" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CheckResult")
      : check_result)
     : check_result)
@@ -295,7 +300,7 @@ let check_type_of_yojson (tree : t) path =
     | `String "REACHABILITY" -> REACHABILITY
     | `String "KEY_COVERAGE" -> KEY_COVERAGE
     | `String "KEY_REUSE" -> KEY_REUSE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CheckType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CheckType")
      : check_type)
     : check_type)
@@ -521,7 +526,10 @@ let list_vm_entitlements_response_of_yojson tree path =
 let list_vm_entitlements_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entitlement_type = value_for_key entitlement_type_of_yojson "entitlementType" _list path;
+     entitlement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_type)
+         entitlement_type_of_yojson "entitlementType" _list path;
      connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
@@ -549,7 +557,7 @@ let environment_state_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnvironmentState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnvironmentState")
      : environment_state)
     : environment_state)
@@ -637,7 +645,7 @@ let host_state_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "CREATED" -> CREATED
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HostState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HostState")
      : host_state)
     : host_state)
@@ -745,7 +753,10 @@ let instance_type_esx_versions_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      esx_versions = value_for_key_or ~default:[] esx_version_list_of_yojson "esxVersions" _list path;
-     instance_type = value_for_key instance_type_of_yojson "instanceType" _list path;
+     instance_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_type)
+         instance_type_of_yojson "instanceType" _list path;
    }
     : instance_type_esx_versions_info)
 
@@ -815,7 +826,10 @@ let host_info_for_create_of_yojson tree path =
        option_of_yojson (value_for_key dedicated_host_id_of_yojson "dedicatedHostId") _list path;
      placement_group_id =
        option_of_yojson (value_for_key placement_group_id_of_yojson "placementGroupId") _list path;
-     instance_type = value_for_key instance_type_of_yojson "instanceType" _list path;
+     instance_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_type)
+         instance_type_of_yojson "instanceType" _list path;
      key_name = value_for_key_or ~default:"" key_name_of_yojson "keyName" _list path;
      host_name = value_for_key_or ~default:"" host_name_of_yojson "hostName" _list path;
    }
@@ -1047,7 +1061,10 @@ let delete_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vm_ids = value_for_key_or ~default:[] vm_id_list_of_yojson "vmIds" _list path;
-     entitlement_type = value_for_key entitlement_type_of_yojson "entitlementType" _list path;
+     entitlement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_type)
+         entitlement_type_of_yojson "entitlementType" _list path;
      connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
@@ -1096,7 +1113,10 @@ let create_environment_request_of_yojson tree path =
      terms_accepted =
        value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "termsAccepted" _list path;
-     vcf_version = value_for_key vcf_version_of_yojson "vcfVersion" _list path;
+     vcf_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : vcf_version)
+         vcf_version_of_yojson "vcfVersion" _list path;
      service_access_subnet_id =
        value_for_key_or ~default:"" subnet_id_of_yojson "serviceAccessSubnetId" _list path;
      vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "vpcId" _list path;
@@ -1130,7 +1150,18 @@ let create_environment_host_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      esx_version = option_of_yojson (value_for_key esx_version_of_yojson "esxVersion") _list path;
-     host = value_for_key host_info_for_create_of_yojson "host" _list path;
+     host =
+       value_for_key_or
+         ~default:
+           ({
+              dedicated_host_id = None;
+              placement_group_id = None;
+              instance_type = (Unknown_value "" : instance_type);
+              key_name = "";
+              host_name = "";
+            }
+             : host_info_for_create)
+         host_info_for_create_of_yojson "host" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
@@ -1149,7 +1180,10 @@ let create_environment_connector_request_of_yojson tree path =
        value_for_key_or ~default:"" secret_identifier_of_yojson "secretIdentifier" _list path;
      appliance_fqdn =
        value_for_key_or ~default:"" appliance_fqdn_of_yojson "applianceFqdn" _list path;
-     type_ = value_for_key connector_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : connector_type)
+         connector_type_of_yojson "type" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
@@ -1168,7 +1202,10 @@ let create_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vm_ids = value_for_key_or ~default:[] vm_id_list_of_yojson "vmIds" _list path;
-     entitlement_type = value_for_key entitlement_type_of_yojson "entitlementType" _list path;
+     entitlement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_type)
+         entitlement_type_of_yojson "entitlementType" _list path;
      connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
      environment_id =
        value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;

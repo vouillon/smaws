@@ -89,6 +89,7 @@ let upstream_registry_to_yojson (x : upstream_registry) =
   | Quay -> `String "quay"
   | EcrPublic -> `String "ecr-public"
   | Ecr -> `String "ecr"
+  | Unknown_value v -> `String v
 
 let upload_not_found_exception_to_yojson (x : upload_not_found_exception) =
   assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
@@ -149,7 +150,11 @@ let prefix_to_yojson = string_to_yojson
 let repository_template_description_to_yojson = string_to_yojson
 
 let encryption_type_to_yojson (x : encryption_type) =
-  match x with KMS_DSSE -> `String "KMS_DSSE" | KMS -> `String "KMS" | AES256 -> `String "AES256"
+  match x with
+  | KMS_DSSE -> `String "KMS_DSSE"
+  | KMS -> `String "KMS"
+  | AES256 -> `String "AES256"
+  | Unknown_value v -> `String v
 
 let kms_key_for_repository_creation_template_to_yojson = string_to_yojson
 
@@ -176,10 +181,11 @@ let image_tag_mutability_to_yojson (x : image_tag_mutability) =
   | IMMUTABLE_WITH_EXCLUSION -> `String "IMMUTABLE_WITH_EXCLUSION"
   | IMMUTABLE -> `String "IMMUTABLE"
   | MUTABLE -> `String "MUTABLE"
+  | Unknown_value v -> `String v
 
 let image_tag_mutability_exclusion_filter_type_to_yojson
     (x : image_tag_mutability_exclusion_filter_type) =
-  match x with WILDCARD -> `String "WILDCARD"
+  match x with WILDCARD -> `String "WILDCARD" | Unknown_value v -> `String v
 
 let image_tag_mutability_exclusion_filter_value_to_yojson = string_to_yojson
 
@@ -201,6 +207,7 @@ let rct_applied_for_to_yojson (x : rct_applied_for) =
   | CREATE_ON_PUSH -> `String "CREATE_ON_PUSH"
   | PULL_THROUGH_CACHE -> `String "PULL_THROUGH_CACHE"
   | REPLICATION -> `String "REPLICATION"
+  | Unknown_value v -> `String v
 
 let rct_applied_for_list_to_yojson tree = list_to_yojson rct_applied_for_to_yojson tree
 let date_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -313,6 +320,7 @@ let image_status_to_yojson (x : image_status) =
   | ACTIVATING -> `String "ACTIVATING"
   | ARCHIVED -> `String "ARCHIVED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_image_storage_class_response_to_yojson (x : update_image_storage_class_response) =
   assoc_to_yojson
@@ -324,7 +332,10 @@ let update_image_storage_class_response_to_yojson (x : update_image_storage_clas
     ]
 
 let target_storage_class_to_yojson (x : target_storage_class) =
-  match x with ARCHIVE -> `String "ARCHIVE" | STANDARD -> `String "STANDARD"
+  match x with
+  | ARCHIVE -> `String "ARCHIVE"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let update_image_storage_class_request_to_yojson (x : update_image_storage_class_request) =
   assoc_to_yojson
@@ -379,7 +390,7 @@ let unable_to_get_upstream_image_exception_to_yojson (x : unable_to_get_upstream
 let type__to_yojson = string_to_yojson
 
 let lifecycle_policy_target_storage_class_to_yojson (x : lifecycle_policy_target_storage_class) =
-  match x with ARCHIVE -> `String "ARCHIVE"
+  match x with ARCHIVE -> `String "ARCHIVE" | Unknown_value v -> `String v
 
 let image_count_to_yojson = int_to_yojson
 
@@ -402,7 +413,11 @@ let template_already_exists_exception_to_yojson (x : template_already_exists_exc
 let tags_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_to_yojson tree
 
 let tag_status_to_yojson (x : tag_status) =
-  match x with ANY -> `String "ANY" | UNTAGGED -> `String "UNTAGGED" | TAGGED -> `String "TAGGED"
+  match x with
+  | ANY -> `String "ANY"
+  | UNTAGGED -> `String "UNTAGGED"
+  | TAGGED -> `String "TAGGED"
+  | Unknown_value v -> `String v
 
 let tag_resource_response_to_yojson = unit_to_yojson
 
@@ -426,6 +441,7 @@ let lifecycle_policy_preview_status_to_yojson (x : lifecycle_policy_preview_stat
   | EXPIRED -> `String "EXPIRED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let start_lifecycle_policy_preview_response_to_yojson (x : start_lifecycle_policy_preview_response)
     =
@@ -466,6 +482,7 @@ let scan_status_to_yojson (x : scan_status) =
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let scan_status_description_to_yojson = string_to_yojson
 
@@ -505,12 +522,13 @@ let signing_status_to_yojson (x : signing_status) =
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let signing_profile_arn_to_yojson = string_to_yojson
 let signing_repository_filter_value_to_yojson = string_to_yojson
 
 let signing_repository_filter_type_to_yojson (x : signing_repository_filter_type) =
-  match x with WILDCARD_MATCH -> `String "WILDCARD_MATCH"
+  match x with WILDCARD_MATCH -> `String "WILDCARD_MATCH" | Unknown_value v -> `String v
 
 let signing_repository_filter_to_yojson (x : signing_repository_filter) =
   assoc_to_yojson
@@ -591,7 +609,7 @@ let score_details_to_yojson (x : score_details) =
 let scanning_repository_filter_value_to_yojson = string_to_yojson
 
 let scanning_repository_filter_type_to_yojson (x : scanning_repository_filter_type) =
-  match x with WILDCARD -> `String "WILDCARD"
+  match x with WILDCARD -> `String "WILDCARD" | Unknown_value v -> `String v
 
 let scanning_repository_filter_to_yojson (x : scanning_repository_filter) =
   assoc_to_yojson
@@ -609,10 +627,15 @@ let scanning_configuration_repository_name_list_to_yojson tree =
 let scanning_configuration_failure_reason_to_yojson = string_to_yojson
 
 let scanning_configuration_failure_code_to_yojson (x : scanning_configuration_failure_code) =
-  match x with REPOSITORY_NOT_FOUND -> `String "REPOSITORY_NOT_FOUND"
+  match x with
+  | REPOSITORY_NOT_FOUND -> `String "REPOSITORY_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let scan_type_to_yojson (x : scan_type) =
-  match x with ENHANCED -> `String "ENHANCED" | BASIC -> `String "BASIC"
+  match x with
+  | ENHANCED -> `String "ENHANCED"
+  | BASIC -> `String "BASIC"
+  | Unknown_value v -> `String v
 
 let scan_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let scan_on_push_flag_to_yojson = bool_to_yojson
@@ -625,6 +648,7 @@ let scan_frequency_to_yojson (x : scan_frequency) =
   | MANUAL -> `String "MANUAL"
   | CONTINUOUS_SCAN -> `String "CONTINUOUS_SCAN"
   | SCAN_ON_PUSH -> `String "SCAN_ON_PUSH"
+  | Unknown_value v -> `String v
 
 let author_to_yojson = string_to_yojson
 let image_tags_list_to_yojson tree = list_to_yojson image_tag_to_yojson tree
@@ -736,7 +760,7 @@ let repository_list_to_yojson tree = list_to_yojson repository_to_yojson tree
 let repository_filter_value_to_yojson = string_to_yojson
 
 let repository_filter_type_to_yojson (x : repository_filter_type) =
-  match x with PREFIX_MATCH -> `String "PREFIX_MATCH"
+  match x with PREFIX_MATCH -> `String "PREFIX_MATCH" | Unknown_value v -> `String v
 
 let repository_filter_to_yojson (x : repository_filter) =
   assoc_to_yojson
@@ -758,6 +782,7 @@ let replication_status_to_yojson (x : replication_status) =
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let region_to_yojson = string_to_yojson
 
@@ -1122,6 +1147,7 @@ let image_status_filter_to_yojson (x : image_status_filter) =
   | ACTIVATING -> `String "ACTIVATING"
   | ARCHIVED -> `String "ARCHIVED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let list_images_filter_to_yojson (x : list_images_filter) =
   assoc_to_yojson
@@ -1149,6 +1175,7 @@ let artifact_status_to_yojson (x : artifact_status) =
   | ACTIVATING -> `String "ACTIVATING"
   | ARCHIVED -> `String "ARCHIVED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let image_referrer_to_yojson (x : image_referrer) =
   assoc_to_yojson
@@ -1178,6 +1205,7 @@ let artifact_status_filter_to_yojson (x : artifact_status_filter) =
   | ACTIVATING -> `String "ACTIVATING"
   | ARCHIVED -> `String "ARCHIVED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let list_image_referrers_filter_to_yojson (x : list_image_referrers_filter) =
   assoc_to_yojson
@@ -1202,12 +1230,18 @@ let list_image_referrers_request_to_yojson (x : list_image_referrers_request) =
 let lifecycle_preview_max_results_to_yojson = int_to_yojson
 
 let lifecycle_policy_storage_class_to_yojson (x : lifecycle_policy_storage_class) =
-  match x with STANDARD -> `String "STANDARD" | ARCHIVE -> `String "ARCHIVE"
+  match x with
+  | STANDARD -> `String "STANDARD"
+  | ARCHIVE -> `String "ARCHIVE"
+  | Unknown_value v -> `String v
 
 let lifecycle_policy_rule_priority_to_yojson = int_to_yojson
 
 let image_action_type_to_yojson (x : image_action_type) =
-  match x with TRANSITION -> `String "TRANSITION" | EXPIRE -> `String "EXPIRE"
+  match x with
+  | TRANSITION -> `String "TRANSITION"
+  | EXPIRE -> `String "EXPIRE"
+  | Unknown_value v -> `String v
 
 let lifecycle_policy_rule_action_to_yojson (x : lifecycle_policy_rule_action) =
   assoc_to_yojson
@@ -1263,6 +1297,7 @@ let layer_availability_to_yojson (x : layer_availability) =
   | ARCHIVED -> `String "ARCHIVED"
   | UNAVAILABLE -> `String "UNAVAILABLE"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let layer_to_yojson (x : layer) =
   assoc_to_yojson
@@ -1285,6 +1320,7 @@ let layer_failure_code_to_yojson (x : layer_failure_code) =
   match x with
   | MissingLayerDigest -> `String "MissingLayerDigest"
   | InvalidLayerDigest -> `String "InvalidLayerDigest"
+  | Unknown_value v -> `String v
 
 let layer_failure_to_yojson (x : layer_failure) =
   assoc_to_yojson
@@ -1339,6 +1375,7 @@ let finding_severity_to_yojson (x : finding_severity) =
   | MEDIUM -> `String "MEDIUM"
   | LOW -> `String "LOW"
   | INFORMATIONAL -> `String "INFORMATIONAL"
+  | Unknown_value v -> `String v
 
 let finding_severity_counts_to_yojson tree =
   map_to_yojson finding_severity_to_yojson severity_count_to_yojson tree
@@ -1451,6 +1488,7 @@ let image_failure_code_to_yojson (x : image_failure_code) =
   | ImageTagDoesNotMatchDigest -> `String "ImageTagDoesNotMatchDigest"
   | InvalidImageTag -> `String "InvalidImageTag"
   | InvalidImageDigest -> `String "InvalidImageDigest"
+  | Unknown_value v -> `String v
 
 let image_failure_to_yojson (x : image_failure) =
   assoc_to_yojson

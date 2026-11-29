@@ -10,7 +10,10 @@ let datum_list_to_yojson tree = list_to_yojson datum_to_yojson tree
 let work_group_name_to_yojson = string_to_yojson
 
 let work_group_state_to_yojson (x : work_group_state) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let work_group_description_string_to_yojson = string_to_yojson
 let date_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -48,6 +51,7 @@ let encryption_option_to_yojson (x : encryption_option) =
   | CSE_KMS -> `String "CSE_KMS"
   | SSE_KMS -> `String "SSE_KMS"
   | SSE_S3 -> `String "SSE_S3"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -61,7 +65,9 @@ let encryption_configuration_to_yojson (x : encryption_configuration) =
 let aws_account_id_to_yojson = string_to_yojson
 
 let s3_acl_option_to_yojson (x : s3_acl_option) =
-  match x with BUCKET_OWNER_FULL_CONTROL -> `String "BUCKET_OWNER_FULL_CONTROL"
+  match x with
+  | BUCKET_OWNER_FULL_CONTROL -> `String "BUCKET_OWNER_FULL_CONTROL"
+  | Unknown_value v -> `String v
 
 let acl_configuration_to_yojson (x : acl_configuration) =
   assoc_to_yojson [ ("S3AclOption", Some (s3_acl_option_to_yojson x.s3_acl_option)) ]
@@ -108,7 +114,7 @@ let customer_content_encryption_configuration_to_yojson
   assoc_to_yojson [ ("KmsKey", Some (kms_key_to_yojson x.kms_key)) ]
 
 let authentication_type_to_yojson (x : authentication_type) =
-  match x with DIRECTORY_IDENTITY -> `String "DIRECTORY_IDENTITY"
+  match x with DIRECTORY_IDENTITY -> `String "DIRECTORY_IDENTITY" | Unknown_value v -> `String v
 
 let query_results_s3_access_grants_configuration_to_yojson
     (x : query_results_s3_access_grants_configuration) =
@@ -372,7 +378,9 @@ let update_notebook_metadata_input_to_yojson (x : update_notebook_metadata_input
     ]
 
 let throttle_reason_to_yojson (x : throttle_reason) =
-  match x with CONCURRENT_QUERY_LIMIT_EXCEEDED -> `String "CONCURRENT_QUERY_LIMIT_EXCEEDED"
+  match x with
+  | CONCURRENT_QUERY_LIMIT_EXCEEDED -> `String "CONCURRENT_QUERY_LIMIT_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let too_many_requests_exception_to_yojson (x : too_many_requests_exception) =
   assoc_to_yojson
@@ -382,7 +390,10 @@ let too_many_requests_exception_to_yojson (x : too_many_requests_exception) =
     ]
 
 let payload_to_yojson = string_to_yojson
-let notebook_type_to_yojson (x : notebook_type) = match x with IPYNB -> `String "IPYNB"
+
+let notebook_type_to_yojson (x : notebook_type) =
+  match x with IPYNB -> `String "IPYNB" | Unknown_value v -> `String v
+
 let session_id_to_yojson = string_to_yojson
 
 let update_notebook_input_to_yojson (x : update_notebook_input) =
@@ -417,6 +428,7 @@ let data_catalog_type_to_yojson (x : data_catalog_type) =
   | HIVE -> `String "HIVE"
   | GLUE -> `String "GLUE"
   | LAMBDA -> `String "LAMBDA"
+  | Unknown_value v -> `String v
 
 let update_data_catalog_input_to_yojson (x : update_data_catalog_input) =
   assoc_to_yojson
@@ -498,6 +510,7 @@ let session_state_to_yojson (x : session_state) =
   | IDLE -> `String "IDLE"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let terminate_session_response_to_yojson (x : terminate_session_response) =
   assoc_to_yojson [ ("State", option_to_yojson session_state_to_yojson x.state) ]
@@ -568,6 +581,7 @@ let calculation_execution_state_to_yojson (x : calculation_execution_state) =
   | QUEUED -> `String "QUEUED"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let stop_calculation_execution_response_to_yojson (x : stop_calculation_execution_response) =
   assoc_to_yojson [ ("State", option_to_yojson calculation_execution_state_to_yojson x.state) ]
@@ -582,7 +596,11 @@ let stop_calculation_execution_request_to_yojson (x : stop_calculation_execution
     ]
 
 let statement_type_to_yojson (x : statement_type) =
-  match x with UTILITY -> `String "UTILITY" | DML -> `String "DML" | DDL -> `String "DDL"
+  match x with
+  | UTILITY -> `String "UTILITY"
+  | DML -> `String "DML"
+  | DDL -> `String "DDL"
+  | Unknown_value v -> `String v
 
 let start_session_response_to_yojson (x : start_session_response) =
   assoc_to_yojson
@@ -744,6 +762,7 @@ let column_nullable_to_yojson (x : column_nullable) =
   | UNKNOWN -> `String "UNKNOWN"
   | NULLABLE -> `String "NULLABLE"
   | NOT_NULL -> `String "NOT_NULL"
+  | Unknown_value v -> `String v
 
 let column_info_to_yojson (x : column_info) =
   assoc_to_yojson
@@ -835,7 +854,10 @@ let query_runtime_statistics_to_yojson (x : query_runtime_statistics) =
     ]
 
 let query_result_type_to_yojson (x : query_result_type) =
-  match x with DATA_ROWS -> `String "DATA_ROWS" | DATA_MANIFEST -> `String "DATA_MANIFEST"
+  match x with
+  | DATA_ROWS -> `String "DATA_ROWS"
+  | DATA_MANIFEST -> `String "DATA_MANIFEST"
+  | Unknown_value v -> `String v
 
 let query_execution_state_to_yojson (x : query_execution_state) =
   match x with
@@ -844,6 +866,7 @@ let query_execution_state_to_yojson (x : query_execution_state) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | RUNNING -> `String "RUNNING"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let error_category_to_yojson = int_to_yojson
 let error_type_to_yojson = int_to_yojson
@@ -1167,6 +1190,7 @@ let executor_type_to_yojson (x : executor_type) =
   | WORKER -> `String "WORKER"
   | GATEWAY -> `String "GATEWAY"
   | COORDINATOR -> `String "COORDINATOR"
+  | Unknown_value v -> `String v
 
 let executor_state_to_yojson (x : executor_state) =
   match x with
@@ -1176,6 +1200,7 @@ let executor_state_to_yojson (x : executor_state) =
   | REGISTERED -> `String "REGISTERED"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let executors_summary_to_yojson (x : executors_summary) =
   assoc_to_yojson
@@ -1260,6 +1285,7 @@ let data_catalog_status_to_yojson (x : data_catalog_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATE_COMPLETE -> `String "CREATE_COMPLETE"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let connection_type_to_yojson (x : connection_type) =
   match x with
@@ -1283,6 +1309,7 @@ let connection_type_to_yojson (x : connection_type) =
   | POSTGRESQL -> `String "POSTGRESQL"
   | MYSQL -> `String "MYSQL"
   | DYNAMODB -> `String "DYNAMODB"
+  | Unknown_value v -> `String v
 
 let data_catalog_summary_to_yojson (x : data_catalog_summary) =
   assoc_to_yojson
@@ -1320,6 +1347,7 @@ let capacity_reservation_status_to_yojson (x : capacity_reservation_status) =
   | CANCELLING -> `String "CANCELLING"
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let allocated_dpus_integer_to_yojson = int_to_yojson
 
@@ -1328,6 +1356,7 @@ let capacity_allocation_status_to_yojson (x : capacity_allocation_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let capacity_allocation_to_yojson (x : capacity_allocation) =
   assoc_to_yojson

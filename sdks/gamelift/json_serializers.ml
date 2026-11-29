@@ -7,6 +7,7 @@ let zero_capacity_strategy_to_yojson (x : zero_capacity_strategy) =
   match x with
   | SCALE_TO_AND_FROM_ZERO -> `String "SCALE_TO_AND_FROM_ZERO"
   | MANUAL -> `String "MANUAL"
+  | Unknown_value v -> `String v
 
 let whole_number_long_to_yojson = long_to_yojson
 let whole_number_to_yojson = int_to_yojson
@@ -200,10 +201,16 @@ let game_property_list_to_yojson tree = list_to_yojson game_property_to_yojson t
 let game_session_data_to_yojson = string_to_yojson
 
 let backfill_mode_to_yojson (x : backfill_mode) =
-  match x with MANUAL -> `String "MANUAL" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | MANUAL -> `String "MANUAL"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let flex_match_mode_to_yojson (x : flex_match_mode) =
-  match x with WITH_QUEUE -> `String "WITH_QUEUE" | STANDALONE -> `String "STANDALONE"
+  match x with
+  | WITH_QUEUE -> `String "WITH_QUEUE"
+  | STANDALONE -> `String "STANDALONE"
+  | Unknown_value v -> `String v
 
 let matchmaking_configuration_to_yojson (x : matchmaking_configuration) =
   assoc_to_yojson
@@ -294,6 +301,7 @@ let priority_type_to_yojson (x : priority_type) =
   | DESTINATION -> `String "DESTINATION"
   | COST -> `String "COST"
   | LATENCY -> `String "LATENCY"
+  | Unknown_value v -> `String v
 
 let priority_type_list_to_yojson tree = list_to_yojson priority_type_to_yojson tree
 
@@ -354,26 +362,34 @@ let game_session_status_to_yojson (x : game_session_status) =
   | TERMINATED -> `String "TERMINATED"
   | ACTIVATING -> `String "ACTIVATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let game_session_status_reason_to_yojson (x : game_session_status_reason) =
   match x with
   | FORCE_TERMINATED -> `String "FORCE_TERMINATED"
   | TRIGGERED_ON_PROCESS_TERMINATE -> `String "TRIGGERED_ON_PROCESS_TERMINATE"
   | INTERRUPTED -> `String "INTERRUPTED"
+  | Unknown_value v -> `String v
 
 let ip_address_to_yojson = string_to_yojson
 let dns_name_to_yojson = string_to_yojson
 let port_number_to_yojson = int_to_yojson
 
 let player_session_creation_policy_to_yojson (x : player_session_creation_policy) =
-  match x with DENY_ALL -> `String "DENY_ALL" | ACCEPT_ALL -> `String "ACCEPT_ALL"
+  match x with
+  | DENY_ALL -> `String "DENY_ALL"
+  | ACCEPT_ALL -> `String "ACCEPT_ALL"
+  | Unknown_value v -> `String v
 
 let large_game_session_data_to_yojson = string_to_yojson
 let matchmaker_data_to_yojson = string_to_yojson
 let compute_name_to_yojson = string_to_yojson
 
 let player_gateway_status_to_yojson (x : player_gateway_status) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let game_session_to_yojson (x : game_session) =
   assoc_to_yojson
@@ -410,7 +426,10 @@ let update_game_session_output_to_yojson (x : update_game_session_output) =
   assoc_to_yojson [ ("GameSession", option_to_yojson game_session_to_yojson x.game_session) ]
 
 let protection_policy_to_yojson (x : protection_policy) =
-  match x with FullProtection -> `String "FullProtection" | NoProtection -> `String "NoProtection"
+  match x with
+  | FullProtection -> `String "FullProtection"
+  | NoProtection -> `String "NoProtection"
+  | Unknown_value v -> `String v
 
 let update_game_session_input_to_yojson (x : update_game_session_input) =
   assoc_to_yojson
@@ -443,10 +462,13 @@ let game_server_connection_info_to_yojson = string_to_yojson
 let game_server_data_to_yojson = string_to_yojson
 
 let game_server_claim_status_to_yojson (x : game_server_claim_status) =
-  match x with CLAIMED -> `String "CLAIMED"
+  match x with CLAIMED -> `String "CLAIMED" | Unknown_value v -> `String v
 
 let game_server_utilization_status_to_yojson (x : game_server_utilization_status) =
-  match x with UTILIZED -> `String "UTILIZED" | AVAILABLE -> `String "AVAILABLE"
+  match x with
+  | UTILIZED -> `String "UTILIZED"
+  | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let game_server_to_yojson (x : game_server) =
   assoc_to_yojson
@@ -473,7 +495,7 @@ let update_game_server_output_to_yojson (x : update_game_server_output) =
 let game_server_group_name_or_arn_to_yojson = string_to_yojson
 
 let game_server_health_check_to_yojson (x : game_server_health_check) =
-  match x with HEALTHY -> `String "HEALTHY"
+  match x with HEALTHY -> `String "HEALTHY" | Unknown_value v -> `String v
 
 let update_game_server_input_to_yojson (x : update_game_server_input) =
   assoc_to_yojson
@@ -579,6 +601,7 @@ let game_server_group_instance_type_to_yojson (x : game_server_group_instance_ty
   | C4_2xlarge -> `String "c4.2xlarge"
   | C4_xlarge -> `String "c4.xlarge"
   | C4_large -> `String "c4.large"
+  | Unknown_value v -> `String v
 
 let instance_definition_to_yojson (x : instance_definition) =
   assoc_to_yojson
@@ -594,11 +617,13 @@ let balancing_strategy_to_yojson (x : balancing_strategy) =
   | ON_DEMAND_ONLY -> `String "ON_DEMAND_ONLY"
   | SPOT_PREFERRED -> `String "SPOT_PREFERRED"
   | SPOT_ONLY -> `String "SPOT_ONLY"
+  | Unknown_value v -> `String v
 
 let game_server_protection_policy_to_yojson (x : game_server_protection_policy) =
   match x with
   | FULL_PROTECTION -> `String "FULL_PROTECTION"
   | NO_PROTECTION -> `String "NO_PROTECTION"
+  | Unknown_value v -> `String v
 
 let auto_scaling_group_arn_to_yojson = string_to_yojson
 
@@ -611,9 +636,12 @@ let game_server_group_status_to_yojson (x : game_server_group_status) =
   | ACTIVE -> `String "ACTIVE"
   | ACTIVATING -> `String "ACTIVATING"
   | NEW -> `String "NEW"
+  | Unknown_value v -> `String v
 
 let game_server_group_action_to_yojson (x : game_server_group_action) =
-  match x with REPLACE_INSTANCE_TYPES -> `String "REPLACE_INSTANCE_TYPES"
+  match x with
+  | REPLACE_INSTANCE_TYPES -> `String "REPLACE_INSTANCE_TYPES"
+  | Unknown_value v -> `String v
 
 let game_server_group_actions_to_yojson tree =
   list_to_yojson game_server_group_action_to_yojson tree
@@ -665,7 +693,7 @@ let update_fleet_port_settings_output_to_yojson (x : update_fleet_port_settings_
 let ip_range_to_yojson = string_to_yojson
 
 let ip_protocol_to_yojson (x : ip_protocol) =
-  match x with UDP -> `String "UDP" | TCP -> `String "TCP"
+  match x with UDP -> `String "UDP" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let ip_permission_to_yojson (x : ip_permission) =
   assoc_to_yojson
@@ -765,12 +793,15 @@ let update_fleet_attributes_input_to_yojson (x : update_fleet_attributes_input) 
 let container_group_definition_arn_to_yojson = string_to_yojson
 
 let container_operating_system_to_yojson (x : container_operating_system) =
-  match x with AMAZON_LINUX_2023 -> `String "AMAZON_LINUX_2023"
+  match x with AMAZON_LINUX_2023 -> `String "AMAZON_LINUX_2023" | Unknown_value v -> `String v
 
 let container_group_definition_name_to_yojson = string_to_yojson
 
 let container_group_type_to_yojson (x : container_group_type) =
-  match x with PER_INSTANCE -> `String "PER_INSTANCE" | GAME_SERVER -> `String "GAME_SERVER"
+  match x with
+  | PER_INSTANCE -> `String "PER_INSTANCE"
+  | GAME_SERVER -> `String "GAME_SERVER"
+  | Unknown_value v -> `String v
 
 let container_total_memory_limit_to_yojson = int_to_yojson
 let container_total_vcpu_limit_to_yojson = double_to_yojson
@@ -782,6 +813,7 @@ let container_dependency_condition_to_yojson (x : container_dependency_condition
   | SUCCESS -> `String "SUCCESS"
   | COMPLETE -> `String "COMPLETE"
   | START -> `String "START"
+  | Unknown_value v -> `String v
 
 let container_dependency_to_yojson (x : container_dependency) =
   assoc_to_yojson
@@ -795,7 +827,10 @@ let instance_path_string_to_yojson = string_to_yojson
 let container_path_string_to_yojson = string_to_yojson
 
 let container_mount_point_access_level_to_yojson (x : container_mount_point_access_level) =
-  match x with READ_AND_WRITE -> `String "READ_AND_WRITE" | READ_ONLY -> `String "READ_ONLY"
+  match x with
+  | READ_AND_WRITE -> `String "READ_AND_WRITE"
+  | READ_ONLY -> `String "READ_ONLY"
+  | Unknown_value v -> `String v
 
 let container_mount_point_to_yojson (x : container_mount_point) =
   assoc_to_yojson
@@ -874,6 +909,7 @@ let linux_capability_to_yojson (x : linux_capability) =
   | BLOCK_SUSPEND -> `String "BLOCK_SUSPEND"
   | AUDIT_WRITE -> `String "AUDIT_WRITE"
   | AUDIT_CONTROL -> `String "AUDIT_CONTROL"
+  | Unknown_value v -> `String v
 
 let linux_capability_list_to_yojson tree = list_to_yojson linux_capability_to_yojson tree
 
@@ -945,6 +981,7 @@ let container_group_definition_status_to_yojson (x : container_group_definition_
   | FAILED -> `String "FAILED"
   | COPYING -> `String "COPYING"
   | READY -> `String "READY"
+  | Unknown_value v -> `String v
 
 let container_group_definition_to_yojson (x : container_group_definition) =
   assoc_to_yojson
@@ -1049,7 +1086,10 @@ let game_server_container_groups_per_instance_to_yojson = int_to_yojson
 let maximum_game_server_container_groups_per_instance_to_yojson = int_to_yojson
 
 let container_fleet_billing_type_to_yojson (x : container_fleet_billing_type) =
-  match x with SPOT -> `String "SPOT" | ON_DEMAND -> `String "ON_DEMAND"
+  match x with
+  | SPOT -> `String "SPOT"
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let game_session_creation_limit_policy_to_yojson (x : game_session_creation_limit_policy) =
   assoc_to_yojson
@@ -1068,6 +1108,7 @@ let container_fleet_status_to_yojson (x : container_fleet_status) =
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let deployment_id_to_yojson = string_to_yojson
 
@@ -1076,7 +1117,11 @@ let deployment_details_to_yojson (x : deployment_details) =
     [ ("LatestDeploymentId", option_to_yojson deployment_id_to_yojson x.latest_deployment_id) ]
 
 let log_destination_to_yojson (x : log_destination) =
-  match x with S3 -> `String "S3" | CLOUDWATCH -> `String "CLOUDWATCH" | NONE -> `String "NONE"
+  match x with
+  | S3 -> `String "S3"
+  | CLOUDWATCH -> `String "CLOUDWATCH"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let log_group_arn_string_model_to_yojson = string_to_yojson
 
@@ -1097,6 +1142,7 @@ let container_fleet_location_status_to_yojson (x : container_fleet_location_stat
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let container_fleet_location_attributes_to_yojson (x : container_fleet_location_attributes) =
   assoc_to_yojson
@@ -1115,6 +1161,7 @@ let player_gateway_mode_to_yojson (x : player_gateway_mode) =
   | REQUIRED -> `String "REQUIRED"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let container_fleet_to_yojson (x : container_fleet) =
   assoc_to_yojson
@@ -1170,11 +1217,15 @@ let deployment_protection_strategy_to_yojson (x : deployment_protection_strategy
   match x with
   | IGNORE_PROTECTION -> `String "IGNORE_PROTECTION"
   | WITH_PROTECTION -> `String "WITH_PROTECTION"
+  | Unknown_value v -> `String v
 
 let minimum_healthy_percentage_to_yojson = int_to_yojson
 
 let deployment_impairment_strategy_to_yojson (x : deployment_impairment_strategy) =
-  match x with ROLLBACK -> `String "ROLLBACK" | MAINTAIN -> `String "MAINTAIN"
+  match x with
+  | ROLLBACK -> `String "ROLLBACK"
+  | MAINTAIN -> `String "MAINTAIN"
+  | Unknown_value v -> `String v
 
 let deployment_configuration_to_yojson (x : deployment_configuration) =
   assoc_to_yojson
@@ -1190,6 +1241,7 @@ let deployment_configuration_to_yojson (x : deployment_configuration) =
 let container_fleet_remove_attribute_to_yojson (x : container_fleet_remove_attribute) =
   match x with
   | PER_INSTANCE_CONTAINER_GROUP_DEFINITION -> `String "PER_INSTANCE_CONTAINER_GROUP_DEFINITION"
+  | Unknown_value v -> `String v
 
 let container_fleet_remove_attribute_list_to_yojson tree =
   list_to_yojson container_fleet_remove_attribute_to_yojson tree
@@ -1237,6 +1289,7 @@ let build_status_to_yojson (x : build_status) =
   | FAILED -> `String "FAILED"
   | READY -> `String "READY"
   | INITIALIZED -> `String "INITIALIZED"
+  | Unknown_value v -> `String v
 
 let operating_system_to_yojson (x : operating_system) =
   match x with
@@ -1246,6 +1299,7 @@ let operating_system_to_yojson (x : operating_system) =
   | AMAZON_LINUX_2 -> `String "AMAZON_LINUX_2"
   | AMAZON_LINUX -> `String "AMAZON_LINUX"
   | WINDOWS_2012 -> `String "WINDOWS_2012"
+  | Unknown_value v -> `String v
 
 let build_to_yojson (x : build) =
   assoc_to_yojson
@@ -1279,7 +1333,10 @@ let non_blank_and_length_constraint_string_to_yojson = string_to_yojson
 let alias_arn_to_yojson = string_to_yojson
 
 let routing_strategy_type_to_yojson (x : routing_strategy_type) =
-  match x with TERMINAL -> `String "TERMINAL" | SIMPLE -> `String "SIMPLE"
+  match x with
+  | TERMINAL -> `String "TERMINAL"
+  | SIMPLE -> `String "SIMPLE"
+  | Unknown_value v -> `String v
 
 let routing_strategy_to_yojson (x : routing_strategy) =
   assoc_to_yojson
@@ -1341,6 +1398,7 @@ let termination_mode_to_yojson (x : termination_mode) =
   match x with
   | FORCE_TERMINATE -> `String "FORCE_TERMINATE"
   | TRIGGER_ON_PROCESS_TERMINATE -> `String "TRIGGER_ON_PROCESS_TERMINATE"
+  | Unknown_value v -> `String v
 
 let terminate_game_session_output_to_yojson (x : terminate_game_session_output) =
   assoc_to_yojson [ ("GameSession", option_to_yojson game_session_to_yojson x.game_session) ]
@@ -1409,6 +1467,7 @@ let game_session_placement_state_to_yojson (x : game_session_placement_state) =
   | CANCELLED -> `String "CANCELLED"
   | FULFILLED -> `String "FULFILLED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let player_id_to_yojson = string_to_yojson
 let float__to_yojson = float_to_yojson
@@ -1437,6 +1496,7 @@ let placement_fallback_strategy_to_yojson (x : placement_fallback_strategy) =
   match x with
   | NONE -> `String "NONE"
   | DEFAULT_AFTER_SINGLE_PASS -> `String "DEFAULT_AFTER_SINGLE_PASS"
+  | Unknown_value v -> `String v
 
 let location_order_override_list_to_yojson tree =
   list_to_yojson location_string_model_to_yojson tree
@@ -1497,7 +1557,9 @@ let stop_fleet_actions_output_to_yojson (x : stop_fleet_actions_output) =
       ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
     ]
 
-let fleet_action_to_yojson (x : fleet_action) = match x with AutoScaling -> `String "AUTO_SCALING"
+let fleet_action_to_yojson (x : fleet_action) =
+  match x with AutoScaling -> `String "AUTO_SCALING" | Unknown_value v -> `String v
+
 let fleet_action_list_to_yojson tree = list_to_yojson fleet_action_to_yojson tree
 
 let stop_fleet_actions_input_to_yojson (x : stop_fleet_actions_input) =
@@ -1518,6 +1580,7 @@ let matchmaking_configuration_status_to_yojson (x : matchmaking_configuration_st
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | CANCELLED -> `String "CANCELLED"
+  | Unknown_value v -> `String v
 
 let player_attribute_string_to_yojson = string_to_yojson
 let double_object_to_yojson = double_to_yojson
@@ -1674,7 +1737,10 @@ let start_fleet_actions_input_to_yojson (x : start_fleet_actions_input) =
     ]
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "DESCENDING" | ASCENDING -> `String "ASCENDING"
+  match x with
+  | DESCENDING -> `String "DESCENDING"
+  | ASCENDING -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let session_target_to_yojson = string_to_yojson
 let game_session_list_to_yojson tree = list_to_yojson game_session_to_yojson tree
@@ -1709,6 +1775,7 @@ let scaling_status_type_to_yojson (x : scaling_status_type) =
   | UPDATING -> `String "UPDATING"
   | UPDATE_REQUESTED -> `String "UPDATE_REQUESTED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let integer_to_yojson = int_to_yojson
 
@@ -1717,6 +1784,7 @@ let scaling_adjustment_type_to_yojson (x : scaling_adjustment_type) =
   | PercentChangeInCapacity -> `String "PercentChangeInCapacity"
   | ExactCapacity -> `String "ExactCapacity"
   | ChangeInCapacity -> `String "ChangeInCapacity"
+  | Unknown_value v -> `String v
 
 let comparison_operator_type_to_yojson (x : comparison_operator_type) =
   match x with
@@ -1724,6 +1792,7 @@ let comparison_operator_type_to_yojson (x : comparison_operator_type) =
   | LessThanThreshold -> `String "LessThanThreshold"
   | GreaterThanThreshold -> `String "GreaterThanThreshold"
   | GreaterThanOrEqualToThreshold -> `String "GreaterThanOrEqualToThreshold"
+  | Unknown_value v -> `String v
 
 let metric_name_to_yojson (x : metric_name) =
   match x with
@@ -1739,12 +1808,16 @@ let metric_name_to_yojson (x : metric_name) =
   | ActiveInstances -> `String "ActiveInstances"
   | ActiveGameSessions -> `String "ActiveGameSessions"
   | ActivatingGameSessions -> `String "ActivatingGameSessions"
+  | Unknown_value v -> `String v
 
 let policy_type_to_yojson (x : policy_type) =
-  match x with TargetBased -> `String "TargetBased" | RuleBased -> `String "RuleBased"
+  match x with
+  | TargetBased -> `String "TargetBased"
+  | RuleBased -> `String "RuleBased"
+  | Unknown_value v -> `String v
 
 let location_update_status_to_yojson (x : location_update_status) =
-  match x with PENDING_UPDATE -> `String "PENDING_UPDATE"
+  match x with PENDING_UPDATE -> `String "PENDING_UPDATE" | Unknown_value v -> `String v
 
 let scaling_policy_to_yojson (x : scaling_policy) =
   assoc_to_yojson
@@ -1832,6 +1905,7 @@ let compute_status_to_yojson (x : compute_status) =
   | TERMINATING -> `String "TERMINATING"
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let ec2_instance_type_to_yojson (x : ec2_instance_type) =
   match x with
@@ -2340,6 +2414,7 @@ let ec2_instance_type_to_yojson (x : ec2_instance_type) =
   | T2_medium -> `String "t2.medium"
   | T2_small -> `String "t2.small"
   | T2_micro -> `String "t2.micro"
+  | Unknown_value v -> `String v
 
 let game_lift_service_sdk_endpoint_output_to_yojson = string_to_yojson
 let game_lift_agent_endpoint_output_to_yojson = string_to_yojson
@@ -2422,6 +2497,7 @@ let player_session_status_to_yojson (x : player_session_status) =
   | COMPLETED -> `String "COMPLETED"
   | ACTIVE -> `String "ACTIVE"
   | RESERVED -> `String "RESERVED"
+  | Unknown_value v -> `String v
 
 let player_session_to_yojson (x : player_session) =
   assoc_to_yojson
@@ -2445,7 +2521,10 @@ let player_ids_for_accept_match_to_yojson tree = list_to_yojson player_id_to_yoj
 let player_id_list_to_yojson tree = list_to_yojson player_id_to_yojson tree
 
 let game_server_ip_protocol_supported_to_yojson (x : game_server_ip_protocol_supported) =
-  match x with DUAL_STACK -> `String "DUAL_STACK" | IPv4 -> `String "IPv4"
+  match x with
+  | DUAL_STACK -> `String "DUAL_STACK"
+  | IPv4 -> `String "IPv4"
+  | Unknown_value v -> `String v
 
 let player_gateway_configuration_to_yojson (x : player_gateway_configuration) =
   assoc_to_yojson
@@ -2520,6 +2599,7 @@ let deployment_status_to_yojson (x : deployment_status) =
   | COMPLETE -> `String "COMPLETE"
   | IMPAIRED -> `String "IMPAIRED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let locational_deployment_to_yojson (x : locational_deployment) =
   assoc_to_yojson
@@ -2540,6 +2620,7 @@ let fleet_status_to_yojson (x : fleet_status) =
   | VALIDATING -> `String "VALIDATING"
   | DOWNLOADING -> `String "DOWNLOADING"
   | NEW -> `String "NEW"
+  | Unknown_value v -> `String v
 
 let location_state_to_yojson (x : location_state) =
   assoc_to_yojson
@@ -2564,7 +2645,7 @@ let location_model_to_yojson (x : location_model) =
 let location_model_list_to_yojson tree = list_to_yojson location_model_to_yojson tree
 
 let location_filter_to_yojson (x : location_filter) =
-  match x with CUSTOM -> `String "CUSTOM" | AWS -> `String "AWS"
+  match x with CUSTOM -> `String "CUSTOM" | AWS -> `String "AWS" | Unknown_value v -> `String v
 
 let location_filter_list_to_yojson tree = list_to_yojson location_filter_to_yojson tree
 
@@ -2781,7 +2862,10 @@ let list_compute_output_to_yojson (x : list_compute_output) =
     ]
 
 let list_compute_input_status_to_yojson (x : list_compute_input_status) =
-  match x with IMPAIRED -> `String "IMPAIRED" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | IMPAIRED -> `String "IMPAIRED"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let list_compute_input_to_yojson (x : list_compute_input) =
   assoc_to_yojson
@@ -2849,9 +2933,12 @@ let instance_status_to_yojson (x : instance_status) =
   | TERMINATING -> `String "TERMINATING"
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let instance_role_credentials_provider_to_yojson (x : instance_role_credentials_provider) =
-  match x with SHARED_CREDENTIAL_FILE -> `String "SHARED_CREDENTIAL_FILE"
+  match x with
+  | SHARED_CREDENTIAL_FILE -> `String "SHARED_CREDENTIAL_FILE"
+  | Unknown_value v -> `String v
 
 let instance_to_yojson (x : instance) =
   assoc_to_yojson
@@ -2996,6 +3083,7 @@ let game_server_instance_status_to_yojson (x : game_server_instance_status) =
   | SPOT_TERMINATING -> `String "SPOT_TERMINATING"
   | DRAINING -> `String "DRAINING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let game_server_instance_to_yojson (x : game_server_instance) =
   assoc_to_yojson
@@ -3016,6 +3104,7 @@ let game_server_group_delete_option_to_yojson (x : game_server_group_delete_opti
   | RETAIN -> `String "RETAIN"
   | FORCE_DELETE -> `String "FORCE_DELETE"
   | SAFE_DELETE -> `String "SAFE_DELETE"
+  | Unknown_value v -> `String v
 
 let game_server_group_auto_scaling_policy_to_yojson (x : game_server_group_auto_scaling_policy) =
   assoc_to_yojson
@@ -3455,6 +3544,7 @@ let event_code_to_yojson (x : event_code) =
   | FLEET_DELETED -> `String "FLEET_DELETED"
   | FLEET_CREATED -> `String "FLEET_CREATED"
   | GENERIC_EVENT -> `String "GENERIC_EVENT"
+  | Unknown_value v -> `String v
 
 let event_count_to_yojson = long_to_yojson
 
@@ -3522,16 +3612,25 @@ let describe_fleet_capacity_input_to_yojson (x : describe_fleet_capacity_input) 
     ]
 
 let fleet_type_to_yojson (x : fleet_type) =
-  match x with Spot -> `String "SPOT" | OnDemand -> `String "ON_DEMAND"
+  match x with
+  | Spot -> `String "SPOT"
+  | OnDemand -> `String "ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let certificate_type_to_yojson (x : certificate_type) =
-  match x with Generated -> `String "GENERATED" | Disabled -> `String "DISABLED"
+  match x with
+  | Generated -> `String "GENERATED"
+  | Disabled -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let certificate_configuration_to_yojson (x : certificate_configuration) =
   assoc_to_yojson [ ("CertificateType", Some (certificate_type_to_yojson x.certificate_type)) ]
 
 let compute_type_to_yojson (x : compute_type) =
-  match x with ANYWHERE -> `String "ANYWHERE" | EC2 -> `String "EC2"
+  match x with
+  | ANYWHERE -> `String "ANYWHERE"
+  | EC2 -> `String "EC2"
+  | Unknown_value v -> `String v
 
 let fleet_attributes_to_yojson (x : fleet_attributes) =
   assoc_to_yojson
@@ -4174,7 +4273,10 @@ let claim_game_server_output_to_yojson (x : claim_game_server_output) =
   assoc_to_yojson [ ("GameServer", option_to_yojson game_server_to_yojson x.game_server) ]
 
 let filter_instance_status_to_yojson (x : filter_instance_status) =
-  match x with DRAINING -> `String "DRAINING" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | DRAINING -> `String "DRAINING"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let filter_instance_statuses_to_yojson tree = list_to_yojson filter_instance_status_to_yojson tree
 
@@ -4197,7 +4299,10 @@ let claim_game_server_input_to_yojson (x : claim_game_server_input) =
 let accept_match_output_to_yojson = unit_to_yojson
 
 let acceptance_type_to_yojson (x : acceptance_type) =
-  match x with REJECT -> `String "REJECT" | ACCEPT -> `String "ACCEPT"
+  match x with
+  | REJECT -> `String "REJECT"
+  | ACCEPT -> `String "ACCEPT"
+  | Unknown_value v -> `String v
 
 let accept_match_input_to_yojson (x : accept_match_input) =
   assoc_to_yojson

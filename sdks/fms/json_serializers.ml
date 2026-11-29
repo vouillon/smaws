@@ -58,6 +58,7 @@ let violation_reason_to_yojson (x : violation_reason) =
   | ResourceIncorrectWebAcl -> `String "RESOURCE_INCORRECT_WEB_ACL"
   | ResourceMissingWebAcl -> `String "RESOURCE_MISSING_WEB_ACL"
   | WebAclMissingRuleGroup -> `String "WEB_ACL_MISSING_RULE_GROUP"
+  | Unknown_value v -> `String v
 
 let policy_id_to_yojson = string_to_yojson
 let aws_account_id_to_yojson = string_to_yojson
@@ -78,7 +79,10 @@ let partial_match_to_yojson (x : partial_match) =
 let partial_matches_to_yojson tree = list_to_yojson partial_match_to_yojson tree
 
 let remediation_action_type_to_yojson (x : remediation_action_type) =
-  match x with Modify -> `String "MODIFY" | Remove -> `String "REMOVE"
+  match x with
+  | Modify -> `String "MODIFY"
+  | Remove -> `String "REMOVE"
+  | Unknown_value v -> `String v
 
 let remediation_action_description_to_yojson = string_to_yojson
 let cid_r_to_yojson = string_to_yojson
@@ -198,7 +202,7 @@ let network_firewall_action_list_to_yojson tree =
 let priority_number_to_yojson = int_to_yojson
 
 let network_firewall_override_action_to_yojson (x : network_firewall_override_action) =
-  match x with DROP_TO_ALERT -> `String "DROP_TO_ALERT"
+  match x with DROP_TO_ALERT -> `String "DROP_TO_ALERT" | Unknown_value v -> `String v
 
 let network_firewall_stateful_rule_group_override_to_yojson
     (x : network_firewall_stateful_rule_group_override) =
@@ -221,6 +225,7 @@ let rule_order_to_yojson (x : rule_order) =
   match x with
   | DEFAULT_ACTION_ORDER -> `String "DEFAULT_ACTION_ORDER"
   | STRICT_ORDER -> `String "STRICT_ORDER"
+  | Unknown_value v -> `String v
 
 let stream_exception_policy_to_yojson (x : stream_exception_policy) =
   match x with
@@ -228,6 +233,7 @@ let stream_exception_policy_to_yojson (x : stream_exception_policy) =
   | REJECT -> `String "REJECT"
   | CONTINUE -> `String "CONTINUE"
   | DROP -> `String "DROP"
+  | Unknown_value v -> `String v
 
 let stateful_engine_options_to_yojson (x : stateful_engine_options) =
   assoc_to_yojson
@@ -275,6 +281,7 @@ let destination_type_to_yojson (x : destination_type) =
   | PrefixList -> `String "PREFIX_LIST"
   | IPV6 -> `String "IPV6"
   | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
 let target_type_to_yojson (x : target_type) =
   match x with
@@ -288,6 +295,7 @@ let target_type_to_yojson (x : target_type) =
   | Instance -> `String "INSTANCE"
   | CarrierGateway -> `String "CARRIER_GATEWAY"
   | Gateway -> `String "GATEWAY"
+  | Unknown_value v -> `String v
 
 let route_to_yojson (x : route) =
   assoc_to_yojson
@@ -554,7 +562,7 @@ let network_acl_port_range_to_yojson (x : network_acl_port_range) =
 let length_bounded_non_empty_string_to_yojson = string_to_yojson
 
 let network_acl_rule_action_to_yojson (x : network_acl_rule_action) =
-  match x with DENY -> `String "deny" | ALLOW -> `String "allow"
+  match x with DENY -> `String "deny" | ALLOW -> `String "allow" | Unknown_value v -> `String v
 
 let boolean_object_to_yojson = bool_to_yojson
 
@@ -577,6 +585,7 @@ let entry_type_to_yojson (x : entry_type) =
   | CustomEntry -> `String "CUSTOM_ENTRY"
   | FMSManagedLastEntry -> `String "FMS_MANAGED_LAST_ENTRY"
   | FMSManagedFirstEntry -> `String "FMS_MANAGED_FIRST_ENTRY"
+  | Unknown_value v -> `String v
 
 let entry_description_to_yojson (x : entry_description) =
   assoc_to_yojson
@@ -593,6 +602,7 @@ let entry_violation_reason_to_yojson (x : entry_violation_reason) =
   | EntryConflict -> `String "ENTRY_CONFLICT"
   | IncorrectEntryOrder -> `String "INCORRECT_ENTRY_ORDER"
   | MissingExpectedEntry -> `String "MISSING_EXPECTED_ENTRY"
+  | Unknown_value v -> `String v
 
 let entry_violation_reasons_to_yojson tree = list_to_yojson entry_violation_reason_to_yojson tree
 
@@ -949,7 +959,10 @@ let internal_error_exception_to_yojson (x : internal_error_exception) =
 let time_stamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
 let firewall_deployment_model_to_yojson (x : firewall_deployment_model) =
-  match x with DISTRIBUTED -> `String "DISTRIBUTED" | CENTRALIZED -> `String "CENTRALIZED"
+  match x with
+  | DISTRIBUTED -> `String "DISTRIBUTED"
+  | CENTRALIZED -> `String "CENTRALIZED"
+  | Unknown_value v -> `String v
 
 let third_party_firewall_policy_to_yojson (x : third_party_firewall_policy) =
   assoc_to_yojson
@@ -979,11 +992,13 @@ let third_party_firewall_association_status_to_yojson (x : third_party_firewall_
   | OFFBOARDING -> `String "OFFBOARDING"
   | ONBOARD_COMPLETE -> `String "ONBOARD_COMPLETE"
   | ONBOARDING -> `String "ONBOARDING"
+  | Unknown_value v -> `String v
 
 let third_party_firewall_to_yojson (x : third_party_firewall) =
   match x with
   | FORTIGATE_CLOUD_NATIVE_FIREWALL -> `String "FORTIGATE_CLOUD_NATIVE_FIREWALL"
   | PALO_ALTO_NETWORKS_CLOUD_NGFW -> `String "PALO_ALTO_NETWORKS_CLOUD_NGFW"
+  | Unknown_value v -> `String v
 
 let tag_resource_response_to_yojson = unit_to_yojson
 
@@ -1010,6 +1025,7 @@ let security_service_type_to_yojson (x : security_service_type) =
   | SHIELD_ADVANCED -> `String "SHIELD_ADVANCED"
   | WAFV2 -> `String "WAFV2"
   | WAF -> `String "WAF"
+  | Unknown_value v -> `String v
 
 let security_service_type_list_to_yojson tree = list_to_yojson security_service_type_to_yojson tree
 
@@ -1070,14 +1086,17 @@ let resource_tag_to_yojson (x : resource_tag) =
 let resource_tags_to_yojson tree = list_to_yojson resource_tag_to_yojson tree
 
 let resource_tag_logical_operator_to_yojson (x : resource_tag_logical_operator) =
-  match x with OR -> `String "OR" | AND -> `String "AND"
+  match x with OR -> `String "OR" | AND -> `String "AND" | Unknown_value v -> `String v
 
 let base62_id_to_yojson = string_to_yojson
 let name_to_yojson = string_to_yojson
 let description_to_yojson = string_to_yojson
 
 let resource_set_status_to_yojson (x : resource_set_status) =
-  match x with OUT_OF_ADMIN_SCOPE -> `String "OUT_OF_ADMIN_SCOPE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | OUT_OF_ADMIN_SCOPE -> `String "OUT_OF_ADMIN_SCOPE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let resource_set_summary_to_yojson (x : resource_set_summary) =
   assoc_to_yojson
@@ -1183,13 +1202,19 @@ let customer_policy_scope_id_list_to_yojson tree =
   list_to_yojson customer_policy_scope_id_to_yojson tree
 
 let customer_policy_scope_id_type_to_yojson (x : customer_policy_scope_id_type) =
-  match x with ORG_UNIT -> `String "ORG_UNIT" | ACCOUNT -> `String "ACCOUNT"
+  match x with
+  | ORG_UNIT -> `String "ORG_UNIT"
+  | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let customer_policy_scope_map_to_yojson tree =
   map_to_yojson customer_policy_scope_id_type_to_yojson customer_policy_scope_id_list_to_yojson tree
 
 let customer_policy_status_to_yojson (x : customer_policy_status) =
-  match x with OUT_OF_ADMIN_SCOPE -> `String "OUT_OF_ADMIN_SCOPE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | OUT_OF_ADMIN_SCOPE -> `String "OUT_OF_ADMIN_SCOPE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let policy_to_yojson (x : policy) =
   assoc_to_yojson
@@ -1358,7 +1383,10 @@ let policy_summary_to_yojson (x : policy_summary) =
 let policy_summary_list_to_yojson tree = list_to_yojson policy_summary_to_yojson tree
 
 let policy_compliance_status_type_to_yojson (x : policy_compliance_status_type) =
-  match x with NonCompliant -> `String "NON_COMPLIANT" | Compliant -> `String "COMPLIANT"
+  match x with
+  | NonCompliant -> `String "NON_COMPLIANT"
+  | Compliant -> `String "COMPLIANT"
+  | Unknown_value v -> `String v
 
 let evaluation_result_to_yojson (x : evaluation_result) =
   assoc_to_yojson
@@ -1378,6 +1406,7 @@ let dependent_service_name_to_yojson (x : dependent_service_name) =
   | AWSShieldAdvanced -> `String "AWSSHIELD_ADVANCED"
   | AWSWAF -> `String "AWSWAF"
   | AWSConfig -> `String "AWSCONFIG"
+  | Unknown_value v -> `String v
 
 let issue_info_map_to_yojson tree =
   map_to_yojson dependent_service_name_to_yojson detailed_info_to_yojson tree
@@ -1432,6 +1461,7 @@ let organization_status_to_yojson (x : organization_status) =
   | Offboarding -> `String "OFFBOARDING"
   | OnboardingComplete -> `String "ONBOARDING_COMPLETE"
   | Onboarding -> `String "ONBOARDING"
+  | Unknown_value v -> `String v
 
 let member_accounts_to_yojson tree = list_to_yojson aws_account_id_to_yojson tree
 
@@ -1441,6 +1471,7 @@ let marketplace_subscription_onboarding_status_to_yojson
   | COMPLETE -> `String "COMPLETE"
   | NOT_COMPLETE -> `String "NOT_COMPLETE"
   | NO_SUBSCRIPTION -> `String "NO_SUBSCRIPTION"
+  | Unknown_value v -> `String v
 
 let list_third_party_firewall_firewall_policies_response_to_yojson
     (x : list_third_party_firewall_firewall_policies_response) =
@@ -1790,6 +1821,7 @@ let account_role_status_to_yojson (x : account_role_status) =
   | PendingDeletion -> `String "PENDING_DELETION"
   | Creating -> `String "CREATING"
   | Ready -> `String "READY"
+  | Unknown_value v -> `String v
 
 let get_admin_account_response_to_yojson (x : get_admin_account_response) =
   assoc_to_yojson
@@ -1808,6 +1840,7 @@ let failed_item_reason_to_yojson (x : failed_item_reason) =
   | NotValidRegion -> `String "NOT_VALID_REGION"
   | NotValidPartition -> `String "NOT_VALID_PARTITION"
   | NotValidArn -> `String "NOT_VALID_ARN"
+  | Unknown_value v -> `String v
 
 let failed_item_to_yojson (x : failed_item) =
   assoc_to_yojson

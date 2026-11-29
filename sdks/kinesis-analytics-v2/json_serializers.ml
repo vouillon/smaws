@@ -9,6 +9,7 @@ let log_level_to_yojson (x : log_level) =
   | ERROR -> `String "ERROR"
   | WARN -> `String "WARN"
   | INFO -> `String "INFO"
+  | Unknown_value v -> `String v
 
 let zeppelin_monitoring_configuration_update_to_yojson
     (x : zeppelin_monitoring_configuration_update) =
@@ -54,7 +55,10 @@ let deploy_as_application_configuration_update_to_yojson
     ]
 
 let artifact_type_to_yojson (x : artifact_type) =
-  match x with DEPENDENCY_JAR -> `String "DEPENDENCY_JAR" | UDF -> `String "UDF"
+  match x with
+  | DEPENDENCY_JAR -> `String "DEPENDENCY_JAR"
+  | UDF -> `String "UDF"
+  | Unknown_value v -> `String v
 
 let file_key_to_yojson = string_to_yojson
 let object_version_to_yojson = string_to_yojson
@@ -248,6 +252,7 @@ let url_type_to_yojson (x : url_type) =
   match x with
   | ZEPPELIN_UI_URL -> `String "ZEPPELIN_UI_URL"
   | FLINK_DASHBOARD_URL -> `String "FLINK_DASHBOARD_URL"
+  | Unknown_value v -> `String v
 
 let resource_ar_n_to_yojson = string_to_yojson
 let application_description_to_yojson = string_to_yojson
@@ -268,6 +273,7 @@ let runtime_environment_to_yojson (x : runtime_environment) =
   | FLINK_1_8 -> `String "FLINK-1_8"
   | FLINK_1_6 -> `String "FLINK-1_6"
   | SQL_1_0 -> `String "SQL-1_0"
+  | Unknown_value v -> `String v
 
 let role_ar_n_to_yojson = string_to_yojson
 
@@ -284,6 +290,7 @@ let application_status_to_yojson (x : application_status) =
   | STOPPING -> `String "STOPPING"
   | STARTING -> `String "STARTING"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let application_version_id_to_yojson = long_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -321,7 +328,7 @@ let kinesis_firehose_input_description_to_yojson (x : kinesis_firehose_input_des
     ]
 
 let record_format_type_to_yojson (x : record_format_type) =
-  match x with CSV -> `String "CSV" | JSON -> `String "JSON"
+  match x with CSV -> `String "CSV" | JSON -> `String "JSON" | Unknown_value v -> `String v
 
 let record_row_path_to_yojson = string_to_yojson
 
@@ -387,6 +394,7 @@ let input_starting_position_to_yojson (x : input_starting_position) =
   | LAST_STOPPED_POINT -> `String "LAST_STOPPED_POINT"
   | TRIM_HORIZON -> `String "TRIM_HORIZON"
   | NOW -> `String "NOW"
+  | Unknown_value v -> `String v
 
 let input_starting_position_configuration_to_yojson (x : input_starting_position_configuration) =
   assoc_to_yojson
@@ -496,7 +504,10 @@ let sql_application_configuration_description_to_yojson
     ]
 
 let code_content_type_to_yojson (x : code_content_type) =
-  match x with ZIPFILE -> `String "ZIPFILE" | PLAINTEXT -> `String "PLAINTEXT"
+  match x with
+  | ZIPFILE -> `String "ZIPFILE"
+  | PLAINTEXT -> `String "PLAINTEXT"
+  | Unknown_value v -> `String v
 
 let text_content_to_yojson = string_to_yojson
 let code_m_d5_to_yojson = string_to_yojson
@@ -536,6 +547,7 @@ let application_restore_type_to_yojson (x : application_restore_type) =
   | RESTORE_FROM_CUSTOM_SNAPSHOT -> `String "RESTORE_FROM_CUSTOM_SNAPSHOT"
   | RESTORE_FROM_LATEST_SNAPSHOT -> `String "RESTORE_FROM_LATEST_SNAPSHOT"
   | SKIP_RESTORE_FROM_SNAPSHOT -> `String "SKIP_RESTORE_FROM_SNAPSHOT"
+  | Unknown_value v -> `String v
 
 let snapshot_name_to_yojson = string_to_yojson
 
@@ -566,7 +578,10 @@ let run_configuration_description_to_yojson (x : run_configuration_description) 
     ]
 
 let configuration_type_to_yojson (x : configuration_type) =
-  match x with CUSTOM -> `String "CUSTOM" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | CUSTOM -> `String "CUSTOM"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let checkpoint_interval_to_yojson = long_to_yojson
 let min_pause_between_checkpoints_to_yojson = long_to_yojson
@@ -587,6 +602,7 @@ let metrics_level_to_yojson (x : metrics_level) =
   | OPERATOR -> `String "OPERATOR"
   | TASK -> `String "TASK"
   | APPLICATION -> `String "APPLICATION"
+  | Unknown_value v -> `String v
 
 let monitoring_configuration_description_to_yojson (x : monitoring_configuration_description) =
   assoc_to_yojson
@@ -661,6 +677,7 @@ let key_type_to_yojson (x : key_type) =
   match x with
   | CUSTOMER_MANAGED_KEY -> `String "CUSTOMER_MANAGED_KEY"
   | AWS_OWNED_KEY -> `String "AWS_OWNED_KEY"
+  | Unknown_value v -> `String v
 
 let application_encryption_configuration_description_to_yojson
     (x : application_encryption_configuration_description) =
@@ -737,7 +754,10 @@ let application_maintenance_configuration_description_to_yojson
 let conditional_token_to_yojson = string_to_yojson
 
 let application_mode_to_yojson (x : application_mode) =
-  match x with INTERACTIVE -> `String "INTERACTIVE" | STREAMING -> `String "STREAMING"
+  match x with
+  | INTERACTIVE -> `String "INTERACTIVE"
+  | STREAMING -> `String "STREAMING"
+  | Unknown_value v -> `String v
 
 let application_detail_to_yojson (x : application_detail) =
   assoc_to_yojson
@@ -1289,6 +1309,7 @@ let snapshot_status_to_yojson (x : snapshot_status) =
   | DELETING -> `String "DELETING"
   | READY -> `String "READY"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let snapshot_details_to_yojson (x : snapshot_details) =
   assoc_to_yojson
@@ -1355,6 +1376,7 @@ let operation_status_to_yojson (x : operation_status) =
   | SUCCESSFUL -> `String "SUCCESSFUL"
   | CANCELLED -> `String "CANCELLED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let error_string_to_yojson = string_to_yojson
 

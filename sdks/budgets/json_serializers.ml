@@ -11,21 +11,28 @@ let account_id_to_yojson = string_to_yojson
 let budget_name_to_yojson = string_to_yojson
 
 let notification_type_to_yojson (x : notification_type) =
-  match x with FORECASTED -> `String "FORECASTED" | ACTUAL -> `String "ACTUAL"
+  match x with
+  | FORECASTED -> `String "FORECASTED"
+  | ACTUAL -> `String "ACTUAL"
+  | Unknown_value v -> `String v
 
 let comparison_operator_to_yojson (x : comparison_operator) =
   match x with
   | EQUAL_TO -> `String "EQUAL_TO"
   | LESS_THAN -> `String "LESS_THAN"
   | GREATER_THAN -> `String "GREATER_THAN"
+  | Unknown_value v -> `String v
 
 let notification_threshold_to_yojson = double_to_yojson
 
 let threshold_type_to_yojson (x : threshold_type) =
-  match x with ABSOLUTE_VALUE -> `String "ABSOLUTE_VALUE" | PERCENTAGE -> `String "PERCENTAGE"
+  match x with
+  | ABSOLUTE_VALUE -> `String "ABSOLUTE_VALUE"
+  | PERCENTAGE -> `String "PERCENTAGE"
+  | Unknown_value v -> `String v
 
 let notification_state_to_yojson (x : notification_state) =
-  match x with ALARM -> `String "ALARM" | OK -> `String "OK"
+  match x with ALARM -> `String "ALARM" | OK -> `String "OK" | Unknown_value v -> `String v
 
 let notification_to_yojson (x : notification) =
   assoc_to_yojson
@@ -38,7 +45,7 @@ let notification_to_yojson (x : notification) =
     ]
 
 let subscription_type_to_yojson (x : subscription_type) =
-  match x with EMAIL -> `String "EMAIL" | SNS -> `String "SNS"
+  match x with EMAIL -> `String "EMAIL" | SNS -> `String "SNS" | Unknown_value v -> `String v
 
 let subscriber_address_to_yojson = string_to_yojson
 
@@ -136,6 +143,7 @@ let time_unit_to_yojson (x : time_unit) =
   | QUARTERLY -> `String "QUARTERLY"
   | MONTHLY -> `String "MONTHLY"
   | DAILY -> `String "DAILY"
+  | Unknown_value v -> `String v
 
 let generic_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -161,9 +169,13 @@ let budget_type_to_yojson (x : budget_type) =
   | RIUtilization -> `String "RI_UTILIZATION"
   | Cost -> `String "COST"
   | Usage -> `String "USAGE"
+  | Unknown_value v -> `String v
 
 let auto_adjust_type_to_yojson (x : auto_adjust_type) =
-  match x with FORECAST -> `String "FORECAST" | HISTORICAL -> `String "HISTORICAL"
+  match x with
+  | FORECAST -> `String "FORECAST"
+  | HISTORICAL -> `String "HISTORICAL"
+  | Unknown_value v -> `String v
 
 let adjustment_period_to_yojson = int_to_yojson
 
@@ -218,6 +230,7 @@ let dimension_to_yojson (x : dimension) =
   | LINKED_ACCOUNT -> `String "LINKED_ACCOUNT"
   | INSTANCE_TYPE -> `String "INSTANCE_TYPE"
   | AZ -> `String "AZ"
+  | Unknown_value v -> `String v
 
 let match_option_to_yojson (x : match_option) =
   match x with
@@ -229,6 +242,7 @@ let match_option_to_yojson (x : match_option) =
   | STARTS_WITH -> `String "STARTS_WITH"
   | ABSENT -> `String "ABSENT"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let match_options_to_yojson tree = list_to_yojson match_option_to_yojson tree
 
@@ -283,12 +297,16 @@ let metric_to_yojson (x : metric) =
   | AMORTIZED_COST -> `String "AmortizedCost"
   | UNBLENDED_COST -> `String "UnblendedCost"
   | BLENDED_COST -> `String "BlendedCost"
+  | Unknown_value v -> `String v
 
 let metrics_to_yojson tree = list_to_yojson metric_to_yojson tree
 let billing_view_arn_to_yojson = string_to_yojson
 
 let health_status_value_to_yojson (x : health_status_value) =
-  match x with UNHEALTHY -> `String "UNHEALTHY" | HEALTHY -> `String "HEALTHY"
+  match x with
+  | UNHEALTHY -> `String "UNHEALTHY"
+  | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let health_status_reason_to_yojson (x : health_status_reason) =
   match x with
@@ -296,6 +314,7 @@ let health_status_reason_to_yojson (x : health_status_reason) =
   | FILTER_INVALID -> `String "FILTER_INVALID"
   | BILLING_VIEW_UNHEALTHY -> `String "BILLING_VIEW_UNHEALTHY"
   | BILLING_VIEW_NO_ACCESS -> `String "BILLING_VIEW_NO_ACCESS"
+  | Unknown_value v -> `String v
 
 let health_status_to_yojson (x : health_status) =
   assoc_to_yojson
@@ -340,6 +359,7 @@ let action_type_to_yojson (x : action_type) =
   | SSM -> `String "RUN_SSM_DOCUMENTS"
   | SCP -> `String "APPLY_SCP_POLICY"
   | IAM -> `String "APPLY_IAM_POLICY"
+  | Unknown_value v -> `String v
 
 let action_threshold_to_yojson (x : action_threshold) =
   assoc_to_yojson
@@ -375,7 +395,10 @@ let scp_action_definition_to_yojson (x : scp_action_definition) =
     ]
 
 let action_sub_type_to_yojson (x : action_sub_type) =
-  match x with STOP_RDS -> `String "STOP_RDS_INSTANCES" | STOP_EC2 -> `String "STOP_EC2_INSTANCES"
+  match x with
+  | STOP_RDS -> `String "STOP_RDS_INSTANCES"
+  | STOP_EC2 -> `String "STOP_EC2_INSTANCES"
+  | Unknown_value v -> `String v
 
 let region_to_yojson = string_to_yojson
 let instance_id_to_yojson = string_to_yojson
@@ -403,7 +426,10 @@ let definition_to_yojson (x : definition) =
 let role_arn_to_yojson = string_to_yojson
 
 let approval_model_to_yojson (x : approval_model) =
-  match x with MANUAL -> `String "MANUAL" | AUTO -> `String "AUTOMATIC"
+  match x with
+  | MANUAL -> `String "MANUAL"
+  | AUTO -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let action_status_to_yojson (x : action_status) =
   match x with
@@ -417,6 +443,7 @@ let action_status_to_yojson (x : action_status) =
   | Execution_In_Progress -> `String "EXECUTION_IN_PROGRESS"
   | Pending -> `String "PENDING"
   | Standby -> `String "STANDBY"
+  | Unknown_value v -> `String v
 
 let subscribers_to_yojson tree = list_to_yojson subscriber_to_yojson tree
 
@@ -532,6 +559,7 @@ let execution_type_to_yojson (x : execution_type) =
   | ReverseBudgetAction -> `String "REVERSE_BUDGET_ACTION"
   | RetryBudgetAction -> `String "RETRY_BUDGET_ACTION"
   | ApproveBudgetAction -> `String "APPROVE_BUDGET_ACTION"
+  | Unknown_value v -> `String v
 
 let execute_budget_action_response_to_yojson (x : execute_budget_action_response) =
   assoc_to_yojson
@@ -558,6 +586,7 @@ let event_type_to_yojson (x : event_type) =
   | DeleteAction -> `String "DELETE_ACTION"
   | CreateAction -> `String "CREATE_ACTION"
   | System -> `String "SYSTEM"
+  | Unknown_value v -> `String v
 
 let describe_subscribers_for_notification_response_to_yojson
     (x : describe_subscribers_for_notification_response) =

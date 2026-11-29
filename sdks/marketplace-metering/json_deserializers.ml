@@ -9,8 +9,7 @@ let usage_record_result_status_of_yojson (tree : t) path =
     | `String "DuplicateRecord" -> DUPLICATE_RECORD
     | `String "CustomerNotSubscribed" -> CUSTOMER_NOT_SUBSCRIBED
     | `String "Success" -> SUCCESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "UsageRecordResultStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UsageRecordResultStatus")
      : usage_record_result_status)
     : usage_record_result_status)

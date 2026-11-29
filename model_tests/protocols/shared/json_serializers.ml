@@ -9,6 +9,7 @@ let foo_union_to_yojson (x : foo_union) =
   | String arg ->
       assoc_to_yojson
         [ ("string", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "foo_union: Unknown_value has no value to serialise"
 
 let union_set_to_yojson tree = list_to_yojson foo_union_to_yojson tree
 
@@ -74,7 +75,7 @@ let integer_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson tree
 
 let integer_enum_to_yojson (x : integer_enum) =
-  match x with C -> `Int 3 | B -> `Int 2 | A -> `Int 1
+  match x with C -> `Int 3 | B -> `Int 2 | A -> `Int 1 | Unknown_value v -> `Int v
 
 let integer_enum_set_to_yojson tree = list_to_yojson integer_enum_to_yojson tree
 
@@ -93,6 +94,7 @@ let foo_enum_to_yojson (x : foo_enum) =
   | BAR -> `String "Bar"
   | BAZ -> `String "Baz"
   | FOO -> `String "Foo"
+  | Unknown_value v -> `String v
 
 let foo_enum_set_to_yojson tree = list_to_yojson foo_enum_to_yojson tree
 

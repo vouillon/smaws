@@ -30,7 +30,7 @@ let warning_type_of_xml i =
    | "MUTUALLY_EXCLUSIVE_TYPES" -> MUTUALLY_EXCLUSIVE_TYPES
    | "UNSUPPORTED_PROPERTIES" -> UNSUPPORTED_PROPERTIES
    | "MUTUALLY_EXCLUSIVE_PROPERTIES" -> MUTUALLY_EXCLUSIVE_PROPERTIES
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : warning_type)
 
 let property_path_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -101,13 +101,11 @@ let warning_details_of_xml i =
 
 let visibility_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PRIVATE" -> PRIVATE | "PUBLIC" -> PUBLIC | _ -> failwith "unknown enum value"
-    : visibility)
+  (match s with "PRIVATE" -> PRIVATE | "PUBLIC" -> PUBLIC | _ -> Unknown_value s : visibility)
 
 let version_bump_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "MINOR" -> MINOR | "MAJOR" -> MAJOR | _ -> failwith "unknown enum value"
-    : version_bump)
+  (match s with "MINOR" -> MINOR | "MAJOR" -> MAJOR | _ -> Unknown_value s : version_bump)
 
 let version_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -115,7 +113,7 @@ let validation_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let validation_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "SKIPPED" -> SKIPPED | "FAILED" -> FAILED | _ -> failwith "unknown enum value"
+  (match s with "SKIPPED" -> SKIPPED | "FAILED" -> FAILED | _ -> Unknown_value s
     : validation_status)
 
 let validation_path_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -175,7 +173,7 @@ let capability_of_xml i =
    | "CAPABILITY_AUTO_EXPAND" -> CAPABILITY_AUTO_EXPAND
    | "CAPABILITY_NAMED_IAM" -> CAPABILITY_NAMED_IAM
    | "CAPABILITY_IAM" -> CAPABILITY_IAM
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : capability)
 
 let capabilities_of_xml i =
@@ -403,10 +401,7 @@ let tags_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> ta
 
 let region_concurrency_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "PARALLEL" -> PARALLEL
-   | "SEQUENTIAL" -> SEQUENTIAL
-   | _ -> failwith "unknown enum value"
+  (match s with "PARALLEL" -> PARALLEL | "SEQUENTIAL" -> SEQUENTIAL | _ -> Unknown_value s
     : region_concurrency_type)
 
 let region_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -431,7 +426,7 @@ let concurrency_mode_of_xml i =
   (match s with
    | "SOFT_FAILURE_TOLERANCE" -> SOFT_FAILURE_TOLERANCE
    | "STRICT_FAILURE_TOLERANCE" -> STRICT_FAILURE_TOLERANCE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : concurrency_mode)
 
 let stack_set_operation_preferences_of_xml i =
@@ -528,7 +523,7 @@ let account_filter_type_of_xml i =
    | "DIFFERENCE" -> DIFFERENCE
    | "INTERSECTION" -> INTERSECTION
    | "NONE" -> NONE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : account_filter_type)
 
 let deployment_targets_of_xml i =
@@ -581,7 +576,7 @@ let permission_models_of_xml i =
   (match s with
    | "SELF_MANAGED" -> SELF_MANAGED
    | "SERVICE_MANAGED" -> SERVICE_MANAGED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : permission_models)
 
 let auto_deployment_nullable_of_xml i =
@@ -633,10 +628,7 @@ let auto_deployment_of_xml i =
 
 let call_as_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "DELEGATED_ADMIN" -> DELEGATED_ADMIN
-   | "SELF" -> SELF
-   | _ -> failwith "unknown enum value"
+  (match s with "DELEGATED_ADMIN" -> DELEGATED_ADMIN | "SELF" -> SELF | _ -> Unknown_value s
     : call_as)
 
 let managed_execution_nullable_of_xml i =
@@ -1094,7 +1086,7 @@ let retain_except_on_create_of_xml i =
 
 let deployment_config_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "EXPRESS" -> EXPRESS | "STANDARD" -> STANDARD | _ -> failwith "unknown enum value"
+  (match s with "EXPRESS" -> EXPRESS | "STANDARD" -> STANDARD | _ -> Unknown_value s
     : deployment_config_mode)
 
 let deployment_config_of_xml i =
@@ -1430,12 +1422,12 @@ let refresh_all_resources_of_xml i =
 
 let generated_template_deletion_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "RETAIN" -> RETAIN | "DELETE" -> DELETE | _ -> failwith "unknown enum value"
+  (match s with "RETAIN" -> RETAIN | "DELETE" -> DELETE | _ -> Unknown_value s
     : generated_template_deletion_policy)
 
 let generated_template_update_replace_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "RETAIN" -> RETAIN | "DELETE" -> DELETE | _ -> failwith "unknown enum value"
+  (match s with "RETAIN" -> RETAIN | "DELETE" -> DELETE | _ -> Unknown_value s
     : generated_template_update_replace_policy)
 
 let template_configuration_of_xml i =
@@ -1576,7 +1568,7 @@ let third_party_type_of_xml i =
    | "HOOK" -> HOOK
    | "MODULE" -> MODULE
    | "RESOURCE" -> RESOURCE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : third_party_type)
 
 let type_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1634,7 +1626,7 @@ let registry_type_of_xml i =
    | "HOOK" -> HOOK
    | "MODULE" -> MODULE
    | "RESOURCE" -> RESOURCE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : registry_type)
 
 let type_version_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1730,7 +1722,7 @@ let type_tests_status_of_xml i =
    | "IN_PROGRESS" -> IN_PROGRESS
    | "FAILED" -> FAILED
    | "PASSED" -> PASSED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : type_tests_status)
 
 let publisher_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1741,7 +1733,7 @@ let identity_provider_of_xml i =
    | "Bitbucket" -> Bitbucket
    | "GitHub" -> GitHub
    | "AWS_Marketplace" -> AWS_Marketplace
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : identity_provider)
 
 let publisher_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1891,7 +1883,7 @@ let category_of_xml i =
    | "THIRD_PARTY" -> THIRD_PARTY
    | "ACTIVATED" -> ACTIVATED
    | "REGISTERED" -> REGISTERED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : category)
 
 let type_filters_of_xml i =
@@ -2123,7 +2115,7 @@ let generated_template_status_of_xml i =
    | "DELETE_PENDING" -> DELETE_PENDING
    | "UPDATE_PENDING" -> UPDATE_PENDING
    | "CREATE_PENDING" -> CREATE_PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : generated_template_status)
 
 let template_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2215,10 +2207,7 @@ let template_summaries_of_xml i =
 
 let template_stage_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Processed" -> Processed
-   | "Original" -> Original
-   | _ -> failwith "unknown enum value"
+  (match s with "Processed" -> Processed | "Original" -> Original | _ -> Unknown_value s
     : template_stage)
 
 let resources_succeeded_of_xml i =
@@ -2277,8 +2266,7 @@ let template_progress_of_xml i =
 
 let template_format_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "YAML" -> YAML | "JSON" -> JSON | _ -> failwith "unknown enum value"
-    : template_format)
+  (match s with "YAML" -> YAML | "JSON" -> JSON | _ -> Unknown_value s : template_format)
 
 let template_description_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -2451,7 +2439,7 @@ let stack_status_of_xml i =
    | "CREATE_COMPLETE" -> CREATE_COMPLETE
    | "CREATE_FAILED" -> CREATE_FAILED
    | "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_status)
 
 let stack_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2507,7 +2495,7 @@ let stack_drift_status_of_xml i =
    | "UNKNOWN" -> UNKNOWN
    | "IN_SYNC" -> IN_SYNC
    | "DRIFTED" -> DRIFTED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_drift_status)
 
 let stack_drift_information_of_xml i =
@@ -2532,7 +2520,8 @@ let stack_drift_information_of_xml i =
   ({
      last_check_timestamp = ( ! ) r_last_check_timestamp;
      stack_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackDriftStatus" (( ! ) r_stack_drift_status) i;
+       Stdlib.Option.value (( ! ) r_stack_drift_status)
+         ~default:(Unknown_value "" : stack_drift_status);
    }
     : stack_drift_information)
 
@@ -2541,7 +2530,7 @@ let deletion_mode_of_xml i =
   (match s with
    | "FORCE_DELETE_STACK" -> FORCE_DELETE_STACK
    | "STANDARD" -> STANDARD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : deletion_mode)
 
 let detailed_status_of_xml i =
@@ -2549,7 +2538,7 @@ let detailed_status_of_xml i =
   (match s with
    | "VALIDATION_FAILED" -> VALIDATION_FAILED
    | "CONFIGURATION_COMPLETE" -> CONFIGURATION_COMPLETE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : detailed_status)
 
 let operation_type_of_xml i =
@@ -2561,7 +2550,7 @@ let operation_type_of_xml i =
    | "DELETE_STACK" -> DELETE_STACK
    | "UPDATE_STACK" -> UPDATE_STACK
    | "CREATE_STACK" -> CREATE_STACK
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : operation_type)
 
 let operation_entry_of_xml i =
@@ -2824,7 +2813,8 @@ let stack_of_xml i =
      deployment_config = ( ! ) r_deployment_config;
      disable_rollback = ( ! ) r_disable_rollback;
      stack_status_reason = ( ! ) r_stack_status_reason;
-     stack_status = Smaws_Lib.Xml.Parse.required "StackStatus" (( ! ) r_stack_status) i;
+     stack_status =
+       Stdlib.Option.value (( ! ) r_stack_status) ~default:(Unknown_value "" : stack_status);
      rollback_configuration = ( ! ) r_rollback_configuration;
      last_updated_time = ( ! ) r_last_updated_time;
      deletion_time = ( ! ) r_deletion_time;
@@ -2863,7 +2853,8 @@ let stack_drift_information_summary_of_xml i =
   ({
      last_check_timestamp = ( ! ) r_last_check_timestamp;
      stack_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackDriftStatus" (( ! ) r_stack_drift_status) i;
+       Stdlib.Option.value (( ! ) r_stack_drift_status)
+         ~default:(Unknown_value "" : stack_drift_status);
    }
     : stack_drift_information_summary)
 
@@ -2967,7 +2958,8 @@ let stack_summary_of_xml i =
      root_id = ( ! ) r_root_id;
      parent_id = ( ! ) r_parent_id;
      stack_status_reason = ( ! ) r_stack_status_reason;
-     stack_status = Smaws_Lib.Xml.Parse.required "StackStatus" (( ! ) r_stack_status) i;
+     stack_status =
+       Stdlib.Option.value (( ! ) r_stack_status) ~default:(Unknown_value "" : stack_status);
      deletion_time = ( ! ) r_deletion_time;
      last_updated_time = ( ! ) r_last_updated_time;
      creation_time =
@@ -2989,7 +2981,7 @@ let stack_set_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let stack_set_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "DELETED" -> DELETED | "ACTIVE" -> ACTIVE | _ -> failwith "unknown enum value"
+  (match s with "DELETED" -> DELETED | "ACTIVE" -> ACTIVE | _ -> Unknown_value s
     : stack_set_status)
 
 let stack_set_summary_of_xml i =
@@ -3093,7 +3085,7 @@ let stack_set_operation_action_of_xml i =
    | "DELETE" -> DELETE
    | "UPDATE" -> UPDATE
    | "CREATE" -> CREATE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_set_operation_action)
 
 let stack_set_operation_status_of_xml i =
@@ -3105,7 +3097,7 @@ let stack_set_operation_status_of_xml i =
    | "FAILED" -> FAILED
    | "SUCCEEDED" -> SUCCEEDED
    | "RUNNING" -> RUNNING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_set_operation_status)
 
 let stack_set_operation_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3220,7 +3212,7 @@ let stack_set_operation_result_status_of_xml i =
    | "SUCCEEDED" -> SUCCEEDED
    | "RUNNING" -> RUNNING
    | "PENDING" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_set_operation_result_status)
 
 let reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3231,7 +3223,7 @@ let account_gate_status_of_xml i =
    | "SKIPPED" -> SKIPPED
    | "FAILED" -> FAILED
    | "SUCCEEDED" -> SUCCEEDED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : account_gate_status)
 
 let account_gate_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3320,7 +3312,7 @@ let stack_set_drift_status_of_xml i =
    | "NOT_CHECKED" -> NOT_CHECKED
    | "IN_SYNC" -> IN_SYNC
    | "DRIFTED" -> DRIFTED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_set_drift_status)
 
 let stack_set_drift_detection_status_of_xml i =
@@ -3331,7 +3323,7 @@ let stack_set_drift_detection_status_of_xml i =
    | "PARTIAL_SUCCESS" -> PARTIAL_SUCCESS
    | "FAILED" -> FAILED
    | "COMPLETED" -> COMPLETED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_set_drift_detection_status)
 
 let drifted_stack_instances_count_of_xml i =
@@ -3802,7 +3794,7 @@ let resource_status_of_xml i =
    | "CREATE_COMPLETE" -> CREATE_COMPLETE
    | "CREATE_FAILED" -> CREATE_FAILED
    | "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : resource_status)
 
 let resource_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3816,7 +3808,7 @@ let stack_resource_drift_status_of_xml i =
    | "DELETED" -> DELETED
    | "MODIFIED" -> MODIFIED
    | "IN_SYNC" -> IN_SYNC
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_resource_drift_status)
 
 let stack_resource_drift_information_of_xml i =
@@ -3841,9 +3833,9 @@ let stack_resource_drift_information_of_xml i =
   ({
      last_check_timestamp = ( ! ) r_last_check_timestamp;
      stack_resource_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
+       Stdlib.Option.value
          (( ! ) r_stack_resource_drift_status)
-         i;
+         ~default:(Unknown_value "" : stack_resource_drift_status);
    }
     : stack_resource_drift_information)
 
@@ -3963,7 +3955,8 @@ let stack_resource_of_xml i =
      drift_information = ( ! ) r_drift_information;
      description = ( ! ) r_description;
      resource_status_reason = ( ! ) r_resource_status_reason;
-     resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
+     resource_status =
+       Stdlib.Option.value (( ! ) r_resource_status) ~default:(Unknown_value "" : resource_status);
      timestamp =
        Stdlib.Option.value (( ! ) r_timestamp)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
@@ -4000,9 +3993,9 @@ let stack_resource_drift_information_summary_of_xml i =
   ({
      last_check_timestamp = ( ! ) r_last_check_timestamp;
      stack_resource_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
+       Stdlib.Option.value
          (( ! ) r_stack_resource_drift_status)
-         i;
+         ~default:(Unknown_value "" : stack_resource_drift_status);
    }
     : stack_resource_drift_information_summary)
 
@@ -4080,7 +4073,8 @@ let stack_resource_summary_of_xml i =
      module_info = ( ! ) r_module_info;
      drift_information = ( ! ) r_drift_information;
      resource_status_reason = ( ! ) r_resource_status_reason;
-     resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
+     resource_status =
+       Stdlib.Option.value (( ! ) r_resource_status) ~default:(Unknown_value "" : resource_status);
      last_updated_timestamp =
        Stdlib.Option.value (( ! ) r_last_updated_timestamp)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
@@ -4126,7 +4120,7 @@ let difference_type_of_xml i =
    | "NOT_EQUAL" -> NOT_EQUAL
    | "REMOVE" -> REMOVE
    | "ADD" -> ADD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : difference_type)
 
 let property_difference_of_xml i =
@@ -4163,7 +4157,8 @@ let property_difference_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     difference_type = Smaws_Lib.Xml.Parse.required "DifferenceType" (( ! ) r_difference_type) i;
+     difference_type =
+       Stdlib.Option.value (( ! ) r_difference_type) ~default:(Unknown_value "" : difference_type);
      actual_value = Stdlib.Option.value (( ! ) r_actual_value) ~default:"";
      expected_value = Stdlib.Option.value (( ! ) r_expected_value) ~default:"";
      property_path = Stdlib.Option.value (( ! ) r_property_path) ~default:"";
@@ -4285,9 +4280,9 @@ let stack_resource_drift_of_xml i =
        Stdlib.Option.value (( ! ) r_timestamp)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      stack_resource_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
+       Stdlib.Option.value
          (( ! ) r_stack_resource_drift_status)
-         i;
+         ~default:(Unknown_value "" : stack_resource_drift_status);
      property_differences = ( ! ) r_property_differences;
      actual_properties = ( ! ) r_actual_properties;
      expected_properties = ( ! ) r_expected_properties;
@@ -4407,7 +4402,8 @@ let stack_resource_detail_of_xml i =
      metadata = ( ! ) r_metadata;
      description = ( ! ) r_description;
      resource_status_reason = ( ! ) r_resource_status_reason;
-     resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
+     resource_status =
+       Stdlib.Option.value (( ! ) r_resource_status) ~default:(Unknown_value "" : resource_status);
      last_updated_timestamp =
        Stdlib.Option.value (( ! ) r_last_updated_timestamp)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
@@ -4439,7 +4435,7 @@ let stack_refactor_execution_status_of_xml i =
    | "OBSOLETE" -> OBSOLETE
    | "AVAILABLE" -> AVAILABLE
    | "UNAVAILABLE" -> UNAVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_refactor_execution_status)
 
 let execution_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4453,7 +4449,7 @@ let stack_refactor_status_of_xml i =
    | "CREATE_FAILED" -> CREATE_FAILED
    | "CREATE_COMPLETE" -> CREATE_COMPLETE
    | "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_refactor_status)
 
 let stack_refactor_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4545,17 +4541,17 @@ let stack_refactor_execution_status_filter_of_xml i =
 
 let stack_refactor_detection_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "MANUAL" -> MANUAL | "AUTO" -> AUTO | _ -> failwith "unknown enum value"
+  (match s with "MANUAL" -> MANUAL | "AUTO" -> AUTO | _ -> Unknown_value s
     : stack_refactor_detection)
 
 let stack_refactor_action_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "CREATE" -> CREATE | "MOVE" -> MOVE | _ -> failwith "unknown enum value"
+  (match s with "CREATE" -> CREATE | "MOVE" -> MOVE | _ -> Unknown_value s
     : stack_refactor_action_type)
 
 let stack_refactor_action_entity_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "STACK" -> STACK | "RESOURCE" -> RESOURCE | _ -> failwith "unknown enum value"
+  (match s with "STACK" -> STACK | "RESOURCE" -> RESOURCE | _ -> Unknown_value s
     : stack_refactor_action_entity)
 
 let detection_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4732,7 +4728,7 @@ let stack_instance_status_of_xml i =
    | "INOPERABLE" -> INOPERABLE
    | "OUTDATED" -> OUTDATED
    | "CURRENT" -> CURRENT
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_instance_status)
 
 let stack_instance_detailed_status_of_xml i =
@@ -4746,7 +4742,7 @@ let stack_instance_detailed_status_of_xml i =
    | "SUCCEEDED" -> SUCCEEDED
    | "RUNNING" -> RUNNING
    | "PENDING" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_instance_detailed_status)
 
 let stack_instance_comprehensive_status_of_xml i =
@@ -4939,9 +4935,9 @@ let stack_instance_resource_drifts_summary_of_xml i =
        Stdlib.Option.value (( ! ) r_timestamp)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      stack_resource_drift_status =
-       Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
+       Stdlib.Option.value
          (( ! ) r_stack_resource_drift_status)
-         i;
+         ~default:(Unknown_value "" : stack_resource_drift_status);
      property_differences = ( ! ) r_property_differences;
      resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
      physical_resource_id_context = ( ! ) r_physical_resource_id_context;
@@ -4962,7 +4958,7 @@ let stack_instance_filter_name_of_xml i =
    | "DRIFT_STATUS" -> DRIFT_STATUS
    | "LAST_OPERATION_ID" -> LAST_OPERATION_ID
    | "DETAILED_STATUS" -> DETAILED_STATUS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_instance_filter_name)
 
 let stack_instance_filter_values_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5117,22 +5113,20 @@ let hook_status_of_xml i =
    | "HOOK_COMPLETE_FAILED" -> HOOK_COMPLETE_FAILED
    | "HOOK_COMPLETE_SUCCEEDED" -> HOOK_COMPLETE_SUCCEEDED
    | "HOOK_IN_PROGRESS" -> HOOK_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : hook_status)
 
 let hook_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let hook_invocation_point_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PRE_PROVISION" -> PRE_PROVISION | _ -> failwith "unknown enum value"
-    : hook_invocation_point)
+  (match s with "PRE_PROVISION" -> PRE_PROVISION | _ -> Unknown_value s : hook_invocation_point)
 
 let hook_invocation_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let hook_failure_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "WARN" -> WARN | "FAIL" -> FAIL | _ -> failwith "unknown enum value"
-    : hook_failure_mode)
+  (match s with "WARN" -> WARN | "FAIL" -> FAIL | _ -> Unknown_value s : hook_failure_mode)
 
 let stack_event_of_xml i =
   let r_detailed_status = ref None in
@@ -5315,7 +5309,7 @@ let stack_drift_detection_status_of_xml i =
    | "DETECTION_COMPLETE" -> DETECTION_COMPLETE
    | "DETECTION_FAILED" -> DETECTION_FAILED
    | "DETECTION_IN_PROGRESS" -> DETECTION_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : stack_drift_detection_status)
 
 let stack_drift_detection_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5358,7 +5352,7 @@ let resource_signal_unique_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let resource_signal_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "FAILURE" -> FAILURE | "SUCCESS" -> SUCCESS | _ -> failwith "unknown enum value"
+  (match s with "FAILURE" -> FAILURE | "SUCCESS" -> SUCCESS | _ -> Unknown_value s
     : resource_signal_status)
 
 let signal_resource_input_of_xml i =
@@ -5395,7 +5389,8 @@ let signal_resource_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : resource_signal_status);
      unique_id = Stdlib.Option.value (( ! ) r_unique_id) ~default:"";
      logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
      stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
@@ -5533,7 +5528,7 @@ let resource_attribute_of_xml i =
    | "CreationPolicy" -> CreationPolicy
    | "Metadata" -> Metadata
    | "Properties" -> Properties
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : resource_attribute)
 
 let scope_of_xml i =
@@ -5655,8 +5650,7 @@ let scanned_resource_identifiers_of_xml i =
 
 let scan_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PARTIAL" -> PARTIAL | "FULL" -> FULL | _ -> failwith "unknown enum value"
-    : scan_type)
+  (match s with "PARTIAL" -> PARTIAL | "FULL" -> FULL | _ -> Unknown_value s : scan_type)
 
 let s3_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -5802,7 +5796,7 @@ let requires_recreation_of_xml i =
    | "Always" -> Always
    | "Conditionally" -> Conditionally
    | "Never" -> Never
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : requires_recreation)
 
 let resource_property_path_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5814,12 +5808,12 @@ let before_value_from_of_xml i =
   (match s with
    | "ACTUAL_STATE" -> ACTUAL_STATE
    | "PREVIOUS_DEPLOYMENT_STATE" -> PREVIOUS_DEPLOYMENT_STATE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : before_value_from)
 
 let after_value_from_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "TEMPLATE" -> TEMPLATE | _ -> failwith "unknown enum value" : after_value_from)
+  (match s with "TEMPLATE" -> TEMPLATE | _ -> Unknown_value s : after_value_from)
 
 let resource_drift_previous_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let resource_drift_actual_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5864,7 +5858,7 @@ let attribute_change_type_of_xml i =
    | "Modify" -> Modify
    | "Remove" -> Remove
    | "Add" -> Add
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : attribute_change_type)
 
 let resource_target_definition_of_xml i =
@@ -5974,7 +5968,7 @@ let resource_scan_status_of_xml i =
    | "COMPLETE" -> COMPLETE
    | "FAILED" -> FAILED
    | "IN_PROGRESS" -> IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : resource_scan_status)
 
 let resource_scan_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -6123,7 +6117,7 @@ let drift_ignored_reason_of_xml i =
   (match s with
    | "WRITE_ONLY_PROPERTY" -> WRITE_ONLY_PROPERTY
    | "MANAGED_BY_AWS" -> MANAGED_BY_AWS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : drift_ignored_reason)
 
 let resource_drift_ignored_attribute_of_xml i =
@@ -6158,7 +6152,7 @@ let generated_template_resource_status_of_xml i =
    | "FAILED" -> FAILED
    | "IN_PROGRESS" -> IN_PROGRESS
    | "PENDING" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : generated_template_resource_status)
 
 let resource_detail_of_xml i =
@@ -6247,7 +6241,7 @@ let resource_details_of_xml i =
 
 let evaluation_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Dynamic" -> Dynamic | "Static" -> Static | _ -> failwith "unknown enum value"
+  (match s with "Dynamic" -> Dynamic | "Static" -> Static | _ -> Unknown_value s
     : evaluation_type)
 
 let change_source_of_xml i =
@@ -6259,7 +6253,7 @@ let change_source_of_xml i =
    | "ResourceAttribute" -> ResourceAttribute
    | "ParameterReference" -> ParameterReference
    | "ResourceReference" -> ResourceReference
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_source)
 
 let causing_entity_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -6317,7 +6311,7 @@ let policy_action_of_xml i =
    | "Snapshot" -> Snapshot
    | "Retain" -> Retain
    | "Delete" -> Delete
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : policy_action)
 
 let change_action_of_xml i =
@@ -6329,7 +6323,7 @@ let change_action_of_xml i =
    | "Remove" -> Remove
    | "Modify" -> Modify
    | "Add" -> Add
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_action)
 
 let replacement_of_xml i =
@@ -6338,7 +6332,7 @@ let replacement_of_xml i =
    | "Conditional" -> Conditional
    | "False" -> False
    | "True" -> True
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : replacement)
 
 let before_context_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -6562,7 +6556,7 @@ let registration_status_of_xml i =
    | "FAILED" -> FAILED
    | "IN_PROGRESS" -> IN_PROGRESS
    | "COMPLETE" -> COMPLETE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : registration_status)
 
 let register_type_output_of_xml i =
@@ -6713,7 +6707,7 @@ let operation_status_of_xml i =
    | "SUCCESS" -> SUCCESS
    | "IN_PROGRESS" -> IN_PROGRESS
    | "PENDING" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : operation_status)
 
 let handler_error_code_of_xml i =
@@ -6738,7 +6732,7 @@ let handler_error_code_of_xml i =
    | "AccessDenied" -> AccessDenied
    | "InvalidRequest" -> InvalidRequest
    | "NotUpdatable" -> NotUpdatable
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : handler_error_code)
 
 let record_handler_progress_input_of_xml i =
@@ -6809,7 +6803,8 @@ let record_handler_progress_input_of_xml i =
      error_code = ( ! ) r_error_code;
      status_message = ( ! ) r_status_message;
      current_operation_status = ( ! ) r_current_operation_status;
-     operation_status = Smaws_Lib.Xml.Parse.required "OperationStatus" (( ! ) r_operation_status) i;
+     operation_status =
+       Stdlib.Option.value (( ! ) r_operation_status) ~default:(Unknown_value "" : operation_status);
      bearer_token = Stdlib.Option.value (( ! ) r_bearer_token) ~default:"";
    }
     : record_handler_progress_input)
@@ -6838,10 +6833,7 @@ let invalid_state_transition_exception_of_xml i =
 
 let publisher_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "UNVERIFIED" -> UNVERIFIED
-   | "VERIFIED" -> VERIFIED
-   | _ -> failwith "unknown enum value"
+  (match s with "UNVERIFIED" -> UNVERIFIED | "VERIFIED" -> VERIFIED | _ -> Unknown_value s
     : publisher_status)
 
 let publisher_profile_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -6899,7 +6891,7 @@ let provisioning_type_of_xml i =
    | "FULLY_MUTABLE" -> FULLY_MUTABLE
    | "IMMUTABLE" -> IMMUTABLE
    | "NON_PROVISIONABLE" -> NON_PROVISIONABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : provisioning_type)
 
 let parameter_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -6994,16 +6986,14 @@ let organization_status_of_xml i =
    | "DISABLED_PERMANENTLY" -> DISABLED_PERMANENTLY
    | "DISABLED" -> DISABLED
    | "ENABLED" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : organization_status)
 
 let optional_secure_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let operation_result_filter_name_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "OPERATION_RESULT_STATUS" -> OPERATION_RESULT_STATUS
-   | _ -> failwith "unknown enum value"
+  (match s with "OPERATION_RESULT_STATUS" -> OPERATION_RESULT_STATUS | _ -> Unknown_value s
     : operation_result_filter_name)
 
 let operation_result_filter_values_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -7037,7 +7027,7 @@ let beacon_stack_operation_status_of_xml i =
    | "FAILED" -> FAILED
    | "SUCCEEDED" -> SUCCEEDED
    | "IN_PROGRESS" -> IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : beacon_stack_operation_status)
 
 let event_type_of_xml i =
@@ -7048,7 +7038,7 @@ let event_type_of_xml i =
    | "VALIDATION_ERROR" -> VALIDATION_ERROR
    | "PROGRESS_EVENT" -> PROGRESS_EVENT
    | "STACK_EVENT" -> STACK_EVENT
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : event_type)
 
 let operation_event_of_xml i =
@@ -7295,7 +7285,7 @@ let on_stack_failure_of_xml i =
    | "DELETE" -> DELETE
    | "ROLLBACK" -> ROLLBACK
    | "DO_NOTHING" -> DO_NOTHING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : on_stack_failure)
 
 let on_failure_of_xml i =
@@ -7304,7 +7294,7 @@ let on_failure_of_xml i =
    | "DELETE" -> DELETE
    | "ROLLBACK" -> ROLLBACK
    | "DO_NOTHING" -> DO_NOTHING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : on_failure)
 
 let next_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -7349,7 +7339,7 @@ let list_types_output_of_xml i =
 
 let deprecated_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "DEPRECATED" -> DEPRECATED | "LIVE" -> LIVE | _ -> failwith "unknown enum value"
+  (match s with "DEPRECATED" -> DEPRECATED | "LIVE" -> LIVE | _ -> Unknown_value s
     : deprecated_status)
 
 let list_types_input_of_xml i =
@@ -8469,7 +8459,7 @@ let list_hook_results_target_type_of_xml i =
    | "RESOURCE" -> RESOURCE
    | "STACK" -> STACK
    | "CHANGE_SET" -> CHANGE_SET
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : list_hook_results_target_type)
 
 let hook_result_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -8805,7 +8795,7 @@ let execution_status_of_xml i =
    | "EXECUTE_IN_PROGRESS" -> EXECUTE_IN_PROGRESS
    | "AVAILABLE" -> AVAILABLE
    | "UNAVAILABLE" -> UNAVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : execution_status)
 
 let change_set_status_of_xml i =
@@ -8819,7 +8809,7 @@ let change_set_status_of_xml i =
    | "CREATE_COMPLETE" -> CREATE_COMPLETE
    | "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
    | "CREATE_PENDING" -> CREATE_PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_set_status)
 
 let change_set_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -9108,7 +9098,7 @@ let hook_target_type_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let hook_target_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "RESOURCE" -> RESOURCE | _ -> failwith "unknown enum value" : hook_target_type)
+  (match s with "RESOURCE" -> RESOURCE | _ -> Unknown_value s : hook_target_type)
 
 let hook_target_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -9119,7 +9109,7 @@ let hook_target_action_of_xml i =
    | "DELETE" -> DELETE
    | "UPDATE" -> UPDATE
    | "CREATE" -> CREATE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : hook_target_action)
 
 let hook_target_of_xml i =
@@ -9156,10 +9146,11 @@ let hook_target_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     action = Smaws_Lib.Xml.Parse.required "Action" (( ! ) r_action) i;
+     action = Stdlib.Option.value (( ! ) r_action) ~default:(Unknown_value "" : hook_target_action);
      target_id = Stdlib.Option.value (( ! ) r_target_id) ~default:"";
      target_type_name = Stdlib.Option.value (( ! ) r_target_type_name) ~default:"";
-     target_type = Smaws_Lib.Xml.Parse.required "TargetType" (( ! ) r_target_type) i;
+     target_type =
+       Stdlib.Option.value (( ! ) r_target_type) ~default:(Unknown_value "" : hook_target_type);
    }
     : hook_target)
 
@@ -9426,7 +9417,7 @@ let annotation_status_of_xml i =
    | "SKIPPED" -> SKIPPED
    | "FAILED" -> FAILED
    | "PASSED" -> PASSED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : annotation_status)
 
 let annotation_remediation_link_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -9439,7 +9430,7 @@ let annotation_severity_level_of_xml i =
    | "MEDIUM" -> MEDIUM
    | "LOW" -> LOW
    | "INFORMATIONAL" -> INFORMATIONAL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : annotation_severity_level)
 
 let annotation_of_xml i =
@@ -9880,7 +9871,23 @@ let detect_stack_resource_drift_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      stack_resource_drift =
-       Smaws_Lib.Xml.Parse.required "StackResourceDrift" (( ! ) r_stack_resource_drift) i;
+       Stdlib.Option.value (( ! ) r_stack_resource_drift)
+         ~default:
+           ({
+              drift_status_reason = None;
+              module_info = None;
+              timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              stack_resource_drift_status = (Unknown_value "" : stack_resource_drift_status);
+              property_differences = None;
+              actual_properties = None;
+              expected_properties = None;
+              resource_type = "";
+              physical_resource_id_context = None;
+              physical_resource_id = None;
+              logical_resource_id = "";
+              stack_id = "";
+            }
+             : stack_resource_drift);
    }
     : detect_stack_resource_drift_output)
 
@@ -10797,7 +10804,9 @@ let describe_stack_drift_detection_status_output_of_xml i =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      drifted_stack_resource_count = ( ! ) r_drifted_stack_resource_count;
      detection_status_reason = ( ! ) r_detection_status_reason;
-     detection_status = Smaws_Lib.Xml.Parse.required "DetectionStatus" (( ! ) r_detection_status) i;
+     detection_status =
+       Stdlib.Option.value (( ! ) r_detection_status)
+         ~default:(Unknown_value "" : stack_drift_detection_status);
      stack_drift_status = ( ! ) r_stack_drift_status;
      stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"";
      stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
@@ -11202,7 +11211,7 @@ let describe_events_input_of_xml i =
 
 let change_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Resource" -> Resource | _ -> failwith "unknown enum value" : change_type)
+  (match s with "Resource" -> Resource | _ -> Unknown_value s : change_type)
 
 let change_of_xml i =
   let r_resource_change = ref None in
@@ -11238,8 +11247,7 @@ let changes_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ ->
 
 let deployment_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "REVERT_DRIFT" -> REVERT_DRIFT | _ -> failwith "unknown enum value"
-    : deployment_mode)
+  (match s with "REVERT_DRIFT" -> REVERT_DRIFT | _ -> Unknown_value s : deployment_mode)
 
 let describe_change_set_output_of_xml i =
   let r_deployment_config = ref None in
@@ -11634,7 +11642,7 @@ let change_set_hooks_status_of_xml i =
    | "UNAVAILABLE" -> UNAVAILABLE
    | "PLANNED" -> PLANNED
    | "PLANNING" -> PLANNING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_set_hooks_status)
 
 let describe_change_set_hooks_output_of_xml i =
@@ -12685,7 +12693,7 @@ let change_set_type_of_xml i =
    | "IMPORT" -> IMPORT
    | "UPDATE" -> UPDATE
    | "CREATE" -> CREATE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_set_type)
 
 let create_change_set_input_of_xml i =

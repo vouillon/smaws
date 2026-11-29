@@ -76,7 +76,10 @@ type nonrec service_action_name = string [@@ocaml.doc ""]
 
 type nonrec service_action_description = string [@@ocaml.doc ""]
 
-type nonrec service_action_definition_type = SsmAutomation [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_action_definition_type =
+  | SsmAutomation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_action_summary = {
   definition_type : service_action_definition_type option;
@@ -95,6 +98,7 @@ type nonrec service_action_definition_key =
   | AssumeRole [@ocaml.doc ""]
   | Version [@ocaml.doc ""]
   | Name [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_action_definition_map =
@@ -149,6 +153,7 @@ type nonrec stack_set_operation_type =
   | DELETE [@ocaml.doc ""]
   | UPDATE [@ocaml.doc ""]
   | CREATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_provisioning_preferences = {
@@ -262,13 +267,17 @@ type nonrec provisioning_artifact_type =
   | MARKETPLACE_CAR [@ocaml.doc ""]
   | MARKETPLACE_AMI [@ocaml.doc ""]
   | CLOUD_FORMATION_TEMPLATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec creation_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec provisioning_artifact_active = bool [@@ocaml.doc ""]
 
-type nonrec provisioning_artifact_guidance = DEPRECATED [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec provisioning_artifact_guidance =
+  | DEPRECATED [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_revision = string [@@ocaml.doc ""]
@@ -313,7 +322,11 @@ type nonrec provisioning_artifact_info =
   (provisioning_artifact_info_key * provisioning_artifact_info_value) list
 [@@ocaml.doc ""]
 
-type nonrec status = FAILED [@ocaml.doc ""] | CREATING [@ocaml.doc ""] | AVAILABLE [@ocaml.doc ""]
+type nonrec status =
+  | FAILED [@ocaml.doc ""]
+  | CREATING [@ocaml.doc ""]
+  | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_provisioning_artifact_output = {
@@ -354,7 +367,11 @@ type nonrec update_provisioning_artifact_input = {
 
 type nonrec property_value = string [@@ocaml.doc ""]
 
-type nonrec property_key = LaunchRole [@ocaml.doc ""] | Owner [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec property_key =
+  | LaunchRole [@ocaml.doc ""]
+  | Owner [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec provisioned_product_properties = (property_key * property_value) list [@@ocaml.doc ""]
 
@@ -364,6 +381,7 @@ type nonrec record_status =
   | IN_PROGRESS_IN_ERROR [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_provisioned_product_properties_output = {
@@ -561,6 +579,7 @@ type nonrec product_type =
   | TERRAFORM_OPEN_SOURCE [@ocaml.doc ""]
   | MARKETPLACE [@ocaml.doc ""]
   | CLOUD_FORMATION_TEMPLATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec product_view_distributor = string [@@ocaml.doc ""]
@@ -609,7 +628,10 @@ type nonrec product_view_summary = {
 
 type nonrec resource_ar_n = string [@@ocaml.doc ""]
 
-type nonrec source_type = CODESTAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec source_type =
+  | CODESTAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec code_star_connection_arn = string [@@ocaml.doc ""]
 
@@ -643,7 +665,11 @@ type nonrec source_connection_parameters = {
 
 type nonrec last_sync_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec last_sync_status = FAILED [@ocaml.doc ""] | SUCCEEDED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec last_sync_status =
+  | FAILED [@ocaml.doc ""]
+  | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec last_sync_status_message = string [@@ocaml.doc ""]
 
@@ -767,6 +793,7 @@ type nonrec share_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_STARTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_portfolio_share_output = {
@@ -785,6 +812,7 @@ type nonrec organization_node_type =
   | ACCOUNT [@ocaml.doc ""]
   | ORGANIZATIONAL_UNIT [@ocaml.doc ""]
   | ORGANIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_node_value = string [@@ocaml.doc ""]
@@ -1015,6 +1043,7 @@ type nonrec stack_instance_status =
   | INOPERABLE [@ocaml.doc ""]
   | OUTDATED [@ocaml.doc ""]
   | CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_instance = {
@@ -1051,7 +1080,10 @@ type nonrec stack_instances = stack_instance list [@@ocaml.doc ""]
 
 type nonrec provisioning_artifact_property_value = string [@@ocaml.doc ""]
 
-type nonrec provisioning_artifact_property_name = Id [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec provisioning_artifact_property_name =
+  | Id [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec source_provisioning_artifact_properties_map =
   (provisioning_artifact_property_name * provisioning_artifact_property_value) list
@@ -1061,7 +1093,11 @@ type nonrec source_provisioning_artifact_properties =
   source_provisioning_artifact_properties_map list
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_field = string [@@ocaml.doc ""]
 
@@ -1111,6 +1147,7 @@ type nonrec service_action_association_error_code =
   | LimitExceededException [@ocaml.doc ""]
   | InternalFailure [@ocaml.doc ""]
   | DuplicateResourceException [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec search_provisioned_products_page_size = int [@@ocaml.doc ""]
@@ -1121,6 +1158,7 @@ type nonrec provisioned_product_status =
   | TAINTED [@ocaml.doc ""]
   | UNDER_CHANGE [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provisioned_product_status_message = string [@@ocaml.doc ""]
@@ -1211,6 +1249,7 @@ type nonrec access_level_filter_key =
   | USER [@ocaml.doc ""]
   | ROLE [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_level_filter_value = string [@@ocaml.doc ""]
@@ -1233,7 +1272,10 @@ type nonrec provisioned_product_view_filter_value = string [@@ocaml.doc ""]
 type nonrec provisioned_product_view_filter_values = provisioned_product_view_filter_value list
 [@@ocaml.doc ""]
 
-type nonrec provisioned_product_view_filter_by = SearchQuery [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec provisioned_product_view_filter_by =
+  | SearchQuery [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec provisioned_product_filters =
   (provisioned_product_view_filter_by * provisioned_product_view_filter_values) list
@@ -1312,6 +1354,7 @@ type nonrec product_view_filter_by =
   | ProductType [@ocaml.doc ""]
   | Owner [@ocaml.doc ""]
   | FullTextSearch [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec product_view_filters = (product_view_filter_by * product_view_filter_values) list
@@ -1323,6 +1366,7 @@ type nonrec product_view_sort_by =
   | CreationDate [@ocaml.doc ""]
   | VersionCount [@ocaml.doc ""]
   | Title [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec search_products_input = {
@@ -1359,7 +1403,10 @@ type nonrec search_products_as_admin_output = {
 
 type nonrec page_size = int [@@ocaml.doc ""]
 
-type nonrec product_source = ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec product_source =
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec search_products_as_admin_input = {
   product_source : product_source option; [@ocaml.doc "Access level of the source of the product."]
@@ -1393,6 +1440,7 @@ type nonrec resource_attribute =
   | CREATIONPOLICY [@ocaml.doc ""]
   | METADATA [@ocaml.doc ""]
   | PROPERTIES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scope = resource_attribute list [@@ocaml.doc ""]
@@ -1491,6 +1539,7 @@ type nonrec requires_recreation =
   | ALWAYS [@ocaml.doc ""]
   | CONDITIONALLY [@ocaml.doc ""]
   | NEVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_target_definition = {
@@ -1535,7 +1584,11 @@ type nonrec resource_detail = {
 
 type nonrec resource_details = resource_detail list [@@ocaml.doc ""]
 
-type nonrec change_action = REMOVE [@ocaml.doc ""] | MODIFY [@ocaml.doc ""] | ADD [@ocaml.doc ""]
+type nonrec change_action =
+  | REMOVE [@ocaml.doc ""]
+  | MODIFY [@ocaml.doc ""]
+  | ADD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec logical_resource_id = string [@@ocaml.doc ""]
@@ -1548,9 +1601,14 @@ type nonrec replacement =
   | CONDITIONAL [@ocaml.doc ""]
   | FALSE [@ocaml.doc ""]
   | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec evaluation_type = DYNAMIC [@ocaml.doc ""] | STATIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec evaluation_type =
+  | DYNAMIC [@ocaml.doc ""]
+  | STATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec causing_entity = string [@@ocaml.doc ""]
 
@@ -1593,6 +1651,7 @@ type nonrec portfolio_share_type =
   | AWS_ORGANIZATIONS [@ocaml.doc ""]
   | AWS_SERVICECATALOG [@ocaml.doc ""]
   | IMPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reject_portfolio_share_input = {
@@ -1899,7 +1958,10 @@ type nonrec provisioning_artifact_details = provisioning_artifact_detail list [@
 
 type nonrec provisioned_product_plan_name = string [@@ocaml.doc ""]
 
-type nonrec provisioned_product_plan_type = CLOUDFORMATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec provisioned_product_plan_type =
+  | CLOUDFORMATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec provisioned_product_plan_summary = {
   provisioning_artifact_id : id option; [@ocaml.doc "The identifier of the provisioning artifact."]
@@ -1921,6 +1983,7 @@ type nonrec provisioned_product_plan_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_SUCCESS [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notification_arn = string [@@ocaml.doc ""]
@@ -2006,7 +2069,11 @@ type nonrec product_arn = string [@@ocaml.doc ""]
 
 type nonrec principal_ar_n = string [@@ocaml.doc ""]
 
-type nonrec principal_type = IAM_PATTERN [@ocaml.doc ""] | IAM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec principal_type =
+  | IAM_PATTERN [@ocaml.doc ""]
+  | IAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec principal = {
   principal_type : principal_type option;
@@ -2031,6 +2098,7 @@ type nonrec describe_portfolio_share_type =
   | ORGANIZATIONAL_UNIT [@ocaml.doc ""]
   | ORGANIZATION [@ocaml.doc ""]
   | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
@@ -2073,7 +2141,10 @@ type nonrec notify_update_provisioned_product_engine_workflow_result_output = un
 
 type nonrec engine_workflow_token = string [@@ocaml.doc ""]
 
-type nonrec engine_workflow_status = FAILED [@ocaml.doc ""] | SUCCEEDED [@ocaml.doc ""]
+type nonrec engine_workflow_status =
+  | FAILED [@ocaml.doc ""]
+  | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec engine_workflow_failure_reason = string [@@ocaml.doc ""]
@@ -2680,6 +2751,7 @@ type nonrec access_status =
   | DISABLED [@ocaml.doc ""]
   | UNDER_CHANGE [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_aws_organizations_access_status_output = {
@@ -3186,6 +3258,7 @@ type nonrec copy_product_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_copy_product_status_output = {
@@ -3599,7 +3672,10 @@ type nonrec copy_product_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec copy_option = CopyTags [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec copy_option =
+  | CopyTags [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec copy_options = copy_option list [@@ocaml.doc ""]
 

@@ -26,12 +26,16 @@ type nonrec xml_string_max_len1023 = string [@@ocaml.doc ""]
 
 type nonrec xml_string = string [@@ocaml.doc ""]
 
-type nonrec warm_pool_status = PendingDelete [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec warm_pool_status =
+  | PendingDelete [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec warm_pool_state =
   | Hibernated [@ocaml.doc ""]
   | Running [@ocaml.doc ""]
   | Stopped [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec warm_pool_size = int [@@ocaml.doc ""]
@@ -142,6 +146,7 @@ type nonrec cpu_manufacturer =
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | INTEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cpu_manufacturers = cpu_manufacturer list [@@ocaml.doc ""]
@@ -161,7 +166,10 @@ type nonrec excluded_instance = string [@@ocaml.doc ""]
 
 type nonrec excluded_instance_types = excluded_instance list [@@ocaml.doc ""]
 
-type nonrec instance_generation = PREVIOUS [@ocaml.doc ""] | CURRENT [@ocaml.doc ""]
+type nonrec instance_generation =
+  | PREVIOUS [@ocaml.doc ""]
+  | CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_generations = instance_generation list [@@ocaml.doc ""]
@@ -170,12 +178,14 @@ type nonrec bare_metal =
   | REQUIRED [@ocaml.doc ""]
   | EXCLUDED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec burstable_performance =
   | REQUIRED [@ocaml.doc ""]
   | EXCLUDED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nullable_boolean = bool [@@ocaml.doc ""]
@@ -193,9 +203,14 @@ type nonrec local_storage =
   | REQUIRED [@ocaml.doc ""]
   | EXCLUDED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec local_storage_type = SSD [@ocaml.doc ""] | HDD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec local_storage_type =
+  | SSD [@ocaml.doc ""]
+  | HDD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec local_storage_types = local_storage_type list [@@ocaml.doc ""]
 
@@ -221,6 +236,7 @@ type nonrec accelerator_type =
   | INFERENCE [@ocaml.doc ""]
   | FPGA [@ocaml.doc ""]
   | GPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_types = accelerator_type list [@@ocaml.doc ""]
@@ -239,6 +255,7 @@ type nonrec accelerator_manufacturer =
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | NVIDIA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_manufacturers = accelerator_manufacturer list [@@ocaml.doc ""]
@@ -251,6 +268,7 @@ type nonrec accelerator_name =
   | K80 [@ocaml.doc ""]
   | V100 [@ocaml.doc ""]
   | A100 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_names = accelerator_name list [@@ocaml.doc ""]
@@ -843,6 +861,7 @@ type nonrec capacity_distribution_strategy =
   | RESERVATIONS_THEN_BALANCED [@ocaml.doc ""]
   | BALANCED_BEST_EFFORT [@ocaml.doc ""]
   | BALANCED_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_distribution = {
@@ -864,6 +883,7 @@ type nonrec availability_zone_distribution = {
 type nonrec impaired_zone_health_check_behavior =
   | IgnoreUnhealthy [@ocaml.doc ""]
   | ReplaceUnhealthy [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec availability_zone_impairment_policy = {
@@ -888,6 +908,7 @@ type nonrec capacity_reservation_preference =
   | None_ [@ocaml.doc ""]
   | CapacityReservationsFirst [@ocaml.doc ""]
   | CapacityReservationsOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ascii_string_max_len255 = string [@@ocaml.doc ""]
@@ -927,7 +948,11 @@ type nonrec capacity_reservation_specification = {
    [none] for {!type-capacity_reservation_specification.capacity_reservation_preference}, do not \
    specify a {!type-capacity_reservation_specification.capacity_reservation_target}."]
 
-type nonrec retention_action = Terminate [@ocaml.doc ""] | Retain [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec retention_action =
+  | Terminate [@ocaml.doc ""]
+  | Retain [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec retention_triggers = {
   terminate_hook_abandon : retention_action option;
@@ -967,6 +992,7 @@ type nonrec deletion_protection =
   | PreventAllDeletion [@ocaml.doc ""]
   | PreventForceDeletion [@ocaml.doc ""]
   | None_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_auto_scaling_group_type = {
@@ -1290,6 +1316,7 @@ type nonrec scaling_activity_status_code =
   | WaitingForSpotInstanceId [@ocaml.doc ""]
   | WaitingForSpotInstanceRequestId [@ocaml.doc ""]
   | PendingSpotBidPlacement [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec progress = int [@@ocaml.doc ""]
@@ -1455,6 +1482,7 @@ type nonrec metric_type =
   | ASGAverageNetworkOut [@ocaml.doc ""]
   | ASGAverageNetworkIn [@ocaml.doc ""]
   | ASGAverageCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predefined_metric_specification = {
@@ -1497,6 +1525,7 @@ type nonrec metric_statistic =
   | Maximum [@ocaml.doc ""]
   | Minimum [@ocaml.doc ""]
   | Average [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customized_metric_specification = {
@@ -1708,7 +1737,10 @@ type nonrec step_adjustment = {
 
 type nonrec step_adjustments = step_adjustment list [@@ocaml.doc ""]
 
-type nonrec refresh_strategy = ReplaceRootVolume [@ocaml.doc ""] | Rolling [@ocaml.doc ""]
+type nonrec refresh_strategy =
+  | ReplaceRootVolume [@ocaml.doc ""]
+  | Rolling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec desired_configuration = {
@@ -1752,12 +1784,14 @@ type nonrec scale_in_protected_instances =
   | Wait [@ocaml.doc ""]
   | Ignore [@ocaml.doc ""]
   | Refresh [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec standby_instances =
   | Wait [@ocaml.doc ""]
   | Ignore [@ocaml.doc ""]
   | Terminate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alarm_list = xml_string_max_len255 list [@@ocaml.doc ""]
@@ -2112,6 +2146,7 @@ type nonrec predefined_metric_pair_type =
   | ASGNetworkOut [@ocaml.doc ""]
   | ASGNetworkIn [@ocaml.doc ""]
   | ASGCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_predefined_metric_pair = {
@@ -2149,6 +2184,7 @@ type nonrec predefined_scaling_metric_type =
   | ASGAverageNetworkOut [@ocaml.doc ""]
   | ASGAverageNetworkIn [@ocaml.doc ""]
   | ASGAverageCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_predefined_scaling_metric = {
@@ -2183,6 +2219,7 @@ type nonrec predefined_load_metric_type =
   | ASGTotalNetworkOut [@ocaml.doc ""]
   | ASGTotalNetworkIn [@ocaml.doc ""]
   | ASGTotalCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_predefined_load_metric = {
@@ -2377,6 +2414,7 @@ type nonrec predictive_scaling_metric_specifications = predictive_scaling_metric
 type nonrec predictive_scaling_mode =
   | ForecastOnly [@ocaml.doc ""]
   | ForecastAndScale [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_scheduling_buffer_time = int [@@ocaml.doc ""]
@@ -2384,6 +2422,7 @@ type nonrec predictive_scaling_scheduling_buffer_time = int [@@ocaml.doc ""]
 type nonrec predictive_scaling_max_capacity_breach_behavior =
   | IncreaseMaxCapacity [@ocaml.doc ""]
   | HonorMaxCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec predictive_scaling_max_capacity_buffer = int [@@ocaml.doc ""]
@@ -2584,7 +2623,10 @@ type nonrec rollback_details = {
 }
 [@@ocaml.doc "Details about an instance refresh rollback."]
 
-type nonrec retry_strategy = NONE [@ocaml.doc ""] | RETRY_WITH_GROUP_CONFIGURATION [@ocaml.doc ""]
+type nonrec retry_strategy =
+  | NONE [@ocaml.doc ""]
+  | RETRY_WITH_GROUP_CONFIGURATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec requested_capacity = int [@@ocaml.doc ""]
@@ -3071,6 +3113,7 @@ type nonrec lifecycle_state =
   | PENDING_PROCEED [@ocaml.doc ""]
   | PENDING_WAIT [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_timeout = int [@@ocaml.doc ""]
@@ -3394,11 +3437,15 @@ type nonrec associate_public_ip_address = bool [@@ocaml.doc ""]
 type nonrec instance_metadata_http_tokens_state =
   | Required [@ocaml.doc ""]
   | Optional [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_http_put_response_hop_limit = int [@@ocaml.doc ""]
 
-type nonrec instance_metadata_endpoint_state = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec instance_metadata_endpoint_state =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_metadata_options = {
@@ -3641,6 +3688,7 @@ type nonrec instance_refresh_status =
   | Successful [@ocaml.doc ""]
   | InProgress [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_refresh = {

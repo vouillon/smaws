@@ -20,7 +20,7 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let subscription_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRODUCTION" -> PRODUCTION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubscriptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubscriptionType")
      : subscription_type)
     : subscription_type)
@@ -216,7 +216,7 @@ let hsm_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "RUNNING" -> RUNNING
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HsmStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HsmStatus")
      : hsm_status)
     : hsm_status)
@@ -236,7 +236,7 @@ let client_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "5.3" -> FIVE_THREE
     | `String "5.1" -> FIVE_ONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClientVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientVersion")
      : client_version)
     : client_version)
@@ -245,7 +245,10 @@ let get_config_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      hapg_list = value_for_key_or ~default:[] hapg_list_of_yojson "HapgList" _list path;
-     client_version = value_for_key client_version_of_yojson "ClientVersion" _list path;
+     client_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : client_version)
+         client_version_of_yojson "ClientVersion" _list path;
      client_arn = value_for_key_or ~default:"" client_arn_of_yojson "ClientArn" _list path;
    }
     : get_config_request)
@@ -328,7 +331,7 @@ let cloud_hsm_object_state_of_yojson (tree : t) path =
     | `String "DEGRADED" -> DEGRADED
     | `String "UPDATING" -> UPDATING
     | `String "READY" -> READY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CloudHsmObjectState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CloudHsmObjectState")
      : cloud_hsm_object_state)
     : cloud_hsm_object_state)
@@ -417,7 +420,10 @@ let create_hsm_request_of_yojson tree path =
   ({
      syslog_ip = option_of_yojson (value_for_key ip_address_of_yojson "SyslogIp") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     subscription_type = value_for_key subscription_type_of_yojson "SubscriptionType" _list path;
+     subscription_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : subscription_type)
+         subscription_type_of_yojson "SubscriptionType" _list path;
      external_id = option_of_yojson (value_for_key external_id_of_yojson "ExternalId") _list path;
      iam_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "IamRoleArn" _list path;
      eni_ip = option_of_yojson (value_for_key ip_address_of_yojson "EniIp") _list path;

@@ -9,6 +9,7 @@ let usage_record_result_status_to_yojson (x : usage_record_result_status) =
   | DUPLICATE_RECORD -> `String "DuplicateRecord"
   | CUSTOMER_NOT_SUBSCRIBED -> `String "CustomerNotSubscribed"
   | SUCCESS -> `String "Success"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let customer_identifier_to_yojson = string_to_yojson

@@ -25,7 +25,7 @@ let authentication_type_of_yojson (tree : t) path =
     | `String "iam" -> IAM
     | `String "no-password" -> NO_PASSWORD
     | `String "password" -> PASSWORD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AuthenticationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuthenticationType")
      : authentication_type)
     : authentication_type)
@@ -72,8 +72,7 @@ let input_authentication_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "iam" -> IAM
     | `String "password" -> PASSWORD
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InputAuthenticationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InputAuthenticationType")
      : input_authentication_type)
     : input_authentication_type)
@@ -137,7 +136,7 @@ let network_type_of_yojson (tree : t) path =
     | `String "dual_stack" -> DUAL_STACK
     | `String "ipv6" -> IPV6
     | `String "ipv4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -227,7 +226,7 @@ let update_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "uncoordinated" -> UNCOORDINATED
     | `String "coordinated" -> COORDINATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpdateStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateStrategy")
      : update_strategy)
     : update_strategy)
@@ -398,7 +397,7 @@ let service_update_status_of_yojson (tree : t) path =
     | `String "complete" -> COMPLETE
     | `String "in-progress" -> IN_PROGRESS
     | `String "available" -> NOT_APPLIED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceUpdateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceUpdateStatus")
      : service_update_status)
     : service_update_status)
@@ -470,7 +469,7 @@ let az_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "multiaz" -> MultiAZ
     | `String "singleaz" -> SingleAZ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AZStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AZStatus")
      : az_status)
     : az_status)
@@ -491,7 +490,7 @@ let data_tiering_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "false" -> FALSE
     | `String "true" -> TRUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataTieringStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataTieringStatus")
      : data_tiering_status)
     : data_tiering_status)
@@ -500,7 +499,7 @@ let ip_discovery_of_yojson (tree : t) path =
   ((match tree with
     | `String "ipv6" -> IPV6
     | `String "ipv4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpDiscovery" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpDiscovery")
      : ip_discovery)
     : ip_discovery)
@@ -836,7 +835,7 @@ let source_type_of_yojson (tree : t) path =
     | `String "subnet-group" -> Subnet_group
     | `String "parameter-group" -> Parameter_group
     | `String "node" -> Node
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SourceType")
      : source_type)
     : source_type)
@@ -934,7 +933,7 @@ let shard_not_found_fault_of_yojson tree path =
 let service_update_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "security-update" -> SECURITY_UPDATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceUpdateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceUpdateType")
      : service_update_type)
     : service_update_type)

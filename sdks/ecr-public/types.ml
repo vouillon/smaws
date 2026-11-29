@@ -617,6 +617,7 @@ type nonrec registry_alias_status =
   | REJECTED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec primary_registry_alias_flag = bool [@@ocaml.doc ""]
@@ -995,6 +996,7 @@ type nonrec image_failure_code =
   | ImageTagDoesNotMatchDigest [@ocaml.doc ""]
   | InvalidImageTag [@ocaml.doc ""]
   | InvalidImageDigest [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_failure_reason = string [@@ocaml.doc ""]
@@ -1031,7 +1033,10 @@ type nonrec batch_delete_image_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec layer_availability = UNAVAILABLE [@ocaml.doc ""] | AVAILABLE [@ocaml.doc ""]
+type nonrec layer_availability =
+  | UNAVAILABLE [@ocaml.doc ""]
+  | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec layer_size_in_bytes = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1055,6 +1060,7 @@ type nonrec batched_operation_layer_digest = string [@@ocaml.doc ""]
 type nonrec layer_failure_code =
   | MissingLayerDigest [@ocaml.doc ""]
   | InvalidLayerDigest [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec layer_failure_reason = string [@@ocaml.doc ""]

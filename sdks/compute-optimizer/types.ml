@@ -38,7 +38,10 @@ type nonrec volume_configuration = {
 }
 [@@ocaml.doc "Describes the configuration of an Amazon Elastic Block Store (Amazon EBS) volume."]
 
-type nonrec ebs_finding = NOT_OPTIMIZED [@ocaml.doc ""] | OPTIMIZED [@ocaml.doc ""]
+type nonrec ebs_finding =
+  | NOT_OPTIMIZED [@ocaml.doc ""]
+  | OPTIMIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_metric_name =
@@ -48,9 +51,14 @@ type nonrec ebs_metric_name =
   | VOLUME_READ_BYTES_PER_SECOND [@ocaml.doc ""]
   | VOLUME_WRITE_OPS_PER_SECOND [@ocaml.doc ""]
   | VOLUME_READ_OPS_PER_SECOND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec metric_statistic = AVERAGE [@ocaml.doc ""] | MAXIMUM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec metric_statistic =
+  | AVERAGE [@ocaml.doc ""]
+  | MAXIMUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec metric_value = float [@@ocaml.doc ""]
 
@@ -108,7 +116,11 @@ type nonrec rank = int [@@ocaml.doc ""]
 
 type nonrec savings_opportunity_percentage = float [@@ocaml.doc ""]
 
-type nonrec currency = CNY [@ocaml.doc ""] | USD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency =
+  | CNY [@ocaml.doc ""]
+  | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec value = float [@@ocaml.doc ""]
 
@@ -214,12 +226,14 @@ type nonrec current_performance_risk =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | VERY_LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_savings_estimation_mode_source =
   | COST_OPTIMIZATION_HUB [@ocaml.doc ""]
   | COST_EXPLORER_RIGHTSIZING [@ocaml.doc ""]
   | PUBLIC_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_savings_estimation_mode = {
@@ -235,6 +249,7 @@ type nonrec look_back_period_preference =
   | DAYS_93 [@ocaml.doc ""]
   | DAYS_32 [@ocaml.doc ""]
   | DAYS_14 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_effective_recommendation_preferences = {
@@ -311,12 +326,14 @@ type nonrec very_low = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 type nonrec customizable_metric_name =
   | MEMORY_UTILIZATION [@ocaml.doc ""]
   | CPU_UTILIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customizable_metric_threshold =
   | P99_5 [@ocaml.doc ""]
   | P95 [@ocaml.doc ""]
   | P90 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customizable_metric_headroom =
@@ -324,6 +341,7 @@ type nonrec customizable_metric_headroom =
   | PERCENT_10 [@ocaml.doc ""]
   | PERCENT_20 [@ocaml.doc ""]
   | PERCENT_30 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customizable_metric_parameters = {
@@ -372,6 +390,7 @@ type nonrec metric_name =
   | EBS_READ_OPS_PER_SECOND [@ocaml.doc ""]
   | MEMORY [@ocaml.doc ""]
   | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec utilization_metric = {
@@ -465,6 +484,7 @@ type nonrec status =
   | PENDING [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_reason = string [@@ocaml.doc ""]
@@ -539,11 +559,13 @@ type nonrec finding =
   | OPTIMIZED [@ocaml.doc ""]
   | OVER_PROVISIONED [@ocaml.doc ""]
   | UNDER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec finding_reason_code =
   | MEMORY_UNDER_PROVISIONED [@ocaml.doc ""]
   | MEMORY_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reason_code_summary = {
@@ -594,6 +616,7 @@ type nonrec container_configurations = container_configuration list [@@ocaml.doc
 type nonrec auto_scaling_configuration =
   | TARGET_TRACKING_SCALING_MEMORY [@ocaml.doc ""]
   | TARGET_TRACKING_SCALING_CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_configuration = {
@@ -636,6 +659,7 @@ type nonrec scope_name =
   | RESOURCE_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
   | ORGANIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scope = {
@@ -677,6 +701,7 @@ type nonrec scope = {
 type nonrec savings_estimation_mode =
   | BEFORE_DISCOUNTS [@ocaml.doc ""]
   | AFTER_DISCOUNTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec destination_bucket = string [@@ocaml.doc ""]
@@ -732,6 +757,7 @@ type nonrec resource_type =
   | EBS_VOLUME [@ocaml.doc ""]
   | AUTO_SCALING_GROUP [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = { message : error_message option [@ocaml.doc ""] }
@@ -826,6 +852,7 @@ type nonrec idle_finding =
   | UNUSED [@ocaml.doc ""]
   | UNATTACHED [@ocaml.doc ""]
   | IDLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec idle_summary = {
@@ -853,6 +880,7 @@ type nonrec recommendation_source_type =
   | EBS_VOLUME [@ocaml.doc ""]
   | AUTO_SCALING_GROUP [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec high = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -889,6 +917,7 @@ type nonrec inferred_workload_type =
   | APACHE_HADOOP [@ocaml.doc ""]
   | APACHE_CASSANDRA [@ocaml.doc ""]
   | AMAZON_EMR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec inferred_workload_types = inferred_workload_type list [@@ocaml.doc ""]
@@ -964,10 +993,16 @@ type nonrec recommendation_source = {
 
 type nonrec recommendation_sources = recommendation_source list [@@ocaml.doc ""]
 
-type nonrec enhanced_infrastructure_metrics = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec enhanced_infrastructure_metrics =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec inferred_workload_types_preference = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec inferred_workload_types_preference =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec external_metrics_source =
@@ -975,6 +1010,7 @@ type nonrec external_metrics_source =
   | NEWRELIC [@ocaml.doc ""]
   | DYNATRACE [@ocaml.doc ""]
   | DATADOG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec external_metrics_preference = {
@@ -983,7 +1019,10 @@ type nonrec external_metrics_preference = {
 }
 [@@ocaml.doc "Describes the external metrics preferences for EC2 rightsizing recommendations."]
 
-type nonrec preferred_resource_name = EC2_INSTANCE_TYPES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec preferred_resource_name =
+  | EC2_INSTANCE_TYPES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec preferred_resource_value = string [@@ocaml.doc ""]
 
@@ -1073,7 +1112,10 @@ type nonrec recommendation_preferences_detail = {
 type nonrec recommendation_preferences_details = recommendation_preferences_detail list
 [@@ocaml.doc ""]
 
-type nonrec cpu_vendor_architecture = CURRENT [@ocaml.doc ""] | AWS_ARM64 [@ocaml.doc ""]
+type nonrec cpu_vendor_architecture =
+  | CURRENT [@ocaml.doc ""]
+  | AWS_ARM64 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cpu_vendor_architectures = cpu_vendor_architecture list [@@ocaml.doc ""]
@@ -1105,6 +1147,7 @@ type nonrec recommendation_preference_name =
   | EXTERNAL_METRICS_PREFERENCE [@ocaml.doc ""]
   | INFERRED_WORKLOAD_TYPES [@ocaml.doc ""]
   | ENHANCED_INFRASTRUCTURE_METRICS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recommendation_preference_names = recommendation_preference_name list [@@ocaml.doc ""]
@@ -1139,6 +1182,7 @@ type nonrec platform_difference =
   | STORAGE_INTERFACE [@ocaml.doc ""]
   | NETWORK_INTERFACE [@ocaml.doc ""]
   | HYPERVISOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec platform_differences = platform_difference list [@@ocaml.doc ""]
@@ -1175,6 +1219,7 @@ type nonrec migration_effort =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | VERY_LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_recommendation_option = {
@@ -1326,6 +1371,7 @@ type nonrec job_status =
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec creation_timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1390,6 +1436,7 @@ type nonrec rds_storage_finding_reason_code =
   | EBS_VOLUME_IOPS_OVER_PROVISIONED [@ocaml.doc ""]
   | EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED [@ocaml.doc ""]
   | EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_storage_finding_reason_codes = rds_storage_finding_reason_code list [@@ocaml.doc ""]
@@ -1399,12 +1446,14 @@ type nonrec rds_storage_finding =
   | OVER_PROVISIONED [@ocaml.doc ""]
   | UNDER_PROVISIONED [@ocaml.doc ""]
   | OPTIMIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_savings_estimation_mode_source =
   | COST_OPTIMIZATION_HUB [@ocaml.doc ""]
   | COST_EXPLORER_RIGHTSIZING [@ocaml.doc ""]
   | PUBLIC_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_savings_estimation_mode = {
@@ -1454,6 +1503,7 @@ type nonrec rds_instance_finding_reason_code =
   | EBS_IOPS_OVER_PROVISIONED [@ocaml.doc ""]
   | NETWORK_BANDWIDTH_OVER_PROVISIONED [@ocaml.doc ""]
   | CPU_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_instance_finding_reason_codes = rds_instance_finding_reason_code list
@@ -1463,6 +1513,7 @@ type nonrec rds_instance_finding =
   | OVER_PROVISIONED [@ocaml.doc ""]
   | UNDER_PROVISIONED [@ocaml.doc ""]
   | OPTIMIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_estimated_monthly_volume_io_ps_cost_variation =
@@ -1470,6 +1521,7 @@ type nonrec rds_estimated_monthly_volume_io_ps_cost_variation =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_effective_recommendation_preferences = {
@@ -1516,6 +1568,7 @@ type nonrec rdsdb_metric_name =
   | EBS_VOLUME_STORAGE_SPACE_UTILIZATION [@ocaml.doc ""]
   | MEMORY [@ocaml.doc ""]
   | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rds_database_projected_metric = {
@@ -1554,6 +1607,7 @@ type nonrec rdsdb_metric_statistic =
   | AVERAGE [@ocaml.doc ""]
   | MINIMUM [@ocaml.doc ""]
   | MAXIMUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rdsdb_utilization_metric = {
@@ -1638,13 +1692,18 @@ type nonrec current_db_instance_class = string [@@ocaml.doc ""]
 
 type nonrec db_cluster_identifier = string [@@ocaml.doc ""]
 
-type nonrec idle = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec idle =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rds_current_instance_performance_risk =
   | HIGH [@ocaml.doc ""]
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | VERY_LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_instance_class = string [@@ocaml.doc ""]
@@ -1745,6 +1804,7 @@ type nonrec rdsdb_recommendation_filter_name =
   | STORAGE_FINDING [@ocaml.doc ""]
   | INSTANCE_FINDING_REASON_CODE [@ocaml.doc ""]
   | INSTANCE_FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_value = string [@@ocaml.doc ""]
@@ -1925,9 +1985,14 @@ type nonrec period = int [@@ocaml.doc ""]
 type nonrec dimension =
   | SAVINGS_VALUE_AFTER_DISCOUNT [@ocaml.doc ""]
   | SAVINGS_VALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec order = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec order_by = {
   order : order option; [@ocaml.doc "The order to sort the recommendations."]
@@ -1955,7 +2020,10 @@ type nonrec mixed_instance_types = mixed_instance_type list [@@ocaml.doc ""]
 
 type nonrec min_size = int [@@ocaml.doc ""]
 
-type nonrec metric_source_provider = CloudWatchAppInsights [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec metric_source_provider =
+  | CloudWatchAppInsights [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec metric_provider_arn = string [@@ocaml.doc ""]
 
@@ -1991,13 +2059,18 @@ type nonrec license_edition =
   | FREE [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
   | ENTERPRISE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec license_name = SQLSERVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec license_name =
+  | SQLSERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec license_model =
   | BRING_YOUR_OWN_LICENSE [@ocaml.doc ""]
   | LICENSE_INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_configuration = {
@@ -2024,6 +2097,7 @@ type nonrec license_finding =
   | NOT_OPTIMIZED [@ocaml.doc ""]
   | OPTIMIZED [@ocaml.doc ""]
   | INSUFFICIENT_METRICS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_finding_reason_code =
@@ -2031,6 +2105,7 @@ type nonrec license_finding_reason_code =
   | LICENSE_OVER_PROVISIONED [@ocaml.doc ""]
   | CW_APP_INSIGHTS_ERROR [@ocaml.doc ""]
   | CW_APP_INSIGHTS_DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_finding_reason_codes = license_finding_reason_code list [@@ocaml.doc ""]
@@ -2101,6 +2176,7 @@ type nonrec license_recommendation_filter_name =
   | LICENSE_NAME [@ocaml.doc ""]
   | LICENSE_FINDING_REASON_CODE [@ocaml.doc ""]
   | LICENSE_FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec license_recommendation_filter = {
@@ -2169,6 +2245,7 @@ type nonrec lambda_savings_estimation_mode_source =
   | COST_OPTIMIZATION_HUB [@ocaml.doc ""]
   | COST_EXPLORER_RIGHTSIZING [@ocaml.doc ""]
   | PUBLIC_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_savings_estimation_mode = {
@@ -2179,10 +2256,16 @@ type nonrec lambda_savings_estimation_mode = {
 [@@ocaml.doc
   "Describes the savings estimation used for calculating savings opportunity for Lambda functions."]
 
-type nonrec lambda_function_metric_name = MEMORY [@ocaml.doc ""] | DURATION [@ocaml.doc ""]
+type nonrec lambda_function_metric_name =
+  | MEMORY [@ocaml.doc ""]
+  | DURATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec lambda_function_metric_statistic = AVERAGE [@ocaml.doc ""] | MAXIMUM [@ocaml.doc ""]
+type nonrec lambda_function_metric_statistic =
+  | AVERAGE [@ocaml.doc ""]
+  | MAXIMUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_function_utilization_metric = {
@@ -2223,6 +2306,7 @@ type nonrec lambda_function_recommendation_finding =
   | UNAVAILABLE [@ocaml.doc ""]
   | NOT_OPTIMIZED [@ocaml.doc ""]
   | OPTIMIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_function_recommendation_finding_reason_code =
@@ -2230,18 +2314,23 @@ type nonrec lambda_function_recommendation_finding_reason_code =
   | INSUFFICIENT_DATA [@ocaml.doc ""]
   | MEMORY_UNDER_PROVISIONED [@ocaml.doc ""]
   | MEMORY_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_function_recommendation_finding_reason_codes =
   lambda_function_recommendation_finding_reason_code list
 [@@ocaml.doc ""]
 
-type nonrec lambda_function_memory_metric_name = DURATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lambda_function_memory_metric_name =
+  | DURATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec lambda_function_memory_metric_statistic =
   | EXPECTED [@ocaml.doc ""]
   | UPPER_BOUND [@ocaml.doc ""]
   | LOWER_BOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_function_memory_projected_metric = {
@@ -2375,6 +2464,7 @@ type nonrec lambda_function_recommendations = lambda_function_recommendation lis
 type nonrec lambda_function_recommendation_filter_name =
   | FINDING_REASON_CODE [@ocaml.doc ""]
   | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lambda_function_recommendation_filter = {
@@ -2420,7 +2510,10 @@ type nonrec lambda_function_recommendation_filters = lambda_function_recommendat
 
 type nonrec job_ids = job_id list [@@ocaml.doc ""]
 
-type nonrec job_filter_name = JOB_STATUS [@ocaml.doc ""] | RESOURCE_TYPE [@ocaml.doc ""]
+type nonrec job_filter_name =
+  | JOB_STATUS [@ocaml.doc ""]
+  | RESOURCE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec job_filter = {
@@ -2460,12 +2553,14 @@ type nonrec instance_state =
   | SHUTTING_DOWN [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_savings_estimation_mode_source =
   | COST_OPTIMIZATION_HUB [@ocaml.doc ""]
   | COST_EXPLORER_RIGHTSIZING [@ocaml.doc ""]
   | PUBLIC_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_savings_estimation_mode = {
@@ -2504,6 +2599,7 @@ type nonrec instance_recommendation_finding_reason_code =
   | MEMORY_OVER_PROVISIONED [@ocaml.doc ""]
   | CPU_UNDER_PROVISIONED [@ocaml.doc ""]
   | CPU_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_recommendation_finding_reason_codes =
@@ -2575,6 +2671,7 @@ type nonrec external_metric_status_code =
   | DATADOG_INTEGRATION_ERROR [@ocaml.doc ""]
   | INTEGRATION_SUCCESS [@ocaml.doc ""]
   | NO_EXTERNAL_METRIC_SET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec external_metric_status_reason = string [@@ocaml.doc ""]
@@ -2591,7 +2688,11 @@ type nonrec external_metric_status = {
   "Describes Compute Optimizer's integration status with your chosen external metric provider. For \
    example, Datadog."]
 
-type nonrec instance_idle = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec instance_idle =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec instance_recommendation = {
   idle : instance_idle option; [@ocaml.doc "Describes if an Amazon EC2 instance is idle."]
@@ -2786,6 +2887,7 @@ type nonrec idle_metric_name =
   | NETWORK_OUT_BYTES_PER_SECOND [@ocaml.doc ""]
   | MEMORY [@ocaml.doc ""]
   | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec idle_dimension_key = string [@@ocaml.doc ""]
@@ -2876,6 +2978,7 @@ type nonrec idle_recommendation_resource_type =
   | EBS_VOLUME [@ocaml.doc ""]
   | AUTO_SCALING_GROUP [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec idle_finding_description = string [@@ocaml.doc ""]
@@ -2909,6 +3012,7 @@ type nonrec idle_recommendations = idle_recommendation list [@@ocaml.doc ""]
 type nonrec idle_recommendation_filter_name =
   | RESOURCE_TYPE [@ocaml.doc ""]
   | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec idle_recommendation_filter = {
@@ -3240,7 +3344,10 @@ type nonrec get_enrollment_statuses_for_organization_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec enrollment_filter_name = STATUS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec enrollment_filter_name =
+  | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec enrollment_filter = {
   values : filter_values option;
@@ -3365,10 +3472,16 @@ type nonrec get_effective_recommendation_preferences_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ecs_service_metric_name = MEMORY [@ocaml.doc ""] | CPU [@ocaml.doc ""]
+type nonrec ecs_service_metric_name =
+  | MEMORY [@ocaml.doc ""]
+  | CPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ecs_service_metric_statistic = AVERAGE [@ocaml.doc ""] | MAXIMUM [@ocaml.doc ""]
+type nonrec ecs_service_metric_statistic =
+  | AVERAGE [@ocaml.doc ""]
+  | MAXIMUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_service_utilization_metric = {
@@ -3404,13 +3517,17 @@ type nonrec ecs_service_utilization_metric = {
 
 type nonrec ecs_service_utilization_metrics = ecs_service_utilization_metric list [@@ocaml.doc ""]
 
-type nonrec ecs_service_launch_type = FARGATE [@ocaml.doc ""] | EC2 [@ocaml.doc ""]
+type nonrec ecs_service_launch_type =
+  | FARGATE [@ocaml.doc ""]
+  | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_service_recommendation_finding =
   | OVER_PROVISIONED [@ocaml.doc ""]
   | UNDER_PROVISIONED [@ocaml.doc ""]
   | OPTIMIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_service_recommendation_finding_reason_code =
@@ -3418,6 +3535,7 @@ type nonrec ecs_service_recommendation_finding_reason_code =
   | CPU_OVER_PROVISIONED [@ocaml.doc ""]
   | MEMORY_UNDER_PROVISIONED [@ocaml.doc ""]
   | MEMORY_OVER_PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_service_recommendation_finding_reason_codes =
@@ -3533,6 +3651,7 @@ type nonrec ecs_savings_estimation_mode_source =
   | COST_OPTIMIZATION_HUB [@ocaml.doc ""]
   | COST_EXPLORER_RIGHTSIZING [@ocaml.doc ""]
   | PUBLIC_PRICING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_savings_estimation_mode = {
@@ -3637,6 +3756,7 @@ type nonrec get_ecs_service_recommendations_response = {
 type nonrec ecs_service_recommendation_filter_name =
   | FINDING_REASON_CODE [@ocaml.doc ""]
   | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ecs_service_recommendation_filter = {
@@ -3811,6 +3931,7 @@ type nonrec filter_name =
   | RECOMMENDATION_SOURCE_TYPE [@ocaml.doc ""]
   | FINDING_REASON_CODES [@ocaml.doc ""]
   | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter = {
@@ -3947,7 +4068,10 @@ type nonrec get_ebs_volume_recommendations_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ebs_filter_name = FINDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ebs_filter_name =
+  | FINDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ebs_filter = {
   values : filter_values option;
@@ -4010,10 +4134,16 @@ type nonrec auto_scaling_group_name = string [@@ocaml.doc ""]
 
 type nonrec desired_capacity = int [@@ocaml.doc ""]
 
-type nonrec allocation_strategy = LOWEST_PRICE [@ocaml.doc ""] | PRIORITIZED [@ocaml.doc ""]
+type nonrec allocation_strategy =
+  | LOWEST_PRICE [@ocaml.doc ""]
+  | PRIORITIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec asg_type = MIXED_INSTANCE_TYPE [@ocaml.doc ""] | SINGLE_INSTANCE_TYPE [@ocaml.doc ""]
+type nonrec asg_type =
+  | MIXED_INSTANCE_TYPE [@ocaml.doc ""]
+  | SINGLE_INSTANCE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_scaling_group_configuration = {
@@ -4249,7 +4379,10 @@ type nonrec get_auto_scaling_group_recommendations_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec file_format = CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec file_format =
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec exportable_volume_field =
   | EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD [@ocaml.doc ""]
@@ -4290,6 +4423,7 @@ type nonrec exportable_volume_field =
   | FINDING [@ocaml.doc ""]
   | VOLUME_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_volume_fields = exportable_volume_field list [@@ocaml.doc ""]
@@ -4380,6 +4514,7 @@ type nonrec exportable_rdsdb_field =
   | ENGINE [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
   | RESOURCE_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_rdsdb_fields = exportable_rdsdb_field list [@@ocaml.doc ""]
@@ -4406,6 +4541,7 @@ type nonrec exportable_license_field =
   | LOOKBACK_PERIOD_IN_DAYS [@ocaml.doc ""]
   | RESOURCE_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_license_fields = exportable_license_field list [@@ocaml.doc ""]
@@ -4442,6 +4578,7 @@ type nonrec exportable_lambda_function_field =
   | FUNCTION_VERSION [@ocaml.doc ""]
   | FUNCTION_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_lambda_function_fields = exportable_lambda_function_field list
@@ -4520,6 +4657,7 @@ type nonrec exportable_instance_field =
   | INSTANCE_NAME [@ocaml.doc ""]
   | INSTANCE_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_instance_fields = exportable_instance_field list [@@ocaml.doc ""]
@@ -4564,6 +4702,7 @@ type nonrec exportable_idle_field =
   | RESOURCE_ID [@ocaml.doc ""]
   | RESOURCE_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_idle_fields = exportable_idle_field list [@@ocaml.doc ""]
@@ -4598,6 +4737,7 @@ type nonrec exportable_ecs_service_field =
   | LOOKBACK_PERIOD_IN_DAYS [@ocaml.doc ""]
   | SERVICE_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_ecs_service_fields = exportable_ecs_service_field list [@@ocaml.doc ""]
@@ -4677,6 +4817,7 @@ type nonrec exportable_auto_scaling_group_field =
   | AUTO_SCALING_GROUP_NAME [@ocaml.doc ""]
   | AUTO_SCALING_GROUP_ARN [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exportable_auto_scaling_group_fields = exportable_auto_scaling_group_field list

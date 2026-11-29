@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -49,7 +48,7 @@ let routing_control_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "Off" -> Off
     | `String "On" -> On
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RoutingControlState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RoutingControlState")
      : routing_control_state)
     : routing_control_state)
@@ -58,7 +57,9 @@ let update_routing_control_state_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      routing_control_state =
-       value_for_key routing_control_state_of_yojson "RoutingControlState" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : routing_control_state)
+         routing_control_state_of_yojson "RoutingControlState" _list path;
      routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
    }
     : update_routing_control_state_entry)
@@ -150,7 +151,9 @@ let update_routing_control_state_request_of_yojson tree path =
      safety_rules_to_override =
        option_of_yojson (value_for_key arns_of_yojson "SafetyRulesToOverride") _list path;
      routing_control_state =
-       value_for_key routing_control_state_of_yojson "RoutingControlState" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : routing_control_state)
+         routing_control_state_of_yojson "RoutingControlState" _list path;
      routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
    }
     : update_routing_control_state_request)
@@ -210,7 +213,9 @@ let get_routing_control_state_response_of_yojson tree path =
          (value_for_key routing_control_name_of_yojson "RoutingControlName")
          _list path;
      routing_control_state =
-       value_for_key routing_control_state_of_yojson "RoutingControlState" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : routing_control_state)
+         routing_control_state_of_yojson "RoutingControlState" _list path;
      routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
    }
     : get_routing_control_state_response)

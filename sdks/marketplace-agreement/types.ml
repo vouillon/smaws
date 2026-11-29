@@ -3,6 +3,7 @@ type nonrec zero_value_integer = int [@@ocaml.doc ""]
 type nonrec payment_request_approval_strategy =
   | WAIT_FOR_APPROVAL [@ocaml.doc ""]
   | AUTO_APPROVE_ON_EXPIRATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iso8601_duration = string [@@ocaml.doc ""]
@@ -152,6 +153,7 @@ type nonrec validation_exception_reason =
   | MISSING_INVOICE_ID [@ocaml.doc ""]
   | BILLING_ADJUSTMENTS_LIMIT_EXCEEDED [@ocaml.doc ""]
   | MISSING_BILLING_ADJUSTMENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -253,6 +255,7 @@ type nonrec resource_type =
   | AGREEMENT_PROPOSAL [@ocaml.doc ""]
   | AGREEMENT_REQUEST [@ocaml.doc ""]
   | AGREEMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -285,6 +288,7 @@ type nonrec access_denied_exception_reason =
   | FAILED_KYC_COMPLIANCE [@ocaml.doc ""]
   | DENIED_BY_PRIVATE_MARKETPLACE_POLICY [@ocaml.doc ""]
   | INVALID_ACCOUNT_STATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
@@ -299,9 +303,14 @@ type nonrec timing =
   | BILLING_PERIOD [@ocaml.doc ""]
   | SCHEDULED [@ocaml.doc ""]
   | ON_ACCEPTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec tax_estimation = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tax_estimation =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tax_configuration = {
   tax_estimation : tax_estimation option;
@@ -331,7 +340,11 @@ type nonrec support_term = {
 [@@ocaml.doc
   "Defines the customer support available for the acceptors when they purchase the software."]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sort_by = string [@@ocaml.doc ""]
 
@@ -372,6 +385,7 @@ type nonrec payment_request_status =
   | PENDING_APPROVAL [@ocaml.doc ""]
   | VALIDATION_FAILED [@ocaml.doc ""]
   | VALIDATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec payment_request_name = string [@@ocaml.doc ""]
@@ -437,6 +451,7 @@ type nonrec agreement_cancellation_request_status =
   | REJECTED [@ocaml.doc ""]
   | APPROVED [@ocaml.doc ""]
   | PENDING_APPROVAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec agreement_cancellation_request_reason_code =
@@ -448,6 +463,7 @@ type nonrec agreement_cancellation_request_reason_code =
   | TEST_AGREEMENT [@ocaml.doc ""]
   | REPLACING_AGREEMENT [@ocaml.doc ""]
   | INCORRECT_TERMS_ACCEPTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec agreement_cancellation_request_description = string [@@ocaml.doc ""]
@@ -554,6 +570,7 @@ type nonrec agreement_status =
   | CANCELLED [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entitlement = {
@@ -719,6 +736,8 @@ type nonrec requested_term_configuration =
   | RenewalTermConfiguration of renewal_term_configuration [@ocaml.doc ""]
   | ConfigurableUpfrontPricingTermConfiguration of configurable_upfront_pricing_term_configuration
       [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A tagged union that represents the term configuration provided by the acceptor. Only one \
    configuration is accepted per term."]
@@ -906,6 +925,7 @@ type nonrec billing_adjustment_status =
   | COMPLETED [@ocaml.doc ""]
   | VALIDATION_FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_adjustment_summary = {
@@ -1017,7 +1037,11 @@ type nonrec invoice_billing_period = {
 }
 [@@ocaml.doc "The billing period for an invoice, specified by month and year."]
 
-type nonrec invoice_type = CREDIT_MEMO [@ocaml.doc ""] | INVOICE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec invoice_type =
+  | CREDIT_MEMO [@ocaml.doc ""]
+  | INVOICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec invoicing_entity = {
   branch_name : bounded_string option;
@@ -1054,7 +1078,10 @@ type nonrec list_agreement_invoice_line_items_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec line_item_group_by = INVOICE_ID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec line_item_group_by =
+  | INVOICE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_agreement_invoice_line_items_input = {
   next_token : next_token option; [@ocaml.doc "A token to specify where to start pagination."]
@@ -1238,7 +1265,11 @@ type nonrec itemized_charge = {
 
 type nonrec itemized_charge_list = itemized_charge list [@@ocaml.doc ""]
 
-type nonrec intent = REPLACE [@ocaml.doc ""] | AMEND [@ocaml.doc ""] | NEW [@ocaml.doc ""]
+type nonrec intent =
+  | REPLACE [@ocaml.doc ""]
+  | AMEND [@ocaml.doc ""]
+  | NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec grant_item = {
@@ -1265,6 +1296,7 @@ type nonrec billing_adjustment_reason_code =
   | TEST_ENVIRONMENT_CHARGES [@ocaml.doc ""]
   | INCORRECT_METERING [@ocaml.doc ""]
   | INCORRECT_TERMS_ACCEPTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_adjustment_status_message = string [@@ocaml.doc ""]
@@ -1441,6 +1473,8 @@ type nonrec accepted_term =
       [@ocaml.doc
         "Defines the list of text agreements proposed to the acceptors. An example is the end user \
          license agreement (EULA)."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A subset of terms proposed by the proposer, which have been accepted by the acceptor as part of \
    agreement creation."]
@@ -1520,6 +1554,7 @@ type nonrec agreement_entitlement_status =
   | PENDING [@ocaml.doc ""]
   | SCHEDULED [@ocaml.doc ""]
   | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec agreement_entitlement_status_reason_code =
@@ -1532,6 +1567,7 @@ type nonrec agreement_entitlement_status_reason_code =
   | INVALID_PAYMENT_INSTRUMENT [@ocaml.doc ""]
   | FUTURE_START_DATE [@ocaml.doc ""]
   | PROVISIONING_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aws_arn = string [@@ocaml.doc ""]
@@ -1864,6 +1900,7 @@ type nonrec billing_adjustment_error_code =
   | RESOURCE_NOT_FOUND_EXCEPTION [@ocaml.doc ""]
   | VALIDATION_EXCEPTION [@ocaml.doc ""]
   | CONFLICT_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec billing_adjustment_description = string [@@ocaml.doc ""]

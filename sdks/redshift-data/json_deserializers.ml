@@ -32,8 +32,7 @@ let statement_status_string_of_yojson (tree : t) path =
     | `String "FINISHED" -> FINISHED
     | `String "ABORTED" -> ABORTED
     | `String "FAILED" -> FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StatementStatusString" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatementStatusString")
      : statement_status_string)
     : statement_status_string)
@@ -81,7 +80,7 @@ let status_string_of_yojson (tree : t) path =
     | `String "ABORTED" -> ABORTED
     | `String "FAILED" -> FAILED
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StatusString" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatusString")
      : status_string)
     : status_string)
@@ -106,7 +105,7 @@ let result_format_string_of_yojson (tree : t) path =
   ((match tree with
     | `String "JSON" -> JSON
     | `String "CSV" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResultFormatString" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResultFormatString")
      : result_format_string)
     : result_format_string)
@@ -161,7 +160,7 @@ let field_of_yojson (tree : t) path =
    | "longValue" -> LongValue (boxed_long_of_yojson value_ path)
    | "booleanValue" -> BooleanValue (boxed_boolean_of_yojson value_ path)
    | "isNull" -> IsNull (boxed_boolean_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Field" unknown)
+   | unknown -> Unknown_value unknown
     : field)
 
 let field_list_of_yojson tree path = list_of_yojson field_of_yojson tree path
@@ -317,7 +316,7 @@ let query_records_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "CSVRecords" -> CSVRecords (string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "QueryRecords" unknown)
+   | unknown -> Unknown_value unknown
     : query_records)
 
 let formatted_sql_records_of_yojson tree path = list_of_yojson query_records_of_yojson tree path

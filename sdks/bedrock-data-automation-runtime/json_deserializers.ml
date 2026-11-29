@@ -17,8 +17,7 @@ let video_segment_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "timestampSegment" -> TimestampSegment (timestamp_segment_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "VideoSegmentConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : video_segment_configuration)
 
 let video_asset_processing_configuration_of_yojson tree path =
@@ -129,7 +128,7 @@ let semantic_modality_of_yojson (tree : t) path =
     | `String "AUDIO" -> AUDIO
     | `String "IMAGE" -> IMAGE
     | `String "DOCUMENT" -> DOCUMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SemanticModality" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SemanticModality")
      : semantic_modality)
     : semantic_modality)
@@ -138,7 +137,7 @@ let custom_output_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "NO_MATCH" -> NO_MATCH
     | `String "MATCH" -> MATCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CustomOutputStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomOutputStatus")
      : custom_output_status)
     : custom_output_status)
@@ -207,7 +206,10 @@ let invoke_data_automation_response_of_yojson tree path =
   ({
      output_segments =
        option_of_yojson (value_for_key output_segment_list_of_yojson "outputSegments") _list path;
-     semantic_modality = value_for_key semantic_modality_of_yojson "semanticModality" _list path;
+     semantic_modality =
+       value_for_key_or
+         ~default:(Unknown_value "" : semantic_modality)
+         semantic_modality_of_yojson "semanticModality" _list path;
      output_configuration =
        option_of_yojson
          (value_for_key output_configuration_of_yojson "outputConfiguration")
@@ -221,7 +223,7 @@ let data_automation_stage_of_yojson (tree : t) path =
   ((match tree with
     | `String "DEVELOPMENT" -> DEVELOPMENT
     | `String "LIVE" -> LIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataAutomationStage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataAutomationStage")
      : data_automation_stage)
     : data_automation_stage)
@@ -243,7 +245,7 @@ let blueprint_stage_of_yojson (tree : t) path =
   ((match tree with
     | `String "LIVE" -> LIVE
     | `String "DEVELOPMENT" -> DEVELOPMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BlueprintStage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BlueprintStage")
      : blueprint_stage)
     : blueprint_stage)
@@ -375,7 +377,7 @@ let automation_job_status_of_yojson (tree : t) path =
     | `String "Success" -> SUCCESS
     | `String "InProgress" -> IN_PROGRESS
     | `String "Created" -> CREATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AutomationJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutomationJobStatus")
      : automation_job_status)
     : automation_job_status)

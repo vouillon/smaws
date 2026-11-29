@@ -6,8 +6,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "KMS_DisabledException" -> KMS_DISABLED_EXCEPTION
     | `String "KMS_InvalidStateException" -> KMS_INVALID_STATE_EXCEPTION
     | `String "KMS_InvalidKeyUsageException" -> KMS_INVALID_KEY_USAGE_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -28,9 +27,7 @@ let user_background_session_application_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "UserBackgroundSessionApplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UserBackgroundSessionApplicationStatus")
      : user_background_session_application_status)
     : user_background_session_application_status)
@@ -47,7 +44,7 @@ let jmes_path_of_yojson = string_of_yojson
 let jwks_retrieval_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPEN_ID_DISCOVERY" -> OPEN_ID_DISCOVERY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JwksRetrievalOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JwksRetrievalOption")
      : jwks_retrieval_option)
     : jwks_retrieval_option)
@@ -73,9 +70,7 @@ let trusted_token_issuer_update_configuration_of_yojson (tree : t) path =
   (match key with
    | "OidcJwtConfiguration" ->
        OidcJwtConfiguration (oidc_jwt_update_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise
-         (deserialize_unknown_enum_value_error path "TrustedTokenIssuerUpdateConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : trusted_token_issuer_update_configuration)
 
 let update_trusted_token_issuer_request_of_yojson tree path =
@@ -98,8 +93,7 @@ let throttling_exception_message_of_yojson = string_of_yojson
 let throttling_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_ThrottlingException" -> KMS_THROTTLING_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ThrottlingExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ThrottlingExceptionReason")
      : throttling_exception_reason)
     : throttling_exception_reason)
@@ -119,8 +113,7 @@ let resource_not_found_message_of_yojson = string_of_yojson
 let resource_not_found_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_NotFoundException" -> KMS_NOT_FOUND_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResourceNotFoundExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceNotFoundExceptionReason")
      : resource_not_found_exception_reason)
     : resource_not_found_exception_reason)
@@ -162,8 +155,7 @@ let access_denied_exception_message_of_yojson = string_of_yojson
 let access_denied_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_AccessDeniedException" -> KMS_ACCESS_DENIED_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessDeniedExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedExceptionReason")
      : access_denied_exception_reason)
     : access_denied_exception_reason)
@@ -216,7 +208,7 @@ let kms_key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CUSTOMER_MANAGED_KEY" -> CUSTOMER_MANAGED_KEY
     | `String "AWS_OWNED_KMS_KEY" -> AWS_OWNED_KMS_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KmsKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KmsKeyType")
      : kms_key_type)
     : kms_key_type)
@@ -227,7 +219,10 @@ let encryption_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_key_arn = option_of_yojson (value_for_key kms_key_arn_of_yojson "KmsKeyArn") _list path;
-     key_type = value_for_key kms_key_type_of_yojson "KeyType" _list path;
+     key_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : kms_key_type)
+         kms_key_type_of_yojson "KeyType" _list path;
    }
     : encryption_configuration)
 
@@ -310,7 +305,7 @@ let application_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ApplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApplicationStatus")
      : application_status)
     : application_status)
@@ -319,7 +314,7 @@ let sign_in_origin_of_yojson (tree : t) path =
   ((match tree with
     | `String "APPLICATION" -> APPLICATION
     | `String "IDENTITY_CENTER" -> IDENTITY_CENTER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SignInOrigin" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SignInOrigin")
      : sign_in_origin)
     : sign_in_origin)
@@ -331,7 +326,10 @@ let sign_in_options_of_yojson tree path =
   ({
      application_url =
        option_of_yojson (value_for_key application_url_of_yojson "ApplicationUrl") _list path;
-     origin = value_for_key sign_in_origin_of_yojson "Origin" _list path;
+     origin =
+       value_for_key_or
+         ~default:(Unknown_value "" : sign_in_origin)
+         sign_in_origin_of_yojson "Origin" _list path;
    }
     : sign_in_options)
 
@@ -383,8 +381,7 @@ let trusted_token_issuer_url_of_yojson = string_of_yojson
 let trusted_token_issuer_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "OIDC_JWT" -> OIDC_JWT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TrustedTokenIssuerType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrustedTokenIssuerType")
      : trusted_token_issuer_type)
     : trusted_token_issuer_type)
@@ -411,7 +408,9 @@ let oidc_jwt_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      jwks_retrieval_option =
-       value_for_key jwks_retrieval_option_of_yojson "JwksRetrievalOption" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : jwks_retrieval_option)
+         jwks_retrieval_option_of_yojson "JwksRetrievalOption" _list path;
      identity_store_attribute_path =
        value_for_key_or ~default:"" jmes_path_of_yojson "IdentityStoreAttributePath" _list path;
      claim_attribute_path =
@@ -425,8 +424,7 @@ let trusted_token_issuer_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "OidcJwtConfiguration" -> OidcJwtConfiguration (oidc_jwt_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "TrustedTokenIssuerConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : trusted_token_issuer_configuration)
 
 let token_issuer_audience_of_yojson = string_of_yojson
@@ -443,7 +441,7 @@ let token_of_yojson = string_of_yojson
 let target_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWS_ACCOUNT" -> AWS_ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetType")
      : target_type)
     : target_type)
@@ -492,7 +490,7 @@ let status_values_of_yojson (tree : t) path =
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StatusValues" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StatusValues")
      : status_values)
     : status_values)
@@ -517,7 +515,7 @@ let region_status_of_yojson (tree : t) path =
     | `String "REMOVING" -> REMOVING
     | `String "ADDING" -> ADDING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RegionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RegionStatus")
      : region_status)
     : region_status)
@@ -664,7 +662,7 @@ let provision_target_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL_PROVISIONED_ACCOUNTS" -> ALL_PROVISIONED_ACCOUNTS
     | `String "AWS_ACCOUNT" -> AWS_ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProvisionTargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProvisionTargetType")
      : provision_target_type)
     : provision_target_type)
@@ -672,7 +670,10 @@ let provision_target_type_of_yojson (tree : t) path =
 let provision_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_type = value_for_key provision_target_type_of_yojson "TargetType" _list path;
+     target_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : provision_target_type)
+         provision_target_type_of_yojson "TargetType" _list path;
      target_id = option_of_yojson (value_for_key target_id_of_yojson "TargetId") _list path;
      permission_set_arn =
        value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
@@ -768,7 +769,7 @@ let provisioning_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "LATEST_PERMISSION_SET_NOT_PROVISIONED" -> LATEST_PERMISSION_SET_NOT_PROVISIONED
     | `String "LATEST_PERMISSION_SET_PROVISIONED" -> LATEST_PERMISSION_SET_PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProvisioningStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProvisioningStatus")
      : provisioning_status)
     : provisioning_status)
@@ -887,7 +888,7 @@ let instance_status_of_yojson (tree : t) path =
     | `String "DELETE_IN_PROGRESS" -> DELETE_IN_PROGRESS
     | `String "CREATE_FAILED" -> CREATE_FAILED
     | `String "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceStatus")
      : instance_status)
     : instance_status)
@@ -960,8 +961,7 @@ let application_visibility_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ApplicationVisibility" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApplicationVisibility")
      : application_visibility)
     : application_visibility)
@@ -1041,7 +1041,7 @@ let federation_protocol_of_yojson (tree : t) path =
   ((match tree with
     | `String "OAUTH" -> OAUTH
     | `String "SAML" -> SAML
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FederationProtocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FederationProtocol")
      : federation_protocol)
     : federation_protocol)
@@ -1125,7 +1125,7 @@ let principal_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "GROUP" -> GROUP
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PrincipalType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PrincipalType")
      : principal_type)
     : principal_type)
@@ -1172,7 +1172,10 @@ let list_application_assignments_for_principal_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_application_assignments_filter_of_yojson "Filter")
          _list path;
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
    }
@@ -1181,7 +1184,10 @@ let list_application_assignments_for_principal_request_of_yojson tree path =
 let application_assignment_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
@@ -1277,7 +1283,10 @@ let list_account_assignments_for_principal_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_account_assignments_filter_of_yojson "Filter")
          _list path;
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
    }
@@ -1592,10 +1601,7 @@ let instance_access_control_attribute_configuration_status_of_yojson (tree : t) 
     | `String "CREATION_FAILED" -> CREATION_FAILED
     | `String "CREATION_IN_PROGRESS" -> CREATION_IN_PROGRESS
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "InstanceAccessControlAttributeConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path "InstanceAccessControlAttributeConfigurationStatus")
@@ -1634,7 +1640,7 @@ let kms_key_status_of_yojson (tree : t) path =
     | `String "UPDATE_FAILED" -> UPDATE_FAILED
     | `String "ENABLED" -> ENABLED
     | `String "UPDATING" -> UPDATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KmsKeyStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KmsKeyStatus")
      : kms_key_status)
     : kms_key_status)
@@ -1715,7 +1721,10 @@ let describe_application_assignment_response_of_yojson tree path =
 let describe_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
@@ -1888,7 +1897,10 @@ let delete_application_assignment_response_of_yojson tree path =
 let delete_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
@@ -1922,10 +1934,16 @@ let delete_account_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      permission_set_arn =
        value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     target_type = value_for_key target_type_of_yojson "TargetType" _list path;
+     target_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_type)
+         target_type_of_yojson "TargetType" _list path;
      target_id = value_for_key_or ~default:"" target_id_of_yojson "TargetId" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
    }
@@ -1949,10 +1967,13 @@ let create_trusted_token_issuer_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      trusted_token_issuer_configuration =
-       value_for_key trusted_token_issuer_configuration_of_yojson "TrustedTokenIssuerConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : trusted_token_issuer_configuration)
+         trusted_token_issuer_configuration_of_yojson "TrustedTokenIssuerConfiguration" _list path;
      trusted_token_issuer_type =
-       value_for_key trusted_token_issuer_type_of_yojson "TrustedTokenIssuerType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : trusted_token_issuer_type)
+         trusted_token_issuer_type_of_yojson "TrustedTokenIssuerType" _list path;
      name = value_for_key_or ~default:"" trusted_token_issuer_name_of_yojson "Name" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
    }
@@ -2022,7 +2043,10 @@ let create_application_assignment_response_of_yojson tree path =
 let create_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
@@ -2072,10 +2096,16 @@ let create_account_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
+     principal_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : principal_type)
+         principal_type_of_yojson "PrincipalType" _list path;
      permission_set_arn =
        value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     target_type = value_for_key target_type_of_yojson "TargetType" _list path;
+     target_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_type)
+         target_type_of_yojson "TargetType" _list path;
      target_id = value_for_key_or ~default:"" target_id_of_yojson "TargetId" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
    }
@@ -2138,7 +2168,7 @@ let grant_type_of_yojson (tree : t) path =
     | `String "urn:ietf:params:oauth:grant-type:jwt-bearer" -> JWT_BEARER
     | `String "refresh_token" -> REFRESH_TOKEN
     | `String "authorization_code" -> AUTHORIZATION_CODE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GrantType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GrantType")
      : grant_type)
     : grant_type)
@@ -2185,14 +2215,17 @@ let grant_of_yojson (tree : t) path =
    | "RefreshToken" -> RefreshToken (refresh_token_grant_of_yojson value_ path)
    | "JwtBearer" -> JwtBearer (jwt_bearer_grant_of_yojson value_ path)
    | "AuthorizationCode" -> AuthorizationCode (authorization_code_grant_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Grant" unknown)
+   | unknown -> Unknown_value unknown
     : grant)
 
 let put_application_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     grant = value_for_key grant_of_yojson "Grant" _list path;
-     grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
+     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
+     grant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_type)
+         grant_type_of_yojson "GrantType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }
@@ -2201,8 +2234,7 @@ let put_application_grant_request_of_yojson tree path =
 let authentication_method_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "IAM" -> IAM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AuthenticationMethodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuthenticationMethodType")
      : authentication_method_type)
     : authentication_method_type)
@@ -2221,17 +2253,20 @@ let authentication_method_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Iam" -> Iam (iam_authentication_method_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "AuthenticationMethod" unknown)
+   | unknown -> Unknown_value unknown
     : authentication_method)
 
 let put_application_authentication_method_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      authentication_method =
-       value_for_key authentication_method_of_yojson "AuthenticationMethod" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : authentication_method)
+         authentication_method_of_yojson "AuthenticationMethod" _list path;
      authentication_method_type =
-       value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : authentication_method_type)
+         authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }
@@ -2251,8 +2286,11 @@ let put_application_access_scope_request_of_yojson tree path =
 let grant_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     grant = value_for_key grant_of_yojson "Grant" _list path;
-     grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
+     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
+     grant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_type)
+         grant_type_of_yojson "GrantType" _list path;
    }
     : grant_item)
 
@@ -2332,12 +2370,18 @@ let list_application_access_scopes_request_of_yojson tree path =
 
 let get_application_grant_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ grant = value_for_key grant_of_yojson "Grant" _list path } : get_application_grant_response)
+  ({
+     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
+   }
+    : get_application_grant_response)
 
 let get_application_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
+     grant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_type)
+         grant_type_of_yojson "GrantType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }
@@ -2357,7 +2401,9 @@ let get_application_authentication_method_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      authentication_method_type =
-       value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : authentication_method_type)
+         authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }
@@ -2384,7 +2430,10 @@ let get_application_access_scope_request_of_yojson tree path =
 let delete_application_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
+     grant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_type)
+         grant_type_of_yojson "GrantType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }
@@ -2394,7 +2443,9 @@ let delete_application_authentication_method_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      authentication_method_type =
-       value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : authentication_method_type)
+         authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
      application_arn =
        value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
    }

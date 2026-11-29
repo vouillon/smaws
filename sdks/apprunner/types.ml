@@ -23,6 +23,7 @@ type nonrec vpc_ingress_connection_status =
   | PENDING_UPDATE [@ocaml.doc ""]
   | PENDING_CREATION [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_ingress_connection_name = string [@@ocaml.doc ""]
@@ -103,7 +104,10 @@ type nonrec integer = int [@@ocaml.doc ""]
 
 type nonrec string_list = string_ list [@@ocaml.doc ""]
 
-type nonrec vpc_connector_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec vpc_connector_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_connector = {
@@ -194,9 +198,13 @@ type nonrec service_status =
   | DELETED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec source_code_version_type = BRANCH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec source_code_version_type =
+  | BRANCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec source_code_version = {
   value : string_;
@@ -212,7 +220,10 @@ type nonrec source_code_version = {
 [@@ocaml.doc
   "Identifies a version of code that App Runner refers to within a source code repository."]
 
-type nonrec configuration_source = API [@ocaml.doc ""] | REPOSITORY [@ocaml.doc ""]
+type nonrec configuration_source =
+  | API [@ocaml.doc ""]
+  | REPOSITORY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec runtime =
@@ -229,6 +240,7 @@ type nonrec runtime =
   | NODEJS_14 [@ocaml.doc ""]
   | NODEJS_12 [@ocaml.doc ""]
   | PYTHON_3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec build_command = string [@@ocaml.doc ""]
@@ -355,7 +367,10 @@ type nonrec image_configuration = {
   "Describes the configuration that App Runner uses to run an App Runner service using an image \
    pulled from a source image repository."]
 
-type nonrec image_repository_type = ECR_PUBLIC [@ocaml.doc ""] | ECR [@ocaml.doc ""]
+type nonrec image_repository_type =
+  | ECR_PUBLIC [@ocaml.doc ""]
+  | ECR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_repository = {
@@ -453,7 +468,11 @@ type nonrec encryption_configuration = {
   "Describes a custom encryption key that App Runner uses to encrypt copies of the source \
    repository and service logs."]
 
-type nonrec health_check_protocol = HTTP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec health_check_protocol =
+  | HTTP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec health_check_path = string [@@ocaml.doc ""]
 
@@ -502,7 +521,10 @@ type nonrec health_check_configuration = {
 
 type nonrec auto_scaling_configuration_name = string [@@ocaml.doc ""]
 
-type nonrec auto_scaling_configuration_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec auto_scaling_configuration_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec has_associated_service = bool [@@ocaml.doc ""]
@@ -550,7 +572,11 @@ type nonrec auto_scaling_configuration_summary = {
    [CreateAutoScalingConfiguration], [DescribeAutoScalingConfiguration], and \
    [DeleteAutoScalingConfiguration] actions using the {!type-auto_scaling_configuration} type."]
 
-type nonrec egress_type = VPC [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec egress_type =
+  | VPC [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec egress_configuration = {
   vpc_connector_arn : app_runner_resource_arn option;
@@ -578,7 +604,11 @@ type nonrec ingress_configuration = {
 }
 [@@ocaml.doc "Network configuration settings for inbound network traffic."]
 
-type nonrec ip_address_type = DUAL_STACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_type =
+  | DUAL_STACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec network_configuration = {
   ip_address_type : ip_address_type option;
@@ -851,7 +881,10 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec tracing_vendor = AWSXRAY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tracing_vendor =
+  | AWSXRAY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trace_configuration = {
   vendor : tracing_vendor;
@@ -976,7 +1009,11 @@ type nonrec resume_service_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec provider_type = BITBUCKET [@ocaml.doc ""] | GITHUB [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec provider_type =
+  | BITBUCKET [@ocaml.doc ""]
+  | GITHUB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pause_service_response = {
   operation_id : uui_d option;
@@ -1002,6 +1039,7 @@ type nonrec operation_type =
   | PAUSE_SERVICE [@ocaml.doc ""]
   | CREATE_SERVICE [@ocaml.doc ""]
   | START_DEPLOYMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_status =
@@ -1012,6 +1050,7 @@ type nonrec operation_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_summary = {
@@ -1064,7 +1103,10 @@ type nonrec observability_configuration_summary = {
 type nonrec observability_configuration_summary_list = observability_configuration_summary list
 [@@ocaml.doc ""]
 
-type nonrec observability_configuration_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec observability_configuration_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec observability_configuration = {
@@ -1349,6 +1391,7 @@ type nonrec connection_status =
   | ERROR [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | PENDING_HANDSHAKE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_summary = {
@@ -1446,6 +1489,7 @@ type nonrec certificate_validation_record_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | PENDING_VALIDATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_validation_record = {
@@ -1472,6 +1516,7 @@ type nonrec custom_domain_association_status =
   | ACTIVE [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_domain = {

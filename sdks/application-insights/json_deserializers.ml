@@ -43,7 +43,7 @@ let tier_of_yojson (tree : t) path =
     | `String "DOT_NET_CORE" -> DOT_NET_CORE
     | `String "DEFAULT" -> DEFAULT
     | `String "CUSTOM" -> CUSTOM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Tier" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Tier")
      : tier)
     : tier)
@@ -87,7 +87,7 @@ let visibility_of_yojson (tree : t) path =
   ((match tree with
     | `String "VISIBLE" -> VISIBLE
     | `String "IGNORED" -> IGNORED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Visibility" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Visibility")
      : visibility)
     : visibility)
@@ -142,7 +142,7 @@ let internal_server_exception_of_yojson tree path =
 let update_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOLVED" -> RESOLVED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpdateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateStatus")
      : update_status)
     : update_status)
@@ -267,7 +267,7 @@ let discovery_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT_BASED" -> ACCOUNT_BASED
     | `String "RESOURCE_GROUP_BASED" -> RESOURCE_GROUP_BASED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DiscoveryType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DiscoveryType")
      : discovery_type)
     : discovery_type)
@@ -411,7 +411,7 @@ let status_of_yojson (tree : t) path =
     | `String "PENDING" -> PENDING
     | `String "RESOLVED" -> RESOLVED
     | `String "IGNORE" -> IGNORE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Status" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Status")
      : status)
     : status)
@@ -431,7 +431,7 @@ let severity_level_of_yojson (tree : t) path =
     | `String "Medium" -> Medium
     | `String "Low" -> Low
     | `String "Informative" -> Informative
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SeverityLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SeverityLevel")
      : severity_level)
     : severity_level)
@@ -444,7 +444,7 @@ let resolution_method_of_yojson (tree : t) path =
     | `String "UNRESOLVED" -> UNRESOLVED
     | `String "AUTOMATIC" -> AUTOMATIC
     | `String "MANUAL" -> MANUAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResolutionMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResolutionMethod")
      : resolution_method)
     : resolution_method)
@@ -475,7 +475,7 @@ let log_filter_of_yojson (tree : t) path =
     | `String "INFO" -> INFO
     | `String "WARN" -> WARN
     | `String "ERROR" -> ERROR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogFilter" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogFilter")
      : log_filter)
     : log_filter)
@@ -490,8 +490,7 @@ let cloud_watch_event_source_of_yojson (tree : t) path =
     | `String "HEALTH" -> HEALTH
     | `String "CODE_DEPLOY" -> CODE_DEPLOY
     | `String "EC2" -> EC2
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CloudWatchEventSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CloudWatchEventSource")
      : cloud_watch_event_source)
     : cloud_watch_event_source)
@@ -638,7 +637,7 @@ let recommendation_type_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "WORKLOAD_ONLY" -> WORKLOAD_ONLY
     | `String "INFRA_ONLY" -> INFRA_ONLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RecommendationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendationType")
      : recommendation_type)
     : recommendation_type)
@@ -651,7 +650,7 @@ let feedback_value_of_yojson (tree : t) path =
     | `String "NOT_USEFUL" -> NOT_USEFUL
     | `String "USEFUL" -> USEFUL
     | `String "NOT_SPECIFIED" -> NOT_SPECIFIED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FeedbackValue" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FeedbackValue")
      : feedback_value)
     : feedback_value)
@@ -659,7 +658,7 @@ let feedback_value_of_yojson (tree : t) path =
 let feedback_key_of_yojson (tree : t) path =
   ((match tree with
     | `String "INSIGHTS_FEEDBACK" -> INSIGHTS_FEEDBACK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FeedbackKey" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FeedbackKey")
      : feedback_key)
     : feedback_key)
@@ -706,7 +705,7 @@ let os_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "LINUX" -> LINUX
     | `String "WINDOWS" -> WINDOWS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OsType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OsType")
      : os_type)
     : os_type)
@@ -835,8 +834,7 @@ let configuration_event_status_of_yojson (tree : t) path =
     | `String "ERROR" -> ERROR
     | `String "WARN" -> WARN
     | `String "INFO" -> INFO
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConfigurationEventStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConfigurationEventStatus")
      : configuration_event_status)
     : configuration_event_status)
@@ -847,8 +845,7 @@ let configuration_event_resource_type_of_yojson (tree : t) path =
     | `String "CLOUDFORMATION" -> CLOUDFORMATION
     | `String "CLOUDWATCH_LOG" -> CLOUDWATCH_LOG
     | `String "CLOUDWATCH_ALARM" -> CLOUDWATCH_ALARM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConfigurationEventResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConfigurationEventResourceType")
      : configuration_event_resource_type)
     : configuration_event_resource_type)
@@ -987,7 +984,7 @@ let list_applications_request_of_yojson tree path =
 let grouping_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT_BASED" -> ACCOUNT_BASED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GroupingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GroupingType")
      : grouping_type)
     : grouping_type)
@@ -1109,7 +1106,7 @@ let describe_component_configuration_recommendation_request_of_yojson tree path 
          _list path;
      workload_name =
        option_of_yojson (value_for_key workload_name_of_yojson "WorkloadName") _list path;
-     tier = value_for_key tier_of_yojson "Tier" _list path;
+     tier = value_for_key_or ~default:(Unknown_value "" : tier) tier_of_yojson "Tier" _list path;
      component_name =
        value_for_key_or ~default:"" component_name_of_yojson "ComponentName" _list path;
      resource_group_name =

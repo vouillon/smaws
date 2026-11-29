@@ -7,6 +7,7 @@ let validation_exception_type_to_yojson (x : validation_exception_type) =
   | ExpiredIterator -> `String "ExpiredIterator"
   | TrimmedDataAccess -> `String "TrimmedDataAccess"
   | InvalidFormat -> `String "InvalidFormat"
+  | Unknown_value v -> `String v
 
 let validation_exception_to_yojson (x : validation_exception) =
   assoc_to_yojson
@@ -29,6 +30,7 @@ let stream_view_type_to_yojson (x : stream_view_type) =
   | NEW_AND_OLD_IMAGES -> `String "NEW_AND_OLD_IMAGES"
   | OLD_IMAGE -> `String "OLD_IMAGE"
   | NEW_IMAGE -> `String "NEW_IMAGE"
+  | Unknown_value v -> `String v
 
 let stream_status_to_yojson (x : stream_status) =
   match x with
@@ -36,6 +38,7 @@ let stream_status_to_yojson (x : stream_status) =
   | DISABLING -> `String "DISABLING"
   | ENABLED -> `String "ENABLED"
   | ENABLING -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let stream_arn_to_yojson = string_to_yojson
 let keyspace_name_to_yojson = string_to_yojson
@@ -58,6 +61,7 @@ let shard_iterator_type_to_yojson (x : shard_iterator_type) =
   | AT_SEQUENCE_NUMBER -> `String "AT_SEQUENCE_NUMBER"
   | LATEST -> `String "LATEST"
   | TRIM_HORIZON -> `String "TRIM_HORIZON"
+  | Unknown_value v -> `String v
 
 let shard_iterator_to_yojson = string_to_yojson
 let shard_id_token_to_yojson = string_to_yojson
@@ -65,7 +69,7 @@ let shard_id_to_yojson = string_to_yojson
 let shard_id_list_to_yojson tree = list_to_yojson shard_id_to_yojson tree
 
 let shard_filter_type_to_yojson (x : shard_filter_type) =
-  match x with CHILD_SHARDS -> `String "CHILD_SHARDS"
+  match x with CHILD_SHARDS -> `String "CHILD_SHARDS" | Unknown_value v -> `String v
 
 let shard_filter_to_yojson (x : shard_filter) =
   assoc_to_yojson
@@ -108,6 +112,7 @@ let origin_type_to_yojson (x : origin_type) =
   | TTL -> `String "TTL"
   | REPLICATION -> `String "REPLICATION"
   | USER -> `String "USER"
+  | Unknown_value v -> `String v
 
 let keyspaces_metadata_to_yojson (x : keyspaces_metadata) =
   assoc_to_yojson
@@ -206,6 +211,8 @@ and keyspaces_cell_value_to_yojson (x : keyspaces_cell_value) =
   | AsciiT arg ->
       assoc_to_yojson
         [ ("asciiT", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "keyspaces_cell_value: Unknown_value has no value to serialise"
 
 and keyspaces_udt_map_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson keyspaces_cell_to_yojson
@@ -309,7 +316,10 @@ let get_shard_iterator_input_to_yojson (x : get_shard_iterator_input) =
     ]
 
 let iterator_position_to_yojson (x : iterator_position) =
-  match x with BEHIND_TIP -> `String "BEHIND_TIP" | AT_TIP -> `String "AT_TIP"
+  match x with
+  | BEHIND_TIP -> `String "BEHIND_TIP"
+  | AT_TIP -> `String "AT_TIP"
+  | Unknown_value v -> `String v
 
 let iterator_description_to_yojson (x : iterator_description) =
   assoc_to_yojson

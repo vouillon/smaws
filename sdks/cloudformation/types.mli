@@ -17,6 +17,7 @@ type nonrec warning_type =
   | MUTUALLY_EXCLUSIVE_TYPES [@ocaml.doc ""]
   | UNSUPPORTED_PROPERTIES [@ocaml.doc ""]
   | MUTUALLY_EXCLUSIVE_PROPERTIES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec property_path = string [@@ocaml.doc ""]
@@ -65,9 +66,17 @@ type nonrec warning_detail = {
 
 type nonrec warning_details = warning_detail list [@@ocaml.doc ""]
 
-type nonrec visibility = PRIVATE [@ocaml.doc ""] | PUBLIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec visibility =
+  | PRIVATE [@ocaml.doc ""]
+  | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec version_bump = MINOR [@ocaml.doc ""] | MAJOR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec version_bump =
+  | MINOR [@ocaml.doc ""]
+  | MAJOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec version = string [@@ocaml.doc ""]
 
@@ -75,7 +84,11 @@ type nonrec value = string [@@ocaml.doc ""]
 
 type nonrec validation_status_reason = string [@@ocaml.doc ""]
 
-type nonrec validation_status = SKIPPED [@ocaml.doc ""] | FAILED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec validation_status =
+  | SKIPPED [@ocaml.doc ""]
+  | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec validation_path = string [@@ocaml.doc ""]
 
@@ -107,6 +120,7 @@ type nonrec capability =
   | CAPABILITY_AUTO_EXPAND [@ocaml.doc ""]
   | CAPABILITY_NAMED_IAM [@ocaml.doc ""]
   | CAPABILITY_IAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capabilities = capability list [@@ocaml.doc ""]
@@ -243,7 +257,10 @@ type nonrec tag = {
 
 type nonrec tags = tag list [@@ocaml.doc ""]
 
-type nonrec region_concurrency_type = PARALLEL [@ocaml.doc ""] | SEQUENTIAL [@ocaml.doc ""]
+type nonrec region_concurrency_type =
+  | PARALLEL [@ocaml.doc ""]
+  | SEQUENTIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec region = string [@@ocaml.doc ""]
@@ -261,6 +278,7 @@ type nonrec max_concurrent_percentage = int [@@ocaml.doc ""]
 type nonrec concurrency_mode =
   | SOFT_FAILURE_TOLERANCE [@ocaml.doc ""]
   | STRICT_FAILURE_TOLERANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_set_operation_preferences = {
@@ -362,6 +380,7 @@ type nonrec account_filter_type =
   | DIFFERENCE [@ocaml.doc ""]
   | INTERSECTION [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_targets = {
@@ -415,7 +434,10 @@ type nonrec deployment_targets = {
    {!type-deployment_targets.organizational_unit_ids} and {!type-deployment_targets.accounts}, you \
    must also specify the {!type-deployment_targets.account_filter_type} property."]
 
-type nonrec permission_models = SELF_MANAGED [@ocaml.doc ""] | SERVICE_MANAGED [@ocaml.doc ""]
+type nonrec permission_models =
+  | SELF_MANAGED [@ocaml.doc ""]
+  | SERVICE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_deployment_nullable = bool [@@ocaml.doc ""]
@@ -451,7 +473,11 @@ type nonrec auto_deployment = {
    }Enable or disable automatic deployments for StackSets in Organizations} in the {i \
    CloudFormation User Guide}."]
 
-type nonrec call_as = DELEGATED_ADMIN [@ocaml.doc ""] | SELF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec call_as =
+  | DELEGATED_ADMIN [@ocaml.doc ""]
+  | SELF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec managed_execution_nullable = bool [@@ocaml.doc ""]
 
@@ -915,7 +941,10 @@ type nonrec disable_rollback = bool [@@ocaml.doc ""]
 
 type nonrec retain_except_on_create = bool [@@ocaml.doc ""]
 
-type nonrec deployment_config_mode = EXPRESS [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec deployment_config_mode =
+  | EXPRESS [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_config = {
@@ -1208,12 +1237,16 @@ type nonrec jazz_logical_resource_ids = logical_resource_id list [@@ocaml.doc ""
 
 type nonrec refresh_all_resources = bool [@@ocaml.doc ""]
 
-type nonrec generated_template_deletion_policy = RETAIN [@ocaml.doc ""] | DELETE [@ocaml.doc ""]
+type nonrec generated_template_deletion_policy =
+  | RETAIN [@ocaml.doc ""]
+  | DELETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generated_template_update_replace_policy =
   | RETAIN [@ocaml.doc ""]
   | DELETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec template_configuration = {
@@ -1288,6 +1321,7 @@ type nonrec third_party_type =
   | HOOK [@ocaml.doc ""]
   | MODULE [@ocaml.doc ""]
   | RESOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec type_name = string [@@ocaml.doc ""]
@@ -1320,6 +1354,7 @@ type nonrec registry_type =
   | HOOK [@ocaml.doc ""]
   | MODULE [@ocaml.doc ""]
   | RESOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec type_version_id = string [@@ocaml.doc ""]
@@ -1369,6 +1404,7 @@ type nonrec type_tests_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PASSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec publisher_id = string [@@ocaml.doc ""]
@@ -1377,6 +1413,7 @@ type nonrec identity_provider =
   | Bitbucket [@ocaml.doc ""]
   | GitHub [@ocaml.doc ""]
   | AWS_Marketplace [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec publisher_name = string [@@ocaml.doc ""]
@@ -1487,6 +1524,7 @@ type nonrec category =
   | THIRD_PARTY [@ocaml.doc ""]
   | ACTIVATED [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec type_filters = {
@@ -1644,6 +1682,7 @@ type nonrec generated_template_status =
   | DELETE_PENDING [@ocaml.doc ""]
   | UPDATE_PENDING [@ocaml.doc ""]
   | CREATE_PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec template_status_reason = string [@@ocaml.doc ""]
@@ -1690,7 +1729,11 @@ type nonrec template_summary = {
 
 type nonrec template_summaries = template_summary list [@@ocaml.doc ""]
 
-type nonrec template_stage = Processed [@ocaml.doc ""] | Original [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec template_stage =
+  | Processed [@ocaml.doc ""]
+  | Original [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resources_succeeded = int [@@ocaml.doc ""]
 
@@ -1712,7 +1755,11 @@ type nonrec template_progress = {
 }
 [@@ocaml.doc "A summary of the progress of the template generation."]
 
-type nonrec template_format = YAML [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec template_format =
+  | YAML [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec template_description = string [@@ocaml.doc ""]
 
@@ -1836,6 +1883,7 @@ type nonrec stack_status =
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_status_reason = string [@@ocaml.doc ""]
@@ -1863,6 +1911,7 @@ type nonrec stack_drift_status =
   | UNKNOWN [@ocaml.doc ""]
   | IN_SYNC [@ocaml.doc ""]
   | DRIFTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_drift_information = {
@@ -1888,12 +1937,16 @@ type nonrec stack_drift_information = {
    specified as template parameters. A stack is considered to have drifted if one or more of its \
    resources have drifted."]
 
-type nonrec deletion_mode = FORCE_DELETE_STACK [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec deletion_mode =
+  | FORCE_DELETE_STACK [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec detailed_status =
   | VALIDATION_FAILED [@ocaml.doc ""]
   | CONFIGURATION_COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_type =
@@ -1903,6 +1956,7 @@ type nonrec operation_type =
   | DELETE_STACK [@ocaml.doc ""]
   | UPDATE_STACK [@ocaml.doc ""]
   | CREATE_STACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_entry = {
@@ -2082,7 +2136,11 @@ type nonrec stack_status_filter = stack_status list [@@ocaml.doc ""]
 
 type nonrec stack_set_id = string [@@ocaml.doc ""]
 
-type nonrec stack_set_status = DELETED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec stack_set_status =
+  | DELETED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stack_set_summary = {
   managed_execution : managed_execution option;
@@ -2137,6 +2195,7 @@ type nonrec stack_set_operation_action =
   | DELETE [@ocaml.doc ""]
   | UPDATE [@ocaml.doc ""]
   | CREATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_set_operation_status =
@@ -2146,6 +2205,7 @@ type nonrec stack_set_operation_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_set_operation_status_reason = string [@@ocaml.doc ""]
@@ -2217,6 +2277,7 @@ type nonrec stack_set_operation_result_status =
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reason = string [@@ocaml.doc ""]
@@ -2225,6 +2286,7 @@ type nonrec account_gate_status =
   | SKIPPED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_gate_status_reason = string [@@ocaml.doc ""]
@@ -2313,6 +2375,7 @@ type nonrec stack_set_drift_status =
   | NOT_CHECKED [@ocaml.doc ""]
   | IN_SYNC [@ocaml.doc ""]
   | DRIFTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_set_drift_detection_status =
@@ -2321,6 +2384,7 @@ type nonrec stack_set_drift_detection_status =
   | PARTIAL_SUCCESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec drifted_stack_instances_count = int [@@ocaml.doc ""]
@@ -2602,6 +2666,7 @@ type nonrec resource_status =
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_status_reason = string [@@ocaml.doc ""]
@@ -2613,6 +2678,7 @@ type nonrec stack_resource_drift_status =
   | DELETED [@ocaml.doc ""]
   | MODIFIED [@ocaml.doc ""]
   | IN_SYNC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_resource_drift_information = {
@@ -2790,6 +2856,7 @@ type nonrec difference_type =
   | NOT_EQUAL [@ocaml.doc ""]
   | REMOVE [@ocaml.doc ""]
   | ADD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec property_difference = {
@@ -2949,6 +3016,7 @@ type nonrec stack_refactor_execution_status =
   | OBSOLETE [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | UNAVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_status_reason = string [@@ocaml.doc ""]
@@ -2960,6 +3028,7 @@ type nonrec stack_refactor_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_refactor_status_reason = string [@@ocaml.doc ""]
@@ -2996,13 +3065,22 @@ type nonrec stack_refactor_not_found_exception = { message : error_message optio
 type nonrec stack_refactor_execution_status_filter = stack_refactor_execution_status list
 [@@ocaml.doc ""]
 
-type nonrec stack_refactor_detection = MANUAL [@ocaml.doc ""] | AUTO [@ocaml.doc ""]
+type nonrec stack_refactor_detection =
+  | MANUAL [@ocaml.doc ""]
+  | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec stack_refactor_action_type = CREATE [@ocaml.doc ""] | MOVE [@ocaml.doc ""]
+type nonrec stack_refactor_action_type =
+  | CREATE [@ocaml.doc ""]
+  | MOVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec stack_refactor_action_entity = STACK [@ocaml.doc ""] | RESOURCE [@ocaml.doc ""]
+type nonrec stack_refactor_action_entity =
+  | STACK [@ocaml.doc ""]
+  | RESOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec detection_reason = string [@@ocaml.doc ""]
@@ -3073,6 +3151,7 @@ type nonrec stack_instance_status =
   | INOPERABLE [@ocaml.doc ""]
   | OUTDATED [@ocaml.doc ""]
   | CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_instance_detailed_status =
@@ -3084,6 +3163,7 @@ type nonrec stack_instance_detailed_status =
   | SUCCEEDED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_instance_comprehensive_status = {
@@ -3223,6 +3303,7 @@ type nonrec stack_instance_filter_name =
   | DRIFT_STATUS [@ocaml.doc ""]
   | LAST_OPERATION_ID [@ocaml.doc ""]
   | DETAILED_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_instance_filter_values = string [@@ocaml.doc ""]
@@ -3327,15 +3408,23 @@ type nonrec hook_status =
   | HOOK_COMPLETE_FAILED [@ocaml.doc ""]
   | HOOK_COMPLETE_SUCCEEDED [@ocaml.doc ""]
   | HOOK_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hook_status_reason = string [@@ocaml.doc ""]
 
-type nonrec hook_invocation_point = PRE_PROVISION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec hook_invocation_point =
+  | PRE_PROVISION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec hook_invocation_id = string [@@ocaml.doc ""]
 
-type nonrec hook_failure_mode = WARN [@ocaml.doc ""] | FAIL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec hook_failure_mode =
+  | WARN [@ocaml.doc ""]
+  | FAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stack_event = {
   detailed_status : detailed_status option;
@@ -3410,6 +3499,7 @@ type nonrec stack_drift_detection_status =
   | DETECTION_COMPLETE [@ocaml.doc ""]
   | DETECTION_FAILED [@ocaml.doc ""]
   | DETECTION_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_drift_detection_id = string [@@ocaml.doc ""]
@@ -3426,7 +3516,10 @@ type nonrec stack_definitions = stack_definition list [@@ocaml.doc ""]
 
 type nonrec resource_signal_unique_id = string [@@ocaml.doc ""]
 
-type nonrec resource_signal_status = FAILURE [@ocaml.doc ""] | SUCCESS [@ocaml.doc ""]
+type nonrec resource_signal_status =
+  | FAILURE [@ocaml.doc ""]
+  | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec signal_resource_input = {
@@ -3558,6 +3651,7 @@ type nonrec resource_attribute =
   | CreationPolicy [@ocaml.doc ""]
   | Metadata [@ocaml.doc ""]
   | Properties [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scope = resource_attribute list [@@ocaml.doc ""]
@@ -3624,7 +3718,11 @@ type nonrec scanned_resource_identifier = {
 
 type nonrec scanned_resource_identifiers = scanned_resource_identifier list [@@ocaml.doc ""]
 
-type nonrec scan_type = PARTIAL [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scan_type =
+  | PARTIAL [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec s3_url = string [@@ocaml.doc ""]
 
@@ -3698,6 +3796,7 @@ type nonrec requires_recreation =
   | Always [@ocaml.doc ""]
   | Conditionally [@ocaml.doc ""]
   | Never [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_property_path = string [@@ocaml.doc ""]
@@ -3709,9 +3808,13 @@ type nonrec after_value = string [@@ocaml.doc ""]
 type nonrec before_value_from =
   | ACTUAL_STATE [@ocaml.doc ""]
   | PREVIOUS_DEPLOYMENT_STATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec after_value_from = TEMPLATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec after_value_from =
+  | TEMPLATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_drift_previous_value = string [@@ocaml.doc ""]
 
@@ -3734,6 +3837,7 @@ type nonrec attribute_change_type =
   | Modify [@ocaml.doc ""]
   | Remove [@ocaml.doc ""]
   | Add [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_target_definition = {
@@ -3798,6 +3902,7 @@ type nonrec resource_scan_status =
   | COMPLETE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_scan_status_reason = string [@@ocaml.doc ""]
@@ -3864,6 +3969,7 @@ type nonrec resource_identifier = string [@@ocaml.doc ""]
 type nonrec drift_ignored_reason =
   | WRITE_ONLY_PROPERTY [@ocaml.doc ""]
   | MANAGED_BY_AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_drift_ignored_attribute = {
@@ -3887,6 +3993,7 @@ type nonrec generated_template_resource_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_detail = {
@@ -3925,7 +4032,11 @@ type nonrec resource_detail = {
 
 type nonrec resource_details = resource_detail list [@@ocaml.doc ""]
 
-type nonrec evaluation_type = Dynamic [@ocaml.doc ""] | Static [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec evaluation_type =
+  | Dynamic [@ocaml.doc ""]
+  | Static [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec change_source =
   | NoModification [@ocaml.doc ""]
@@ -3934,6 +4045,7 @@ type nonrec change_source =
   | ResourceAttribute [@ocaml.doc ""]
   | ParameterReference [@ocaml.doc ""]
   | ResourceReference [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec causing_entity = string [@@ocaml.doc ""]
@@ -4000,6 +4112,7 @@ type nonrec policy_action =
   | Snapshot [@ocaml.doc ""]
   | Retain [@ocaml.doc ""]
   | Delete [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec change_action =
@@ -4009,12 +4122,14 @@ type nonrec change_action =
   | Remove [@ocaml.doc ""]
   | Modify [@ocaml.doc ""]
   | Add [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replacement =
   | Conditional [@ocaml.doc ""]
   | False [@ocaml.doc ""]
   | True [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec before_context = string [@@ocaml.doc ""]
@@ -4149,6 +4264,7 @@ type nonrec registration_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec register_type_output = {
@@ -4269,6 +4385,7 @@ type nonrec operation_status =
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec handler_error_code =
@@ -4291,6 +4408,7 @@ type nonrec handler_error_code =
   | AccessDenied [@ocaml.doc ""]
   | InvalidRequest [@ocaml.doc ""]
   | NotUpdatable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec record_handler_progress_input = {
@@ -4346,7 +4464,10 @@ type nonrec invalid_state_transition_exception = { message : error_message optio
    https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html \
    }CloudFormation CLI}. CloudFormation doesn't return this error to users."]
 
-type nonrec publisher_status = UNVERIFIED [@ocaml.doc ""] | VERIFIED [@ocaml.doc ""]
+type nonrec publisher_status =
+  | UNVERIFIED [@ocaml.doc ""]
+  | VERIFIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec publisher_profile = string [@@ocaml.doc ""]
@@ -4392,6 +4513,7 @@ type nonrec provisioning_type =
   | FULLY_MUTABLE [@ocaml.doc ""]
   | IMMUTABLE [@ocaml.doc ""]
   | NON_PROVISIONABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter_type = string [@@ocaml.doc ""]
@@ -4430,11 +4552,14 @@ type nonrec organization_status =
   | DISABLED_PERMANENTLY [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec optional_secure_url = string [@@ocaml.doc ""]
 
-type nonrec operation_result_filter_name = OPERATION_RESULT_STATUS [@ocaml.doc ""]
+type nonrec operation_result_filter_name =
+  | OPERATION_RESULT_STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_result_filter_values = string [@@ocaml.doc ""]
@@ -4451,6 +4576,7 @@ type nonrec beacon_stack_operation_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type =
@@ -4459,6 +4585,7 @@ type nonrec event_type =
   | VALIDATION_ERROR [@ocaml.doc ""]
   | PROGRESS_EVENT [@ocaml.doc ""]
   | STACK_EVENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_event = {
@@ -4515,12 +4642,14 @@ type nonrec on_stack_failure =
   | DELETE [@ocaml.doc ""]
   | ROLLBACK [@ocaml.doc ""]
   | DO_NOTHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec on_failure =
   | DELETE [@ocaml.doc ""]
   | ROLLBACK [@ocaml.doc ""]
   | DO_NOTHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
@@ -4547,7 +4676,11 @@ type nonrec list_types_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec deprecated_status = DEPRECATED [@ocaml.doc ""] | LIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec deprecated_status =
+  | DEPRECATED [@ocaml.doc ""]
+  | LIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_types_input = {
   next_token : next_token option;
@@ -5281,6 +5414,7 @@ type nonrec list_hook_results_target_type =
   | RESOURCE [@ocaml.doc ""]
   | STACK [@ocaml.doc ""]
   | CHANGE_SET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hook_result_id = string [@@ocaml.doc ""]
@@ -5467,6 +5601,7 @@ type nonrec execution_status =
   | EXECUTE_IN_PROGRESS [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
   | UNAVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec change_set_status =
@@ -5478,6 +5613,7 @@ type nonrec change_set_status =
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec change_set_status_reason = string [@@ocaml.doc ""]
@@ -5603,7 +5739,10 @@ type nonrec import_stacks_to_stack_set_input = {
 
 type nonrec hook_target_type_name = string [@@ocaml.doc ""]
 
-type nonrec hook_target_type = RESOURCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec hook_target_type =
+  | RESOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec hook_target_id = string [@@ocaml.doc ""]
 
@@ -5612,6 +5751,7 @@ type nonrec hook_target_action =
   | DELETE [@ocaml.doc ""]
   | UPDATE [@ocaml.doc ""]
   | CREATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hook_target = {
@@ -5792,6 +5932,7 @@ type nonrec annotation_status =
   | SKIPPED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | PASSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec annotation_remediation_link = string [@@ocaml.doc ""]
@@ -5802,6 +5943,7 @@ type nonrec annotation_severity_level =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | INFORMATIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec annotation = {
@@ -6839,7 +6981,10 @@ type nonrec describe_events_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec change_type = Resource [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec change_type =
+  | Resource [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec change = {
   resource_change : resource_change option;
@@ -6862,7 +7007,10 @@ type nonrec change = {
 
 type nonrec changes = change list [@@ocaml.doc ""]
 
-type nonrec deployment_mode = REVERT_DRIFT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec deployment_mode =
+  | REVERT_DRIFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec describe_change_set_output = {
   deployment_config : deployment_config option;
@@ -7041,6 +7189,7 @@ type nonrec change_set_hooks_status =
   | UNAVAILABLE [@ocaml.doc ""]
   | PLANNED [@ocaml.doc ""]
   | PLANNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_change_set_hooks_output = {
@@ -7831,6 +7980,7 @@ type nonrec change_set_type =
   | IMPORT [@ocaml.doc ""]
   | UPDATE [@ocaml.doc ""]
   | CREATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec create_change_set_input = {

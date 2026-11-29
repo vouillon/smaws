@@ -61,7 +61,10 @@ type nonrec user_does_not_exist_exception = {
 
 type nonrec use_same_username = bool [@@ocaml.doc ""]
 
-type nonrec os_version = VERSION_2019 [@ocaml.doc ""] | VERSION_2012 [@ocaml.doc ""]
+type nonrec os_version =
+  | VERSION_2019 [@ocaml.doc ""]
+  | VERSION_2012 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec os_update_settings = {
@@ -75,7 +78,11 @@ type nonrec update_value = {
 }
 [@@ocaml.doc "The value for a given type of [UpdateSettings]."]
 
-type nonrec update_type = SIZE [@ocaml.doc ""] | NETWORK [@ocaml.doc ""] | OS [@ocaml.doc ""]
+type nonrec update_type =
+  | SIZE [@ocaml.doc ""]
+  | NETWORK [@ocaml.doc ""]
+  | OS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_trust_result = {
@@ -84,7 +91,11 @@ type nonrec update_trust_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec selective_auth = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec selective_auth =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_trust_request = {
   selective_auth : selective_auth option;
@@ -99,6 +110,7 @@ type nonrec update_status =
   | UPDATE_FAILED [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | UPDATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec directory_id = string [@@ocaml.doc ""]
@@ -176,6 +188,7 @@ type nonrec radius_authentication_protocol =
   | MSCHAPV1 [@ocaml.doc ""]
   | CHAP [@ocaml.doc ""]
   | PAP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec radius_display_label = string [@@ocaml.doc ""]
@@ -348,7 +361,11 @@ type nonrec ad_assessment_limit_exceeded_exception = {
 
 type nonrec update_directory_setup_result = unit [@@ocaml.doc ""]
 
-type nonrec directory_size = LARGE [@ocaml.doc ""] | SMALL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec directory_size =
+  | LARGE [@ocaml.doc ""]
+  | SMALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec directory_size_update_settings = {
   directory_size : directory_size option;
@@ -360,6 +377,7 @@ type nonrec network_type =
   | IPV6_ONLY [@ocaml.doc ""]
   | IPV4_ONLY [@ocaml.doc ""]
   | DUAL_STACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ipv6_addr = string [@@ocaml.doc ""]
@@ -442,7 +460,10 @@ type nonrec update_activities = update_info_entry list [@@ocaml.doc ""]
 
 type nonrec target_id = string [@@ocaml.doc ""]
 
-type nonrec target_type = ACCOUNT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_type =
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec unshare_target = {
   type_ : target_type; [@ocaml.doc "Type of identifier to be used in the {i Id} field."]
@@ -482,12 +503,17 @@ type nonrec directory_not_shared_exception = {
 }
 [@@ocaml.doc "The specified directory has not been shared with this Amazon Web Services account."]
 
-type nonrec trust_type = EXTERNAL [@ocaml.doc ""] | FOREST [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec trust_type =
+  | EXTERNAL [@ocaml.doc ""]
+  | FOREST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec trust_direction =
   | TWO_WAY [@ocaml.doc ""]
   | ONE_WAY_INCOMING [@ocaml.doc ""]
   | ONE_WAY_OUTGOING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trust_state =
@@ -502,6 +528,7 @@ type nonrec trust_state =
   | VERIFYING [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec created_date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -547,6 +574,7 @@ type nonrec topic_status =
   | FAILED [@ocaml.doc ""]
   | TOPIC_NOT_FOUND [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec topic_name = string [@@ocaml.doc ""]
@@ -690,7 +718,11 @@ type nonrec sso_enabled = bool [@@ocaml.doc ""]
 
 type nonrec snapshot_id = string [@@ocaml.doc ""]
 
-type nonrec snapshot_type = MANUAL [@ocaml.doc ""] | AUTO [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec snapshot_type =
+  | MANUAL [@ocaml.doc ""]
+  | AUTO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec snapshot_name = string [@@ocaml.doc ""]
 
@@ -698,6 +730,7 @@ type nonrec snapshot_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot = {
@@ -730,7 +763,10 @@ type nonrec snapshot_ids = snapshot_id list [@@ocaml.doc ""]
 
 type nonrec customer_id = string [@@ocaml.doc ""]
 
-type nonrec share_method = HANDSHAKE [@ocaml.doc ""] | ORGANIZATIONS [@ocaml.doc ""]
+type nonrec share_method =
+  | HANDSHAKE [@ocaml.doc ""]
+  | ORGANIZATIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec share_status =
@@ -743,6 +779,7 @@ type nonrec share_status =
   | REJECTED [@ocaml.doc ""]
   | PENDING_ACCEPTANCE [@ocaml.doc ""]
   | SHARED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notes = string [@@ocaml.doc ""]
@@ -852,6 +889,7 @@ type nonrec directory_configuration_status =
   | UPDATED [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec directory_configuration_setting_request_detailed_status =
@@ -921,6 +959,7 @@ type nonrec schema_extension_status =
   | UPDATING_SCHEMA [@ocaml.doc ""]
   | CREATING_SNAPSHOT [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec schema_extension_status_reason = string [@@ocaml.doc ""]
@@ -980,7 +1019,10 @@ type nonrec invalid_password_exception = {
   "The new password provided by the user does not meet the password complexity requirements \
    defined in your directory."]
 
-type nonrec replication_scope = Domain [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec replication_scope =
+  | Domain [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec remove_tags_from_resource_result = unit [@@ocaml.doc ""]
 
@@ -1056,7 +1098,10 @@ type nonrec register_certificate_result = {
 
 type nonrec certificate_data = string [@@ocaml.doc ""]
 
-type nonrec certificate_type = CLIENT_LDAPS [@ocaml.doc ""] | CLIENT_CERT_AUTH [@ocaml.doc ""]
+type nonrec certificate_type =
+  | CLIENT_LDAPS [@ocaml.doc ""]
+  | CLIENT_CERT_AUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ocsp_url = string [@@ocaml.doc ""]
@@ -1116,7 +1161,11 @@ type nonrec regions_info = {
 [@@ocaml.doc
   "Provides information about the Regions that are configured for multi-Region replication."]
 
-type nonrec region_type = ADDITIONAL [@ocaml.doc ""] | PRIMARY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec region_type =
+  | ADDITIONAL [@ocaml.doc ""]
+  | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec directory_stage =
   | UPDATING [@ocaml.doc ""]
@@ -1131,6 +1180,7 @@ type nonrec directory_stage =
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | REQUESTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec launch_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1168,6 +1218,7 @@ type nonrec radius_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pca_connector_arn = string [@@ocaml.doc ""]
@@ -1312,6 +1363,7 @@ type nonrec ip_route_status_msg =
   | REMOVING [@ocaml.doc ""]
   | ADDED [@ocaml.doc ""]
   | ADDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec added_date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1368,6 +1420,7 @@ type nonrec certificate_state =
   | REGISTER_FAILED [@ocaml.doc ""]
   | REGISTERED [@ocaml.doc ""]
   | REGISTERING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_expiry_date_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1479,7 +1532,10 @@ type nonrec list_ad_assessments_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ldaps_type = CLIENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ldaps_type =
+  | CLIENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ldaps_status_reason = string [@@ocaml.doc ""]
 
@@ -1488,6 +1544,7 @@ type nonrec ldaps_status =
   | ENABLE_FAILED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ldaps_setting_info = {
@@ -1568,6 +1625,7 @@ type nonrec hybrid_update_value = {
 type nonrec hybrid_update_type =
   | HYBRID_ADMINISTRATOR_ACCOUNT [@ocaml.doc ""]
   | SELF_MANAGED_INSTANCES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hybrid_update_info_entry = {
@@ -1758,6 +1816,7 @@ type nonrec enable_client_authentication_result = unit [@@ocaml.doc ""]
 type nonrec client_authentication_type =
   | SMART_CARD_OR_PASSWORD [@ocaml.doc ""]
   | SMART_CARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec enable_client_authentication_request = {
@@ -1802,6 +1861,7 @@ type nonrec domain_controller_status =
   | IMPAIRED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain_controller_status_reason = string [@@ocaml.doc ""]
@@ -1909,6 +1969,7 @@ type nonrec directory_type =
   | MICROSOFT_AD [@ocaml.doc ""]
   | AD_CONNECTOR [@ocaml.doc ""]
   | SIMPLE_AD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec directory_short_name = string [@@ocaml.doc ""]
@@ -2180,6 +2241,7 @@ type nonrec data_access_status =
   | ENABLED [@ocaml.doc ""]
   | DISABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_directory_data_access_result = {
@@ -2197,6 +2259,7 @@ type nonrec directory_edition =
   | HYBRID [@ocaml.doc ""]
   | STANDARD [@ocaml.doc ""]
   | ENTERPRISE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec alias_name = string [@@ocaml.doc ""]
@@ -2379,7 +2442,10 @@ type nonrec describe_conditional_forwarders_request = {
 }
 [@@ocaml.doc "Describes a conditional forwarder."]
 
-type nonrec client_authentication_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec client_authentication_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_authentication_setting_info = {
@@ -2485,6 +2551,7 @@ type nonrec ca_enrollment_policy_status =
   | FAILED [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ca_enrollment_policy_status_reason = string [@@ocaml.doc ""]

@@ -80,6 +80,7 @@ let metric_type_to_yojson (x : metric_type) =
   | ALBRequestCountPerTarget -> `String "ALBRequestCountPerTarget"
   | DynamoDBWriteCapacityUtilization -> `String "DynamoDBWriteCapacityUtilization"
   | DynamoDBReadCapacityUtilization -> `String "DynamoDBReadCapacityUtilization"
+  | Unknown_value v -> `String v
 
 let resource_label_to_yojson = string_to_yojson
 
@@ -111,6 +112,7 @@ let metric_statistic_to_yojson (x : metric_statistic) =
   | Maximum -> `String "Maximum"
   | Minimum -> `String "Minimum"
   | Average -> `String "Average"
+  | Unknown_value v -> `String v
 
 let metric_unit_to_yojson = string_to_yojson
 let expression_to_yojson = string_to_yojson
@@ -223,6 +225,7 @@ let adjustment_type_to_yojson (x : adjustment_type) =
   | ExactCapacity -> `String "ExactCapacity"
   | PercentChangeInCapacity -> `String "PercentChangeInCapacity"
   | ChangeInCapacity -> `String "ChangeInCapacity"
+  | Unknown_value v -> `String v
 
 let scaling_adjustment_to_yojson = int_to_yojson
 
@@ -244,6 +247,7 @@ let metric_aggregation_type_to_yojson (x : metric_aggregation_type) =
   | Maximum -> `String "Maximum"
   | Minimum -> `String "Minimum"
   | Average -> `String "Average"
+  | Unknown_value v -> `String v
 
 let step_scaling_policy_configuration_to_yojson (x : step_scaling_policy_configuration) =
   assoc_to_yojson
@@ -274,6 +278,7 @@ let service_namespace_to_yojson (x : service_namespace) =
   | EC2 -> `String "ec2"
   | EMR -> `String "elasticmapreduce"
   | ECS -> `String "ecs"
+  | Unknown_value v -> `String v
 
 let scheduled_action_name_to_yojson = string_to_yojson
 let resource_id_max_len1600_to_yojson = string_to_yojson
@@ -309,6 +314,7 @@ let scalable_dimension_to_yojson (x : scalable_dimension) =
   | EMRInstanceGroupInstanceCount -> `String "elasticmapreduce:instancegroup:InstanceCount"
   | EC2SpotFleetRequestTargetCapacity -> `String "ec2:spot-fleet-request:TargetCapacity"
   | ECSServiceDesiredCount -> `String "ecs:service:DesiredCount"
+  | Unknown_value v -> `String v
 
 let resource_capacity_to_yojson = int_to_yojson
 
@@ -344,6 +350,7 @@ let policy_type_to_yojson (x : policy_type) =
   | PredictiveScaling -> `String "PredictiveScaling"
   | TargetTrackingScaling -> `String "TargetTrackingScaling"
   | StepScaling -> `String "StepScaling"
+  | Unknown_value v -> `String v
 
 let predictive_scaling_metric_type_to_yojson = string_to_yojson
 
@@ -461,6 +468,7 @@ let predictive_scaling_mode_to_yojson (x : predictive_scaling_mode) =
   match x with
   | ForecastAndScale -> `String "ForecastAndScale"
   | ForecastOnly -> `String "ForecastOnly"
+  | Unknown_value v -> `String v
 
 let predictive_scaling_scheduling_buffer_time_to_yojson = int_to_yojson
 
@@ -469,6 +477,7 @@ let predictive_scaling_max_capacity_breach_behavior_to_yojson
   match x with
   | IncreaseMaxCapacity -> `String "IncreaseMaxCapacity"
   | HonorMaxCapacity -> `String "HonorMaxCapacity"
+  | Unknown_value v -> `String v
 
 let predictive_scaling_max_capacity_buffer_to_yojson = int_to_yojson
 
@@ -532,6 +541,7 @@ let scaling_activity_status_code_to_yojson (x : scaling_activity_status_code) =
   | Successful -> `String "Successful"
   | InProgress -> `String "InProgress"
   | Pending -> `String "Pending"
+  | Unknown_value v -> `String v
 
 let not_scaled_reason_to_yojson (x : not_scaled_reason) =
   assoc_to_yojson

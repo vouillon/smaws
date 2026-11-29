@@ -17,7 +17,7 @@ let date_type_of_xml i =
 
 let permissions_boundary_attachment_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PermissionsBoundaryPolicy" -> Policy | _ -> failwith "unknown enum value"
+  (match s with "PermissionsBoundaryPolicy" -> Policy | _ -> Unknown_value s
     : permissions_boundary_attachment_type)
 
 let attached_permissions_boundary_of_xml i =
@@ -375,7 +375,7 @@ let summary_state_type_of_xml i =
    | "NOT_SUPPORTED" -> NOT_SUPPORTED
    | "NOT_AVAILABLE" -> NOT_AVAILABLE
    | "AVAILABLE" -> AVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : summary_state_type)
 
 let summary_key_type_of_xml i =
@@ -415,7 +415,7 @@ let summary_key_type_of_xml i =
    | "Groups" -> Groups
    | "UsersQuota" -> UsersQuota
    | "Users" -> Users
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : summary_key_type)
 
 let summary_map_type_of_xml i =
@@ -437,7 +437,7 @@ let status_type_of_xml i =
    | "Expired" -> Expired
    | "Inactive" -> Inactive
    | "Active" -> Active
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : status_type)
 
 let state_type_of_xml i =
@@ -450,7 +450,7 @@ let state_type_of_xml i =
    | "PENDING_APPROVAL" -> PENDING_APPROVAL
    | "ASSIGNED" -> ASSIGNED
    | "UNASSIGNED" -> UNASSIGNED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : state_type)
 
 let sort_key_type_of_xml i =
@@ -460,7 +460,7 @@ let sort_key_type_of_xml i =
    | "LAST_AUTHENTICATED_TIME_ASCENDING" -> LAST_AUTHENTICATED_TIME_ASCENDING
    | "SERVICE_NAMESPACE_DESCENDING" -> SERVICE_NAMESPACE_DESCENDING
    | "SERVICE_NAMESPACE_ASCENDING" -> SERVICE_NAMESPACE_ASCENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : sort_key_type)
 
 let session_duration_type_of_xml i =
@@ -888,16 +888,11 @@ let policy_version_id_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let policy_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "MANAGED" -> MANAGED | "INLINE" -> INLINE | _ -> failwith "unknown enum value"
-    : policy_type)
+  (match s with "MANAGED" -> MANAGED | "INLINE" -> INLINE | _ -> Unknown_value s : policy_type)
 
 let policy_scope_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Local" -> Local
-   | "AWS" -> AWS
-   | "All" -> All
-   | _ -> failwith "unknown enum value"
+  (match s with "Local" -> Local | "AWS" -> AWS | "All" -> All | _ -> Unknown_value s
     : policy_scope_type)
 
 let policy_path_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -910,10 +905,7 @@ let policy_parameter_name_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let policy_parameter_type_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "stringList" -> STRING_LIST
-   | "string" -> STRING
-   | _ -> failwith "unknown enum value"
+  (match s with "stringList" -> STRING_LIST | "string" -> STRING | _ -> Unknown_value s
     : policy_parameter_type_enum)
 
 let policy_parameter_of_xml i =
@@ -951,11 +943,7 @@ let policy_parameter_list_type_of_xml i =
 
 let policy_owner_entity_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "GROUP" -> GROUP
-   | "ROLE" -> ROLE
-   | "USER" -> USER
-   | _ -> failwith "unknown enum value"
+  (match s with "GROUP" -> GROUP | "ROLE" -> ROLE | "USER" -> USER | _ -> Unknown_value s
     : policy_owner_entity_type)
 
 let policy_not_attachable_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1124,7 +1112,8 @@ let policy_granting_service_access_of_xml i =
      entity_name = ( ! ) r_entity_name;
      entity_type = ( ! ) r_entity_type;
      policy_arn = ( ! ) r_policy_arn;
-     policy_type = Smaws_Lib.Xml.Parse.required "PolicyType" (( ! ) r_policy_type) i;
+     policy_type =
+       Stdlib.Option.value (( ! ) r_policy_type) ~default:(Unknown_value "" : policy_type);
      policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
    }
     : policy_granting_service_access)
@@ -1186,7 +1175,7 @@ let permission_check_status_type_of_xml i =
    | "FAILED" -> FAILED
    | "IN_PROGRESS" -> IN_PROGRESS
    | "COMPLETE" -> COMPLETE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : permission_check_status_type)
 
 let permission_check_result_type_of_xml i =
@@ -1195,7 +1184,7 @@ let permission_check_result_type_of_xml i =
    | "UNSURE" -> UNSURE
    | "DENIED" -> DENIED
    | "ALLOWED" -> ALLOWED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : permission_check_result_type)
 
 let path_prefix_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1301,7 +1290,7 @@ let job_status_type_of_xml i =
    | "FAILED" -> FAILED
    | "COMPLETED" -> COMPLETED
    | "IN_PROGRESS" -> IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : job_status_type)
 
 let job_id_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1430,7 +1419,7 @@ let group_detail_list_type_of_xml i =
 
 let global_endpoint_token_version_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "v2Token" -> V2Token | "v1Token" -> V1Token | _ -> failwith "unknown enum value"
+  (match s with "v2Token" -> V2Token | "v1Token" -> V1Token | _ -> Unknown_value s
     : global_endpoint_token_version)
 
 let existing_user_name_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1444,7 +1433,7 @@ let entity_type_of_xml i =
    | "Group" -> Group
    | "Role" -> Role
    | "User" -> User
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : entity_type)
 
 let entity_list_type_of_xml i =
@@ -1480,7 +1469,8 @@ let entity_info_of_xml i =
   ({
      path = ( ! ) r_path;
      id = Stdlib.Option.value (( ! ) r_id) ~default:"";
-     type_ = Smaws_Lib.Xml.Parse.required "Type" (( ! ) r_type_) i;
+     type_ =
+       Stdlib.Option.value (( ! ) r_type_) ~default:(Unknown_value "" : policy_owner_entity_type);
      name = Stdlib.Option.value (( ! ) r_name) ~default:"";
      arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
    }
@@ -1506,7 +1496,17 @@ let entity_details_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      last_authenticated = ( ! ) r_last_authenticated;
-     entity_info = Smaws_Lib.Xml.Parse.required "EntityInfo" (( ! ) r_entity_info) i;
+     entity_info =
+       Stdlib.Option.value (( ! ) r_entity_info)
+         ~default:
+           ({
+              path = None;
+              id = "";
+              type_ = (Unknown_value "" : policy_owner_entity_type);
+              name = "";
+              arn = "";
+            }
+             : entity_info);
    }
     : entity_details)
 
@@ -1517,7 +1517,7 @@ let entity_already_exists_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let encoding_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PEM" -> PEM | "SSH" -> SSH | _ -> failwith "unknown enum value" : encoding_type)
+  (match s with "PEM" -> PEM | "SSH" -> SSH | _ -> Unknown_value s : encoding_type)
 
 let duplicate_ssh_public_key_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let duplicate_certificate_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1784,7 +1784,7 @@ let signing_certificate_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      upload_date = ( ! ) r_upload_date;
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      certificate_body = Stdlib.Option.value (( ! ) r_certificate_body) ~default:"";
      certificate_id = Stdlib.Option.value (( ! ) r_certificate_id) ~default:"";
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
@@ -1807,12 +1807,12 @@ let assignment_status_type_of_xml i =
    | "Any" -> Any
    | "Unassigned" -> Unassigned
    | "Assigned" -> Assigned
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : assignment_status_type)
 
 let assertion_encryption_mode_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Allowed" -> Allowed | "Required" -> Required | _ -> failwith "unknown enum value"
+  (match s with "Allowed" -> Allowed | "Required" -> Required | _ -> Unknown_value s
     : assertion_encryption_mode_type)
 
 let all_users_of_xml i =
@@ -1876,7 +1876,19 @@ let upload_signing_certificate_response_of_xml i =
                  (fun i _ -> signing_certificate_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ certificate = Smaws_Lib.Xml.Parse.required "Certificate" (( ! ) r_certificate) i }
+  ({
+     certificate =
+       Stdlib.Option.value (( ! ) r_certificate)
+         ~default:
+           ({
+              upload_date = None;
+              status = (Unknown_value "" : status_type);
+              certificate_body = "";
+              certificate_id = "";
+              user_name = "";
+            }
+             : signing_certificate);
+   }
     : upload_signing_certificate_response)
 
 let upload_signing_certificate_request_of_xml i =
@@ -2158,7 +2170,7 @@ let ssh_public_key_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      upload_date = ( ! ) r_upload_date;
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      ssh_public_key_body = Stdlib.Option.value (( ! ) r_ssh_public_key_body) ~default:"";
      fingerprint = Stdlib.Option.value (( ! ) r_fingerprint) ~default:"";
      ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
@@ -2309,7 +2321,7 @@ let update_signing_certificate_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      certificate_id = Stdlib.Option.value (( ! ) r_certificate_id) ~default:"";
      user_name = ( ! ) r_user_name;
    }
@@ -2339,7 +2351,7 @@ let update_service_specific_credential_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      service_specific_credential_id =
        Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
      user_name = ( ! ) r_user_name;
@@ -2400,7 +2412,7 @@ let update_ssh_public_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
    }
@@ -2834,7 +2846,7 @@ let update_access_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
      user_name = ( ! ) r_user_name;
    }
@@ -3311,7 +3323,7 @@ let policy_source_type_of_xml i =
    | "role" -> ROLE
    | "group" -> GROUP
    | "user" -> USER
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : policy_source_type)
 
 let line_number_of_xml i =
@@ -3415,7 +3427,7 @@ let context_key_type_enum_of_xml i =
    | "numeric" -> NUMERIC
    | "stringList" -> STRING_LIST
    | "string" -> STRING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : context_key_type_enum)
 
 let context_entry_of_xml i =
@@ -3608,7 +3620,7 @@ let policy_evaluation_decision_type_of_xml i =
    | "implicitDeny" -> IMPLICIT_DENY
    | "explicitDeny" -> EXPLICIT_DENY
    | "allowed" -> ALLOWED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : policy_evaluation_decision_type)
 
 let context_key_names_result_list_type_of_xml i =
@@ -3742,7 +3754,8 @@ let resource_specific_result_of_xml i =
      missing_context_values = ( ! ) r_missing_context_values;
      matched_statements = ( ! ) r_matched_statements;
      eval_resource_decision =
-       Smaws_Lib.Xml.Parse.required "EvalResourceDecision" (( ! ) r_eval_resource_decision) i;
+       Stdlib.Option.value (( ! ) r_eval_resource_decision)
+         ~default:(Unknown_value "" : policy_evaluation_decision_type);
      eval_resource_name = Stdlib.Option.value (( ! ) r_eval_resource_name) ~default:"";
    }
     : resource_specific_result)
@@ -3856,7 +3869,9 @@ let evaluation_result_of_xml i =
      organizations_decision_detail = ( ! ) r_organizations_decision_detail;
      missing_context_values = ( ! ) r_missing_context_values;
      matched_statements = ( ! ) r_matched_statements;
-     eval_decision = Smaws_Lib.Xml.Parse.required "EvalDecision" (( ! ) r_eval_decision) i;
+     eval_decision =
+       Stdlib.Option.value (( ! ) r_eval_decision)
+         ~default:(Unknown_value "" : policy_evaluation_decision_type);
      eval_resource_name = ( ! ) r_eval_resource_name;
      eval_action_name = Stdlib.Option.value (( ! ) r_eval_action_name) ~default:"";
    }
@@ -4035,9 +4050,9 @@ let set_security_token_service_preferences_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      global_endpoint_token_version =
-       Smaws_Lib.Xml.Parse.required "GlobalEndpointTokenVersion"
+       Stdlib.Option.value
          (( ! ) r_global_endpoint_token_version)
-         i;
+         ~default:(Unknown_value "" : global_endpoint_token_version);
    }
     : set_security_token_service_preferences_request)
 
@@ -4216,7 +4231,7 @@ let service_specific_credential_metadata_of_xml i =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      service_credential_alias = ( ! ) r_service_credential_alias;
      service_user_name = ( ! ) r_service_user_name;
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
    }
     : service_specific_credential_metadata)
@@ -4308,7 +4323,7 @@ let service_specific_credential_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "CreateDate" (fun i _ -> date_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
      service_specific_credential_id =
        Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
@@ -4452,7 +4467,7 @@ let ssh_public_key_metadata_of_xml i =
      upload_date =
        Stdlib.Option.value (( ! ) r_upload_date)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
    }
@@ -4616,7 +4631,7 @@ let report_state_type_of_xml i =
    | "COMPLETE" -> COMPLETE
    | "INPROGRESS" -> INPROGRESS
    | "STARTED" -> STARTED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : report_state_type)
 
 let report_state_description_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4636,7 +4651,7 @@ let report_generation_limit_exceeded_exception_of_xml i =
 
 let report_format_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "text/csv" -> Text_csv | _ -> failwith "unknown enum value" : report_format_type)
+  (match s with "text/csv" -> Text_csv | _ -> Unknown_value s : report_format_type)
 
 let report_content_type_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.blob_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -4923,7 +4938,7 @@ let policy_usage_type_of_xml i =
   (match s with
    | "PermissionsBoundary" -> PermissionsBoundary
    | "PermissionsPolicy" -> PermissionsPolicy
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : policy_usage_type)
 
 let policy_role_of_xml i =
@@ -6396,7 +6411,7 @@ let feature_type_of_xml i =
   (match s with
    | "RootSessions" -> ROOT_SESSIONS
    | "RootCredentialsManagement" -> ROOT_CREDENTIALS_MANAGEMENT
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : feature_type)
 
 let features_list_type_of_xml i =
@@ -7635,7 +7650,7 @@ let deletion_task_status_type_of_xml i =
    | "FAILED" -> FAILED
    | "IN_PROGRESS" -> IN_PROGRESS
    | "SUCCEEDED" -> SUCCEEDED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : deletion_task_status_type)
 
 let deletion_task_failure_reason_type_of_xml i =
@@ -7677,7 +7692,11 @@ let get_service_linked_role_deletion_status_response_of_xml i =
                  (fun i _ -> deletion_task_status_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ reason = ( ! ) r_reason; status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i }
+  ({
+     reason = ( ! ) r_reason;
+     status =
+       Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : deletion_task_status_type);
+   }
     : get_service_linked_role_deletion_status_response)
 
 let deletion_task_id_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -7789,7 +7808,8 @@ let get_service_last_accessed_details_with_entities_response_of_xml i =
      job_creation_date =
        Stdlib.Option.value (( ! ) r_job_creation_date)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
+     job_status =
+       Stdlib.Option.value (( ! ) r_job_status) ~default:(Unknown_value "" : job_status_type);
    }
     : get_service_last_accessed_details_with_entities_response)
 
@@ -7833,7 +7853,7 @@ let access_advisor_usage_granularity_type_of_xml i =
   (match s with
    | "ACTION_LEVEL" -> ACTION_LEVEL
    | "SERVICE_LEVEL" -> SERVICE_LEVEL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : access_advisor_usage_granularity_type)
 
 let get_service_last_accessed_details_response_of_xml i =
@@ -7919,7 +7939,8 @@ let get_service_last_accessed_details_response_of_xml i =
        Stdlib.Option.value (( ! ) r_job_creation_date)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      job_type = ( ! ) r_job_type;
-     job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
+     job_status =
+       Stdlib.Option.value (( ! ) r_job_status) ~default:(Unknown_value "" : job_status_type);
    }
     : get_service_last_accessed_details_response)
 
@@ -8037,7 +8058,7 @@ let get_ssh_public_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     encoding = Smaws_Lib.Xml.Parse.required "Encoding" (( ! ) r_encoding) i;
+     encoding = Stdlib.Option.value (( ! ) r_encoding) ~default:(Unknown_value "" : encoding_type);
      ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
    }
@@ -8475,7 +8496,8 @@ let get_organizations_access_report_response_of_xml i =
      job_creation_date =
        Stdlib.Option.value (( ! ) r_job_creation_date)
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
+     job_status =
+       Stdlib.Option.value (( ! ) r_job_status) ~default:(Unknown_value "" : job_status_type);
    }
     : get_organizations_access_report_response)
 
@@ -10981,7 +11003,7 @@ let access_key_of_xml i =
   ({
      create_date = ( ! ) r_create_date;
      secret_access_key = Stdlib.Option.value (( ! ) r_secret_access_key) ~default:"";
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : status_type);
      access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
      user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
    }
@@ -10996,7 +11018,19 @@ let create_access_key_response_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "AccessKey" (fun i _ -> access_key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ access_key = Smaws_Lib.Xml.Parse.required "AccessKey" (( ! ) r_access_key) i }
+  ({
+     access_key =
+       Stdlib.Option.value (( ! ) r_access_key)
+         ~default:
+           ({
+              create_date = None;
+              secret_access_key = "";
+              status = (Unknown_value "" : status_type);
+              access_key_id = "";
+              user_name = "";
+            }
+             : access_key);
+   }
     : create_access_key_response)
 
 let create_access_key_request_of_xml i =

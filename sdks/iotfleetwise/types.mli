@@ -48,7 +48,11 @@ type nonrec update_vehicle_response_item = {
 
 type nonrec update_vehicle_response_items = update_vehicle_response_item list [@@ocaml.doc ""]
 
-type nonrec update_mode = MERGE [@ocaml.doc ""] | OVERWRITE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec update_mode =
+  | MERGE [@ocaml.doc ""]
+  | OVERWRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_identifier = string [@@ocaml.doc ""]
 
@@ -57,6 +61,7 @@ type nonrec time_unit =
   | MINUTE [@ocaml.doc ""]
   | SECOND [@ocaml.doc ""]
   | MILLISECOND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec positive_integer = int [@@ocaml.doc ""]
@@ -79,6 +84,8 @@ type nonrec on_change_state_template_update_strategy = unit [@@ocaml.doc ""]
 type nonrec state_template_update_strategy =
   | OnChange of on_change_state_template_update_strategy [@ocaml.doc ""]
   | Periodic of periodic_state_template_update_strategy [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The update strategy for the state template. Vehicles associated with the state template can \
    stream telemetry data with either an [onChange] or [periodic] update strategy. \n\n\
@@ -196,6 +203,7 @@ type nonrec manifest_status =
   | INVALID [@ocaml.doc ""]
   | DRAFT [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec model_manifest_summary = {
@@ -316,6 +324,7 @@ type nonrec create_vehicle_responses = create_vehicle_response_item list [@@ocam
 type nonrec vehicle_association_behavior =
   | VALIDATE_IOT_THING_EXISTS [@ocaml.doc ""]
   | CREATE_IOT_THING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_key = string [@@ocaml.doc ""]
@@ -376,6 +385,7 @@ type nonrec campaign_status =
   | RUNNING [@ocaml.doc ""]
   | WAITING_FOR_APPROVAL [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec campaign_summary = {
@@ -418,6 +428,7 @@ type nonrec vehicle_state =
   | HEALTHY [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vehicle_status = {
@@ -440,7 +451,10 @@ type nonrec vehicle_status_list = vehicle_status list [@@ocaml.doc ""]
 
 type nonrec vehicle_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec vehicle_middleware_protocol = ROS_2 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec vehicle_middleware_protocol =
+  | ROS_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec vehicle_middleware_name = string [@@ocaml.doc ""]
 
@@ -460,6 +474,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -677,6 +692,7 @@ type nonrec node_data_type =
   | INT16 [@ocaml.doc ""]
   | UINT8 [@ocaml.doc ""]
   | INT8 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sensor = {
@@ -768,7 +784,11 @@ type nonrec custom_struct = {
 }
 [@@ocaml.doc "The custom structure represents a complex or higher-order data structure."]
 
-type nonrec node_data_encoding = TYPED [@ocaml.doc ""] | BINARY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec node_data_encoding =
+  | TYPED [@ocaml.doc ""]
+  | BINARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec custom_property = {
   struct_fully_qualified_name : node_path option;
@@ -810,6 +830,8 @@ type nonrec node =
       [@ocaml.doc
         "Information about a node specified as a branch.\n\n\
         \  A group of signals that are defined in a hierarchical structure."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A general abstraction of a signal. A node can be specified as an actuator, attribute, branch, \
    or sensor."]
@@ -887,13 +909,17 @@ type nonrec signal_decoder_type =
   | MESSAGE_SIGNAL [@ocaml.doc ""]
   | OBD_SIGNAL [@ocaml.doc ""]
   | CAN_SIGNAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec interface_id = string [@@ocaml.doc ""]
 
 type nonrec can_signal_name = string [@@ocaml.doc ""]
 
-type nonrec signal_value_type = FLOATING_POINT [@ocaml.doc ""] | INTEGER [@ocaml.doc ""]
+type nonrec signal_value_type =
+  | FLOATING_POINT [@ocaml.doc ""]
+  | INTEGER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec can_signal = {
@@ -979,6 +1005,7 @@ type nonrec ros2_primitive_type =
   | CHAR [@ocaml.doc ""]
   | BYTE [@ocaml.doc ""]
   | BOOL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ros2_primitive_message_definition = {
@@ -1001,6 +1028,8 @@ type nonrec primitive_message_definition =
       [@ocaml.doc
         "Information about a [PrimitiveMessage] using a ROS 2 compliant primitive type message of \
          the complex data structure."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Represents a primitive type node of the complex data structure."]
 
 type nonrec structure_message_name = string [@@ocaml.doc ""]
@@ -1009,6 +1038,7 @@ type nonrec structured_message_list_type =
   | DYNAMIC_BOUNDED_CAPACITY [@ocaml.doc ""]
   | DYNAMIC_UNBOUNDED_CAPACITY [@ocaml.doc ""]
   | FIXED_CAPACITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type structured_message =
@@ -1018,6 +1048,8 @@ type structured_message =
       [@ocaml.doc "Represents a list type node of the complex data structure."]
   | PrimitiveMessageDefinition of primitive_message_definition
       [@ocaml.doc "Represents a primitive type node of the complex data structure."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The structured message for the message signal. It can be defined with either a \
    [primitiveMessageDefinition], [structuredMessageListDefinition], or \
@@ -1115,6 +1147,7 @@ type nonrec network_interface_type =
   | VEHICLE_MIDDLEWARE [@ocaml.doc ""]
   | OBD_INTERFACE [@ocaml.doc ""]
   | CAN_INTERFACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec can_interface_name = string [@@ocaml.doc ""]
@@ -1201,7 +1234,10 @@ type nonrec network_interfaces = network_interface list [@@ocaml.doc ""]
 
 type nonrec interface_ids = interface_id list [@@ocaml.doc ""]
 
-type nonrec default_for_unmapped_signals_type = CUSTOM_DECODING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec default_for_unmapped_signals_type =
+  | CUSTOM_DECODING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_decoder_manifest_request = {
   default_for_unmapped_signals : default_for_unmapped_signals_type option;
@@ -1256,6 +1292,7 @@ type nonrec signal_decoder_failure_reason =
   | SIGNAL_TO_ADD_ALREADY_EXISTS [@ocaml.doc ""]
   | CONFLICTING_SIGNAL [@ocaml.doc ""]
   | DUPLICATE_SIGNAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_signal_decoder = {
@@ -1277,6 +1314,7 @@ type nonrec network_interface_failure_reason =
   | NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS [@ocaml.doc ""]
   | CONFLICTING_NETWORK_INTERFACE [@ocaml.doc ""]
   | DUPLICATE_INTERFACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_network_interface = {
@@ -1322,6 +1360,7 @@ type nonrec update_campaign_action =
   | RESUME [@ocaml.doc ""]
   | SUSPEND [@ocaml.doc ""]
   | APPROVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_campaign_request = {
@@ -1355,7 +1394,11 @@ type nonrec untag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec trigger_mode = RISING_EDGE [@ocaml.doc ""] | ALWAYS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec trigger_mode =
+  | RISING_EDGE [@ocaml.doc ""]
+  | ALWAYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec timestream_table_name = string [@@ocaml.doc ""]
 
@@ -1377,6 +1420,7 @@ type nonrec registration_status =
   | REGISTRATION_FAILURE [@ocaml.doc ""]
   | REGISTRATION_SUCCESS [@ocaml.doc ""]
   | REGISTRATION_PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestream_registration_response = {
@@ -1443,6 +1487,7 @@ type nonrec storage_minimum_time_to_live_unit =
   | WEEKS [@ocaml.doc ""]
   | DAYS [@ocaml.doc ""]
   | HOURS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_minimum_time_to_live = {
@@ -1464,6 +1509,7 @@ type nonrec storage_maximum_size_unit =
   | TB [@ocaml.doc ""]
   | GB [@ocaml.doc ""]
   | MB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_maximum_size = {
@@ -1480,7 +1526,10 @@ type nonrec storage_maximum_size = {
 
 type nonrec storage_location = string [@@ocaml.doc ""]
 
-type nonrec storage_compression_format = GZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec storage_compression_format =
+  | GZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_template_summary = {
@@ -1512,7 +1561,11 @@ type nonrec state_template_summaries = state_template_summary list [@@ocaml.doc 
 
 type nonrec state_template_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec spooling_mode = TO_DISK [@ocaml.doc ""] | OFF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec spooling_mode =
+  | TO_DISK [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec signal_node_type =
   | CUSTOM_PROPERTY [@ocaml.doc ""]
@@ -1521,6 +1574,7 @@ type nonrec signal_node_type =
   | ATTRIBUTE [@ocaml.doc ""]
   | ACTUATOR [@ocaml.doc ""]
   | SENSOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_partition_id = string [@@ocaml.doc ""]
@@ -1566,6 +1620,8 @@ type nonrec signal_fetch_config =
       [@ocaml.doc "The configuration of a condition-based signal fetch operation."]
   | TimeBased of time_based_signal_fetch_config
       [@ocaml.doc "The configuration of a time-based signal fetch operation."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The configuration of the signal fetch operation.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
@@ -1599,7 +1655,11 @@ type nonrec signal_catalog_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.do
 
 type nonrec s3_bucket_arn = string [@@ocaml.doc ""]
 
-type nonrec data_format = PARQUET [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_format =
+  | PARQUET [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec prefix = string [@@ocaml.doc ""]
 
@@ -1682,7 +1742,11 @@ type nonrec register_account_request = {
 
 type nonrec put_logging_options_response = unit [@@ocaml.doc ""]
 
-type nonrec log_type = ERROR [@ocaml.doc ""] | OFF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_type =
+  | ERROR [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cloud_watch_log_group_name = string [@@ocaml.doc ""]
 
@@ -1703,11 +1767,13 @@ type nonrec encryption_status =
   | FAILURE [@ocaml.doc ""]
   | SUCCESS [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_type =
   | FLEETWISE_DEFAULT_ENCRYPTION [@ocaml.doc ""]
   | KMS_BASED_ENCRYPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_encryption_configuration_response = {
@@ -1770,6 +1836,8 @@ type nonrec network_file_definition =
       [@ocaml.doc
         "Information, including CAN DBC files, about the configurations used to create a decoder \
          manifest."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Specifications for defining a vehicle network."]
 
 type nonrec network_file_definitions = network_file_definition list [@@ocaml.doc ""]
@@ -1804,7 +1872,10 @@ type nonrec list_vehicles_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_response_scope = METADATA_ONLY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec list_response_scope =
+  | METADATA_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_vehicles_request = {
   list_response_scope : list_response_scope option;
@@ -2326,6 +2397,8 @@ type nonrec import_signal_catalog_response = {
 
 type nonrec formatted_vss =
   | VssJson of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc "Provides the VSS in JSON format."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "{{: https://www.w3.org/auto/wg/wiki/Vehicle_Signal_Specification_(VSS)/Vehicle_Data_Spec \
    }Vehicle Signal Specification (VSS)} is a precise language used to describe and model signals \
@@ -2518,10 +2591,17 @@ type nonrec get_decoder_manifest_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec diagnostics_mode = SEND_ACTIVE_DTCS [@ocaml.doc ""] | OFF [@ocaml.doc ""]
+type nonrec diagnostics_mode =
+  | SEND_ACTIVE_DTCS [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec compression = SNAPPY [@ocaml.doc ""] | OFF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compression =
+  | SNAPPY [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec condition_based_collection_scheme = {
   condition_language_version : language_version option;
@@ -2555,6 +2635,8 @@ type nonrec collection_scheme =
       [@ocaml.doc
         "Information about a collection scheme that uses a time period to decide how often to \
          collect data."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Specifies what data to collect and how often or when to collect it."]
 
 type nonrec data_destination_config =
@@ -2571,6 +2653,8 @@ type nonrec data_destination_config =
   | S3Config of s3_config
       [@ocaml.doc
         "The Amazon S3 bucket where the Amazon Web Services IoT FleetWise campaign sends data."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The destination where the campaign sends data. You can send data to an MQTT topic, or store it \
    in Amazon S3 or Amazon Timestream."]

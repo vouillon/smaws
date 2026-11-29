@@ -1,6 +1,7 @@
 type nonrec support_data_set_type =
   | Test_customer_support_contacts_data [@ocaml.doc ""]
   | Customer_support_contacts_data [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_set_request_id = string [@@ocaml.doc ""]
@@ -121,6 +122,7 @@ type nonrec data_set_type =
   | DAILY_BUSINESS_USAGE_BY_INSTANCE_TYPE [@ocaml.doc ""]
   | CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS [@ocaml.doc ""]
   | CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_set_publication_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]

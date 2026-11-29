@@ -7,7 +7,7 @@ let enrollment_status_of_yojson (tree : t) path =
     | `String "Pending" -> PENDING
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EnrollmentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnrollmentStatus")
      : enrollment_status)
     : enrollment_status)
@@ -24,7 +24,10 @@ let update_enrollment_configuration_response_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
          _list path;
-     status = value_for_key enrollment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : enrollment_status)
+         enrollment_status_of_yojson "status" _list path;
    }
     : update_enrollment_configuration_response)
 
@@ -34,7 +37,10 @@ let update_enrollment_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     status = value_for_key enrollment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : enrollment_status)
+         enrollment_status_of_yojson "status" _list path;
    }
     : update_enrollment_configuration_request)
 
@@ -155,7 +161,7 @@ let rule_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AccountRule" -> ACCOUNT_RULE
     | `String "OrganizationRule" -> ORGANIZATIONAL_RULE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleType")
      : rule_type)
     : rule_type)
@@ -164,7 +170,7 @@ let rule_apply_order_of_yojson (tree : t) path =
   ((match tree with
     | `String "AfterAccountRules" -> AFTER_ACCOUNT_RULES
     | `String "BeforeAccountRules" -> BEFORE_ACCOUNT_RULES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleApplyOrder" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleApplyOrder")
      : rule_apply_order)
     : rule_apply_order)
@@ -190,8 +196,7 @@ let recommended_action_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpgradeEbsVolumeType" -> UPGRADE_EBS_VOLUME_TYPE
     | `String "SnapshotAndDeleteUnattachedEbsVolume" -> SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecommendedActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendedActionType")
      : recommended_action_type)
     : recommended_action_type)
@@ -225,7 +230,7 @@ let comparison_operator_of_yojson (tree : t) path =
     | `String "StringEqualsIgnoreCase" -> STRING_EQUALS_IGNORE_CASE
     | `String "StringNotEquals" -> STRING_NOT_EQUALS
     | `String "StringEquals" -> STRING_EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ComparisonOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComparisonOperator")
      : comparison_operator)
     : comparison_operator)
@@ -351,7 +356,7 @@ let rule_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleStatus")
      : rule_status)
     : rule_status)
@@ -499,8 +504,7 @@ let savings_estimation_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "AfterDiscount" -> AFTER_DISCOUNT
     | `String "BeforeDiscount" -> BEFORE_DISCOUNT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SavingsEstimationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SavingsEstimationMode")
      : savings_estimation_mode)
     : savings_estimation_mode)
@@ -509,7 +513,9 @@ let estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      savings_estimation_mode =
-       value_for_key savings_estimation_mode_of_yojson "savingsEstimationMode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : savings_estimation_mode)
+         savings_estimation_mode_of_yojson "savingsEstimationMode" _list path;
      after_discount_savings =
        value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
          "afterDiscountSavings" _list path;
@@ -540,7 +546,7 @@ let summary_totals_of_yojson tree path =
 let summary_dimension_key_of_yojson (tree : t) path =
   ((match tree with
     | `String "EventStatus" -> EVENT_STATUS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SummaryDimensionKey" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SummaryDimensionKey")
      : summary_dimension_key)
     : summary_dimension_key)
@@ -551,7 +557,10 @@ let summary_dimension_of_yojson tree path =
      value =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "value" _list path;
-     key = value_for_key summary_dimension_key_of_yojson "key" _list path;
+     key =
+       value_for_key_or
+         ~default:(Unknown_value "" : summary_dimension_key)
+         summary_dimension_key_of_yojson "key" _list path;
    }
     : summary_dimension)
 
@@ -566,7 +575,7 @@ let step_type_of_yojson (tree : t) path =
     | `String "ModifyEbsVolume" -> MODIFY_EBS_VOLUME
     | `String "DeleteEbsVolume" -> DELETE_EBS_VOLUME
     | `String "CreateEbsSnapshot" -> CREATE_EBS_SNAPSHOT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StepType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepType")
      : step_type)
     : step_type)
@@ -577,7 +586,7 @@ let step_status_of_yojson (tree : t) path =
     | `String "Complete" -> COMPLETE
     | `String "InProgress" -> IN_PROGRESS
     | `String "Ready" -> READY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StepStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepStatus")
      : step_status)
     : step_status)
@@ -597,7 +606,7 @@ let event_status_of_yojson (tree : t) path =
     | `String "Complete" -> COMPLETE
     | `String "InProgress" -> IN_PROGRESS
     | `String "Ready" -> READY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventStatus")
      : event_status)
     : event_status)
@@ -637,7 +646,16 @@ let rule_preview_total_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      estimated_monthly_savings =
-       value_for_key estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              savings_estimation_mode = (Unknown_value "" : savings_estimation_mode);
+              after_discount_savings = 0.;
+              before_discount_savings = 0.;
+              currency = "";
+            }
+             : estimated_monthly_savings)
+         estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
      recommended_action_count =
        value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "recommendedActionCount" _list path;
@@ -665,7 +683,7 @@ let rollback_automation_event_request_of_yojson tree path =
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EbsVolume" -> EBS_VOLUME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -708,7 +726,7 @@ let resource_details_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ebsVolume" -> EbsVolume (ebs_volume_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ResourceDetails" unknown)
+   | unknown -> Unknown_value unknown
     : resource_details)
 
 let resource_arn_of_yojson = string_of_yojson
@@ -774,7 +792,16 @@ let recommended_action_total_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      estimated_monthly_savings =
-       value_for_key estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              savings_estimation_mode = (Unknown_value "" : savings_estimation_mode);
+              after_discount_savings = 0.;
+              before_discount_savings = 0.;
+              currency = "";
+            }
+             : estimated_monthly_savings)
+         estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
      recommended_action_count =
        value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "recommendedActionCount" _list path;
@@ -784,7 +811,22 @@ let recommended_action_total_of_yojson tree path =
 let recommended_action_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     total = value_for_key recommended_action_total_of_yojson "total" _list path;
+     total =
+       value_for_key_or
+         ~default:
+           ({
+              estimated_monthly_savings =
+                ({
+                   savings_estimation_mode = (Unknown_value "" : savings_estimation_mode);
+                   after_discount_savings = 0.;
+                   before_discount_savings = 0.;
+                   currency = "";
+                 }
+                  : estimated_monthly_savings);
+              recommended_action_count = 0;
+            }
+             : recommended_action_total)
+         recommended_action_total_of_yojson "total" _list path;
      key =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key"
          _list path;
@@ -805,8 +847,7 @@ let recommended_action_filter_name_of_yojson (tree : t) path =
     | `String "ResourceTagsValue" -> RESOURCE_TAGS_VALUE
     | `String "AccountId" -> ACCOUNT_ID
     | `String "RestartNeeded" -> RESTART_NEEDED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecommendedActionFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendedActionFilterName")
      : recommended_action_filter_name)
     : recommended_action_filter_name)
@@ -818,7 +859,10 @@ let recommended_action_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
-     name = value_for_key recommended_action_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : recommended_action_filter_name)
+         recommended_action_filter_name_of_yojson "name" _list path;
    }
     : recommended_action_filter)
 
@@ -885,7 +929,22 @@ let preview_results_of_yojson tree path = list_of_yojson preview_result_of_yojso
 let preview_result_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     total = value_for_key rule_preview_total_of_yojson "total" _list path;
+     total =
+       value_for_key_or
+         ~default:
+           ({
+              estimated_monthly_savings =
+                ({
+                   savings_estimation_mode = (Unknown_value "" : savings_estimation_mode);
+                   after_discount_savings = 0.;
+                   before_discount_savings = 0.;
+                   currency = "";
+                 }
+                  : estimated_monthly_savings);
+              recommended_action_count = 0;
+            }
+             : rule_preview_total)
+         rule_preview_total_of_yojson "total" _list path;
      key =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key"
          _list path;
@@ -909,8 +968,7 @@ let organization_rule_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "NoneAllowed" -> NONE_ALLOWED
     | `String "AnyAllowed" -> ANY_ALLOWED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OrganizationRuleMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrganizationRuleMode")
      : organization_rule_mode)
     : organization_rule_mode)
@@ -1042,8 +1100,7 @@ let automation_rule_filter_name_of_yojson (tree : t) path =
     | `String "OrganizationConfigurationRuleApplyOrder" ->
         ORGANIZATION_CONFIGURATION_RULE_APPLY_ORDER
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutomationRuleFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutomationRuleFilterName")
      : automation_rule_filter_name)
     : automation_rule_filter_name)
@@ -1052,7 +1109,10 @@ let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
-     name = value_for_key automation_rule_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : automation_rule_filter_name)
+         automation_rule_filter_name_of_yojson "name" _list path;
    }
     : filter)
 
@@ -1095,7 +1155,10 @@ let list_automation_rule_preview_summaries_request_of_yojson tree path =
          _list path;
      organization_scope =
        option_of_yojson (value_for_key organization_scope_of_yojson "organizationScope") _list path;
-     rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
+     rule_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_type)
+         rule_type_of_yojson "ruleType" _list path;
    }
     : list_automation_rule_preview_summaries_request)
 
@@ -1122,7 +1185,10 @@ let list_automation_rule_preview_request_of_yojson tree path =
          _list path;
      organization_scope =
        option_of_yojson (value_for_key organization_scope_of_yojson "organizationScope") _list path;
-     rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
+     rule_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_type)
+         rule_type_of_yojson "ruleType" _list path;
    }
     : list_automation_rule_preview_request)
 
@@ -1130,7 +1196,7 @@ let event_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "UpgradeEbsVolumeType" -> UPGRADE_EBS_VOLUME_TYPE
     | `String "SnapshotAndDeleteUnattachedEbsVolume" -> SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventType")
      : event_type)
     : event_type)
@@ -1198,8 +1264,7 @@ let automation_event_filter_name_of_yojson (tree : t) path =
     | `String "ResourceType" -> RESOURCE_TYPE
     | `String "EventType" -> EVENT_TYPE
     | `String "EventStatus" -> EVENT_STATUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutomationEventFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutomationEventFilterName")
      : automation_event_filter_name)
     : automation_event_filter_name)
@@ -1208,7 +1273,10 @@ let automation_event_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
-     name = value_for_key automation_event_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : automation_event_filter_name)
+         automation_event_filter_name_of_yojson "name" _list path;
    }
     : automation_event_filter)
 
@@ -1352,8 +1420,13 @@ let account_info_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
          _list path;
      organization_rule_mode =
-       value_for_key organization_rule_mode_of_yojson "organizationRuleMode" _list path;
-     status = value_for_key enrollment_status_of_yojson "status" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : organization_rule_mode)
+         organization_rule_mode_of_yojson "organizationRuleMode" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : enrollment_status)
+         enrollment_status_of_yojson "status" _list path;
      account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : account_info)
@@ -1395,7 +1468,10 @@ let get_enrollment_configuration_response_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
          _list path;
-     status = value_for_key enrollment_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : enrollment_status)
+         enrollment_status_of_yojson "status" _list path;
    }
     : get_enrollment_configuration_response)
 
@@ -1582,7 +1658,10 @@ let create_automation_rule_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     status = value_for_key rule_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_status)
+         rule_status_of_yojson "status" _list path;
      schedule =
        value_for_key_or
          ~default:
@@ -1605,7 +1684,10 @@ let create_automation_rule_request_of_yojson tree path =
        option_of_yojson
          (value_for_key organization_configuration_of_yojson "organizationConfiguration")
          _list path;
-     rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
+     rule_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_type)
+         rule_type_of_yojson "ruleType" _list path;
      description =
        option_of_yojson (value_for_key rule_description_of_yojson "description") _list path;
      name = value_for_key_or ~default:"" rule_name_of_yojson "name" _list path;

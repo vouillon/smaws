@@ -6,6 +6,7 @@ let validation_level_to_yojson (x : validation_level) =
   | MINIMAL -> `String "minimal"
   | STRUCTURE_ONLY -> `String "structure-only"
   | STRICT -> `String "strict"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -25,14 +26,18 @@ let datastore_status_to_yojson (x : datastore_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
-let fhir_version_to_yojson (x : fhir_version) = match x with R4 -> `String "R4"
+
+let fhir_version_to_yojson (x : fhir_version) =
+  match x with R4 -> `String "R4" | Unknown_value v -> `String v
 
 let cmk_type_to_yojson (x : cmk_type) =
   match x with
   | AO_CMK -> `String "AWS_OWNED_KMS_KEY"
   | CM_CMK -> `String "CUSTOMER_MANAGED_KMS_KEY"
+  | Unknown_value v -> `String v
 
 let encryption_key_i_d_to_yojson = string_to_yojson
 
@@ -48,7 +53,7 @@ let sse_configuration_to_yojson (x : sse_configuration) =
     [ ("KmsEncryptionConfig", Some (kms_encryption_config_to_yojson x.kms_encryption_config)) ]
 
 let preload_data_type_to_yojson (x : preload_data_type) =
-  match x with SYNTHEA -> `String "SYNTHEA"
+  match x with SYNTHEA -> `String "SYNTHEA" | Unknown_value v -> `String v
 
 let preload_data_config_to_yojson (x : preload_data_config) =
   assoc_to_yojson [ ("PreloadDataType", Some (preload_data_type_to_yojson x.preload_data_type)) ]
@@ -58,6 +63,7 @@ let authorization_strategy_to_yojson (x : authorization_strategy) =
   | AWS_AUTH -> `String "AWS_AUTH"
   | SMART_ON_FHIR -> `String "SMART_ON_FHIR"
   | SMARTV1 -> `String "SMART_ON_FHIR_V1"
+  | Unknown_value v -> `String v
 
 let boolean__to_yojson = bool_to_yojson
 let configuration_metadata_to_yojson = string_to_yojson
@@ -79,6 +85,7 @@ let error_category_to_yojson (x : error_category) =
   match x with
   | NON_RETRYABLE_ERROR -> `String "NON_RETRYABLE_ERROR"
   | RETRYABLE_ERROR -> `String "RETRYABLE_ERROR"
+  | Unknown_value v -> `String v
 
 let error_cause_to_yojson (x : error_cause) =
   assoc_to_yojson
@@ -93,6 +100,7 @@ let nlp_status_to_yojson (x : nlp_status) =
   | ENABLING -> `String "ENABLING"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let nlp_configuration_to_yojson (x : nlp_configuration) =
   assoc_to_yojson [ ("Status", option_to_yojson nlp_status_to_yojson x.status) ]
@@ -105,6 +113,7 @@ let analytics_status_to_yojson (x : analytics_status) =
   | DISABLED -> `String "DISABLED"
   | ENABLING -> `String "ENABLING"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let analytics_configuration_to_yojson (x : analytics_configuration) =
   assoc_to_yojson [ ("Status", option_to_yojson analytics_status_to_yojson x.status) ]
@@ -214,6 +223,7 @@ let job_status_to_yojson (x : job_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let start_fhir_import_job_response_to_yojson (x : start_fhir_import_job_response) =
   assoc_to_yojson
@@ -227,7 +237,10 @@ let job_name_to_yojson = string_to_yojson
 let s3_uri_to_yojson = string_to_yojson
 
 let input_data_config_to_yojson (x : input_data_config) =
-  match x with S3Uri arg -> assoc_to_yojson [ ("S3Uri", Some (s3_uri_to_yojson arg)) ]
+  match x with
+  | S3Uri arg -> assoc_to_yojson [ ("S3Uri", Some (s3_uri_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "input_data_config: Unknown_value has no value to serialise"
 
 let s3_configuration_to_yojson (x : s3_configuration) =
   assoc_to_yojson
@@ -240,6 +253,8 @@ let output_data_config_to_yojson (x : output_data_config) =
   match x with
   | S3Configuration arg ->
       assoc_to_yojson [ ("S3Configuration", Some (s3_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "output_data_config: Unknown_value has no value to serialise"
 
 let iam_role_arn_to_yojson = string_to_yojson
 let client_token_string_to_yojson = string_to_yojson

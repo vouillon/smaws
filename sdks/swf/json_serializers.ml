@@ -9,7 +9,10 @@ let workflow_type_to_yojson (x : workflow_type) =
     [ ("version", Some (version_to_yojson x.version)); ("name", Some (name_to_yojson x.name)) ]
 
 let registration_status_to_yojson (x : registration_status) =
-  match x with DEPRECATED -> `String "DEPRECATED" | REGISTERED -> `String "REGISTERED"
+  match x with
+  | DEPRECATED -> `String "DEPRECATED"
+  | REGISTERED -> `String "REGISTERED"
+  | Unknown_value v -> `String v
 
 let description_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -52,6 +55,7 @@ let child_policy_to_yojson (x : child_policy) =
   | ABANDON -> `String "ABANDON"
   | REQUEST_CANCEL -> `String "REQUEST_CANCEL"
   | TERMINATE -> `String "TERMINATE"
+  | Unknown_value v -> `String v
 
 let arn_to_yojson = string_to_yojson
 
@@ -82,7 +86,7 @@ let workflow_run_id_to_yojson = string_to_yojson
 let workflow_id_to_yojson = string_to_yojson
 
 let workflow_execution_timeout_type_to_yojson (x : workflow_execution_timeout_type) =
-  match x with START_TO_CLOSE -> `String "START_TO_CLOSE"
+  match x with START_TO_CLOSE -> `String "START_TO_CLOSE" | Unknown_value v -> `String v
 
 let workflow_execution_timed_out_event_attributes_to_yojson
     (x : workflow_execution_timed_out_event_attributes) =
@@ -100,6 +104,7 @@ let workflow_execution_terminated_cause_to_yojson (x : workflow_execution_termin
   | OPERATOR_INITIATED -> `String "OPERATOR_INITIATED"
   | EVENT_LIMIT_EXCEEDED -> `String "EVENT_LIMIT_EXCEEDED"
   | CHILD_POLICY_APPLIED -> `String "CHILD_POLICY_APPLIED"
+  | Unknown_value v -> `String v
 
 let workflow_execution_terminated_event_attributes_to_yojson
     (x : workflow_execution_terminated_event_attributes) =
@@ -173,7 +178,7 @@ let workflow_execution_open_counts_to_yojson (x : workflow_execution_open_counts
     ]
 
 let execution_status_to_yojson (x : execution_status) =
-  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN"
+  match x with CLOSED -> `String "CLOSED" | OPEN -> `String "OPEN" | Unknown_value v -> `String v
 
 let close_status_to_yojson (x : close_status) =
   match x with
@@ -183,6 +188,7 @@ let close_status_to_yojson (x : close_status) =
   | CANCELED -> `String "CANCELED"
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
+  | Unknown_value v -> `String v
 
 let canceled_to_yojson = bool_to_yojson
 
@@ -297,7 +303,9 @@ let workflow_execution_canceled_event_attributes_to_yojson
 
 let workflow_execution_cancel_requested_cause_to_yojson
     (x : workflow_execution_cancel_requested_cause) =
-  match x with CHILD_POLICY_APPLIED -> `String "CHILD_POLICY_APPLIED"
+  match x with
+  | CHILD_POLICY_APPLIED -> `String "CHILD_POLICY_APPLIED"
+  | Unknown_value v -> `String v
 
 let workflow_execution_cancel_requested_event_attributes_to_yojson
     (x : workflow_execution_cancel_requested_event_attributes) =
@@ -461,6 +469,7 @@ let start_timer_failed_cause_to_yojson (x : start_timer_failed_cause) =
   | TIMER_CREATION_RATE_EXCEEDED -> `String "TIMER_CREATION_RATE_EXCEEDED"
   | OPEN_TIMERS_LIMIT_EXCEEDED -> `String "OPEN_TIMERS_LIMIT_EXCEEDED"
   | TIMER_ID_ALREADY_IN_USE -> `String "TIMER_ID_ALREADY_IN_USE"
+  | Unknown_value v -> `String v
 
 let start_timer_failed_event_attributes_to_yojson (x : start_timer_failed_event_attributes) =
   assoc_to_yojson
@@ -479,7 +488,7 @@ let start_timer_decision_attributes_to_yojson (x : start_timer_decision_attribut
     ]
 
 let start_lambda_function_failed_cause_to_yojson (x : start_lambda_function_failed_cause) =
-  match x with ASSUME_ROLE_FAILED -> `String "ASSUME_ROLE_FAILED"
+  match x with ASSUME_ROLE_FAILED -> `String "ASSUME_ROLE_FAILED" | Unknown_value v -> `String v
 
 let cause_message_to_yojson = string_to_yojson
 
@@ -529,6 +538,7 @@ let start_child_workflow_execution_failed_cause_to_yojson
   | OPEN_CHILDREN_LIMIT_EXCEEDED -> `String "OPEN_CHILDREN_LIMIT_EXCEEDED"
   | WORKFLOW_TYPE_DEPRECATED -> `String "WORKFLOW_TYPE_DEPRECATED"
   | WORKFLOW_TYPE_DOES_NOT_EXIST -> `String "WORKFLOW_TYPE_DOES_NOT_EXIST"
+  | Unknown_value v -> `String v
 
 let start_child_workflow_execution_failed_event_attributes_to_yojson
     (x : start_child_workflow_execution_failed_event_attributes) =
@@ -589,6 +599,7 @@ let decision_type_to_yojson (x : decision_type) =
   | CompleteWorkflowExecution -> `String "CompleteWorkflowExecution"
   | RequestCancelActivityTask -> `String "RequestCancelActivityTask"
   | ScheduleActivityTask -> `String "ScheduleActivityTask"
+  | Unknown_value v -> `String v
 
 let activity_id_to_yojson = string_to_yojson
 
@@ -911,12 +922,14 @@ let event_type_to_yojson (x : event_type) =
   | WorkflowExecutionCompleted -> `String "WorkflowExecutionCompleted"
   | WorkflowExecutionCancelRequested -> `String "WorkflowExecutionCancelRequested"
   | WorkflowExecutionStarted -> `String "WorkflowExecutionStarted"
+  | Unknown_value v -> `String v
 
 let complete_workflow_execution_failed_cause_to_yojson
     (x : complete_workflow_execution_failed_cause) =
   match x with
   | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
   | UNHANDLED_DECISION -> `String "UNHANDLED_DECISION"
+  | Unknown_value v -> `String v
 
 let complete_workflow_execution_failed_event_attributes_to_yojson
     (x : complete_workflow_execution_failed_event_attributes) =
@@ -930,6 +943,7 @@ let fail_workflow_execution_failed_cause_to_yojson (x : fail_workflow_execution_
   match x with
   | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
   | UNHANDLED_DECISION -> `String "UNHANDLED_DECISION"
+  | Unknown_value v -> `String v
 
 let fail_workflow_execution_failed_event_attributes_to_yojson
     (x : fail_workflow_execution_failed_event_attributes) =
@@ -943,6 +957,7 @@ let cancel_workflow_execution_failed_cause_to_yojson (x : cancel_workflow_execut
   match x with
   | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
   | UNHANDLED_DECISION -> `String "UNHANDLED_DECISION"
+  | Unknown_value v -> `String v
 
 let cancel_workflow_execution_failed_event_attributes_to_yojson
     (x : cancel_workflow_execution_failed_event_attributes) =
@@ -967,6 +982,7 @@ let continue_as_new_workflow_execution_failed_cause_to_yojson
   | WORKFLOW_TYPE_DOES_NOT_EXIST -> `String "WORKFLOW_TYPE_DOES_NOT_EXIST"
   | WORKFLOW_TYPE_DEPRECATED -> `String "WORKFLOW_TYPE_DEPRECATED"
   | UNHANDLED_DECISION -> `String "UNHANDLED_DECISION"
+  | Unknown_value v -> `String v
 
 let continue_as_new_workflow_execution_failed_event_attributes_to_yojson
     (x : continue_as_new_workflow_execution_failed_event_attributes) =
@@ -1014,6 +1030,7 @@ let decision_task_timeout_type_to_yojson (x : decision_task_timeout_type) =
   match x with
   | SCHEDULE_TO_START -> `String "SCHEDULE_TO_START"
   | START_TO_CLOSE -> `String "START_TO_CLOSE"
+  | Unknown_value v -> `String v
 
 let decision_task_timed_out_event_attributes_to_yojson
     (x : decision_task_timed_out_event_attributes) =
@@ -1076,6 +1093,7 @@ let activity_task_timeout_type_to_yojson (x : activity_task_timeout_type) =
   | SCHEDULE_TO_CLOSE -> `String "SCHEDULE_TO_CLOSE"
   | SCHEDULE_TO_START -> `String "SCHEDULE_TO_START"
   | START_TO_CLOSE -> `String "START_TO_CLOSE"
+  | Unknown_value v -> `String v
 
 let activity_task_timed_out_event_attributes_to_yojson
     (x : activity_task_timed_out_event_attributes) =
@@ -1115,7 +1133,9 @@ let marker_recorded_event_attributes_to_yojson (x : marker_recorded_event_attrib
     ]
 
 let record_marker_failed_cause_to_yojson (x : record_marker_failed_cause) =
-  match x with OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
+  match x with
+  | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
+  | Unknown_value v -> `String v
 
 let record_marker_failed_event_attributes_to_yojson (x : record_marker_failed_event_attributes) =
   assoc_to_yojson
@@ -1216,6 +1236,7 @@ let signal_external_workflow_execution_failed_cause_to_yojson
   | SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED ->
       `String "SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED"
   | UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION -> `String "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION"
+  | Unknown_value v -> `String v
 
 let signal_external_workflow_execution_failed_event_attributes_to_yojson
     (x : signal_external_workflow_execution_failed_event_attributes) =
@@ -1254,6 +1275,7 @@ let request_cancel_external_workflow_execution_failed_cause_to_yojson
   | REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED ->
       `String "REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED"
   | UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION -> `String "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION"
+  | Unknown_value v -> `String v
 
 let request_cancel_external_workflow_execution_failed_event_attributes_to_yojson
     (x : request_cancel_external_workflow_execution_failed_event_attributes) =
@@ -1282,6 +1304,7 @@ let schedule_activity_task_failed_cause_to_yojson (x : schedule_activity_task_fa
   | ACTIVITY_ID_ALREADY_IN_USE -> `String "ACTIVITY_ID_ALREADY_IN_USE"
   | ACTIVITY_TYPE_DOES_NOT_EXIST -> `String "ACTIVITY_TYPE_DOES_NOT_EXIST"
   | ACTIVITY_TYPE_DEPRECATED -> `String "ACTIVITY_TYPE_DEPRECATED"
+  | Unknown_value v -> `String v
 
 let schedule_activity_task_failed_event_attributes_to_yojson
     (x : schedule_activity_task_failed_event_attributes) =
@@ -1298,6 +1321,7 @@ let request_cancel_activity_task_failed_cause_to_yojson
   match x with
   | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
   | ACTIVITY_ID_UNKNOWN -> `String "ACTIVITY_ID_UNKNOWN"
+  | Unknown_value v -> `String v
 
 let request_cancel_activity_task_failed_event_attributes_to_yojson
     (x : request_cancel_activity_task_failed_event_attributes) =
@@ -1312,6 +1336,7 @@ let cancel_timer_failed_cause_to_yojson (x : cancel_timer_failed_cause) =
   match x with
   | OPERATION_NOT_PERMITTED -> `String "OPERATION_NOT_PERMITTED"
   | TIMER_ID_UNKNOWN -> `String "TIMER_ID_UNKNOWN"
+  | Unknown_value v -> `String v
 
 let cancel_timer_failed_event_attributes_to_yojson (x : cancel_timer_failed_event_attributes) =
   assoc_to_yojson
@@ -1358,7 +1383,7 @@ let lambda_function_failed_event_attributes_to_yojson (x : lambda_function_faile
     ]
 
 let lambda_function_timeout_type_to_yojson (x : lambda_function_timeout_type) =
-  match x with START_TO_CLOSE -> `String "START_TO_CLOSE"
+  match x with START_TO_CLOSE -> `String "START_TO_CLOSE" | Unknown_value v -> `String v
 
 let lambda_function_timed_out_event_attributes_to_yojson
     (x : lambda_function_timed_out_event_attributes) =
@@ -1375,6 +1400,7 @@ let schedule_lambda_function_failed_cause_to_yojson (x : schedule_lambda_functio
   | LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED -> `String "LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED"
   | OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED -> `String "OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED"
   | ID_ALREADY_IN_USE -> `String "ID_ALREADY_IN_USE"
+  | Unknown_value v -> `String v
 
 let schedule_lambda_function_failed_event_attributes_to_yojson
     (x : schedule_lambda_function_failed_event_attributes) =

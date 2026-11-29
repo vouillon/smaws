@@ -41,7 +41,7 @@ let identity_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "GROUP" -> GROUP
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IdentityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdentityType")
      : identity_type)
     : identity_type)
@@ -51,7 +51,10 @@ let update_studio_session_mapping_input_of_yojson tree path =
   ({
      session_policy_arn =
        value_for_key_or ~default:"" xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
-     identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
+     identity_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : identity_type)
+         identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
@@ -126,7 +129,7 @@ let unit__of_yojson (tree : t) path =
     | `String "MICRO_SECONDS" -> MICRO_SECONDS
     | `String "SECONDS" -> SECONDS
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Unit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Unit")
      : unit_)
     : unit_)
@@ -144,7 +147,7 @@ let session_state_of_yojson (tree : t) path =
     | `String "STARTED" -> STARTED
     | `String "STARTING" -> STARTING
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SessionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SessionState")
      : session_state)
     : session_state)
@@ -152,7 +155,10 @@ let session_state_of_yojson (tree : t) path =
 let terminate_session_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state = value_for_key session_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : session_state)
+         session_state_of_yojson "State" _list path;
      session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path;
      cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
@@ -223,7 +229,7 @@ let auth_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "IAM" -> IAM
     | `String "SSO" -> SSO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AuthMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuthMode")
      : auth_mode)
     : auth_mode)
@@ -253,7 +259,7 @@ let idc_user_assignment_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPTIONAL" -> OPTIONAL
     | `String "REQUIRED" -> REQUIRED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IdcUserAssignment" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdcUserAssignment")
      : idc_user_assignment)
     : idc_user_assignment)
@@ -343,7 +349,7 @@ let action_on_failure_of_yojson (tree : t) path =
     | `String "CANCEL_AND_WAIT" -> CANCEL_AND_WAIT
     | `String "TERMINATE_CLUSTER" -> TERMINATE_CLUSTER
     | `String "TERMINATE_JOB_FLOW" -> TERMINATE_JOB_FLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionOnFailure" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionOnFailure")
      : action_on_failure)
     : action_on_failure)
@@ -357,7 +363,7 @@ let step_state_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "CANCEL_PENDING" -> CANCEL_PENDING
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StepState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepState")
      : step_state)
     : step_state)
@@ -365,8 +371,7 @@ let step_state_of_yojson (tree : t) path =
 let step_state_change_reason_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StepStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepStateChangeReasonCode")
      : step_state_change_reason_code)
     : step_state_change_reason_code)
@@ -451,7 +456,7 @@ let step_execution_state_of_yojson (tree : t) path =
     | `String "CONTINUE" -> CONTINUE
     | `String "RUNNING" -> RUNNING
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StepExecutionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepExecutionState")
      : step_execution_state)
     : step_execution_state)
@@ -467,7 +472,10 @@ let step_execution_status_detail_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          date_of_yojson "CreationDateTime" _list path;
-     state = value_for_key step_execution_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : step_execution_state)
+         step_execution_state_of_yojson "State" _list path;
    }
     : step_execution_status_detail)
 
@@ -514,7 +522,17 @@ let step_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_status_detail =
-       value_for_key step_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_state_change_reason = None;
+              end_date_time = None;
+              start_date_time = None;
+              creation_date_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              state = (Unknown_value "" : step_execution_state);
+            }
+             : step_execution_status_detail)
+         step_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
      step_config =
        value_for_key_or
          ~default:
@@ -538,8 +556,7 @@ let step_cancellation_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "TERMINATE_PROCESS" -> TERMINATE_PROCESS
     | `String "SEND_INTERRUPT" -> SEND_INTERRUPT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StepCancellationOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StepCancellationOption")
      : step_cancellation_option)
     : step_cancellation_option)
@@ -570,7 +587,7 @@ let statistic_of_yojson (tree : t) path =
     | `String "SUM" -> SUM
     | `String "AVERAGE" -> AVERAGE
     | `String "SAMPLE_COUNT" -> SAMPLE_COUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Statistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Statistic")
      : statistic)
     : statistic)
@@ -698,7 +715,7 @@ let start_notebook_execution_output_of_yojson tree path =
 let execution_engine_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "EMR" -> EMR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionEngineType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionEngineType")
      : execution_engine_type)
     : execution_engine_type)
@@ -736,8 +753,7 @@ let output_notebook_s3_location_from_input_of_yojson tree path =
 let output_notebook_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "HTML" -> HTML
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OutputNotebookFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OutputNotebookFormat")
      : output_notebook_format)
     : output_notebook_format)
@@ -800,8 +816,7 @@ let spot_provisioning_allocation_strategy_of_yojson (tree : t) path =
     | `String "lowest-price" -> LOWEST_PRICE
     | `String "price-capacity-optimized" -> PRICE_CAPACITY_OPTIMIZED
     | `String "capacity-optimized" -> CAPACITY_OPTIMIZED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SpotProvisioningAllocationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SpotProvisioningAllocationStrategy")
      : spot_provisioning_allocation_strategy)
     : spot_provisioning_allocation_strategy)
@@ -822,8 +837,7 @@ let spot_provisioning_timeout_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "TERMINATE_CLUSTER" -> TERMINATE_CLUSTER
     | `String "SWITCH_TO_ON_DEMAND" -> SWITCH_TO_ON_DEMAND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SpotProvisioningTimeoutAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SpotProvisioningTimeoutAction")
      : spot_provisioning_timeout_action)
     : spot_provisioning_timeout_action)
@@ -838,7 +852,9 @@ let spot_provisioning_specification_of_yojson tree path =
      block_duration_minutes =
        option_of_yojson (value_for_key whole_number_of_yojson "BlockDurationMinutes") _list path;
      timeout_action =
-       value_for_key spot_provisioning_timeout_action_of_yojson "TimeoutAction" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : spot_provisioning_timeout_action)
+         spot_provisioning_timeout_action_of_yojson "TimeoutAction" _list path;
      timeout_duration_minutes =
        value_for_key_or ~default:0 whole_number_of_yojson "TimeoutDurationMinutes" _list path;
    }
@@ -860,7 +876,7 @@ let adjustment_type_of_yojson (tree : t) path =
     | `String "EXACT_CAPACITY" -> EXACT_CAPACITY
     | `String "PERCENT_CHANGE_IN_CAPACITY" -> PERCENT_CHANGE_IN_CAPACITY
     | `String "CHANGE_IN_CAPACITY" -> CHANGE_IN_CAPACITY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AdjustmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AdjustmentType")
      : adjustment_type)
     : adjustment_type)
@@ -1031,7 +1047,10 @@ let session_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "ReleaseLabel") _list path;
      state_change_reason =
        option_of_yojson (value_for_key xml_string_of_yojson "StateChangeReason") _list path;
-     state = value_for_key session_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : session_state)
+         session_state_of_yojson "State" _list path;
      arn = value_for_key_or ~default:"" arn_type_of_yojson "Arn" _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
      cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
@@ -1071,7 +1090,7 @@ let comparison_operator_of_yojson (tree : t) path =
     | `String "LESS_THAN" -> LESS_THAN
     | `String "GREATER_THAN" -> GREATER_THAN
     | `String "GREATER_THAN_OR_EQUAL" -> GREATER_THAN_OR_EQUAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ComparisonOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComparisonOperator")
      : comparison_operator)
     : comparison_operator)
@@ -1102,7 +1121,9 @@ let cloud_watch_alarm_definition_of_yojson tree path =
      evaluation_periods =
        option_of_yojson (value_for_key integer_of_yojson "EvaluationPeriods") _list path;
      comparison_operator =
-       value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : comparison_operator)
+         comparison_operator_of_yojson "ComparisonOperator" _list path;
    }
     : cloud_watch_alarm_definition)
 
@@ -1110,7 +1131,21 @@ let scaling_trigger_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_watch_alarm_definition =
-       value_for_key cloud_watch_alarm_definition_of_yojson "CloudWatchAlarmDefinition" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              dimensions = None;
+              unit_ = None;
+              threshold = 0.;
+              statistic = None;
+              period = 0;
+              namespace = None;
+              metric_name = "";
+              evaluation_periods = None;
+              comparison_operator = (Unknown_value "" : comparison_operator);
+            }
+             : cloud_watch_alarm_definition)
+         cloud_watch_alarm_definition_of_yojson "CloudWatchAlarmDefinition" _list path;
    }
     : scaling_trigger)
 
@@ -1118,7 +1153,7 @@ let scaling_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "ADVANCED" -> ADVANCED
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScalingStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScalingStrategy")
      : scaling_strategy)
     : scaling_strategy)
@@ -1127,7 +1162,7 @@ let market_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SPOT" -> SPOT
     | `String "ON_DEMAND" -> ON_DEMAND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MarketType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MarketType")
      : market_type)
     : market_type)
@@ -1148,7 +1183,26 @@ let scaling_action_of_yojson tree path =
 let scaling_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     trigger = value_for_key scaling_trigger_of_yojson "Trigger" _list path;
+     trigger =
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_alarm_definition =
+                ({
+                   dimensions = None;
+                   unit_ = None;
+                   threshold = 0.;
+                   statistic = None;
+                   period = 0;
+                   namespace = None;
+                   metric_name = "";
+                   evaluation_periods = None;
+                   comparison_operator = (Unknown_value "" : comparison_operator);
+                 }
+                  : cloud_watch_alarm_definition);
+            }
+             : scaling_trigger)
+         scaling_trigger_of_yojson "Trigger" _list path;
      action =
        value_for_key_or
          ~default:
@@ -1179,7 +1233,7 @@ let scale_down_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "TERMINATE_AT_TASK_COMPLETION" -> TERMINATE_AT_TASK_COMPLETION
     | `String "TERMINATE_AT_INSTANCE_HOUR" -> TERMINATE_AT_INSTANCE_HOUR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScaleDownBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScaleDownBehavior")
      : scale_down_behavior)
     : scale_down_behavior)
@@ -1189,8 +1243,7 @@ let log_upload_policy_value_of_yojson (tree : t) path =
     | `String "disabled" -> DISABLED
     | `String "on-customer-s3only" -> ON_CUSTOMER_S3ONLY
     | `String "emr-managed" -> EMR_MANAGED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LogUploadPolicyValue" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogUploadPolicyValue")
      : log_upload_policy_value)
     : log_upload_policy_value)
@@ -1200,7 +1253,7 @@ let log_type_of_yojson (tree : t) path =
     | `String "persistent-ui-logs" -> PERSISTENT_UI_LOGS
     | `String "application-logs" -> APPLICATION_LOGS
     | `String "system-logs" -> SYSTEM_LOGS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogType")
      : log_type)
     : log_type)
@@ -1232,7 +1285,7 @@ let instance_role_type_of_yojson (tree : t) path =
     | `String "TASK" -> TASK
     | `String "CORE" -> CORE
     | `String "MASTER" -> MASTER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceRoleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceRoleType")
      : instance_role_type)
     : instance_role_type)
@@ -1292,7 +1345,10 @@ let instance_group_config_of_yojson tree path =
      instance_type = value_for_key_or ~default:"" instance_type_of_yojson "InstanceType" _list path;
      bid_price =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "BidPrice") _list path;
-     instance_role = value_for_key instance_role_type_of_yojson "InstanceRole" _list path;
+     instance_role =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_role_type)
+         instance_role_type_of_yojson "InstanceRole" _list path;
      market = option_of_yojson (value_for_key market_type_of_yojson "Market") _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
    }
@@ -1306,7 +1362,7 @@ let instance_fleet_type_of_yojson (tree : t) path =
     | `String "TASK" -> TASK
     | `String "CORE" -> CORE
     | `String "MASTER" -> MASTER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceFleetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceFleetType")
      : instance_fleet_type)
     : instance_fleet_type)
@@ -1340,9 +1396,7 @@ let on_demand_provisioning_allocation_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "prioritized" -> PRIORITIZED
     | `String "lowest-price" -> LOWEST_PRICE
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "OnDemandProvisioningAllocationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OnDemandProvisioningAllocationStrategy")
      : on_demand_provisioning_allocation_strategy)
     : on_demand_provisioning_allocation_strategy)
@@ -1350,10 +1404,7 @@ let on_demand_provisioning_allocation_strategy_of_yojson (tree : t) path =
 let on_demand_capacity_reservation_usage_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "use-capacity-reservations-first" -> USE_CAPACITY_RESERVATIONS_FIRST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "OnDemandCapacityReservationUsageStrategy"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OnDemandCapacityReservationUsageStrategy")
      : on_demand_capacity_reservation_usage_strategy)
     : on_demand_capacity_reservation_usage_strategy)
@@ -1362,9 +1413,7 @@ let on_demand_capacity_reservation_preference_of_yojson (tree : t) path =
   ((match tree with
     | `String "none" -> NONE
     | `String "open" -> OPEN
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "OnDemandCapacityReservationPreference" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OnDemandCapacityReservationPreference")
      : on_demand_capacity_reservation_preference)
     : on_demand_capacity_reservation_preference)
@@ -1397,8 +1446,9 @@ let on_demand_provisioning_specification_of_yojson tree path =
             "CapacityReservationOptions")
          _list path;
      allocation_strategy =
-       value_for_key on_demand_provisioning_allocation_strategy_of_yojson "AllocationStrategy" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : on_demand_provisioning_allocation_strategy)
+         on_demand_provisioning_allocation_strategy_of_yojson "AllocationStrategy" _list path;
    }
     : on_demand_provisioning_specification)
 
@@ -1468,7 +1518,9 @@ let instance_fleet_config_of_yojson tree path =
      target_on_demand_capacity =
        option_of_yojson (value_for_key whole_number_of_yojson "TargetOnDemandCapacity") _list path;
      instance_fleet_type =
-       value_for_key instance_fleet_type_of_yojson "InstanceFleetType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_fleet_type)
+         instance_fleet_type_of_yojson "InstanceFleetType" _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
    }
     : instance_fleet_config)
@@ -1580,7 +1632,7 @@ let repo_upgrade_on_boot_of_yojson (tree : t) path =
   ((match tree with
     | `String "NONE" -> NONE
     | `String "SECURITY" -> SECURITY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RepoUpgradeOnBoot" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RepoUpgradeOnBoot")
      : repo_upgrade_on_boot)
     : repo_upgrade_on_boot)
@@ -1611,8 +1663,7 @@ let compute_limits_unit_type_of_yojson (tree : t) path =
     | `String "VCPU" -> VCPU
     | `String "Instances" -> Instances
     | `String "InstanceFleetUnits" -> InstanceFleetUnits
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ComputeLimitsUnitType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComputeLimitsUnitType")
      : compute_limits_unit_type)
     : compute_limits_unit_type)
@@ -1628,7 +1679,10 @@ let compute_limits_of_yojson tree path =
        value_for_key_or ~default:0 integer_of_yojson "MaximumCapacityUnits" _list path;
      minimum_capacity_units =
        value_for_key_or ~default:0 integer_of_yojson "MinimumCapacityUnits" _list path;
-     unit_type = value_for_key compute_limits_unit_type_of_yojson "UnitType" _list path;
+     unit_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : compute_limits_unit_type)
+         compute_limits_unit_type_of_yojson "UnitType" _list path;
    }
     : compute_limits)
 
@@ -1653,8 +1707,7 @@ let placement_group_strategy_of_yojson (tree : t) path =
     | `String "CLUSTER" -> CLUSTER
     | `String "PARTITION" -> PARTITION
     | `String "SPREAD" -> SPREAD
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PlacementGroupStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PlacementGroupStrategy")
      : placement_group_strategy)
     : placement_group_strategy)
@@ -1666,7 +1719,10 @@ let placement_group_config_of_yojson tree path =
        option_of_yojson
          (value_for_key placement_group_strategy_of_yojson "PlacementStrategy")
          _list path;
-     instance_role = value_for_key instance_role_type_of_yojson "InstanceRole" _list path;
+     instance_role =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_role_type)
+         instance_role_type_of_yojson "InstanceRole" _list path;
    }
     : placement_group_config)
 
@@ -1877,7 +1933,7 @@ let reconfiguration_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MERGE" -> MERGE
     | `String "OVERWRITE" -> OVERWRITE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReconfigurationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReconfigurationType")
      : reconfiguration_type)
     : reconfiguration_type)
@@ -1972,8 +2028,7 @@ let auto_scaling_policy_state_of_yojson (tree : t) path =
     | `String "ATTACHED" -> ATTACHED
     | `String "ATTACHING" -> ATTACHING
     | `String "PENDING" -> PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutoScalingPolicyState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoScalingPolicyState")
      : auto_scaling_policy_state)
     : auto_scaling_policy_state)
@@ -1983,9 +2038,7 @@ let auto_scaling_policy_state_change_reason_code_of_yojson (tree : t) path =
     | `String "CLEANUP_FAILURE" -> CLEANUP_FAILURE
     | `String "PROVISION_FAILURE" -> PROVISION_FAILURE
     | `String "USER_REQUEST" -> USER_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AutoScalingPolicyStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoScalingPolicyStateChangeReasonCode")
      : auto_scaling_policy_state_change_reason_code)
     : auto_scaling_policy_state_change_reason_code)
@@ -2060,7 +2113,7 @@ let profiler_type_of_yojson (tree : t) path =
     | `String "YTS" -> YTS
     | `String "TEZUI" -> TEZUI
     | `String "SHS" -> SHS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProfilerType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProfilerType")
      : profiler_type)
     : profiler_type)
@@ -2070,7 +2123,7 @@ let persistent_app_ui_type_of_yojson (tree : t) path =
     | `String "YTS" -> YTS
     | `String "TEZ" -> TEZ
     | `String "SHS" -> SHS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PersistentAppUIType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PersistentAppUIType")
      : persistent_app_ui_type)
     : persistent_app_ui_type)
@@ -2120,7 +2173,7 @@ let on_cluster_app_ui_type_of_yojson (tree : t) path =
     | `String "TezUI" -> TezUI
     | `String "YarnTimelineService" -> YarnTimelineService
     | `String "SparkHistoryServer" -> SparkHistoryServer
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OnClusterAppUIType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OnClusterAppUIType")
      : on_cluster_app_ui_type)
     : on_cluster_app_ui_type)
@@ -2151,8 +2204,7 @@ let notebook_execution_status_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "STARTING" -> STARTING
     | `String "START_PENDING" -> START_PENDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NotebookExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NotebookExecutionStatus")
      : notebook_execution_status)
     : notebook_execution_status)
@@ -2504,7 +2556,7 @@ let instance_state_of_yojson (tree : t) path =
     | `String "BOOTSTRAPPING" -> BOOTSTRAPPING
     | `String "PROVISIONING" -> PROVISIONING
     | `String "AWAITING_FULFILLMENT" -> AWAITING_FULFILLMENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceState")
      : instance_state)
     : instance_state)
@@ -2516,8 +2568,7 @@ let instance_state_change_reason_code_of_yojson (tree : t) path =
     | `String "INSTANCE_FAILURE" -> INSTANCE_FAILURE
     | `String "VALIDATION_ERROR" -> VALIDATION_ERROR
     | `String "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InstanceStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceStateChangeReasonCode")
      : instance_state_change_reason_code)
     : instance_state_change_reason_code)
@@ -2606,7 +2657,7 @@ let instance_group_type_of_yojson (tree : t) path =
     | `String "TASK" -> TASK
     | `String "CORE" -> CORE
     | `String "MASTER" -> MASTER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceGroupType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceGroupType")
      : instance_group_type)
     : instance_group_type)
@@ -2649,7 +2700,7 @@ let instance_group_state_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "BOOTSTRAPPING" -> BOOTSTRAPPING
     | `String "PROVISIONING" -> PROVISIONING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceGroupState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceGroupState")
      : instance_group_state)
     : instance_group_state)
@@ -2660,8 +2711,7 @@ let instance_group_state_change_reason_code_of_yojson (tree : t) path =
     | `String "INSTANCE_FAILURE" -> INSTANCE_FAILURE
     | `String "VALIDATION_ERROR" -> VALIDATION_ERROR
     | `String "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InstanceGroupStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceGroupStateChangeReasonCode")
      : instance_group_state_change_reason_code)
     : instance_group_state_change_reason_code)
@@ -2785,7 +2835,7 @@ let instance_fleet_state_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "BOOTSTRAPPING" -> BOOTSTRAPPING
     | `String "PROVISIONING" -> PROVISIONING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceFleetState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceFleetState")
      : instance_fleet_state)
     : instance_fleet_state)
@@ -2796,8 +2846,7 @@ let instance_fleet_state_change_reason_code_of_yojson (tree : t) path =
     | `String "INSTANCE_FAILURE" -> INSTANCE_FAILURE
     | `String "VALIDATION_ERROR" -> VALIDATION_ERROR
     | `String "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InstanceFleetStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceFleetStateChangeReasonCode")
      : instance_fleet_state_change_reason_code)
     : instance_fleet_state_change_reason_code)
@@ -2926,7 +2975,7 @@ let cluster_state_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "BOOTSTRAPPING" -> BOOTSTRAPPING
     | `String "STARTING" -> STARTING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterState")
      : cluster_state)
     : cluster_state)
@@ -2941,8 +2990,7 @@ let cluster_state_change_reason_code_of_yojson (tree : t) path =
     | `String "INSTANCE_FAILURE" -> INSTANCE_FAILURE
     | `String "VALIDATION_ERROR" -> VALIDATION_ERROR
     | `String "INTERNAL_ERROR" -> INTERNAL_ERROR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClusterStateChangeReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterStateChangeReasonCode")
      : cluster_state_change_reason_code)
     : cluster_state_change_reason_code)
@@ -3073,7 +3121,10 @@ let instance_group_detail_of_yojson tree path =
          date_of_yojson "CreationDateTime" _list path;
      last_state_change_reason =
        option_of_yojson (value_for_key xml_string_of_yojson "LastStateChangeReason") _list path;
-     state = value_for_key instance_group_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_group_state)
+         instance_group_state_of_yojson "State" _list path;
      instance_running_count =
        value_for_key_or ~default:0 integer_of_yojson "InstanceRunningCount" _list path;
      instance_request_count =
@@ -3081,8 +3132,14 @@ let instance_group_detail_of_yojson tree path =
      instance_type = value_for_key_or ~default:"" instance_type_of_yojson "InstanceType" _list path;
      bid_price =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "BidPrice") _list path;
-     instance_role = value_for_key instance_role_type_of_yojson "InstanceRole" _list path;
-     market = value_for_key market_type_of_yojson "Market" _list path;
+     instance_role =
+       value_for_key_or
+         ~default:(Unknown_value "" : instance_role_type)
+         instance_role_type_of_yojson "InstanceRole" _list path;
+     market =
+       value_for_key_or
+         ~default:(Unknown_value "" : market_type)
+         market_type_of_yojson "Market" _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
      instance_group_id =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "InstanceGroupId") _list path;
@@ -3138,8 +3195,7 @@ let job_flow_execution_state_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "BOOTSTRAPPING" -> BOOTSTRAPPING
     | `String "STARTING" -> STARTING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "JobFlowExecutionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobFlowExecutionState")
      : job_flow_execution_state)
     : job_flow_execution_state)
@@ -3156,7 +3212,10 @@ let job_flow_execution_status_detail_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          date_of_yojson "CreationDateTime" _list path;
-     state = value_for_key job_flow_execution_state_of_yojson "State" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_flow_execution_state)
+         job_flow_execution_state_of_yojson "State" _list path;
    }
     : job_flow_execution_status_detail)
 
@@ -3218,7 +3277,18 @@ let job_flow_detail_of_yojson tree path =
              : job_flow_instances_detail)
          job_flow_instances_detail_of_yojson "Instances" _list path;
      execution_status_detail =
-       value_for_key job_flow_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_state_change_reason = None;
+              end_date_time = None;
+              ready_date_time = None;
+              start_date_time = None;
+              creation_date_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              state = (Unknown_value "" : job_flow_execution_state);
+            }
+             : job_flow_execution_status_detail)
+         job_flow_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
      ami_version =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "AmiVersion") _list path;
      log_encryption_kms_key_id =
@@ -3239,8 +3309,7 @@ let instance_collection_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "INSTANCE_GROUP" -> INSTANCE_GROUP
     | `String "INSTANCE_FLEET" -> INSTANCE_FLEET
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InstanceCollectionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceCollectionType")
      : instance_collection_type)
     : instance_collection_type)
@@ -3256,7 +3325,10 @@ let get_studio_session_mapping_output_of_yojson tree path =
 let get_studio_session_mapping_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
+     identity_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : identity_type)
+         identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
@@ -3267,7 +3339,36 @@ let get_studio_session_mapping_input_of_yojson tree path =
 
 let get_session_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ session = value_for_key session_of_yojson "Session" _list path } : get_session_output)
+  ({
+     session =
+       value_for_key_or
+         ~default:
+           ({
+              tags = None;
+              server_url = None;
+              certificate_authority = None;
+              session_idle_timeout_in_minutes = None;
+              monitoring_configuration = None;
+              engine_configurations = None;
+              idle_since = None;
+              ended_at = None;
+              started_at = None;
+              updated_at = None;
+              created_at = None;
+              account_id = None;
+              execution_role_arn = None;
+              release_label = None;
+              state_change_reason = None;
+              state = (Unknown_value "" : session_state);
+              arn = "";
+              name = None;
+              cluster_id = "";
+              id = "";
+            }
+             : session)
+         session_of_yojson "Session" _list path;
+   }
+    : get_session_output)
 
 let get_session_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3281,7 +3382,7 @@ let credentials_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UsernamePassword" -> UsernamePassword (username_password_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Credentials" unknown)
+   | unknown -> Unknown_value unknown
     : credentials)
 
 let get_session_endpoint_output_of_yojson tree path =
@@ -3700,7 +3801,10 @@ let describe_cluster_input_of_yojson tree path =
 let delete_studio_session_mapping_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
+     identity_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : identity_type)
+         identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
@@ -3730,7 +3834,10 @@ let create_studio_session_mapping_input_of_yojson tree path =
   ({
      session_policy_arn =
        value_for_key_or ~default:"" xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
-     identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
+     identity_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : identity_type)
+         identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
@@ -3779,7 +3886,10 @@ let create_studio_input_of_yojson tree path =
      service_role = value_for_key_or ~default:"" xml_string_of_yojson "ServiceRole" _list path;
      subnet_ids = value_for_key_or ~default:[] subnet_id_list_of_yojson "SubnetIds" _list path;
      vpc_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "VpcId" _list path;
-     auth_mode = value_for_key auth_mode_of_yojson "AuthMode" _list path;
+     auth_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : auth_mode)
+         auth_mode_of_yojson "AuthMode" _list path;
      description =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Description") _list path;
      name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
@@ -3846,8 +3956,7 @@ let cancel_steps_request_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "FAILED" -> FAILED
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CancelStepsRequestStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CancelStepsRequestStatus")
      : cancel_steps_request_status)
     : cancel_steps_request_status)
@@ -3954,7 +4063,21 @@ let add_instance_fleet_output_of_yojson tree path =
 let add_instance_fleet_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_fleet = value_for_key instance_fleet_config_of_yojson "InstanceFleet" _list path;
+     instance_fleet =
+       value_for_key_or
+         ~default:
+           ({
+              context = None;
+              resize_specifications = None;
+              launch_specifications = None;
+              instance_type_configs = None;
+              target_spot_capacity = None;
+              target_on_demand_capacity = None;
+              instance_fleet_type = (Unknown_value "" : instance_fleet_type);
+              name = None;
+            }
+             : instance_fleet_config)
+         instance_fleet_config_of_yojson "InstanceFleet" _list path;
      cluster_id =
        value_for_key_or ~default:"" xml_string_max_len256_of_yojson "ClusterId" _list path;
    }

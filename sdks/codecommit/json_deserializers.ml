@@ -139,8 +139,7 @@ let pull_request_status_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLOSED" -> CLOSED
     | `String "OPEN" -> OPEN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PullRequestStatusEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PullRequestStatusEnum")
      : pull_request_status_enum)
     : pull_request_status_enum)
@@ -155,7 +154,7 @@ let merge_option_type_enum_of_yojson (tree : t) path =
     | `String "THREE_WAY_MERGE" -> THREE_WAY_MERGE
     | `String "SQUASH_MERGE" -> SQUASH_MERGE
     | `String "FAST_FORWARD_MERGE" -> FAST_FORWARD_MERGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MergeOptionTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MergeOptionTypeEnum")
      : merge_option_type_enum)
     : merge_option_type_enum)
@@ -365,7 +364,9 @@ let update_pull_request_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      pull_request_status =
-       value_for_key pull_request_status_enum_of_yojson "pullRequestStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : pull_request_status_enum)
+         pull_request_status_enum_of_yojson "pullRequestStatus" _list path;
      pull_request_id =
        value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
    }
@@ -428,7 +429,7 @@ let approval_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "REVOKE" -> REVOKE
     | `String "APPROVE" -> APPROVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ApprovalState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApprovalState")
      : approval_state)
     : approval_state)
@@ -436,7 +437,10 @@ let approval_state_of_yojson (tree : t) path =
 let update_pull_request_approval_state_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     approval_state = value_for_key approval_state_of_yojson "approvalState" _list path;
+     approval_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : approval_state)
+         approval_state_of_yojson "approvalState" _list path;
      revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
      pull_request_id =
        value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
@@ -933,8 +937,7 @@ let repository_trigger_event_enum_of_yojson (tree : t) path =
     | `String "createReference" -> CREATE_REFERENCE
     | `String "updateReference" -> UPDATE_REFERENCE
     | `String "all" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RepositoryTriggerEventEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RepositoryTriggerEventEnum")
      : repository_trigger_event_enum)
     : repository_trigger_event_enum)
@@ -1088,7 +1091,7 @@ let file_mode_type_enum_of_yojson (tree : t) path =
     | `String "SYMLINK" -> SYMLINK
     | `String "NORMAL" -> NORMAL
     | `String "EXECUTABLE" -> EXECUTABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileModeTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileModeTypeEnum")
      : file_mode_type_enum)
     : file_mode_type_enum)
@@ -1140,7 +1143,7 @@ let sort_by_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "lastModifiedDate" -> MODIFIED_DATE
     | `String "repositoryName" -> REPOSITORY_NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SortByEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SortByEnum")
      : sort_by_enum)
     : sort_by_enum)
@@ -1148,7 +1151,10 @@ let sort_by_enum_of_yojson (tree : t) path =
 let set_file_mode_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     file_mode = value_for_key file_mode_type_enum_of_yojson "fileMode" _list path;
+     file_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_mode_type_enum)
+         file_mode_type_enum_of_yojson "fileMode" _list path;
      file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
    }
     : set_file_mode_entry)
@@ -1283,7 +1289,7 @@ let replacement_type_enum_of_yojson (tree : t) path =
     | `String "KEEP_DESTINATION" -> KEEP_DESTINATION
     | `String "KEEP_SOURCE" -> KEEP_SOURCE
     | `String "KEEP_BASE" -> KEEP_BASE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReplacementTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReplacementTypeEnum")
      : replacement_type_enum)
     : replacement_type_enum)
@@ -1301,7 +1307,10 @@ let replace_content_entry_of_yojson tree path =
      file_mode =
        option_of_yojson (value_for_key file_mode_type_enum_of_yojson "fileMode") _list path;
      content = option_of_yojson (value_for_key file_content_of_yojson "content") _list path;
-     replacement_type = value_for_key replacement_type_enum_of_yojson "replacementType" _list path;
+     replacement_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : replacement_type_enum)
+         replacement_type_enum_of_yojson "replacementType" _list path;
      file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
    }
     : replace_content_entry)
@@ -1313,8 +1322,7 @@ let relative_file_version_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "AFTER" -> AFTER
     | `String "BEFORE" -> BEFORE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RelativeFileVersionEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RelativeFileVersionEnum")
      : relative_file_version_enum)
     : relative_file_version_enum)
@@ -1594,8 +1602,7 @@ let pull_request_event_type_of_yojson (tree : t) path =
     | `String "PULL_REQUEST_SOURCE_REFERENCE_UPDATED" -> PULL_REQUEST_SOURCE_REFERENCE_UPDATED
     | `String "PULL_REQUEST_STATUS_CHANGED" -> PULL_REQUEST_STATUS_CHANGED
     | `String "PULL_REQUEST_CREATED" -> PULL_REQUEST_CREATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PullRequestEventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PullRequestEventType")
      : pull_request_event_type)
     : pull_request_event_type)
@@ -1642,7 +1649,7 @@ let override_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "REVOKE" -> REVOKE
     | `String "OVERRIDE" -> OVERRIDE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OverrideStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OverrideStatus")
      : override_status)
     : override_status)
@@ -1875,7 +1882,10 @@ let override_status_required_exception_of_yojson tree path =
 let override_pull_request_approval_rules_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     override_status = value_for_key override_status_of_yojson "overrideStatus" _list path;
+     override_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : override_status)
+         override_status_of_yojson "overrideStatus" _list path;
      revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
      pull_request_id =
        value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
@@ -1898,7 +1908,7 @@ let order_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "descending" -> DESCENDING
     | `String "ascending" -> ASCENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OrderEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrderEnum")
      : order_enum)
     : order_enum)
@@ -1914,7 +1924,7 @@ let object_type_enum_of_yojson (tree : t) path =
     | `String "GIT_LINK" -> GIT_LINK
     | `String "DIRECTORY" -> DIRECTORY
     | `String "FILE" -> FILE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ObjectTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ObjectTypeEnum")
      : object_type_enum)
     : object_type_enum)
@@ -1973,8 +1983,7 @@ let conflict_detail_level_type_enum_of_yojson (tree : t) path =
   ((match tree with
     | `String "LINE_LEVEL" -> LINE_LEVEL
     | `String "FILE_LEVEL" -> FILE_LEVEL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConflictDetailLevelTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConflictDetailLevelTypeEnum")
      : conflict_detail_level_type_enum)
     : conflict_detail_level_type_enum)
@@ -1985,8 +1994,7 @@ let conflict_resolution_strategy_type_enum_of_yojson (tree : t) path =
     | `String "ACCEPT_DESTINATION" -> ACCEPT_DESTINATION
     | `String "ACCEPT_SOURCE" -> ACCEPT_SOURCE
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConflictResolutionStrategyTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConflictResolutionStrategyTypeEnum")
      : conflict_resolution_strategy_type_enum)
     : conflict_resolution_strategy_type_enum)
@@ -2162,7 +2170,7 @@ let change_type_enum_of_yojson (tree : t) path =
     | `String "D" -> DELETED
     | `String "M" -> MODIFIED
     | `String "A" -> ADDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChangeTypeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChangeTypeEnum")
      : change_type_enum)
     : change_type_enum)
@@ -2845,7 +2853,10 @@ let get_merge_conflicts_input_of_yojson tree path =
        option_of_yojson
          (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
          _list path;
-     merge_option = value_for_key merge_option_type_enum_of_yojson "mergeOption" _list path;
+     merge_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : merge_option_type_enum)
+         merge_option_type_enum_of_yojson "mergeOption" _list path;
      source_commit_specifier =
        value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
      destination_commit_specifier =
@@ -2950,7 +2961,10 @@ let get_file_output_of_yojson tree path =
      file_content =
        value_for_key_or ~default:Stdlib.Bytes.empty file_content_of_yojson "fileContent" _list path;
      file_size = value_for_key_or ~default:0L object_size_of_yojson "fileSize" _list path;
-     file_mode = value_for_key file_mode_type_enum_of_yojson "fileMode" _list path;
+     file_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : file_mode_type_enum)
+         file_mode_type_enum_of_yojson "fileMode" _list path;
      file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
      blob_id = value_for_key_or ~default:"" object_id_of_yojson "blobId" _list path;
      commit_id = value_for_key_or ~default:"" object_id_of_yojson "commitId" _list path;
@@ -3420,7 +3434,10 @@ let describe_merge_conflicts_input_of_yojson tree path =
      file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
      max_merge_hunks =
        option_of_yojson (value_for_key max_results_of_yojson "maxMergeHunks") _list path;
-     merge_option = value_for_key merge_option_type_enum_of_yojson "mergeOption" _list path;
+     merge_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : merge_option_type_enum)
+         merge_option_type_enum_of_yojson "mergeOption" _list path;
      source_commit_specifier =
        value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
      destination_commit_specifier =
@@ -3579,7 +3596,10 @@ let create_unreferenced_merge_commit_input_of_yojson tree path =
        option_of_yojson
          (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
          _list path;
-     merge_option = value_for_key merge_option_type_enum_of_yojson "mergeOption" _list path;
+     merge_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : merge_option_type_enum)
+         merge_option_type_enum_of_yojson "mergeOption" _list path;
      destination_commit_specifier =
        value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
      source_commit_specifier =
@@ -3808,8 +3828,7 @@ let batch_get_repositories_error_code_enum_of_yojson (tree : t) path =
     | `String "EncryptionKeyAccessDeniedException" -> ENCRYPTION_KEY_ACCESS_DENIED_EXCEPTION
     | `String "EncryptionIntegrityChecksFailedException" ->
         ENCRYPTION_INTEGRITY_CHECKS_FAILED_EXCEPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BatchGetRepositoriesErrorCodeEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchGetRepositoriesErrorCodeEnum")
      : batch_get_repositories_error_code_enum)
     : batch_get_repositories_error_code_enum)
@@ -3975,7 +3994,10 @@ let batch_describe_merge_conflicts_input_of_yojson tree path =
        option_of_yojson (value_for_key max_results_of_yojson "maxConflictFiles") _list path;
      max_merge_hunks =
        option_of_yojson (value_for_key max_results_of_yojson "maxMergeHunks") _list path;
-     merge_option = value_for_key merge_option_type_enum_of_yojson "mergeOption" _list path;
+     merge_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : merge_option_type_enum)
+         merge_option_type_enum_of_yojson "mergeOption" _list path;
      source_commit_specifier =
        value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
      destination_commit_specifier =

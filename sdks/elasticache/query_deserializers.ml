@@ -43,7 +43,7 @@ let authentication_type_of_xml i =
    | "iam" -> IAM
    | "no-password" -> NO_PASSWORD
    | "password" -> PASSWORD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : authentication_type)
 
 let integer_optional_of_xml i =
@@ -366,7 +366,7 @@ let service_update_severity_of_xml i =
    | "medium" -> MEDIUM
    | "important" -> IMPORTANT
    | "critical" -> CRITICAL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : service_update_severity)
 
 let service_update_status_of_xml i =
@@ -375,13 +375,12 @@ let service_update_status_of_xml i =
    | "expired" -> EXPIRED
    | "cancelled" -> CANCELLED
    | "available" -> AVAILABLE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : service_update_status)
 
 let service_update_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "security-update" -> SECURITY_UPDATE | _ -> failwith "unknown enum value"
-    : service_update_type)
+  (match s with "security-update" -> SECURITY_UPDATE | _ -> Unknown_value s : service_update_type)
 
 let update_action_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -395,13 +394,12 @@ let update_action_status_of_xml i =
    | "in-progress" -> IN_PROGRESS
    | "waiting-to-start" -> WAITING_TO_START
    | "not-applied" -> NOT_APPLIED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : update_action_status)
 
 let sla_met_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "n/a" -> NA | "no" -> NO | "yes" -> YES | _ -> failwith "unknown enum value"
-    : sla_met)
+  (match s with "n/a" -> NA | "no" -> NO | "yes" -> YES | _ -> Unknown_value s : sla_met)
 
 let node_update_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -412,12 +410,12 @@ let node_update_status_of_xml i =
    | "in-progress" -> IN_PROGRESS
    | "waiting-to-start" -> WAITING_TO_START
    | "not-applied" -> NOT_APPLIED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : node_update_status)
 
 let node_update_initiated_by_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "customer" -> CUSTOMER | "system" -> SYSTEM | _ -> failwith "unknown enum value"
+  (match s with "customer" -> CUSTOMER | "system" -> SYSTEM | _ -> Unknown_value s
     : node_update_initiated_by)
 
 let node_group_member_update_status_of_xml i =
@@ -947,10 +945,7 @@ let update_action_results_message_of_xml i =
 
 let transit_encryption_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "required" -> REQUIRED
-   | "preferred" -> PREFERRED
-   | _ -> failwith "unknown enum value"
+  (match s with "required" -> REQUIRED | "preferred" -> PREFERRED | _ -> Unknown_value s
     : transit_encryption_mode)
 
 let time_range_filter_of_xml i =
@@ -994,7 +989,7 @@ let global_replication_group_info_of_xml i =
 
 let pending_automatic_failover_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> failwith "unknown enum value"
+  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> Unknown_value s
     : pending_automatic_failover_status)
 
 let double_of_xml i =
@@ -1028,15 +1023,12 @@ let resharding_status_of_xml i =
 
 let auth_token_update_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "ROTATING" -> ROTATING | "SETTING" -> SETTING | _ -> failwith "unknown enum value"
+  (match s with "ROTATING" -> ROTATING | "SETTING" -> SETTING | _ -> Unknown_value s
     : auth_token_update_status)
 
 let log_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "engine-log" -> ENGINE_LOG
-   | "slow-log" -> SLOW_LOG
-   | _ -> failwith "unknown enum value"
+  (match s with "engine-log" -> ENGINE_LOG | "slow-log" -> SLOW_LOG | _ -> Unknown_value s
     : log_type)
 
 let destination_type_of_xml i =
@@ -1044,7 +1036,7 @@ let destination_type_of_xml i =
   (match s with
    | "kinesis-firehose" -> KinesisFirehose
    | "cloudwatch-logs" -> CloudWatchLogs
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : destination_type)
 
 let cloud_watch_logs_destination_details_of_xml i =
@@ -1097,7 +1089,7 @@ let destination_details_of_xml i =
 
 let log_format_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "json" -> JSON | "text" -> TEXT | _ -> failwith "unknown enum value" : log_format)
+  (match s with "json" -> JSON | "text" -> TEXT | _ -> Unknown_value s : log_format)
 
 let pending_log_delivery_configuration_of_xml i =
   let r_log_format = ref None in
@@ -1149,7 +1141,7 @@ let cluster_mode_of_xml i =
    | "compatible" -> COMPATIBLE
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : cluster_mode)
 
 let replication_group_pending_modified_values_of_xml i =
@@ -1390,12 +1382,12 @@ let automatic_failover_status_of_xml i =
    | "enabling" -> ENABLING
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : automatic_failover_status)
 
 let multi_az_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> failwith "unknown enum value"
+  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> Unknown_value s
     : multi_az_status)
 
 let replication_group_outpost_arn_list_of_xml i =
@@ -1407,7 +1399,7 @@ let storage_encryption_type_of_xml i =
    | "sse-kms" -> SSE_KMS
    | "sse-elasticache" -> SSE_ELASTICACHE
    | "none" -> NONE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : storage_encryption_type)
 
 let log_delivery_configuration_status_of_xml i =
@@ -1418,7 +1410,7 @@ let log_delivery_configuration_status_of_xml i =
    | "modifying" -> MODIFYING
    | "enabling" -> ENABLING
    | "active" -> ACTIVE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : log_delivery_configuration_status)
 
 let log_delivery_configuration_of_xml i =
@@ -1478,7 +1470,7 @@ let log_delivery_configuration_list_of_xml i =
 
 let data_tiering_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> failwith "unknown enum value"
+  (match s with "disabled" -> DISABLED | "enabled" -> ENABLED | _ -> Unknown_value s
     : data_tiering_status)
 
 let boolean__of_xml i =
@@ -1490,13 +1482,12 @@ let network_type_of_xml i =
    | "dual_stack" -> DUAL_STACK
    | "ipv6" -> IPV6
    | "ipv4" -> IPV4
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : network_type)
 
 let ip_discovery_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "ipv6" -> IPV6 | "ipv4" -> IPV4 | _ -> failwith "unknown enum value"
-    : ip_discovery)
+  (match s with "ipv6" -> IPV6 | "ipv4" -> IPV4 | _ -> Unknown_value s : ip_discovery)
 
 let durability_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -1505,16 +1496,12 @@ let durability_of_xml i =
    | "sync" -> SYNC
    | "async" -> ASYNC
    | "default" -> DEFAULT
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : durability)
 
 let effective_durability_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "disabled" -> DISABLED
-   | "sync" -> SYNC
-   | "async" -> ASYNC
-   | _ -> failwith "unknown enum value"
+  (match s with "disabled" -> DISABLED | "sync" -> SYNC | "async" -> ASYNC | _ -> Unknown_value s
     : effective_durability)
 
 let replication_group_of_xml i =
@@ -2283,7 +2270,7 @@ let source_type_of_xml i =
    | "cache-security-group" -> Cache_security_group
    | "cache-parameter-group" -> Cache_parameter_group
    | "cache-cluster" -> Cache_cluster
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : source_type)
 
 let snapshot_quota_exceeded_fault_of_xml i =
@@ -3086,7 +3073,7 @@ let serverless_cache_not_found_fault_of_xml i =
 
 let data_storage_unit_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "GB" -> GB | _ -> failwith "unknown enum value" : data_storage_unit)
+  (match s with "GB" -> GB | _ -> Unknown_value s : data_storage_unit)
 
 let data_storage_of_xml i =
   let r_unit_ = ref None in
@@ -3114,7 +3101,7 @@ let data_storage_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     unit_ = Smaws_Lib.Xml.Parse.required "Unit" (( ! ) r_unit_) i;
+     unit_ = Stdlib.Option.value (( ! ) r_unit_) ~default:(Unknown_value "" : data_storage_unit);
      minimum = ( ! ) r_minimum;
      maximum = ( ! ) r_maximum;
    }
@@ -5176,7 +5163,7 @@ let change_type_of_xml i =
   (match s with
    | "requires-reboot" -> Requires_reboot
    | "immediate" -> Immediate
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : change_type)
 
 let parameter_of_xml i =
@@ -5264,7 +5251,7 @@ let outpost_mode_of_xml i =
   (match s with
    | "cross-outpost" -> CROSS_OUTPOST
    | "single-outpost" -> SINGLE_OUTPOST
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : outpost_mode)
 
 let node_type_list_of_xml i =
@@ -5345,7 +5332,7 @@ let input_authentication_type_of_xml i =
    | "iam" -> IAM
    | "no-password-required" -> NO_PASSWORD
    | "password" -> PASSWORD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : input_authentication_type)
 
 let authentication_mode_of_xml i =
@@ -5780,11 +5767,7 @@ let cache_security_group_name_list_of_xml i =
 
 let auth_token_update_strategy_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "DELETE" -> DELETE
-   | "ROTATE" -> ROTATE
-   | "SET" -> SET
-   | _ -> failwith "unknown enum value"
+  (match s with "DELETE" -> DELETE | "ROTATE" -> ROTATE | "SET" -> SET | _ -> Unknown_value s
     : auth_token_update_strategy_type)
 
 let log_delivery_configuration_request_of_xml i =
@@ -6397,10 +6380,7 @@ let modify_cache_cluster_result_of_xml i =
 
 let az_mode_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "cross-az" -> CROSS_AZ
-   | "single-az" -> SINGLE_AZ
-   | _ -> failwith "unknown enum value"
+  (match s with "cross-az" -> CROSS_AZ | "single-az" -> SINGLE_AZ | _ -> Unknown_value s
     : az_mode)
 
 let modify_cache_cluster_message_of_xml i =

@@ -19,7 +19,10 @@ type nonrec schema_name = string [@@ocaml.doc ""]
 
 type nonrec schema_value = string [@@ocaml.doc ""]
 
-type nonrec dimension_value_type = VARCHAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dimension_value_type =
+  | VARCHAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dimension = {
   dimension_value_type : dimension_value_type option;
@@ -49,6 +52,7 @@ type nonrec measure_value_type =
   | VARCHAR [@ocaml.doc ""]
   | BIGINT [@ocaml.doc ""]
   | DOUBLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_value256 = string [@@ocaml.doc ""]
@@ -58,6 +62,7 @@ type nonrec time_unit =
   | MICROSECONDS [@ocaml.doc ""]
   | SECONDS [@ocaml.doc ""]
   | MILLISECONDS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec record_version = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -257,6 +262,7 @@ type nonrec table_status =
   | RESTORING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec memory_store_retention_period_in_hours = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -281,7 +287,10 @@ type nonrec s3_bucket_name = string [@@ocaml.doc ""]
 
 type nonrec s3_object_key_prefix = string [@@ocaml.doc ""]
 
-type nonrec s3_encryption_option = SSE_KMS [@ocaml.doc ""] | SSE_S3 [@ocaml.doc ""]
+type nonrec s3_encryption_option =
+  | SSE_KMS [@ocaml.doc ""]
+  | SSE_S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_configuration = {
@@ -318,10 +327,16 @@ type nonrec magnetic_store_write_properties = {
 }
 [@@ocaml.doc "The set of properties on a table for configuring magnetic store writes."]
 
-type nonrec partition_key_type = MEASURE [@ocaml.doc ""] | DIMENSION [@ocaml.doc ""]
+type nonrec partition_key_type =
+  | MEASURE [@ocaml.doc ""]
+  | DIMENSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec partition_key_enforcement_level = OPTIONAL [@ocaml.doc ""] | REQUIRED [@ocaml.doc ""]
+type nonrec partition_key_enforcement_level =
+  | OPTIONAL [@ocaml.doc ""]
+  | REQUIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partition_key = {
@@ -560,6 +575,7 @@ type nonrec batch_load_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_load_task = {
@@ -667,7 +683,10 @@ type nonrec csv_configuration = {
   "A delimited data format where the column separator can be a comma and the record separator is a \
    newline character."]
 
-type nonrec batch_load_data_format = CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec batch_load_data_format =
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec data_source_configuration = {
   data_format : batch_load_data_format; [@ocaml.doc "This is currently CSV."]
@@ -718,6 +737,7 @@ type nonrec scalar_measure_value_type =
   | BOOLEAN [@ocaml.doc ""]
   | BIGINT [@ocaml.doc ""]
   | DOUBLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec multi_measure_attribute_mapping = {

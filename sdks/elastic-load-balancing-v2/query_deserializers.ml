@@ -10,7 +10,7 @@ let capacity_reservation_state_enum_of_xml i =
    | "rebalancing" -> REBALANCING
    | "pending" -> PENDING
    | "provisioned" -> PROVISIONED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : capacity_reservation_state_enum)
 
 let state_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -135,7 +135,7 @@ let trust_store_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let trust_store_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "CREATING" -> CREATING | "ACTIVE" -> ACTIVE | _ -> failwith "unknown enum value"
+  (match s with "CREATING" -> CREATING | "ACTIVE" -> ACTIVE | _ -> Unknown_value s
     : trust_store_status)
 
 let number_of_ca_certificates_of_xml i =
@@ -200,7 +200,7 @@ let revocation_id_of_xml i =
 
 let revocation_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "CRL" -> CRL | _ -> failwith "unknown enum value" : revocation_type)
+  (match s with "CRL" -> CRL | _ -> Unknown_value s : revocation_type)
 
 let number_of_revoked_entries_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.long_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -311,7 +311,7 @@ let trust_store_associations_of_xml i =
 
 let trust_store_association_status_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "removed" -> REMOVED | "active" -> ACTIVE | _ -> failwith "unknown enum value"
+  (match s with "removed" -> REMOVED | "active" -> ACTIVE | _ -> Unknown_value s
     : trust_store_association_status_enum)
 
 let trust_store_association_not_found_exception_of_xml i =
@@ -335,7 +335,7 @@ let transform_type_enum_of_xml i =
   (match s with
    | "url-rewrite" -> URL_REWRITE
    | "host-header-rewrite" -> HOST_HEADER_REWRITE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : transform_type_enum)
 
 let too_many_unique_target_groups_per_load_balancer_exception_of_xml i =
@@ -501,7 +501,7 @@ let target_type_enum_of_xml i =
    | "lambda" -> LAMBDA
    | "ip" -> IP
    | "instance" -> INSTANCE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_type_enum)
 
 let target_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -516,7 +516,7 @@ let target_health_state_enum_of_xml i =
    | "unhealthy" -> UNHEALTHY
    | "healthy" -> HEALTHY
    | "initial" -> INITIAL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_health_state_enum)
 
 let target_health_reason_enum_of_xml i =
@@ -534,7 +534,7 @@ let target_health_reason_enum_of_xml i =
    | "Target.ResponseCodeMismatch" -> RESPONSE_CODE_MISMATCH
    | "Elb.InitialHealthChecking" -> INITIAL_HEALTH_CHECKING
    | "Elb.RegistrationInProgress" -> REGISTRATION_IN_PROGRESS
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_health_reason_enum)
 
 let port_of_xml i =
@@ -608,13 +608,12 @@ let target_health_of_xml i =
 
 let anomaly_result_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "normal" -> NORMAL | "anomalous" -> ANOMALOUS | _ -> failwith "unknown enum value"
+  (match s with "normal" -> NORMAL | "anomalous" -> ANOMALOUS | _ -> Unknown_value s
     : anomaly_result_enum)
 
 let mitigation_in_effect_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "no" -> NO | "yes" -> YES | _ -> failwith "unknown enum value"
-    : mitigation_in_effect_enum)
+  (match s with "no" -> NO | "yes" -> YES | _ -> Unknown_value s : mitigation_in_effect_enum)
 
 let anomaly_detection_of_xml i =
   let r_mitigation_in_effect = ref None in
@@ -644,7 +643,7 @@ let target_administrative_override_state_enum_of_xml i =
    | "zonal_shift_active" -> ZONAL_SHIFT_ACTIVE
    | "no_override" -> NO_OVERRIDE
    | "unknown" -> UNKNOWN
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_administrative_override_state_enum)
 
 let target_administrative_override_reason_enum_of_xml i =
@@ -654,7 +653,7 @@ let target_administrative_override_reason_enum_of_xml i =
    | "AdministrativeOverride.ZonalShiftActive" -> ZONAL_SHIFT_ENGAGED
    | "AdministrativeOverride.NoOverride" -> NO_OVERRIDE_ENGAGED
    | "AdministrativeOverride.Unknown" -> INTERNAL_ERROR
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : target_administrative_override_reason_enum)
 
 let administrative_override_of_xml i =
@@ -753,7 +752,7 @@ let protocol_enum_of_xml i =
    | "TCP" -> TCP
    | "HTTPS" -> HTTPS
    | "HTTP" -> HTTP
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : protocol_enum)
 
 let health_check_enabled_of_xml i =
@@ -795,7 +794,7 @@ let protocol_version_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let target_group_ip_address_type_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "ipv6" -> IPV6 | "ipv4" -> IPV4 | _ -> failwith "unknown enum value"
+  (match s with "ipv6" -> IPV6 | "ipv4" -> IPV4 | _ -> Unknown_value s
     : target_group_ip_address_type_enum)
 
 let target_control_port_of_xml i =
@@ -1418,12 +1417,12 @@ let ip_address_type_of_xml i =
    | "dualstack-without-public-ipv4" -> DUALSTACK_WITHOUT_PUBLIC_IPV4
    | "dualstack" -> DUALSTACK
    | "ipv4" -> IPV4
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : ip_address_type)
 
 let enable_prefix_for_ipv6_source_nat_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "off" -> OFF | "on" -> ON | _ -> failwith "unknown enum value"
+  (match s with "off" -> OFF | "on" -> ON | _ -> Unknown_value s
     : enable_prefix_for_ipv6_source_nat_enum)
 
 let set_subnets_output_of_xml i =
@@ -1606,7 +1605,7 @@ let security_groups_of_xml i =
 
 let enforce_security_group_inbound_rules_on_private_link_traffic_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "off" -> Off | "on" -> On | _ -> failwith "unknown enum value"
+  (match s with "off" -> Off | "on" -> On | _ -> Unknown_value s
     : enforce_security_group_inbound_rules_on_private_link_traffic_enum)
 
 let set_security_groups_output_of_xml i =
@@ -1947,7 +1946,7 @@ let action_type_enum_of_xml i =
    | "authenticate-cognito" -> AUTHENTICATE_COGNITO
    | "authenticate-oidc" -> AUTHENTICATE_OIDC
    | "forward" -> FORWARD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : action_type_enum)
 
 let authenticate_oidc_action_issuer_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1990,7 +1989,7 @@ let authenticate_oidc_action_conditional_behavior_enum_of_xml i =
    | "authenticate" -> AUTHENTICATE
    | "allow" -> ALLOW
    | "deny" -> DENY
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : authenticate_oidc_action_conditional_behavior_enum)
 
 let authenticate_oidc_action_use_existing_client_secret_of_xml i =
@@ -2167,7 +2166,7 @@ let authenticate_cognito_action_conditional_behavior_enum_of_xml i =
    | "authenticate" -> AUTHENTICATE
    | "allow" -> ALLOW
    | "deny" -> DENY
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : authenticate_cognito_action_conditional_behavior_enum)
 
 let authenticate_cognito_action_config_of_xml i =
@@ -2279,10 +2278,7 @@ let redirect_action_query_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let redirect_action_status_code_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "HTTP_302" -> HTTP_302
-   | "HTTP_301" -> HTTP_301
-   | _ -> failwith "unknown enum value"
+  (match s with "HTTP_302" -> HTTP_302 | "HTTP_301" -> HTTP_301 | _ -> Unknown_value s
     : redirect_action_status_code_enum)
 
 let redirect_action_config_of_xml i =
@@ -2333,7 +2329,9 @@ let redirect_action_config_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status_code = Smaws_Lib.Xml.Parse.required "StatusCode" (( ! ) r_status_code) i;
+     status_code =
+       Stdlib.Option.value (( ! ) r_status_code)
+         ~default:(Unknown_value "" : redirect_action_status_code_enum);
      query = ( ! ) r_query;
      path = ( ! ) r_path;
      host = ( ! ) r_host;
@@ -2416,7 +2414,7 @@ let jwt_validation_action_additional_claim_format_enum_of_xml i =
    | "space-separated-values" -> SPACE_SEPARATED_VALUES
    | "string-array" -> STRING_ARRAY
    | "single-string" -> SINGLE_STRING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : jwt_validation_action_additional_claim_format_enum)
 
 let jwt_validation_action_additional_claim_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2458,7 +2456,9 @@ let jwt_validation_action_additional_claim_of_xml i =
   ({
      values = Stdlib.Option.value (( ! ) r_values) ~default:[];
      name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-     format = Smaws_Lib.Xml.Parse.required "Format" (( ! ) r_format) i;
+     format =
+       Stdlib.Option.value (( ! ) r_format)
+         ~default:(Unknown_value "" : jwt_validation_action_additional_claim_format_enum);
    }
     : jwt_validation_action_additional_claim)
 
@@ -2585,7 +2585,7 @@ let action_of_xml i =
      authenticate_cognito_config = ( ! ) r_authenticate_cognito_config;
      authenticate_oidc_config = ( ! ) r_authenticate_oidc_config;
      target_group_arn = ( ! ) r_target_group_arn;
-     type_ = Smaws_Lib.Xml.Parse.required "Type" (( ! ) r_type_) i;
+     type_ = Stdlib.Option.value (( ! ) r_type_) ~default:(Unknown_value "" : action_type_enum);
    }
     : action)
 
@@ -2639,7 +2639,7 @@ let rule_transform_of_xml i =
   ({
      url_rewrite_config = ( ! ) r_url_rewrite_config;
      host_header_rewrite_config = ( ! ) r_host_header_rewrite_config;
-     type_ = Smaws_Lib.Xml.Parse.required "Type" (( ! ) r_type_) i;
+     type_ = Stdlib.Option.value (( ! ) r_type_) ~default:(Unknown_value "" : transform_type_enum);
    }
     : rule_transform)
 
@@ -2829,7 +2829,8 @@ let set_ip_address_type_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     ip_address_type = Smaws_Lib.Xml.Parse.required "IpAddressType" (( ! ) r_ip_address_type) i;
+     ip_address_type =
+       Stdlib.Option.value (( ! ) r_ip_address_type) ~default:(Unknown_value "" : ip_address_type);
      load_balancer_arn = Stdlib.Option.value (( ! ) r_load_balancer_arn) ~default:"";
    }
     : set_ip_address_type_input)
@@ -3084,7 +3085,7 @@ let remove_listener_certificates_input_of_xml i =
 
 let remove_ipam_pool_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "ipv4" -> Ipv4 | _ -> failwith "unknown enum value" : remove_ipam_pool_enum)
+  (match s with "ipv4" -> Ipv4 | _ -> Unknown_value s : remove_ipam_pool_enum)
 
 let remove_ipam_pools_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> remove_ipam_pool_enum_of_xml i) ()
@@ -3157,7 +3158,7 @@ let ignore_client_certificate_expiry_of_xml i =
 
 let advertise_trust_store_ca_names_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "off" -> Off | "on" -> On | _ -> failwith "unknown enum value"
+  (match s with "off" -> Off | "on" -> On | _ -> Unknown_value s
     : advertise_trust_store_ca_names_enum)
 
 let mutual_authentication_attributes_of_xml i =
@@ -4145,7 +4146,7 @@ let load_balancer_scheme_enum_of_xml i =
   (match s with
    | "internal" -> INTERNAL
    | "internet-facing" -> INTERNET_FACING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : load_balancer_scheme_enum)
 
 let load_balancer_state_enum_of_xml i =
@@ -4155,7 +4156,7 @@ let load_balancer_state_enum_of_xml i =
    | "active_impaired" -> ACTIVE_IMPAIRED
    | "provisioning" -> PROVISIONING
    | "active" -> ACTIVE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : load_balancer_state_enum)
 
 let load_balancer_state_of_xml i =
@@ -4182,7 +4183,7 @@ let load_balancer_type_enum_of_xml i =
    | "gateway" -> GATEWAY
    | "network" -> NETWORK
    | "application" -> APPLICATION
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : load_balancer_type_enum)
 
 let customer_owned_ipv4_pool_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4355,7 +4356,7 @@ let listener_arns_of_xml i =
 
 let describe_target_health_input_include_enum_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "All" -> ALL | "AnomalyDetection" -> ANOMALY | _ -> failwith "unknown enum value"
+  (match s with "All" -> ALL | "AnomalyDetection" -> ANOMALY | _ -> Unknown_value s
     : describe_target_health_input_include_enum)
 
 let list_of_describe_target_health_include_options_of_xml i =

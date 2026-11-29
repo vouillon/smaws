@@ -12,7 +12,7 @@ let match_field_type_of_yojson (tree : t) path =
     | `String "HEADER" -> HEADER
     | `String "QUERY_STRING" -> QUERY_STRING
     | `String "URI" -> URI
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MatchFieldType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MatchFieldType")
      : match_field_type)
     : match_field_type)
@@ -23,7 +23,10 @@ let field_to_match_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      data = option_of_yojson (value_for_key match_field_data_of_yojson "Data") _list path;
-     type_ = value_for_key match_field_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : match_field_type)
+         match_field_type_of_yojson "Type" _list path;
    }
     : field_to_match)
 
@@ -35,7 +38,7 @@ let text_transformation_of_yojson (tree : t) path =
     | `String "HTML_ENTITY_DECODE" -> HTML_ENTITY_DECODE
     | `String "COMPRESS_WHITE_SPACE" -> COMPRESS_WHITE_SPACE
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TextTransformation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TextTransformation")
      : text_transformation)
     : text_transformation)
@@ -44,8 +47,13 @@ let xss_match_tuple_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      text_transformation =
-       value_for_key text_transformation_of_yojson "TextTransformation" _list path;
-     field_to_match = value_for_key field_to_match_of_yojson "FieldToMatch" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation)
+         text_transformation_of_yojson "TextTransformation" _list path;
+     field_to_match =
+       value_for_key_or
+         ~default:({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match)
+         field_to_match_of_yojson "FieldToMatch" _list path;
    }
     : xss_match_tuple)
 
@@ -55,7 +63,7 @@ let change_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETE" -> DELETE
     | `String "INSERT" -> INSERT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChangeAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChangeAction")
      : change_action)
     : change_action)
@@ -63,8 +71,20 @@ let change_action_of_yojson (tree : t) path =
 let xss_match_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     xss_match_tuple = value_for_key xss_match_tuple_of_yojson "XssMatchTuple" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     xss_match_tuple =
+       value_for_key_or
+         ~default:
+           ({
+              text_transformation = (Unknown_value "" : text_transformation);
+              field_to_match =
+                ({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match);
+            }
+             : xss_match_tuple)
+         xss_match_tuple_of_yojson "XssMatchTuple" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : xss_match_set_update)
 
@@ -104,28 +124,38 @@ let waf_action_type_of_yojson (tree : t) path =
     | `String "COUNT" -> COUNT
     | `String "ALLOW" -> ALLOW
     | `String "BLOCK" -> BLOCK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WafActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WafActionType")
      : waf_action_type)
     : waf_action_type)
 
 let waf_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ type_ = value_for_key waf_action_type_of_yojson "Type" _list path } : waf_action)
+  ({
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : waf_action_type)
+         waf_action_type_of_yojson "Type" _list path;
+   }
+    : waf_action)
 
 let waf_override_action_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "COUNT" -> COUNT
     | `String "NONE" -> NONE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WafOverrideActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WafOverrideActionType")
      : waf_override_action_type)
     : waf_override_action_type)
 
 let waf_override_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ type_ = value_for_key waf_override_action_type_of_yojson "Type" _list path }
+  ({
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : waf_override_action_type)
+         waf_override_action_type_of_yojson "Type" _list path;
+   }
     : waf_override_action)
 
 let waf_rule_type_of_yojson (tree : t) path =
@@ -133,7 +163,7 @@ let waf_rule_type_of_yojson (tree : t) path =
     | `String "GROUP" -> GROUP
     | `String "RATE_BASED" -> RATE_BASED
     | `String "REGULAR" -> REGULAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WafRuleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WafRuleType")
      : waf_rule_type)
     : waf_rule_type)
@@ -175,7 +205,10 @@ let web_acl_update_of_yojson tree path =
             }
              : activated_rule)
          activated_rule_of_yojson "ActivatedRule" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : web_acl_update)
 
@@ -199,7 +232,10 @@ let web_ac_l_of_yojson tree path =
   ({
      web_acl_arn = option_of_yojson (value_for_key resource_arn_of_yojson "WebACLArn") _list path;
      rules = value_for_key_or ~default:[] activated_rules_of_yojson "Rules" _list path;
-     default_action = value_for_key waf_action_of_yojson "DefaultAction" _list path;
+     default_action =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : waf_action_type) } : waf_action)
+         waf_action_of_yojson "DefaultAction" _list path;
      metric_name = option_of_yojson (value_for_key metric_name_of_yojson "MetricName") _list path;
      name = option_of_yojson (value_for_key resource_name_of_yojson "Name") _list path;
      web_acl_id = value_for_key_or ~default:"" resource_id_of_yojson "WebACLId" _list path;
@@ -286,8 +322,7 @@ let parameter_exception_field_of_yojson (tree : t) path =
     | `String "WAF_OVERRIDE_ACTION" -> WAF_OVERRIDE_ACTION
     | `String "WAF_ACTION" -> WAF_ACTION
     | `String "CHANGE_ACTION" -> CHANGE_ACTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ParameterExceptionField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParameterExceptionField")
      : parameter_exception_field)
     : parameter_exception_field)
@@ -300,8 +335,7 @@ let parameter_exception_reason_of_yojson (tree : t) path =
     | `String "ILLEGAL_ARGUMENT" -> ILLEGAL_ARGUMENT
     | `String "ILLEGAL_COMBINATION" -> ILLEGAL_COMBINATION
     | `String "INVALID_OPTION" -> INVALID_OPTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ParameterExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParameterExceptionReason")
      : parameter_exception_reason)
     : parameter_exception_reason)
@@ -342,7 +376,7 @@ let migration_error_type_of_yojson (tree : t) path =
     | `String "S3_BUCKET_NO_PERMISSION" -> S3_BUCKET_NO_PERMISSION
     | `String "ENTITY_NOT_FOUND" -> ENTITY_NOT_FOUND
     | `String "ENTITY_NOT_SUPPORTED" -> ENTITY_NOT_SUPPORTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MigrationErrorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MigrationErrorType")
      : migration_error_type)
     : migration_error_type)
@@ -420,8 +454,13 @@ let sql_injection_match_tuple_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      text_transformation =
-       value_for_key text_transformation_of_yojson "TextTransformation" _list path;
-     field_to_match = value_for_key field_to_match_of_yojson "FieldToMatch" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation)
+         text_transformation_of_yojson "TextTransformation" _list path;
+     field_to_match =
+       value_for_key_or
+         ~default:({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match)
+         field_to_match_of_yojson "FieldToMatch" _list path;
    }
     : sql_injection_match_tuple)
 
@@ -429,8 +468,19 @@ let sql_injection_match_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sql_injection_match_tuple =
-       value_for_key sql_injection_match_tuple_of_yojson "SqlInjectionMatchTuple" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              text_transformation = (Unknown_value "" : text_transformation);
+              field_to_match =
+                ({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match);
+            }
+             : sql_injection_match_tuple)
+         sql_injection_match_tuple_of_yojson "SqlInjectionMatchTuple" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : sql_injection_match_set_update)
 
@@ -463,7 +513,7 @@ let comparison_operator_of_yojson (tree : t) path =
     | `String "LE" -> LE
     | `String "NE" -> NE
     | `String "EQ" -> EQ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ComparisonOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComparisonOperator")
      : comparison_operator)
     : comparison_operator)
@@ -475,18 +525,39 @@ let size_constraint_of_yojson tree path =
   ({
      size = value_for_key_or ~default:0L size_of_yojson "Size" _list path;
      comparison_operator =
-       value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : comparison_operator)
+         comparison_operator_of_yojson "ComparisonOperator" _list path;
      text_transformation =
-       value_for_key text_transformation_of_yojson "TextTransformation" _list path;
-     field_to_match = value_for_key field_to_match_of_yojson "FieldToMatch" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation)
+         text_transformation_of_yojson "TextTransformation" _list path;
+     field_to_match =
+       value_for_key_or
+         ~default:({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match)
+         field_to_match_of_yojson "FieldToMatch" _list path;
    }
     : size_constraint)
 
 let size_constraint_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     size_constraint = value_for_key size_constraint_of_yojson "SizeConstraint" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     size_constraint =
+       value_for_key_or
+         ~default:
+           ({
+              size = 0L;
+              comparison_operator = (Unknown_value "" : comparison_operator);
+              text_transformation = (Unknown_value "" : text_transformation);
+              field_to_match =
+                ({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match);
+            }
+             : size_constraint)
+         size_constraint_of_yojson "SizeConstraint" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : size_constraint_set_update)
 
@@ -522,7 +593,7 @@ let predicate_type_of_yojson (tree : t) path =
     | `String "SqlInjectionMatch" -> SQL_INJECTION_MATCH
     | `String "ByteMatch" -> BYTE_MATCH
     | `String "IPMatch" -> IP_MATCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PredicateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PredicateType")
      : predicate_type)
     : predicate_type)
@@ -531,7 +602,10 @@ let predicate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      data_id = value_for_key_or ~default:"" resource_id_of_yojson "DataId" _list path;
-     type_ = value_for_key predicate_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : predicate_type)
+         predicate_type_of_yojson "Type" _list path;
      negated = value_for_key_or ~default:false negated_of_yojson "Negated" _list path;
    }
     : predicate)
@@ -539,8 +613,16 @@ let predicate_of_yojson tree path =
 let rule_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     predicate = value_for_key predicate_of_yojson "Predicate" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     predicate =
+       value_for_key_or
+         ~default:
+           ({ data_id = ""; type_ = (Unknown_value "" : predicate_type); negated = false }
+             : predicate)
+         predicate_of_yojson "Predicate" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : rule_update)
 
@@ -578,7 +660,10 @@ let rule_group_update_of_yojson tree path =
             }
              : activated_rule)
          activated_rule_of_yojson "ActivatedRule" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : rule_group_update)
 
@@ -607,7 +692,10 @@ let regex_pattern_set_update_of_yojson tree path =
   ({
      regex_pattern_string =
        value_for_key_or ~default:"" regex_pattern_string_of_yojson "RegexPatternString" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : regex_pattern_set_update)
 
@@ -637,16 +725,34 @@ let regex_match_tuple_of_yojson tree path =
      regex_pattern_set_id =
        value_for_key_or ~default:"" resource_id_of_yojson "RegexPatternSetId" _list path;
      text_transformation =
-       value_for_key text_transformation_of_yojson "TextTransformation" _list path;
-     field_to_match = value_for_key field_to_match_of_yojson "FieldToMatch" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation)
+         text_transformation_of_yojson "TextTransformation" _list path;
+     field_to_match =
+       value_for_key_or
+         ~default:({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match)
+         field_to_match_of_yojson "FieldToMatch" _list path;
    }
     : regex_match_tuple)
 
 let regex_match_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     regex_match_tuple = value_for_key regex_match_tuple_of_yojson "RegexMatchTuple" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     regex_match_tuple =
+       value_for_key_or
+         ~default:
+           ({
+              regex_pattern_set_id = "";
+              text_transformation = (Unknown_value "" : text_transformation);
+              field_to_match =
+                ({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match);
+            }
+             : regex_match_tuple)
+         regex_match_tuple_of_yojson "RegexMatchTuple" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : regex_match_set_update)
 
@@ -693,7 +799,7 @@ let ip_set_descriptor_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "IPV6" -> IPV6
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IPSetDescriptorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IPSetDescriptorType")
      : ip_set_descriptor_type)
     : ip_set_descriptor_type)
@@ -704,15 +810,25 @@ let ip_set_descriptor_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:"" ip_set_descriptor_value_of_yojson "Value" _list path;
-     type_ = value_for_key ip_set_descriptor_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ip_set_descriptor_type)
+         ip_set_descriptor_type_of_yojson "Type" _list path;
    }
     : ip_set_descriptor)
 
 let ip_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     ip_set_descriptor = value_for_key ip_set_descriptor_of_yojson "IPSetDescriptor" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     ip_set_descriptor =
+       value_for_key_or
+         ~default:
+           ({ value = ""; type_ = (Unknown_value "" : ip_set_descriptor_type) } : ip_set_descriptor)
+         ip_set_descriptor_of_yojson "IPSetDescriptor" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : ip_set_update)
 
@@ -737,8 +853,7 @@ let update_geo_match_set_response_of_yojson tree path =
 let geo_match_constraint_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Country" -> Country
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GeoMatchConstraintType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GeoMatchConstraintType")
      : geo_match_constraint_type)
     : geo_match_constraint_type)
@@ -994,8 +1109,7 @@ let geo_match_constraint_value_of_yojson (tree : t) path =
     | `String "AL" -> AL
     | `String "AX" -> AX
     | `String "AF" -> AF
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GeoMatchConstraintValue" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GeoMatchConstraintValue")
      : geo_match_constraint_value)
     : geo_match_constraint_value)
@@ -1003,8 +1117,14 @@ let geo_match_constraint_value_of_yojson (tree : t) path =
 let geo_match_constraint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key geo_match_constraint_value_of_yojson "Value" _list path;
-     type_ = value_for_key geo_match_constraint_type_of_yojson "Type" _list path;
+     value =
+       value_for_key_or
+         ~default:(Unknown_value "" : geo_match_constraint_value)
+         geo_match_constraint_value_of_yojson "Value" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : geo_match_constraint_type)
+         geo_match_constraint_type_of_yojson "Type" _list path;
    }
     : geo_match_constraint)
 
@@ -1012,8 +1132,18 @@ let geo_match_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      geo_match_constraint =
-       value_for_key geo_match_constraint_of_yojson "GeoMatchConstraint" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              value = (Unknown_value "" : geo_match_constraint_value);
+              type_ = (Unknown_value "" : geo_match_constraint_type);
+            }
+             : geo_match_constraint)
+         geo_match_constraint_of_yojson "GeoMatchConstraint" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : geo_match_set_update)
 
@@ -1046,8 +1176,7 @@ let positional_constraint_of_yojson (tree : t) path =
     | `String "ENDS_WITH" -> ENDS_WITH
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "EXACTLY" -> EXACTLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PositionalConstraint" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PositionalConstraint")
      : positional_constraint)
     : positional_constraint)
@@ -1056,21 +1185,42 @@ let byte_match_tuple_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      positional_constraint =
-       value_for_key positional_constraint_of_yojson "PositionalConstraint" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : positional_constraint)
+         positional_constraint_of_yojson "PositionalConstraint" _list path;
      text_transformation =
-       value_for_key text_transformation_of_yojson "TextTransformation" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : text_transformation)
+         text_transformation_of_yojson "TextTransformation" _list path;
      target_string =
        value_for_key_or ~default:Stdlib.Bytes.empty byte_match_target_string_of_yojson
          "TargetString" _list path;
-     field_to_match = value_for_key field_to_match_of_yojson "FieldToMatch" _list path;
+     field_to_match =
+       value_for_key_or
+         ~default:({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match)
+         field_to_match_of_yojson "FieldToMatch" _list path;
    }
     : byte_match_tuple)
 
 let byte_match_set_update_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     byte_match_tuple = value_for_key byte_match_tuple_of_yojson "ByteMatchTuple" _list path;
-     action = value_for_key change_action_of_yojson "Action" _list path;
+     byte_match_tuple =
+       value_for_key_or
+         ~default:
+           ({
+              positional_constraint = (Unknown_value "" : positional_constraint);
+              text_transformation = (Unknown_value "" : text_transformation);
+              target_string = Stdlib.Bytes.empty;
+              field_to_match =
+                ({ data = None; type_ = (Unknown_value "" : match_field_type) } : field_to_match);
+            }
+             : byte_match_tuple)
+         byte_match_tuple_of_yojson "ByteMatchTuple" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : change_action)
+         change_action_of_yojson "Action" _list path;
    }
     : byte_match_set_update)
 
@@ -1375,7 +1525,7 @@ let redacted_fields_of_yojson tree path = list_of_yojson field_to_match_of_yojso
 let rate_key_of_yojson (tree : t) path =
   ((match tree with
     | `String "IP" -> IP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RateKey" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RateKey")
      : rate_key)
     : rate_key)
@@ -1384,7 +1534,10 @@ let rate_based_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rate_limit = value_for_key_or ~default:0L rate_limit_of_yojson "RateLimit" _list path;
-     rate_key = value_for_key rate_key_of_yojson "RateKey" _list path;
+     rate_key =
+       value_for_key_or
+         ~default:(Unknown_value "" : rate_key)
+         rate_key_of_yojson "RateKey" _list path;
      match_predicates =
        value_for_key_or ~default:[] predicates_of_yojson "MatchPredicates" _list path;
      metric_name = option_of_yojson (value_for_key metric_name_of_yojson "MetricName") _list path;
@@ -2024,7 +2177,7 @@ let change_token_status_of_yojson (tree : t) path =
     | `String "INSYNC" -> INSYNC
     | `String "PENDING" -> PENDING
     | `String "PROVISIONED" -> PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChangeTokenStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChangeTokenStatus")
      : change_token_status)
     : change_token_status)
@@ -2317,7 +2470,10 @@ let create_web_acl_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      change_token = value_for_key_or ~default:"" change_token_of_yojson "ChangeToken" _list path;
-     default_action = value_for_key waf_action_of_yojson "DefaultAction" _list path;
+     default_action =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : waf_action_type) } : waf_action)
+         waf_action_of_yojson "DefaultAction" _list path;
      metric_name = value_for_key_or ~default:"" metric_name_of_yojson "MetricName" _list path;
      name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
@@ -2460,7 +2616,10 @@ let create_rate_based_rule_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      change_token = value_for_key_or ~default:"" change_token_of_yojson "ChangeToken" _list path;
      rate_limit = value_for_key_or ~default:0L rate_limit_of_yojson "RateLimit" _list path;
-     rate_key = value_for_key rate_key_of_yojson "RateKey" _list path;
+     rate_key =
+       value_for_key_or
+         ~default:(Unknown_value "" : rate_key)
+         rate_key_of_yojson "RateKey" _list path;
      metric_name = value_for_key_or ~default:"" metric_name_of_yojson "MetricName" _list path;
      name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }

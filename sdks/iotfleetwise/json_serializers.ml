@@ -37,7 +37,10 @@ let update_vehicle_response_items_to_yojson tree =
   list_to_yojson update_vehicle_response_item_to_yojson tree
 
 let update_mode_to_yojson (x : update_mode) =
-  match x with MERGE -> `String "Merge" | OVERWRITE -> `String "Overwrite"
+  match x with
+  | MERGE -> `String "Merge"
+  | OVERWRITE -> `String "Overwrite"
+  | Unknown_value v -> `String v
 
 let resource_identifier_to_yojson = string_to_yojson
 
@@ -47,6 +50,7 @@ let time_unit_to_yojson (x : time_unit) =
   | MINUTE -> `String "MINUTE"
   | SECOND -> `String "SECOND"
   | MILLISECOND -> `String "MILLISECOND"
+  | Unknown_value v -> `String v
 
 let positive_integer_to_yojson = int_to_yojson
 
@@ -71,6 +75,8 @@ let state_template_update_strategy_to_yojson (x : state_template_update_strategy
         [ ("onChange", Some (on_change_state_template_update_strategy_to_yojson arg)) ]
   | Periodic arg ->
       assoc_to_yojson [ ("periodic", Some (periodic_state_template_update_strategy_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "state_template_update_strategy: Unknown_value has no value to serialise"
 
 let state_template_association_to_yojson (x : state_template_association) =
   assoc_to_yojson
@@ -144,6 +150,7 @@ let manifest_status_to_yojson (x : manifest_status) =
   | INVALID -> `String "INVALID"
   | DRAFT -> `String "DRAFT"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let model_manifest_summary_to_yojson (x : model_manifest_summary) =
   assoc_to_yojson
@@ -218,6 +225,7 @@ let vehicle_association_behavior_to_yojson (x : vehicle_association_behavior) =
   match x with
   | VALIDATE_IOT_THING_EXISTS -> `String "ValidateIotThingExists"
   | CREATE_IOT_THING -> `String "CreateIotThing"
+  | Unknown_value v -> `String v
 
 let tag_key_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -263,6 +271,7 @@ let campaign_status_to_yojson (x : campaign_status) =
   | RUNNING -> `String "RUNNING"
   | WAITING_FOR_APPROVAL -> `String "WAITING_FOR_APPROVAL"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let campaign_summary_to_yojson (x : campaign_summary) =
   assoc_to_yojson
@@ -290,6 +299,7 @@ let vehicle_state_to_yojson (x : vehicle_state) =
   | HEALTHY -> `String "HEALTHY"
   | READY -> `String "READY"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let vehicle_status_to_yojson (x : vehicle_status) =
   assoc_to_yojson
@@ -302,7 +312,7 @@ let vehicle_status_to_yojson (x : vehicle_status) =
 let vehicle_status_list_to_yojson tree = list_to_yojson vehicle_status_to_yojson tree
 
 let vehicle_middleware_protocol_to_yojson (x : vehicle_middleware_protocol) =
-  match x with ROS_2 -> `String "ROS_2"
+  match x with ROS_2 -> `String "ROS_2" | Unknown_value v -> `String v
 
 let vehicle_middleware_name_to_yojson = string_to_yojson
 
@@ -319,6 +329,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -506,6 +517,7 @@ let node_data_type_to_yojson (x : node_data_type) =
   | INT16 -> `String "INT16"
   | UINT8 -> `String "UINT8"
   | INT8 -> `String "INT8"
+  | Unknown_value v -> `String v
 
 let sensor_to_yojson (x : sensor) =
   assoc_to_yojson
@@ -566,7 +578,10 @@ let custom_struct_to_yojson (x : custom_struct) =
     ]
 
 let node_data_encoding_to_yojson (x : node_data_encoding) =
-  match x with TYPED -> `String "TYPED" | BINARY -> `String "BINARY"
+  match x with
+  | TYPED -> `String "TYPED"
+  | BINARY -> `String "BINARY"
+  | Unknown_value v -> `String v
 
 let custom_property_to_yojson (x : custom_property) =
   assoc_to_yojson
@@ -589,6 +604,7 @@ let node_to_yojson (x : node) =
   | Actuator arg -> assoc_to_yojson [ ("actuator", Some (actuator_to_yojson arg)) ]
   | Sensor arg -> assoc_to_yojson [ ("sensor", Some (sensor_to_yojson arg)) ]
   | Branch arg -> assoc_to_yojson [ ("branch", Some (branch_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "node: Unknown_value has no value to serialise"
 
 let nodes_to_yojson tree = list_to_yojson node_to_yojson tree
 let node_paths_to_yojson tree = list_to_yojson node_path_to_yojson tree
@@ -648,12 +664,16 @@ let signal_decoder_type_to_yojson (x : signal_decoder_type) =
   | MESSAGE_SIGNAL -> `String "MESSAGE_SIGNAL"
   | OBD_SIGNAL -> `String "OBD_SIGNAL"
   | CAN_SIGNAL -> `String "CAN_SIGNAL"
+  | Unknown_value v -> `String v
 
 let interface_id_to_yojson = string_to_yojson
 let can_signal_name_to_yojson = string_to_yojson
 
 let signal_value_type_to_yojson (x : signal_value_type) =
-  match x with FLOATING_POINT -> `String "FLOATING_POINT" | INTEGER -> `String "INTEGER"
+  match x with
+  | FLOATING_POINT -> `String "FLOATING_POINT"
+  | INTEGER -> `String "INTEGER"
+  | Unknown_value v -> `String v
 
 let can_signal_to_yojson (x : can_signal) =
   assoc_to_yojson
@@ -711,6 +731,7 @@ let ros2_primitive_type_to_yojson (x : ros2_primitive_type) =
   | CHAR -> `String "CHAR"
   | BYTE -> `String "BYTE"
   | BOOL -> `String "BOOL"
+  | Unknown_value v -> `String v
 
 let ros2_primitive_message_definition_to_yojson (x : ros2_primitive_message_definition) =
   assoc_to_yojson
@@ -728,6 +749,8 @@ let primitive_message_definition_to_yojson (x : primitive_message_definition) =
         [
           ("ros2PrimitiveMessageDefinition", Some (ros2_primitive_message_definition_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "primitive_message_definition: Unknown_value has no value to serialise"
 
 let structure_message_name_to_yojson = string_to_yojson
 
@@ -736,6 +759,7 @@ let structured_message_list_type_to_yojson (x : structured_message_list_type) =
   | DYNAMIC_BOUNDED_CAPACITY -> `String "DYNAMIC_BOUNDED_CAPACITY"
   | DYNAMIC_UNBOUNDED_CAPACITY -> `String "DYNAMIC_UNBOUNDED_CAPACITY"
   | FIXED_CAPACITY -> `String "FIXED_CAPACITY"
+  | Unknown_value v -> `String v
 
 let rec structured_message_to_yojson (x : structured_message) =
   match x with
@@ -751,6 +775,8 @@ let rec structured_message_to_yojson (x : structured_message) =
   | PrimitiveMessageDefinition arg ->
       assoc_to_yojson
         [ ("primitiveMessageDefinition", Some (primitive_message_definition_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "structured_message: Unknown_value has no value to serialise"
 
 and structured_message_definition_to_yojson tree =
   list_to_yojson structured_message_field_name_and_data_type_pair_to_yojson tree
@@ -806,6 +832,7 @@ let network_interface_type_to_yojson (x : network_interface_type) =
   | VEHICLE_MIDDLEWARE -> `String "VEHICLE_MIDDLEWARE"
   | OBD_INTERFACE -> `String "OBD_INTERFACE"
   | CAN_INTERFACE -> `String "CAN_INTERFACE"
+  | Unknown_value v -> `String v
 
 let can_interface_name_to_yojson = string_to_yojson
 let protocol_name_to_yojson = string_to_yojson
@@ -861,7 +888,7 @@ let network_interfaces_to_yojson tree = list_to_yojson network_interface_to_yojs
 let interface_ids_to_yojson tree = list_to_yojson interface_id_to_yojson tree
 
 let default_for_unmapped_signals_type_to_yojson (x : default_for_unmapped_signals_type) =
-  match x with CUSTOM_DECODING -> `String "CUSTOM_DECODING"
+  match x with CUSTOM_DECODING -> `String "CUSTOM_DECODING" | Unknown_value v -> `String v
 
 let update_decoder_manifest_request_to_yojson (x : update_decoder_manifest_request) =
   assoc_to_yojson
@@ -906,6 +933,7 @@ let signal_decoder_failure_reason_to_yojson (x : signal_decoder_failure_reason) 
   | SIGNAL_TO_ADD_ALREADY_EXISTS -> `String "SIGNAL_TO_ADD_ALREADY_EXISTS"
   | CONFLICTING_SIGNAL -> `String "CONFLICTING_SIGNAL"
   | DUPLICATE_SIGNAL -> `String "DUPLICATE_SIGNAL"
+  | Unknown_value v -> `String v
 
 let invalid_signal_decoder_to_yojson (x : invalid_signal_decoder) =
   assoc_to_yojson
@@ -930,6 +958,7 @@ let network_interface_failure_reason_to_yojson (x : network_interface_failure_re
   | NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS -> `String "NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS"
   | CONFLICTING_NETWORK_INTERFACE -> `String "CONFLICTING_NETWORK_INTERFACE"
   | DUPLICATE_INTERFACE -> `String "DUPLICATE_NETWORK_INTERFACE"
+  | Unknown_value v -> `String v
 
 let invalid_network_interface_to_yojson (x : invalid_network_interface) =
   assoc_to_yojson
@@ -966,6 +995,7 @@ let update_campaign_action_to_yojson (x : update_campaign_action) =
   | RESUME -> `String "RESUME"
   | SUSPEND -> `String "SUSPEND"
   | APPROVE -> `String "APPROVE"
+  | Unknown_value v -> `String v
 
 let update_campaign_request_to_yojson (x : update_campaign_request) =
   assoc_to_yojson
@@ -989,7 +1019,10 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     ]
 
 let trigger_mode_to_yojson (x : trigger_mode) =
-  match x with RISING_EDGE -> `String "RISING_EDGE" | ALWAYS -> `String "ALWAYS"
+  match x with
+  | RISING_EDGE -> `String "RISING_EDGE"
+  | ALWAYS -> `String "ALWAYS"
+  | Unknown_value v -> `String v
 
 let timestream_table_name_to_yojson = string_to_yojson
 let timestream_table_arn_to_yojson = string_to_yojson
@@ -1008,6 +1041,7 @@ let registration_status_to_yojson (x : registration_status) =
   | REGISTRATION_FAILURE -> `String "REGISTRATION_FAILURE"
   | REGISTRATION_SUCCESS -> `String "REGISTRATION_SUCCESS"
   | REGISTRATION_PENDING -> `String "REGISTRATION_PENDING"
+  | Unknown_value v -> `String v
 
 let timestream_registration_response_to_yojson (x : timestream_registration_response) =
   assoc_to_yojson
@@ -1049,7 +1083,11 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
 let storage_minimum_time_to_live_value_to_yojson = int_to_yojson
 
 let storage_minimum_time_to_live_unit_to_yojson (x : storage_minimum_time_to_live_unit) =
-  match x with WEEKS -> `String "WEEKS" | DAYS -> `String "DAYS" | HOURS -> `String "HOURS"
+  match x with
+  | WEEKS -> `String "WEEKS"
+  | DAYS -> `String "DAYS"
+  | HOURS -> `String "HOURS"
+  | Unknown_value v -> `String v
 
 let storage_minimum_time_to_live_to_yojson (x : storage_minimum_time_to_live) =
   assoc_to_yojson
@@ -1061,7 +1099,11 @@ let storage_minimum_time_to_live_to_yojson (x : storage_minimum_time_to_live) =
 let storage_maximum_size_value_to_yojson = int_to_yojson
 
 let storage_maximum_size_unit_to_yojson (x : storage_maximum_size_unit) =
-  match x with TB -> `String "TB" | GB -> `String "GB" | MB -> `String "MB"
+  match x with
+  | TB -> `String "TB"
+  | GB -> `String "GB"
+  | MB -> `String "MB"
+  | Unknown_value v -> `String v
 
 let storage_maximum_size_to_yojson (x : storage_maximum_size) =
   assoc_to_yojson
@@ -1073,7 +1115,7 @@ let storage_maximum_size_to_yojson (x : storage_maximum_size) =
 let storage_location_to_yojson = string_to_yojson
 
 let storage_compression_format_to_yojson (x : storage_compression_format) =
-  match x with GZIP -> `String "GZIP" | NONE -> `String "NONE"
+  match x with GZIP -> `String "GZIP" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let state_template_summary_to_yojson (x : state_template_summary) =
   assoc_to_yojson
@@ -1090,7 +1132,7 @@ let state_template_summary_to_yojson (x : state_template_summary) =
 let state_template_summaries_to_yojson tree = list_to_yojson state_template_summary_to_yojson tree
 
 let spooling_mode_to_yojson (x : spooling_mode) =
-  match x with TO_DISK -> `String "TO_DISK" | OFF -> `String "OFF"
+  match x with TO_DISK -> `String "TO_DISK" | OFF -> `String "OFF" | Unknown_value v -> `String v
 
 let signal_node_type_to_yojson (x : signal_node_type) =
   match x with
@@ -1100,6 +1142,7 @@ let signal_node_type_to_yojson (x : signal_node_type) =
   | ATTRIBUTE -> `String "ATTRIBUTE"
   | ACTUATOR -> `String "ACTUATOR"
   | SENSOR -> `String "SENSOR"
+  | Unknown_value v -> `String v
 
 let data_partition_id_to_yojson = string_to_yojson
 
@@ -1128,6 +1171,8 @@ let signal_fetch_config_to_yojson (x : signal_fetch_config) =
         [ ("conditionBased", Some (condition_based_signal_fetch_config_to_yojson arg)) ]
   | TimeBased arg ->
       assoc_to_yojson [ ("timeBased", Some (time_based_signal_fetch_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "signal_fetch_config: Unknown_value has no value to serialise"
 
 let event_expression_list_to_yojson tree = list_to_yojson action_event_expression_to_yojson tree
 
@@ -1147,7 +1192,10 @@ let signal_fetch_information_list_to_yojson tree =
 let s3_bucket_arn_to_yojson = string_to_yojson
 
 let data_format_to_yojson (x : data_format) =
-  match x with PARQUET -> `String "PARQUET" | JSON -> `String "JSON"
+  match x with
+  | PARQUET -> `String "PARQUET"
+  | JSON -> `String "JSON"
+  | Unknown_value v -> `String v
 
 let prefix_to_yojson = string_to_yojson
 
@@ -1184,7 +1232,7 @@ let register_account_request_to_yojson (x : register_account_request) =
 let put_logging_options_response_to_yojson = unit_to_yojson
 
 let log_type_to_yojson (x : log_type) =
-  match x with ERROR -> `String "ERROR" | OFF -> `String "OFF"
+  match x with ERROR -> `String "ERROR" | OFF -> `String "OFF" | Unknown_value v -> `String v
 
 let cloud_watch_log_group_name_to_yojson = string_to_yojson
 
@@ -1207,11 +1255,13 @@ let encryption_status_to_yojson (x : encryption_status) =
   | FAILURE -> `String "FAILURE"
   | SUCCESS -> `String "SUCCESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | FLEETWISE_DEFAULT_ENCRYPTION -> `String "FLEETWISE_DEFAULT_ENCRYPTION"
   | KMS_BASED_ENCRYPTION -> `String "KMS_BASED_ENCRYPTION"
+  | Unknown_value v -> `String v
 
 let put_encryption_configuration_response_to_yojson (x : put_encryption_configuration_response) =
   assoc_to_yojson
@@ -1257,6 +1307,8 @@ let can_dbc_definition_to_yojson (x : can_dbc_definition) =
 let network_file_definition_to_yojson (x : network_file_definition) =
   match x with
   | CanDbc arg -> assoc_to_yojson [ ("canDbc", Some (can_dbc_definition_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "network_file_definition: Unknown_value has no value to serialise"
 
 let network_file_definitions_to_yojson tree = list_to_yojson network_file_definition_to_yojson tree
 let mqtt_topic_arn_to_yojson = string_to_yojson
@@ -1276,7 +1328,7 @@ let list_vehicles_response_to_yojson (x : list_vehicles_response) =
     ]
 
 let list_response_scope_to_yojson (x : list_response_scope) =
-  match x with METADATA_ONLY -> `String "METADATA_ONLY"
+  match x with METADATA_ONLY -> `String "METADATA_ONLY" | Unknown_value v -> `String v
 
 let list_vehicles_request_to_yojson (x : list_vehicles_request) =
   assoc_to_yojson
@@ -1571,6 +1623,7 @@ let formatted_vss_to_yojson (x : formatted_vss) =
   | VssJson arg ->
       assoc_to_yojson
         [ ("vssJson", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "formatted_vss: Unknown_value has no value to serialise"
 
 let import_signal_catalog_request_to_yojson (x : import_signal_catalog_request) =
   assoc_to_yojson
@@ -1692,10 +1745,13 @@ let get_decoder_manifest_request_to_yojson (x : get_decoder_manifest_request) =
   assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
 
 let diagnostics_mode_to_yojson (x : diagnostics_mode) =
-  match x with SEND_ACTIVE_DTCS -> `String "SEND_ACTIVE_DTCS" | OFF -> `String "OFF"
+  match x with
+  | SEND_ACTIVE_DTCS -> `String "SEND_ACTIVE_DTCS"
+  | OFF -> `String "OFF"
+  | Unknown_value v -> `String v
 
 let compression_to_yojson (x : compression) =
-  match x with SNAPPY -> `String "SNAPPY" | OFF -> `String "OFF"
+  match x with SNAPPY -> `String "SNAPPY" | OFF -> `String "OFF" | Unknown_value v -> `String v
 
 let condition_based_collection_scheme_to_yojson (x : condition_based_collection_scheme) =
   assoc_to_yojson
@@ -1717,6 +1773,8 @@ let collection_scheme_to_yojson (x : collection_scheme) =
   | TimeBasedCollectionScheme arg ->
       assoc_to_yojson
         [ ("timeBasedCollectionScheme", Some (time_based_collection_scheme_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "collection_scheme: Unknown_value has no value to serialise"
 
 let data_destination_config_to_yojson (x : data_destination_config) =
   match x with
@@ -1725,6 +1783,8 @@ let data_destination_config_to_yojson (x : data_destination_config) =
   | TimestreamConfig arg ->
       assoc_to_yojson [ ("timestreamConfig", Some (timestream_config_to_yojson arg)) ]
   | S3Config arg -> assoc_to_yojson [ ("s3Config", Some (s3_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "data_destination_config: Unknown_value has no value to serialise"
 
 let data_destination_configs_to_yojson tree = list_to_yojson data_destination_config_to_yojson tree
 

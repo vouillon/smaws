@@ -79,7 +79,10 @@ let readers_arn_list_to_query path xs =
 let global_cluster_member_synchronization_status_to_query path
     (x : global_cluster_member_synchronization_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PENDING_RESYNC -> "pending-resync" | CONNECTED -> "connected")
+    (match x with
+    | PENDING_RESYNC -> "pending-resync"
+    | CONNECTED -> "connected"
+    | Unknown_value v -> v)
 
 let global_cluster_member_to_query path (x : global_cluster_member) =
   List.concat
@@ -110,7 +113,8 @@ let failover_status_to_query path (x : failover_status) =
     (match x with
     | CANCELLING -> "cancelling"
     | FAILING_OVER -> "failing-over"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let failover_state_to_query path (x : failover_state) =
   List.concat
@@ -540,7 +544,8 @@ let source_type_to_query path (x : source_type) =
     | Db_snapshot -> "db-snapshot"
     | Db_security_group -> "db-security-group"
     | Db_parameter_group -> "db-parameter-group"
-    | Db_instance -> "db-instance")
+    | Db_instance -> "db-instance"
+    | Unknown_value v -> v)
 
 let source_not_found_fault_to_query path (x : source_not_found_fault) =
   List.concat
@@ -898,7 +903,10 @@ let resource_not_found_fault_to_query path (x : resource_not_found_fault) =
 
 let apply_method_to_query path (x : apply_method) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Pending_reboot -> "pending-reboot" | Immediate -> "immediate")
+    (match x with
+    | Pending_reboot -> "pending-reboot"
+    | Immediate -> "immediate"
+    | Unknown_value v -> v)
 
 let parameter_to_query path (x : parameter) =
   List.concat

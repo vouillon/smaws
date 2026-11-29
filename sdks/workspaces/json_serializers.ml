@@ -63,6 +63,7 @@ let workspaces_pool_state_to_yojson (x : workspaces_pool_state) =
   | RUNNING -> `String "RUNNING"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let bundle_id_to_yojson = string_to_yojson
@@ -120,6 +121,7 @@ let workspaces_pool_error_code_to_yojson (x : workspaces_pool_error_code) =
   | IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION ->
       `String "IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"
   | IAM_SERVICE_ROLE_IS_MISSING -> `String "IAM_SERVICE_ROLE_IS_MISSING"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -133,7 +135,10 @@ let workspaces_pool_error_to_yojson (x : workspaces_pool_error) =
 let workspaces_pool_errors_to_yojson tree = list_to_yojson workspaces_pool_error_to_yojson tree
 
 let application_settings_status_enum_to_yojson (x : application_settings_status_enum) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let settings_group_to_yojson = string_to_yojson
 let s3_bucket_name_to_yojson = string_to_yojson
@@ -163,7 +168,10 @@ let timeout_settings_to_yojson (x : timeout_settings) =
     ]
 
 let pools_running_mode_to_yojson (x : pools_running_mode) =
-  match x with ALWAYS_ON -> `String "ALWAYS_ON" | AUTO_STOP -> `String "AUTO_STOP"
+  match x with
+  | ALWAYS_ON -> `String "ALWAYS_ON"
+  | AUTO_STOP -> `String "AUTO_STOP"
+  | Unknown_value v -> `String v
 
 let workspaces_pool_to_yojson (x : workspaces_pool) =
   assoc_to_yojson
@@ -430,6 +438,7 @@ let account_link_status_enum_to_yojson (x : account_link_status_enum) =
   | LINK_NOT_FOUND -> `String "LINK_NOT_FOUND"
   | LINKING_FAILED -> `String "LINKING_FAILED"
   | LINKED -> `String "LINKED"
+  | Unknown_value v -> `String v
 
 let account_link_to_yojson (x : account_link) =
   assoc_to_yojson
@@ -471,6 +480,7 @@ let workspace_directory_state_to_yojson (x : workspace_directory_state) =
   | DEREGISTERING -> `String "DEREGISTERING"
   | REGISTERED -> `String "REGISTERED"
   | REGISTERING -> `String "REGISTERING"
+  | Unknown_value v -> `String v
 
 let register_workspace_directory_result_to_yojson (x : register_workspace_directory_result) =
   assoc_to_yojson
@@ -483,7 +493,10 @@ let subnet_id_to_yojson = string_to_yojson
 let subnet_ids_to_yojson tree = list_to_yojson subnet_id_to_yojson tree
 
 let tenancy_to_yojson (x : tenancy) =
-  match x with SHARED -> `String "SHARED" | DEDICATED -> `String "DEDICATED"
+  match x with
+  | SHARED -> `String "SHARED"
+  | DEDICATED -> `String "DEDICATED"
+  | Unknown_value v -> `String v
 
 let tag_key_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -504,6 +517,7 @@ let user_identity_type_to_yojson (x : user_identity_type) =
   | AWS_IAM_IDENTITY_CENTER -> `String "AWS_IAM_IDENTITY_CENTER"
   | AWS_DIRECTORY_SERVICE -> `String "AWS_DIRECTORY_SERVICE"
   | CUSTOMER_MANAGED -> `String "CUSTOMER_MANAGED"
+  | Unknown_value v -> `String v
 
 let microsoft_entra_config_tenant_id_to_yojson = string_to_yojson
 let secrets_manager_arn_to_yojson = string_to_yojson
@@ -517,7 +531,10 @@ let microsoft_entra_config_to_yojson (x : microsoft_entra_config) =
     ]
 
 let workspace_type_to_yojson (x : workspace_type) =
-  match x with POOLS -> `String "POOLS" | PERSONAL -> `String "PERSONAL"
+  match x with
+  | POOLS -> `String "POOLS"
+  | PERSONAL -> `String "PERSONAL"
+  | Unknown_value v -> `String v
 
 let domain_name_to_yojson = string_to_yojson
 
@@ -597,7 +614,10 @@ let reboot_workspaces_request_to_yojson (x : reboot_workspaces_request) =
 let modify_workspace_state_result_to_yojson = unit_to_yojson
 
 let target_workspace_state_to_yojson (x : target_workspace_state) =
-  match x with ADMIN_MAINTENANCE -> `String "ADMIN_MAINTENANCE" | AVAILABLE -> `String "AVAILABLE"
+  match x with
+  | ADMIN_MAINTENANCE -> `String "ADMIN_MAINTENANCE"
+  | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let modify_workspace_state_request_to_yojson (x : modify_workspace_state_request) =
   assoc_to_yojson
@@ -617,6 +637,7 @@ let running_mode_to_yojson (x : running_mode) =
   | MANUAL -> `String "MANUAL"
   | ALWAYS_ON -> `String "ALWAYS_ON"
   | AUTO_STOP -> `String "AUTO_STOP"
+  | Unknown_value v -> `String v
 
 let running_mode_auto_stop_timeout_in_minutes_to_yojson = int_to_yojson
 let root_volume_size_gib_to_yojson = int_to_yojson
@@ -647,9 +668,10 @@ let compute_to_yojson (x : compute) =
   | PERFORMANCE -> `String "PERFORMANCE"
   | STANDARD -> `String "STANDARD"
   | VALUE -> `String "VALUE"
+  | Unknown_value v -> `String v
 
 let protocol_to_yojson (x : protocol) =
-  match x with WSP -> `String "WSP" | PCOIP -> `String "PCOIP"
+  match x with WSP -> `String "WSP" | PCOIP -> `String "PCOIP" | Unknown_value v -> `String v
 
 let protocol_list_to_yojson tree = list_to_yojson protocol_to_yojson tree
 
@@ -669,15 +691,21 @@ let operating_system_name_to_yojson (x : operating_system_name) =
   | UBUNTU_20_04 -> `String "UBUNTU_20_04"
   | UBUNTU_18_04 -> `String "UBUNTU_18_04"
   | AMAZON_LINUX_2 -> `String "AMAZON_LINUX_2"
+  | Unknown_value v -> `String v
 
 let aga_mode_for_work_space_enum_to_yojson (x : aga_mode_for_work_space_enum) =
   match x with
   | INHERITED -> `String "INHERITED"
   | DISABLED -> `String "DISABLED"
   | ENABLED_AUTO -> `String "ENABLED_AUTO"
+  | Unknown_value v -> `String v
 
 let aga_preferred_protocol_for_work_space_to_yojson (x : aga_preferred_protocol_for_work_space) =
-  match x with INHERITED -> `String "INHERITED" | NONE -> `String "NONE" | TCP -> `String "TCP"
+  match x with
+  | INHERITED -> `String "INHERITED"
+  | NONE -> `String "NONE"
+  | TCP -> `String "TCP"
+  | Unknown_value v -> `String v
 
 let global_accelerator_for_work_space_to_yojson (x : global_accelerator_for_work_space) =
   assoc_to_yojson
@@ -708,6 +736,7 @@ let data_replication_to_yojson (x : data_replication) =
   match x with
   | PRIMARY_AS_SOURCE -> `String "PRIMARY_AS_SOURCE"
   | NO_REPLICATION -> `String "NO_REPLICATION"
+  | Unknown_value v -> `String v
 
 let modify_workspace_properties_request_to_yojson (x : modify_workspace_properties_request) =
   assoc_to_yojson
@@ -750,10 +779,10 @@ let invalid_parameter_combination_exception_to_yojson (x : invalid_parameter_com
 let modify_workspace_access_properties_result_to_yojson = unit_to_yojson
 
 let access_property_value_to_yojson (x : access_property_value) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let access_endpoint_type_to_yojson (x : access_endpoint_type) =
-  match x with STREAMING_WSP -> `String "STREAMING_WSP"
+  match x with STREAMING_WSP -> `String "STREAMING_WSP" | Unknown_value v -> `String v
 
 let alphanumeric_dash_underscore_non_empty_string_to_yojson = string_to_yojson
 
@@ -769,7 +798,7 @@ let access_endpoint_to_yojson (x : access_endpoint) =
 let access_endpoint_list_to_yojson tree = list_to_yojson access_endpoint_to_yojson tree
 
 let internet_fallback_protocol_to_yojson (x : internet_fallback_protocol) =
-  match x with PCOIP -> `String "PCOIP"
+  match x with PCOIP -> `String "PCOIP" | Unknown_value v -> `String v
 
 let internet_fallback_protocol_list_to_yojson tree =
   list_to_yojson internet_fallback_protocol_to_yojson tree
@@ -814,7 +843,7 @@ let modify_streaming_properties_result_to_yojson = unit_to_yojson
 
 let streaming_experience_preferred_protocol_enum_to_yojson
     (x : streaming_experience_preferred_protocol_enum) =
-  match x with UDP -> `String "UDP" | TCP -> `String "TCP"
+  match x with UDP -> `String "UDP" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let user_setting_action_enum_to_yojson (x : user_setting_action_enum) =
   match x with
@@ -822,9 +851,13 @@ let user_setting_action_enum_to_yojson (x : user_setting_action_enum) =
   | PRINTING_TO_LOCAL_DEVICE -> `String "PRINTING_TO_LOCAL_DEVICE"
   | CLIPBOARD_COPY_TO_LOCAL_DEVICE -> `String "CLIPBOARD_COPY_TO_LOCAL_DEVICE"
   | CLIPBOARD_COPY_FROM_LOCAL_DEVICE -> `String "CLIPBOARD_COPY_FROM_LOCAL_DEVICE"
+  | Unknown_value v -> `String v
 
 let user_setting_permission_enum_to_yojson (x : user_setting_permission_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let maximum_length_to_yojson = int_to_yojson
 
@@ -839,10 +872,13 @@ let user_setting_to_yojson (x : user_setting) =
 let user_settings_to_yojson tree = list_to_yojson user_setting_to_yojson tree
 
 let storage_connector_type_enum_to_yojson (x : storage_connector_type_enum) =
-  match x with HOME_FOLDER -> `String "HOME_FOLDER"
+  match x with HOME_FOLDER -> `String "HOME_FOLDER" | Unknown_value v -> `String v
 
 let storage_connector_status_enum_to_yojson (x : storage_connector_status_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let storage_connector_to_yojson (x : storage_connector) =
   assoc_to_yojson
@@ -854,10 +890,13 @@ let storage_connector_to_yojson (x : storage_connector) =
 let storage_connectors_to_yojson tree = list_to_yojson storage_connector_to_yojson tree
 
 let aga_mode_for_directory_enum_to_yojson (x : aga_mode_for_directory_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED_AUTO -> `String "ENABLED_AUTO"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED_AUTO -> `String "ENABLED_AUTO"
+  | Unknown_value v -> `String v
 
 let aga_preferred_protocol_for_directory_to_yojson (x : aga_preferred_protocol_for_directory) =
-  match x with NONE -> `String "NONE" | TCP -> `String "TCP"
+  match x with NONE -> `String "NONE" | TCP -> `String "TCP" | Unknown_value v -> `String v
 
 let global_accelerator_for_directory_to_yojson (x : global_accelerator_for_directory) =
   assoc_to_yojson
@@ -889,7 +928,10 @@ let modify_streaming_properties_request_to_yojson (x : modify_streaming_properti
 let modify_selfservice_permissions_result_to_yojson = unit_to_yojson
 
 let reconnect_enum_to_yojson (x : reconnect_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let selfservice_permissions_to_yojson (x : selfservice_permissions) =
   assoc_to_yojson
@@ -915,6 +957,7 @@ let saml_status_enum_to_yojson (x : saml_status_enum) =
   | ENABLED_WITH_DIRECTORY_LOGIN_FALLBACK -> `String "ENABLED_WITH_DIRECTORY_LOGIN_FALLBACK"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let saml_user_access_url_to_yojson = string_to_yojson
 
@@ -932,6 +975,7 @@ let deletable_saml_property_to_yojson (x : deletable_saml_property) =
   | SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME ->
       `String "SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME"
   | SAML_PROPERTIES_USER_ACCESS_URL -> `String "SAML_PROPERTIES_USER_ACCESS_URL"
+  | Unknown_value v -> `String v
 
 let deletable_saml_properties_list_to_yojson tree =
   list_to_yojson deletable_saml_property_to_yojson tree
@@ -948,7 +992,10 @@ let modify_saml_properties_request_to_yojson (x : modify_saml_properties_request
 let modify_endpoint_encryption_mode_response_to_yojson = unit_to_yojson
 
 let endpoint_encryption_mode_to_yojson (x : endpoint_encryption_mode) =
-  match x with FIPS_VALIDATED -> `String "FIPS_VALIDATED" | STANDARD_TLS -> `String "STANDARD_TLS"
+  match x with
+  | FIPS_VALIDATED -> `String "FIPS_VALIDATED"
+  | STANDARD_TLS -> `String "STANDARD_TLS"
+  | Unknown_value v -> `String v
 
 let modify_endpoint_encryption_mode_request_to_yojson (x : modify_endpoint_encryption_mode_request)
     =
@@ -962,7 +1009,10 @@ let modify_endpoint_encryption_mode_request_to_yojson (x : modify_endpoint_encry
 let modify_client_properties_result_to_yojson = unit_to_yojson
 
 let log_upload_enum_to_yojson (x : log_upload_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let client_properties_to_yojson (x : client_properties) =
   assoc_to_yojson
@@ -981,7 +1031,10 @@ let modify_client_properties_request_to_yojson (x : modify_client_properties_req
 let modify_certificate_based_auth_properties_result_to_yojson = unit_to_yojson
 
 let certificate_based_auth_status_enum_to_yojson (x : certificate_based_auth_status_enum) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let certificate_authority_arn_to_yojson = string_to_yojson
 
@@ -998,6 +1051,7 @@ let deletable_certificate_based_auth_property_to_yojson
   match x with
   | CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN ->
       `String "CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN"
+  | Unknown_value v -> `String v
 
 let deletable_certificate_based_auth_properties_list_to_yojson tree =
   list_to_yojson deletable_certificate_based_auth_property_to_yojson tree
@@ -1021,7 +1075,7 @@ let modify_account_result_to_yojson (x : modify_account_result) =
   assoc_to_yojson [ ("Message", option_to_yojson message_to_yojson x.message) ]
 
 let dedicated_tenancy_support_enum_to_yojson (x : dedicated_tenancy_support_enum) =
-  match x with ENABLED -> `String "ENABLED"
+  match x with ENABLED -> `String "ENABLED" | Unknown_value v -> `String v
 
 let dedicated_tenancy_management_cidr_range_to_yojson = string_to_yojson
 
@@ -1111,6 +1165,7 @@ let workspace_image_ingestion_process_to_yojson (x : workspace_image_ingestion_p
   | BYOL_GRAPHICSPRO -> `String "BYOL_GRAPHICSPRO"
   | BYOL_GRAPHICS -> `String "BYOL_GRAPHICS"
   | BYOL_REGULAR -> `String "BYOL_REGULAR"
+  | Unknown_value v -> `String v
 
 let workspace_image_name_to_yojson = string_to_yojson
 let workspace_image_description_to_yojson = string_to_yojson
@@ -1119,6 +1174,7 @@ let application_to_yojson (x : application) =
   match x with
   | Microsoft_Office_2019 -> `String "Microsoft_Office_2019"
   | Microsoft_Office_2016 -> `String "Microsoft_Office_2016"
+  | Unknown_value v -> `String v
 
 let application_list_to_yojson tree = list_to_yojson application_to_yojson tree
 
@@ -1149,6 +1205,7 @@ let custom_workspace_image_import_state_to_yojson (x : custom_workspace_image_im
   | PROCESSING_SOURCE_IMAGE -> `String "PROCESSING_SOURCE_IMAGE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let import_custom_workspace_image_result_to_yojson (x : import_custom_workspace_image_result) =
   assoc_to_yojson
@@ -1162,9 +1219,14 @@ let image_compute_type_to_yojson (x : image_compute_type) =
   | GRAPHICS_G6 -> `String "GRAPHICS_G6"
   | GRAPHICS_G4DN -> `String "GRAPHICS_G4DN"
   | BASE -> `String "BASE"
+  | Unknown_value v -> `String v
 
 let custom_image_protocol_to_yojson (x : custom_image_protocol) =
-  match x with BYOP -> `String "BYOP" | DCV -> `String "DCV" | PCOIP -> `String "PCOIP"
+  match x with
+  | BYOP -> `String "BYOP"
+  | DCV -> `String "DCV"
+  | PCOIP -> `String "PCOIP"
+  | Unknown_value v -> `String v
 
 let ec2_import_task_id_to_yojson = string_to_yojson
 let image_build_version_arn_to_yojson = string_to_yojson
@@ -1176,12 +1238,19 @@ let image_source_identifier_to_yojson (x : image_source_identifier) =
       assoc_to_yojson [ ("ImageBuildVersionArn", Some (image_build_version_arn_to_yojson arg)) ]
   | Ec2ImportTaskId arg ->
       assoc_to_yojson [ ("Ec2ImportTaskId", Some (ec2_import_task_id_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "image_source_identifier: Unknown_value has no value to serialise"
 
 let infrastructure_configuration_arn_to_yojson = string_to_yojson
-let platform_to_yojson (x : platform) = match x with WINDOWS -> `String "WINDOWS"
+
+let platform_to_yojson (x : platform) =
+  match x with WINDOWS -> `String "WINDOWS" | Unknown_value v -> `String v
 
 let os_version_to_yojson (x : os_version) =
-  match x with Windows_11 -> `String "Windows_11" | Windows_10 -> `String "Windows_10"
+  match x with
+  | Windows_11 -> `String "Windows_11"
+  | Windows_10 -> `String "Windows_10"
+  | Unknown_value v -> `String v
 
 let import_custom_workspace_image_request_to_yojson (x : import_custom_workspace_image_request) =
   assoc_to_yojson
@@ -1311,7 +1380,7 @@ let resource_in_use_exception_to_yojson (x : resource_in_use_exception) =
     ]
 
 let work_space_associated_resource_type_to_yojson (x : work_space_associated_resource_type) =
-  match x with APPLICATION -> `String "APPLICATION"
+  match x with APPLICATION -> `String "APPLICATION" | Unknown_value v -> `String v
 
 let association_state_to_yojson (x : association_state) =
   match x with
@@ -1324,6 +1393,7 @@ let association_state_to_yojson (x : association_state) =
   | PENDING_UNINSTALL -> `String "PENDING_UNINSTALL"
   | PENDING_INSTALL_DEPLOYMENT -> `String "PENDING_INSTALL_DEPLOYMENT"
   | PENDING_INSTALL -> `String "PENDING_INSTALL"
+  | Unknown_value v -> `String v
 
 let association_error_code_to_yojson (x : association_error_code) =
   match x with
@@ -1333,6 +1403,7 @@ let association_error_code_to_yojson (x : association_error_code) =
   | UNSUPPORTED_OPERATING_SYSTEM -> `String "ValidationError.UnsupportedOperatingSystem"
   | INSUFFICIENT_MEMORY -> `String "ValidationError.InsufficientMemory"
   | INSUFFICIENT_DISKSPACE -> `String "ValidationError.InsufficientDiskSpace"
+  | Unknown_value v -> `String v
 
 let string2048_to_yojson = string_to_yojson
 
@@ -1386,10 +1457,14 @@ let disassociate_connection_alias_result_to_yojson = unit_to_yojson
 let disassociate_connection_alias_request_to_yojson (x : disassociate_connection_alias_request) =
   assoc_to_yojson [ ("AliasId", Some (connection_alias_id_to_yojson x.alias_id)) ]
 
-let authentication_type_to_yojson (x : authentication_type) = match x with SAML -> `String "SAML"
+let authentication_type_to_yojson (x : authentication_type) =
+  match x with SAML -> `String "SAML" | Unknown_value v -> `String v
 
 let session_connection_state_to_yojson (x : session_connection_state) =
-  match x with NOT_CONNECTED -> `String "NOT_CONNECTED" | CONNECTED -> `String "CONNECTED"
+  match x with
+  | NOT_CONNECTED -> `String "NOT_CONNECTED"
+  | CONNECTED -> `String "CONNECTED"
+  | Unknown_value v -> `String v
 
 let session_instance_id_to_yojson = string_to_yojson
 
@@ -1451,7 +1526,7 @@ let describe_workspaces_pools_result_to_yojson (x : describe_workspaces_pools_re
 let workspaces_pool_ids_to_yojson tree = list_to_yojson workspaces_pool_id_to_yojson tree
 
 let describe_workspaces_pools_filter_name_to_yojson (x : describe_workspaces_pools_filter_name) =
-  match x with POOLNAME -> `String "PoolName"
+  match x with POOLNAME -> `String "PoolName" | Unknown_value v -> `String v
 
 let describe_workspaces_pools_filter_value_to_yojson = string_to_yojson
 
@@ -1465,6 +1540,7 @@ let describe_workspaces_pools_filter_operator_to_yojson
   | CONTAINS -> `String "CONTAINS"
   | NOTEQUALS -> `String "NOTEQUALS"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let describe_workspaces_pools_filter_to_yojson (x : describe_workspaces_pools_filter) =
   assoc_to_yojson
@@ -1506,6 +1582,7 @@ let connection_state_to_yojson (x : connection_state) =
   | UNKNOWN -> `String "UNKNOWN"
   | DISCONNECTED -> `String "DISCONNECTED"
   | CONNECTED -> `String "CONNECTED"
+  | Unknown_value v -> `String v
 
 let workspace_connection_status_to_yojson (x : workspace_connection_status) =
   assoc_to_yojson
@@ -1564,6 +1641,7 @@ let workspace_state_to_yojson (x : workspace_state) =
   | IMPAIRED -> `String "IMPAIRED"
   | AVAILABLE -> `String "AVAILABLE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let workspace_error_code_to_yojson = string_to_yojson
 let computer_name_to_yojson = string_to_yojson
@@ -1576,12 +1654,14 @@ let modification_resource_enum_to_yojson (x : modification_resource_enum) =
   | COMPUTE_TYPE -> `String "COMPUTE_TYPE"
   | USER_VOLUME -> `String "USER_VOLUME"
   | ROOT_VOLUME -> `String "ROOT_VOLUME"
+  | Unknown_value v -> `String v
 
 let modification_state_enum_to_yojson (x : modification_state_enum) =
   match x with
   | UPDATE_FAILED -> `String "UPDATE_FAILED"
   | UPDATE_IN_PROGRESS -> `String "UPDATE_IN_PROGRESS"
   | UPDATE_INITIATED -> `String "UPDATE_INITIATED"
+  | Unknown_value v -> `String v
 
 let modification_state_to_yojson (x : modification_state) =
   assoc_to_yojson
@@ -1594,7 +1674,10 @@ let modification_state_list_to_yojson tree = list_to_yojson modification_state_t
 let region_to_yojson = string_to_yojson
 
 let standby_workspace_relationship_type_to_yojson (x : standby_workspace_relationship_type) =
-  match x with STANDBY -> `String "STANDBY" | PRIMARY -> `String "PRIMARY"
+  match x with
+  | STANDBY -> `String "STANDBY"
+  | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let related_workspace_properties_to_yojson (x : related_workspace_properties) =
   assoc_to_yojson
@@ -1679,7 +1762,10 @@ let describe_workspaces_request_to_yojson (x : describe_workspaces_request) =
     ]
 
 let operating_system_type_to_yojson (x : operating_system_type) =
-  match x with LINUX -> `String "LINUX" | WINDOWS -> `String "WINDOWS"
+  match x with
+  | LINUX -> `String "LINUX"
+  | WINDOWS -> `String "WINDOWS"
+  | Unknown_value v -> `String v
 
 let operating_system_to_yojson (x : operating_system) =
   assoc_to_yojson [ ("Type", option_to_yojson operating_system_type_to_yojson x.type_) ]
@@ -1689,9 +1775,13 @@ let workspace_image_state_to_yojson (x : workspace_image_state) =
   | ERROR -> `String "ERROR"
   | PENDING -> `String "PENDING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let workspace_image_required_tenancy_to_yojson (x : workspace_image_required_tenancy) =
-  match x with DEDICATED -> `String "DEDICATED" | DEFAULT -> `String "DEFAULT"
+  match x with
+  | DEDICATED -> `String "DEDICATED"
+  | DEFAULT -> `String "DEFAULT"
+  | Unknown_value v -> `String v
 
 let workspace_image_error_code_to_yojson = string_to_yojson
 
@@ -1752,6 +1842,7 @@ let workspace_image_error_detail_code_to_yojson (x : workspace_image_error_detai
   | PCOIP_AGENT_INSTALLED -> `String "PCoIPAgentInstalled"
   | OFFICE_INSTALLED -> `String "OfficeInstalled"
   | OUTDATED_POWERSHELL_VERSION -> `String "OutdatedPowershellVersion"
+  | Unknown_value v -> `String v
 
 let error_details_to_yojson (x : error_details) =
   assoc_to_yojson
@@ -1792,7 +1883,10 @@ let describe_workspace_images_result_to_yojson (x : describe_workspace_images_re
 let workspace_image_id_list_to_yojson tree = list_to_yojson workspace_image_id_to_yojson tree
 
 let image_type_to_yojson (x : image_type) =
-  match x with SHARED -> `String "SHARED" | OWNED -> `String "OWNED"
+  match x with
+  | SHARED -> `String "SHARED"
+  | OWNED -> `String "OWNED"
+  | Unknown_value v -> `String v
 
 let describe_workspace_images_request_to_yojson (x : describe_workspace_images_request) =
   assoc_to_yojson
@@ -1839,6 +1933,7 @@ let workspace_directory_type_to_yojson (x : workspace_directory_type) =
   | CUSTOMER_MANAGED -> `String "CUSTOMER_MANAGED"
   | AD_CONNECTOR -> `String "AD_CONNECTOR"
   | SIMPLE_AD -> `String "SIMPLE_AD"
+  | Unknown_value v -> `String v
 
 let default_workspace_creation_properties_to_yojson (x : default_workspace_creation_properties) =
   assoc_to_yojson
@@ -1926,6 +2021,7 @@ let describe_workspace_directories_filter_name_to_yojson
   match x with
   | WORKSPACE_TYPE -> `String "WORKSPACE_TYPE"
   | USER_IDENTITY_TYPE -> `String "USER_IDENTITY_TYPE"
+  | Unknown_value v -> `String v
 
 let describe_workspace_directories_filter_value_to_yojson = string_to_yojson
 
@@ -1969,9 +2065,13 @@ let workspace_bundle_state_to_yojson (x : workspace_bundle_state) =
   | ERROR -> `String "ERROR"
   | PENDING -> `String "PENDING"
   | AVAILABLE -> `String "AVAILABLE"
+  | Unknown_value v -> `String v
 
 let bundle_type_to_yojson (x : bundle_type) =
-  match x with STANDBY -> `String "STANDBY" | REGULAR -> `String "REGULAR"
+  match x with
+  | STANDBY -> `String "STANDBY"
+  | REGULAR -> `String "REGULAR"
+  | Unknown_value v -> `String v
 
 let workspace_bundle_to_yojson (x : workspace_bundle) =
   assoc_to_yojson
@@ -2066,7 +2166,7 @@ let describe_ip_groups_request_to_yojson (x : describe_ip_groups_request) =
     ]
 
 let image_associated_resource_type_to_yojson (x : image_associated_resource_type) =
-  match x with APPLICATION -> `String "APPLICATION"
+  match x with APPLICATION -> `String "APPLICATION" | Unknown_value v -> `String v
 
 let image_resource_association_to_yojson (x : image_resource_association) =
   assoc_to_yojson
@@ -2169,6 +2269,7 @@ let connection_alias_state_to_yojson (x : connection_alias_state) =
   | DELETING -> `String "DELETING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let association_status_to_yojson (x : association_status) =
   match x with
@@ -2177,6 +2278,7 @@ let association_status_to_yojson (x : association_status) =
   | ASSOCIATED_WITH_SHARED_ACCOUNT -> `String "ASSOCIATED_WITH_SHARED_ACCOUNT"
   | ASSOCIATED_WITH_OWNER_ACCOUNT -> `String "ASSOCIATED_WITH_OWNER_ACCOUNT"
   | NOT_ASSOCIATED -> `String "NOT_ASSOCIATED"
+  | Unknown_value v -> `String v
 
 let connection_identifier_to_yojson = string_to_yojson
 
@@ -2291,7 +2393,7 @@ let describe_client_branding_request_to_yojson (x : describe_client_branding_req
   assoc_to_yojson [ ("ResourceId", Some (directory_id_to_yojson x.resource_id)) ]
 
 let bundle_associated_resource_type_to_yojson (x : bundle_associated_resource_type) =
-  match x with APPLICATION -> `String "APPLICATION"
+  match x with APPLICATION -> `String "APPLICATION" | Unknown_value v -> `String v
 
 let bundle_resource_association_to_yojson (x : bundle_resource_association) =
   assoc_to_yojson
@@ -2325,7 +2427,10 @@ let describe_bundle_associations_request_to_yojson (x : describe_bundle_associat
     ]
 
 let work_space_application_license_type_to_yojson (x : work_space_application_license_type) =
-  match x with UNLICENSED -> `String "UNLICENSED" | LICENSED -> `String "LICENSED"
+  match x with
+  | UNLICENSED -> `String "UNLICENSED"
+  | LICENSED -> `String "LICENSED"
+  | Unknown_value v -> `String v
 
 let work_space_application_owner_to_yojson = string_to_yojson
 
@@ -2335,6 +2440,7 @@ let work_space_application_state_to_yojson (x : work_space_application_state) =
   | AVAILABLE -> `String "AVAILABLE"
   | ERROR -> `String "ERROR"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let compute_list_to_yojson tree = list_to_yojson compute_to_yojson tree
 let operating_system_name_list_to_yojson tree = list_to_yojson operating_system_name_to_yojson tree
@@ -2386,6 +2492,7 @@ let application_associated_resource_type_to_yojson (x : application_associated_r
   | IMAGE -> `String "IMAGE"
   | BUNDLE -> `String "BUNDLE"
   | WORKSPACE -> `String "WORKSPACE"
+  | Unknown_value v -> `String v
 
 let application_resource_association_to_yojson (x : application_resource_association) =
   assoc_to_yojson
@@ -2433,9 +2540,13 @@ let dedicated_tenancy_modification_state_enum_to_yojson
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let dedicated_tenancy_support_result_enum_to_yojson (x : dedicated_tenancy_support_result_enum) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let account_modification_to_yojson (x : account_modification) =
   assoc_to_yojson
@@ -2470,6 +2581,7 @@ let dedicated_tenancy_account_type_to_yojson (x : dedicated_tenancy_account_type
   match x with
   | TARGET_ACCOUNT -> `String "TARGET_ACCOUNT"
   | SOURCE_ACCOUNT -> `String "SOURCE_ACCOUNT"
+  | Unknown_value v -> `String v
 
 let describe_account_result_to_yojson (x : describe_account_result) =
   assoc_to_yojson
@@ -2560,6 +2672,7 @@ let client_device_type_to_yojson (x : client_device_type) =
   | DEVICE_TYPE_ANDROID -> `String "DeviceTypeAndroid"
   | DEVICE_TYPE_OSX -> `String "DeviceTypeOsx"
   | DEVICE_TYPE_WINDOWS -> `String "DeviceTypeWindows"
+  | Unknown_value v -> `String v
 
 let client_device_type_list_to_yojson tree = list_to_yojson client_device_type_to_yojson tree
 

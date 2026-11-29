@@ -27,7 +27,10 @@ let volume_configuration_to_yojson (x : volume_configuration) =
     ]
 
 let ebs_finding_to_yojson (x : ebs_finding) =
-  match x with NOT_OPTIMIZED -> `String "NotOptimized" | OPTIMIZED -> `String "Optimized"
+  match x with
+  | NOT_OPTIMIZED -> `String "NotOptimized"
+  | OPTIMIZED -> `String "Optimized"
+  | Unknown_value v -> `String v
 
 let ebs_metric_name_to_yojson (x : ebs_metric_name) =
   match x with
@@ -37,9 +40,13 @@ let ebs_metric_name_to_yojson (x : ebs_metric_name) =
   | VOLUME_READ_BYTES_PER_SECOND -> `String "VolumeReadBytesPerSecond"
   | VOLUME_WRITE_OPS_PER_SECOND -> `String "VolumeWriteOpsPerSecond"
   | VOLUME_READ_OPS_PER_SECOND -> `String "VolumeReadOpsPerSecond"
+  | Unknown_value v -> `String v
 
 let metric_statistic_to_yojson (x : metric_statistic) =
-  match x with AVERAGE -> `String "Average" | MAXIMUM -> `String "Maximum"
+  match x with
+  | AVERAGE -> `String "Average"
+  | MAXIMUM -> `String "Maximum"
+  | Unknown_value v -> `String v
 
 let metric_value_to_yojson = double_to_yojson
 
@@ -56,7 +63,10 @@ let look_back_period_in_days_to_yojson = double_to_yojson
 let performance_risk_to_yojson = double_to_yojson
 let rank_to_yojson = int_to_yojson
 let savings_opportunity_percentage_to_yojson = double_to_yojson
-let currency_to_yojson (x : currency) = match x with CNY -> `String "CNY" | USD -> `String "USD"
+
+let currency_to_yojson (x : currency) =
+  match x with CNY -> `String "CNY" | USD -> `String "USD" | Unknown_value v -> `String v
+
 let value_to_yojson = double_to_yojson
 
 let estimated_monthly_savings_to_yojson (x : estimated_monthly_savings) =
@@ -117,12 +127,14 @@ let current_performance_risk_to_yojson (x : current_performance_risk) =
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
   | VERY_LOW -> `String "VeryLow"
+  | Unknown_value v -> `String v
 
 let ebs_savings_estimation_mode_source_to_yojson (x : ebs_savings_estimation_mode_source) =
   match x with
   | COST_OPTIMIZATION_HUB -> `String "CostOptimizationHub"
   | COST_EXPLORER_RIGHTSIZING -> `String "CostExplorerRightsizing"
   | PUBLIC_PRICING -> `String "PublicPricing"
+  | Unknown_value v -> `String v
 
 let ebs_savings_estimation_mode_to_yojson (x : ebs_savings_estimation_mode) =
   assoc_to_yojson
@@ -133,6 +145,7 @@ let look_back_period_preference_to_yojson (x : look_back_period_preference) =
   | DAYS_93 -> `String "DAYS_93"
   | DAYS_32 -> `String "DAYS_32"
   | DAYS_14 -> `String "DAYS_14"
+  | Unknown_value v -> `String v
 
 let ebs_effective_recommendation_preferences_to_yojson
     (x : ebs_effective_recommendation_preferences) =
@@ -187,9 +200,14 @@ let customizable_metric_name_to_yojson (x : customizable_metric_name) =
   match x with
   | MEMORY_UTILIZATION -> `String "MemoryUtilization"
   | CPU_UTILIZATION -> `String "CpuUtilization"
+  | Unknown_value v -> `String v
 
 let customizable_metric_threshold_to_yojson (x : customizable_metric_threshold) =
-  match x with P99_5 -> `String "P99_5" | P95 -> `String "P95" | P90 -> `String "P90"
+  match x with
+  | P99_5 -> `String "P99_5"
+  | P95 -> `String "P95"
+  | P90 -> `String "P90"
+  | Unknown_value v -> `String v
 
 let customizable_metric_headroom_to_yojson (x : customizable_metric_headroom) =
   match x with
@@ -197,6 +215,7 @@ let customizable_metric_headroom_to_yojson (x : customizable_metric_headroom) =
   | PERCENT_10 -> `String "PERCENT_10"
   | PERCENT_20 -> `String "PERCENT_20"
   | PERCENT_30 -> `String "PERCENT_30"
+  | Unknown_value v -> `String v
 
 let customizable_metric_parameters_to_yojson (x : customizable_metric_parameters) =
   assoc_to_yojson
@@ -233,6 +252,7 @@ let metric_name_to_yojson (x : metric_name) =
   | EBS_READ_OPS_PER_SECOND -> `String "EBS_READ_OPS_PER_SECOND"
   | MEMORY -> `String "Memory"
   | CPU -> `String "Cpu"
+  | Unknown_value v -> `String v
 
 let utilization_metric_to_yojson (x : utilization_metric) =
   assoc_to_yojson
@@ -251,6 +271,7 @@ let status_to_yojson (x : status) =
   | PENDING -> `String "Pending"
   | INACTIVE -> `String "Inactive"
   | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let status_reason_to_yojson = string_to_yojson
 
@@ -302,11 +323,13 @@ let finding_to_yojson (x : finding) =
   | OPTIMIZED -> `String "Optimized"
   | OVER_PROVISIONED -> `String "Overprovisioned"
   | UNDER_PROVISIONED -> `String "Underprovisioned"
+  | Unknown_value v -> `String v
 
 let finding_reason_code_to_yojson (x : finding_reason_code) =
   match x with
   | MEMORY_UNDER_PROVISIONED -> `String "MemoryUnderprovisioned"
   | MEMORY_OVER_PROVISIONED -> `String "MemoryOverprovisioned"
+  | Unknown_value v -> `String v
 
 let reason_code_summary_to_yojson (x : reason_code_summary) =
   assoc_to_yojson
@@ -356,6 +379,7 @@ let auto_scaling_configuration_to_yojson (x : auto_scaling_configuration) =
   match x with
   | TARGET_TRACKING_SCALING_MEMORY -> `String "TargetTrackingScalingMemory"
   | TARGET_TRACKING_SCALING_CPU -> `String "TargetTrackingScalingCpu"
+  | Unknown_value v -> `String v
 
 let service_configuration_to_yojson (x : service_configuration) =
   assoc_to_yojson
@@ -378,6 +402,7 @@ let scope_name_to_yojson (x : scope_name) =
   | RESOURCE_ARN -> `String "ResourceArn"
   | ACCOUNT_ID -> `String "AccountId"
   | ORGANIZATION -> `String "Organization"
+  | Unknown_value v -> `String v
 
 let scope_to_yojson (x : scope) =
   assoc_to_yojson
@@ -390,6 +415,7 @@ let savings_estimation_mode_to_yojson (x : savings_estimation_mode) =
   match x with
   | BEFORE_DISCOUNTS -> `String "BeforeDiscounts"
   | AFTER_DISCOUNTS -> `String "AfterDiscounts"
+  | Unknown_value v -> `String v
 
 let destination_bucket_to_yojson = string_to_yojson
 let destination_key_prefix_to_yojson = string_to_yojson
@@ -424,6 +450,7 @@ let resource_type_to_yojson (x : resource_type) =
   | EBS_VOLUME -> `String "EbsVolume"
   | AUTO_SCALING_GROUP -> `String "AutoScalingGroup"
   | EC2_INSTANCE -> `String "Ec2Instance"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
@@ -463,6 +490,7 @@ let idle_finding_to_yojson (x : idle_finding) =
   | UNUSED -> `String "Unused"
   | UNATTACHED -> `String "Unattached"
   | IDLE -> `String "Idle"
+  | Unknown_value v -> `String v
 
 let idle_summary_to_yojson (x : idle_summary) =
   assoc_to_yojson
@@ -491,6 +519,7 @@ let recommendation_source_type_to_yojson (x : recommendation_source_type) =
   | EBS_VOLUME -> `String "EbsVolume"
   | AUTO_SCALING_GROUP -> `String "AutoScalingGroup"
   | EC2_INSTANCE -> `String "Ec2Instance"
+  | Unknown_value v -> `String v
 
 let high_to_yojson = long_to_yojson
 let medium_to_yojson = long_to_yojson
@@ -516,6 +545,7 @@ let inferred_workload_type_to_yojson (x : inferred_workload_type) =
   | APACHE_HADOOP -> `String "ApacheHadoop"
   | APACHE_CASSANDRA -> `String "ApacheCassandra"
   | AMAZON_EMR -> `String "AmazonEmr"
+  | Unknown_value v -> `String v
 
 let inferred_workload_types_to_yojson tree = list_to_yojson inferred_workload_type_to_yojson tree
 
@@ -566,10 +596,16 @@ let recommendation_source_to_yojson (x : recommendation_source) =
 let recommendation_sources_to_yojson tree = list_to_yojson recommendation_source_to_yojson tree
 
 let enhanced_infrastructure_metrics_to_yojson (x : enhanced_infrastructure_metrics) =
-  match x with INACTIVE -> `String "Inactive" | ACTIVE -> `String "Active"
+  match x with
+  | INACTIVE -> `String "Inactive"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let inferred_workload_types_preference_to_yojson (x : inferred_workload_types_preference) =
-  match x with INACTIVE -> `String "Inactive" | ACTIVE -> `String "Active"
+  match x with
+  | INACTIVE -> `String "Inactive"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let external_metrics_source_to_yojson (x : external_metrics_source) =
   match x with
@@ -577,12 +613,13 @@ let external_metrics_source_to_yojson (x : external_metrics_source) =
   | NEWRELIC -> `String "NewRelic"
   | DYNATRACE -> `String "Dynatrace"
   | DATADOG -> `String "Datadog"
+  | Unknown_value v -> `String v
 
 let external_metrics_preference_to_yojson (x : external_metrics_preference) =
   assoc_to_yojson [ ("source", option_to_yojson external_metrics_source_to_yojson x.source) ]
 
 let preferred_resource_name_to_yojson (x : preferred_resource_name) =
-  match x with EC2_INSTANCE_TYPES -> `String "Ec2InstanceTypes"
+  match x with EC2_INSTANCE_TYPES -> `String "Ec2InstanceTypes" | Unknown_value v -> `String v
 
 let preferred_resource_value_to_yojson = string_to_yojson
 
@@ -627,7 +664,10 @@ let recommendation_preferences_details_to_yojson tree =
   list_to_yojson recommendation_preferences_detail_to_yojson tree
 
 let cpu_vendor_architecture_to_yojson (x : cpu_vendor_architecture) =
-  match x with CURRENT -> `String "CURRENT" | AWS_ARM64 -> `String "AWS_ARM64"
+  match x with
+  | CURRENT -> `String "CURRENT"
+  | AWS_ARM64 -> `String "AWS_ARM64"
+  | Unknown_value v -> `String v
 
 let cpu_vendor_architectures_to_yojson tree = list_to_yojson cpu_vendor_architecture_to_yojson tree
 
@@ -646,6 +686,7 @@ let recommendation_preference_name_to_yojson (x : recommendation_preference_name
   | EXTERNAL_METRICS_PREFERENCE -> `String "ExternalMetricsPreference"
   | INFERRED_WORKLOAD_TYPES -> `String "InferredWorkloadTypes"
   | ENHANCED_INFRASTRUCTURE_METRICS -> `String "EnhancedInfrastructureMetrics"
+  | Unknown_value v -> `String v
 
 let recommendation_preference_names_to_yojson tree =
   list_to_yojson recommendation_preference_name_to_yojson tree
@@ -677,6 +718,7 @@ let platform_difference_to_yojson (x : platform_difference) =
   | STORAGE_INTERFACE -> `String "StorageInterface"
   | NETWORK_INTERFACE -> `String "NetworkInterface"
   | HYPERVISOR -> `String "Hypervisor"
+  | Unknown_value v -> `String v
 
 let platform_differences_to_yojson tree = list_to_yojson platform_difference_to_yojson tree
 
@@ -704,6 +746,7 @@ let migration_effort_to_yojson (x : migration_effort) =
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
   | VERY_LOW -> `String "VeryLow"
+  | Unknown_value v -> `String v
 
 let instance_recommendation_option_to_yojson (x : instance_recommendation_option) =
   assoc_to_yojson
@@ -736,6 +779,7 @@ let job_status_to_yojson (x : job_status) =
   | COMPLETE -> `String "Complete"
   | IN_PROGRESS -> `String "InProgress"
   | QUEUED -> `String "Queued"
+  | Unknown_value v -> `String v
 
 let creation_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let last_updated_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -786,6 +830,7 @@ let rds_storage_finding_reason_code_to_yojson (x : rds_storage_finding_reason_co
   | EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED -> `String "EBSVolumeThroughputUnderprovisioned"
   | EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED ->
       `String "EBSVolumeAllocatedStorageUnderprovisioned"
+  | Unknown_value v -> `String v
 
 let rds_storage_finding_reason_codes_to_yojson tree =
   list_to_yojson rds_storage_finding_reason_code_to_yojson tree
@@ -796,12 +841,14 @@ let rds_storage_finding_to_yojson (x : rds_storage_finding) =
   | OVER_PROVISIONED -> `String "Overprovisioned"
   | UNDER_PROVISIONED -> `String "Underprovisioned"
   | OPTIMIZED -> `String "Optimized"
+  | Unknown_value v -> `String v
 
 let rds_savings_estimation_mode_source_to_yojson (x : rds_savings_estimation_mode_source) =
   match x with
   | COST_OPTIMIZATION_HUB -> `String "CostOptimizationHub"
   | COST_EXPLORER_RIGHTSIZING -> `String "CostExplorerRightsizing"
   | PUBLIC_PRICING -> `String "PublicPricing"
+  | Unknown_value v -> `String v
 
 let rds_savings_estimation_mode_to_yojson (x : rds_savings_estimation_mode) =
   assoc_to_yojson
@@ -844,6 +891,7 @@ let rds_instance_finding_reason_code_to_yojson (x : rds_instance_finding_reason_
   | EBS_IOPS_OVER_PROVISIONED -> `String "EBSIOPSOverprovisioned"
   | NETWORK_BANDWIDTH_OVER_PROVISIONED -> `String "NetworkBandwidthOverprovisioned"
   | CPU_OVER_PROVISIONED -> `String "CPUOverprovisioned"
+  | Unknown_value v -> `String v
 
 let rds_instance_finding_reason_codes_to_yojson tree =
   list_to_yojson rds_instance_finding_reason_code_to_yojson tree
@@ -853,6 +901,7 @@ let rds_instance_finding_to_yojson (x : rds_instance_finding) =
   | OVER_PROVISIONED -> `String "Overprovisioned"
   | UNDER_PROVISIONED -> `String "Underprovisioned"
   | OPTIMIZED -> `String "Optimized"
+  | Unknown_value v -> `String v
 
 let rds_estimated_monthly_volume_io_ps_cost_variation_to_yojson
     (x : rds_estimated_monthly_volume_io_ps_cost_variation) =
@@ -861,6 +910,7 @@ let rds_estimated_monthly_volume_io_ps_cost_variation_to_yojson
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
   | NONE -> `String "None"
+  | Unknown_value v -> `String v
 
 let rds_effective_recommendation_preferences_to_yojson
     (x : rds_effective_recommendation_preferences) =
@@ -899,6 +949,7 @@ let rdsdb_metric_name_to_yojson (x : rdsdb_metric_name) =
   | EBS_VOLUME_STORAGE_SPACE_UTILIZATION -> `String "EBSVolumeStorageSpaceUtilization"
   | MEMORY -> `String "Memory"
   | CPU -> `String "CPU"
+  | Unknown_value v -> `String v
 
 let rds_database_projected_metric_to_yojson (x : rds_database_projected_metric) =
   assoc_to_yojson
@@ -930,6 +981,7 @@ let rdsdb_metric_statistic_to_yojson (x : rdsdb_metric_statistic) =
   | AVERAGE -> `String "Average"
   | MINIMUM -> `String "Minimum"
   | MAXIMUM -> `String "Maximum"
+  | Unknown_value v -> `String v
 
 let rdsdb_utilization_metric_to_yojson (x : rdsdb_utilization_metric) =
   assoc_to_yojson
@@ -982,7 +1034,9 @@ let engine_version_to_yojson = string_to_yojson
 let promotion_tier_to_yojson = int_to_yojson
 let current_db_instance_class_to_yojson = string_to_yojson
 let db_cluster_identifier_to_yojson = string_to_yojson
-let idle_to_yojson (x : idle) = match x with FALSE -> `String "False" | TRUE -> `String "True"
+
+let idle_to_yojson (x : idle) =
+  match x with FALSE -> `String "False" | TRUE -> `String "True" | Unknown_value v -> `String v
 
 let rds_current_instance_performance_risk_to_yojson (x : rds_current_instance_performance_risk) =
   match x with
@@ -990,6 +1044,7 @@ let rds_current_instance_performance_risk_to_yojson (x : rds_current_instance_pe
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
   | VERY_LOW -> `String "VeryLow"
+  | Unknown_value v -> `String v
 
 let db_instance_class_to_yojson = string_to_yojson
 
@@ -1070,6 +1125,7 @@ let rdsdb_recommendation_filter_name_to_yojson (x : rdsdb_recommendation_filter_
   | STORAGE_FINDING -> `String "StorageFinding"
   | INSTANCE_FINDING_REASON_CODE -> `String "InstanceFindingReasonCode"
   | INSTANCE_FINDING -> `String "InstanceFinding"
+  | Unknown_value v -> `String v
 
 let filter_value_to_yojson = string_to_yojson
 let filter_values_to_yojson tree = list_to_yojson filter_value_to_yojson tree
@@ -1125,8 +1181,10 @@ let dimension_to_yojson (x : dimension) =
   match x with
   | SAVINGS_VALUE_AFTER_DISCOUNT -> `String "SavingsValueAfterDiscount"
   | SAVINGS_VALUE -> `String "SavingsValue"
+  | Unknown_value v -> `String v
 
-let order_to_yojson (x : order) = match x with DESC -> `String "Desc" | ASC -> `String "Asc"
+let order_to_yojson (x : order) =
+  match x with DESC -> `String "Desc" | ASC -> `String "Asc" | Unknown_value v -> `String v
 
 let order_by_to_yojson (x : order_by) =
   assoc_to_yojson
@@ -1147,7 +1205,9 @@ let mixed_instance_types_to_yojson tree = list_to_yojson mixed_instance_type_to_
 let min_size_to_yojson = int_to_yojson
 
 let metric_source_provider_to_yojson (x : metric_source_provider) =
-  match x with CloudWatchAppInsights -> `String "CloudWatchApplicationInsights"
+  match x with
+  | CloudWatchAppInsights -> `String "CloudWatchApplicationInsights"
+  | Unknown_value v -> `String v
 
 let metric_provider_arn_to_yojson = string_to_yojson
 
@@ -1177,13 +1237,16 @@ let license_edition_to_yojson (x : license_edition) =
   | FREE -> `String "Free"
   | STANDARD -> `String "Standard"
   | ENTERPRISE -> `String "Enterprise"
+  | Unknown_value v -> `String v
 
-let license_name_to_yojson (x : license_name) = match x with SQLSERVER -> `String "SQLServer"
+let license_name_to_yojson (x : license_name) =
+  match x with SQLSERVER -> `String "SQLServer" | Unknown_value v -> `String v
 
 let license_model_to_yojson (x : license_model) =
   match x with
   | BRING_YOUR_OWN_LICENSE -> `String "BringYourOwnLicense"
   | LICENSE_INCLUDED -> `String "LicenseIncluded"
+  | Unknown_value v -> `String v
 
 let license_configuration_to_yojson (x : license_configuration) =
   assoc_to_yojson
@@ -1203,6 +1266,7 @@ let license_finding_to_yojson (x : license_finding) =
   | NOT_OPTIMIZED -> `String "NotOptimized"
   | OPTIMIZED -> `String "Optimized"
   | INSUFFICIENT_METRICS -> `String "InsufficientMetrics"
+  | Unknown_value v -> `String v
 
 let license_finding_reason_code_to_yojson (x : license_finding_reason_code) =
   match x with
@@ -1210,6 +1274,7 @@ let license_finding_reason_code_to_yojson (x : license_finding_reason_code) =
   | LICENSE_OVER_PROVISIONED -> `String "LicenseOverprovisioned"
   | CW_APP_INSIGHTS_ERROR -> `String "CloudWatchApplicationInsightsError"
   | CW_APP_INSIGHTS_DISABLED -> `String "InvalidCloudWatchApplicationInsightsSetup"
+  | Unknown_value v -> `String v
 
 let license_finding_reason_codes_to_yojson tree =
   list_to_yojson license_finding_reason_code_to_yojson tree
@@ -1254,6 +1319,7 @@ let license_recommendation_filter_name_to_yojson (x : license_recommendation_fil
   | LICENSE_NAME -> `String "LicenseName"
   | LICENSE_FINDING_REASON_CODE -> `String "FindingReasonCode"
   | LICENSE_FINDING -> `String "Finding"
+  | Unknown_value v -> `String v
 
 let license_recommendation_filter_to_yojson (x : license_recommendation_filter) =
   assoc_to_yojson
@@ -1288,16 +1354,23 @@ let lambda_savings_estimation_mode_source_to_yojson (x : lambda_savings_estimati
   | COST_OPTIMIZATION_HUB -> `String "CostOptimizationHub"
   | COST_EXPLORER_RIGHTSIZING -> `String "CostExplorerRightsizing"
   | PUBLIC_PRICING -> `String "PublicPricing"
+  | Unknown_value v -> `String v
 
 let lambda_savings_estimation_mode_to_yojson (x : lambda_savings_estimation_mode) =
   assoc_to_yojson
     [ ("source", option_to_yojson lambda_savings_estimation_mode_source_to_yojson x.source) ]
 
 let lambda_function_metric_name_to_yojson (x : lambda_function_metric_name) =
-  match x with MEMORY -> `String "Memory" | DURATION -> `String "Duration"
+  match x with
+  | MEMORY -> `String "Memory"
+  | DURATION -> `String "Duration"
+  | Unknown_value v -> `String v
 
 let lambda_function_metric_statistic_to_yojson (x : lambda_function_metric_statistic) =
-  match x with AVERAGE -> `String "Average" | MAXIMUM -> `String "Maximum"
+  match x with
+  | AVERAGE -> `String "Average"
+  | MAXIMUM -> `String "Maximum"
+  | Unknown_value v -> `String v
 
 let lambda_function_utilization_metric_to_yojson (x : lambda_function_utilization_metric) =
   assoc_to_yojson
@@ -1318,6 +1391,7 @@ let lambda_function_recommendation_finding_to_yojson (x : lambda_function_recomm
   | UNAVAILABLE -> `String "Unavailable"
   | NOT_OPTIMIZED -> `String "NotOptimized"
   | OPTIMIZED -> `String "Optimized"
+  | Unknown_value v -> `String v
 
 let lambda_function_recommendation_finding_reason_code_to_yojson
     (x : lambda_function_recommendation_finding_reason_code) =
@@ -1326,12 +1400,13 @@ let lambda_function_recommendation_finding_reason_code_to_yojson
   | INSUFFICIENT_DATA -> `String "InsufficientData"
   | MEMORY_UNDER_PROVISIONED -> `String "MemoryUnderprovisioned"
   | MEMORY_OVER_PROVISIONED -> `String "MemoryOverprovisioned"
+  | Unknown_value v -> `String v
 
 let lambda_function_recommendation_finding_reason_codes_to_yojson tree =
   list_to_yojson lambda_function_recommendation_finding_reason_code_to_yojson tree
 
 let lambda_function_memory_metric_name_to_yojson (x : lambda_function_memory_metric_name) =
-  match x with DURATION -> `String "Duration"
+  match x with DURATION -> `String "Duration" | Unknown_value v -> `String v
 
 let lambda_function_memory_metric_statistic_to_yojson (x : lambda_function_memory_metric_statistic)
     =
@@ -1339,6 +1414,7 @@ let lambda_function_memory_metric_statistic_to_yojson (x : lambda_function_memor
   | EXPECTED -> `String "Expected"
   | UPPER_BOUND -> `String "UpperBound"
   | LOWER_BOUND -> `String "LowerBound"
+  | Unknown_value v -> `String v
 
 let lambda_function_memory_projected_metric_to_yojson (x : lambda_function_memory_projected_metric)
     =
@@ -1413,7 +1489,10 @@ let lambda_function_recommendations_to_yojson tree =
 
 let lambda_function_recommendation_filter_name_to_yojson
     (x : lambda_function_recommendation_filter_name) =
-  match x with FINDING_REASON_CODE -> `String "FindingReasonCode" | FINDING -> `String "Finding"
+  match x with
+  | FINDING_REASON_CODE -> `String "FindingReasonCode"
+  | FINDING -> `String "Finding"
+  | Unknown_value v -> `String v
 
 let lambda_function_recommendation_filter_to_yojson (x : lambda_function_recommendation_filter) =
   assoc_to_yojson
@@ -1428,7 +1507,10 @@ let lambda_function_recommendation_filters_to_yojson tree =
 let job_ids_to_yojson tree = list_to_yojson job_id_to_yojson tree
 
 let job_filter_name_to_yojson (x : job_filter_name) =
-  match x with JOB_STATUS -> `String "JobStatus" | RESOURCE_TYPE -> `String "ResourceType"
+  match x with
+  | JOB_STATUS -> `String "JobStatus"
+  | RESOURCE_TYPE -> `String "ResourceType"
+  | Unknown_value v -> `String v
 
 let job_filter_to_yojson (x : job_filter) =
   assoc_to_yojson
@@ -1447,6 +1529,7 @@ let instance_state_to_yojson (x : instance_state) =
   | SHUTTING_DOWN -> `String "shutting-down"
   | RUNNING -> `String "running"
   | PENDING -> `String "pending"
+  | Unknown_value v -> `String v
 
 let instance_savings_estimation_mode_source_to_yojson (x : instance_savings_estimation_mode_source)
     =
@@ -1454,6 +1537,7 @@ let instance_savings_estimation_mode_source_to_yojson (x : instance_savings_esti
   | COST_OPTIMIZATION_HUB -> `String "CostOptimizationHub"
   | COST_EXPLORER_RIGHTSIZING -> `String "CostExplorerRightsizing"
   | PUBLIC_PRICING -> `String "PublicPricing"
+  | Unknown_value v -> `String v
 
 let instance_savings_estimation_mode_to_yojson (x : instance_savings_estimation_mode) =
   assoc_to_yojson
@@ -1486,6 +1570,7 @@ let instance_recommendation_finding_reason_code_to_yojson
   | MEMORY_OVER_PROVISIONED -> `String "MemoryOverprovisioned"
   | CPU_UNDER_PROVISIONED -> `String "CPUUnderprovisioned"
   | CPU_OVER_PROVISIONED -> `String "CPUOverprovisioned"
+  | Unknown_value v -> `String v
 
 let instance_recommendation_finding_reason_codes_to_yojson tree =
   list_to_yojson instance_recommendation_finding_reason_code_to_yojson tree
@@ -1523,6 +1608,7 @@ let external_metric_status_code_to_yojson (x : external_metric_status_code) =
   | DATADOG_INTEGRATION_ERROR -> `String "DATADOG_INTEGRATION_ERROR"
   | INTEGRATION_SUCCESS -> `String "INTEGRATION_SUCCESS"
   | NO_EXTERNAL_METRIC_SET -> `String "NO_EXTERNAL_METRIC_SET"
+  | Unknown_value v -> `String v
 
 let external_metric_status_reason_to_yojson = string_to_yojson
 
@@ -1534,7 +1620,7 @@ let external_metric_status_to_yojson (x : external_metric_status) =
     ]
 
 let instance_idle_to_yojson (x : instance_idle) =
-  match x with FALSE -> `String "False" | TRUE -> `String "True"
+  match x with FALSE -> `String "False" | TRUE -> `String "True" | Unknown_value v -> `String v
 
 let instance_recommendation_to_yojson (x : instance_recommendation) =
   assoc_to_yojson
@@ -1605,6 +1691,7 @@ let idle_metric_name_to_yojson (x : idle_metric_name) =
   | NETWORK_OUT_BYTES_PER_SECOND -> `String "NetworkOutBytesPerSecond"
   | MEMORY -> `String "Memory"
   | CPU -> `String "CPU"
+  | Unknown_value v -> `String v
 
 let idle_dimension_key_to_yojson = string_to_yojson
 let idle_dimension_value_to_yojson = string_to_yojson
@@ -1672,6 +1759,7 @@ let idle_recommendation_resource_type_to_yojson (x : idle_recommendation_resourc
   | EBS_VOLUME -> `String "EBSVolume"
   | AUTO_SCALING_GROUP -> `String "AutoScalingGroup"
   | EC2_INSTANCE -> `String "EC2Instance"
+  | Unknown_value v -> `String v
 
 let idle_finding_description_to_yojson = string_to_yojson
 
@@ -1702,7 +1790,10 @@ let idle_recommendation_to_yojson (x : idle_recommendation) =
 let idle_recommendations_to_yojson tree = list_to_yojson idle_recommendation_to_yojson tree
 
 let idle_recommendation_filter_name_to_yojson (x : idle_recommendation_filter_name) =
-  match x with RESOURCE_TYPE -> `String "ResourceType" | FINDING -> `String "Finding"
+  match x with
+  | RESOURCE_TYPE -> `String "ResourceType"
+  | FINDING -> `String "Finding"
+  | Unknown_value v -> `String v
 
 let idle_recommendation_filter_to_yojson (x : idle_recommendation_filter) =
   assoc_to_yojson
@@ -1908,7 +1999,7 @@ let get_enrollment_statuses_for_organization_response_to_yojson
     ]
 
 let enrollment_filter_name_to_yojson (x : enrollment_filter_name) =
-  match x with STATUS -> `String "Status"
+  match x with STATUS -> `String "Status" | Unknown_value v -> `String v
 
 let enrollment_filter_to_yojson (x : enrollment_filter) =
   assoc_to_yojson
@@ -1965,10 +2056,13 @@ let get_effective_recommendation_preferences_request_to_yojson
   assoc_to_yojson [ ("resourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
 
 let ecs_service_metric_name_to_yojson (x : ecs_service_metric_name) =
-  match x with MEMORY -> `String "Memory" | CPU -> `String "Cpu"
+  match x with MEMORY -> `String "Memory" | CPU -> `String "Cpu" | Unknown_value v -> `String v
 
 let ecs_service_metric_statistic_to_yojson (x : ecs_service_metric_statistic) =
-  match x with AVERAGE -> `String "Average" | MAXIMUM -> `String "Maximum"
+  match x with
+  | AVERAGE -> `String "Average"
+  | MAXIMUM -> `String "Maximum"
+  | Unknown_value v -> `String v
 
 let ecs_service_utilization_metric_to_yojson (x : ecs_service_utilization_metric) =
   assoc_to_yojson
@@ -1982,13 +2076,14 @@ let ecs_service_utilization_metrics_to_yojson tree =
   list_to_yojson ecs_service_utilization_metric_to_yojson tree
 
 let ecs_service_launch_type_to_yojson (x : ecs_service_launch_type) =
-  match x with FARGATE -> `String "Fargate" | EC2 -> `String "EC2"
+  match x with FARGATE -> `String "Fargate" | EC2 -> `String "EC2" | Unknown_value v -> `String v
 
 let ecs_service_recommendation_finding_to_yojson (x : ecs_service_recommendation_finding) =
   match x with
   | OVER_PROVISIONED -> `String "Overprovisioned"
   | UNDER_PROVISIONED -> `String "Underprovisioned"
   | OPTIMIZED -> `String "Optimized"
+  | Unknown_value v -> `String v
 
 let ecs_service_recommendation_finding_reason_code_to_yojson
     (x : ecs_service_recommendation_finding_reason_code) =
@@ -1997,6 +2092,7 @@ let ecs_service_recommendation_finding_reason_code_to_yojson
   | CPU_OVER_PROVISIONED -> `String "CPUOverprovisioned"
   | MEMORY_UNDER_PROVISIONED -> `String "MemoryUnderprovisioned"
   | MEMORY_OVER_PROVISIONED -> `String "MemoryOverprovisioned"
+  | Unknown_value v -> `String v
 
 let ecs_service_recommendation_finding_reason_codes_to_yojson tree =
   list_to_yojson ecs_service_recommendation_finding_reason_code_to_yojson tree
@@ -2068,6 +2164,7 @@ let ecs_savings_estimation_mode_source_to_yojson (x : ecs_savings_estimation_mod
   | COST_OPTIMIZATION_HUB -> `String "CostOptimizationHub"
   | COST_EXPLORER_RIGHTSIZING -> `String "CostExplorerRightsizing"
   | PUBLIC_PRICING -> `String "PublicPricing"
+  | Unknown_value v -> `String v
 
 let ecs_savings_estimation_mode_to_yojson (x : ecs_savings_estimation_mode) =
   assoc_to_yojson
@@ -2125,7 +2222,10 @@ let get_ecs_service_recommendations_response_to_yojson
     ]
 
 let ecs_service_recommendation_filter_name_to_yojson (x : ecs_service_recommendation_filter_name) =
-  match x with FINDING_REASON_CODE -> `String "FindingReasonCode" | FINDING -> `String "Finding"
+  match x with
+  | FINDING_REASON_CODE -> `String "FindingReasonCode"
+  | FINDING -> `String "Finding"
+  | Unknown_value v -> `String v
 
 let ecs_service_recommendation_filter_to_yojson (x : ecs_service_recommendation_filter) =
   assoc_to_yojson
@@ -2233,6 +2333,7 @@ let filter_name_to_yojson (x : filter_name) =
   | RECOMMENDATION_SOURCE_TYPE -> `String "RecommendationSourceType"
   | FINDING_REASON_CODES -> `String "FindingReasonCodes"
   | FINDING -> `String "Finding"
+  | Unknown_value v -> `String v
 
 let filter_to_yojson (x : filter) =
   assoc_to_yojson
@@ -2266,7 +2367,8 @@ let get_ebs_volume_recommendations_response_to_yojson (x : get_ebs_volume_recomm
       ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
-let ebs_filter_name_to_yojson (x : ebs_filter_name) = match x with FINDING -> `String "Finding"
+let ebs_filter_name_to_yojson (x : ebs_filter_name) =
+  match x with FINDING -> `String "Finding" | Unknown_value v -> `String v
 
 let ebs_filter_to_yojson (x : ebs_filter) =
   assoc_to_yojson
@@ -2292,12 +2394,16 @@ let auto_scaling_group_name_to_yojson = string_to_yojson
 let desired_capacity_to_yojson = int_to_yojson
 
 let allocation_strategy_to_yojson (x : allocation_strategy) =
-  match x with LOWEST_PRICE -> `String "LowestPrice" | PRIORITIZED -> `String "Prioritized"
+  match x with
+  | LOWEST_PRICE -> `String "LowestPrice"
+  | PRIORITIZED -> `String "Prioritized"
+  | Unknown_value v -> `String v
 
 let asg_type_to_yojson (x : asg_type) =
   match x with
   | MIXED_INSTANCE_TYPE -> `String "MixedInstanceTypes"
   | SINGLE_INSTANCE_TYPE -> `String "SingleInstanceType"
+  | Unknown_value v -> `String v
 
 let auto_scaling_group_configuration_to_yojson (x : auto_scaling_group_configuration) =
   assoc_to_yojson
@@ -2413,7 +2519,8 @@ let get_auto_scaling_group_recommendations_request_to_yojson
       ("accountIds", option_to_yojson account_ids_to_yojson x.account_ids);
     ]
 
-let file_format_to_yojson (x : file_format) = match x with CSV -> `String "Csv"
+let file_format_to_yojson (x : file_format) =
+  match x with CSV -> `String "Csv" | Unknown_value v -> `String v
 
 let exportable_volume_field_to_yojson (x : exportable_volume_field) =
   match x with
@@ -2477,6 +2584,7 @@ let exportable_volume_field_to_yojson (x : exportable_volume_field) =
   | FINDING -> `String "Finding"
   | VOLUME_ARN -> `String "VolumeArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_volume_fields_to_yojson tree = list_to_yojson exportable_volume_field_to_yojson tree
 
@@ -2618,6 +2726,7 @@ let exportable_rdsdb_field_to_yojson (x : exportable_rdsdb_field) =
   | ENGINE -> `String "Engine"
   | ACCOUNT_ID -> `String "AccountId"
   | RESOURCE_ARN -> `String "ResourceArn"
+  | Unknown_value v -> `String v
 
 let exportable_rdsdb_fields_to_yojson tree = list_to_yojson exportable_rdsdb_field_to_yojson tree
 
@@ -2652,6 +2761,7 @@ let exportable_license_field_to_yojson (x : exportable_license_field) =
   | LOOKBACK_PERIOD_IN_DAYS -> `String "LookbackPeriodInDays"
   | RESOURCE_ARN -> `String "ResourceArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_license_fields_to_yojson tree =
   list_to_yojson exportable_license_field_to_yojson tree
@@ -2700,6 +2810,7 @@ let exportable_lambda_function_field_to_yojson (x : exportable_lambda_function_f
   | FUNCTION_VERSION -> `String "FunctionVersion"
   | FUNCTION_ARN -> `String "FunctionArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_lambda_function_fields_to_yojson tree =
   list_to_yojson exportable_lambda_function_field_to_yojson tree
@@ -2815,6 +2926,7 @@ let exportable_instance_field_to_yojson (x : exportable_instance_field) =
   | INSTANCE_NAME -> `String "InstanceName"
   | INSTANCE_ARN -> `String "InstanceArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_instance_fields_to_yojson tree =
   list_to_yojson exportable_instance_field_to_yojson tree
@@ -2875,6 +2987,7 @@ let exportable_idle_field_to_yojson (x : exportable_idle_field) =
   | RESOURCE_ID -> `String "ResourceId"
   | RESOURCE_ARN -> `String "ResourceArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_idle_fields_to_yojson tree = list_to_yojson exportable_idle_field_to_yojson tree
 
@@ -2922,6 +3035,7 @@ let exportable_ecs_service_field_to_yojson (x : exportable_ecs_service_field) =
   | LOOKBACK_PERIOD_IN_DAYS -> `String "LookbackPeriodInDays"
   | SERVICE_ARN -> `String "ServiceArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_ecs_service_fields_to_yojson tree =
   list_to_yojson exportable_ecs_service_field_to_yojson tree
@@ -3041,6 +3155,7 @@ let exportable_auto_scaling_group_field_to_yojson (x : exportable_auto_scaling_g
   | AUTO_SCALING_GROUP_NAME -> `String "AutoScalingGroupName"
   | AUTO_SCALING_GROUP_ARN -> `String "AutoScalingGroupArn"
   | ACCOUNT_ID -> `String "AccountId"
+  | Unknown_value v -> `String v
 
 let exportable_auto_scaling_group_fields_to_yojson tree =
   list_to_yojson exportable_auto_scaling_group_field_to_yojson tree

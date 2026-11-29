@@ -20,12 +20,16 @@ type nonrec account_id = string [@@ocaml.doc ""]
 
 type nonrec usage_group = string [@@ocaml.doc ""]
 
-type nonrec currency_code = USD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec currency_code =
+  | USD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec workload_estimate_cost_status =
   | STALE [@ocaml.doc ""]
   | INVALID [@ocaml.doc ""]
   | VALID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec bill_interval = {
@@ -106,6 +110,7 @@ type nonrec workload_estimate_update_usage_error_code =
   | CONFLICT [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workload_estimate_name = string [@@ocaml.doc ""]
@@ -114,6 +119,7 @@ type nonrec workload_estimate_rate_type =
   | AFTER_DISCOUNTS_AND_COMMITMENTS [@ocaml.doc ""]
   | AFTER_DISCOUNTS [@ocaml.doc ""]
   | BEFORE_DISCOUNTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workload_estimate_status =
@@ -121,6 +127,7 @@ type nonrec workload_estimate_status =
   | INVALID [@ocaml.doc ""]
   | VALID [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workload_estimate_summary = {
@@ -155,6 +162,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -265,6 +273,7 @@ type nonrec rate_type =
   | AFTER_DISCOUNTS_AND_COMMITMENTS [@ocaml.doc ""]
   | AFTER_DISCOUNTS [@ocaml.doc ""]
   | BEFORE_DISCOUNTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rate_types = rate_type list [@@ocaml.doc ""]
@@ -309,12 +318,14 @@ type nonrec bill_scenario_status =
   | FAILED [@ocaml.doc ""]
   | LOCKED [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_sharing_preference_enum =
   | RESTRICTED [@ocaml.doc ""]
   | PRIORITIZED [@ocaml.doc ""]
   | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_category_arn = string [@@ocaml.doc ""]
@@ -363,6 +374,7 @@ type nonrec bill_estimate_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cost_amount = {
@@ -474,6 +486,7 @@ type nonrec reserved_instance_instance_count = int [@@ocaml.doc ""]
 type nonrec purchase_agreement_type =
   | RESERVED_INSTANCE [@ocaml.doc ""]
   | SAVINGS_PLANS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec next_page_token = string [@@ocaml.doc ""]
@@ -498,6 +511,7 @@ type nonrec match_option =
   | CONTAINS [@ocaml.doc ""]
   | STARTS_WITH [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_workload_estimates_response = {
@@ -516,7 +530,10 @@ type nonrec filter_timestamp = {
 }
 [@@ocaml.doc "Represents a time-based filter."]
 
-type nonrec list_workload_estimates_filter_name = NAME [@ocaml.doc ""] | STATUS [@ocaml.doc ""]
+type nonrec list_workload_estimates_filter_name =
+  | NAME [@ocaml.doc ""]
+  | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_workload_estimates_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
@@ -564,6 +581,7 @@ type nonrec list_usage_filter_name =
   | USAGE_TYPE [@ocaml.doc ""]
   | SERVICE_CODE [@ocaml.doc ""]
   | USAGE_ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_usage_filter_values = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
@@ -633,6 +651,7 @@ type nonrec list_bill_scenarios_filter_name =
   | GROUP_SHARING_PREFERENCE [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
   | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_bill_scenarios_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
@@ -737,6 +756,8 @@ type nonrec bill_scenario_commitment_modification_action =
       [@ocaml.doc "Action to add a Savings Plan to the scenario."]
   | AddReservedInstanceAction of add_reserved_instance_action
       [@ocaml.doc "Action to add a Reserved Instance to the scenario."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Represents an action to modify commitments in a bill scenario."]
 
 type nonrec bill_scenario_commitment_modification_item = {
@@ -792,7 +813,10 @@ type nonrec list_bill_estimates_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_bill_estimates_filter_name = NAME [@ocaml.doc ""] | STATUS [@ocaml.doc ""]
+type nonrec list_bill_estimates_filter_name =
+  | NAME [@ocaml.doc ""]
+  | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_bill_estimates_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
@@ -869,6 +893,7 @@ type nonrec list_bill_estimate_line_items_filter_name =
   | USAGE_TYPE [@ocaml.doc ""]
   | SERVICE_CODE [@ocaml.doc ""]
   | USAGE_ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_bill_estimate_line_items_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
@@ -1350,6 +1375,7 @@ type nonrec batch_update_bill_scenario_usage_modification_error_code =
   | CONFLICT [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_update_bill_scenario_usage_modification_error = {
@@ -1403,6 +1429,7 @@ type nonrec batch_update_bill_scenario_commitment_modification_error_code =
   | CONFLICT [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_update_bill_scenario_commitment_modification_error = {
@@ -1487,6 +1514,7 @@ type nonrec batch_delete_bill_scenario_usage_modification_error_code =
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | CONFLICT [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_delete_bill_scenario_usage_modification_error = {
@@ -1525,6 +1553,7 @@ type nonrec batch_delete_bill_scenario_commitment_modification_error_code =
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | CONFLICT [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_delete_bill_scenario_commitment_modification_error = {
@@ -1594,6 +1623,7 @@ type nonrec batch_create_workload_estimate_usage_code =
   | CONFLICT [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_create_workload_estimate_usage_error = {
@@ -1688,6 +1718,7 @@ type nonrec batch_create_bill_scenario_usage_modification_error_code =
   | CONFLICT [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
   | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_create_bill_scenario_usage_modification_error = {
@@ -1791,6 +1822,7 @@ type nonrec batch_create_bill_scenario_commitment_modification_error_code =
   | INVALID_ACCOUNT [@ocaml.doc ""]
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | CONFLICT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_create_bill_scenario_commitment_modification_error = {

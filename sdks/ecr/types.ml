@@ -124,6 +124,7 @@ type nonrec upstream_registry =
   | Quay [@ocaml.doc ""]
   | EcrPublic [@ocaml.doc ""]
   | Ecr [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec upload_not_found_exception = {
@@ -219,6 +220,7 @@ type nonrec encryption_type =
   | KMS_DSSE [@ocaml.doc ""]
   | KMS [@ocaml.doc ""]
   | AES256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_key_for_repository_creation_template = string [@@ocaml.doc ""]
@@ -273,9 +275,13 @@ type nonrec image_tag_mutability =
   | IMMUTABLE_WITH_EXCLUSION [@ocaml.doc ""]
   | IMMUTABLE [@ocaml.doc ""]
   | MUTABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec image_tag_mutability_exclusion_filter_type = WILDCARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec image_tag_mutability_exclusion_filter_type =
+  | WILDCARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec image_tag_mutability_exclusion_filter_value = string [@@ocaml.doc ""]
 
@@ -301,6 +307,7 @@ type nonrec rct_applied_for =
   | CREATE_ON_PUSH [@ocaml.doc ""]
   | PULL_THROUGH_CACHE [@ocaml.doc ""]
   | REPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rct_applied_for_list = rct_applied_for list [@@ocaml.doc ""]
@@ -493,6 +500,7 @@ type nonrec image_status =
   | ACTIVATING [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_image_storage_class_response = {
@@ -507,7 +515,10 @@ type nonrec update_image_storage_class_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec target_storage_class = ARCHIVE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec target_storage_class =
+  | ARCHIVE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_image_storage_class_request = {
@@ -589,7 +600,10 @@ type nonrec unable_to_get_upstream_image_exception = {
 
 type nonrec type_ = string [@@ocaml.doc ""]
 
-type nonrec lifecycle_policy_target_storage_class = ARCHIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lifecycle_policy_target_storage_class =
+  | ARCHIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec image_count = int [@@ocaml.doc ""]
 
@@ -613,7 +627,11 @@ type nonrec template_already_exists_exception = {
 
 type nonrec tags = (tag_key * tag_value) list [@@ocaml.doc ""]
 
-type nonrec tag_status = ANY [@ocaml.doc ""] | UNTAGGED [@ocaml.doc ""] | TAGGED [@ocaml.doc ""]
+type nonrec tag_status =
+  | ANY [@ocaml.doc ""]
+  | UNTAGGED [@ocaml.doc ""]
+  | TAGGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_resource_response = unit [@@ocaml.doc ""]
@@ -647,6 +665,7 @@ type nonrec lifecycle_policy_preview_status =
   | EXPIRED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_lifecycle_policy_preview_response = {
@@ -694,6 +713,7 @@ type nonrec scan_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec scan_status_description = string [@@ocaml.doc ""]
@@ -739,6 +759,7 @@ type nonrec signing_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The image signing status. Possible values include [IN_PROGRESS], [COMPLETE], and [FAILED]."]
 
@@ -746,7 +767,9 @@ type nonrec signing_profile_arn = string [@@ocaml.doc ""]
 
 type nonrec signing_repository_filter_value = string [@@ocaml.doc ""]
 
-type nonrec signing_repository_filter_type = WILDCARD_MATCH [@ocaml.doc ""]
+type nonrec signing_repository_filter_type =
+  | WILDCARD_MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The type of filter to use when determining which repositories should have their images \
    automatically signed."]
@@ -878,7 +901,10 @@ type nonrec score_details = {
 
 type nonrec scanning_repository_filter_value = string [@@ocaml.doc ""]
 
-type nonrec scanning_repository_filter_type = WILDCARD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scanning_repository_filter_type =
+  | WILDCARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scanning_repository_filter = {
   filter_type : scanning_repository_filter_type; [@ocaml.doc "The type associated with the filter."]
@@ -896,10 +922,16 @@ type nonrec scanning_configuration_repository_name_list = repository_name list [
 
 type nonrec scanning_configuration_failure_reason = string [@@ocaml.doc ""]
 
-type nonrec scanning_configuration_failure_code = REPOSITORY_NOT_FOUND [@ocaml.doc ""]
+type nonrec scanning_configuration_failure_code =
+  | REPOSITORY_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec scan_type = ENHANCED [@ocaml.doc ""] | BASIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scan_type =
+  | ENHANCED [@ocaml.doc ""]
+  | BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scan_timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
@@ -914,6 +946,7 @@ type nonrec scan_frequency =
   | MANUAL [@ocaml.doc ""]
   | CONTINUOUS_SCAN [@ocaml.doc ""]
   | SCAN_ON_PUSH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec author = string [@@ocaml.doc ""]
@@ -1098,7 +1131,10 @@ type nonrec repository_list = repository list [@@ocaml.doc ""]
 
 type nonrec repository_filter_value = string [@@ocaml.doc ""]
 
-type nonrec repository_filter_type = PREFIX_MATCH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec repository_filter_type =
+  | PREFIX_MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec repository_filter = {
   filter_type : repository_filter_type;
@@ -1128,6 +1164,7 @@ type nonrec replication_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec region = string [@@ocaml.doc ""]
@@ -1664,6 +1701,7 @@ type nonrec image_status_filter =
   | ACTIVATING [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_images_filter = {
@@ -1717,6 +1755,7 @@ type nonrec artifact_status =
   | ACTIVATING [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_referrer = {
@@ -1753,6 +1792,7 @@ type nonrec artifact_status_filter =
   | ACTIVATING [@ocaml.doc ""]
   | ARCHIVED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_image_referrers_filter = {
@@ -1809,12 +1849,18 @@ type nonrec list_image_referrers_request = {
 
 type nonrec lifecycle_preview_max_results = int [@@ocaml.doc ""]
 
-type nonrec lifecycle_policy_storage_class = STANDARD [@ocaml.doc ""] | ARCHIVE [@ocaml.doc ""]
+type nonrec lifecycle_policy_storage_class =
+  | STANDARD [@ocaml.doc ""]
+  | ARCHIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lifecycle_policy_rule_priority = int [@@ocaml.doc ""]
 
-type nonrec image_action_type = TRANSITION [@ocaml.doc ""] | EXPIRE [@ocaml.doc ""]
+type nonrec image_action_type =
+  | TRANSITION [@ocaml.doc ""]
+  | EXPIRE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec lifecycle_policy_rule_action = {
@@ -1878,6 +1924,7 @@ type nonrec layer_availability =
   | ARCHIVED [@ocaml.doc ""]
   | UNAVAILABLE [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec layer = {
@@ -1908,6 +1955,7 @@ type nonrec batched_operation_layer_digest = string [@@ocaml.doc ""]
 type nonrec layer_failure_code =
   | MissingLayerDigest [@ocaml.doc ""]
   | InvalidLayerDigest [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec layer_failure = {
@@ -1991,6 +2039,7 @@ type nonrec finding_severity =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | INFORMATIONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec finding_severity_counts = (finding_severity * severity_count) list [@@ocaml.doc ""]
@@ -2121,6 +2170,7 @@ type nonrec image_failure_code =
   | ImageTagDoesNotMatchDigest [@ocaml.doc ""]
   | InvalidImageTag [@ocaml.doc ""]
   | InvalidImageDigest [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec image_failure = {

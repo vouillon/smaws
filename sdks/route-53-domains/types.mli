@@ -26,6 +26,7 @@ type nonrec operation_type =
   | TRANSFER_IN_DOMAIN [@ocaml.doc ""]
   | DELETE_DOMAIN [@ocaml.doc ""]
   | REGISTER_DOMAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invoice_id = string [@@ocaml.doc ""]
@@ -240,6 +241,7 @@ type nonrec contact_type =
   | ASSOCIATION [@ocaml.doc ""]
   | COMPANY [@ocaml.doc ""]
   | PERSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec address_line = string [@@ocaml.doc ""]
@@ -500,6 +502,7 @@ type nonrec country_code =
   | AE [@ocaml.doc ""]
   | AD [@ocaml.doc ""]
   | AC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec contact_number = string [@@ocaml.doc ""]
@@ -541,6 +544,7 @@ type nonrec extra_param_name =
   | BIRTH_DEPARTMENT [@ocaml.doc ""]
   | BRAND_NUMBER [@ocaml.doc ""]
   | DUNS_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec extra_param_value = string [@@ocaml.doc ""]
@@ -819,6 +823,7 @@ type nonrec transferable =
   | DONT_KNOW [@ocaml.doc ""]
   | UNTRANSFERABLE [@ocaml.doc ""]
   | TRANSFERABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Whether the domain name can be transferred to Route 53.\n\n\
   \  You can transfer only domains that have a value of [TRANSFERABLE] or {!type-transferable}.\n\n\
@@ -985,11 +990,19 @@ type nonrec status_flag =
   | PENDING_AUTHORIZATION [@ocaml.doc ""]
   | PENDING_CUSTOMER_ACTION [@ocaml.doc ""]
   | PENDING_ACCEPTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec list_domains_attribute_name = Expiry [@ocaml.doc ""] | DomainName [@ocaml.doc ""]
+type nonrec list_domains_attribute_name =
+  | Expiry [@ocaml.doc ""]
+  | DomainName [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sort_condition = {
@@ -1296,6 +1309,7 @@ type nonrec operation_status =
   | ERROR [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operation_summary = {
@@ -1344,7 +1358,10 @@ type nonrec operation_status_list = operation_status list [@@ocaml.doc ""]
 
 type nonrec operation_type_list = operation_type list [@@ocaml.doc ""]
 
-type nonrec list_operations_sort_attribute_name = SubmittedDate [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec list_operations_sort_attribute_name =
+  | SubmittedDate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_operations_request = {
   sort_order : sort_order option;
@@ -1397,7 +1414,11 @@ type nonrec list_domains_response = {
 }
 [@@ocaml.doc "The ListDomains response includes the following elements."]
 
-type nonrec operator = BEGINS_WITH [@ocaml.doc ""] | GE [@ocaml.doc ""] | LE [@ocaml.doc ""]
+type nonrec operator =
+  | BEGINS_WITH [@ocaml.doc ""]
+  | GE [@ocaml.doc ""]
+  | LE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_condition = {
@@ -1709,6 +1730,7 @@ type nonrec reachability_status =
   | EXPIRED [@ocaml.doc ""]
   | DONE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_contact_reachability_status_response = {
@@ -1870,6 +1892,7 @@ type nonrec domain_availability =
   | AVAILABLE_PREORDER [@ocaml.doc ""]
   | AVAILABLE_RESERVED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec check_domain_availability_response = {

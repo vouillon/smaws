@@ -27,10 +27,17 @@ type test_string_map =
 type test_string_list = Smaws_Lib.Smithy_api.Types.string_ list
 [@@ocaml.doc ""] [@@deriving show, eq]
 
-type test_int_enum = TWO [@ocaml.doc ""] | ONE [@ocaml.doc ""]
+type test_int_enum =
+  | TWO [@ocaml.doc ""]
+  | ONE [@ocaml.doc ""]
+  | Unknown_value of int [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
-type test_enum = BAZ [@ocaml.doc ""] | BAR [@ocaml.doc ""] | FOO [@ocaml.doc ""]
+type test_enum =
+  | BAZ [@ocaml.doc ""]
+  | BAR [@ocaml.doc ""]
+  | FOO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
 type simple_scalar_properties_output = {
@@ -52,10 +59,17 @@ type required_string_map =
 type required_string_list = Smaws_Lib.Smithy_api.Types.string_ list
 [@@ocaml.doc ""] [@@deriving show, eq]
 
-type required_int_enum = TWO [@ocaml.doc ""] | ONE [@ocaml.doc ""]
+type required_int_enum =
+  | TWO [@ocaml.doc ""]
+  | ONE [@ocaml.doc ""]
+  | Unknown_value of int [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
-type required_enum = BAZ [@ocaml.doc ""] | BAR [@ocaml.doc ""] | FOO [@ocaml.doc ""]
+type required_enum =
+  | BAZ [@ocaml.doc ""]
+  | BAR [@ocaml.doc ""]
+  | FOO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
 type put_with_content_encoding_input = {
@@ -198,6 +212,8 @@ type my_union =
   | NumberValue of Smaws_Lib.Smithy_api.Types.integer [@ocaml.doc ""]
   | BooleanValue of Smaws_Lib.Smithy_api.Types.boolean_ [@ocaml.doc ""]
   | StringValue of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc ""]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A union with a representative set of types for members."] [@@deriving show, eq]
 
 type json_unions_output = { contents : my_union option [@ocaml.doc ""] }

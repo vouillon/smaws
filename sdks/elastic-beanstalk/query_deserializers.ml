@@ -12,7 +12,7 @@ let version_labels_of_xml i =
 
 let validation_severity_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "warning" -> Warning | "error" -> Error_ | _ -> failwith "unknown enum value"
+  (match s with "warning" -> Warning | "error" -> Error_ | _ -> Unknown_value s
     : validation_severity)
 
 let validation_message_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -517,7 +517,7 @@ let environment_status_of_xml i =
    | "Updating" -> Updating
    | "Launching" -> Launching
    | "Aborting" -> Aborting
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : environment_status)
 
 let abortable_operation_in_progress_of_xml i =
@@ -530,7 +530,7 @@ let environment_health_of_xml i =
    | "Red" -> Red
    | "Yellow" -> Yellow
    | "Green" -> Green
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : environment_health)
 
 let environment_health_status_of_xml i =
@@ -545,7 +545,7 @@ let environment_health_status_of_xml i =
    | "Pending" -> Pending
    | "Unknown" -> Unknown
    | "NoData" -> NoData
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : environment_health_status)
 
 let integer_of_xml i =
@@ -896,7 +896,7 @@ let configuration_deployment_status_of_xml i =
    | "failed" -> Failed
    | "pending" -> Pending
    | "deployed" -> Deployed
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : configuration_deployment_status)
 
 let configuration_settings_description_of_xml i =
@@ -1039,11 +1039,11 @@ let application_version_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let source_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Zip" -> Zip | "Git" -> Git | _ -> failwith "unknown enum value" : source_type)
+  (match s with "Zip" -> Zip | "Git" -> Git | _ -> Unknown_value s : source_type)
 
 let source_repository_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "S3" -> S3 | "CodeCommit" -> CodeCommit | _ -> failwith "unknown enum value"
+  (match s with "S3" -> S3 | "CodeCommit" -> CodeCommit | _ -> Unknown_value s
     : source_repository)
 
 let source_location_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1077,8 +1077,10 @@ let source_build_information_of_xml i =
   ({
      source_location = Stdlib.Option.value (( ! ) r_source_location) ~default:"";
      source_repository =
-       Smaws_Lib.Xml.Parse.required "SourceRepository" (( ! ) r_source_repository) i;
-     source_type = Smaws_Lib.Xml.Parse.required "SourceType" (( ! ) r_source_type) i;
+       Stdlib.Option.value (( ! ) r_source_repository)
+         ~default:(Unknown_value "" : source_repository);
+     source_type =
+       Stdlib.Option.value (( ! ) r_source_type) ~default:(Unknown_value "" : source_type);
    }
     : source_build_information)
 
@@ -1107,7 +1109,7 @@ let application_version_status_of_xml i =
    | "Failed" -> Failed
    | "Unprocessed" -> Unprocessed
    | "Processed" -> Processed
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : application_version_status)
 
 let application_version_description_of_xml i =
@@ -2231,11 +2233,7 @@ let s3_location_not_in_service_region_exception_of_xml i =
 
 let environment_info_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "analyze" -> Analyze
-   | "bundle" -> Bundle
-   | "tail" -> Tail
-   | _ -> failwith "unknown enum value"
+  (match s with "analyze" -> Analyze | "bundle" -> Bundle | "tail" -> Tail | _ -> Unknown_value s
     : environment_info_type)
 
 let ec2_instance_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2327,7 +2325,8 @@ let retrieve_environment_info_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     info_type = Smaws_Lib.Xml.Parse.required "InfoType" (( ! ) r_info_type) i;
+     info_type =
+       Stdlib.Option.value (( ! ) r_info_type) ~default:(Unknown_value "" : environment_info_type);
      environment_name = ( ! ) r_environment_name;
      environment_id = ( ! ) r_environment_id;
    }
@@ -2470,7 +2469,8 @@ let request_environment_info_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     info_type = Smaws_Lib.Xml.Parse.required "InfoType" (( ! ) r_info_type) i;
+     info_type =
+       Stdlib.Option.value (( ! ) r_info_type) ~default:(Unknown_value "" : environment_info_type);
      environment_name = ( ! ) r_environment_name;
      environment_id = ( ! ) r_environment_id;
    }
@@ -2544,7 +2544,7 @@ let platform_status_of_xml i =
    | "Ready" -> Ready
    | "Failed" -> Failed
    | "Creating" -> Creating
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : platform_status)
 
 let platform_category_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3094,7 +3094,7 @@ let action_type_of_xml i =
    | "Unknown" -> Unknown
    | "PlatformUpdate" -> PlatformUpdate
    | "InstanceRefresh" -> InstanceRefresh
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : action_type)
 
 let action_status_of_xml i =
@@ -3104,7 +3104,7 @@ let action_status_of_xml i =
    | "Running" -> Running
    | "Pending" -> Pending
    | "Scheduled" -> Scheduled
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : action_status)
 
 let managed_action_of_xml i =
@@ -3180,7 +3180,7 @@ let failure_type_of_xml i =
    | "RollbackFailed" -> RollbackFailed
    | "CancellationFailed" -> CancellationFailed
    | "UpdateCancelled" -> UpdateCancelled
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : failure_type)
 
 let action_history_status_of_xml i =
@@ -3189,7 +3189,7 @@ let action_history_status_of_xml i =
    | "Unknown" -> Unknown
    | "Failed" -> Failed
    | "Completed" -> Completed
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : action_history_status)
 
 let managed_action_history_item_of_xml i =
@@ -3508,7 +3508,7 @@ let instances_health_attribute_of_xml i =
    | "Causes" -> Causes
    | "Color" -> Color
    | "HealthStatus" -> HealthStatus
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : instances_health_attribute)
 
 let instances_health_attributes_of_xml i =
@@ -3614,7 +3614,7 @@ let event_severity_of_xml i =
    | "INFO" -> INFO
    | "DEBUG" -> DEBUG
    | "TRACE" -> TRACE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : event_severity)
 
 let event_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3871,7 +3871,7 @@ let environment_health_attribute_of_xml i =
    | "Causes" -> Causes
    | "Color" -> Color
    | "Status" -> Status
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : environment_health_attribute)
 
 let environment_health_attributes_of_xml i =
@@ -4587,7 +4587,7 @@ let configuration_option_severity_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let configuration_option_value_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "List" -> List | "Scalar" -> Scalar | _ -> failwith "unknown enum value"
+  (match s with "List" -> List | "Scalar" -> Scalar | _ -> Unknown_value s
     : configuration_option_value_type)
 
 let configuration_option_possible_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5356,7 +5356,7 @@ let compute_type_of_xml i =
    | "BUILD_GENERAL1_LARGE" -> BUILD_GENERAL1_LARGE
    | "BUILD_GENERAL1_MEDIUM" -> BUILD_GENERAL1_MEDIUM
    | "BUILD_GENERAL1_SMALL" -> BUILD_GENERAL1_SMALL
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : compute_type)
 
 let build_configuration_of_xml i =

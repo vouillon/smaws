@@ -6,7 +6,7 @@ let validation_level_of_yojson (tree : t) path =
     | `String "minimal" -> MINIMAL
     | `String "structure-only" -> STRUCTURE_ONLY
     | `String "strict" -> STRICT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ValidationLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationLevel")
      : validation_level)
     : validation_level)
@@ -31,7 +31,7 @@ let datastore_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DatastoreStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DatastoreStatus")
      : datastore_status)
     : datastore_status)
@@ -41,7 +41,7 @@ let timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
 let fhir_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "R4" -> R4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FHIRVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FHIRVersion")
      : fhir_version)
     : fhir_version)
@@ -50,7 +50,7 @@ let cmk_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWS_OWNED_KMS_KEY" -> AO_CMK
     | `String "CUSTOMER_MANAGED_KMS_KEY" -> CM_CMK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CmkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CmkType")
      : cmk_type)
     : cmk_type)
@@ -62,7 +62,10 @@ let kms_encryption_config_of_yojson tree path =
   ({
      kms_key_id =
        option_of_yojson (value_for_key encryption_key_i_d_of_yojson "KmsKeyId") _list path;
-     cmk_type = value_for_key cmk_type_of_yojson "CmkType" _list path;
+     cmk_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : cmk_type)
+         cmk_type_of_yojson "CmkType" _list path;
    }
     : kms_encryption_config)
 
@@ -70,21 +73,29 @@ let sse_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_encryption_config =
-       value_for_key kms_encryption_config_of_yojson "KmsEncryptionConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({ kms_key_id = None; cmk_type = (Unknown_value "" : cmk_type) } : kms_encryption_config)
+         kms_encryption_config_of_yojson "KmsEncryptionConfig" _list path;
    }
     : sse_configuration)
 
 let preload_data_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SYNTHEA" -> SYNTHEA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PreloadDataType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PreloadDataType")
      : preload_data_type)
     : preload_data_type)
 
 let preload_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ preload_data_type = value_for_key preload_data_type_of_yojson "PreloadDataType" _list path }
+  ({
+     preload_data_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : preload_data_type)
+         preload_data_type_of_yojson "PreloadDataType" _list path;
+   }
     : preload_data_config)
 
 let authorization_strategy_of_yojson (tree : t) path =
@@ -92,8 +103,7 @@ let authorization_strategy_of_yojson (tree : t) path =
     | `String "AWS_AUTH" -> AWS_AUTH
     | `String "SMART_ON_FHIR" -> SMART_ON_FHIR
     | `String "SMART_ON_FHIR_V1" -> SMARTV1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AuthorizationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuthorizationStrategy")
      : authorization_strategy)
     : authorization_strategy)
@@ -114,7 +124,9 @@ let identity_provider_configuration_of_yojson tree path =
          (value_for_key_or ~default:false boolean__of_yojson "FineGrainedAuthorizationEnabled" _list
             path);
      authorization_strategy =
-       value_for_key authorization_strategy_of_yojson "AuthorizationStrategy" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : authorization_strategy)
+         authorization_strategy_of_yojson "AuthorizationStrategy" _list path;
    }
     : identity_provider_configuration)
 
@@ -124,7 +136,7 @@ let error_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "NON_RETRYABLE_ERROR" -> NON_RETRYABLE_ERROR
     | `String "RETRYABLE_ERROR" -> RETRYABLE_ERROR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCategory")
      : error_category)
     : error_category)
@@ -145,7 +157,7 @@ let nlp_status_of_yojson (tree : t) path =
     | `String "ENABLING" -> ENABLING
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NlpStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NlpStatus")
      : nlp_status)
     : nlp_status)
@@ -163,7 +175,7 @@ let analytics_status_of_yojson (tree : t) path =
     | `String "DISABLED" -> DISABLED
     | `String "ENABLING" -> ENABLING
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AnalyticsStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnalyticsStatus")
      : analytics_status)
     : analytics_status)
@@ -207,9 +219,15 @@ let datastore_properties_of_yojson tree path =
        option_of_yojson (value_for_key sse_configuration_of_yojson "SseConfiguration") _list path;
      datastore_endpoint =
        value_for_key_or ~default:"" string__of_yojson "DatastoreEndpoint" _list path;
-     datastore_type_version = value_for_key fhir_version_of_yojson "DatastoreTypeVersion" _list path;
+     datastore_type_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : fhir_version)
+         fhir_version_of_yojson "DatastoreTypeVersion" _list path;
      created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
-     datastore_status = value_for_key datastore_status_of_yojson "DatastoreStatus" _list path;
+     datastore_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : datastore_status)
+         datastore_status_of_yojson "DatastoreStatus" _list path;
      datastore_name =
        option_of_yojson (value_for_key datastore_name_of_yojson "DatastoreName") _list path;
      datastore_arn = value_for_key_or ~default:"" datastore_arn_of_yojson "DatastoreArn" _list path;
@@ -221,7 +239,26 @@ let update_fhir_datastore_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      datastore_properties =
-       value_for_key datastore_properties_of_yojson "DatastoreProperties" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              profile_configuration = None;
+              analytics_configuration = None;
+              nlp_configuration = None;
+              error_cause = None;
+              identity_provider_configuration = None;
+              preload_data_config = None;
+              sse_configuration = None;
+              datastore_endpoint = "";
+              datastore_type_version = (Unknown_value "" : fhir_version);
+              created_at = None;
+              datastore_status = (Unknown_value "" : datastore_status);
+              datastore_name = None;
+              datastore_arn = "";
+              datastore_id = "";
+            }
+             : datastore_properties)
+         datastore_properties_of_yojson "DatastoreProperties" _list path;
    }
     : update_fhir_datastore_response)
 
@@ -329,7 +366,7 @@ let job_status_of_yojson (tree : t) path =
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "QUEUED" -> QUEUED
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobStatus")
      : job_status)
     : job_status)
@@ -338,7 +375,10 @@ let start_fhir_import_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      datastore_id = option_of_yojson (value_for_key datastore_id_of_yojson "DatastoreId") _list path;
-     job_status = value_for_key job_status_of_yojson "JobStatus" _list path;
+     job_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_status)
+         job_status_of_yojson "JobStatus" _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
     : start_fhir_import_job_response)
@@ -350,7 +390,7 @@ let input_data_config_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3Uri" -> S3Uri (s3_uri_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "InputDataConfig" unknown)
+   | unknown -> Unknown_value unknown
     : input_data_config)
 
 let s3_configuration_of_yojson tree path =
@@ -365,7 +405,7 @@ let output_data_config_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3Configuration" -> S3Configuration (s3_configuration_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "OutputDataConfig" unknown)
+   | unknown -> Unknown_value unknown
     : output_data_config)
 
 let iam_role_arn_of_yojson = string_of_yojson
@@ -382,8 +422,13 @@ let start_fhir_import_job_request_of_yojson tree path =
        value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
      job_output_data_config =
-       value_for_key output_data_config_of_yojson "JobOutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : output_data_config)
+         output_data_config_of_yojson "JobOutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:(Unknown_value "" : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
    }
     : start_fhir_import_job_request)
@@ -392,7 +437,10 @@ let start_fhir_export_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      datastore_id = option_of_yojson (value_for_key datastore_id_of_yojson "DatastoreId") _list path;
-     job_status = value_for_key job_status_of_yojson "JobStatus" _list path;
+     job_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_status)
+         job_status_of_yojson "JobStatus" _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
     : start_fhir_export_job_response)
@@ -405,7 +453,10 @@ let start_fhir_export_job_request_of_yojson tree path =
      data_access_role_arn =
        value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:(Unknown_value "" : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
    }
     : start_fhir_export_job_request)
@@ -479,14 +530,20 @@ let import_job_properties_of_yojson tree path =
        option_of_yojson
          (value_for_key output_data_config_of_yojson "JobOutputDataConfig")
          _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:(Unknown_value "" : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
      end_time = option_of_yojson (value_for_key timestamp_of_yojson "EndTime") _list path;
      submit_time =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "SubmitTime" _list path;
-     job_status = value_for_key job_status_of_yojson "JobStatus" _list path;
+     job_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_status)
+         job_status_of_yojson "JobStatus" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
@@ -527,14 +584,20 @@ let export_job_properties_of_yojson tree path =
      message = option_of_yojson (value_for_key message_of_yojson "Message") _list path;
      data_access_role_arn =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "DataAccessRoleArn") _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:(Unknown_value "" : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
      end_time = option_of_yojson (value_for_key timestamp_of_yojson "EndTime") _list path;
      submit_time =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "SubmitTime" _list path;
-     job_status = value_for_key job_status_of_yojson "JobStatus" _list path;
+     job_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_status)
+         job_status_of_yojson "JobStatus" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
@@ -609,7 +672,24 @@ let describe_fhir_import_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      import_job_properties =
-       value_for_key import_job_properties_of_yojson "ImportJobProperties" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              validation_level = None;
+              message = None;
+              data_access_role_arn = None;
+              job_progress_report = None;
+              job_output_data_config = None;
+              input_data_config = (Unknown_value "" : input_data_config);
+              datastore_id = "";
+              end_time = None;
+              submit_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              job_status = (Unknown_value "" : job_status);
+              job_name = None;
+              job_id = "";
+            }
+             : import_job_properties)
+         import_job_properties_of_yojson "ImportJobProperties" _list path;
    }
     : describe_fhir_import_job_response)
 
@@ -625,7 +705,21 @@ let describe_fhir_export_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      export_job_properties =
-       value_for_key export_job_properties_of_yojson "ExportJobProperties" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              message = None;
+              data_access_role_arn = None;
+              output_data_config = (Unknown_value "" : output_data_config);
+              datastore_id = "";
+              end_time = None;
+              submit_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              job_status = (Unknown_value "" : job_status);
+              job_name = None;
+              job_id = "";
+            }
+             : export_job_properties)
+         export_job_properties_of_yojson "ExportJobProperties" _list path;
    }
     : describe_fhir_export_job_response)
 
@@ -641,7 +735,26 @@ let describe_fhir_datastore_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      datastore_properties =
-       value_for_key datastore_properties_of_yojson "DatastoreProperties" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              profile_configuration = None;
+              analytics_configuration = None;
+              nlp_configuration = None;
+              error_cause = None;
+              identity_provider_configuration = None;
+              preload_data_config = None;
+              sse_configuration = None;
+              datastore_endpoint = "";
+              datastore_type_version = (Unknown_value "" : fhir_version);
+              created_at = None;
+              datastore_status = (Unknown_value "" : datastore_status);
+              datastore_name = None;
+              datastore_arn = "";
+              datastore_id = "";
+            }
+             : datastore_properties)
+         datastore_properties_of_yojson "DatastoreProperties" _list path;
    }
     : describe_fhir_datastore_response)
 
@@ -657,7 +770,10 @@ let delete_fhir_datastore_response_of_yojson tree path =
   ({
      datastore_endpoint =
        value_for_key_or ~default:"" bounded_length_string_of_yojson "DatastoreEndpoint" _list path;
-     datastore_status = value_for_key datastore_status_of_yojson "DatastoreStatus" _list path;
+     datastore_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : datastore_status)
+         datastore_status_of_yojson "DatastoreStatus" _list path;
      datastore_arn = value_for_key_or ~default:"" datastore_arn_of_yojson "DatastoreArn" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
    }
@@ -673,7 +789,10 @@ let create_fhir_datastore_response_of_yojson tree path =
   ({
      datastore_endpoint =
        value_for_key_or ~default:"" bounded_length_string_of_yojson "DatastoreEndpoint" _list path;
-     datastore_status = value_for_key datastore_status_of_yojson "DatastoreStatus" _list path;
+     datastore_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : datastore_status)
+         datastore_status_of_yojson "DatastoreStatus" _list path;
      datastore_arn = value_for_key_or ~default:"" datastore_arn_of_yojson "DatastoreArn" _list path;
      datastore_id = value_for_key_or ~default:"" datastore_id_of_yojson "DatastoreId" _list path;
    }
@@ -703,7 +822,10 @@ let create_fhir_datastore_request_of_yojson tree path =
        option_of_yojson (value_for_key preload_data_config_of_yojson "PreloadDataConfig") _list path;
      sse_configuration =
        option_of_yojson (value_for_key sse_configuration_of_yojson "SseConfiguration") _list path;
-     datastore_type_version = value_for_key fhir_version_of_yojson "DatastoreTypeVersion" _list path;
+     datastore_type_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : fhir_version)
+         fhir_version_of_yojson "DatastoreTypeVersion" _list path;
      datastore_name =
        option_of_yojson (value_for_key datastore_name_of_yojson "DatastoreName") _list path;
    }

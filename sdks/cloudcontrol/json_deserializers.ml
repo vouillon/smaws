@@ -10,7 +10,7 @@ let operation_of_yojson (tree : t) path =
     | `String "CREATE" -> CREATE
     | `String "DELETE" -> DELETE
     | `String "UPDATE" -> UPDATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Operation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Operation")
      : operation)
     : operation)
@@ -23,7 +23,7 @@ let operation_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "CANCEL_IN_PROGRESS" -> CANCEL_IN_PROGRESS
     | `String "CANCEL_COMPLETE" -> CANCEL_COMPLETE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationStatus")
      : operation_status)
     : operation_status)
@@ -50,7 +50,7 @@ let handler_error_code_of_yojson (tree : t) path =
     | `String "ServiceTimeout" -> SERVICE_TIMEOUT
     | `String "NetworkFailure" -> NETWORK_FAILURE
     | `String "InternalFailure" -> INTERNAL_FAILURE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HandlerErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HandlerErrorCode")
      : handler_error_code)
     : handler_error_code)

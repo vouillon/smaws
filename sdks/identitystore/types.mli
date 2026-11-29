@@ -3,6 +3,7 @@ type nonrec validation_exception_reason =
   | KMS_INVALID_STATE [@ocaml.doc ""]
   | KMS_INVALID_KEY_USAGE [@ocaml.doc ""]
   | KMS_INVALID_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec exception_message = string [@@ocaml.doc ""]
@@ -107,7 +108,11 @@ type nonrec phone_number = {
 
 type nonrec phone_numbers = phone_number list [@@ocaml.doc ""]
 
-type nonrec user_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec user_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec photo = {
   primary : boolean_type option;
@@ -289,9 +294,12 @@ type nonrec resource_type =
   | IDENTITY_STORE [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
   | GROUP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec resource_not_found_exception_reason = KMS_KEY_NOT_FOUND [@ocaml.doc ""]
+type nonrec resource_not_found_exception_reason =
+  | KMS_KEY_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -324,6 +332,7 @@ type nonrec resource_not_found_exception = {
 type nonrec conflict_exception_reason =
   | CONCURRENT_MODIFICATION [@ocaml.doc ""]
   | UNIQUENESS_CONSTRAINT_VIOLATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conflict_exception = {
@@ -373,7 +382,10 @@ type nonrec unique_attribute = {
 }
 [@@ocaml.doc "An entity attribute that's unique to a specific entity."]
 
-type nonrec throttling_exception_reason = KMS_THROTTLING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec throttling_exception_reason =
+  | KMS_THROTTLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec retry_after_seconds = int [@@ocaml.doc ""]
 
@@ -399,6 +411,8 @@ type nonrec next_token = string [@@ocaml.doc ""]
 type nonrec member_id =
   | UserId of resource_id
       [@ocaml.doc "An object containing the identifiers of resources that can be members."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "An object containing the identifier of a group member."]
 
 type nonrec max_results = int [@@ocaml.doc ""]
@@ -676,6 +690,8 @@ type nonrec alternate_identifier =
       [@ocaml.doc "An entity attribute that's unique to a specific entity."]
   | ExternalId of external_id
       [@ocaml.doc "The identifier issued to this resource by an external identity provider."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A unique identifier for a user or group that is not the primary identifier. This value can be \
    an identifier from an external identity provider (IdP) that is associated with the user, the \
@@ -1014,7 +1030,10 @@ type nonrec create_group_membership_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec access_denied_exception_reason = KMS_ACCESS_DENIED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_denied_exception_reason =
+  | KMS_ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
   reason : access_denied_exception_reason option;

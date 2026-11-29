@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "OTHER" -> OTHER
     | `String "FIELD_VALIDATION_FAILED" -> FIELD_VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -34,7 +33,7 @@ let auto_renew_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AutoRenew" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoRenew")
      : auto_renew)
     : auto_renew)
@@ -91,8 +90,7 @@ let protection_group_aggregation_of_yojson (tree : t) path =
     | `String "MAX" -> MAX
     | `String "MEAN" -> MEAN
     | `String "SUM" -> SUM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProtectionGroupAggregation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProtectionGroupAggregation")
      : protection_group_aggregation)
     : protection_group_aggregation)
@@ -102,8 +100,7 @@ let protection_group_pattern_of_yojson (tree : t) path =
     | `String "BY_RESOURCE_TYPE" -> BY_RESOURCE_TYPE
     | `String "ARBITRARY" -> ARBITRARY
     | `String "ALL" -> ALL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProtectionGroupPattern" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProtectionGroupPattern")
      : protection_group_pattern)
     : protection_group_pattern)
@@ -116,8 +113,7 @@ let protected_resource_type_of_yojson (tree : t) path =
     | `String "ELASTIC_IP_ALLOCATION" -> ELASTIC_IP_ALLOCATION
     | `String "ROUTE_53_HOSTED_ZONE" -> ROUTE_53_HOSTED_ZONE
     | `String "CLOUDFRONT_DISTRIBUTION" -> CLOUDFRONT_DISTRIBUTION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProtectedResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProtectedResourceType")
      : protected_resource_type)
     : protected_resource_type)
@@ -132,8 +128,14 @@ let update_protection_group_request_of_yojson tree path =
        option_of_yojson (value_for_key protection_group_members_of_yojson "Members") _list path;
      resource_type =
        option_of_yojson (value_for_key protected_resource_type_of_yojson "ResourceType") _list path;
-     pattern = value_for_key protection_group_pattern_of_yojson "Pattern" _list path;
-     aggregation = value_for_key protection_group_aggregation_of_yojson "Aggregation" _list path;
+     pattern =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_pattern)
+         protection_group_pattern_of_yojson "Pattern" _list path;
+     aggregation =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_aggregation)
+         protection_group_aggregation_of_yojson "Aggregation" _list path;
      protection_group_id =
        value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
    }
@@ -232,7 +234,7 @@ let unit__of_yojson (tree : t) path =
     | `String "PACKETS" -> PACKETS
     | `String "BYTES" -> BYTES
     | `String "BITS" -> BITS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Unit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Unit")
      : unit_)
     : unit_)
@@ -320,7 +322,7 @@ let subscription_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubscriptionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubscriptionState")
      : subscription_state)
     : subscription_state)
@@ -406,8 +408,7 @@ let proactive_engagement_status_of_yojson (tree : t) path =
     | `String "PENDING" -> PENDING
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProactiveEngagementStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProactiveEngagementStatus")
      : proactive_engagement_status)
     : proactive_engagement_status)
@@ -455,7 +456,7 @@ let sub_resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "URL" -> URL
     | `String "IP" -> IP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SubResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SubResourceType")
      : sub_resource_type)
     : sub_resource_type)
@@ -499,9 +500,7 @@ let application_layer_automatic_response_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ApplicationLayerAutomaticResponseStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApplicationLayerAutomaticResponseStatus")
      : application_layer_automatic_response_status)
     : application_layer_automatic_response_status)
@@ -514,7 +513,9 @@ let application_layer_automatic_response_configuration_of_yojson tree path =
          ~default:({ count = None; block = None } : response_action)
          response_action_of_yojson "Action" _list path;
      status =
-       value_for_key application_layer_automatic_response_status_of_yojson "Status" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : application_layer_automatic_response_status)
+         application_layer_automatic_response_status_of_yojson "Status" _list path;
    }
     : application_layer_automatic_response_configuration)
 
@@ -547,8 +548,14 @@ let protection_group_of_yojson tree path =
      members = value_for_key_or ~default:[] protection_group_members_of_yojson "Members" _list path;
      resource_type =
        option_of_yojson (value_for_key protected_resource_type_of_yojson "ResourceType") _list path;
-     pattern = value_for_key protection_group_pattern_of_yojson "Pattern" _list path;
-     aggregation = value_for_key protection_group_aggregation_of_yojson "Aggregation" _list path;
+     pattern =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_pattern)
+         protection_group_pattern_of_yojson "Pattern" _list path;
+     aggregation =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_aggregation)
+         protection_group_aggregation_of_yojson "Aggregation" _list path;
      protection_group_id =
        value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
    }
@@ -763,7 +770,10 @@ let health_check_arn_of_yojson = string_of_yojson
 let get_subscription_state_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subscription_state = value_for_key subscription_state_of_yojson "SubscriptionState" _list path;
+     subscription_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : subscription_state)
+         subscription_state_of_yojson "SubscriptionState" _list path;
    }
     : get_subscription_state_response)
 
@@ -874,7 +884,21 @@ let describe_protection_request_of_yojson tree path =
 
 let describe_protection_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ protection_group = value_for_key protection_group_of_yojson "ProtectionGroup" _list path }
+  ({
+     protection_group =
+       value_for_key_or
+         ~default:
+           ({
+              protection_group_arn = None;
+              members = [];
+              resource_type = None;
+              pattern = (Unknown_value "" : protection_group_pattern);
+              aggregation = (Unknown_value "" : protection_group_aggregation);
+              protection_group_id = "";
+            }
+             : protection_group)
+         protection_group_of_yojson "ProtectionGroup" _list path;
+   }
     : describe_protection_group_response)
 
 let describe_protection_group_request_of_yojson tree path =
@@ -969,7 +993,7 @@ let attack_layer_of_yojson (tree : t) path =
   ((match tree with
     | `String "APPLICATION" -> APPLICATION
     | `String "NETWORK" -> NETWORK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AttackLayer" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AttackLayer")
      : attack_layer)
     : attack_layer)
@@ -984,8 +1008,7 @@ let attack_property_identifier_of_yojson (tree : t) path =
     | `String "SOURCE_ASN" -> SOURCE_ASN
     | `String "REFERRER" -> REFERRER
     | `String "DESTINATION_URL" -> DESTINATION_URL
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AttackPropertyIdentifier" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AttackPropertyIdentifier")
      : attack_property_identifier)
     : attack_property_identifier)
@@ -1112,8 +1135,14 @@ let create_protection_group_request_of_yojson tree path =
        option_of_yojson (value_for_key protection_group_members_of_yojson "Members") _list path;
      resource_type =
        option_of_yojson (value_for_key protected_resource_type_of_yojson "ResourceType") _list path;
-     pattern = value_for_key protection_group_pattern_of_yojson "Pattern" _list path;
-     aggregation = value_for_key protection_group_aggregation_of_yojson "Aggregation" _list path;
+     pattern =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_pattern)
+         protection_group_pattern_of_yojson "Pattern" _list path;
+     aggregation =
+       value_for_key_or
+         ~default:(Unknown_value "" : protection_group_aggregation)
+         protection_group_aggregation_of_yojson "Aggregation" _list path;
      protection_group_id =
        value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
    }

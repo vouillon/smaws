@@ -3,6 +3,7 @@ type nonrec integer = int [@@ocaml.doc ""]
 type nonrec page_based_warning_code =
   | INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL [@ocaml.doc ""]
   | INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -70,9 +71,13 @@ type nonrec language_code =
   | FR [@ocaml.doc ""]
   | ES [@ocaml.doc ""]
   | EN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec document_classifier_mode = MULTI_LABEL [@ocaml.doc ""] | MULTI_CLASS [@ocaml.doc ""]
+type nonrec document_classifier_mode =
+  | MULTI_LABEL [@ocaml.doc ""]
+  | MULTI_CLASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec label_list_item = string [@@ocaml.doc ""]
@@ -149,9 +154,13 @@ type nonrec flywheel_status =
   | UPDATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec model_type = ENTITY_RECOGNIZER [@ocaml.doc ""] | DOCUMENT_CLASSIFIER [@ocaml.doc ""]
+type nonrec model_type =
+  | ENTITY_RECOGNIZER [@ocaml.doc ""]
+  | DOCUMENT_CLASSIFIER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec any_length_string = string [@@ocaml.doc ""]
@@ -227,13 +236,17 @@ type nonrec kms_key_validation_exception = { message : string_ option [@ocaml.do
 [@@ocaml.doc
   "The KMS customer managed key (CMK) entered cannot be validated. Verify the key and re-enter it."]
 
-type nonrec invalid_request_reason = INVALID_DOCUMENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec invalid_request_reason =
+  | INVALID_DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec invalid_request_detail_reason =
   | TEXTRACT_ACCESS_DENIED [@ocaml.doc ""]
   | PAGE_LIMIT_EXCEEDED [@ocaml.doc ""]
   | UNSUPPORTED_DOC_TYPE [@ocaml.doc ""]
   | DOCUMENT_SIZE_EXCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec invalid_request_detail = {
@@ -350,6 +363,7 @@ type nonrec toxic_content_type =
   | HATE_SPEECH [@ocaml.doc ""]
   | HARASSMENT_OR_ABUSE [@ocaml.doc ""]
   | GRAPHIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec float_ = float [@@ocaml.doc ""]
@@ -392,22 +406,31 @@ type nonrec job_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec input_format = ONE_DOC_PER_LINE [@ocaml.doc ""] | ONE_DOC_PER_FILE [@ocaml.doc ""]
+type nonrec input_format =
+  | ONE_DOC_PER_LINE [@ocaml.doc ""]
+  | ONE_DOC_PER_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_read_action =
   | TEXTRACT_ANALYZE_DOCUMENT [@ocaml.doc ""]
   | TEXTRACT_DETECT_DOCUMENT_TEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_read_mode =
   | FORCE_DOCUMENT_READ_ACTION [@ocaml.doc ""]
   | SERVICE_DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec document_read_feature_types = FORMS [@ocaml.doc ""] | TABLES [@ocaml.doc ""]
+type nonrec document_read_feature_types =
+  | FORMS [@ocaml.doc ""]
+  | TABLES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "TABLES or FORMS"]
 
 type nonrec list_of_document_read_feature_types = document_read_feature_types list [@@ocaml.doc ""]
@@ -612,6 +635,7 @@ type nonrec targeted_sentiment_entity_type =
   | ORGANIZATION [@ocaml.doc ""]
   | LOCATION [@ocaml.doc ""]
   | PERSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sentiment_type =
@@ -619,6 +643,7 @@ type nonrec sentiment_type =
   | NEUTRAL [@ocaml.doc ""]
   | NEGATIVE [@ocaml.doc ""]
   | POSITIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec sentiment_score = {
@@ -832,6 +857,7 @@ type nonrec part_of_speech_tag_type =
   | ADV [@ocaml.doc ""]
   | ADP [@ocaml.doc ""]
   | ADJ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec part_of_speech_tag = {
@@ -878,6 +904,7 @@ type nonrec syntax_language_code =
   | FR [@ocaml.doc ""]
   | ES [@ocaml.doc ""]
   | EN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_list = string_ list [@@ocaml.doc ""]
@@ -1220,6 +1247,7 @@ type nonrec start_pii_entities_detection_job_response = {
 type nonrec pii_entities_detection_mode =
   | ONLY_OFFSETS [@ocaml.doc ""]
   | ONLY_REDACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pii_entity_type =
@@ -1260,6 +1288,7 @@ type nonrec pii_entity_type =
   | CREDIT_DEBIT_NUMBER [@ocaml.doc ""]
   | BANK_ROUTING [@ocaml.doc ""]
   | BANK_ACCOUNT_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_of_pii_entity_types = pii_entity_type list [@@ocaml.doc ""]
@@ -1267,6 +1296,7 @@ type nonrec list_of_pii_entity_types = pii_entity_type list [@@ocaml.doc ""]
 type nonrec pii_entities_detection_mask_mode =
   | REPLACE_WITH_PII_ENTITY_TYPE [@ocaml.doc ""]
   | MASK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mask_character = string [@@ocaml.doc ""]
@@ -1662,7 +1692,11 @@ type nonrec start_document_classification_job_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec split = TEST [@ocaml.doc ""] | TRAIN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec split =
+  | TEST [@ocaml.doc ""]
+  | TRAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sentiment_detection_job_properties = {
   vpc_config : vpc_config option;
@@ -1740,7 +1774,10 @@ type nonrec sentiment_detection_job_filter = {
 
 type nonrec semi_structured_document_blob = bytes [@@ocaml.doc ""]
 
-type nonrec relationship_type = CHILD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec relationship_type =
+  | CHILD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec relationships_list_item = {
   type_ : relationship_type option;
@@ -1900,6 +1937,7 @@ type nonrec page_based_error_code =
   | PAGE_CHARACTERS_EXCEEDED [@ocaml.doc ""]
   | TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED [@ocaml.doc ""]
   | TEXTRACT_BAD_PAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec number_of_documents = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -1913,6 +1951,7 @@ type nonrec model_status =
   | DELETING [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec max_results_integer = int [@@ocaml.doc ""]
@@ -2110,6 +2149,7 @@ type nonrec entity_type =
   | ORGANIZATION [@ocaml.doc ""]
   | LOCATION [@ocaml.doc ""]
   | PERSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec child_block = {
@@ -2188,6 +2228,7 @@ type nonrec document_type =
   | MS_WORD [@ocaml.doc ""]
   | SCANNED_PDF [@ocaml.doc ""]
   | NATIVE_PDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_type_list_item = {
@@ -2289,7 +2330,11 @@ type nonrec document_class = {
 
 type nonrec list_of_classes = document_class list [@@ocaml.doc ""]
 
-type nonrec block_type = WORD [@ocaml.doc ""] | LINE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec block_type =
+  | WORD [@ocaml.doc ""]
+  | LINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec bounding_box = {
   width : float_ option;
@@ -2497,6 +2542,7 @@ type nonrec flywheel_iteration_status =
   | COMPLETED [@ocaml.doc ""]
   | EVALUATING [@ocaml.doc ""]
   | TRAINING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec double = float [@@ocaml.doc ""]
@@ -2634,6 +2680,7 @@ type nonrec list_events_detection_jobs_request = {
 type nonrec entity_recognizer_data_format =
   | AUGMENTED_MANIFEST [@ocaml.doc ""]
   | COMPREHEND_CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_recognizer_documents = {
@@ -2684,6 +2731,7 @@ type nonrec attribute_names_list = attribute_names_list_item list [@@ocaml.doc "
 type nonrec augmented_manifests_document_type_format =
   | SEMI_STRUCTURED_DOCUMENT [@ocaml.doc ""]
   | PLAIN_TEXT_DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec augmented_manifests_list_item = {
@@ -3098,6 +3146,7 @@ type nonrec endpoint_status =
   | FAILED [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_properties = {
@@ -3281,6 +3330,7 @@ type nonrec list_dominant_language_detection_jobs_request = {
 type nonrec document_classifier_data_format =
   | AUGMENTED_MANIFEST [@ocaml.doc ""]
   | COMPREHEND_CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec label_delimiter = string [@@ocaml.doc ""]
@@ -3291,6 +3341,7 @@ type nonrec document_classifier_augmented_manifests_list = augmented_manifests_l
 type nonrec document_classifier_document_type_format =
   | SEMI_STRUCTURED_DOCUMENT [@ocaml.doc ""]
   | PLAIN_TEXT_DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_classifier_documents = {
@@ -3718,7 +3769,11 @@ type nonrec list_document_classification_jobs_request = {
 
 type nonrec comprehend_dataset_arn = string [@@ocaml.doc ""]
 
-type nonrec dataset_type = TEST [@ocaml.doc ""] | TRAIN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dataset_type =
+  | TEST [@ocaml.doc ""]
+  | TRAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
 
@@ -3726,6 +3781,7 @@ type nonrec dataset_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_properties = {
@@ -4341,6 +4397,7 @@ type nonrec dataset_augmented_manifests_list = dataset_augmented_manifests_list_
 type nonrec dataset_data_format =
   | AUGMENTED_MANIFEST [@ocaml.doc ""]
   | COMPREHEND_CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec dataset_document_classifier_input_data_config = {

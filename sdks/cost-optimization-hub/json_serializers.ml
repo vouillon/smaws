@@ -60,6 +60,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | OTHER -> `String "Other"
   | FIELD_VALIDATION_FAILED -> `String "FieldValidationFailed"
+  | Unknown_value v -> `String v
 
 let validation_exception_detail_to_yojson (x : validation_exception_detail) =
   assoc_to_yojson
@@ -83,18 +84,23 @@ let savings_estimation_mode_to_yojson (x : savings_estimation_mode) =
   match x with
   | AFTER_DISCOUNTS -> `String "AfterDiscounts"
   | BEFORE_DISCOUNTS -> `String "BeforeDiscounts"
+  | Unknown_value v -> `String v
 
 let member_account_discount_visibility_to_yojson (x : member_account_discount_visibility) =
-  match x with NONE -> `String "None" | ALL -> `String "All"
+  match x with NONE -> `String "None" | ALL -> `String "All" | Unknown_value v -> `String v
 
 let term_to_yojson (x : term) =
-  match x with THREE_YEARS -> `String "ThreeYears" | ONE_YEAR -> `String "OneYear"
+  match x with
+  | THREE_YEARS -> `String "ThreeYears"
+  | ONE_YEAR -> `String "OneYear"
+  | Unknown_value v -> `String v
 
 let payment_option_to_yojson (x : payment_option) =
   match x with
   | NO_UPFRONT -> `String "NoUpfront"
   | PARTIAL_UPFRONT -> `String "PartialUpfront"
   | ALL_UPFRONT -> `String "AllUpfront"
+  | Unknown_value v -> `String v
 
 let preferred_commitment_to_yojson (x : preferred_commitment) =
   assoc_to_yojson
@@ -146,7 +152,10 @@ let update_enrollment_status_response_to_yojson (x : update_enrollment_status_re
     ]
 
 let enrollment_status_to_yojson (x : enrollment_status) =
-  match x with INACTIVE -> `String "Inactive" | ACTIVE -> `String "Active"
+  match x with
+  | INACTIVE -> `String "Inactive"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let update_enrollment_status_request_to_yojson (x : update_enrollment_status_request) =
   assoc_to_yojson
@@ -182,7 +191,7 @@ let summary_metrics_result_to_yojson (x : summary_metrics_result) =
     ]
 
 let summary_metrics_to_yojson (x : summary_metrics) =
-  match x with SAVINGS_PERCENTAGE -> `String "SavingsPercentage"
+  match x with SAVINGS_PERCENTAGE -> `String "SavingsPercentage" | Unknown_value v -> `String v
 
 let summary_metrics_list_to_yojson tree = list_to_yojson summary_metrics_to_yojson tree
 
@@ -198,6 +207,7 @@ let source_to_yojson (x : source) =
   match x with
   | COST_EXPLORER -> `String "CostExplorer"
   | COMPUTE_OPTIMIZER -> `String "ComputeOptimizer"
+  | Unknown_value v -> `String v
 
 let savings_plans_pricing_to_yojson (x : savings_plans_pricing) =
   assoc_to_yojson
@@ -272,6 +282,7 @@ let resource_type_to_yojson (x : resource_type) =
   | EBS_VOLUME -> `String "EbsVolume"
   | LAMBDA_FUNCTION -> `String "LambdaFunction"
   | EC2_INSTANCE -> `String "Ec2Instance"
+  | Unknown_value v -> `String v
 
 let resource_type_list_to_yojson tree = list_to_yojson resource_type_to_yojson tree
 
@@ -370,9 +381,13 @@ let ec2_auto_scaling_group_type_to_yojson (x : ec2_auto_scaling_group_type) =
   match x with
   | MIXED_INSTANCE_TYPES -> `String "MixedInstanceTypes"
   | SINGLE_INSTANCE_TYPE -> `String "SingleInstanceType"
+  | Unknown_value v -> `String v
 
 let allocation_strategy_to_yojson (x : allocation_strategy) =
-  match x with LOWEST_PRICE -> `String "LowestPrice" | PRIORITIZED -> `String "Prioritized"
+  match x with
+  | LOWEST_PRICE -> `String "LowestPrice"
+  | PRIORITIZED -> `String "Prioritized"
+  | Unknown_value v -> `String v
 
 let ec2_auto_scaling_group_configuration_to_yojson (x : ec2_auto_scaling_group_configuration) =
   assoc_to_yojson
@@ -928,6 +943,8 @@ let resource_details_to_yojson (x : resource_details) =
   | EcsService arg -> assoc_to_yojson [ ("ecsService", Some (ecs_service_to_yojson arg)) ]
   | LambdaFunction arg ->
       assoc_to_yojson [ ("lambdaFunction", Some (lambda_function_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "resource_details: Unknown_value has no value to serialise"
 
 let resource_arn_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -1012,7 +1029,8 @@ let recommendation_list_to_yojson tree = list_to_yojson recommendation_to_yojson
 let recommendation_id_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
-let order_to_yojson (x : order) = match x with DESC -> `String "Desc" | ASC -> `String "Asc"
+let order_to_yojson (x : order) =
+  match x with DESC -> `String "Desc" | ASC -> `String "Asc" | Unknown_value v -> `String v
 
 let order_by_to_yojson (x : order_by) =
   assoc_to_yojson
@@ -1050,6 +1068,7 @@ let implementation_effort_to_yojson (x : implementation_effort) =
   | MEDIUM -> `String "Medium"
   | LOW -> `String "Low"
   | VERY_LOW -> `String "VeryLow"
+  | Unknown_value v -> `String v
 
 let implementation_effort_list_to_yojson tree = list_to_yojson implementation_effort_to_yojson tree
 let account_id_to_yojson = string_to_yojson
@@ -1065,6 +1084,7 @@ let action_type_to_yojson (x : action_type) =
   | UPGRADE -> `String "Upgrade"
   | STOP -> `String "Stop"
   | RIGHTSIZE -> `String "Rightsize"
+  | Unknown_value v -> `String v
 
 let action_type_list_to_yojson tree = list_to_yojson action_type_to_yojson tree
 
@@ -1189,7 +1209,10 @@ let list_efficiency_metrics_response_to_yojson (x : list_efficiency_metrics_resp
     ]
 
 let granularity_type_to_yojson (x : granularity_type) =
-  match x with MONTHLY -> `String "Monthly" | DAILY -> `String "Daily"
+  match x with
+  | MONTHLY -> `String "Monthly"
+  | DAILY -> `String "Daily"
+  | Unknown_value v -> `String v
 
 let list_efficiency_metrics_request_to_yojson (x : list_efficiency_metrics_request) =
   assoc_to_yojson

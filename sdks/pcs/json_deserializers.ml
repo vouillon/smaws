@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -35,7 +34,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_field_list_of_yojson "fieldList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
@@ -46,7 +48,7 @@ let slurm_rest_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "NONE" -> NONE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SlurmRestMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SlurmRestMode")
      : slurm_rest_mode)
     : slurm_rest_mode)
@@ -104,7 +106,7 @@ let queue_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueueStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueueStatus")
      : queue_status)
     : queue_status)
@@ -160,7 +162,10 @@ let queue_of_yojson tree path =
      compute_node_group_configurations =
        value_for_key_or ~default:[] compute_node_group_configuration_list_of_yojson
          "computeNodeGroupConfigurations" _list path;
-     status = value_for_key queue_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : queue_status)
+         queue_status_of_yojson "status" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -329,8 +334,7 @@ let compute_node_group_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ComputeNodeGroupStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ComputeNodeGroupStatus")
      : compute_node_group_status)
     : compute_node_group_status)
@@ -345,7 +349,7 @@ let purchase_option_of_yojson (tree : t) path =
     | `String "CAPACITY_BLOCK" -> CAPACITY_BLOCK
     | `String "SPOT" -> SPOT
     | `String "ONDEMAND" -> ONDEMAND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PurchaseOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PurchaseOption")
      : purchase_option)
     : purchase_option)
@@ -393,8 +397,7 @@ let spot_allocation_strategy_of_yojson (tree : t) path =
     | `String "price-capacity-optimized" -> PRICE_CAPACITY_OPTIMIZED
     | `String "capacity-optimized" -> CAPACITY_OPTIMIZED
     | `String "lowest-price" -> LOWEST_PRICE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SpotAllocationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SpotAllocationStrategy")
      : spot_allocation_strategy)
     : spot_allocation_strategy)
@@ -450,7 +453,10 @@ let compute_node_group_of_yojson tree path =
        option_of_yojson (value_for_key purchase_option_of_yojson "purchaseOption") _list path;
      subnet_ids = value_for_key_or ~default:[] subnet_id_list_of_yojson "subnetIds" _list path;
      ami_id = option_of_yojson (value_for_key ami_id_of_yojson "amiId") _list path;
-     status = value_for_key compute_node_group_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : compute_node_group_status)
+         compute_node_group_status_of_yojson "status" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -567,7 +573,7 @@ let accounting_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "NONE" -> NONE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccountingMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccountingMode")
      : accounting_mode)
     : accounting_mode)
@@ -623,7 +629,7 @@ let cluster_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterStatus")
      : cluster_status)
     : cluster_status)
@@ -631,7 +637,7 @@ let cluster_status_of_yojson (tree : t) path =
 let scheduler_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SLURM" -> SLURM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SchedulerType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SchedulerType")
      : scheduler_type)
     : scheduler_type)
@@ -642,7 +648,10 @@ let scheduler_of_yojson tree path =
      version =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "version" _list path;
-     type_ = value_for_key scheduler_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduler_type)
+         scheduler_type_of_yojson "type" _list path;
    }
     : scheduler)
 
@@ -651,7 +660,7 @@ let size_of_yojson (tree : t) path =
     | `String "LARGE" -> LARGE
     | `String "MEDIUM" -> MEDIUM
     | `String "SMALL" -> SMALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Size" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Size")
      : size)
     : size)
@@ -687,7 +696,10 @@ let jwt_auth_of_yojson tree path =
 let accounting_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mode = value_for_key accounting_mode_of_yojson "mode" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : accounting_mode)
+         accounting_mode_of_yojson "mode" _list path;
      default_purge_time_in_days =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
@@ -698,7 +710,13 @@ let accounting_of_yojson tree path =
 
 let slurm_rest_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ mode = value_for_key slurm_rest_mode_of_yojson "mode" _list path } : slurm_rest)
+  ({
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : slurm_rest_mode)
+         slurm_rest_mode_of_yojson "mode" _list path;
+   }
+    : slurm_rest)
 
 let cluster_slurm_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -736,7 +754,7 @@ let network_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "IPV6" -> IPV6
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -758,7 +776,7 @@ let endpoint_type_of_yojson (tree : t) path =
     | `String "SLURMRESTD" -> SLURMRESTD
     | `String "SLURMDBD" -> SLURMDBD
     | `String "SLURMCTLD" -> SLURMCTLD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EndpointType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EndpointType")
      : endpoint_type)
     : endpoint_type)
@@ -780,7 +798,10 @@ let endpoint_of_yojson tree path =
      private_ip_address =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "privateIpAddress" _list path;
-     type_ = value_for_key endpoint_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : endpoint_type)
+         endpoint_type_of_yojson "type" _list path;
    }
     : endpoint)
 
@@ -800,8 +821,11 @@ let cluster_of_yojson tree path =
        option_of_yojson
          (value_for_key cluster_slurm_configuration_of_yojson "slurmConfiguration")
          _list path;
-     size = value_for_key size_of_yojson "size" _list path;
-     scheduler = value_for_key scheduler_of_yojson "scheduler" _list path;
+     size = value_for_key_or ~default:(Unknown_value "" : size) size_of_yojson "size" _list path;
+     scheduler =
+       value_for_key_or
+         ~default:({ version = ""; type_ = (Unknown_value "" : scheduler_type) } : scheduler)
+         scheduler_of_yojson "scheduler" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -811,7 +835,10 @@ let cluster_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          Smaws_Lib.Smithy_api.Json_deserializers.timestamp_iso_8601_of_yojson "createdAt" _list path;
-     status = value_for_key cluster_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cluster_status)
+         cluster_status_of_yojson "status" _list path;
      arn =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn"
          _list path;
@@ -880,7 +907,13 @@ let tag_resource_request_of_yojson tree path =
 
 let slurm_rest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ mode = value_for_key slurm_rest_mode_of_yojson "mode" _list path } : slurm_rest_request)
+  ({
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : slurm_rest_mode)
+         slurm_rest_mode_of_yojson "mode" _list path;
+   }
+    : slurm_rest_request)
 
 let shared_secret_of_yojson = string_of_yojson
 
@@ -890,7 +923,10 @@ let scheduler_request_of_yojson tree path =
      version =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "version" _list path;
-     type_ = value_for_key scheduler_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : scheduler_type)
+         scheduler_type_of_yojson "type" _list path;
    }
     : scheduler_request)
 
@@ -922,7 +958,10 @@ let register_compute_node_group_instance_request_of_yojson tree path =
 let queue_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key queue_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : queue_status)
+         queue_status_of_yojson "status" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1008,7 +1047,10 @@ let list_queues_request_of_yojson tree path =
 let compute_node_group_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key compute_node_group_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : compute_node_group_status)
+         compute_node_group_status_of_yojson "status" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1062,7 +1104,10 @@ let list_compute_node_groups_request_of_yojson tree path =
 let cluster_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key cluster_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : cluster_status)
+         cluster_status_of_yojson "status" _list path;
      modified_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1299,7 +1344,10 @@ let cluster_name_of_yojson = string_of_yojson
 let accounting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mode = value_for_key accounting_mode_of_yojson "mode" _list path;
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : accounting_mode)
+         accounting_mode_of_yojson "mode" _list path;
      default_purge_time_in_days =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
@@ -1351,8 +1399,12 @@ let create_cluster_request_of_yojson tree path =
            ({ network_type = None; security_group_ids = None; subnet_ids = None }
              : networking_request)
          networking_request_of_yojson "networking" _list path;
-     size = value_for_key size_of_yojson "size" _list path;
-     scheduler = value_for_key scheduler_request_of_yojson "scheduler" _list path;
+     size = value_for_key_or ~default:(Unknown_value "" : size) size_of_yojson "size" _list path;
+     scheduler =
+       value_for_key_or
+         ~default:
+           ({ version = ""; type_ = (Unknown_value "" : scheduler_type) } : scheduler_request)
+         scheduler_request_of_yojson "scheduler" _list path;
      cluster_name = value_for_key_or ~default:"" cluster_name_of_yojson "clusterName" _list path;
    }
     : create_cluster_request)

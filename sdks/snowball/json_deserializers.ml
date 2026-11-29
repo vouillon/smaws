@@ -50,7 +50,7 @@ let shipment_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "RETURNED" -> RETURNED
     | `String "RECEIVED" -> RECEIVED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShipmentState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShipmentState")
      : shipment_state)
     : shipment_state)
@@ -58,7 +58,10 @@ let shipment_state_of_yojson (tree : t) path =
 let update_job_shipment_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     shipment_state = value_for_key shipment_state_of_yojson "ShipmentState" _list path;
+     shipment_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : shipment_state)
+         shipment_state_of_yojson "ShipmentState" _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
     : update_job_shipment_state_request)
@@ -90,7 +93,7 @@ let job_state_of_yojson (tree : t) path =
     | `String "PreparingShipment" -> PREPARING_SHIPMENT
     | `String "PreparingAppliance" -> PREPARING_APPLIANCE
     | `String "New" -> NEW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobState")
      : job_state)
     : job_state)
@@ -126,7 +129,7 @@ let device_service_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "S3_ON_DEVICE_SERVICE" -> S3_ON_DEVICE_SERVICE
     | `String "NFS_ON_DEVICE_SERVICE" -> NFS_ON_DEVICE_SERVICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeviceServiceName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeviceServiceName")
      : device_service_name)
     : device_service_name)
@@ -136,7 +139,7 @@ let transfer_option_of_yojson (tree : t) path =
     | `String "LOCAL_USE" -> LOCAL_USE
     | `String "EXPORT" -> EXPORT
     | `String "IMPORT" -> IMPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TransferOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TransferOption")
      : transfer_option)
     : transfer_option)
@@ -220,7 +223,7 @@ let storage_limit_of_yojson = int_of_yojson
 let storage_unit_of_yojson (tree : t) path =
   ((match tree with
     | `String "TB" -> TB
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StorageUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StorageUnit")
      : storage_unit)
     : storage_unit)
@@ -299,7 +302,7 @@ let shipping_option_of_yojson (tree : t) path =
     | `String "EXPRESS" -> EXPRESS
     | `String "NEXT_DAY" -> NEXT_DAY
     | `String "SECOND_DAY" -> SECOND_DAY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShippingOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShippingOption")
      : shipping_option)
     : shipping_option)
@@ -317,7 +320,7 @@ let snowball_capacity_of_yojson (tree : t) path =
     | `String "T100" -> T100
     | `String "T80" -> T80
     | `String "T50" -> T50
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnowballCapacity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnowballCapacity")
      : snowball_capacity)
     : snowball_capacity)
@@ -459,7 +462,7 @@ let snowball_type_of_yojson (tree : t) path =
     | `String "EDGE_C" -> EDGE_C
     | `String "EDGE" -> EDGE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnowballType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnowballType")
      : snowball_type)
     : snowball_type)
@@ -470,7 +473,7 @@ let shipping_label_status_of_yojson (tree : t) path =
     | `String "Succeeded" -> SUCCEEDED
     | `String "TimedOut" -> TIMED_OUT
     | `String "InProgress" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShippingLabelStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShippingLabelStatus")
      : shipping_label_status)
     : shipping_label_status)
@@ -507,7 +510,7 @@ let service_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "EKS_ANYWHERE" -> EKS_ANYWHERE
     | `String "KUBERNETES" -> KUBERNETES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ServiceName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceName")
      : service_name)
     : service_name)
@@ -522,7 +525,7 @@ let remote_management_of_yojson (tree : t) path =
     | `String "NOT_INSTALLED" -> NOT_INSTALLED
     | `String "INSTALLED_AUTOSTART" -> INSTALLED_AUTOSTART
     | `String "INSTALLED_ONLY" -> INSTALLED_ONLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RemoteManagement" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RemoteManagement")
      : remote_management)
     : remote_management)
@@ -532,7 +535,7 @@ let long_term_pricing_type_of_yojson (tree : t) path =
     | `String "OneMonth" -> ONE_MONTH
     | `String "ThreeYear" -> THREE_YEAR
     | `String "OneYear" -> ONE_YEAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LongTermPricingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LongTermPricingType")
      : long_term_pricing_type)
     : long_term_pricing_type)
@@ -601,7 +604,10 @@ let list_service_versions_result_of_yojson tree path =
        option_of_yojson
          (value_for_key dependent_service_list_of_yojson "DependentServices")
          _list path;
-     service_name = value_for_key service_name_of_yojson "ServiceName" _list path;
+     service_name =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_name)
+         service_name_of_yojson "ServiceName" _list path;
      service_versions =
        value_for_key_or ~default:[] service_version_list_of_yojson "ServiceVersions" _list path;
    }
@@ -618,7 +624,10 @@ let list_service_versions_request_of_yojson tree path =
        option_of_yojson
          (value_for_key dependent_service_list_of_yojson "DependentServices")
          _list path;
-     service_name = value_for_key service_name_of_yojson "ServiceName" _list path;
+     service_name =
+       value_for_key_or
+         ~default:(Unknown_value "" : service_name)
+         service_name_of_yojson "ServiceName" _list path;
    }
     : list_service_versions_request)
 
@@ -631,7 +640,7 @@ let address_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWS_SHIP" -> AWS_SHIP
     | `String "CUST_PICKUP" -> CUST_PICKUP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AddressType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AddressType")
      : address_type)
     : address_type)
@@ -702,7 +711,7 @@ let job_type_of_yojson (tree : t) path =
     | `String "LOCAL_USE" -> LOCAL_USE
     | `String "EXPORT" -> EXPORT
     | `String "IMPORT" -> IMPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobType")
      : job_type)
     : job_type)
@@ -776,7 +785,7 @@ let cluster_state_of_yojson (tree : t) path =
     | `String "InUse" -> IN_USE
     | `String "Pending" -> PENDING
     | `String "AwaitingQuorum" -> AWAITING_QUORUM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterState")
      : cluster_state)
     : cluster_state)
@@ -875,7 +884,7 @@ let impact_level_of_yojson (tree : t) path =
     | `String "IL5" -> IL5
     | `String "IL4" -> IL4
     | `String "IL2" -> IL2
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImpactLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImpactLevel")
      : impact_level)
     : impact_level)
@@ -1119,13 +1128,18 @@ let create_long_term_pricing_result_of_yojson tree path =
 let create_long_term_pricing_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     snowball_type = value_for_key snowball_type_of_yojson "SnowballType" _list path;
+     snowball_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : snowball_type)
+         snowball_type_of_yojson "SnowballType" _list path;
      is_long_term_pricing_auto_renew =
        option_of_yojson
          (value_for_key java_boolean_of_yojson "IsLongTermPricingAutoRenew")
          _list path;
      long_term_pricing_type =
-       value_for_key long_term_pricing_type_of_yojson "LongTermPricingType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : long_term_pricing_type)
+         long_term_pricing_type_of_yojson "LongTermPricingType" _list path;
    }
     : create_long_term_pricing_request)
 
@@ -1212,8 +1226,14 @@ let create_cluster_request_of_yojson tree path =
        option_of_yojson (value_for_key address_id_of_yojson "ForwardingAddressId") _list path;
      notification =
        option_of_yojson (value_for_key notification_of_yojson "Notification") _list path;
-     shipping_option = value_for_key shipping_option_of_yojson "ShippingOption" _list path;
-     snowball_type = value_for_key snowball_type_of_yojson "SnowballType" _list path;
+     shipping_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : shipping_option)
+         shipping_option_of_yojson "ShippingOption" _list path;
+     snowball_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : snowball_type)
+         snowball_type_of_yojson "SnowballType" _list path;
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
      kms_key_ar_n = option_of_yojson (value_for_key kms_key_ar_n_of_yojson "KmsKeyARN") _list path;
      address_id = value_for_key_or ~default:"" address_id_of_yojson "AddressId" _list path;
@@ -1223,7 +1243,10 @@ let create_cluster_request_of_yojson tree path =
          (value_for_key on_device_service_configuration_of_yojson "OnDeviceServiceConfiguration")
          _list path;
      resources = option_of_yojson (value_for_key job_resource_of_yojson "Resources") _list path;
-     job_type = value_for_key job_type_of_yojson "JobType" _list path;
+     job_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : job_type)
+         job_type_of_yojson "JobType" _list path;
    }
     : create_cluster_request)
 

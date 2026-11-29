@@ -4,6 +4,7 @@ type nonrec workflow_step_type =
   | TAG [@ocaml.doc ""]
   | CUSTOM [@ocaml.doc ""]
   | COPY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec workflow_step_name = string [@@ocaml.doc ""]
@@ -55,7 +56,11 @@ type nonrec input_file_location = {
 }
 [@@ocaml.doc "Specifies the location for the file that's being processed."]
 
-type nonrec overwrite_existing = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec overwrite_existing =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec source_file_location = string [@@ocaml.doc ""]
 
@@ -163,7 +168,10 @@ type nonrec tag_step_details = {
   "Each step type has its own [StepDetails] structure.\n\n\
   \ The key/value pairs used to tag a file during the execution of a workflow step."]
 
-type nonrec encryption_type = PGP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encryption_type =
+  | PGP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec decrypt_step_details = {
   destination_file_location : input_file_location;
@@ -301,6 +309,7 @@ type nonrec workflow_description = string [@@ocaml.doc ""]
 type nonrec web_app_vpc_endpoint_ip_address_type =
   | DUALSTACK [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_id = string [@@ocaml.doc ""]
@@ -343,6 +352,8 @@ type nonrec web_app_units =
          connections, or the number of user sessions on your web app at the same time.\n\n\
         \ Each increment allows an additional 250 concurrent sessions: a value of [1] sets the \
          number of concurrent sessions to 250; [2] sets a value of 500, and so on."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains an integer value that represents the value for number of concurrent connections or the \
    user sessions on your web app."]
@@ -370,20 +381,31 @@ type nonrec web_app_identity_provider_details =
       [@ocaml.doc
         "A structure that describes the values to use for the IAM Identity Center settings when \
          you create a web app."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A union that contains the {!type-identity_center_config} object."]
 
 type nonrec web_app_id = string [@@ocaml.doc ""]
 
 type nonrec web_app_favicon_file = bytes [@@ocaml.doc ""]
 
-type nonrec web_app_endpoint_type = VPC [@ocaml.doc ""] | PUBLIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec web_app_endpoint_type =
+  | VPC [@ocaml.doc ""]
+  | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec web_app_endpoint_policy = STANDARD [@ocaml.doc ""] | FIPS [@ocaml.doc ""]
+type nonrec web_app_endpoint_policy =
+  | STANDARD [@ocaml.doc ""]
+  | FIPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec web_app_endpoint_details =
   | Vpc of web_app_vpc_config
       [@ocaml.doc "The VPC configuration for hosting the web app endpoint within a VPC."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains the endpoint configuration for a web app, including VPC settings when the endpoint is \
    hosted within a VPC."]
@@ -456,6 +478,8 @@ type nonrec update_web_app_identity_provider_details =
       [@ocaml.doc
         "A structure that describes the values to use for the IAM Identity Center settings when \
          you update a web app."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A union that contains the {!type-update_web_app_identity_center_config} object."]
 
 type nonrec update_web_app_endpoint_details =
@@ -463,6 +487,8 @@ type nonrec update_web_app_endpoint_details =
       [@ocaml.doc
         "The VPC configuration details for updating a web app endpoint hosted within a VPC. This \
          includes the subnet IDs for endpoint deployment."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains the endpoint configuration details for updating a web app, including VPC settings for \
    endpoints hosted within a VPC."]
@@ -562,13 +588,21 @@ type nonrec update_user_response = {
 
 type nonrec home_directory = string [@@ocaml.doc ""]
 
-type nonrec home_directory_type = LOGICAL [@ocaml.doc ""] | PATH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec home_directory_type =
+  | LOGICAL [@ocaml.doc ""]
+  | PATH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec map_entry = string [@@ocaml.doc ""]
 
 type nonrec map_target = string [@@ocaml.doc ""]
 
-type nonrec map_type = DIRECTORY [@ocaml.doc ""] | FILE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec map_type =
+  | DIRECTORY [@ocaml.doc ""]
+  | FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec home_directory_map_entry = {
   type_ : map_type option;
@@ -719,12 +753,19 @@ type nonrec tls_session_resumption_mode =
   | ENFORCED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec set_stat_option = ENABLE_NO_OP [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""]
+type nonrec set_stat_option =
+  | ENABLE_NO_OP [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec as2_transport = HTTP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec as2_transport =
+  | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec as2_transports = as2_transport list [@@ocaml.doc ""]
 
@@ -894,6 +935,7 @@ type nonrec endpoint_type =
   | VPC_ENDPOINT [@ocaml.doc ""]
   | VPC [@ocaml.doc ""]
   | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec host_key = string [@@ocaml.doc ""]
@@ -907,6 +949,7 @@ type nonrec sftp_authentication_methods =
   | PUBLIC_KEY_OR_PASSWORD [@ocaml.doc ""]
   | PUBLIC_KEY [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec identity_provider_details = {
@@ -951,6 +994,7 @@ type nonrec protocol =
   | FTPS [@ocaml.doc ""]
   | FTP [@ocaml.doc ""]
   | SFTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protocols = protocol list [@@ocaml.doc ""]
@@ -961,7 +1005,10 @@ type nonrec arn = string [@@ocaml.doc ""]
 
 type nonrec structured_log_destinations = arn list [@@ocaml.doc ""]
 
-type nonrec directory_listing_optimization = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec directory_listing_optimization =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Indicates whether optimization to directory listing on S3 servers is used. Disabled by default \
    for compatibility."]
@@ -979,13 +1026,18 @@ type nonrec s3_storage_options = {
 }
 [@@ocaml.doc "The Amazon S3 storage options that are configured for your server."]
 
-type nonrec ip_address_type = DUALSTACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_type =
+  | DUALSTACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec identity_provider_type =
   | AWS_LAMBDA [@ocaml.doc ""]
   | AWS_DIRECTORY_SERVICE [@ocaml.doc ""]
   | API_GATEWAY [@ocaml.doc ""]
   | SERVICE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which allows \
    you to store and access user credentials within the Transfer Family service.\n\n\
@@ -1286,7 +1338,11 @@ type nonrec update_connector_response = {
 
 type nonrec message_subject = string [@@ocaml.doc ""]
 
-type nonrec compression_enum = DISABLED [@ocaml.doc ""] | ZLIB [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compression_enum =
+  | DISABLED [@ocaml.doc ""]
+  | ZLIB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec encryption_alg =
   | NONE [@ocaml.doc ""]
@@ -1294,6 +1350,7 @@ type nonrec encryption_alg =
   | AES256_CBC [@ocaml.doc ""]
   | AES192_CBC [@ocaml.doc ""]
   | AES128_CBC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec signing_alg =
@@ -1302,6 +1359,7 @@ type nonrec signing_alg =
   | SHA512 [@ocaml.doc ""]
   | SHA384 [@ocaml.doc ""]
   | SHA256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mdn_signing_alg =
@@ -1311,14 +1369,22 @@ type nonrec mdn_signing_alg =
   | SHA512 [@ocaml.doc ""]
   | SHA384 [@ocaml.doc ""]
   | SHA256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec mdn_response = ASYNC [@ocaml.doc ""] | NONE [@ocaml.doc ""] | SYNC [@ocaml.doc ""]
+type nonrec mdn_response =
+  | ASYNC [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | SYNC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec as2_connector_secret_id = string [@@ocaml.doc ""]
 
-type nonrec preserve_content_type = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec preserve_content_type =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec as2_async_mdn_server_ids = server_id list [@@ocaml.doc ""]
@@ -1481,11 +1547,16 @@ type nonrec update_connector_egress_config =
       [@ocaml.doc
         "VPC_LATTICE configuration updates for the connector. Use this to modify the Resource \
          Configuration ARN or port number for VPC-based connectivity."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Structure for updating the egress configuration of an existing connector. Allows modification \
    of how traffic is routed from the connector to the SFTP server, including VPC_LATTICE settings."]
 
-type nonrec connectors_ip_address_type = DUALSTACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""]
+type nonrec connectors_ip_address_type =
+  | DUALSTACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_connector_request = {
@@ -1581,13 +1652,22 @@ type nonrec update_agreement_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec agreement_status_type = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec agreement_status_type =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec preserve_filename_type = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec preserve_filename_type =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec enforce_message_signing_type = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec enforce_message_signing_type =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_directories_type = {
@@ -1802,6 +1882,7 @@ type nonrec transfer_table_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec response = string [@@ocaml.doc ""]
@@ -2049,7 +2130,10 @@ type nonrec execution_id = string [@@ocaml.doc ""]
 
 type nonrec callback_token = string [@@ocaml.doc ""]
 
-type nonrec custom_step_status = FAILURE [@ocaml.doc ""] | SUCCESS [@ocaml.doc ""]
+type nonrec custom_step_status =
+  | FAILURE [@ocaml.doc ""]
+  | SUCCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec send_workflow_step_state_request = {
@@ -2293,6 +2377,7 @@ type nonrec execution_status =
   | EXCEPTION [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec listed_execution = {
@@ -2477,10 +2562,16 @@ type nonrec security_policy_option = string [@@ocaml.doc ""]
 
 type nonrec security_policy_options = security_policy_option list [@@ocaml.doc ""]
 
-type nonrec security_policy_resource_type = CONNECTOR [@ocaml.doc ""] | SERVER [@ocaml.doc ""]
+type nonrec security_policy_resource_type =
+  | CONNECTOR [@ocaml.doc ""]
+  | SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec security_policy_protocol = FTPS [@ocaml.doc ""] | SFTP [@ocaml.doc ""]
+type nonrec security_policy_protocol =
+  | FTPS [@ocaml.doc ""]
+  | SFTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec security_policy_protocols = security_policy_protocol list [@@ocaml.doc ""]
@@ -2604,6 +2695,7 @@ type nonrec execution_error_type =
   | THROTTLED [@ocaml.doc ""]
   | CUSTOM_STEP_FAILED [@ocaml.doc ""]
   | PERMISSION_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execution_error_message = string [@@ocaml.doc ""]
@@ -2940,6 +3032,7 @@ type nonrec state =
   | STARTING [@ocaml.doc ""]
   | ONLINE [@ocaml.doc ""]
   | OFFLINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Describes the condition of a file transfer protocol-enabled server with respect to its ability \
    to perform file operations. There are six possible states: [OFFLINE], [ONLINE], [STARTING], \
@@ -2980,7 +3073,11 @@ type nonrec service_managed_egress_ip_addresses = service_managed_egress_ip_addr
 
 type nonrec server_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec profile_type = PARTNER [@ocaml.doc ""] | LOCAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec profile_type =
+  | PARTNER [@ocaml.doc ""]
+  | LOCAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec profile_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -3064,7 +3161,11 @@ type nonrec listed_user = {
 
 type nonrec listed_users = listed_user list [@@ocaml.doc ""]
 
-type nonrec domain = EFS [@ocaml.doc ""] | S3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec domain =
+  | EFS [@ocaml.doc ""]
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec listed_server = {
   user_count : user_count option;
@@ -3157,17 +3258,20 @@ type nonrec certificate_usage_type =
   | TLS [@ocaml.doc ""]
   | ENCRYPTION [@ocaml.doc ""]
   | SIGNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_status_type =
   | INACTIVE [@ocaml.doc ""]
   | PENDING_ROTATION [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_type =
   | CERTIFICATE_WITH_PRIVATE_KEY [@ocaml.doc ""]
   | CERTIFICATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec listed_certificate = {
@@ -3527,6 +3631,8 @@ type nonrec described_web_app_identity_provider_details =
       [@ocaml.doc
         "Returns a structure for your identity provider details. This structure contains the \
          instance ARN and role being used for the web app."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Returns a structure that contains the identity provider details for your web app."]
 
 type nonrec described_web_app_endpoint_details =
@@ -3534,6 +3640,8 @@ type nonrec described_web_app_endpoint_details =
       [@ocaml.doc
         "The VPC configuration details when the web app endpoint is hosted within a VPC. This \
          includes the VPC ID, subnet IDs, and VPC endpoint ID."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains the endpoint configuration details for a web app, including VPC configuration when the \
    endpoint is hosted within a VPC."]
@@ -3898,11 +4006,16 @@ type nonrec described_connector_egress_config =
       [@ocaml.doc
         "VPC_LATTICE configuration details in the response, showing the current Resource \
          Configuration ARN and port settings for VPC-based connectivity."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Response structure containing the current egress configuration details for the connector. Shows \
    how traffic is currently routed from the connector to the SFTP server."]
 
-type nonrec connector_egress_type = VPC_LATTICE [@ocaml.doc ""] | SERVICE_MANAGED [@ocaml.doc ""]
+type nonrec connector_egress_type =
+  | VPC_LATTICE [@ocaml.doc ""]
+  | SERVICE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connector_error_message = string [@@ocaml.doc ""]
@@ -3911,6 +4024,7 @@ type nonrec connector_status =
   | PENDING [@ocaml.doc ""]
   | ERRORED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec described_connector = {
@@ -4755,6 +4869,8 @@ type nonrec connector_egress_config =
         "VPC_LATTICE configuration for routing connector traffic through customer VPCs. Enables \
          private connectivity to SFTP servers without requiring public internet access or complex \
          network configurations."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Configuration structure that defines how traffic is routed from the connector to the SFTP \
    server. Contains VPC Lattice settings when using VPC_LATTICE egress type for private \

@@ -6,7 +6,7 @@ let foo_union_of_yojson (tree : t) path =
   (match key with
    | "integer" -> Integer (Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson value_ path)
    | "string" -> String (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "FooUnion" unknown)
+   | unknown -> Unknown_value unknown
     : foo_union)
 
 let union_set_of_yojson tree path = list_of_yojson foo_union_of_yojson tree path
@@ -88,7 +88,7 @@ let integer_enum_of_yojson (tree : t) path =
     | `Int 3 -> C
     | `Int 2 -> B
     | `Int 1 -> A
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IntegerEnum" value)
+    | `Int value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IntegerEnum")
      : integer_enum)
     : integer_enum)
@@ -111,7 +111,7 @@ let foo_enum_of_yojson (tree : t) path =
     | `String "Bar" -> BAR
     | `String "Baz" -> BAZ
     | `String "Foo" -> FOO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FooEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FooEnum")
      : foo_enum)
     : foo_enum)

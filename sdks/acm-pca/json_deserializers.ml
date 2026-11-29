@@ -8,7 +8,7 @@ let validity_period_type_of_yojson (tree : t) path =
     | `String "DAYS" -> DAYS
     | `String "ABSOLUTE" -> ABSOLUTE
     | `String "END_DATE" -> END_DATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ValidityPeriodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidityPeriodType")
      : validity_period_type)
     : validity_period_type)
@@ -18,7 +18,10 @@ let positive_long_of_yojson = long_of_yojson
 let validity_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key validity_period_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : validity_period_type)
+         validity_period_type_of_yojson "Type" _list path;
      value = value_for_key_or ~default:0L positive_long_of_yojson "Value" _list path;
    }
     : validity)
@@ -33,7 +36,7 @@ let s3_object_acl_of_yojson (tree : t) path =
   ((match tree with
     | `String "BUCKET_OWNER_FULL_CONTROL" -> BUCKET_OWNER_FULL_CONTROL
     | `String "PUBLIC_READ" -> PUBLIC_READ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "S3ObjectAcl" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3ObjectAcl")
      : s3_object_acl)
     : s3_object_acl)
@@ -49,7 +52,7 @@ let crl_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PARTITIONED" -> PARTITIONED
     | `String "COMPLETE" -> COMPLETE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CrlType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CrlType")
      : crl_type)
     : crl_type)
@@ -106,8 +109,7 @@ let certificate_authority_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "PENDING_CERTIFICATE" -> PENDING_CERTIFICATE
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CertificateAuthorityStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateAuthorityStatus")
      : certificate_authority_status)
     : certificate_authority_status)
@@ -223,7 +225,7 @@ let signing_algorithm_of_yojson (tree : t) path =
     | `String "SHA512WITHECDSA" -> SHA512WITHECDSA
     | `String "SHA384WITHECDSA" -> SHA384WITHECDSA
     | `String "SHA256WITHECDSA" -> SHA256WITHECDSA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SigningAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SigningAlgorithm")
      : signing_algorithm)
     : signing_algorithm)
@@ -241,7 +243,7 @@ let revocation_reason_of_yojson (tree : t) path =
     | `String "CERTIFICATE_AUTHORITY_COMPROMISE" -> CERTIFICATE_AUTHORITY_COMPROMISE
     | `String "KEY_COMPROMISE" -> KEY_COMPROMISE
     | `String "UNSPECIFIED" -> UNSPECIFIED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RevocationReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RevocationReason")
      : revocation_reason)
     : revocation_reason)
@@ -249,7 +251,10 @@ let revocation_reason_of_yojson (tree : t) path =
 let revoke_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     revocation_reason = value_for_key revocation_reason_of_yojson "RevocationReason" _list path;
+     revocation_reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : revocation_reason)
+         revocation_reason_of_yojson "RevocationReason" _list path;
      certificate_serial =
        value_for_key_or ~default:"" string128_of_yojson "CertificateSerial" _list path;
      certificate_authority_arn =
@@ -294,7 +299,7 @@ let resource_owner_of_yojson (tree : t) path =
   ((match tree with
     | `String "OTHER_ACCOUNTS" -> OTHER_ACCOUNTS
     | `String "SELF" -> SELF
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceOwner" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceOwner")
      : resource_owner)
     : resource_owner)
@@ -323,7 +328,7 @@ let principal_of_yojson = string_of_yojson
 let policy_qualifier_id_of_yojson (tree : t) path =
   ((match tree with
     | `String "CPS" -> CPS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyQualifierId" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyQualifierId")
      : policy_qualifier_id)
     : policy_qualifier_id)
@@ -336,7 +341,9 @@ let policy_qualifier_info_of_yojson tree path =
          ~default:({ cps_uri = "" } : qualifier)
          qualifier_of_yojson "Qualifier" _list path;
      policy_qualifier_id =
-       value_for_key policy_qualifier_id_of_yojson "PolicyQualifierId" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_qualifier_id)
+         policy_qualifier_id_of_yojson "PolicyQualifierId" _list path;
    }
     : policy_qualifier_info)
 
@@ -364,7 +371,7 @@ let action_type_of_yojson (tree : t) path =
     | `String "ListPermissions" -> ListPermissions
     | `String "GetCertificate" -> GetCertificate
     | `String "IssueCertificate" -> IssueCertificate
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionType")
      : action_type)
     : action_type)
@@ -461,8 +468,7 @@ let certificate_authority_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SUBORDINATE" -> SUBORDINATE
     | `String "ROOT" -> ROOT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CertificateAuthorityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateAuthorityType")
      : certificate_authority_type)
     : certificate_authority_type)
@@ -472,7 +478,7 @@ let failure_reason_of_yojson (tree : t) path =
     | `String "OTHER" -> OTHER
     | `String "UNSUPPORTED_ALGORITHM" -> UNSUPPORTED_ALGORITHM
     | `String "REQUEST_TIMED_OUT" -> REQUEST_TIMED_OUT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FailureReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailureReason")
      : failure_reason)
     : failure_reason)
@@ -489,7 +495,7 @@ let key_algorithm_of_yojson (tree : t) path =
     | `String "RSA_4096" -> RSA_4096
     | `String "RSA_3072" -> RSA_3072
     | `String "RSA_2048" -> RSA_2048
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyAlgorithm")
      : key_algorithm)
     : key_algorithm)
@@ -566,7 +572,7 @@ let access_method_type_of_yojson (tree : t) path =
     | `String "RESOURCE_PKI_NOTIFY" -> RESOURCE_PKI_NOTIFY
     | `String "RESOURCE_PKI_MANIFEST" -> RESOURCE_PKI_MANIFEST
     | `String "CA_REPOSITORY" -> CA_REPOSITORY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AccessMethodType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessMethodType")
      : access_method_type)
     : access_method_type)
@@ -675,8 +681,14 @@ let certificate_authority_configuration_of_yojson tree path =
             }
              : asn1_subject)
          asn1_subject_of_yojson "Subject" _list path;
-     signing_algorithm = value_for_key signing_algorithm_of_yojson "SigningAlgorithm" _list path;
-     key_algorithm = value_for_key key_algorithm_of_yojson "KeyAlgorithm" _list path;
+     signing_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_algorithm)
+         signing_algorithm_of_yojson "SigningAlgorithm" _list path;
+     key_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "KeyAlgorithm" _list path;
    }
     : certificate_authority_configuration)
 
@@ -685,8 +697,7 @@ let key_storage_security_standard_of_yojson (tree : t) path =
     | `String "CCPC_LEVEL_1_OR_HIGHER" -> CCPC_LEVEL_1_OR_HIGHER
     | `String "FIPS_140_2_LEVEL_3_OR_HIGHER" -> FIPS_140_2_LEVEL_3_OR_HIGHER
     | `String "FIPS_140_2_LEVEL_2_OR_HIGHER" -> FIPS_140_2_LEVEL_2_OR_HIGHER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyStorageSecurityStandard" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyStorageSecurityStandard")
      : key_storage_security_standard)
     : key_storage_security_standard)
@@ -695,8 +706,7 @@ let certificate_authority_usage_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "SHORT_LIVED_CERTIFICATE" -> SHORT_LIVED_CERTIFICATE
     | `String "GENERAL_PURPOSE" -> GENERAL_PURPOSE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CertificateAuthorityUsageMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateAuthorityUsageMode")
      : certificate_authority_usage_mode)
     : certificate_authority_usage_mode)
@@ -782,8 +792,7 @@ let extended_key_usage_type_of_yojson (tree : t) path =
     | `String "CODE_SIGNING" -> CODE_SIGNING
     | `String "CLIENT_AUTH" -> CLIENT_AUTH
     | `String "SERVER_AUTH" -> SERVER_AUTH
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExtendedKeyUsageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExtendedKeyUsageType")
      : extended_key_usage_type)
     : extended_key_usage_type)
@@ -861,9 +870,15 @@ let issue_certificate_request_of_yojson tree path =
        option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
      validity_not_before =
        option_of_yojson (value_for_key validity_of_yojson "ValidityNotBefore") _list path;
-     validity = value_for_key validity_of_yojson "Validity" _list path;
+     validity =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : validity_period_type); value = 0L } : validity)
+         validity_of_yojson "Validity" _list path;
      template_arn = option_of_yojson (value_for_key arn_of_yojson "TemplateArn") _list path;
-     signing_algorithm = value_for_key signing_algorithm_of_yojson "SigningAlgorithm" _list path;
+     signing_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_algorithm)
+         signing_algorithm_of_yojson "SigningAlgorithm" _list path;
      csr = value_for_key_or ~default:Stdlib.Bytes.empty csr_blob_of_yojson "Csr" _list path;
      certificate_authority_arn =
        value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
@@ -983,7 +998,7 @@ let audit_report_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCESS" -> SUCCESS
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AuditReportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuditReportStatus")
      : audit_report_status)
     : audit_report_status)
@@ -1075,14 +1090,43 @@ let create_certificate_authority_request_of_yojson tree path =
      idempotency_token =
        option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
      certificate_authority_type =
-       value_for_key certificate_authority_type_of_yojson "CertificateAuthorityType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : certificate_authority_type)
+         certificate_authority_type_of_yojson "CertificateAuthorityType" _list path;
      revocation_configuration =
        option_of_yojson
          (value_for_key revocation_configuration_of_yojson "RevocationConfiguration")
          _list path;
      certificate_authority_configuration =
-       value_for_key certificate_authority_configuration_of_yojson
-         "CertificateAuthorityConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              csr_extensions = None;
+              subject =
+                ({
+                   custom_attributes = None;
+                   generation_qualifier = None;
+                   pseudonym = None;
+                   initials = None;
+                   given_name = None;
+                   surname = None;
+                   title = None;
+                   locality = None;
+                   serial_number = None;
+                   common_name = None;
+                   state = None;
+                   distinguished_name_qualifier = None;
+                   organizational_unit = None;
+                   organization = None;
+                   country = None;
+                 }
+                  : asn1_subject);
+              signing_algorithm = (Unknown_value "" : signing_algorithm);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+            }
+             : certificate_authority_configuration)
+         certificate_authority_configuration_of_yojson "CertificateAuthorityConfiguration" _list
+         path;
    }
     : create_certificate_authority_request)
 
@@ -1099,8 +1143,7 @@ let audit_report_response_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "CSV" -> CSV
     | `String "JSON" -> JSON
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AuditReportResponseFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AuditReportResponseFormat")
      : audit_report_response_format)
     : audit_report_response_format)
@@ -1109,7 +1152,9 @@ let create_certificate_authority_audit_report_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      audit_report_response_format =
-       value_for_key audit_report_response_format_of_yojson "AuditReportResponseFormat" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : audit_report_response_format)
+         audit_report_response_format_of_yojson "AuditReportResponseFormat" _list path;
      s3_bucket_name =
        value_for_key_or ~default:"" s3_bucket_name_of_yojson "S3BucketName" _list path;
      certificate_authority_arn =

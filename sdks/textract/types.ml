@@ -15,7 +15,10 @@ type nonrec warning = {
 
 type nonrec warnings = warning list [@@ocaml.doc ""]
 
-type nonrec value_type = DATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec value_type =
+  | DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
 
@@ -39,11 +42,16 @@ type nonrec feature_type =
   | QUERIES [@ocaml.doc ""]
   | FORMS [@ocaml.doc ""]
   | TABLES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec feature_types = feature_type list [@@ocaml.doc ""]
 
-type nonrec auto_update = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auto_update =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_adapter_response = {
   auto_update : auto_update option;
@@ -582,6 +590,7 @@ type nonrec adapter_version_status =
   | DEPRECATED [@ocaml.doc ""]
   | AT_RISK [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec adapter_version_status_message = string [@@ocaml.doc ""]
@@ -696,6 +705,7 @@ type nonrec job_status =
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec page_list = u_integer list [@@ocaml.doc ""]
@@ -800,7 +810,10 @@ type nonrec page_classification = {
    regarding the predicted type/class of a document's page and the page number that the Page \
    object was detected on."]
 
-type nonrec selection_status = NOT_SELECTED [@ocaml.doc ""] | SELECTED [@ocaml.doc ""]
+type nonrec selection_status =
+  | NOT_SELECTED [@ocaml.doc ""]
+  | SELECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec float_ = float [@@ocaml.doc ""]
@@ -1016,9 +1029,14 @@ type nonrec block_type =
   | LINE [@ocaml.doc ""]
   | PAGE [@ocaml.doc ""]
   | KEY_VALUE_SET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec text_type = PRINTED [@ocaml.doc ""] | HANDWRITING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec text_type =
+  | PRINTED [@ocaml.doc ""]
+  | HANDWRITING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec relationship_type =
   | TABLE_FOOTER [@ocaml.doc ""]
@@ -1030,6 +1048,7 @@ type nonrec relationship_type =
   | COMPLEX_FEATURES [@ocaml.doc ""]
   | CHILD [@ocaml.doc ""]
   | VALUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec id_list = non_empty_string list [@@ocaml.doc ""]
@@ -1072,6 +1091,7 @@ type nonrec entity_type =
   | COLUMN_HEADER [@ocaml.doc ""]
   | VALUE [@ocaml.doc ""]
   | KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_types = entity_type list [@@ocaml.doc ""]
@@ -1776,6 +1796,7 @@ type nonrec flow_definition_arn = string [@@ocaml.doc ""]
 type nonrec content_classifier =
   | FREE_OF_ADULT_CONTENT [@ocaml.doc ""]
   | FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec content_classifiers = content_classifier list [@@ocaml.doc ""]

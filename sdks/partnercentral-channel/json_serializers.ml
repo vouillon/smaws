@@ -5,6 +5,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | BUSINESS_VALIDATION_FAILED -> `String "BUSINESS_VALIDATION_FAILED"
   | REQUEST_VALIDATION_FAILED -> `String "REQUEST_VALIDATION_FAILED"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -54,6 +55,7 @@ let coverage_to_yojson (x : coverage) =
   match x with
   | MANAGEMENT_ACCOUNT_ONLY -> `String "MANAGEMENT_ACCOUNT_ONLY"
   | ENTIRE_ORGANIZATION -> `String "ENTIRE_ORGANIZATION"
+  | Unknown_value v -> `String v
 
 let account_id_to_yojson = string_to_yojson
 
@@ -69,6 +71,7 @@ let provider_to_yojson (x : provider) =
   match x with
   | DISTRIBUTION_SELLER -> `String "DISTRIBUTION_SELLER"
   | DISTRIBUTOR -> `String "DISTRIBUTOR"
+  | Unknown_value v -> `String v
 
 let partner_led_support_to_yojson (x : partner_led_support) =
   assoc_to_yojson
@@ -95,6 +98,7 @@ let support_plan_to_yojson (x : support_plan) =
       assoc_to_yojson [ ("partnerLedSupport", Some (partner_led_support_to_yojson arg)) ]
   | ResoldEnterprise arg ->
       assoc_to_yojson [ ("resoldEnterprise", Some (resold_enterprise_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "support_plan: Unknown_value has no value to serialise"
 
 let update_relationship_request_to_yojson (x : update_relationship_request) =
   assoc_to_yojson
@@ -213,10 +217,13 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
     ]
 
 let start_service_period_type_sort_name_to_yojson (x : start_service_period_type_sort_name) =
-  match x with UPDATED_AT -> `String "UpdatedAt"
+  match x with UPDATED_AT -> `String "UpdatedAt" | Unknown_value v -> `String v
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with DESCENDING -> `String "Descending" | ASCENDING -> `String "Ascending"
+  match x with
+  | DESCENDING -> `String "Descending"
+  | ASCENDING -> `String "Ascending"
+  | Unknown_value v -> `String v
 
 let start_service_period_type_sort_to_yojson (x : start_service_period_type_sort) =
   assoc_to_yojson
@@ -229,6 +236,7 @@ let service_period_type_to_yojson (x : service_period_type) =
   match x with
   | FIXED_COMMITMENT_PERIOD -> `String "FIXED_COMMITMENT_PERIOD"
   | MINIMUM_NOTICE_PERIOD -> `String "MINIMUM_NOTICE_PERIOD"
+  | Unknown_value v -> `String v
 
 let service_period_type_list_to_yojson tree = list_to_yojson service_period_type_to_yojson tree
 
@@ -281,9 +289,10 @@ let sector_to_yojson (x : sector) =
   | GOVERNMENT_EXCEPTION -> `String "GOVERNMENT_EXCEPTION"
   | GOVERNMENT -> `String "GOVERNMENT"
   | COMMERCIAL -> `String "COMMERCIAL"
+  | Unknown_value v -> `String v
 
 let revoke_service_period_type_sort_name_to_yojson (x : revoke_service_period_type_sort_name) =
-  match x with UPDATED_AT -> `String "UpdatedAt"
+  match x with UPDATED_AT -> `String "UpdatedAt" | Unknown_value v -> `String v
 
 let revoke_service_period_type_sort_to_yojson (x : revoke_service_period_type_sort) =
   assoc_to_yojson
@@ -324,12 +333,14 @@ let resale_account_model_to_yojson (x : resale_account_model) =
   | SOLUTION_PROVIDER -> `String "SOLUTION_PROVIDER"
   | END_CUSTOMER -> `String "END_CUSTOMER"
   | DISTRIBUTOR -> `String "DISTRIBUTOR"
+  | Unknown_value v -> `String v
 
 let association_type_to_yojson (x : association_type) =
   match x with
   | INTERNAL -> `String "INTERNAL"
   | END_CUSTOMER -> `String "END_CUSTOMER"
   | DOWNSTREAM_SELLER -> `String "DOWNSTREAM_SELLER"
+  | Unknown_value v -> `String v
 
 let relationship_summary_to_yojson (x : relationship_summary) =
   assoc_to_yojson
@@ -382,6 +393,7 @@ let handshake_status_to_yojson (x : handshake_status) =
   | REJECTED -> `String "REJECTED"
   | ACCEPTED -> `String "ACCEPTED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let reject_channel_handshake_detail_to_yojson (x : reject_channel_handshake_detail) =
   assoc_to_yojson
@@ -409,7 +421,7 @@ let reject_channel_handshake_request_to_yojson (x : reject_channel_handshake_req
 
 let program_management_account_type_sort_name_to_yojson
     (x : program_management_account_type_sort_name) =
-  match x with UPDATED_AT -> `String "UpdatedAt"
+  match x with UPDATED_AT -> `String "UpdatedAt" | Unknown_value v -> `String v
 
 let program_management_account_type_sort_to_yojson (x : program_management_account_type_sort) =
   assoc_to_yojson
@@ -423,6 +435,7 @@ let program_to_yojson (x : program) =
   | DISTRIBUTION_SELLER -> `String "DISTRIBUTION_SELLER"
   | DISTRIBUTION -> `String "DISTRIBUTION"
   | SOLUTION_PROVIDER -> `String "SOLUTION_PROVIDER"
+  | Unknown_value v -> `String v
 
 let program_list_to_yojson tree = list_to_yojson program_to_yojson tree
 
@@ -435,6 +448,7 @@ let program_management_account_status_to_yojson (x : program_management_account_
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let program_management_account_summary_to_yojson (x : program_management_account_summary) =
   assoc_to_yojson
@@ -478,12 +492,15 @@ let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request
   assoc_to_yojson [ ("resourceArn", Some (taggable_arn_to_yojson x.resource_arn)) ]
 
 let participant_type_to_yojson (x : participant_type) =
-  match x with RECEIVER -> `String "RECEIVER" | SENDER -> `String "SENDER"
+  match x with
+  | RECEIVER -> `String "RECEIVER"
+  | SENDER -> `String "SENDER"
+  | Unknown_value v -> `String v
 
 let next_token_to_yojson = string_to_yojson
 
 let list_relationships_sort_name_to_yojson (x : list_relationships_sort_name) =
-  match x with UPDATED_AT -> `String "UpdatedAt"
+  match x with UPDATED_AT -> `String "UpdatedAt" | Unknown_value v -> `String v
 
 let list_relationships_sort_base_to_yojson (x : list_relationships_sort_base) =
   assoc_to_yojson
@@ -520,7 +537,7 @@ let list_relationships_request_to_yojson (x : list_relationships_request) =
 
 let list_program_management_accounts_sort_name_to_yojson
     (x : list_program_management_accounts_sort_name) =
-  match x with UPDATED_AT -> `String "UpdatedAt"
+  match x with UPDATED_AT -> `String "UpdatedAt" | Unknown_value v -> `String v
 
 let list_program_management_accounts_sort_base_to_yojson
     (x : list_program_management_accounts_sort_base) =
@@ -568,6 +585,9 @@ let list_channel_handshakes_type_sort_to_yojson (x : list_channel_handshakes_typ
   | StartServicePeriodTypeSort arg ->
       assoc_to_yojson
         [ ("startServicePeriodTypeSort", Some (start_service_period_type_sort_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "list_channel_handshakes_type_sort: Unknown_value has no value to serialise"
 
 let list_channel_handshakes_type_filters_to_yojson (x : list_channel_handshakes_type_filters) =
   match x with
@@ -587,12 +607,16 @@ let list_channel_handshakes_type_filters_to_yojson (x : list_channel_handshakes_
         [
           ("startServicePeriodTypeFilters", Some (start_service_period_type_filters_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "list_channel_handshakes_type_filters: Unknown_value has no value to serialise"
 
 let handshake_type_to_yojson (x : handshake_type) =
   match x with
   | PROGRAM_MANAGEMENT_ACCOUNT -> `String "PROGRAM_MANAGEMENT_ACCOUNT"
   | REVOKE_SERVICE_PERIOD -> `String "REVOKE_SERVICE_PERIOD"
   | START_SERVICE_PERIOD -> `String "START_SERVICE_PERIOD"
+  | Unknown_value v -> `String v
 
 let associated_resource_id_to_yojson = string_to_yojson
 
@@ -616,6 +640,8 @@ let handshake_detail_to_yojson (x : handshake_detail) =
           ( "startServicePeriodHandshakeDetail",
             Some (start_service_period_handshake_detail_to_yojson arg) );
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "handshake_detail: Unknown_value has no value to serialise"
 
 let channel_handshake_summary_to_yojson (x : channel_handshake_summary) =
   assoc_to_yojson
@@ -808,6 +834,8 @@ let channel_handshake_payload_to_yojson (x : channel_handshake_payload) =
   | StartServicePeriodPayload arg ->
       assoc_to_yojson
         [ ("startServicePeriodPayload", Some (start_service_period_payload_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "channel_handshake_payload: Unknown_value has no value to serialise"
 
 let create_channel_handshake_request_to_yojson (x : create_channel_handshake_request) =
   assoc_to_yojson

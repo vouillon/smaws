@@ -59,6 +59,7 @@ type nonrec violation_reason =
   | ResourceIncorrectWebAcl [@ocaml.doc ""]
   | ResourceMissingWebAcl [@ocaml.doc ""]
   | WebAclMissingRuleGroup [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_id = string [@@ocaml.doc ""]
@@ -87,7 +88,10 @@ type nonrec partial_match = {
 
 type nonrec partial_matches = partial_match list [@@ocaml.doc ""]
 
-type nonrec remediation_action_type = Modify [@ocaml.doc ""] | Remove [@ocaml.doc ""]
+type nonrec remediation_action_type =
+  | Modify [@ocaml.doc ""]
+  | Remove [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remediation_action_description = string [@@ocaml.doc ""]
@@ -242,7 +246,10 @@ type nonrec network_firewall_action_list = network_firewall_action list [@@ocaml
 
 type nonrec priority_number = int [@@ocaml.doc ""]
 
-type nonrec network_firewall_override_action = DROP_TO_ALERT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec network_firewall_override_action =
+  | DROP_TO_ALERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec network_firewall_stateful_rule_group_override = {
   action : network_firewall_override_action option;
@@ -278,7 +285,10 @@ type nonrec stateful_rule_group = {
 
 type nonrec stateful_rule_group_list = stateful_rule_group list [@@ocaml.doc ""]
 
-type nonrec rule_order = DEFAULT_ACTION_ORDER [@ocaml.doc ""] | STRICT_ORDER [@ocaml.doc ""]
+type nonrec rule_order =
+  | DEFAULT_ACTION_ORDER [@ocaml.doc ""]
+  | STRICT_ORDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_exception_policy =
@@ -286,6 +296,7 @@ type nonrec stream_exception_policy =
   | REJECT [@ocaml.doc ""]
   | CONTINUE [@ocaml.doc ""]
   | DROP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stateful_engine_options = {
@@ -375,6 +386,7 @@ type nonrec destination_type =
   | PrefixList [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_type =
@@ -388,6 +400,7 @@ type nonrec target_type =
   | Instance [@ocaml.doc ""]
   | CarrierGateway [@ocaml.doc ""]
   | Gateway [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec route = {
@@ -679,7 +692,10 @@ type nonrec network_acl_port_range = {
 
 type nonrec length_bounded_non_empty_string = string [@@ocaml.doc ""]
 
-type nonrec network_acl_rule_action = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec network_acl_rule_action =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boolean_object = bool [@@ocaml.doc ""]
@@ -720,6 +736,7 @@ type nonrec entry_type =
   | CustomEntry [@ocaml.doc ""]
   | FMSManagedLastEntry [@ocaml.doc ""]
   | FMSManagedFirstEntry [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entry_description = {
@@ -753,6 +770,7 @@ type nonrec entry_violation_reason =
   | EntryConflict [@ocaml.doc ""]
   | IncorrectEntryOrder [@ocaml.doc ""]
   | MissingExpectedEntry [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entry_violation_reasons = entry_violation_reason list [@@ocaml.doc ""]
@@ -1241,7 +1259,10 @@ type nonrec internal_error_exception = { message : error_message option [@ocaml.
 
 type nonrec time_stamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec firewall_deployment_model = DISTRIBUTED [@ocaml.doc ""] | CENTRALIZED [@ocaml.doc ""]
+type nonrec firewall_deployment_model =
+  | DISTRIBUTED [@ocaml.doc ""]
+  | CENTRALIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec third_party_firewall_policy = {
@@ -1271,11 +1292,13 @@ type nonrec third_party_firewall_association_status =
   | OFFBOARDING [@ocaml.doc ""]
   | ONBOARD_COMPLETE [@ocaml.doc ""]
   | ONBOARDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec third_party_firewall =
   | FORTIGATE_CLOUD_NATIVE_FIREWALL [@ocaml.doc ""]
   | PALO_ALTO_NETWORKS_CLOUD_NGFW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_resource_response = unit [@@ocaml.doc ""]
@@ -1308,6 +1331,7 @@ type nonrec security_service_type =
   | SHIELD_ADVANCED [@ocaml.doc ""]
   | WAFV2 [@ocaml.doc ""]
   | WAF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec security_service_type_list = security_service_type list [@@ocaml.doc ""]
@@ -1658,7 +1682,10 @@ type nonrec resource_tag = {
 
 type nonrec resource_tags = resource_tag list [@@ocaml.doc ""]
 
-type nonrec resource_tag_logical_operator = OR [@ocaml.doc ""] | AND [@ocaml.doc ""]
+type nonrec resource_tag_logical_operator =
+  | OR [@ocaml.doc ""]
+  | AND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec base62_id = string [@@ocaml.doc ""]
@@ -1667,7 +1694,10 @@ type nonrec name = string [@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
 
-type nonrec resource_set_status = OUT_OF_ADMIN_SCOPE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec resource_set_status =
+  | OUT_OF_ADMIN_SCOPE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_set_summary = {
@@ -1846,14 +1876,20 @@ type nonrec customer_policy_scope_id = string [@@ocaml.doc ""]
 
 type nonrec customer_policy_scope_id_list = customer_policy_scope_id list [@@ocaml.doc ""]
 
-type nonrec customer_policy_scope_id_type = ORG_UNIT [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""]
+type nonrec customer_policy_scope_id_type =
+  | ORG_UNIT [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customer_policy_scope_map =
   (customer_policy_scope_id_type * customer_policy_scope_id_list) list
 [@@ocaml.doc ""]
 
-type nonrec customer_policy_status = OUT_OF_ADMIN_SCOPE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec customer_policy_status =
+  | OUT_OF_ADMIN_SCOPE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy = {
@@ -2241,6 +2277,7 @@ type nonrec policy_summary_list = policy_summary list [@@ocaml.doc ""]
 type nonrec policy_compliance_status_type =
   | NonCompliant [@ocaml.doc ""]
   | Compliant [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluation_result = {
@@ -2271,6 +2308,7 @@ type nonrec dependent_service_name =
   | AWSShieldAdvanced [@ocaml.doc ""]
   | AWSWAF [@ocaml.doc ""]
   | AWSConfig [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec issue_info_map = (dependent_service_name * detailed_info) list [@@ocaml.doc ""]
@@ -2352,6 +2390,7 @@ type nonrec organization_status =
   | Offboarding [@ocaml.doc ""]
   | OnboardingComplete [@ocaml.doc ""]
   | Onboarding [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec member_accounts = aws_account_id list [@@ocaml.doc ""]
@@ -2360,6 +2399,7 @@ type nonrec marketplace_subscription_onboarding_status =
   | COMPLETE [@ocaml.doc ""]
   | NOT_COMPLETE [@ocaml.doc ""]
   | NO_SUBSCRIPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_third_party_firewall_firewall_policies_response = {
@@ -3062,6 +3102,7 @@ type nonrec account_role_status =
   | PendingDeletion [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
   | Ready [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_admin_account_response = {
@@ -3082,6 +3123,7 @@ type nonrec failed_item_reason =
   | NotValidRegion [@ocaml.doc ""]
   | NotValidPartition [@ocaml.doc ""]
   | NotValidArn [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failed_item = {

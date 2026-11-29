@@ -16,7 +16,7 @@ let registration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DEPRECATED" -> DEPRECATED
     | `String "REGISTERED" -> REGISTERED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RegistrationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RegistrationStatus")
      : registration_status)
     : registration_status)
@@ -34,7 +34,10 @@ let workflow_type_info_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "creationDate" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     status = value_for_key registration_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "status" _list path;
      workflow_type =
        value_for_key_or
          ~default:({ version = ""; name = "" } : workflow_type)
@@ -80,7 +83,7 @@ let child_policy_of_yojson (tree : t) path =
     | `String "ABANDON" -> ABANDON
     | `String "REQUEST_CANCEL" -> REQUEST_CANCEL
     | `String "TERMINATE" -> TERMINATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ChildPolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ChildPolicy")
      : child_policy)
     : child_policy)
@@ -125,7 +128,18 @@ let workflow_type_detail_of_yojson tree path =
             }
              : workflow_type_configuration)
          workflow_type_configuration_of_yojson "configuration" _list path;
-     type_info = value_for_key workflow_type_info_of_yojson "typeInfo" _list path;
+     type_info =
+       value_for_key_or
+         ~default:
+           ({
+              deprecation_date = None;
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              description = None;
+              status = (Unknown_value "" : registration_status);
+              workflow_type = ({ version = ""; name = "" } : workflow_type);
+            }
+             : workflow_type_info)
+         workflow_type_info_of_yojson "typeInfo" _list path;
    }
     : workflow_type_detail)
 
@@ -136,8 +150,7 @@ let workflow_id_of_yojson = string_of_yojson
 let workflow_execution_timeout_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "START_TO_CLOSE" -> START_TO_CLOSE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkflowExecutionTimeoutType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowExecutionTimeoutType")
      : workflow_execution_timeout_type)
     : workflow_execution_timeout_type)
@@ -145,8 +158,14 @@ let workflow_execution_timeout_type_of_yojson (tree : t) path =
 let workflow_execution_timed_out_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
-     timeout_type = value_for_key workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
+     timeout_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : workflow_execution_timeout_type)
+         workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
    }
     : workflow_execution_timed_out_event_attributes)
 
@@ -158,8 +177,7 @@ let workflow_execution_terminated_cause_of_yojson (tree : t) path =
     | `String "OPERATOR_INITIATED" -> OPERATOR_INITIATED
     | `String "EVENT_LIMIT_EXCEEDED" -> EVENT_LIMIT_EXCEEDED
     | `String "CHILD_POLICY_APPLIED" -> CHILD_POLICY_APPLIED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkflowExecutionTerminatedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowExecutionTerminatedCause")
      : workflow_execution_terminated_cause)
     : workflow_execution_terminated_cause)
@@ -171,7 +189,10 @@ let workflow_execution_terminated_event_attributes_of_yojson tree path =
        option_of_yojson
          (value_for_key workflow_execution_terminated_cause_of_yojson "cause")
          _list path;
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key terminate_reason_of_yojson "reason") _list path;
    }
@@ -215,7 +236,10 @@ let workflow_execution_started_event_attributes_of_yojson tree path =
        value_for_key_or
          ~default:({ name = "" } : task_list)
          task_list_of_yojson "taskList" _list path;
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
      task_start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "taskStartToCloseTimeout")
@@ -267,7 +291,7 @@ let execution_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLOSED" -> CLOSED
     | `String "OPEN" -> OPEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatus")
      : execution_status)
     : execution_status)
@@ -280,7 +304,7 @@ let close_status_of_yojson (tree : t) path =
     | `String "CANCELED" -> CANCELED
     | `String "FAILED" -> FAILED
     | `String "COMPLETED" -> COMPLETED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CloseStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CloseStatus")
      : close_status)
     : close_status)
@@ -295,7 +319,10 @@ let workflow_execution_info_of_yojson tree path =
      tag_list = option_of_yojson (value_for_key tag_list_of_yojson "tagList") _list path;
      parent = option_of_yojson (value_for_key workflow_execution_of_yojson "parent") _list path;
      close_status = option_of_yojson (value_for_key close_status_of_yojson "closeStatus") _list path;
-     execution_status = value_for_key execution_status_of_yojson "executionStatus" _list path;
+     execution_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : execution_status)
+         execution_status_of_yojson "executionStatus" _list path;
      close_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "closeTimestamp") _list path;
      start_timestamp =
@@ -350,7 +377,10 @@ let workflow_execution_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      lambda_role = option_of_yojson (value_for_key arn_of_yojson "lambdaRole") _list path;
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
      task_list =
@@ -386,8 +416,34 @@ let workflow_execution_detail_of_yojson tree path =
              : workflow_execution_open_counts)
          workflow_execution_open_counts_of_yojson "openCounts" _list path;
      execution_configuration =
-       value_for_key workflow_execution_configuration_of_yojson "executionConfiguration" _list path;
-     execution_info = value_for_key workflow_execution_info_of_yojson "executionInfo" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              lambda_role = None;
+              child_policy = (Unknown_value "" : child_policy);
+              task_priority = None;
+              task_list = ({ name = "" } : task_list);
+              execution_start_to_close_timeout = "";
+              task_start_to_close_timeout = "";
+            }
+             : workflow_execution_configuration)
+         workflow_execution_configuration_of_yojson "executionConfiguration" _list path;
+     execution_info =
+       value_for_key_or
+         ~default:
+           ({
+              cancel_requested = Some false;
+              tag_list = None;
+              parent = None;
+              close_status = None;
+              execution_status = (Unknown_value "" : execution_status);
+              close_timestamp = None;
+              start_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              workflow_type = ({ version = ""; name = "" } : workflow_type);
+              execution = ({ run_id = ""; workflow_id = "" } : workflow_execution);
+            }
+             : workflow_execution_info)
+         workflow_execution_info_of_yojson "executionInfo" _list path;
    }
     : workflow_execution_detail)
 
@@ -410,7 +466,10 @@ let workflow_execution_continued_as_new_event_attributes_of_yojson tree path =
          ~default:({ version = ""; name = "" } : workflow_type)
          workflow_type_of_yojson "workflowType" _list path;
      tag_list = option_of_yojson (value_for_key tag_list_of_yojson "tagList") _list path;
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
      task_start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "taskStartToCloseTimeout")
@@ -454,9 +513,7 @@ let workflow_execution_canceled_event_attributes_of_yojson tree path =
 let workflow_execution_cancel_requested_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "CHILD_POLICY_APPLIED" -> CHILD_POLICY_APPLIED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "WorkflowExecutionCancelRequestedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkflowExecutionCancelRequestedCause")
      : workflow_execution_cancel_requested_cause)
     : workflow_execution_cancel_requested_cause)
@@ -683,8 +740,7 @@ let start_timer_failed_cause_of_yojson (tree : t) path =
     | `String "TIMER_CREATION_RATE_EXCEEDED" -> TIMER_CREATION_RATE_EXCEEDED
     | `String "OPEN_TIMERS_LIMIT_EXCEEDED" -> OPEN_TIMERS_LIMIT_EXCEEDED
     | `String "TIMER_ID_ALREADY_IN_USE" -> TIMER_ID_ALREADY_IN_USE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StartTimerFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StartTimerFailedCause")
      : start_timer_failed_cause)
     : start_timer_failed_cause)
@@ -694,7 +750,10 @@ let start_timer_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key start_timer_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : start_timer_failed_cause)
+         start_timer_failed_cause_of_yojson "cause" _list path;
      timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
    }
     : start_timer_failed_event_attributes)
@@ -712,8 +771,7 @@ let start_timer_decision_attributes_of_yojson tree path =
 let start_lambda_function_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "ASSUME_ROLE_FAILED" -> ASSUME_ROLE_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "StartLambdaFunctionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StartLambdaFunctionFailedCause")
      : start_lambda_function_failed_cause)
     : start_lambda_function_failed_cause)
@@ -742,7 +800,10 @@ let start_child_workflow_execution_initiated_event_attributes_of_yojson tree pat
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "taskStartToCloseTimeout")
          _list path;
-     child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
+     child_policy =
+       value_for_key_or
+         ~default:(Unknown_value "" : child_policy)
+         child_policy_of_yojson "childPolicy" _list path;
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      task_priority =
@@ -780,9 +841,7 @@ let start_child_workflow_execution_failed_cause_of_yojson (tree : t) path =
     | `String "OPEN_CHILDREN_LIMIT_EXCEEDED" -> OPEN_CHILDREN_LIMIT_EXCEEDED
     | `String "WORKFLOW_TYPE_DEPRECATED" -> WORKFLOW_TYPE_DEPRECATED
     | `String "WORKFLOW_TYPE_DOES_NOT_EXIST" -> WORKFLOW_TYPE_DOES_NOT_EXIST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "StartChildWorkflowExecutionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StartChildWorkflowExecutionFailedCause")
      : start_child_workflow_execution_failed_cause)
     : start_child_workflow_execution_failed_cause)
@@ -796,7 +855,10 @@ let start_child_workflow_execution_failed_event_attributes_of_yojson tree path =
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     cause = value_for_key start_child_workflow_execution_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : start_child_workflow_execution_failed_cause)
+         start_child_workflow_execution_failed_cause_of_yojson "cause" _list path;
      workflow_type =
        value_for_key_or
          ~default:({ version = ""; name = "" } : workflow_type)
@@ -859,7 +921,7 @@ let decision_type_of_yojson (tree : t) path =
     | `String "CompleteWorkflowExecution" -> CompleteWorkflowExecution
     | `String "RequestCancelActivityTask" -> RequestCancelActivityTask
     | `String "ScheduleActivityTask" -> ScheduleActivityTask
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DecisionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DecisionType")
      : decision_type)
     : decision_type)
@@ -1062,7 +1124,10 @@ let decision_of_yojson tree path =
          (value_for_key schedule_activity_task_decision_attributes_of_yojson
             "scheduleActivityTaskDecisionAttributes")
          _list path;
-     decision_type = value_for_key decision_type_of_yojson "decisionType" _list path;
+     decision_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : decision_type)
+         decision_type_of_yojson "decisionType" _list path;
    }
     : decision)
 
@@ -1263,7 +1328,7 @@ let event_type_of_yojson (tree : t) path =
     | `String "WorkflowExecutionCompleted" -> WorkflowExecutionCompleted
     | `String "WorkflowExecutionCancelRequested" -> WorkflowExecutionCancelRequested
     | `String "WorkflowExecutionStarted" -> WorkflowExecutionStarted
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventType")
      : event_type)
     : event_type)
@@ -1272,9 +1337,7 @@ let complete_workflow_execution_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
     | `String "UNHANDLED_DECISION" -> UNHANDLED_DECISION
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "CompleteWorkflowExecutionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CompleteWorkflowExecutionFailedCause")
      : complete_workflow_execution_failed_cause)
     : complete_workflow_execution_failed_cause)
@@ -1284,7 +1347,10 @@ let complete_workflow_execution_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key complete_workflow_execution_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : complete_workflow_execution_failed_cause)
+         complete_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : complete_workflow_execution_failed_event_attributes)
 
@@ -1292,8 +1358,7 @@ let fail_workflow_execution_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
     | `String "UNHANDLED_DECISION" -> UNHANDLED_DECISION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FailWorkflowExecutionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailWorkflowExecutionFailedCause")
      : fail_workflow_execution_failed_cause)
     : fail_workflow_execution_failed_cause)
@@ -1303,7 +1368,10 @@ let fail_workflow_execution_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key fail_workflow_execution_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : fail_workflow_execution_failed_cause)
+         fail_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : fail_workflow_execution_failed_event_attributes)
 
@@ -1311,8 +1379,7 @@ let cancel_workflow_execution_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
     | `String "UNHANDLED_DECISION" -> UNHANDLED_DECISION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CancelWorkflowExecutionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CancelWorkflowExecutionFailedCause")
      : cancel_workflow_execution_failed_cause)
     : cancel_workflow_execution_failed_cause)
@@ -1322,7 +1389,10 @@ let cancel_workflow_execution_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key cancel_workflow_execution_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : cancel_workflow_execution_failed_cause)
+         cancel_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : cancel_workflow_execution_failed_event_attributes)
 
@@ -1340,10 +1410,7 @@ let continue_as_new_workflow_execution_failed_cause_of_yojson (tree : t) path =
     | `String "WORKFLOW_TYPE_DOES_NOT_EXIST" -> WORKFLOW_TYPE_DOES_NOT_EXIST
     | `String "WORKFLOW_TYPE_DEPRECATED" -> WORKFLOW_TYPE_DEPRECATED
     | `String "UNHANDLED_DECISION" -> UNHANDLED_DECISION
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ContinueAsNewWorkflowExecutionFailedCause"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContinueAsNewWorkflowExecutionFailedCause")
      : continue_as_new_workflow_execution_failed_cause)
     : continue_as_new_workflow_execution_failed_cause)
@@ -1354,7 +1421,9 @@ let continue_as_new_workflow_execution_failed_event_attributes_of_yojson tree pa
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause =
-       value_for_key continue_as_new_workflow_execution_failed_cause_of_yojson "cause" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : continue_as_new_workflow_execution_failed_cause)
+         continue_as_new_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : continue_as_new_workflow_execution_failed_event_attributes)
 
@@ -1409,8 +1478,7 @@ let decision_task_timeout_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SCHEDULE_TO_START" -> SCHEDULE_TO_START
     | `String "START_TO_CLOSE" -> START_TO_CLOSE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DecisionTaskTimeoutType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DecisionTaskTimeoutType")
      : decision_task_timeout_type)
     : decision_task_timeout_type)
@@ -1421,7 +1489,10 @@ let decision_task_timed_out_event_attributes_of_yojson tree path =
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      scheduled_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
-     timeout_type = value_for_key decision_task_timeout_type_of_yojson "timeoutType" _list path;
+     timeout_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : decision_task_timeout_type)
+         decision_task_timeout_type_of_yojson "timeoutType" _list path;
    }
     : decision_task_timed_out_event_attributes)
 
@@ -1498,8 +1569,7 @@ let activity_task_timeout_type_of_yojson (tree : t) path =
     | `String "SCHEDULE_TO_CLOSE" -> SCHEDULE_TO_CLOSE
     | `String "SCHEDULE_TO_START" -> SCHEDULE_TO_START
     | `String "START_TO_CLOSE" -> START_TO_CLOSE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ActivityTaskTimeoutType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActivityTaskTimeoutType")
      : activity_task_timeout_type)
     : activity_task_timeout_type)
@@ -1511,7 +1581,10 @@ let activity_task_timed_out_event_attributes_of_yojson tree path =
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      scheduled_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
-     timeout_type = value_for_key activity_task_timeout_type_of_yojson "timeoutType" _list path;
+     timeout_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : activity_task_timeout_type)
+         activity_task_timeout_type_of_yojson "timeoutType" _list path;
    }
     : activity_task_timed_out_event_attributes)
 
@@ -1550,8 +1623,7 @@ let marker_recorded_event_attributes_of_yojson tree path =
 let record_marker_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecordMarkerFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecordMarkerFailedCause")
      : record_marker_failed_cause)
     : record_marker_failed_cause)
@@ -1561,7 +1633,10 @@ let record_marker_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key record_marker_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : record_marker_failed_cause)
+         record_marker_failed_cause_of_yojson "cause" _list path;
      marker_name = value_for_key_or ~default:"" marker_name_of_yojson "markerName" _list path;
    }
     : record_marker_failed_event_attributes)
@@ -1625,7 +1700,10 @@ let child_workflow_execution_timed_out_event_attributes_of_yojson tree path =
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     timeout_type = value_for_key workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
+     timeout_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : workflow_execution_timeout_type)
+         workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
      workflow_type =
        value_for_key_or
          ~default:({ version = ""; name = "" } : workflow_type)
@@ -1703,10 +1781,7 @@ let signal_external_workflow_execution_failed_cause_of_yojson (tree : t) path =
     | `String "SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED" ->
         SIGNAL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED
     | `String "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION" -> UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "SignalExternalWorkflowExecutionFailedCause"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SignalExternalWorkflowExecutionFailedCause")
      : signal_external_workflow_execution_failed_cause)
     : signal_external_workflow_execution_failed_cause)
@@ -1720,7 +1795,9 @@ let signal_external_workflow_execution_failed_event_attributes_of_yojson tree pa
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      cause =
-       value_for_key signal_external_workflow_execution_failed_cause_of_yojson "cause" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : signal_external_workflow_execution_failed_cause)
+         signal_external_workflow_execution_failed_cause_of_yojson "cause" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
      workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
    }
@@ -1755,10 +1832,7 @@ let request_cancel_external_workflow_execution_failed_cause_of_yojson (tree : t)
     | `String "REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED" ->
         REQUEST_CANCEL_EXTERNAL_WORKFLOW_EXECUTION_RATE_EXCEEDED
     | `String "UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION" -> UNKNOWN_EXTERNAL_WORKFLOW_EXECUTION
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "RequestCancelExternalWorkflowExecutionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path "RequestCancelExternalWorkflowExecutionFailedCause")
@@ -1774,8 +1848,9 @@ let request_cancel_external_workflow_execution_failed_event_attributes_of_yojson
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      cause =
-       value_for_key request_cancel_external_workflow_execution_failed_cause_of_yojson "cause" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : request_cancel_external_workflow_execution_failed_cause)
+         request_cancel_external_workflow_execution_failed_cause_of_yojson "cause" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
      workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
    }
@@ -1796,8 +1871,7 @@ let schedule_activity_task_failed_cause_of_yojson (tree : t) path =
     | `String "ACTIVITY_ID_ALREADY_IN_USE" -> ACTIVITY_ID_ALREADY_IN_USE
     | `String "ACTIVITY_TYPE_DOES_NOT_EXIST" -> ACTIVITY_TYPE_DOES_NOT_EXIST
     | `String "ACTIVITY_TYPE_DEPRECATED" -> ACTIVITY_TYPE_DEPRECATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScheduleActivityTaskFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduleActivityTaskFailedCause")
      : schedule_activity_task_failed_cause)
     : schedule_activity_task_failed_cause)
@@ -1807,7 +1881,10 @@ let schedule_activity_task_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key schedule_activity_task_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : schedule_activity_task_failed_cause)
+         schedule_activity_task_failed_cause_of_yojson "cause" _list path;
      activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
      activity_type =
        value_for_key_or
@@ -1820,9 +1897,7 @@ let request_cancel_activity_task_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
     | `String "ACTIVITY_ID_UNKNOWN" -> ACTIVITY_ID_UNKNOWN
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "RequestCancelActivityTaskFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RequestCancelActivityTaskFailedCause")
      : request_cancel_activity_task_failed_cause)
     : request_cancel_activity_task_failed_cause)
@@ -1832,7 +1907,10 @@ let request_cancel_activity_task_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key request_cancel_activity_task_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : request_cancel_activity_task_failed_cause)
+         request_cancel_activity_task_failed_cause_of_yojson "cause" _list path;
      activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
     : request_cancel_activity_task_failed_event_attributes)
@@ -1841,8 +1919,7 @@ let cancel_timer_failed_cause_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPERATION_NOT_PERMITTED" -> OPERATION_NOT_PERMITTED
     | `String "TIMER_ID_UNKNOWN" -> TIMER_ID_UNKNOWN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CancelTimerFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CancelTimerFailedCause")
      : cancel_timer_failed_cause)
     : cancel_timer_failed_cause)
@@ -1852,7 +1929,10 @@ let cancel_timer_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key cancel_timer_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : cancel_timer_failed_cause)
+         cancel_timer_failed_cause_of_yojson "cause" _list path;
      timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
    }
     : cancel_timer_failed_event_attributes)
@@ -1905,8 +1985,7 @@ let lambda_function_failed_event_attributes_of_yojson tree path =
 let lambda_function_timeout_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "START_TO_CLOSE" -> START_TO_CLOSE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaFunctionTimeoutType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionTimeoutType")
      : lambda_function_timeout_type)
     : lambda_function_timeout_type)
@@ -1930,8 +2009,7 @@ let schedule_lambda_function_failed_cause_of_yojson (tree : t) path =
     | `String "LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED" -> LAMBDA_FUNCTION_CREATION_RATE_EXCEEDED
     | `String "OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED" -> OPEN_LAMBDA_FUNCTIONS_LIMIT_EXCEEDED
     | `String "ID_ALREADY_IN_USE" -> ID_ALREADY_IN_USE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScheduleLambdaFunctionFailedCause" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduleLambdaFunctionFailedCause")
      : schedule_lambda_function_failed_cause)
     : schedule_lambda_function_failed_cause)
@@ -1941,7 +2019,10 @@ let schedule_lambda_function_failed_event_attributes_of_yojson tree path =
   ({
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     cause = value_for_key schedule_lambda_function_failed_cause_of_yojson "cause" _list path;
+     cause =
+       value_for_key_or
+         ~default:(Unknown_value "" : schedule_lambda_function_failed_cause)
+         schedule_lambda_function_failed_cause_of_yojson "cause" _list path;
      name = value_for_key_or ~default:"" function_name_of_yojson "name" _list path;
      id = value_for_key_or ~default:"" function_id_of_yojson "id" _list path;
    }
@@ -2218,7 +2299,10 @@ let history_event_of_yojson tree path =
             "workflowExecutionStartedEventAttributes")
          _list path;
      event_id = value_for_key_or ~default:0L event_id_of_yojson "eventId" _list path;
-     event_type = value_for_key event_type_of_yojson "eventType" _list path;
+     event_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : event_type)
+         event_type_of_yojson "eventType" _list path;
      event_timestamp =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -2314,7 +2398,9 @@ let list_workflow_types_input_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
      registration_status =
-       value_for_key registration_status_of_yojson "registrationStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "registrationStatus" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
      domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
    }
@@ -2375,7 +2461,10 @@ let domain_info_of_yojson tree path =
   ({
      arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     status = value_for_key registration_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path;
    }
     : domain_info)
@@ -2399,7 +2488,9 @@ let list_domains_input_of_yojson tree path =
      maximum_page_size =
        option_of_yojson (value_for_key page_size_of_yojson "maximumPageSize") _list path;
      registration_status =
-       value_for_key registration_status_of_yojson "registrationStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "registrationStatus" _list path;
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
    }
@@ -2407,7 +2498,13 @@ let list_domains_input_of_yojson tree path =
 
 let close_status_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key close_status_of_yojson "status" _list path } : close_status_filter)
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : close_status)
+         close_status_of_yojson "status" _list path;
+   }
+    : close_status_filter)
 
 let list_closed_workflow_executions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2445,7 +2542,10 @@ let activity_type_info_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "creationDate" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     status = value_for_key registration_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "status" _list path;
      activity_type =
        value_for_key_or
          ~default:({ version = ""; name = "" } : activity_type)
@@ -2476,7 +2576,9 @@ let list_activity_types_input_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
      registration_status =
-       value_for_key registration_status_of_yojson "registrationStatus" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : registration_status)
+         registration_status_of_yojson "registrationStatus" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
      domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
    }
@@ -2546,7 +2648,17 @@ let domain_detail_of_yojson tree path =
        value_for_key_or
          ~default:({ workflow_execution_retention_period_in_days = "" } : domain_configuration)
          domain_configuration_of_yojson "configuration" _list path;
-     domain_info = value_for_key domain_info_of_yojson "domainInfo" _list path;
+     domain_info =
+       value_for_key_or
+         ~default:
+           ({
+              arn = None;
+              description = None;
+              status = (Unknown_value "" : registration_status);
+              name = "";
+            }
+             : domain_info)
+         domain_info_of_yojson "domainInfo" _list path;
    }
     : domain_detail)
 
@@ -2597,7 +2709,18 @@ let activity_type_detail_of_yojson tree path =
             }
              : activity_type_configuration)
          activity_type_configuration_of_yojson "configuration" _list path;
-     type_info = value_for_key activity_type_info_of_yojson "typeInfo" _list path;
+     type_info =
+       value_for_key_or
+         ~default:
+           ({
+              deprecation_date = None;
+              creation_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              description = None;
+              status = (Unknown_value "" : registration_status);
+              activity_type = ({ version = ""; name = "" } : activity_type);
+            }
+             : activity_type_info)
+         activity_type_info_of_yojson "typeInfo" _list path;
    }
     : activity_type_detail)
 

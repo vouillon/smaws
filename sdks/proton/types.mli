@@ -5,12 +5,17 @@ type nonrec validation_exception = { message : error_message [@ocaml.doc ""] }
 
 type nonrec resource_name = string [@@ocaml.doc ""]
 
-type nonrec template_type = ENVIRONMENT [@ocaml.doc ""] | SERVICE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec template_type =
+  | ENVIRONMENT [@ocaml.doc ""]
+  | SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec repository_provider =
   | GITHUB [@ocaml.doc ""]
   | GITHUB_ENTERPRISE [@ocaml.doc ""]
   | BITBUCKET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_name = string [@@ocaml.doc ""]
@@ -73,6 +78,7 @@ type nonrec template_version_status =
   | REGISTRATION_FAILED [@ocaml.doc ""]
   | DRAFT [@ocaml.doc ""]
   | PUBLISHED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_message = string [@@ocaml.doc ""]
@@ -93,7 +99,9 @@ type nonrec compatible_environment_template_list = compatible_environment_templa
 
 type nonrec template_schema = string [@@ocaml.doc ""]
 
-type nonrec service_template_supported_component_source_type = DIRECTLY_DEFINED [@ocaml.doc ""]
+type nonrec service_template_supported_component_source_type =
+  | DIRECTLY_DEFINED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_template_supported_component_source_input_list =
@@ -187,7 +195,10 @@ type nonrec full_template_version_number = string [@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
 
-type nonrec provisioning = CUSTOMER_MANAGED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec provisioning =
+  | CUSTOMER_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_template = {
   pipeline_provisioning : provisioning option;
@@ -263,9 +274,16 @@ type nonrec update_service_sync_config_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec blocker_type = AUTOMATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec blocker_type =
+  | AUTOMATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec blocker_status = ACTIVE [@ocaml.doc ""] | RESOLVED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec blocker_status =
+  | ACTIVE [@ocaml.doc ""]
+  | RESOLVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sync_blocker_context = {
   value : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The value of the sync blocker context."]
@@ -318,6 +336,7 @@ type nonrec deployment_status =
   | DELETE_COMPLETE [@ocaml.doc ""]
   | CANCELLING [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec spec_contents = string [@@ocaml.doc ""]
@@ -363,6 +382,7 @@ type nonrec deployment_update_type =
   | CURRENT_VERSION [@ocaml.doc ""]
   | MINOR_VERSION [@ocaml.doc ""]
   | MAJOR_VERSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_service_pipeline_input = {
@@ -417,6 +437,7 @@ type nonrec service_status =
   | UPDATE_FAILED_CLEANUP_FAILED [@ocaml.doc ""]
   | UPDATE_FAILED [@ocaml.doc ""]
   | UPDATE_COMPLETE_CLEANUP_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_id = string [@@ocaml.doc ""]
@@ -798,6 +819,7 @@ type nonrec environment_account_connection_status =
   | PENDING [@ocaml.doc ""]
   | CONNECTED [@ocaml.doc ""]
   | REJECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_account_connection = {
@@ -924,6 +946,7 @@ type nonrec update_component_output = {
 type nonrec component_deployment_update_type =
   | NONE [@ocaml.doc ""]
   | CURRENT_VERSION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_name_or_empty = string [@@ocaml.doc ""]
@@ -1062,6 +1085,8 @@ type nonrec template_version_source_input =
       [@ocaml.doc
         "An S3 source object that includes the template bundle S3 path and name for a template \
          minor version."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Template version source data."]
 
 type nonrec template_sync_config_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -1088,10 +1113,17 @@ type nonrec tag_resource_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sync_type = TEMPLATE_SYNC [@ocaml.doc ""] | SERVICE_SYNC [@ocaml.doc ""]
+type nonrec sync_type =
+  | TEMPLATE_SYNC [@ocaml.doc ""]
+  | SERVICE_SYNC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sort_order = ASCENDING [@ocaml.doc ""] | DESCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | ASCENDING [@ocaml.doc ""]
+  | DESCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_template_version_summary = {
   last_modified_at : Smaws_Lib.Smithy_api.Types.timestamp;
@@ -1288,6 +1320,7 @@ type nonrec resource_sync_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_sync_event = {
@@ -1317,6 +1350,7 @@ type nonrec resource_deployment_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_counts_summary = {
@@ -1347,6 +1381,7 @@ type nonrec repository_sync_status =
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_sync_event = {
@@ -1429,6 +1464,7 @@ type nonrec provisioned_resource_identifier = string [@@ocaml.doc ""]
 type nonrec provisioned_resource_engine =
   | CLOUDFORMATION [@ocaml.doc ""]
   | TERRAFORM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec provisioned_resource = {
@@ -1619,6 +1655,7 @@ type nonrec list_service_instances_sort_by =
   | ENVIRONMENT_NAME [@ocaml.doc ""]
   | LAST_DEPLOYMENT_ATTEMPTED_AT [@ocaml.doc ""]
   | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_service_instances_output = {
@@ -1642,6 +1679,7 @@ type nonrec list_service_instances_filter_by =
   | LAST_DEPLOYMENT_ATTEMPTED_AT_AFTER [@ocaml.doc ""]
   | CREATED_AT_BEFORE [@ocaml.doc ""]
   | CREATED_AT_AFTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_service_instances_filter_value = string [@@ocaml.doc ""]
@@ -2059,6 +2097,7 @@ type nonrec list_environment_account_connections_output = {
 type nonrec environment_account_connection_requester_account_type =
   | MANAGEMENT_ACCOUNT [@ocaml.doc ""]
   | ENVIRONMENT_ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_account_connection_status_list = environment_account_connection_status list
@@ -2089,6 +2128,7 @@ type nonrec deployment_target_resource_type =
   | SERVICE_PIPELINE [@ocaml.doc ""]
   | SERVICE_INSTANCE [@ocaml.doc ""]
   | COMPONENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_summary = {
@@ -2561,6 +2601,8 @@ type nonrec deployment_state =
       [@ocaml.doc "The state of the environment associated with the deployment."]
   | ServiceInstance of service_instance_state
       [@ocaml.doc "The state of the service instance associated with the deployment."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The detailed data about the current state of the deployment."]
 
 type nonrec deployment = {

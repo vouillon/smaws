@@ -39,7 +39,11 @@ type nonrec host_volume_properties = {
 }
 [@@ocaml.doc "Details on a container instance bind mount host volume."]
 
-type nonrec scope = SHARED [@ocaml.doc ""] | TASK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scope =
+  | SHARED [@ocaml.doc ""]
+  | TASK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec boxed_boolean = bool [@@ocaml.doc ""]
 
@@ -78,12 +82,18 @@ type nonrec docker_volume_configuration = {
    when you're using the EC2 launch type. Windows containers only support the use of the [local] \
    driver. To use bind mounts, specify a [host] instead."]
 
-type nonrec efs_transit_encryption = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec efs_transit_encryption =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boxed_integer = int [@@ocaml.doc ""]
 
-type nonrec efs_authorization_config_ia_m = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec efs_authorization_config_ia_m =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec efs_authorization_config = {
@@ -316,7 +326,10 @@ type nonrec version_info = {
 [@@ocaml.doc
   "The Docker and Amazon ECS container agent version information about a container instance."]
 
-type nonrec version_consistency = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec version_consistency =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec v_cpu_count_range_request = {
@@ -337,6 +350,7 @@ type nonrec express_gateway_service_status_code =
   | INACTIVE [@ocaml.doc ""]
   | DRAINING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec express_gateway_service_status = {
@@ -458,6 +472,7 @@ type nonrec express_gateway_service_scaling_metric =
   | RequestCountPerTarget [@ocaml.doc ""]
   | AverageMemoryUtilization [@ocaml.doc ""]
   | AverageCPUUtilization [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec express_gateway_scaling_target = {
@@ -482,7 +497,11 @@ type nonrec express_gateway_scaling_target = {
    optimizing costs by scaling down during low-demand periods. You can specify the minimum and \
    maximum number of tasks, the scaling metric, and the target value for that metric."]
 
-type nonrec access_type = PRIVATE [@ocaml.doc ""] | PUBLIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_type =
+  | PRIVATE [@ocaml.doc ""]
+  | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ingress_path_summary = {
   endpoint : string_; [@ocaml.doc "The endpoint for access to the service."]
@@ -551,6 +570,7 @@ type nonrec launch_type =
   | EXTERNAL [@ocaml.doc ""]
   | FARGATE [@ocaml.doc ""]
   | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_provider_strategy_item_weight = int [@@ocaml.doc ""]
@@ -627,7 +647,11 @@ type nonrec capacity_provider_strategy_item = {
 
 type nonrec capacity_provider_strategy = capacity_provider_strategy_item list [@@ocaml.doc ""]
 
-type nonrec assign_public_ip = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec assign_public_ip =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec aws_vpc_configuration = {
   assign_public_ip : assign_public_ip option;
@@ -792,7 +816,10 @@ type nonrec service_registries = service_registry list [@@ocaml.doc ""]
 
 type nonrec double = float [@@ocaml.doc ""]
 
-type nonrec scale_unit = PERCENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scale_unit =
+  | PERCENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scale = {
   unit_ : scale_unit option; [@ocaml.doc "The unit of measure for the scale value."]
@@ -805,7 +832,10 @@ type nonrec scale = {
   "A floating-point percentage of the desired number of tasks to place and keep running in the \
    task set."]
 
-type nonrec stability_status = STABILIZING [@ocaml.doc ""] | STEADY_STATE [@ocaml.doc ""]
+type nonrec stability_status =
+  | STABILIZING [@ocaml.doc ""]
+  | STEADY_STATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_key = string [@@ocaml.doc ""]
@@ -1150,6 +1180,7 @@ type nonrec threshold_type =
   | COUNT
       [@ocaml.doc
         "Amazon ECS uses the integer provided in [value] directly as the failure threshold."]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Determines how the deployment circuit breaker calculates the task failure threshold from the \
    threshold [value]."]
@@ -1236,11 +1267,13 @@ type nonrec deployment_strategy =
   | LINEAR [@ocaml.doc ""]
   | BLUE_GREEN [@ocaml.doc ""]
   | ROLLING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_target_type =
   | PAUSE [@ocaml.doc ""]
   | AWS_LAMBDA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_stage =
@@ -1252,6 +1285,7 @@ type nonrec deployment_lifecycle_hook_stage =
   | POST_SCALE_UP [@ocaml.doc ""]
   | PRE_SCALE_UP [@ocaml.doc ""]
   | RECONCILE_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_stage_list = deployment_lifecycle_hook_stage list
@@ -1261,7 +1295,10 @@ type nonrec hook_details = Smaws_Lib.CoreTypes.Document.t [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_duration = int [@@ocaml.doc ""]
 
-type nonrec deployment_lifecycle_hook_action = CONTINUE [@ocaml.doc ""] | ROLLBACK [@ocaml.doc ""]
+type nonrec deployment_lifecycle_hook_action =
+  | CONTINUE [@ocaml.doc ""]
+  | ROLLBACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_timeout_configuration = {
@@ -1543,6 +1580,7 @@ type nonrec deployment_rollout_state =
   | IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port_number = int [@@ocaml.doc ""]
@@ -1735,6 +1773,7 @@ type nonrec log_driver =
   | JOURNALD [@ocaml.doc ""]
   | SYSLOG [@ocaml.doc ""]
   | JSON_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_configuration_options_map = (string_ * string_) list [@@ocaml.doc ""]
@@ -1913,7 +1952,10 @@ type nonrec log_configuration = {
    For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs \
    to.}}"]
 
-type nonrec service_connect_access_logging_format = JSON [@ocaml.doc ""] | TEXT [@ocaml.doc ""]
+type nonrec service_connect_access_logging_format =
+  | JSON [@ocaml.doc ""]
+  | TEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The format for Service Connect access log output. Choose TEXT for human-readable logs or JSON \
    for structured data that integrates well with log analysis tools."]
@@ -1921,6 +1963,7 @@ type nonrec service_connect_access_logging_format = JSON [@ocaml.doc ""] | TEXT 
 type nonrec service_connect_include_query_parameters =
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Controls whether query parameters are included in Service Connect access logs. Consider \
    security and privacy implications when enabling this feature. By default, this parameter is \
@@ -2028,12 +2071,16 @@ type nonrec ebs_volume_type = string [@@ocaml.doc ""]
 
 type nonrec ebs_snapshot_id = string [@@ocaml.doc ""]
 
-type nonrec ebs_resource_type = VOLUME [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ebs_resource_type =
+  | VOLUME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec propagate_tags =
   | NONE [@ocaml.doc ""]
   | SERVICE [@ocaml.doc ""]
   | TASK_DEFINITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ebs_tag_specification = {
@@ -2058,6 +2105,7 @@ type nonrec task_filesystem_type =
   | XFS [@ocaml.doc ""]
   | EXT4 [@ocaml.doc ""]
   | EXT3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_managed_ebs_volume_configuration = {
@@ -2330,6 +2378,7 @@ type nonrec service_current_revision_summary_list = service_current_revision_sum
 type nonrec placement_constraint_type =
   | MEMBER_OF [@ocaml.doc ""]
   | DISTINCT_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_constraint = {
@@ -2358,6 +2407,7 @@ type nonrec placement_strategy_type =
   | BINPACK [@ocaml.doc ""]
   | SPREAD [@ocaml.doc ""]
   | RANDOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_strategy = {
@@ -2385,13 +2435,17 @@ type nonrec placement_strategy = {
 
 type nonrec placement_strategies = placement_strategy list [@@ocaml.doc ""]
 
-type nonrec scheduling_strategy = DAEMON [@ocaml.doc ""] | REPLICA [@ocaml.doc ""]
+type nonrec scheduling_strategy =
+  | DAEMON [@ocaml.doc ""]
+  | REPLICA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_controller_type =
   | EXTERNAL [@ocaml.doc ""]
   | CODE_DEPLOY [@ocaml.doc ""]
   | ECS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_controller = {
@@ -2449,10 +2503,16 @@ type nonrec deployment_controller = {
 }
 [@@ocaml.doc "The deployment controller to use for the service."]
 
-type nonrec availability_zone_rebalancing = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec availability_zone_rebalancing =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec resource_management_type = ECS [@ocaml.doc ""] | CUSTOMER [@ocaml.doc ""]
+type nonrec resource_management_type =
+  | ECS [@ocaml.doc ""]
+  | CUSTOMER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service = {
@@ -2977,6 +3037,7 @@ type nonrec managed_instances_local_storage_configuration = {
 type nonrec managed_instances_monitoring_options =
   | DETAILED [@ocaml.doc ""]
   | BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec memory_mi_b_request = {
@@ -2997,6 +3058,7 @@ type nonrec cpu_manufacturer =
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | INTEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cpu_manufacturer_set = cpu_manufacturer list [@@ocaml.doc ""]
@@ -3021,7 +3083,10 @@ type nonrec excluded_instance_type = string [@@ocaml.doc ""]
 
 type nonrec excluded_instance_type_set = excluded_instance_type list [@@ocaml.doc ""]
 
-type nonrec instance_generation = PREVIOUS [@ocaml.doc ""] | CURRENT [@ocaml.doc ""]
+type nonrec instance_generation =
+  | PREVIOUS [@ocaml.doc ""]
+  | CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_generation_set = instance_generation list [@@ocaml.doc ""]
@@ -3030,12 +3095,14 @@ type nonrec bare_metal =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec burstable_performance =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_interface_count_request = {
@@ -3056,9 +3123,14 @@ type nonrec local_storage =
   | EXCLUDED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | INCLUDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec local_storage_type = SSD [@ocaml.doc ""] | HDD [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec local_storage_type =
+  | SSD [@ocaml.doc ""]
+  | HDD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec local_storage_type_set = local_storage_type list [@@ocaml.doc ""]
 
@@ -3094,6 +3166,7 @@ type nonrec accelerator_type =
   | INFERENCE [@ocaml.doc ""]
   | FPGA [@ocaml.doc ""]
   | GPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_type_set = accelerator_type list [@@ocaml.doc ""]
@@ -3118,6 +3191,7 @@ type nonrec accelerator_manufacturer =
   | NVIDIA [@ocaml.doc ""]
   | AMD [@ocaml.doc ""]
   | AMAZON_WEB_SERVICES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_manufacturer_set = accelerator_manufacturer list [@@ocaml.doc ""]
@@ -3135,6 +3209,7 @@ type nonrec accelerator_name =
   | K520 [@ocaml.doc ""]
   | INFERENTIA [@ocaml.doc ""]
   | A100 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_name_set = accelerator_name list [@@ocaml.doc ""]
@@ -3291,6 +3366,7 @@ type nonrec capacity_reservation_preference =
   | RESERVATIONS_EXCLUDED [@ocaml.doc ""]
   | RESERVATIONS_FIRST [@ocaml.doc ""]
   | RESERVATIONS_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_reservation_request = {
@@ -3375,7 +3451,10 @@ type nonrec instance_launch_template_update = {
    https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html }Store instance \
    launch parameters in Amazon EC2 launch templates} in the {i Amazon EC2 User Guide}."]
 
-type nonrec propagate_mi_tags = NONE [@ocaml.doc ""] | CAPACITY_PROVIDER [@ocaml.doc ""]
+type nonrec propagate_mi_tags =
+  | NONE [@ocaml.doc ""]
+  | CAPACITY_PROVIDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec infrastructure_optimization = {
@@ -3394,7 +3473,10 @@ type nonrec infrastructure_optimization = {
 }
 [@@ocaml.doc "The configuration that controls how Amazon ECS optimizes your infrastructure."]
 
-type nonrec auto_repair_actions_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec auto_repair_actions_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_repair_configuration = {
@@ -3495,7 +3577,10 @@ type nonrec update_express_gateway_service_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec daemon_status = DELETE_IN_PROGRESS [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec daemon_status =
+  | DELETE_IN_PROGRESS [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_daemon_response = {
@@ -3544,7 +3629,11 @@ type nonrec daemon_deployment_configuration = {
   "Optional deployment parameters that control how a daemon rolls out updates across container \
    instances."]
 
-type nonrec daemon_propagate_tags = NONE [@ocaml.doc ""] | DAEMON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec daemon_propagate_tags =
+  | NONE [@ocaml.doc ""]
+  | DAEMON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_daemon_request = {
   enable_execute_command : boolean_ option;
@@ -3631,9 +3720,13 @@ type nonrec agent_update_status =
   | STAGED [@ocaml.doc ""]
   | STAGING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec target_type = CONTAINER_INSTANCE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_type =
+  | CONTAINER_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attribute = {
   target_id : string_ option;
@@ -3696,12 +3789,14 @@ type nonrec instance_health_check_state =
   | INSUFFICIENT_DATA [@ocaml.doc ""]
   | IMPAIRED [@ocaml.doc ""]
   | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_health_check_type =
   | DAEMON [@ocaml.doc ""]
   | ACCELERATED_COMPUTE [@ocaml.doc ""]
   | CONTAINER_RUNTIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_health_check_result = {
@@ -3859,6 +3954,7 @@ type nonrec container_instance_status =
   | REGISTERING [@ocaml.doc ""]
   | DRAINING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_container_instances_state_request = {
@@ -3917,6 +4013,7 @@ type nonrec execute_command_logging =
   | OVERRIDE [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec execute_command_log_configuration = {
@@ -4002,7 +4099,10 @@ type nonrec cluster_configuration = {
 
 type nonrec statistics = key_value_pair list [@@ocaml.doc ""]
 
-type nonrec cluster_setting_name = CONTAINER_INSIGHTS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cluster_setting_name =
+  | CONTAINER_INSIGHTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cluster_setting = {
   value : string_ option;
@@ -4263,9 +4363,13 @@ type nonrec capacity_provider_status =
   | DEPROVISIONING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec managed_scaling_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec managed_scaling_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_scaling_target_capacity = int [@@ocaml.doc ""]
@@ -4312,10 +4416,17 @@ type nonrec managed_scaling = {
    }Using managed scaling} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
   \ If managed scaling is off, the user must manage the scaling of the Auto Scaling group."]
 
-type nonrec managed_termination_protection = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec managed_termination_protection =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec managed_draining = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec managed_draining =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec auto_scaling_group_provider = {
   managed_draining : managed_draining option;
@@ -4351,6 +4462,7 @@ type nonrec capacity_option_type =
   | RESERVED [@ocaml.doc ""]
   | SPOT [@ocaml.doc ""]
   | ON_DEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_launch_template = {
@@ -4493,6 +4605,7 @@ type nonrec capacity_provider_update_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_provider_type =
@@ -4500,6 +4613,7 @@ type nonrec capacity_provider_type =
   | FARGATE [@ocaml.doc ""]
   | MANAGED_INSTANCES [@ocaml.doc ""]
   | EC2_AUTOSCALING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_provider = {
@@ -4641,6 +4755,7 @@ type nonrec ulimit_name =
   | DATA [@ocaml.doc ""]
   | CPU [@ocaml.doc ""]
   | CORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ulimit = {
@@ -4664,7 +4779,11 @@ type nonrec ulimit = {
 
 type nonrec ulimit_list = ulimit list [@@ocaml.doc ""]
 
-type nonrec transport_protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec transport_protocol =
+  | UDP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tmpfs = {
   mount_options : string_list option;
@@ -4685,7 +4804,10 @@ type nonrec tmpfs = {
 
 type nonrec tmpfs_list = tmpfs list [@@ocaml.doc ""]
 
-type nonrec connectivity = DISCONNECTED [@ocaml.doc ""] | CONNECTED [@ocaml.doc ""]
+type nonrec connectivity =
+  | DISCONNECTED [@ocaml.doc ""]
+  | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_binding = {
@@ -4761,9 +4883,13 @@ type nonrec health_status =
   | UNKNOWN [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec managed_agent_name = ExecuteCommandAgent [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec managed_agent_name =
+  | ExecuteCommandAgent [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec managed_agent = {
   last_status : string_ option; [@ocaml.doc "The last known status of the managed agent."]
@@ -4840,7 +4966,10 @@ type nonrec inference_accelerator = {
 
 type nonrec inference_accelerators = inference_accelerator list [@@ocaml.doc ""]
 
-type nonrec environment_file_type = S3 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec environment_file_type =
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec environment_file = {
   type_ : environment_file_type;
@@ -4880,6 +5009,7 @@ type nonrec resource_type =
   | NEURON_DEVICE [@ocaml.doc ""]
   | INFERENCE_ACCELERATOR [@ocaml.doc ""]
   | GPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_requirement = {
@@ -5032,6 +5162,7 @@ type nonrec task_stop_code =
   | USER_INITIATED [@ocaml.doc ""]
   | ESSENTIAL_CONTAINER_EXITED [@ocaml.doc ""]
   | TASK_FAILED_TO_START [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_ephemeral_storage = {
@@ -5363,13 +5494,19 @@ type nonrec task_volume_configurations = task_volume_configuration list [@@ocaml
 
 type nonrec task_set_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec task_set_field = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec task_set_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_set_field_list = task_set_field list [@@ocaml.doc ""]
 
 type nonrec task_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec task_field = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec task_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_field_list = task_field list [@@ocaml.doc ""]
 
@@ -5377,11 +5514,15 @@ type nonrec task_definition_status =
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec task_definition_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec task_definition_placement_constraint_type = MEMBER_OF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec task_definition_placement_constraint_type =
+  | MEMBER_OF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_definition_placement_constraint = {
   expression : string_ option;
@@ -5420,6 +5561,7 @@ type nonrec application_protocol =
   | GRPC [@ocaml.doc ""]
   | HTTP2 [@ocaml.doc ""]
   | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port_mapping = {
@@ -5657,6 +5799,7 @@ type nonrec device_cgroup_permission =
   | MKNOD [@ocaml.doc ""]
   | WRITE [@ocaml.doc ""]
   | READ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_cgroup_permissions = device_cgroup_permission list [@@ocaml.doc ""]
@@ -5745,6 +5888,7 @@ type nonrec container_condition =
   | SUCCESS [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | START [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_dependency = {
@@ -5979,7 +6123,10 @@ type nonrec system_control = {
 
 type nonrec system_controls = system_control list [@@ocaml.doc ""]
 
-type nonrec firelens_configuration_type = FLUENTBIT [@ocaml.doc ""] | FLUENTD [@ocaml.doc ""]
+type nonrec firelens_configuration_type =
+  | FLUENTBIT [@ocaml.doc ""]
+  | FLUENTD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec firelens_configuration_options_map = (string_ * string_) list [@@ocaml.doc ""]
@@ -6535,6 +6682,7 @@ type nonrec network_mode =
   | AWSVPC [@ocaml.doc ""]
   | HOST [@ocaml.doc ""]
   | BRIDGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec requires_attributes = attribute list [@@ocaml.doc ""]
@@ -6544,11 +6692,16 @@ type nonrec compatibility =
   | EXTERNAL [@ocaml.doc ""]
   | FARGATE [@ocaml.doc ""]
   | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec compatibility_list = compatibility list [@@ocaml.doc ""]
 
-type nonrec cpu_architecture = ARM64 [@ocaml.doc ""] | X86_64 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cpu_architecture =
+  | ARM64 [@ocaml.doc ""]
+  | X86_64 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec os_family =
   | LINUX [@ocaml.doc ""]
@@ -6561,6 +6714,7 @@ type nonrec os_family =
   | WINDOWS_SERVER_2016_FULL [@ocaml.doc ""]
   | WINDOWS_SERVER_2019_CORE [@ocaml.doc ""]
   | WINDOWS_SERVER_2019_FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec runtime_platform = {
@@ -6578,12 +6732,23 @@ type nonrec runtime_platform = {
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#runtime-platform \
    }RuntimePlatform} in the {i Amazon Elastic Container Service Developer Guide}."]
 
-type nonrec pid_mode = TASK [@ocaml.doc ""] | HOST [@ocaml.doc ""] [@@ocaml.doc ""]
-
-type nonrec ipc_mode = NONE [@ocaml.doc ""] | TASK [@ocaml.doc ""] | HOST [@ocaml.doc ""]
+type nonrec pid_mode =
+  | TASK [@ocaml.doc ""]
+  | HOST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec proxy_configuration_type = APPMESH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ipc_mode =
+  | NONE [@ocaml.doc ""]
+  | TASK [@ocaml.doc ""]
+  | HOST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec proxy_configuration_type =
+  | APPMESH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec proxy_configuration_properties = key_value_pair list [@@ocaml.doc ""]
 
@@ -6845,7 +7010,10 @@ type nonrec task_definition = {
 
 type nonrec task_definition_list = task_definition list [@@ocaml.doc ""]
 
-type nonrec task_definition_field = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec task_definition_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec task_definition_field_list = task_definition_field list [@@ocaml.doc ""]
 
@@ -6853,6 +7021,7 @@ type nonrec task_definition_family_status =
   | ALL [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_not_found_exception = {
@@ -7034,7 +7203,10 @@ type nonrec stop_task_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec stop_service_deployment_stop_type = ROLLBACK [@ocaml.doc ""] | ABORT [@ocaml.doc ""]
+type nonrec stop_service_deployment_stop_type =
+  | ROLLBACK [@ocaml.doc ""]
+  | ABORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stop_service_deployment_response = {
@@ -7164,7 +7336,11 @@ type nonrec start_task_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec setting_name =
   | FARGATE_EVENT_WINDOWS [@ocaml.doc ""]
@@ -7178,9 +7354,14 @@ type nonrec setting_name =
   | CONTAINER_INSTANCE_LONG_ARN_FORMAT [@ocaml.doc ""]
   | TASK_LONG_ARN_FORMAT [@ocaml.doc ""]
   | SERVICE_LONG_ARN_FORMAT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec setting_type = AWS_MANAGED [@ocaml.doc ""] | USER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec setting_type =
+  | AWS_MANAGED [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec setting = {
   type_ : setting_type option;
@@ -7295,6 +7476,7 @@ type nonrec managed_resource_status =
   | DEPROVISIONING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_load_balancer = {
@@ -7557,7 +7739,10 @@ type nonrec service_revision_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.
 
 type nonrec service_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec service_field = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_field_list = service_field list [@@ocaml.doc ""]
 
@@ -7571,6 +7756,7 @@ type nonrec service_deployment_status =
   | STOPPED [@ocaml.doc ""]
   | SUCCESSFUL [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_deployment_brief = {
@@ -7612,6 +7798,7 @@ type nonrec service_deployment_lifecycle_stage =
   | SCALE_UP [@ocaml.doc ""]
   | PRE_SCALE_UP [@ocaml.doc ""]
   | RECONCILE_SERVICE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_status =
@@ -7620,6 +7807,7 @@ type nonrec deployment_lifecycle_hook_status =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | AWAITING_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_lifecycle_hook_detail = {
@@ -7673,6 +7861,7 @@ type nonrec service_deployment_rollback_monitors_status =
   | MONITORING_COMPLETE [@ocaml.doc ""]
   | MONITORING [@ocaml.doc ""]
   | TRIGGERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_deployment_circuit_breaker = {
@@ -8349,6 +8538,7 @@ type nonrec daemon_pid_mode =
       [@ocaml.doc
         "The daemon shares the PID namespace with co-located tasks on the same container instance."]
   | NONE [@ocaml.doc "The daemon gets its own isolated PID namespace."]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec daemon_ipc_mode =
@@ -8356,6 +8546,7 @@ type nonrec daemon_ipc_mode =
       [@ocaml.doc
         "The daemon shares the IPC namespace with co-located tasks on the same container instance."]
   | NONE [@ocaml.doc "The daemon gets its own isolated IPC namespace."]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec register_daemon_task_definition_request = {
@@ -8433,7 +8624,10 @@ type nonrec register_container_instance_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec platform_device_type = NEURON_DEVICE [@ocaml.doc ""] | GPU [@ocaml.doc ""]
+type nonrec platform_device_type =
+  | NEURON_DEVICE [@ocaml.doc ""]
+  | GPU [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec platform_device = {
@@ -8824,6 +9018,7 @@ type nonrec desired_status =
   | STOPPED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_tasks_request = {
@@ -9241,6 +9436,7 @@ type nonrec daemon_task_definition_status =
   | DELETED [@ocaml.doc ""]
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec daemon_task_definition_summary = {
@@ -9270,13 +9466,16 @@ type nonrec list_daemon_task_definitions_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec daemon_task_definition_revision_filter = LAST_REGISTERED [@ocaml.doc ""]
+type nonrec daemon_task_definition_revision_filter =
+  | LAST_REGISTERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec daemon_task_definition_status_filter =
   | ALL [@ocaml.doc ""]
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_daemon_task_definitions_request = {
@@ -9337,6 +9536,7 @@ type nonrec daemon_deployment_status =
   | STOPPED [@ocaml.doc ""]
   | SUCCESSFUL [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec daemon_deployment_summary = {
@@ -9620,7 +9820,10 @@ type nonrec get_task_protection_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec express_gateway_service_include = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec express_gateway_service_include =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec express_gateway_service_include_list = express_gateway_service_include list
 [@@ocaml.doc ""]
@@ -10089,6 +10292,7 @@ type nonrec daemon_deployment_rollback_monitors_status =
   | MONITORING_COMPLETE [@ocaml.doc ""]
   | MONITORING [@ocaml.doc ""]
   | TRIGGERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec daemon_circuit_breaker = {
@@ -10192,6 +10396,7 @@ type nonrec describe_container_instances_response = {
 type nonrec container_instance_field =
   | CONTAINER_INSTANCE_HEALTH [@ocaml.doc ""]
   | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_instance_field_list = container_instance_field list [@@ocaml.doc ""]
@@ -10229,6 +10434,7 @@ type nonrec cluster_field =
   | SETTINGS [@ocaml.doc ""]
   | CONFIGURATIONS [@ocaml.doc ""]
   | ATTACHMENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_field_list = cluster_field list [@@ocaml.doc ""]
@@ -10266,7 +10472,10 @@ type nonrec describe_capacity_providers_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec capacity_provider_field = TAGS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec capacity_provider_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec capacity_provider_field_list = capacity_provider_field list [@@ocaml.doc ""]
 

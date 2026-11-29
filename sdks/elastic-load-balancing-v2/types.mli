@@ -5,6 +5,7 @@ type nonrec capacity_reservation_state_enum =
   | REBALANCING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec state_reason = string [@@ocaml.doc ""]
@@ -68,7 +69,10 @@ type nonrec trust_store_name = string [@@ocaml.doc ""]
 
 type nonrec trust_store_arn = string [@@ocaml.doc ""]
 
-type nonrec trust_store_status = CREATING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec trust_store_status =
+  | CREATING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec number_of_ca_certificates = int [@@ocaml.doc ""]
@@ -91,7 +95,10 @@ type nonrec trust_stores = trust_store list [@@ocaml.doc ""]
 
 type nonrec revocation_id = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
-type nonrec revocation_type = CRL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec revocation_type =
+  | CRL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec number_of_revoked_entries = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -128,7 +135,10 @@ type nonrec trust_store_association = {
 
 type nonrec trust_store_associations = trust_store_association list [@@ocaml.doc ""]
 
-type nonrec trust_store_association_status_enum = REMOVED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec trust_store_association_status_enum =
+  | REMOVED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trust_store_association_not_found_exception = {
@@ -141,6 +151,7 @@ type nonrec trust_store_arns = trust_store_arn list [@@ocaml.doc ""]
 type nonrec transform_type_enum =
   | URL_REWRITE [@ocaml.doc ""]
   | HOST_HEADER_REWRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec too_many_unique_target_groups_per_load_balancer_exception = {
@@ -201,6 +212,7 @@ type nonrec target_type_enum =
   | LAMBDA [@ocaml.doc ""]
   | IP [@ocaml.doc ""]
   | INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_id = string [@@ocaml.doc ""]
@@ -213,6 +225,7 @@ type nonrec target_health_state_enum =
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
   | INITIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_health_reason_enum =
@@ -228,6 +241,7 @@ type nonrec target_health_reason_enum =
   | RESPONSE_CODE_MISMATCH [@ocaml.doc ""]
   | INITIAL_HEALTH_CHECKING [@ocaml.doc ""]
   | REGISTRATION_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port = int [@@ocaml.doc ""]
@@ -321,10 +335,17 @@ type nonrec target_health = {
 }
 [@@ocaml.doc "Information about the current health of a target."]
 
-type nonrec anomaly_result_enum = NORMAL [@ocaml.doc ""] | ANOMALOUS [@ocaml.doc ""]
+type nonrec anomaly_result_enum =
+  | NORMAL [@ocaml.doc ""]
+  | ANOMALOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec mitigation_in_effect_enum = NO [@ocaml.doc ""] | YES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mitigation_in_effect_enum =
+  | NO [@ocaml.doc ""]
+  | YES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec anomaly_detection = {
   mitigation_in_effect : mitigation_in_effect_enum option;
@@ -338,6 +359,7 @@ type nonrec target_administrative_override_state_enum =
   | ZONAL_SHIFT_ACTIVE [@ocaml.doc ""]
   | NO_OVERRIDE [@ocaml.doc ""]
   | UNKNOWN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_administrative_override_reason_enum =
@@ -345,6 +367,7 @@ type nonrec target_administrative_override_reason_enum =
   | ZONAL_SHIFT_ENGAGED [@ocaml.doc ""]
   | NO_OVERRIDE_ENGAGED [@ocaml.doc ""]
   | INTERNAL_ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec administrative_override = {
@@ -387,6 +410,7 @@ type nonrec protocol_enum =
   | TCP [@ocaml.doc ""]
   | HTTPS [@ocaml.doc ""]
   | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec health_check_enabled = bool [@@ocaml.doc ""]
@@ -429,7 +453,10 @@ type nonrec load_balancer_arns = load_balancer_arn list [@@ocaml.doc ""]
 
 type nonrec protocol_version = string [@@ocaml.doc ""]
 
-type nonrec target_group_ip_address_type_enum = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""]
+type nonrec target_group_ip_address_type_enum =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_control_port = int [@@ocaml.doc ""]
@@ -816,9 +843,13 @@ type nonrec ip_address_type =
   | DUALSTACK_WITHOUT_PUBLIC_IPV4 [@ocaml.doc ""]
   | DUALSTACK [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec enable_prefix_for_ipv6_source_nat_enum = OFF [@ocaml.doc ""] | ON [@ocaml.doc ""]
+type nonrec enable_prefix_for_ipv6_source_nat_enum =
+  | OFF [@ocaml.doc ""]
+  | ON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec set_subnets_output = {
@@ -914,6 +945,7 @@ type nonrec security_groups = security_group_id list [@@ocaml.doc ""]
 type nonrec enforce_security_group_inbound_rules_on_private_link_traffic_enum =
   | Off [@ocaml.doc ""]
   | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec set_security_groups_output = {
@@ -1134,6 +1166,7 @@ type nonrec action_type_enum =
   | AUTHENTICATE_COGNITO [@ocaml.doc ""]
   | AUTHENTICATE_OIDC [@ocaml.doc ""]
   | FORWARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authenticate_oidc_action_issuer = string [@@ocaml.doc ""]
@@ -1168,6 +1201,7 @@ type nonrec authenticate_oidc_action_conditional_behavior_enum =
   | AUTHENTICATE [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
   | DENY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authenticate_oidc_action_use_existing_client_secret = bool [@@ocaml.doc ""]
@@ -1256,6 +1290,7 @@ type nonrec authenticate_cognito_action_conditional_behavior_enum =
   | AUTHENTICATE [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
   | DENY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authenticate_cognito_action_config = {
@@ -1307,7 +1342,10 @@ type nonrec redirect_action_path = string [@@ocaml.doc ""]
 
 type nonrec redirect_action_query = string [@@ocaml.doc ""]
 
-type nonrec redirect_action_status_code_enum = HTTP_302 [@ocaml.doc ""] | HTTP_301 [@ocaml.doc ""]
+type nonrec redirect_action_status_code_enum =
+  | HTTP_302 [@ocaml.doc ""]
+  | HTTP_301 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec redirect_action_config = {
@@ -1379,6 +1417,7 @@ type nonrec jwt_validation_action_additional_claim_format_enum =
   | SPACE_SEPARATED_VALUES [@ocaml.doc ""]
   | STRING_ARRAY [@ocaml.doc ""]
   | SINGLE_STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec jwt_validation_action_additional_claim_name = string [@@ocaml.doc ""]
@@ -1676,7 +1715,10 @@ type nonrec remove_listener_certificates_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec remove_ipam_pool_enum = Ipv4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec remove_ipam_pool_enum =
+  | Ipv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec remove_ipam_pools = remove_ipam_pool_enum list [@@ocaml.doc ""]
 
@@ -1709,7 +1751,10 @@ type nonrec mode = string [@@ocaml.doc ""]
 
 type nonrec ignore_client_certificate_expiry = bool [@@ocaml.doc ""]
 
-type nonrec advertise_trust_store_ca_names_enum = Off [@ocaml.doc ""] | On [@ocaml.doc ""]
+type nonrec advertise_trust_store_ca_names_enum =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mutual_authentication_attributes = {
@@ -2212,7 +2257,10 @@ type nonrec created_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec load_balancer_name = string [@@ocaml.doc ""]
 
-type nonrec load_balancer_scheme_enum = INTERNAL [@ocaml.doc ""] | INTERNET_FACING [@ocaml.doc ""]
+type nonrec load_balancer_scheme_enum =
+  | INTERNAL [@ocaml.doc ""]
+  | INTERNET_FACING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec load_balancer_state_enum =
@@ -2220,6 +2268,7 @@ type nonrec load_balancer_state_enum =
   | ACTIVE_IMPAIRED [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec load_balancer_state = {
@@ -2237,6 +2286,7 @@ type nonrec load_balancer_type_enum =
   | GATEWAY [@ocaml.doc ""]
   | NETWORK [@ocaml.doc ""]
   | APPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec customer_owned_ipv4_pool = string [@@ocaml.doc ""]
@@ -2305,6 +2355,7 @@ type nonrec listener_arns = listener_arn list [@@ocaml.doc ""]
 type nonrec describe_target_health_input_include_enum =
   | ALL [@ocaml.doc ""]
   | ANOMALY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_of_describe_target_health_include_options =

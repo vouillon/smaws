@@ -10,7 +10,7 @@ let parallel_data_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "UPDATING" -> UPDATING
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParallelDataStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParallelDataStatus")
      : parallel_data_status)
     : parallel_data_status)
@@ -39,7 +39,7 @@ let parallel_data_format_of_yojson (tree : t) path =
     | `String "TMX" -> TMX
     | `String "CSV" -> CSV
     | `String "TSV" -> TSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ParallelDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ParallelDataFormat")
      : parallel_data_format)
     : parallel_data_format)
@@ -160,7 +160,7 @@ let formality_of_yojson (tree : t) path =
   ((match tree with
     | `String "INFORMAL" -> INFORMAL
     | `String "FORMAL" -> FORMAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Formality" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Formality")
      : formality)
     : formality)
@@ -168,7 +168,7 @@ let formality_of_yojson (tree : t) path =
 let profanity_of_yojson (tree : t) path =
   ((match tree with
     | `String "MASK" -> MASK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Profanity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Profanity")
      : profanity)
     : profanity)
@@ -176,7 +176,7 @@ let profanity_of_yojson (tree : t) path =
 let brevity_of_yojson (tree : t) path =
   ((match tree with
     | `String "ON" -> ON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Brevity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Brevity")
      : brevity)
     : brevity)
@@ -350,7 +350,7 @@ let job_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobStatus")
      : job_status)
     : job_status)
@@ -383,7 +383,7 @@ let input_data_config_of_yojson tree path =
 let encryption_key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS" -> KMS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EncryptionKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EncryptionKeyType")
      : encryption_key_type)
     : encryption_key_type)
@@ -394,7 +394,10 @@ let encryption_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      id = value_for_key_or ~default:"" encryption_key_i_d_of_yojson "Id" _list path;
-     type_ = value_for_key encryption_key_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : encryption_key_type)
+         encryption_key_type_of_yojson "Type" _list path;
    }
     : encryption_key)
 
@@ -468,7 +471,7 @@ let directionality_of_yojson (tree : t) path =
   ((match tree with
     | `String "MULTI" -> MULTI
     | `String "UNI" -> UNI
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Directionality" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Directionality")
      : directionality)
     : directionality)
@@ -478,8 +481,7 @@ let terminology_data_format_of_yojson (tree : t) path =
     | `String "TSV" -> TSV
     | `String "TMX" -> TMX
     | `String "CSV" -> CSV
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TerminologyDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TerminologyDataFormat")
      : terminology_data_format)
     : terminology_data_format)
@@ -533,7 +535,10 @@ let terminology_data_of_yojson tree path =
   ({
      directionality =
        option_of_yojson (value_for_key directionality_of_yojson "Directionality") _list path;
-     format = value_for_key terminology_data_format_of_yojson "Format" _list path;
+     format =
+       value_for_key_or
+         ~default:(Unknown_value "" : terminology_data_format)
+         terminology_data_format_of_yojson "Format" _list path;
      file =
        value_for_key_or ~default:Stdlib.Bytes.empty terminology_file_of_yojson "File" _list path;
    }
@@ -676,7 +681,7 @@ let next_token_of_yojson = string_of_yojson
 let merge_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "OVERWRITE" -> OVERWRITE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MergeStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MergeStrategy")
      : merge_strategy)
     : merge_strategy)
@@ -786,7 +791,7 @@ let display_language_code_of_yojson (tree : t) path =
     | `String "es" -> ES
     | `String "en" -> EN
     | `String "de" -> DE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DisplayLanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DisplayLanguageCode")
      : display_language_code)
     : display_language_code)
@@ -836,9 +841,21 @@ let import_terminology_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      encryption_key =
        option_of_yojson (value_for_key encryption_key_of_yojson "EncryptionKey") _list path;
-     terminology_data = value_for_key terminology_data_of_yojson "TerminologyData" _list path;
+     terminology_data =
+       value_for_key_or
+         ~default:
+           ({
+              directionality = None;
+              format = (Unknown_value "" : terminology_data_format);
+              file = Stdlib.Bytes.empty;
+            }
+             : terminology_data)
+         terminology_data_of_yojson "TerminologyData" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     merge_strategy = value_for_key merge_strategy_of_yojson "MergeStrategy" _list path;
+     merge_strategy =
+       value_for_key_or
+         ~default:(Unknown_value "" : merge_strategy)
+         merge_strategy_of_yojson "MergeStrategy" _list path;
      name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
     : import_terminology_request)

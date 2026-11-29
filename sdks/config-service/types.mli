@@ -599,6 +599,7 @@ type nonrec resource_type =
   | Host [@ocaml.doc ""]
   | EIP [@ocaml.doc ""]
   | CustomerGateway [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_name = string [@@ocaml.doc ""]
@@ -822,6 +823,7 @@ type nonrec member_account_rule_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_detail_filters = {
@@ -872,7 +874,9 @@ type nonrec base_resource_id = string [@@ocaml.doc ""]
 
 type nonrec resource_configuration = string [@@ocaml.doc ""]
 
-type nonrec resource_configuration_schema_type = CFN_RESOURCE_SCHEMA [@ocaml.doc ""]
+type nonrec resource_configuration_schema_type =
+  | CFN_RESOURCE_SCHEMA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_details = {
@@ -909,7 +913,10 @@ type nonrec evaluation_context = {
    example, CFN Stack. If you want to check just a resource definition, you do not need to provide \
    evaluation context."]
 
-type nonrec evaluation_mode = PROACTIVE [@ocaml.doc ""] | DETECTIVE [@ocaml.doc ""]
+type nonrec evaluation_mode =
+  | PROACTIVE [@ocaml.doc ""]
+  | DETECTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluation_timeout = int [@@ocaml.doc ""]
@@ -1390,9 +1397,15 @@ type nonrec put_remediation_exceptions_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec remediation_target_type = SSM_DOCUMENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec remediation_target_type =
+  | SSM_DOCUMENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec resource_value_type = RESOURCE_ID [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_value_type =
+  | RESOURCE_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_value = {
   value : resource_value_type; [@ocaml.doc "The value is a resource ID."]
@@ -1640,6 +1653,7 @@ type nonrec maximum_execution_frequency =
   | Six_Hours [@ocaml.doc ""]
   | Three_Hours [@ocaml.doc ""]
   | One_Hour [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_types_scope = string_with_char_limit256 list [@@ocaml.doc ""]
@@ -1685,6 +1699,7 @@ type nonrec organization_config_rule_trigger_type =
   | SCHEDULED_NOTIFICATION [@ocaml.doc ""]
   | OVERSIZED_CONFIGURATION_ITEM_CHANGE_NOTIFCATION [@ocaml.doc ""]
   | CONFIGURATION_ITEM_CHANGE_NOTIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_config_rule_trigger_types = organization_config_rule_trigger_type list
@@ -1740,6 +1755,7 @@ type nonrec organization_custom_rule_metadata = {
 type nonrec organization_config_rule_trigger_type_no_s_n =
   | OVERSIZED_CONFIGURATION_ITEM_CHANGE_NOTIFCATION [@ocaml.doc ""]
   | CONFIGURATION_ITEM_CHANGE_NOTIFICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_config_rule_trigger_type_no_s_ns =
@@ -1852,6 +1868,7 @@ type nonrec compliance_type =
   | Not_Applicable [@ocaml.doc ""]
   | Non_Compliant [@ocaml.doc ""]
   | Compliant [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ordering_timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -2216,6 +2233,7 @@ type nonrec recording_strategy_type =
   | EXCLUSION_BY_RESOURCE_TYPES [@ocaml.doc ""]
   | INCLUSION_BY_RESOURCE_TYPES [@ocaml.doc ""]
   | ALL_SUPPORTED_RESOURCE_TYPES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec recording_strategy = {
@@ -2475,7 +2493,10 @@ type nonrec recording_group = {
   \ If you do not want to record [AWS::RDS::GlobalCluster] in all enabled Regions, use the \
    [EXCLUSION_BY_RESOURCE_TYPES] or [INCLUSION_BY_RESOURCE_TYPES] recording strategy."]
 
-type nonrec recording_frequency = DAILY [@ocaml.doc ""] | CONTINUOUS [@ocaml.doc ""]
+type nonrec recording_frequency =
+  | DAILY [@ocaml.doc ""]
+  | CONTINUOUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec description = string [@@ocaml.doc ""]
@@ -2539,7 +2560,11 @@ type nonrec recording_mode = {
    Firewall Manager, it is recommended that you set the recording frequency to Continuous.\n\n\
   \  You can also override the recording frequency for specific resource types."]
 
-type nonrec recording_scope = PAID [@ocaml.doc ""] | INTERNAL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec recording_scope =
+  | PAID [@ocaml.doc ""]
+  | INTERNAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec configuration_recorder = {
   service_principal : service_principal option;
@@ -2680,7 +2705,10 @@ type nonrec organization_aggregation_source = {
   "This object contains regions to set up the aggregator and an IAM role to retrieve organization \
    details."]
 
-type nonrec aggregator_filter_type = INCLUDE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec aggregator_filter_type =
+  | INCLUDE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_type_value = string [@@ocaml.doc ""]
 
@@ -2823,15 +2851,20 @@ type nonrec owner =
   | Custom_Policy [@ocaml.doc ""]
   | Aws [@ocaml.doc ""]
   | Custom_Lambda [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec event_source = Aws_Config [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec event_source =
+  | Aws_Config [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec message_type =
   | OversizedConfigurationItemChangeNotification [@ocaml.doc ""]
   | ScheduledNotification [@ocaml.doc ""]
   | ConfigurationSnapshotDeliveryCompleted [@ocaml.doc ""]
   | ConfigurationItemChangeNotification [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_detail = {
@@ -2940,6 +2973,7 @@ type nonrec config_rule_state =
   | DELETING_RESULTS [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluation_mode_configuration = {
@@ -2952,7 +2986,10 @@ type nonrec evaluation_mode_configuration = {
 
 type nonrec evaluation_modes = evaluation_mode_configuration list [@@ocaml.doc ""]
 
-type nonrec rule_evaluation_visibility = INTERNAL [@ocaml.doc ""] | EXTERNAL [@ocaml.doc ""]
+type nonrec rule_evaluation_visibility =
+  | INTERNAL [@ocaml.doc ""]
+  | EXTERNAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec config_rule = {
@@ -3295,9 +3332,16 @@ type nonrec conformance_pack_compliance_scores_filters = {
 }
 [@@ocaml.doc "A list of filters to apply to the conformance pack compliance score result set."]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_by = SCORE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_by =
+  | SCORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec page_size_limit = int [@@ocaml.doc ""]
 
@@ -3367,7 +3411,10 @@ type nonrec list_configuration_recorders_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec configuration_recorder_filter_name = RecordingScope [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec configuration_recorder_filter_name =
+  | RecordingScope [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec configuration_recorder_filter_value = string [@@ocaml.doc ""]
 
@@ -3465,6 +3512,7 @@ type nonrec resource_evaluation_status =
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec evaluation_status = {
@@ -3526,6 +3574,7 @@ type nonrec configuration_item_status =
   | ResourceNotRecorded [@ocaml.doc ""]
   | ResourceDiscovered [@ocaml.doc ""]
   | OK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_state_id = string [@@ocaml.doc ""]
@@ -3661,7 +3710,10 @@ type nonrec later_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec earlier_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec chronological_order = Forward [@ocaml.doc ""] | Reverse [@ocaml.doc ""]
+type nonrec chronological_order =
+  | Forward [@ocaml.doc ""]
+  | Reverse [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_resource_config_history_request = {
@@ -3731,6 +3783,7 @@ type nonrec organization_resource_detailed_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_conformance_pack_detailed_status = {
@@ -3985,6 +4038,7 @@ type nonrec conformance_pack_compliance_type =
   | INSUFFICIENT_DATA [@ocaml.doc ""]
   | NON_COMPLIANT [@ocaml.doc ""]
   | COMPLIANT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conformance_pack_compliance_summary = {
@@ -4364,6 +4418,7 @@ type nonrec resource_count_group_key =
   | AWS_REGION [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
   | RESOURCE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec group_by_api_limit = int [@@ocaml.doc ""]
@@ -4433,6 +4488,7 @@ type nonrec aggregate_conformance_pack_compliance_summary_filters = {
 type nonrec aggregate_conformance_pack_compliance_summary_group_key =
   | AWS_REGION [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_aggregate_conformance_pack_compliance_summary_request = {
@@ -4489,6 +4545,7 @@ type nonrec config_rule_compliance_summary_filters = {
 type nonrec config_rule_compliance_summary_group_key =
   | AWS_REGION [@ocaml.doc ""]
   | ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_aggregate_config_rule_compliance_summary_request = {
@@ -4624,6 +4681,7 @@ type nonrec remediation_execution_state =
   | SUCCEEDED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remediation_execution_step_state =
@@ -4633,6 +4691,7 @@ type nonrec remediation_execution_step_state =
   | FAILED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remediation_execution_step = {
@@ -4775,6 +4834,7 @@ type nonrec organization_resource_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_conformance_pack_status = {
@@ -4908,6 +4968,7 @@ type nonrec organization_rule_status =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
   | CREATE_SUCCESSFUL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec organization_config_rule_status = {
@@ -5093,6 +5154,7 @@ type nonrec delivery_status =
   | Not_Applicable [@ocaml.doc ""]
   | Failure [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec config_export_delivery_info = {
@@ -5181,6 +5243,7 @@ type nonrec conformance_pack_state =
   | CREATE_FAILED [@ocaml.doc ""]
   | CREATE_COMPLETE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stack_arn = string [@@ocaml.doc ""]
@@ -5354,6 +5417,7 @@ type nonrec recorder_status =
   | Failure [@ocaml.doc ""]
   | Success [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_recorder_status = {
@@ -5435,13 +5499,17 @@ type nonrec describe_configuration_recorders_request = {
 }
 [@@ocaml.doc "The input for the [DescribeConfigurationRecorders] action."]
 
-type nonrec aggregated_source_type = ORGANIZATION [@ocaml.doc ""] | ACCOUNT [@ocaml.doc ""]
+type nonrec aggregated_source_type =
+  | ORGANIZATION [@ocaml.doc ""]
+  | ACCOUNT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aggregated_source_status_type =
   | OUTDATED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec aggregated_source_status = {

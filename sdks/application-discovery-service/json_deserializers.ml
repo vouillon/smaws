@@ -5,7 +5,7 @@ let order_string_of_yojson (tree : t) path =
   ((match tree with
     | `String "DESC" -> DESC
     | `String "ASC" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "orderString" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "orderString")
      : order_string)
     : order_string)
@@ -87,7 +87,7 @@ let term_length_of_yojson (tree : t) path =
   ((match tree with
     | `String "THREE_YEAR" -> THREE_YEAR
     | `String "ONE_YEAR" -> ONE_YEAR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TermLength" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TermLength")
      : term_length)
     : term_length)
@@ -96,7 +96,7 @@ let tenancy_of_yojson (tree : t) path =
   ((match tree with
     | `String "SHARED" -> SHARED
     | `String "DEDICATED" -> DEDICATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Tenancy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Tenancy")
      : tenancy)
     : tenancy)
@@ -212,7 +212,7 @@ let import_status_of_yojson (tree : t) path =
     | `String "IMPORT_COMPLETE_WITH_ERRORS" -> IMPORT_COMPLETE_WITH_ERRORS
     | `String "IMPORT_COMPLETE" -> IMPORT_COMPLETE
     | `String "IMPORT_IN_PROGRESS" -> IMPORT_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportStatus")
      : import_status)
     : import_status)
@@ -223,7 +223,7 @@ let file_classification_of_yojson (tree : t) path =
     | `String "VMWARE_NSX_EXPORT" -> VMWARE_NSX_EXPORT
     | `String "RVTOOLS_EXPORT" -> RVTOOLS_EXPORT
     | `String "MODELIZEIT_EXPORT" -> MODELIZEIT_EXPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileClassification" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileClassification")
      : file_classification)
     : file_classification)
@@ -296,7 +296,7 @@ let start_export_task_response_of_yojson tree path =
 let export_data_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "CSV" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExportDataFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportDataFormat")
      : export_data_format)
     : export_data_format)
@@ -325,7 +325,7 @@ let purchasing_option_of_yojson (tree : t) path =
     | `String "NO_UPFRONT" -> NO_UPFRONT
     | `String "PARTIAL_UPFRONT" -> PARTIAL_UPFRONT
     | `String "ALL_UPFRONT" -> ALL_UPFRONT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PurchasingOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PurchasingOption")
      : purchasing_option)
     : purchasing_option)
@@ -334,7 +334,7 @@ let offering_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONVERTIBLE" -> CONVERTIBLE
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OfferingClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OfferingClass")
      : offering_class)
     : offering_class)
@@ -342,9 +342,18 @@ let offering_class_of_yojson (tree : t) path =
 let reserved_instance_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     term_length = value_for_key term_length_of_yojson "termLength" _list path;
-     offering_class = value_for_key offering_class_of_yojson "offeringClass" _list path;
-     purchasing_option = value_for_key purchasing_option_of_yojson "purchasingOption" _list path;
+     term_length =
+       value_for_key_or
+         ~default:(Unknown_value "" : term_length)
+         term_length_of_yojson "termLength" _list path;
+     offering_class =
+       value_for_key_or
+         ~default:(Unknown_value "" : offering_class)
+         offering_class_of_yojson "offeringClass" _list path;
+     purchasing_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : purchasing_option)
+         purchasing_option_of_yojson "purchasingOption" _list path;
    }
     : reserved_instance_options)
 
@@ -379,7 +388,7 @@ let export_preferences_of_yojson (tree : t) path =
   (match key with
    | "ec2RecommendationsPreferences" ->
        Ec2RecommendationsPreferences (ec2_recommendations_export_preferences_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ExportPreferences" unknown)
+   | unknown -> Unknown_value unknown
     : export_preferences)
 
 let start_export_task_request_of_yojson tree path =
@@ -415,7 +424,7 @@ let s3_bucket_of_yojson = string_of_yojson
 let data_source_of_yojson (tree : t) path =
   ((match tree with
     | `String "AGENT" -> AGENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataSource")
      : data_source)
     : data_source)
@@ -457,8 +466,7 @@ let start_batch_delete_configuration_task_response_of_yojson tree path =
 let deletion_configuration_item_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SERVER" -> SERVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeletionConfigurationItemType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeletionConfigurationItemType")
      : deletion_configuration_item_type)
     : deletion_configuration_item_type)
@@ -472,7 +480,9 @@ let start_batch_delete_configuration_task_request_of_yojson tree path =
      configuration_ids =
        value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
      configuration_type =
-       value_for_key deletion_configuration_item_type_of_yojson "configurationType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : deletion_configuration_item_type)
+         deletion_configuration_item_type_of_yojson "configurationType" _list path;
    }
     : start_batch_delete_configuration_task_request)
 
@@ -559,8 +569,7 @@ let configuration_item_type_of_yojson (tree : t) path =
     | `String "CONNECTION" -> CONNECTIONS
     | `String "PROCESS" -> PROCESS
     | `String "SERVER" -> SERVER
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConfigurationItemType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConfigurationItemType")
      : configuration_item_type)
     : configuration_item_type)
@@ -584,7 +593,9 @@ let list_configurations_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key integer_of_yojson "maxResults") _list path;
      filters = option_of_yojson (value_for_key filters_of_yojson "filters") _list path;
      configuration_type =
-       value_for_key configuration_item_type_of_yojson "configurationType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : configuration_item_type)
+         configuration_item_type_of_yojson "configurationType" _list path;
    }
     : list_configurations_request)
 
@@ -600,8 +611,7 @@ let import_task_filter_name_of_yojson (tree : t) path =
     | `String "NAME" -> NAME
     | `String "STATUS" -> STATUS
     | `String "IMPORT_TASK_ID" -> IMPORT_TASK_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ImportTaskFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportTaskFilterName")
      : import_task_filter_name)
     : import_task_filter_name)
@@ -740,7 +750,7 @@ let export_status_of_yojson (tree : t) path =
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "FAILED" -> FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportStatus")
      : export_status)
     : export_status)
@@ -768,7 +778,10 @@ let export_info_of_yojson tree path =
          _list path;
      status_message =
        value_for_key_or ~default:"" export_status_message_of_yojson "statusMessage" _list path;
-     export_status = value_for_key export_status_of_yojson "exportStatus" _list path;
+     export_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : export_status)
+         export_status_of_yojson "exportStatus" _list path;
      export_id =
        value_for_key_or ~default:"" configurations_export_id_of_yojson "exportId" _list path;
    }
@@ -906,8 +919,7 @@ let continuous_export_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "START_FAILED" -> START_FAILED
     | `String "START_IN_PROGRESS" -> START_IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ContinuousExportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ContinuousExportStatus")
      : continuous_export_status)
     : continuous_export_status)
@@ -995,8 +1007,7 @@ let batch_delete_configuration_task_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "VALIDATING" -> VALIDATING
     | `String "INITIALIZING" -> INITIALIZING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BatchDeleteConfigurationTaskStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchDeleteConfigurationTaskStatus")
      : batch_delete_configuration_task_status)
     : batch_delete_configuration_task_status)
@@ -1079,7 +1090,7 @@ let agent_status_of_yojson (tree : t) path =
     | `String "RUNNING" -> RUNNING
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AgentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgentStatus")
      : agent_status)
     : agent_status)
@@ -1168,8 +1179,7 @@ let delete_agent_error_code_of_yojson (tree : t) path =
     | `String "AGENT_IN_USE" -> AGENT_IN_USE
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
     | `String "NOT_FOUND" -> NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeleteAgentErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeleteAgentErrorCode")
      : delete_agent_error_code)
     : delete_agent_error_code)
@@ -1210,8 +1220,7 @@ let batch_delete_import_data_error_code_of_yojson (tree : t) path =
     | `String "OVER_LIMIT" -> OVER_LIMIT
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
     | `String "NOT_FOUND" -> NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "BatchDeleteImportDataErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchDeleteImportDataErrorCode")
      : batch_delete_import_data_error_code)
     : batch_delete_import_data_error_code)
@@ -1259,7 +1268,10 @@ let batch_delete_import_data_request_of_yojson tree path =
 let batch_delete_agent_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_code = value_for_key delete_agent_error_code_of_yojson "errorCode" _list path;
+     error_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : delete_agent_error_code)
+         delete_agent_error_code_of_yojson "errorCode" _list path;
      error_message = value_for_key_or ~default:"" string__of_yojson "errorMessage" _list path;
      agent_id = value_for_key_or ~default:"" agent_id_of_yojson "agentId" _list path;
    }

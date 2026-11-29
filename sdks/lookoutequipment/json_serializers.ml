@@ -12,7 +12,10 @@ let retraining_frequency_to_yojson = string_to_yojson
 let lookback_window_to_yojson = string_to_yojson
 
 let model_promote_mode_to_yojson (x : model_promote_mode) =
-  match x with MANUAL -> `String "MANUAL" | MANAGED -> `String "MANAGED"
+  match x with
+  | MANUAL -> `String "MANUAL"
+  | MANAGED -> `String "MANAGED"
+  | Unknown_value v -> `String v
 
 let update_retraining_scheduler_request_to_yojson (x : update_retraining_scheduler_request) =
   assoc_to_yojson
@@ -111,6 +114,7 @@ let data_upload_frequency_to_yojson (x : data_upload_frequency) =
   | PT15M -> `String "PT15M"
   | PT10M -> `String "PT10M"
   | PT5M -> `String "PT5M"
+  | Unknown_value v -> `String v
 
 let inference_s3_input_configuration_to_yojson (x : inference_s3_input_configuration) =
   assoc_to_yojson
@@ -231,6 +235,7 @@ let target_sampling_rate_to_yojson (x : target_sampling_rate) =
   | PT10S -> `String "PT10S"
   | PT5S -> `String "PT5S"
   | PT1S -> `String "PT1S"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let tag_resource_response_to_yojson = unit_to_yojson
@@ -260,6 +265,7 @@ let retraining_scheduler_status_to_yojson (x : retraining_scheduler_status) =
   | STOPPING -> `String "STOPPING"
   | RUNNING -> `String "RUNNING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let stop_retraining_scheduler_response_to_yojson (x : stop_retraining_scheduler_response) =
   assoc_to_yojson
@@ -281,6 +287,7 @@ let inference_scheduler_status_to_yojson (x : inference_scheduler_status) =
   | STOPPING -> `String "STOPPING"
   | RUNNING -> `String "RUNNING"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let stop_inference_scheduler_response_to_yojson (x : stop_inference_scheduler_response) =
   assoc_to_yojson
@@ -305,6 +312,7 @@ let statistical_issue_status_to_yojson (x : statistical_issue_status) =
   match x with
   | NO_ISSUE_DETECTED -> `String "NO_ISSUE_DETECTED"
   | POTENTIAL_ISSUE_DETECTED -> `String "POTENTIAL_ISSUE_DETECTED"
+  | Unknown_value v -> `String v
 
 let start_retraining_scheduler_response_to_yojson (x : start_retraining_scheduler_response) =
   assoc_to_yojson
@@ -344,6 +352,7 @@ let ingestion_job_status_to_yojson (x : ingestion_job_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let start_data_ingestion_job_response_to_yojson (x : start_data_ingestion_job_response) =
   assoc_to_yojson
@@ -421,6 +430,7 @@ let monotonicity_to_yojson (x : monotonicity) =
   | STATIC -> `String "STATIC"
   | INCREASING -> `String "INCREASING"
   | DECREASING -> `String "DECREASING"
+  | Unknown_value v -> `String v
 
 let monotonic_values_to_yojson (x : monotonic_values) =
   assoc_to_yojson
@@ -502,18 +512,21 @@ let model_version_status_to_yojson (x : model_version_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let model_version_source_type_to_yojson (x : model_version_source_type) =
   match x with
   | IMPORT -> `String "IMPORT"
   | RETRAINING -> `String "RETRAINING"
   | TRAINING -> `String "TRAINING"
+  | Unknown_value v -> `String v
 
 let model_quality_to_yojson (x : model_quality) =
   match x with
   | POOR_QUALITY_DETECTED -> `String "POOR_QUALITY_DETECTED"
   | CANNOT_DETERMINE_QUALITY -> `String "CANNOT_DETERMINE_QUALITY"
   | QUALITY_THRESHOLD_MET -> `String "QUALITY_THRESHOLD_MET"
+  | Unknown_value v -> `String v
 
 let model_version_summary_to_yojson (x : model_version_summary) =
   assoc_to_yojson
@@ -538,6 +551,7 @@ let model_status_to_yojson (x : model_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let model_summary_to_yojson (x : model_summary) =
   assoc_to_yojson
@@ -672,6 +686,7 @@ let label_rating_to_yojson (x : label_rating) =
   | NEUTRAL -> `String "NEUTRAL"
   | NO_ANOMALY -> `String "NO_ANOMALY"
   | ANOMALY -> `String "ANOMALY"
+  | Unknown_value v -> `String v
 
 let equipment_to_yojson = string_to_yojson
 
@@ -739,7 +754,10 @@ let list_label_groups_request_to_yojson (x : list_label_groups_request) =
     ]
 
 let latest_inference_result_to_yojson (x : latest_inference_result) =
-  match x with NORMAL -> `String "NORMAL" | ANOMALOUS -> `String "ANOMALOUS"
+  match x with
+  | NORMAL -> `String "NORMAL"
+  | ANOMALOUS -> `String "ANOMALOUS"
+  | Unknown_value v -> `String v
 
 let inference_scheduler_summary_to_yojson (x : inference_scheduler_summary) =
   assoc_to_yojson
@@ -787,6 +805,7 @@ let inference_execution_status_to_yojson (x : inference_execution_status) =
   | FAILED -> `String "FAILED"
   | SUCCESS -> `String "SUCCESS"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let inference_execution_summary_to_yojson (x : inference_execution_summary) =
   assoc_to_yojson
@@ -877,6 +896,7 @@ let dataset_status_to_yojson (x : dataset_status) =
   | ACTIVE -> `String "ACTIVE"
   | INGESTION_IN_PROGRESS -> `String "INGESTION_IN_PROGRESS"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let dataset_summary_to_yojson (x : dataset_summary) =
   assoc_to_yojson
@@ -968,6 +988,7 @@ let inference_data_import_strategy_to_yojson (x : inference_data_import_strategy
   | OVERWRITE -> `String "OVERWRITE"
   | ADD_WHEN_EMPTY -> `String "ADD_WHEN_EMPTY"
   | NO_IMPORT -> `String "NO_IMPORT"
+  | Unknown_value v -> `String v
 
 let import_model_version_response_to_yojson (x : import_model_version_response) =
   assoc_to_yojson
@@ -1066,6 +1087,7 @@ let auto_promotion_result_to_yojson (x : auto_promotion_result) =
   | RETRAINING_INTERNAL_ERROR -> `String "RETRAINING_INTERNAL_ERROR"
   | MODEL_NOT_PROMOTED -> `String "MODEL_NOT_PROMOTED"
   | MODEL_PROMOTED -> `String "MODEL_PROMOTED"
+  | Unknown_value v -> `String v
 
 let auto_promotion_result_reason_to_yojson = string_to_yojson
 

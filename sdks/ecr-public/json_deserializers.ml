@@ -512,7 +512,7 @@ let registry_alias_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "PENDING" -> PENDING
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RegistryAliasStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RegistryAliasStatus")
      : registry_alias_status)
     : registry_alias_status)
@@ -529,7 +529,10 @@ let registry_alias_of_yojson tree path =
      primary_registry_alias =
        value_for_key_or ~default:false primary_registry_alias_flag_of_yojson "primaryRegistryAlias"
          _list path;
-     status = value_for_key registry_alias_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : registry_alias_status)
+         registry_alias_status_of_yojson "status" _list path;
      name = value_for_key_or ~default:"" registry_alias_name_of_yojson "name" _list path;
    }
     : registry_alias)
@@ -792,7 +795,7 @@ let image_failure_code_of_yojson (tree : t) path =
     | `String "ImageTagDoesNotMatchDigest" -> ImageTagDoesNotMatchDigest
     | `String "InvalidImageTag" -> InvalidImageTag
     | `String "InvalidImageDigest" -> InvalidImageDigest
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImageFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImageFailureCode")
      : image_failure_code)
     : image_failure_code)
@@ -836,7 +839,7 @@ let layer_availability_of_yojson (tree : t) path =
   ((match tree with
     | `String "UNAVAILABLE" -> UNAVAILABLE
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LayerAvailability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LayerAvailability")
      : layer_availability)
     : layer_availability)
@@ -862,7 +865,7 @@ let layer_failure_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "MissingLayerDigest" -> MissingLayerDigest
     | `String "InvalidLayerDigest" -> InvalidLayerDigest
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LayerFailureCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LayerFailureCode")
      : layer_failure_code)
     : layer_failure_code)

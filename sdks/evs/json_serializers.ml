@@ -9,7 +9,7 @@ let environment_id_to_yojson = string_to_yojson
 let connector_id_to_yojson = string_to_yojson
 
 let entitlement_type_to_yojson (x : entitlement_type) =
-  match x with WINDOWS_SERVER -> `String "WINDOWS_SERVER"
+  match x with WINDOWS_SERVER -> `String "WINDOWS_SERVER" | Unknown_value v -> `String v
 
 let entitlement_status_to_yojson (x : entitlement_status) =
   match x with
@@ -19,6 +19,7 @@ let entitlement_status_to_yojson (x : entitlement_status) =
   | DELETED -> `String "DELETED"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let error_detail_to_yojson (x : error_detail) =
   assoc_to_yojson
@@ -58,6 +59,7 @@ let vlan_state_to_yojson (x : vlan_state) =
   | DELETING -> `String "DELETING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let vlan_id_to_yojson = int_to_yojson
 let cidr_to_yojson = string_to_yojson
@@ -110,9 +112,13 @@ let vcf_version_to_yojson (x : vcf_version) =
   | SELF_DEPLOYED -> `String "SELF_DEPLOYED"
   | VCF_5_2_2 -> `String "VCF-5.2.2"
   | VCF_5_2_1 -> `String "VCF-5.2.1"
+  | Unknown_value v -> `String v
 
 let instance_type_to_yojson (x : instance_type) =
-  match x with I7I_METAL_24XL -> `String "i7i.metal-24xl" | I4I_METAL -> `String "i4i.metal"
+  match x with
+  | I7I_METAL_24XL -> `String "i7i.metal-24xl"
+  | I4I_METAL -> `String "i4i.metal"
+  | Unknown_value v -> `String v
 
 let instance_type_list_to_yojson tree = list_to_yojson instance_type_to_yojson tree
 
@@ -149,6 +155,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -175,6 +182,7 @@ let connector_type_to_yojson (x : connector_type) =
   | VCENTER -> `String "VCENTER"
   | SDDC_MANAGER -> `String "SDDC_MANAGER"
   | OPERATIONS_MANAGER -> `String "OPERATIONS_MANAGER"
+  | Unknown_value v -> `String v
 
 let appliance_fqdn_to_yojson = string_to_yojson
 let secret_identifier_to_yojson = string_to_yojson
@@ -188,12 +196,14 @@ let connector_state_to_yojson (x : connector_state) =
   | ACTIVE -> `String "ACTIVE"
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let check_result_to_yojson (x : check_result) =
   match x with
   | UNKNOWN -> `String "UNKNOWN"
   | FAILED -> `String "FAILED"
   | PASSED -> `String "PASSED"
+  | Unknown_value v -> `String v
 
 let check_type_to_yojson (x : check_type) =
   match x with
@@ -210,6 +220,7 @@ let check_type_to_yojson (x : check_type) =
   | REACHABILITY -> `String "REACHABILITY"
   | KEY_COVERAGE -> `String "KEY_COVERAGE"
   | KEY_REUSE -> `String "KEY_REUSE"
+  | Unknown_value v -> `String v
 
 let connector_check_to_yojson (x : connector_check) =
   assoc_to_yojson
@@ -381,6 +392,7 @@ let environment_state_to_yojson (x : environment_state) =
   | DELETING -> `String "DELETING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let environment_summary_to_yojson (x : environment_summary) =
   assoc_to_yojson
@@ -446,6 +458,7 @@ let host_state_to_yojson (x : host_state) =
   | UPDATING -> `String "UPDATING"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let host_to_yojson (x : host) =
   assoc_to_yojson

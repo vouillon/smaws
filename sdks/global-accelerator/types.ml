@@ -12,6 +12,7 @@ type nonrec byoip_cidr_state =
   | PENDING_ADVERTISING [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | PENDING_PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -122,9 +123,17 @@ type nonrec port_range = {
 
 type nonrec port_ranges = port_range list [@@ocaml.doc ""]
 
-type nonrec protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec protocol =
+  | UDP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec client_affinity = SOURCE_IP [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec client_affinity =
+  | SOURCE_IP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec listener = {
   client_affinity : client_affinity option;
@@ -205,6 +214,7 @@ type nonrec health_state =
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
   | INITIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generic_boolean = bool [@@ocaml.doc ""]
@@ -259,6 +269,7 @@ type nonrec health_check_protocol =
   | HTTPS [@ocaml.doc ""]
   | HTTP [@ocaml.doc ""]
   | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec health_check_path = string [@@ocaml.doc ""]
@@ -471,13 +482,21 @@ type nonrec update_custom_routing_listener_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ip_address_type = DUAL_STACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_type =
+  | DUAL_STACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ip_address = string [@@ocaml.doc ""]
 
 type nonrec ip_addresses = ip_address list [@@ocaml.doc ""]
 
-type nonrec ip_address_family = IPv6 [@ocaml.doc ""] | IPv4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_address_family =
+  | IPv6 [@ocaml.doc ""]
+  | IPv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ip_set = {
   ip_address_family : ip_address_family option;
@@ -496,6 +515,7 @@ type nonrec ip_sets = ip_set list [@@ocaml.doc ""]
 type nonrec custom_routing_accelerator_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | DEPLOYED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_routing_accelerator = {
@@ -734,7 +754,10 @@ type nonrec update_cross_account_attachment_request = {
 type nonrec attachment_not_found_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc "No cross-account attachment was found."]
 
-type nonrec accelerator_status = IN_PROGRESS [@ocaml.doc ""] | DEPLOYED [@ocaml.doc ""]
+type nonrec accelerator_status =
+  | IN_PROGRESS [@ocaml.doc ""]
+  | DEPLOYED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accelerator_event = {
@@ -1037,13 +1060,18 @@ type nonrec protocols = protocol list [@@ocaml.doc ""]
 
 type nonrec port_mappings_max_results = int [@@ocaml.doc ""]
 
-type nonrec custom_routing_protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec custom_routing_protocol =
+  | UDP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec custom_routing_protocols = custom_routing_protocol list [@@ocaml.doc ""]
 
 type nonrec custom_routing_destination_traffic_state =
   | DENY [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec port_mapping = {

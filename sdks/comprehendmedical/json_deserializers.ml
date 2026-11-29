@@ -17,7 +17,7 @@ let entity_type_of_yojson (tree : t) path =
     | `String "PROTECTED_HEALTH_INFORMATION" -> PROTECTED_HEALTH_INFORMATION
     | `String "MEDICAL_CONDITION" -> MEDICAL_CONDITION
     | `String "MEDICATION" -> MEDICATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityType")
      : entity_type)
     : entity_type)
@@ -69,7 +69,7 @@ let entity_sub_type_of_yojson (tree : t) path =
     | `String "DOSAGE" -> DOSAGE
     | `String "DX_NAME" -> DX_NAME
     | `String "NAME" -> NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntitySubType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntitySubType")
      : entity_sub_type)
     : entity_sub_type)
@@ -100,7 +100,7 @@ let relationship_type_of_yojson (tree : t) path =
     | `String "ADMINISTERED_VIA" -> ADMINISTERED_VIA
     | `String "WITH_DOSAGE" -> WITH_DOSAGE
     | `String "EVERY" -> EVERY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RelationshipType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RelationshipType")
      : relationship_type)
     : relationship_type)
@@ -118,7 +118,7 @@ let attribute_name_of_yojson (tree : t) path =
     | `String "DIAGNOSIS" -> DIAGNOSIS
     | `String "SYMPTOM" -> SYMPTOM
     | `String "SIGN" -> SIGN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AttributeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AttributeName")
      : attribute_name)
     : attribute_name)
@@ -273,7 +273,7 @@ let kms_key_of_yojson = string_of_yojson
 let language_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "en" -> EN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LanguageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LanguageCode")
      : language_code)
     : language_code)
@@ -281,7 +281,10 @@ let language_code_of_yojson (tree : t) path =
 let start_snomedct_inference_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      client_request_token =
        option_of_yojson
@@ -309,7 +312,10 @@ let start_rx_norm_inference_job_response_of_yojson tree path =
 let start_rx_norm_inference_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      client_request_token =
        option_of_yojson
@@ -337,7 +343,10 @@ let start_phi_detection_job_response_of_yojson tree path =
 let start_phi_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      client_request_token =
        option_of_yojson
@@ -365,7 +374,10 @@ let start_icd10cm_inference_job_response_of_yojson tree path =
 let start_icd10cm_inference_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      client_request_token =
        option_of_yojson
@@ -393,7 +405,10 @@ let start_entities_detection_v2_job_response_of_yojson tree path =
 let start_entities_detection_v2_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
+     language_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : language_code)
+         language_code_of_yojson "LanguageCode" _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      client_request_token =
        option_of_yojson
@@ -429,7 +444,7 @@ let snomedct_trait_name_of_yojson (tree : t) path =
     | `String "SIGN" -> SIGN
     | `String "DIAGNOSIS" -> DIAGNOSIS
     | `String "NEGATION" -> NEGATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SNOMEDCTTraitName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SNOMEDCTTraitName")
      : snomedct_trait_name)
     : snomedct_trait_name)
@@ -453,8 +468,7 @@ let snomedct_relationship_type_of_yojson (tree : t) path =
     | `String "TEST_VALUE" -> TEST_VALUE
     | `String "QUALITY" -> QUALITY
     | `String "ACUITY" -> ACUITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SNOMEDCTRelationshipType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SNOMEDCTRelationshipType")
      : snomedct_relationship_type)
     : snomedct_relationship_type)
@@ -465,7 +479,7 @@ let snomedct_entity_type_of_yojson (tree : t) path =
     | `String "PROCEDURE_NAME" -> PROCEDURE_NAME
     | `String "TEST_NAME" -> TEST_NAME
     | `String "DX_NAME" -> DX_NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SNOMEDCTEntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SNOMEDCTEntityType")
      : snomedct_entity_type)
     : snomedct_entity_type)
@@ -477,8 +491,7 @@ let snomedct_entity_category_of_yojson (tree : t) path =
     | `String "TEST_TREATMENT_PROCEDURE" -> TEST_TREATMENT_PROCEDURE
     | `String "ANATOMY" -> ANATOMY
     | `String "MEDICAL_CONDITION" -> MEDICAL_CONDITION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SNOMEDCTEntityCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SNOMEDCTEntityCategory")
      : snomedct_entity_category)
     : snomedct_entity_category)
@@ -491,8 +504,7 @@ let snomedct_attribute_type_of_yojson (tree : t) path =
     | `String "DIRECTION" -> DIRECTION
     | `String "QUALITY" -> QUALITY
     | `String "ACUITY" -> ACUITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SNOMEDCTAttributeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SNOMEDCTAttributeType")
      : snomedct_attribute_type)
     : snomedct_attribute_type)
@@ -575,7 +587,7 @@ let rx_norm_trait_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "PAST_HISTORY" -> PAST_HISTORY
     | `String "NEGATION" -> NEGATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RxNormTraitName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RxNormTraitName")
      : rx_norm_trait_name)
     : rx_norm_trait_name)
@@ -594,7 +606,7 @@ let rx_norm_entity_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "GENERIC_NAME" -> GENERIC_NAME
     | `String "BRAND_NAME" -> BRAND_NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RxNormEntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RxNormEntityType")
      : rx_norm_entity_type)
     : rx_norm_entity_type)
@@ -602,8 +614,7 @@ let rx_norm_entity_type_of_yojson (tree : t) path =
 let rx_norm_entity_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "MEDICATION" -> MEDICATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RxNormEntityCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RxNormEntityCategory")
      : rx_norm_entity_category)
     : rx_norm_entity_category)
@@ -617,7 +628,7 @@ let rx_norm_attribute_type_of_yojson (tree : t) path =
     | `String "FORM" -> FORM
     | `String "DURATION" -> DURATION
     | `String "DOSAGE" -> DOSAGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RxNormAttributeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RxNormAttributeType")
      : rx_norm_attribute_type)
     : rx_norm_attribute_type)
@@ -687,7 +698,7 @@ let job_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "SUBMITTED" -> SUBMITTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobStatus")
      : job_status)
     : job_status)
@@ -918,8 +929,7 @@ let infer_rx_norm_request_of_yojson tree path =
 let icd10cm_entity_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "MEDICAL_CONDITION" -> MEDICAL_CONDITION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ICD10CMEntityCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ICD10CMEntityCategory")
      : icd10cm_entity_category)
     : icd10cm_entity_category)
@@ -928,7 +938,7 @@ let icd10cm_entity_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "TIME_EXPRESSION" -> TIME_EXPRESSION
     | `String "DX_NAME" -> DX_NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ICD10CMEntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ICD10CMEntityType")
      : icd10cm_entity_type)
     : icd10cm_entity_type)
@@ -942,8 +952,7 @@ let icd10cm_attribute_type_of_yojson (tree : t) path =
     | `String "SYSTEM_ORGAN_SITE" -> SYSTEM_ORGAN_SITE
     | `String "DIRECTION" -> DIRECTION
     | `String "ACUITY" -> ACUITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ICD10CMAttributeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ICD10CMAttributeType")
      : icd10cm_attribute_type)
     : icd10cm_attribute_type)
@@ -957,7 +966,7 @@ let icd10cm_trait_name_of_yojson (tree : t) path =
     | `String "SIGN" -> SIGN
     | `String "DIAGNOSIS" -> DIAGNOSIS
     | `String "NEGATION" -> NEGATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ICD10CMTraitName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ICD10CMTraitName")
      : icd10cm_trait_name)
     : icd10cm_trait_name)
@@ -977,8 +986,7 @@ let icd10cm_relationship_type_of_yojson (tree : t) path =
     | `String "QUALITY" -> QUALITY
     | `String "SYSTEM_ORGAN_SITE" -> SYSTEM_ORGAN_SITE
     | `String "OVERLAP" -> OVERLAP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ICD10CMRelationshipType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ICD10CMRelationshipType")
      : icd10cm_relationship_type)
     : icd10cm_relationship_type)

@@ -15,10 +15,16 @@ let operation_to_yojson = string_to_yojson
 let resource_id_to_yojson = string_to_yojson
 let account_id_to_yojson = string_to_yojson
 let usage_group_to_yojson = string_to_yojson
-let currency_code_to_yojson (x : currency_code) = match x with USD -> `String "USD"
+
+let currency_code_to_yojson (x : currency_code) =
+  match x with USD -> `String "USD" | Unknown_value v -> `String v
 
 let workload_estimate_cost_status_to_yojson (x : workload_estimate_cost_status) =
-  match x with STALE -> `String "STALE" | INVALID -> `String "INVALID" | VALID -> `String "VALID"
+  match x with
+  | STALE -> `String "STALE"
+  | INVALID -> `String "INVALID"
+  | VALID -> `String "VALID"
+  | Unknown_value v -> `String v
 
 let bill_interval_to_yojson (x : bill_interval) =
   assoc_to_yojson
@@ -96,6 +102,7 @@ let workload_estimate_update_usage_error_code_to_yojson
   | CONFLICT -> `String "CONFLICT"
   | NOT_FOUND -> `String "NOT_FOUND"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let workload_estimate_name_to_yojson = string_to_yojson
 
@@ -104,6 +111,7 @@ let workload_estimate_rate_type_to_yojson (x : workload_estimate_rate_type) =
   | AFTER_DISCOUNTS_AND_COMMITMENTS -> `String "AFTER_DISCOUNTS_AND_COMMITMENTS"
   | AFTER_DISCOUNTS -> `String "AFTER_DISCOUNTS"
   | BEFORE_DISCOUNTS -> `String "BEFORE_DISCOUNTS"
+  | Unknown_value v -> `String v
 
 let workload_estimate_status_to_yojson (x : workload_estimate_status) =
   match x with
@@ -111,6 +119,7 @@ let workload_estimate_status_to_yojson (x : workload_estimate_status) =
   | INVALID -> `String "INVALID"
   | VALID -> `String "VALID"
   | UPDATING -> `String "UPDATING"
+  | Unknown_value v -> `String v
 
 let workload_estimate_summary_to_yojson (x : workload_estimate_summary) =
   assoc_to_yojson
@@ -147,6 +156,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -259,6 +269,7 @@ let rate_type_to_yojson (x : rate_type) =
   | AFTER_DISCOUNTS_AND_COMMITMENTS -> `String "AFTER_DISCOUNTS_AND_COMMITMENTS"
   | AFTER_DISCOUNTS -> `String "AFTER_DISCOUNTS"
   | BEFORE_DISCOUNTS -> `String "BEFORE_DISCOUNTS"
+  | Unknown_value v -> `String v
 
 let rate_types_to_yojson tree = list_to_yojson rate_type_to_yojson tree
 
@@ -305,12 +316,14 @@ let bill_scenario_status_to_yojson (x : bill_scenario_status) =
   | FAILED -> `String "FAILED"
   | LOCKED -> `String "LOCKED"
   | READY -> `String "READY"
+  | Unknown_value v -> `String v
 
 let group_sharing_preference_enum_to_yojson (x : group_sharing_preference_enum) =
   match x with
   | RESTRICTED -> `String "RESTRICTED"
   | PRIORITIZED -> `String "PRIORITIZED"
   | OPEN -> `String "OPEN"
+  | Unknown_value v -> `String v
 
 let cost_category_arn_to_yojson = string_to_yojson
 
@@ -357,6 +370,7 @@ let bill_estimate_status_to_yojson (x : bill_estimate_status) =
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let cost_amount_to_yojson (x : cost_amount) =
   assoc_to_yojson
@@ -462,6 +476,7 @@ let purchase_agreement_type_to_yojson (x : purchase_agreement_type) =
   match x with
   | RESERVED_INSTANCE -> `String "RESERVED_INSTANCE"
   | SAVINGS_PLANS -> `String "SAVINGS_PLANS"
+  | Unknown_value v -> `String v
 
 let next_page_token_to_yojson = string_to_yojson
 
@@ -479,6 +494,7 @@ let match_option_to_yojson (x : match_option) =
   | CONTAINS -> `String "CONTAINS"
   | STARTS_WITH -> `String "STARTS_WITH"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let list_workload_estimates_response_to_yojson (x : list_workload_estimates_response) =
   assoc_to_yojson
@@ -499,7 +515,7 @@ let filter_timestamp_to_yojson (x : filter_timestamp) =
     ]
 
 let list_workload_estimates_filter_name_to_yojson (x : list_workload_estimates_filter_name) =
-  match x with NAME -> `String "NAME" | STATUS -> `String "STATUS"
+  match x with NAME -> `String "NAME" | STATUS -> `String "STATUS" | Unknown_value v -> `String v
 
 let list_workload_estimates_filter_values_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -545,6 +561,7 @@ let list_usage_filter_name_to_yojson (x : list_usage_filter_name) =
   | USAGE_TYPE -> `String "USAGE_TYPE"
   | SERVICE_CODE -> `String "SERVICE_CODE"
   | USAGE_ACCOUNT_ID -> `String "USAGE_ACCOUNT_ID"
+  | Unknown_value v -> `String v
 
 let list_usage_filter_values_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -611,6 +628,7 @@ let list_bill_scenarios_filter_name_to_yojson (x : list_bill_scenarios_filter_na
   | GROUP_SHARING_PREFERENCE -> `String "GROUP_SHARING_PREFERENCE"
   | NAME -> `String "NAME"
   | STATUS -> `String "STATUS"
+  | Unknown_value v -> `String v
 
 let list_bill_scenarios_filter_values_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -704,6 +722,9 @@ let bill_scenario_commitment_modification_action_to_yojson
   | AddReservedInstanceAction arg ->
       assoc_to_yojson
         [ ("addReservedInstanceAction", Some (add_reserved_instance_action_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "bill_scenario_commitment_modification_action: Unknown_value has no value to serialise"
 
 let bill_scenario_commitment_modification_item_to_yojson
     (x : bill_scenario_commitment_modification_item) =
@@ -762,7 +783,7 @@ let list_bill_estimates_response_to_yojson (x : list_bill_estimates_response) =
     ]
 
 let list_bill_estimates_filter_name_to_yojson (x : list_bill_estimates_filter_name) =
-  match x with NAME -> `String "NAME" | STATUS -> `String "STATUS"
+  match x with NAME -> `String "NAME" | STATUS -> `String "STATUS" | Unknown_value v -> `String v
 
 let list_bill_estimates_filter_values_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -832,6 +853,7 @@ let list_bill_estimate_line_items_filter_name_to_yojson
   | USAGE_TYPE -> `String "USAGE_TYPE"
   | SERVICE_CODE -> `String "SERVICE_CODE"
   | USAGE_ACCOUNT_ID -> `String "USAGE_ACCOUNT_ID"
+  | Unknown_value v -> `String v
 
 let list_bill_estimate_line_items_filter_values_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
@@ -1245,6 +1267,7 @@ let batch_update_bill_scenario_usage_modification_error_code_to_yojson
   | CONFLICT -> `String "CONFLICT"
   | NOT_FOUND -> `String "NOT_FOUND"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_update_bill_scenario_usage_modification_error_to_yojson
     (x : batch_update_bill_scenario_usage_modification_error) =
@@ -1299,6 +1322,7 @@ let batch_update_bill_scenario_commitment_modification_error_code_to_yojson
   | CONFLICT -> `String "CONFLICT"
   | NOT_FOUND -> `String "NOT_FOUND"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_update_bill_scenario_commitment_modification_error_to_yojson
     (x : batch_update_bill_scenario_commitment_modification_error) =
@@ -1383,6 +1407,7 @@ let batch_delete_bill_scenario_usage_modification_error_code_to_yojson
   | INTERNAL_SERVER_ERROR -> `String "INTERNAL_SERVER_ERROR"
   | CONFLICT -> `String "CONFLICT"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_delete_bill_scenario_usage_modification_error_to_yojson
     (x : batch_delete_bill_scenario_usage_modification_error) =
@@ -1424,6 +1449,7 @@ let batch_delete_bill_scenario_commitment_modification_error_code_to_yojson
   | INTERNAL_SERVER_ERROR -> `String "INTERNAL_SERVER_ERROR"
   | CONFLICT -> `String "CONFLICT"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_delete_bill_scenario_commitment_modification_error_to_yojson
     (x : batch_delete_bill_scenario_commitment_modification_error) =
@@ -1490,6 +1516,7 @@ let batch_create_workload_estimate_usage_code_to_yojson
   | CONFLICT -> `String "CONFLICT"
   | NOT_FOUND -> `String "NOT_FOUND"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_create_workload_estimate_usage_error_to_yojson
     (x : batch_create_workload_estimate_usage_error) =
@@ -1570,6 +1597,7 @@ let batch_create_bill_scenario_usage_modification_error_code_to_yojson
   | CONFLICT -> `String "CONFLICT"
   | NOT_FOUND -> `String "NOT_FOUND"
   | BAD_REQUEST -> `String "BAD_REQUEST"
+  | Unknown_value v -> `String v
 
 let batch_create_bill_scenario_usage_modification_error_to_yojson
     (x : batch_create_bill_scenario_usage_modification_error) =
@@ -1650,6 +1678,7 @@ let batch_create_bill_scenario_commitment_modification_error_code_to_yojson
   | INVALID_ACCOUNT -> `String "INVALID_ACCOUNT"
   | INTERNAL_SERVER_ERROR -> `String "INTERNAL_SERVER_ERROR"
   | CONFLICT -> `String "CONFLICT"
+  | Unknown_value v -> `String v
 
 let batch_create_bill_scenario_commitment_modification_error_to_yojson
     (x : batch_create_bill_scenario_commitment_modification_error) =

@@ -171,7 +171,7 @@ let task_status_of_yojson (tree : t) path =
     | `String "FALSE" -> FALSE
     | `String "FAILED" -> FAILED
     | `String "FINISHED" -> FINISHED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TaskStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaskStatus")
      : task_status)
     : task_status)
@@ -206,7 +206,10 @@ let set_task_status_input_of_yojson tree path =
      error_message =
        option_of_yojson (value_for_key error_message_of_yojson "errorMessage") _list path;
      error_id = option_of_yojson (value_for_key string__of_yojson "errorId") _list path;
-     task_status = value_for_key task_status_of_yojson "taskStatus" _list path;
+     task_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : task_status)
+         task_status_of_yojson "taskStatus" _list path;
      task_id = value_for_key_or ~default:"" task_id_of_yojson "taskId" _list path;
    }
     : set_task_status_input)
@@ -227,7 +230,7 @@ let operator_type_of_yojson (tree : t) path =
     | `String "LE" -> LessThanOrEqual
     | `String "REF_EQ" -> ReferenceEqual
     | `String "EQ" -> Equal
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperatorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperatorType")
      : operator_type)
     : operator_type)

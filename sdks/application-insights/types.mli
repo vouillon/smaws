@@ -48,6 +48,7 @@ type nonrec tier =
   | DOT_NET_CORE [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
   | CUSTOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remarks = string [@@ocaml.doc ""]
@@ -82,7 +83,11 @@ type nonrec workload_configuration = {
 }
 [@@ocaml.doc "The configuration of the workload."]
 
-type nonrec visibility = VISIBLE [@ocaml.doc ""] | IGNORED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec visibility =
+  | VISIBLE [@ocaml.doc ""]
+  | IGNORED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec value = float [@@ocaml.doc ""]
 
@@ -119,7 +124,10 @@ type nonrec resource_not_found_exception = { message : error_msg option [@ocaml.
 type nonrec internal_server_exception = { message : error_msg option [@ocaml.doc ""] }
 [@@ocaml.doc "The server encountered an internal error and is unable to complete the request."]
 
-type nonrec update_status = RESOLVED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec update_status =
+  | RESOLVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_problem_response = unit [@@ocaml.doc ""]
 
@@ -262,7 +270,10 @@ type nonrec ops_center_enabled = bool [@@ocaml.doc ""]
 
 type nonrec cwe_monitor_enabled = bool [@@ocaml.doc ""]
 
-type nonrec discovery_type = ACCOUNT_BASED [@ocaml.doc ""] | RESOURCE_GROUP_BASED [@ocaml.doc ""]
+type nonrec discovery_type =
+  | ACCOUNT_BASED [@ocaml.doc ""]
+  | RESOURCE_GROUP_BASED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attach_missing_permission = bool [@@ocaml.doc ""]
@@ -434,6 +445,7 @@ type nonrec status =
   | PENDING [@ocaml.doc ""]
   | RESOLVED [@ocaml.doc ""]
   | IGNORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec states_status = string [@@ocaml.doc ""]
@@ -457,6 +469,7 @@ type nonrec severity_level =
   | Medium [@ocaml.doc ""]
   | Low [@ocaml.doc ""]
   | Informative [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec s3_event_name = string [@@ocaml.doc ""]
@@ -467,6 +480,7 @@ type nonrec resolution_method =
   | UNRESOLVED [@ocaml.doc ""]
   | AUTOMATIC [@ocaml.doc ""]
   | MANUAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec remove_workload_response = unit [@@ocaml.doc ""]
@@ -488,7 +502,11 @@ type nonrec line_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec log_text = string [@@ocaml.doc ""]
 
-type nonrec log_filter = INFO [@ocaml.doc ""] | WARN [@ocaml.doc ""] | ERROR [@ocaml.doc ""]
+type nonrec log_filter =
+  | INFO [@ocaml.doc ""]
+  | WARN [@ocaml.doc ""]
+  | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_namespace = string [@@ocaml.doc ""]
@@ -502,6 +520,7 @@ type nonrec cloud_watch_event_source =
   | HEALTH [@ocaml.doc ""]
   | CODE_DEPLOY [@ocaml.doc ""]
   | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_event_detail_type = string [@@ocaml.doc ""]
@@ -641,6 +660,7 @@ type nonrec recommendation_type =
   | ALL [@ocaml.doc ""]
   | WORKLOAD_ONLY [@ocaml.doc ""]
   | INFRA_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec insights = string [@@ocaml.doc ""]
@@ -651,9 +671,13 @@ type nonrec feedback_value =
   | NOT_USEFUL [@ocaml.doc ""]
   | USEFUL [@ocaml.doc ""]
   | NOT_SPECIFIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec feedback_key = INSIGHTS_FEEDBACK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec feedback_key =
+  | INSIGHTS_FEEDBACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec feedback = (feedback_key * feedback_value) list [@@ocaml.doc ""]
 
@@ -701,7 +725,11 @@ type nonrec problem_list = problem list [@@ocaml.doc ""]
 
 type nonrec pagination_token = string [@@ocaml.doc ""]
 
-type nonrec os_type = LINUX [@ocaml.doc ""] | WINDOWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec os_type =
+  | LINUX [@ocaml.doc ""]
+  | WINDOWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec max_entities = int [@@ocaml.doc ""]
 
@@ -845,6 +873,7 @@ type nonrec configuration_event_status =
   | ERROR [@ocaml.doc ""]
   | WARN [@ocaml.doc ""]
   | INFO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_event_resource_type =
@@ -852,6 +881,7 @@ type nonrec configuration_event_resource_type =
   | CLOUDFORMATION [@ocaml.doc ""]
   | CLOUDWATCH_LOG [@ocaml.doc ""]
   | CLOUDWATCH_ALARM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_event_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1002,7 +1032,10 @@ type nonrec list_applications_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec grouping_type = ACCOUNT_BASED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec grouping_type =
+  | ACCOUNT_BASED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec describe_workload_response = {
   workload_configuration : workload_configuration option;

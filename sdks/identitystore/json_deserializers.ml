@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "KMS_INVALID_STATE" -> KMS_INVALID_STATE
     | `String "KMS_INVALID_KEY_USAGE" -> KMS_INVALID_KEY_USAGE
     | `String "KMS_INVALID_ARN" -> KMS_INVALID_ARN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -109,7 +108,7 @@ let user_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UserStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UserStatus")
      : user_status)
     : user_status)
@@ -234,7 +233,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "IDENTITY_STORE" -> IDENTITY_STORE
     | `String "USER" -> USER
     | `String "GROUP" -> GROUP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -242,8 +241,7 @@ let resource_type_of_yojson (tree : t) path =
 let resource_not_found_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_KEY_NOT_FOUND" -> KMS_KEY_NOT_FOUND
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResourceNotFoundExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceNotFoundExceptionReason")
      : resource_not_found_exception_reason)
     : resource_not_found_exception_reason)
@@ -267,8 +265,7 @@ let conflict_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONCURRENT_MODIFICATION" -> CONCURRENT_MODIFICATION
     | `String "UNIQUENESS_CONSTRAINT_VIOLATION" -> UNIQUENESS_CONSTRAINT_VIOLATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConflictExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConflictExceptionReason")
      : conflict_exception_reason)
     : conflict_exception_reason)
@@ -311,8 +308,7 @@ let unique_attribute_of_yojson tree path =
 let throttling_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_THROTTLING" -> KMS_THROTTLING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ThrottlingExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ThrottlingExceptionReason")
      : throttling_exception_reason)
     : throttling_exception_reason)
@@ -338,7 +334,7 @@ let member_id_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UserId" -> UserId (resource_id_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "MemberId" unknown)
+   | unknown -> Unknown_value unknown
     : member_id)
 
 let max_results_of_yojson = int_of_yojson
@@ -470,7 +466,10 @@ let list_group_memberships_for_member_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     member_id = value_for_key member_id_of_yojson "MemberId" _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
    }
@@ -504,7 +503,10 @@ let is_member_in_groups_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      group_ids = value_for_key_or ~default:[] group_ids_of_yojson "GroupIds" _list path;
-     member_id = value_for_key member_id_of_yojson "MemberId" _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
    }
@@ -535,14 +537,16 @@ let alternate_identifier_of_yojson (tree : t) path =
   (match key with
    | "UniqueAttribute" -> UniqueAttribute (unique_attribute_of_yojson value_ path)
    | "ExternalId" -> ExternalId (external_id_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AlternateIdentifier" unknown)
+   | unknown -> Unknown_value unknown
     : alternate_identifier)
 
 let get_user_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      alternate_identifier =
-       value_for_key alternate_identifier_of_yojson "AlternateIdentifier" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : alternate_identifier)
+         alternate_identifier_of_yojson "AlternateIdentifier" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
    }
@@ -560,7 +564,10 @@ let get_group_membership_id_response_of_yojson tree path =
 let get_group_membership_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     member_id = value_for_key member_id_of_yojson "MemberId" _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
      group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
@@ -580,7 +587,9 @@ let get_group_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      alternate_identifier =
-       value_for_key alternate_identifier_of_yojson "AlternateIdentifier" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : alternate_identifier)
+         alternate_identifier_of_yojson "AlternateIdentifier" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
    }
@@ -673,7 +682,10 @@ let describe_group_membership_response_of_yojson tree path =
      created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
      updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
      created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
-     member_id = value_for_key member_id_of_yojson "MemberId" _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
      group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
      membership_id = value_for_key_or ~default:"" resource_id_of_yojson "MembershipId" _list path;
      identity_store_id =
@@ -807,7 +819,10 @@ let create_group_membership_response_of_yojson tree path =
 let create_group_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     member_id = value_for_key member_id_of_yojson "MemberId" _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
      group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
      identity_store_id =
        value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
@@ -817,8 +832,7 @@ let create_group_membership_request_of_yojson tree path =
 let access_denied_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "KMS_ACCESS_DENIED" -> KMS_ACCESS_DENIED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessDeniedExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedExceptionReason")
      : access_denied_exception_reason)
     : access_denied_exception_reason)

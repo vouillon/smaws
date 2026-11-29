@@ -32,7 +32,10 @@ let invalid_resource_exception_to_yojson (x : invalid_resource_exception) =
 let update_job_shipment_state_result_to_yojson = unit_to_yojson
 
 let shipment_state_to_yojson (x : shipment_state) =
-  match x with RETURNED -> `String "RETURNED" | RECEIVED -> `String "RECEIVED"
+  match x with
+  | RETURNED -> `String "RETURNED"
+  | RECEIVED -> `String "RECEIVED"
+  | Unknown_value v -> `String v
 
 let update_job_shipment_state_request_to_yojson (x : update_job_shipment_state_request) =
   assoc_to_yojson
@@ -63,6 +66,7 @@ let job_state_to_yojson (x : job_state) =
   | PREPARING_SHIPMENT -> `String "PreparingShipment"
   | PREPARING_APPLIANCE -> `String "PreparingAppliance"
   | NEW -> `String "New"
+  | Unknown_value v -> `String v
 
 let job_state_list_to_yojson tree = list_to_yojson job_state_to_yojson tree
 
@@ -89,12 +93,14 @@ let device_service_name_to_yojson (x : device_service_name) =
   match x with
   | S3_ON_DEVICE_SERVICE -> `String "S3_ON_DEVICE_SERVICE"
   | NFS_ON_DEVICE_SERVICE -> `String "NFS_ON_DEVICE_SERVICE"
+  | Unknown_value v -> `String v
 
 let transfer_option_to_yojson (x : transfer_option) =
   match x with
   | LOCAL_USE -> `String "LOCAL_USE"
   | EXPORT -> `String "EXPORT"
   | IMPORT -> `String "IMPORT"
+  | Unknown_value v -> `String v
 
 let target_on_device_service_to_yojson (x : target_on_device_service) =
   assoc_to_yojson
@@ -152,7 +158,9 @@ let job_resource_to_yojson (x : job_resource) =
     ]
 
 let storage_limit_to_yojson = int_to_yojson
-let storage_unit_to_yojson (x : storage_unit) = match x with TB -> `String "TB"
+
+let storage_unit_to_yojson (x : storage_unit) =
+  match x with TB -> `String "TB" | Unknown_value v -> `String v
 
 let nfs_on_device_service_configuration_to_yojson (x : nfs_on_device_service_configuration) =
   assoc_to_yojson
@@ -209,6 +217,7 @@ let shipping_option_to_yojson (x : shipping_option) =
   | EXPRESS -> `String "EXPRESS"
   | NEXT_DAY -> `String "NEXT_DAY"
   | SECOND_DAY -> `String "SECOND_DAY"
+  | Unknown_value v -> `String v
 
 let snowball_capacity_to_yojson (x : snowball_capacity) =
   match x with
@@ -223,6 +232,7 @@ let snowball_capacity_to_yojson (x : snowball_capacity) =
   | T100 -> `String "T100"
   | T80 -> `String "T80"
   | T50 -> `String "T50"
+  | Unknown_value v -> `String v
 
 let phone_number_to_yojson = string_to_yojson
 let email_to_yojson = string_to_yojson
@@ -319,6 +329,7 @@ let snowball_type_to_yojson (x : snowball_type) =
   | EDGE_C -> `String "EDGE_C"
   | EDGE -> `String "EDGE"
   | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let shipping_label_status_to_yojson (x : shipping_label_status) =
   match x with
@@ -326,6 +337,7 @@ let shipping_label_status_to_yojson (x : shipping_label_status) =
   | SUCCEEDED -> `String "Succeeded"
   | TIMED_OUT -> `String "TimedOut"
   | IN_PROGRESS -> `String "InProgress"
+  | Unknown_value v -> `String v
 
 let shipment_to_yojson (x : shipment) =
   assoc_to_yojson
@@ -348,7 +360,10 @@ let service_version_to_yojson (x : service_version) =
 let service_version_list_to_yojson tree = list_to_yojson service_version_to_yojson tree
 
 let service_name_to_yojson (x : service_name) =
-  match x with EKS_ANYWHERE -> `String "EKS_ANYWHERE" | KUBERNETES -> `String "KUBERNETES"
+  match x with
+  | EKS_ANYWHERE -> `String "EKS_ANYWHERE"
+  | KUBERNETES -> `String "KUBERNETES"
+  | Unknown_value v -> `String v
 
 let return_shipping_label_already_exists_exception_to_yojson
     (x : return_shipping_label_already_exists_exception) =
@@ -359,12 +374,14 @@ let remote_management_to_yojson (x : remote_management) =
   | NOT_INSTALLED -> `String "NOT_INSTALLED"
   | INSTALLED_AUTOSTART -> `String "INSTALLED_AUTOSTART"
   | INSTALLED_ONLY -> `String "INSTALLED_ONLY"
+  | Unknown_value v -> `String v
 
 let long_term_pricing_type_to_yojson (x : long_term_pricing_type) =
   match x with
   | ONE_MONTH -> `String "OneMonth"
   | THREE_YEAR -> `String "ThreeYear"
   | ONE_YEAR -> `String "OneYear"
+  | Unknown_value v -> `String v
 
 let long_term_pricing_associated_job_id_list_to_yojson tree = list_to_yojson job_id_to_yojson tree
 
@@ -426,7 +443,10 @@ let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
 
 let address_type_to_yojson (x : address_type) =
-  match x with AWS_SHIP -> `String "AWS_SHIP" | CUST_PICKUP -> `String "CUST_PICKUP"
+  match x with
+  | AWS_SHIP -> `String "AWS_SHIP"
+  | CUST_PICKUP -> `String "CUST_PICKUP"
+  | Unknown_value v -> `String v
 
 let address_to_yojson (x : address) =
   assoc_to_yojson
@@ -484,6 +504,7 @@ let job_type_to_yojson (x : job_type) =
   | LOCAL_USE -> `String "LOCAL_USE"
   | EXPORT -> `String "EXPORT"
   | IMPORT -> `String "IMPORT"
+  | Unknown_value v -> `String v
 
 let job_list_entry_to_yojson (x : job_list_entry) =
   assoc_to_yojson
@@ -543,6 +564,7 @@ let cluster_state_to_yojson (x : cluster_state) =
   | IN_USE -> `String "InUse"
   | PENDING -> `String "Pending"
   | AWAITING_QUORUM -> `String "AwaitingQuorum"
+  | Unknown_value v -> `String v
 
 let cluster_list_entry_to_yojson (x : cluster_list_entry) =
   assoc_to_yojson
@@ -618,6 +640,7 @@ let impact_level_to_yojson (x : impact_level) =
   | IL5 -> `String "IL5"
   | IL4 -> `String "IL4"
   | IL2 -> `String "IL2"
+  | Unknown_value v -> `String v
 
 let job_metadata_to_yojson (x : job_metadata) =
   assoc_to_yojson

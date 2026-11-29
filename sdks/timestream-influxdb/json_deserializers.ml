@@ -12,8 +12,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "OTHER" -> OTHER
     | `String "FIELD_VALIDATION_FAILED" -> FIELD_VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -21,7 +20,10 @@ let validation_exception_reason_of_yojson (tree : t) path =
 let validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
@@ -47,7 +49,7 @@ let status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "AVAILABLE" -> AVAILABLE
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Status" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Status")
      : status)
     : status)
@@ -58,7 +60,7 @@ let network_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUAL" -> DUAL
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -74,7 +76,7 @@ let db_instance_type_of_yojson (tree : t) path =
     | `String "db.influx.xlarge" -> DB_INFLUX_XLARGE
     | `String "db.influx.large" -> DB_INFLUX_LARGE
     | `String "db.influx.medium" -> DB_INFLUX_MEDIUM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DbInstanceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DbInstanceType")
      : db_instance_type)
     : db_instance_type)
@@ -84,7 +86,7 @@ let db_storage_type_of_yojson (tree : t) path =
     | `String "InfluxIOIncludedT3" -> INFLUX_IO_INCLUDED_T3
     | `String "InfluxIOIncludedT2" -> INFLUX_IO_INCLUDED_T2
     | `String "InfluxIOIncludedT1" -> INFLUX_IO_INCLUDED_T1
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DbStorageType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DbStorageType")
      : db_storage_type)
     : db_storage_type)
@@ -95,7 +97,7 @@ let deployment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "WITH_MULTIAZ_STANDBY" -> WITH_MULTIAZ_STANDBY
     | `String "SINGLE_AZ" -> SINGLE_AZ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeploymentType")
      : deployment_type)
     : deployment_type)
@@ -135,7 +137,7 @@ let instance_mode_of_yojson (tree : t) path =
     | `String "REPLICA" -> REPLICA
     | `String "STANDBY" -> STANDBY
     | `String "PRIMARY" -> PRIMARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceMode")
      : instance_mode)
     : instance_mode)
@@ -337,7 +339,7 @@ let cluster_status_of_yojson (tree : t) path =
     | `String "DELETING" -> DELETING
     | `String "UPDATING" -> UPDATING
     | `String "CREATING" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterStatus")
      : cluster_status)
     : cluster_status)
@@ -354,7 +356,7 @@ let failover_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "NO_FAILOVER" -> NO_FAILOVER
     | `String "AUTOMATIC" -> AUTOMATIC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FailoverMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailoverMode")
      : failover_mode)
     : failover_mode)
@@ -399,7 +401,7 @@ let tracing_type_of_yojson (tree : t) path =
     | `String "disabled" -> DISABLED
     | `String "jaeger" -> JAEGER
     | `String "log" -> LOG
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TracingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TracingType")
      : tracing_type)
     : tracing_type)
@@ -538,8 +540,7 @@ let percent_or_absolute_long_of_yojson (tree : t) path =
   (match key with
    | "absolute" -> Absolute (Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson value_ path)
    | "percent" -> Percent (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "PercentOrAbsoluteLong" unknown)
+   | unknown -> Unknown_value unknown
     : percent_or_absolute_long)
 
 let password_of_yojson = string_of_yojson
@@ -549,7 +550,7 @@ let log_level_of_yojson (tree : t) path =
     | `String "error" -> ERROR
     | `String "info" -> INFO
     | `String "debug" -> DEBUG
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogLevel")
      : log_level)
     : log_level)
@@ -561,7 +562,7 @@ let duration_type_of_yojson (tree : t) path =
     | `String "seconds" -> SECONDS
     | `String "minutes" -> MINUTES
     | `String "hours" -> HOURS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DurationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DurationType")
      : duration_type)
     : duration_type)
@@ -572,7 +573,10 @@ let duration_of_yojson tree path =
      value =
        value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "value"
          _list path;
-     duration_type = value_for_key duration_type_of_yojson "durationType" _list path;
+     duration_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : duration_type)
+         duration_type_of_yojson "durationType" _list path;
    }
     : duration)
 
@@ -719,7 +723,7 @@ let influx_d_bv2_parameters_of_yojson tree path =
 let log_formats_of_yojson (tree : t) path =
   ((match tree with
     | `String "full" -> FULL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogFormats" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogFormats")
      : log_formats)
     : log_formats)
@@ -728,8 +732,7 @@ let data_fusion_runtime_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "multi-thread-alt" -> MULTI_THREAD_ALT
     | `String "multi-thread" -> MULTI_THREAD
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataFusionRuntimeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataFusionRuntimeType")
      : data_fusion_runtime_type)
     : data_fusion_runtime_type)
@@ -1103,7 +1106,7 @@ let parameters_of_yojson (tree : t) path =
        InfluxDBv3Enterprise (influx_d_bv3_enterprise_parameters_of_yojson value_ path)
    | "InfluxDBv3Core" -> InfluxDBv3Core (influx_d_bv3_core_parameters_of_yojson value_ path)
    | "InfluxDBv2" -> InfluxDBv2 (influx_d_bv2_parameters_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Parameters" unknown)
+   | unknown -> Unknown_value unknown
     : parameters)
 
 let organization_of_yojson = string_of_yojson
@@ -1254,8 +1257,7 @@ let db_cluster_name_of_yojson = string_of_yojson
 let cluster_deployment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MULTI_NODE_READ_REPLICAS" -> MULTI_NODE_READ_REPLICAS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClusterDeploymentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterDeploymentType")
      : cluster_deployment_type)
     : cluster_deployment_type)
@@ -1265,7 +1267,7 @@ let engine_type_of_yojson (tree : t) path =
     | `String "INFLUXDB_V3_ENTERPRISE" -> INFLUXDB_V3_ENTERPRISE
     | `String "INFLUXDB_V3_CORE" -> INFLUXDB_V3_CORE
     | `String "INFLUXDB_V2" -> INFLUXDB_V2
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EngineType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EngineType")
      : engine_type)
     : engine_type)
@@ -1766,7 +1768,10 @@ let create_db_instance_input_of_yojson tree path =
          path;
      vpc_subnet_ids =
        value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
-     db_instance_type = value_for_key db_instance_type_of_yojson "dbInstanceType" _list path;
+     db_instance_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : db_instance_type)
+         db_instance_type_of_yojson "dbInstanceType" _list path;
      bucket = option_of_yojson (value_for_key bucket_of_yojson "bucket") _list path;
      organization =
        option_of_yojson (value_for_key organization_of_yojson "organization") _list path;
@@ -1819,7 +1824,10 @@ let create_db_cluster_input_of_yojson tree path =
        option_of_yojson (value_for_key allocated_storage_of_yojson "allocatedStorage") _list path;
      db_storage_type =
        option_of_yojson (value_for_key db_storage_type_of_yojson "dbStorageType") _list path;
-     db_instance_type = value_for_key db_instance_type_of_yojson "dbInstanceType" _list path;
+     db_instance_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : db_instance_type)
+         db_instance_type_of_yojson "dbInstanceType" _list path;
      db_parameter_group_identifier =
        option_of_yojson
          (value_for_key db_parameter_group_identifier_of_yojson "dbParameterGroupIdentifier")

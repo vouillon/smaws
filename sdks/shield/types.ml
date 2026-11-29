@@ -3,6 +3,7 @@ type nonrec error_message = string [@@ocaml.doc ""]
 type nonrec validation_exception_reason =
   | OTHER [@ocaml.doc ""]
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -19,7 +20,11 @@ type nonrec validation_exception_field_list = validation_exception_field list [@
 
 type nonrec update_subscription_response = unit [@@ocaml.doc ""]
 
-type nonrec auto_renew = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auto_renew =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_subscription_request = {
   auto_renew : auto_renew option;
@@ -75,12 +80,14 @@ type nonrec protection_group_aggregation =
   | MAX [@ocaml.doc ""]
   | MEAN [@ocaml.doc ""]
   | SUM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protection_group_pattern =
   | BY_RESOURCE_TYPE [@ocaml.doc ""]
   | ARBITRARY [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec protected_resource_type =
@@ -90,6 +97,7 @@ type nonrec protected_resource_type =
   | ELASTIC_IP_ALLOCATION [@ocaml.doc ""]
   | ROUTE_53_HOSTED_ZONE [@ocaml.doc ""]
   | CLOUDFRONT_DISTRIBUTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_arn = string [@@ocaml.doc ""]
@@ -232,6 +240,7 @@ type nonrec unit_ =
   | PACKETS [@ocaml.doc ""]
   | BYTES [@ocaml.doc ""]
   | BITS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -322,7 +331,10 @@ type nonrec summarized_attack_vector = {
 
 type nonrec summarized_attack_vector_list = summarized_attack_vector list [@@ocaml.doc ""]
 
-type nonrec subscription_state = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec subscription_state =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec limit = {
@@ -378,6 +390,7 @@ type nonrec proactive_engagement_status =
   | PENDING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subscription = {
@@ -411,7 +424,11 @@ type nonrec subscription = {
 }
 [@@ocaml.doc "Information about the Shield Advanced subscription for an account."]
 
-type nonrec sub_resource_type = URL [@ocaml.doc ""] | IP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sub_resource_type =
+  | URL [@ocaml.doc ""]
+  | IP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec sub_resource_summary = {
   counters : summarized_counter_list option;
@@ -452,6 +469,7 @@ type nonrec health_check_ids = health_check_id list [@@ocaml.doc ""]
 type nonrec application_layer_automatic_response_status =
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_layer_automatic_response_configuration = {
@@ -1080,7 +1098,11 @@ type nonrec describe_attack_statistics_request = unit [@@ocaml.doc ""]
 
 type nonrec attack_id = string [@@ocaml.doc ""]
 
-type nonrec attack_layer = APPLICATION [@ocaml.doc ""] | NETWORK [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec attack_layer =
+  | APPLICATION [@ocaml.doc ""]
+  | NETWORK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attack_property_identifier =
   | WORDPRESS_PINGBACK_SOURCE [@ocaml.doc ""]
@@ -1091,6 +1113,7 @@ type nonrec attack_property_identifier =
   | SOURCE_ASN [@ocaml.doc ""]
   | REFERRER [@ocaml.doc ""]
   | DESTINATION_URL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec attack_property = {

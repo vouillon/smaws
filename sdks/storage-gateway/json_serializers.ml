@@ -165,6 +165,7 @@ let error_code_to_yojson (x : error_code) =
   | ActivationKeyNotFound -> `String "ActivationKeyNotFound"
   | ActivationKeyInvalid -> `String "ActivationKeyInvalid"
   | ActivationKeyExpired -> `String "ActivationKeyExpired"
+  | Unknown_value v -> `String v
 
 let storage_gateway_error_to_yojson (x : storage_gateway_error) =
   assoc_to_yojson
@@ -221,6 +222,7 @@ let smb_security_strategy_to_yojson (x : smb_security_strategy) =
   | MandatoryEncryption -> `String "MandatoryEncryption"
   | MandatorySigning -> `String "MandatorySigning"
   | ClientSpecified -> `String "ClientSpecified"
+  | Unknown_value v -> `String v
 
 let update_smb_security_strategy_input_to_yojson (x : update_smb_security_strategy_input) =
   assoc_to_yojson
@@ -265,6 +267,7 @@ let encryption_type_to_yojson (x : encryption_type) =
   | DsseKms -> `String "DsseKms"
   | SseKms -> `String "SseKms"
   | SseS3 -> `String "SseS3"
+  | Unknown_value v -> `String v
 
 let kms_key_to_yojson = string_to_yojson
 let storage_class_to_yojson = string_to_yojson
@@ -278,6 +281,7 @@ let object_ac_l_to_yojson (x : object_ac_l) =
   | Public_read_write -> `String "public-read-write"
   | Public_read -> `String "public-read"
   | Private -> `String "private"
+  | Unknown_value v -> `String v
 
 let audit_destination_ar_n_to_yojson = string_to_yojson
 
@@ -285,6 +289,7 @@ let case_sensitivity_to_yojson (x : case_sensitivity) =
   match x with
   | CaseSensitive -> `String "CaseSensitive"
   | ClientSpecified -> `String "ClientSpecified"
+  | Unknown_value v -> `String v
 
 let file_share_name_to_yojson = string_to_yojson
 let cache_stale_timeout_in_seconds_to_yojson = int_to_yojson
@@ -378,6 +383,7 @@ let automatic_update_policy_to_yojson (x : automatic_update_policy) =
   match x with
   | EMERGENCY_VERSIONS_ONLY -> `String "EMERGENCY_VERSIONS_ONLY"
   | ALL_VERSIONS -> `String "ALL_VERSIONS"
+  | Unknown_value v -> `String v
 
 let software_update_preferences_to_yojson (x : software_update_preferences) =
   assoc_to_yojson
@@ -416,7 +422,11 @@ let gateway_timezone_to_yojson = string_to_yojson
 let cloud_watch_log_group_ar_n_to_yojson = string_to_yojson
 
 let gateway_capacity_to_yojson (x : gateway_capacity) =
-  match x with Large -> `String "Large" | Medium -> `String "Medium" | Small -> `String "Small"
+  match x with
+  | Large -> `String "Large"
+  | Medium -> `String "Medium"
+  | Small -> `String "Small"
+  | Unknown_value v -> `String v
 
 let update_gateway_information_input_to_yojson (x : update_gateway_information_input) =
   assoc_to_yojson
@@ -587,7 +597,10 @@ let tape_to_yojson (x : tape) =
 let tapes_to_yojson tree = list_to_yojson tape_to_yojson tree
 
 let tape_storage_class_to_yojson (x : tape_storage_class) =
-  match x with GLACIER -> `String "GLACIER" | DEEP_ARCHIVE -> `String "DEEP_ARCHIVE"
+  match x with
+  | GLACIER -> `String "GLACIER"
+  | DEEP_ARCHIVE -> `String "DEEP_ARCHIVE"
+  | Unknown_value v -> `String v
 
 let tape_recovery_point_status_to_yojson = string_to_yojson
 
@@ -691,6 +704,7 @@ let cache_report_filter_name_to_yojson (x : cache_report_filter_name) =
   match x with
   | UploadFailureReason -> `String "UploadFailureReason"
   | UploadState -> `String "UploadState"
+  | Unknown_value v -> `String v
 
 let cache_report_filter_value_to_yojson = string_to_yojson
 
@@ -886,11 +900,15 @@ let retention_lock_type_to_yojson (x : retention_lock_type) =
   | NONE -> `String "NONE"
   | GOVERNANCE -> `String "GOVERNANCE"
   | COMPLIANCE -> `String "COMPLIANCE"
+  | Unknown_value v -> `String v
 
 let retention_lock_time_in_days_to_yojson = int_to_yojson
 
 let pool_status_to_yojson (x : pool_status) =
-  match x with DELETED -> `String "DELETED" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | DELETED -> `String "DELETED"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let pool_info_to_yojson (x : pool_info) =
   assoc_to_yojson
@@ -981,6 +999,7 @@ let host_environment_to_yojson (x : host_environment) =
   | EC2 -> `String "EC2"
   | HYPER_V -> `String "HYPER-V"
   | VMWARE -> `String "VMWARE"
+  | Unknown_value v -> `String v
 
 let host_environment_id_to_yojson = string_to_yojson
 let deprecation_date_to_yojson = string_to_yojson
@@ -1057,7 +1076,7 @@ let list_file_system_associations_input_to_yojson (x : list_file_system_associat
     ]
 
 let file_share_type_to_yojson (x : file_share_type) =
-  match x with SMB -> `String "SMB" | NFS -> `String "NFS"
+  match x with SMB -> `String "SMB" | NFS -> `String "NFS" | Unknown_value v -> `String v
 
 let file_share_id_to_yojson = string_to_yojson
 let file_share_status_to_yojson = string_to_yojson
@@ -1097,6 +1116,7 @@ let cache_report_status_to_yojson (x : cache_report_status) =
   | CANCELED -> `String "CANCELED"
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let report_completion_percent_to_yojson = int_to_yojson
 let cache_report_name_to_yojson = string_to_yojson
@@ -1165,6 +1185,7 @@ let active_directory_status_to_yojson (x : active_directory_status) =
   | JOINED -> `String "JOINED"
   | DETACHED -> `String "DETACHED"
   | ACCESS_DENIED -> `String "ACCESS_DENIED"
+  | Unknown_value v -> `String v
 
 let join_domain_output_to_yojson (x : join_domain_output) =
   assoc_to_yojson
@@ -1701,6 +1722,7 @@ let availability_monitor_test_status_to_yojson (x : availability_monitor_test_st
   | PENDING -> `String "PENDING"
   | FAILED -> `String "FAILED"
   | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let describe_availability_monitor_test_output_to_yojson
     (x : describe_availability_monitor_test_output) =

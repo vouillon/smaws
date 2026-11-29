@@ -20,7 +20,7 @@ let schema_name_to_yojson = string_to_yojson
 let schema_value_to_yojson = string_to_yojson
 
 let dimension_value_type_to_yojson (x : dimension_value_type) =
-  match x with VARCHAR -> `String "VARCHAR"
+  match x with VARCHAR -> `String "VARCHAR" | Unknown_value v -> `String v
 
 let dimension_to_yojson (x : dimension) =
   assoc_to_yojson
@@ -41,6 +41,7 @@ let measure_value_type_to_yojson (x : measure_value_type) =
   | VARCHAR -> `String "VARCHAR"
   | BIGINT -> `String "BIGINT"
   | DOUBLE -> `String "DOUBLE"
+  | Unknown_value v -> `String v
 
 let string_value256_to_yojson = string_to_yojson
 
@@ -50,6 +51,7 @@ let time_unit_to_yojson (x : time_unit) =
   | MICROSECONDS -> `String "MICROSECONDS"
   | SECONDS -> `String "SECONDS"
   | MILLISECONDS -> `String "MILLISECONDS"
+  | Unknown_value v -> `String v
 
 let record_version_to_yojson = long_to_yojson
 
@@ -133,6 +135,7 @@ let table_status_to_yojson (x : table_status) =
   | RESTORING -> `String "RESTORING"
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let memory_store_retention_period_in_hours_to_yojson = long_to_yojson
 let magnetic_store_retention_period_in_days_to_yojson = long_to_yojson
@@ -156,7 +159,10 @@ let s3_bucket_name_to_yojson = string_to_yojson
 let s3_object_key_prefix_to_yojson = string_to_yojson
 
 let s3_encryption_option_to_yojson (x : s3_encryption_option) =
-  match x with SSE_KMS -> `String "SSE_KMS" | SSE_S3 -> `String "SSE_S3"
+  match x with
+  | SSE_KMS -> `String "SSE_KMS"
+  | SSE_S3 -> `String "SSE_S3"
+  | Unknown_value v -> `String v
 
 let s3_configuration_to_yojson (x : s3_configuration) =
   assoc_to_yojson
@@ -181,10 +187,16 @@ let magnetic_store_write_properties_to_yojson (x : magnetic_store_write_properti
     ]
 
 let partition_key_type_to_yojson (x : partition_key_type) =
-  match x with MEASURE -> `String "MEASURE" | DIMENSION -> `String "DIMENSION"
+  match x with
+  | MEASURE -> `String "MEASURE"
+  | DIMENSION -> `String "DIMENSION"
+  | Unknown_value v -> `String v
 
 let partition_key_enforcement_level_to_yojson (x : partition_key_enforcement_level) =
-  match x with OPTIONAL -> `String "OPTIONAL" | REQUIRED -> `String "REQUIRED"
+  match x with
+  | OPTIONAL -> `String "OPTIONAL"
+  | REQUIRED -> `String "REQUIRED"
+  | Unknown_value v -> `String v
 
 let partition_key_to_yojson (x : partition_key) =
   assoc_to_yojson
@@ -344,6 +356,7 @@ let batch_load_status_to_yojson (x : batch_load_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | CREATED -> `String "CREATED"
+  | Unknown_value v -> `String v
 
 let batch_load_task_to_yojson (x : batch_load_task) =
   assoc_to_yojson
@@ -428,7 +441,7 @@ let csv_configuration_to_yojson (x : csv_configuration) =
     ]
 
 let batch_load_data_format_to_yojson (x : batch_load_data_format) =
-  match x with CSV -> `String "CSV"
+  match x with CSV -> `String "CSV" | Unknown_value v -> `String v
 
 let data_source_configuration_to_yojson (x : data_source_configuration) =
   assoc_to_yojson
@@ -482,6 +495,7 @@ let scalar_measure_value_type_to_yojson (x : scalar_measure_value_type) =
   | BOOLEAN -> `String "BOOLEAN"
   | BIGINT -> `String "BIGINT"
   | DOUBLE -> `String "DOUBLE"
+  | Unknown_value v -> `String v
 
 let multi_measure_attribute_mapping_to_yojson (x : multi_measure_attribute_mapping) =
   assoc_to_yojson

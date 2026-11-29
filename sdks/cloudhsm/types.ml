@@ -17,7 +17,9 @@ type nonrec tag_list = tag list [@@ocaml.doc ""]
 
 type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
 
-type nonrec subscription_type = PRODUCTION [@ocaml.doc ""]
+type nonrec subscription_type =
+  | PRODUCTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "Specifies the type of subscription for the HSM.\n\n\
   \ \n\
@@ -227,6 +229,7 @@ type nonrec hsm_status =
   | UPDATING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hsm_serial_number = string [@@ocaml.doc ""]
@@ -239,7 +242,10 @@ type nonrec get_config_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec client_version = FIVE_THREE [@ocaml.doc ""] | FIVE_ONE [@ocaml.doc ""]
+type nonrec client_version =
+  | FIVE_THREE [@ocaml.doc ""]
+  | FIVE_ONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_config_request = {
@@ -320,6 +326,7 @@ type nonrec cloud_hsm_object_state =
   | DEGRADED [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_hapg_response = {

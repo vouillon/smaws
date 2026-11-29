@@ -4,6 +4,7 @@ type nonrec write_forwarding_status =
   | ENABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -193,7 +194,10 @@ type nonrec description = string [@@ocaml.doc ""]
 
 type nonrec auth_user_name = string [@@ocaml.doc ""]
 
-type nonrec auth_scheme = SECRETS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec auth_scheme =
+  | SECRETS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
 
@@ -201,6 +205,7 @@ type nonrec iam_auth_mode =
   | ENABLED [@ocaml.doc ""]
   | REQUIRED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec client_password_auth_type =
@@ -209,6 +214,7 @@ type nonrec client_password_auth_type =
   | POSTGRES_SCRAM_SHA_256 [@ocaml.doc ""]
   | MYSQL_CACHING_SHA2_PASSWORD [@ocaml.doc ""]
   | MYSQL_NATIVE_PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_auth_config = {
@@ -277,6 +283,7 @@ type nonrec upgrade_rollout_order =
   | LAST [@ocaml.doc ""]
   | SECOND [@ocaml.doc ""]
   | FIRST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unsupported_db_engine_version_fault = {
@@ -422,6 +429,7 @@ type nonrec target_type =
   | TRACKED_CLUSTER [@ocaml.doc ""]
   | RDS_SERVERLESS_ENDPOINT [@ocaml.doc ""]
   | RDS_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_storage_type = string [@@ocaml.doc ""]
@@ -431,12 +439,14 @@ type nonrec target_state =
   | Unavailable [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
   | Registering [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_role =
   | UNKNOWN [@ocaml.doc ""]
   | READ_ONLY [@ocaml.doc ""]
   | READ_WRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_health_reason =
@@ -446,6 +456,7 @@ type nonrec target_health_reason =
   | AUTH_FAILURE [@ocaml.doc ""]
   | CONNECTION_FAILED [@ocaml.doc ""]
   | UNREACHABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec target_health = {
@@ -591,7 +602,10 @@ type nonrec target_db_instance_class = string [@@ocaml.doc ""]
 
 type nonrec target_db_cluster_parameter_group_name = string [@@ocaml.doc ""]
 
-type nonrec target_connection_network_type = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""]
+type nonrec target_connection_network_type =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tag_specification = {
@@ -782,7 +796,11 @@ type nonrec processor_feature = {
 
 type nonrec processor_feature_list = processor_feature list [@@ocaml.doc ""]
 
-type nonrec automation_mode = ALL_PAUSED [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec automation_mode =
+  | ALL_PAUSED [@ocaml.doc ""]
+  | FULL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec additional_storage_volume = {
   storage_type : string_ option;
@@ -887,7 +905,10 @@ type nonrec read_replica_db_instance_identifier_list = string_ list [@@ocaml.doc
 
 type nonrec read_replica_db_cluster_identifier_list = string_ list [@@ocaml.doc ""]
 
-type nonrec replica_mode = MOUNTED [@ocaml.doc ""] | OPEN_READ_ONLY [@ocaml.doc ""]
+type nonrec replica_mode =
+  | MOUNTED [@ocaml.doc ""]
+  | OPEN_READ_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec option_group_membership = {
@@ -927,6 +948,7 @@ type nonrec storage_encryption_type =
   | SSE [@ocaml.doc ""]
   | CMK [@ocaml.doc ""]
   | UNENCRYPTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec domain_membership = {
@@ -955,7 +977,10 @@ type nonrec domain_membership = {
 
 type nonrec domain_membership_list = domain_membership list [@@ocaml.doc ""]
 
-type nonrec database_insights_mode = ADVANCED [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec database_insights_mode =
+  | ADVANCED [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_instance_role = {
@@ -989,9 +1014,14 @@ type nonrec activity_stream_status =
   | Started [@ocaml.doc ""]
   | Starting [@ocaml.doc ""]
   | Stopped [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec activity_stream_mode = Async [@ocaml.doc ""] | Sync [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec activity_stream_mode =
+  | Async [@ocaml.doc ""]
+  | Sync [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec db_instance_automated_backups_replication = {
   db_instance_automated_backups_arn : string_ option;
@@ -1010,6 +1040,7 @@ type nonrec activity_stream_policy_status =
   | Locking_policy [@ocaml.doc ""]
   | Unlocked [@ocaml.doc ""]
   | Locked [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_details = {
@@ -1482,6 +1513,7 @@ type nonrec readers_arn_list = string_ list [@@ocaml.doc ""]
 type nonrec global_cluster_member_synchronization_status =
   | PENDING_RESYNC [@ocaml.doc ""]
   | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec global_cluster_member = {
@@ -1511,6 +1543,7 @@ type nonrec failover_status =
   | CANCELLING [@ocaml.doc ""]
   | FAILING_OVER [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failover_state = {
@@ -1798,6 +1831,7 @@ type nonrec supported_timezones_list = timezone list [@@ocaml.doc ""]
 type nonrec lifecycle_support_name =
   | OPEN_SOURCE_RDS_EXTENDED_SUPPORT [@ocaml.doc ""]
   | OPEN_SOURCE_RDS_STANDARD_SUPPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec supported_engine_lifecycle = {
@@ -2227,6 +2261,7 @@ type nonrec local_write_forwarding_status =
   | ENABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec limitless_database_status =
@@ -2238,6 +2273,7 @@ type nonrec limitless_database_status =
   | ENABLED [@ocaml.doc ""]
   | NOT_IN_USE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec limitless_database = {
@@ -2249,7 +2285,10 @@ type nonrec limitless_database = {
 }
 [@@ocaml.doc "Contains details for Aurora Limitless Database."]
 
-type nonrec cluster_scalability_type = LIMITLESS [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec cluster_scalability_type =
+  | LIMITLESS [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_cluster = {
@@ -2746,7 +2785,10 @@ type nonrec db_cluster_snapshot_not_found_fault = {
 }
 [@@ocaml.doc "[DBClusterSnapshotIdentifier] doesn't refer to an existing DB cluster snapshot."]
 
-type nonrec export_source_type = CLUSTER [@ocaml.doc ""] | SNAPSHOT [@ocaml.doc ""]
+type nonrec export_source_type =
+  | CLUSTER [@ocaml.doc ""]
+  | SNAPSHOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_task = {
@@ -2974,6 +3016,7 @@ type nonrec source_type =
   | Db_security_group [@ocaml.doc ""]
   | Db_parameter_group [@ocaml.doc ""]
   | Db_instance [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source_region = {
@@ -5769,7 +5812,10 @@ type nonrec resource_pending_maintenance_actions = {
 
 type nonrec potentially_sensitive_parameter_value = string [@@ocaml.doc ""]
 
-type nonrec apply_method = Pending_reboot [@ocaml.doc ""] | Immediate [@ocaml.doc ""]
+type nonrec apply_method =
+  | Pending_reboot [@ocaml.doc ""]
+  | Immediate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {
@@ -7115,6 +7161,7 @@ type nonrec integration_status =
   | MODIFYING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integration_error = {
@@ -7754,12 +7801,14 @@ type nonrec db_proxy_status =
   | INCOMPATIBLE_NETWORK [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec endpoint_network_type =
   | DUAL [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_proxy = {
@@ -7851,7 +7900,11 @@ type nonrec modify_db_proxy_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec default_auth_scheme = NONE [@ocaml.doc ""] | IAM_AUTH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec default_auth_scheme =
+  | NONE [@ocaml.doc ""]
+  | IAM_AUTH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec modify_db_proxy_request = {
   security_groups : string_list option;
@@ -7901,9 +7954,13 @@ type nonrec db_proxy_endpoint_status =
   | INCOMPATIBLE_NETWORK [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec db_proxy_endpoint_target_role = READ_ONLY [@ocaml.doc ""] | READ_WRITE [@ocaml.doc ""]
+type nonrec db_proxy_endpoint_target_role =
+  | READ_ONLY [@ocaml.doc ""]
+  | READ_WRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec db_proxy_endpoint = {
@@ -8107,6 +8164,7 @@ type nonrec modify_additional_storage_volumes_list = modify_additional_storage_v
 type nonrec master_user_authentication_type =
   | IAM_DB_AUTH [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_db_instance_message = {
@@ -9526,6 +9584,7 @@ type nonrec custom_engine_version_status =
   | Inactive_except_restore [@ocaml.doc ""]
   | Inactive [@ocaml.doc ""]
   | Available [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_custom_db_engine_version_message = {
@@ -9848,7 +9907,10 @@ type nonrec modify_activity_stream_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec audit_policy_state = UNLOCKED_POLICY [@ocaml.doc ""] | LOCKED_POLICY [@ocaml.doc ""]
+type nonrec audit_policy_state =
+  | UNLOCKED_POLICY [@ocaml.doc ""]
+  | LOCKED_POLICY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec modify_activity_stream_request = {
@@ -10108,6 +10170,7 @@ type nonrec engine_family =
   | SQLSERVER [@ocaml.doc ""]
   | POSTGRESQL [@ocaml.doc ""]
   | MYSQL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec engine_defaults = {

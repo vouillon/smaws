@@ -29,6 +29,7 @@ let statement_status_string_to_yojson (x : statement_status_string) =
   | FINISHED -> `String "FINISHED"
   | ABORTED -> `String "ABORTED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let statement_string_to_yojson = string_to_yojson
 
@@ -65,6 +66,7 @@ let status_string_to_yojson (x : status_string) =
   | ABORTED -> `String "ABORTED"
   | FAILED -> `String "FAILED"
   | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let statement_string_list_to_yojson tree = list_to_yojson statement_string_to_yojson tree
 let statement_name_string_to_yojson = string_to_yojson
@@ -82,7 +84,7 @@ let sql_parameter_to_yojson (x : sql_parameter) =
 let sql_parameters_list_to_yojson tree = list_to_yojson sql_parameter_to_yojson tree
 
 let result_format_string_to_yojson (x : result_format_string) =
-  match x with JSON -> `String "JSON" | CSV -> `String "CSV"
+  match x with JSON -> `String "JSON" | CSV -> `String "CSV" | Unknown_value v -> `String v
 
 let statement_data_to_yojson (x : statement_data) =
   assoc_to_yojson
@@ -121,6 +123,7 @@ let field_to_yojson (x : field) =
   | LongValue arg -> assoc_to_yojson [ ("longValue", Some (boxed_long_to_yojson arg)) ]
   | BooleanValue arg -> assoc_to_yojson [ ("booleanValue", Some (boxed_boolean_to_yojson arg)) ]
   | IsNull arg -> assoc_to_yojson [ ("isNull", Some (boxed_boolean_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "field: Unknown_value has no value to serialise"
 
 let field_list_to_yojson tree = list_to_yojson field_to_yojson tree
 let sql_records_to_yojson tree = list_to_yojson field_list_to_yojson tree
@@ -239,7 +242,9 @@ let list_databases_request_to_yojson (x : list_databases_request) =
     ]
 
 let query_records_to_yojson (x : query_records) =
-  match x with CSVRecords arg -> assoc_to_yojson [ ("CSVRecords", Some (string__to_yojson arg)) ]
+  match x with
+  | CSVRecords arg -> assoc_to_yojson [ ("CSVRecords", Some (string__to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "query_records: Unknown_value has no value to serialise"
 
 let formatted_sql_records_to_yojson tree = list_to_yojson query_records_to_yojson tree
 let integer_to_yojson = int_to_yojson

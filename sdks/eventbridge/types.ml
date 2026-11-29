@@ -19,13 +19,18 @@ type nonrec dead_letter_config = {
    https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-event-delivery.html#eb-rule-dlq \
    }Using dead-letter queues to process undelivered events} in the {i EventBridge User Guide}."]
 
-type nonrec include_detail = FULL [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec include_detail =
+  | FULL [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec level =
   | TRACE [@ocaml.doc ""]
   | INFO [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
   | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_config = {
@@ -161,7 +166,10 @@ type nonrec routing_config = {
 }
 [@@ocaml.doc "The routing configuration of the endpoint."]
 
-type nonrec replication_state = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec replication_state =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replication_config = {
@@ -193,6 +201,7 @@ type nonrec endpoint_state =
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_endpoint_response = {
@@ -248,6 +257,7 @@ type nonrec connection_state =
   | DELETING [@ocaml.doc ""]
   | UPDATING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -273,6 +283,7 @@ type nonrec connection_authorization_type =
   | API_KEY [@ocaml.doc ""]
   | OAUTH_CLIENT_CREDENTIALS [@ocaml.doc ""]
   | BASIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auth_header_parameters = string [@@ocaml.doc ""]
@@ -301,6 +312,7 @@ type nonrec connection_o_auth_http_method =
   | PUT [@ocaml.doc ""]
   | POST [@ocaml.doc ""]
   | GET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec header_key = string [@@ocaml.doc ""]
@@ -466,6 +478,7 @@ type nonrec archive_state =
   | CREATING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec archive_state_reason = string [@@ocaml.doc ""]
@@ -518,7 +531,10 @@ type nonrec invalid_event_pattern_exception = { message : error_message option [
 
 type nonrec api_destination_arn = string [@@ocaml.doc ""]
 
-type nonrec api_destination_state = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec api_destination_state =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_api_destination_response = {
@@ -545,6 +561,7 @@ type nonrec api_destination_http_method =
   | HEAD [@ocaml.doc ""]
   | GET [@ocaml.doc ""]
   | POST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec api_destination_invocation_rate_limit_per_second = int [@@ocaml.doc ""]
@@ -727,12 +744,20 @@ type nonrec run_command_parameters = {
 
 type nonrec limit_min1 = int [@@ocaml.doc ""]
 
-type nonrec launch_type = EXTERNAL [@ocaml.doc ""] | FARGATE [@ocaml.doc ""] | EC2 [@ocaml.doc ""]
+type nonrec launch_type =
+  | EXTERNAL [@ocaml.doc ""]
+  | FARGATE [@ocaml.doc ""]
+  | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_list = string_ list [@@ocaml.doc ""]
 
-type nonrec assign_public_ip = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec assign_public_ip =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec aws_vpc_configuration = {
   assign_public_ip : assign_public_ip option;
@@ -793,6 +818,7 @@ type nonrec capacity_provider_strategy = capacity_provider_strategy_item list [@
 type nonrec placement_constraint_type =
   | MEMBER_OF [@ocaml.doc ""]
   | DISTINCT_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_constraint_expression = string [@@ocaml.doc ""]
@@ -821,6 +847,7 @@ type nonrec placement_strategy_type =
   | BINPACK [@ocaml.doc ""]
   | SPREAD [@ocaml.doc ""]
   | RANDOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec placement_strategy_field = string [@@ocaml.doc ""]
@@ -850,7 +877,10 @@ type nonrec placement_strategy = {
 
 type nonrec placement_strategies = placement_strategy list [@@ocaml.doc ""]
 
-type nonrec propagate_tags = TASK_DEFINITION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec propagate_tags =
+  | TASK_DEFINITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec reference_id = string [@@ocaml.doc ""]
 
@@ -1244,6 +1274,7 @@ type nonrec replay_state =
   | CANCELLING [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replay_state_reason = string [@@ocaml.doc ""]
@@ -1305,6 +1336,7 @@ type nonrec rule_state =
   | ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_name = string [@@ocaml.doc ""]
@@ -1861,6 +1893,7 @@ type nonrec event_source_state =
   | DELETED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_event_source_account = {

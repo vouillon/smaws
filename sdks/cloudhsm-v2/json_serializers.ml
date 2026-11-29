@@ -69,6 +69,7 @@ let backup_state_to_yojson (x : backup_state) =
   | DELETED -> `String "DELETED"
   | READY -> `String "READY"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let cluster_id_to_yojson = string_to_yojson
 let boolean__to_yojson = bool_to_yojson
@@ -76,7 +77,10 @@ let region_to_yojson = string_to_yojson
 let hsm_type_to_yojson = string_to_yojson
 
 let cluster_mode_to_yojson (x : cluster_mode) =
-  match x with NON_FIPS -> `String "NON_FIPS" | FIPS -> `String "FIPS"
+  match x with
+  | NON_FIPS -> `String "NON_FIPS"
+  | FIPS -> `String "FIPS"
+  | Unknown_value v -> `String v
 
 let backup_to_yojson (x : backup) =
   assoc_to_yojson
@@ -124,12 +128,16 @@ let pre_co_password_to_yojson = string_to_yojson
 let next_token_to_yojson = string_to_yojson
 
 let network_type_to_yojson (x : network_type) =
-  match x with DUALSTACK -> `String "DUALSTACK" | IPV4 -> `String "IPV4"
+  match x with
+  | DUALSTACK -> `String "DUALSTACK"
+  | IPV4 -> `String "IPV4"
+  | Unknown_value v -> `String v
 
-let backup_policy_to_yojson (x : backup_policy) = match x with DEFAULT -> `String "DEFAULT"
+let backup_policy_to_yojson (x : backup_policy) =
+  match x with DEFAULT -> `String "DEFAULT" | Unknown_value v -> `String v
 
 let backup_retention_type_to_yojson (x : backup_retention_type) =
-  match x with DAYS -> `String "DAYS"
+  match x with DAYS -> `String "DAYS" | Unknown_value v -> `String v
 
 let backup_retention_value_to_yojson = string_to_yojson
 
@@ -153,6 +161,7 @@ let hsm_state_to_yojson (x : hsm_state) =
   | DEGRADED -> `String "DEGRADED"
   | ACTIVE -> `String "ACTIVE"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let hsm_to_yojson (x : hsm) =
   assoc_to_yojson
@@ -184,6 +193,7 @@ let cluster_state_to_yojson (x : cluster_state) =
   | INITIALIZE_IN_PROGRESS -> `String "INITIALIZE_IN_PROGRESS"
   | UNINITIALIZED -> `String "UNINITIALIZED"
   | CREATE_IN_PROGRESS -> `String "CREATE_IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let external_subnet_mapping_to_yojson tree =
   map_to_yojson external_az_to_yojson subnet_id_to_yojson tree

@@ -43,6 +43,7 @@ let tier_to_yojson (x : tier) =
   | DOT_NET_CORE -> `String "DOT_NET_CORE"
   | DEFAULT -> `String "DEFAULT"
   | CUSTOM -> `String "CUSTOM"
+  | Unknown_value v -> `String v
 
 let remarks_to_yojson = string_to_yojson
 let missing_workload_config_to_yojson = bool_to_yojson
@@ -71,7 +72,10 @@ let workload_configuration_to_yojson (x : workload_configuration) =
     ]
 
 let visibility_to_yojson (x : visibility) =
-  match x with VISIBLE -> `String "VISIBLE" | IGNORED -> `String "IGNORED"
+  match x with
+  | VISIBLE -> `String "VISIBLE"
+  | IGNORED -> `String "IGNORED"
+  | Unknown_value v -> `String v
 
 let value_to_yojson = double_to_yojson
 let error_msg_to_yojson = string_to_yojson
@@ -104,7 +108,9 @@ let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
 let internal_server_exception_to_yojson (x : internal_server_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson error_msg_to_yojson x.message) ]
 
-let update_status_to_yojson (x : update_status) = match x with RESOLVED -> `String "RESOLVED"
+let update_status_to_yojson (x : update_status) =
+  match x with RESOLVED -> `String "RESOLVED" | Unknown_value v -> `String v
+
 let update_problem_response_to_yojson = unit_to_yojson
 let problem_id_to_yojson = string_to_yojson
 
@@ -191,6 +197,7 @@ let discovery_type_to_yojson (x : discovery_type) =
   match x with
   | ACCOUNT_BASED -> `String "ACCOUNT_BASED"
   | RESOURCE_GROUP_BASED -> `String "RESOURCE_GROUP_BASED"
+  | Unknown_value v -> `String v
 
 let attach_missing_permission_to_yojson = bool_to_yojson
 
@@ -283,6 +290,7 @@ let status_to_yojson (x : status) =
   | PENDING -> `String "PENDING"
   | RESOLVED -> `String "RESOLVED"
   | IGNORE -> `String "IGNORE"
+  | Unknown_value v -> `String v
 
 let states_status_to_yojson = string_to_yojson
 let states_input_to_yojson = string_to_yojson
@@ -299,6 +307,7 @@ let severity_level_to_yojson (x : severity_level) =
   | Medium -> `String "Medium"
   | Low -> `String "Low"
   | Informative -> `String "Informative"
+  | Unknown_value v -> `String v
 
 let s3_event_name_to_yojson = string_to_yojson
 let resource_type_to_yojson = string_to_yojson
@@ -308,6 +317,7 @@ let resolution_method_to_yojson (x : resolution_method) =
   | UNRESOLVED -> `String "UNRESOLVED"
   | AUTOMATIC -> `String "AUTOMATIC"
   | MANUAL -> `String "MANUAL"
+  | Unknown_value v -> `String v
 
 let remove_workload_response_to_yojson = unit_to_yojson
 
@@ -326,7 +336,11 @@ let line_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let log_text_to_yojson = string_to_yojson
 
 let log_filter_to_yojson (x : log_filter) =
-  match x with INFO -> `String "INFO" | WARN -> `String "WARN" | ERROR -> `String "ERROR"
+  match x with
+  | INFO -> `String "INFO"
+  | WARN -> `String "WARN"
+  | ERROR -> `String "ERROR"
+  | Unknown_value v -> `String v
 
 let metric_namespace_to_yojson = string_to_yojson
 let metric_name_to_yojson = string_to_yojson
@@ -338,6 +352,7 @@ let cloud_watch_event_source_to_yojson (x : cloud_watch_event_source) =
   | HEALTH -> `String "HEALTH"
   | CODE_DEPLOY -> `String "CODE_DEPLOY"
   | EC2 -> `String "EC2"
+  | Unknown_value v -> `String v
 
 let cloud_watch_event_detail_type_to_yojson = string_to_yojson
 let health_event_arn_to_yojson = string_to_yojson
@@ -432,6 +447,7 @@ let recommendation_type_to_yojson (x : recommendation_type) =
   | ALL -> `String "ALL"
   | WORKLOAD_ONLY -> `String "WORKLOAD_ONLY"
   | INFRA_ONLY -> `String "INFRA_ONLY"
+  | Unknown_value v -> `String v
 
 let insights_to_yojson = string_to_yojson
 let affected_resource_to_yojson = string_to_yojson
@@ -441,9 +457,10 @@ let feedback_value_to_yojson (x : feedback_value) =
   | NOT_USEFUL -> `String "NOT_USEFUL"
   | USEFUL -> `String "USEFUL"
   | NOT_SPECIFIED -> `String "NOT_SPECIFIED"
+  | Unknown_value v -> `String v
 
 let feedback_key_to_yojson (x : feedback_key) =
-  match x with INSIGHTS_FEEDBACK -> `String "INSIGHTS_FEEDBACK"
+  match x with INSIGHTS_FEEDBACK -> `String "INSIGHTS_FEEDBACK" | Unknown_value v -> `String v
 
 let feedback_to_yojson tree = map_to_yojson feedback_key_to_yojson feedback_value_to_yojson tree
 let last_recurrence_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -473,7 +490,10 @@ let problem_list_to_yojson tree = list_to_yojson problem_to_yojson tree
 let pagination_token_to_yojson = string_to_yojson
 
 let os_type_to_yojson (x : os_type) =
-  match x with LINUX -> `String "LINUX" | WINDOWS -> `String "WINDOWS"
+  match x with
+  | LINUX -> `String "LINUX"
+  | WINDOWS -> `String "WINDOWS"
+  | Unknown_value v -> `String v
 
 let max_entities_to_yojson = int_to_yojson
 let log_pattern_set_list_to_yojson tree = list_to_yojson log_pattern_set_name_to_yojson tree
@@ -564,7 +584,11 @@ let list_log_pattern_sets_request_to_yojson (x : list_log_pattern_sets_request) 
 let configuration_event_monitored_resource_ar_n_to_yojson = string_to_yojson
 
 let configuration_event_status_to_yojson (x : configuration_event_status) =
-  match x with ERROR -> `String "ERROR" | WARN -> `String "WARN" | INFO -> `String "INFO"
+  match x with
+  | ERROR -> `String "ERROR"
+  | WARN -> `String "WARN"
+  | INFO -> `String "INFO"
+  | Unknown_value v -> `String v
 
 let configuration_event_resource_type_to_yojson (x : configuration_event_resource_type) =
   match x with
@@ -572,6 +596,7 @@ let configuration_event_resource_type_to_yojson (x : configuration_event_resourc
   | CLOUDFORMATION -> `String "CLOUDFORMATION"
   | CLOUDWATCH_LOG -> `String "CLOUDWATCH_LOG"
   | CLOUDWATCH_ALARM -> `String "CLOUDWATCH_ALARM"
+  | Unknown_value v -> `String v
 
 let configuration_event_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let configuration_event_detail_to_yojson = string_to_yojson
@@ -668,7 +693,7 @@ let list_applications_request_to_yojson (x : list_applications_request) =
     ]
 
 let grouping_type_to_yojson (x : grouping_type) =
-  match x with ACCOUNT_BASED -> `String "ACCOUNT_BASED"
+  match x with ACCOUNT_BASED -> `String "ACCOUNT_BASED" | Unknown_value v -> `String v
 
 let describe_workload_response_to_yojson (x : describe_workload_response) =
   assoc_to_yojson

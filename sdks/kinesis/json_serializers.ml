@@ -53,7 +53,10 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
 
 let stream_mode_to_yojson (x : stream_mode) =
-  match x with ON_DEMAND -> `String "ON_DEMAND" | PROVISIONED -> `String "PROVISIONED"
+  match x with
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | PROVISIONED -> `String "PROVISIONED"
+  | Unknown_value v -> `String v
 
 let stream_mode_details_to_yojson (x : stream_mode_details) =
   assoc_to_yojson [ ("StreamMode", Some (stream_mode_to_yojson x.stream_mode)) ]
@@ -80,7 +83,7 @@ let update_shard_count_output_to_yojson (x : update_shard_count_output) =
     ]
 
 let scaling_type_to_yojson (x : scaling_type) =
-  match x with UNIFORM_SCALING -> `String "UNIFORM_SCALING"
+  match x with UNIFORM_SCALING -> `String "UNIFORM_SCALING" | Unknown_value v -> `String v
 
 let update_shard_count_input_to_yojson (x : update_shard_count_input) =
   assoc_to_yojson
@@ -108,6 +111,7 @@ let minimum_throughput_billing_commitment_output_status_to_yojson
   | ENABLED_UNTIL_EARLIEST_ALLOWED_END -> `String "ENABLED_UNTIL_EARLIEST_ALLOWED_END"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -131,7 +135,10 @@ let update_account_settings_output_to_yojson (x : update_account_settings_output
 
 let minimum_throughput_billing_commitment_input_status_to_yojson
     (x : minimum_throughput_billing_commitment_input_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let minimum_throughput_billing_commitment_input_to_yojson
     (x : minimum_throughput_billing_commitment_input) =
@@ -183,7 +190,7 @@ let data_to_yojson = blob_to_yojson
 let partition_key_to_yojson = string_to_yojson
 
 let encryption_type_to_yojson (x : encryption_type) =
-  match x with KMS -> `String "KMS" | NONE -> `String "NONE"
+  match x with KMS -> `String "KMS" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let record_to_yojson (x : record) =
   assoc_to_yojson
@@ -275,6 +282,8 @@ let subscribe_to_shard_event_stream_to_yojson (x : subscribe_to_shard_event_stre
         [ ("ResourceNotFoundException", Some (resource_not_found_exception_to_yojson arg)) ]
   | SubscribeToShardEvent arg ->
       assoc_to_yojson [ ("SubscribeToShardEvent", Some (subscribe_to_shard_event_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "subscribe_to_shard_event_stream: Unknown_value has no value to serialise"
 
 let subscribe_to_shard_output_to_yojson (x : subscribe_to_shard_output) =
   assoc_to_yojson
@@ -289,6 +298,7 @@ let shard_iterator_type_to_yojson (x : shard_iterator_type) =
   | TRIM_HORIZON -> `String "TRIM_HORIZON"
   | AFTER_SEQUENCE_NUMBER -> `String "AFTER_SEQUENCE_NUMBER"
   | AT_SEQUENCE_NUMBER -> `String "AT_SEQUENCE_NUMBER"
+  | Unknown_value v -> `String v
 
 let starting_position_to_yojson (x : starting_position) =
   assoc_to_yojson
@@ -313,6 +323,7 @@ let stream_status_to_yojson (x : stream_status) =
   | ACTIVE -> `String "ACTIVE"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let stream_summary_to_yojson (x : stream_summary) =
   assoc_to_yojson
@@ -338,6 +349,7 @@ let metrics_name_to_yojson (x : metrics_name) =
   | OUTGOING_BYTES -> `String "OutgoingBytes"
   | INCOMING_RECORDS -> `String "IncomingRecords"
   | INCOMING_BYTES -> `String "IncomingBytes"
+  | Unknown_value v -> `String v
 
 let metrics_name_list_to_yojson tree = list_to_yojson metrics_name_to_yojson tree
 
@@ -446,6 +458,7 @@ let shard_filter_type_to_yojson (x : shard_filter_type) =
   | FROM_TRIM_HORIZON -> `String "FROM_TRIM_HORIZON"
   | AT_TRIM_HORIZON -> `String "AT_TRIM_HORIZON"
   | AFTER_SHARD_ID -> `String "AFTER_SHARD_ID"
+  | Unknown_value v -> `String v
 
 let shard_filter_to_yojson (x : shard_filter) =
   assoc_to_yojson
@@ -471,6 +484,7 @@ let consumer_status_to_yojson (x : consumer_status) =
   | ACTIVE -> `String "ACTIVE"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let consumer_to_yojson (x : consumer) =
   assoc_to_yojson

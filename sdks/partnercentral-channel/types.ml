@@ -1,6 +1,7 @@
 type nonrec validation_exception_reason =
   | BUSINESS_VALIDATION_FAILED [@ocaml.doc ""]
   | REQUEST_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_field = {
@@ -55,6 +56,7 @@ type nonrec program_management_account_identifier = string [@@ocaml.doc ""]
 type nonrec coverage =
   | MANAGEMENT_ACCOUNT_ONLY [@ocaml.doc ""]
   | ENTIRE_ORGANIZATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec account_id = string [@@ocaml.doc ""]
@@ -68,7 +70,10 @@ type nonrec resold_enterprise = {
 }
 [@@ocaml.doc "Configuration for resold enterprise support plans."]
 
-type nonrec provider = DISTRIBUTION_SELLER [@ocaml.doc ""] | DISTRIBUTOR [@ocaml.doc ""]
+type nonrec provider =
+  | DISTRIBUTION_SELLER [@ocaml.doc ""]
+  | DISTRIBUTOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec partner_led_support = {
@@ -95,6 +100,8 @@ type nonrec support_plan =
       [@ocaml.doc "Configuration for partner-led support plans."]
   | ResoldEnterprise of resold_enterprise
       [@ocaml.doc "Configuration for resold enterprise support plans."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Configuration for different types of support plans."]
 
 type nonrec update_relationship_request = {
@@ -222,9 +229,16 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec start_service_period_type_sort_name = UPDATED_AT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec start_service_period_type_sort_name =
+  | UPDATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_service_period_type_sort = {
   sort_by : start_service_period_type_sort_name; [@ocaml.doc "The field to sort by."]
@@ -235,6 +249,7 @@ type nonrec start_service_period_type_sort = {
 type nonrec service_period_type =
   | FIXED_COMMITMENT_PERIOD [@ocaml.doc ""]
   | MINIMUM_NOTICE_PERIOD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_period_type_list = service_period_type list [@@ocaml.doc ""]
@@ -292,9 +307,13 @@ type nonrec sector =
   | GOVERNMENT_EXCEPTION [@ocaml.doc ""]
   | GOVERNMENT [@ocaml.doc ""]
   | COMMERCIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec revoke_service_period_type_sort_name = UPDATED_AT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec revoke_service_period_type_sort_name =
+  | UPDATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec revoke_service_period_type_sort = {
   sort_by : revoke_service_period_type_sort_name; [@ocaml.doc "The field to sort by."]
@@ -330,12 +349,14 @@ type nonrec resale_account_model =
   | SOLUTION_PROVIDER [@ocaml.doc ""]
   | END_CUSTOMER [@ocaml.doc ""]
   | DISTRIBUTOR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec association_type =
   | INTERNAL [@ocaml.doc ""]
   | END_CUSTOMER [@ocaml.doc ""]
   | DOWNSTREAM_SELLER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec relationship_summary = {
@@ -396,6 +417,7 @@ type nonrec handshake_status =
   | REJECTED [@ocaml.doc ""]
   | ACCEPTED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reject_channel_handshake_detail = {
@@ -420,7 +442,9 @@ type nonrec reject_channel_handshake_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec program_management_account_type_sort_name = UPDATED_AT [@ocaml.doc ""]
+type nonrec program_management_account_type_sort_name =
+  | UPDATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec program_management_account_type_sort = {
@@ -433,6 +457,7 @@ type nonrec program =
   | DISTRIBUTION_SELLER [@ocaml.doc ""]
   | DISTRIBUTION [@ocaml.doc ""]
   | SOLUTION_PROVIDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec program_list = program list [@@ocaml.doc ""]
@@ -446,6 +471,7 @@ type nonrec program_management_account_status =
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec program_management_account_summary = {
@@ -501,11 +527,18 @@ type nonrec list_tags_for_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec participant_type = RECEIVER [@ocaml.doc ""] | SENDER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec participant_type =
+  | RECEIVER [@ocaml.doc ""]
+  | SENDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
 
-type nonrec list_relationships_sort_name = UPDATED_AT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec list_relationships_sort_name =
+  | UPDATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec list_relationships_sort_base = {
   sort_by : list_relationships_sort_name; [@ocaml.doc "The field to sort by."]
@@ -539,7 +572,9 @@ type nonrec list_relationships_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_program_management_accounts_sort_name = UPDATED_AT [@ocaml.doc ""]
+type nonrec list_program_management_accounts_sort_name =
+  | UPDATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_program_management_accounts_sort_base = {
@@ -579,6 +614,8 @@ type nonrec list_channel_handshakes_type_sort =
       [@ocaml.doc "Sorting options specific to revoke service period handshakes."]
   | StartServicePeriodTypeSort of start_service_period_type_sort
       [@ocaml.doc "Sorting options specific to start service period handshakes."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Type-specific sorting options for listing channel handshakes."]
 
 type nonrec list_channel_handshakes_type_filters =
@@ -588,12 +625,15 @@ type nonrec list_channel_handshakes_type_filters =
       [@ocaml.doc "Filters specific to revoke service period handshakes."]
   | StartServicePeriodTypeFilters of start_service_period_type_filters
       [@ocaml.doc "Filters specific to start service period handshakes."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Type-specific filters for listing channel handshakes."]
 
 type nonrec handshake_type =
   | PROGRAM_MANAGEMENT_ACCOUNT [@ocaml.doc ""]
   | REVOKE_SERVICE_PERIOD [@ocaml.doc ""]
   | START_SERVICE_PERIOD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec associated_resource_id = string [@@ocaml.doc ""]
@@ -605,6 +645,8 @@ type nonrec handshake_detail =
       [@ocaml.doc "Details for a revoke service period handshake."]
   | StartServicePeriodHandshakeDetail of start_service_period_handshake_detail
       [@ocaml.doc "Details for a start service period handshake."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains detailed information about different types of handshakes."]
 
 type nonrec channel_handshake_summary = {
@@ -783,6 +825,8 @@ type nonrec channel_handshake_payload =
       [@ocaml.doc "Payload for revoking a service period handshake."]
   | StartServicePeriodPayload of start_service_period_payload
       [@ocaml.doc "Payload for starting a service period handshake."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains the payload data for different types of channel handshakes."]
 
 type nonrec create_channel_handshake_request = {

@@ -23,6 +23,7 @@ type nonrec firewall_status_value =
   | READY [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec az_subnet = string [@@ocaml.doc ""]
@@ -36,6 +37,7 @@ type nonrec attachment_status =
   | FAILED [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec status_message = string [@@ocaml.doc ""]
@@ -105,6 +107,7 @@ type nonrec ip_address_type =
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
   | DUALSTACK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_mapping = {
@@ -201,6 +204,7 @@ type nonrec resource_status =
   | ERROR [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec last_update_time = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -209,7 +213,10 @@ type nonrec number_of_associations = int [@@ocaml.doc ""]
 
 type nonrec key_id = string [@@ocaml.doc ""]
 
-type nonrec encryption_type = AWS_OWNED_KMS_KEY [@ocaml.doc ""] | CUSTOMER_KMS [@ocaml.doc ""]
+type nonrec encryption_type =
+  | AWS_OWNED_KMS_KEY [@ocaml.doc ""]
+  | CUSTOMER_KMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_configuration = {
@@ -418,6 +425,7 @@ type nonrec revocation_check_action =
   | REJECT [@ocaml.doc ""]
   | DROP [@ocaml.doc ""]
   | PASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec check_certificate_revocation_status_actions = {
@@ -654,6 +662,7 @@ type nonrec rule_group_type =
   | STATEFUL_DOMAIN [@ocaml.doc ""]
   | STATEFUL [@ocaml.doc ""]
   | STATELESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rule_capacity = int [@@ocaml.doc ""]
@@ -681,6 +690,7 @@ type nonrec rule_id_list = collection_member__string list [@@ocaml.doc ""]
 type nonrec identified_type =
   | STATELESS_RULE_CONTAINS_TCP_FLAGS [@ocaml.doc ""]
   | STATELESS_RULE_FORWARDING_ASYMMETRICALLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec analysis_result = {
@@ -730,6 +740,7 @@ type nonrec summary_rule_option =
   | METADATA [@ocaml.doc ""]
   | MSG [@ocaml.doc ""]
   | SID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec summary_rule_options = summary_rule_option list [@@ocaml.doc ""]
@@ -902,7 +913,11 @@ type nonrec rules_string = string [@@ocaml.doc ""]
 
 type nonrec rule_targets = collection_member__string list [@@ocaml.doc ""]
 
-type nonrec target_type = HTTP_HOST [@ocaml.doc ""] | TLS_SNI [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec target_type =
+  | HTTP_HOST [@ocaml.doc ""]
+  | TLS_SNI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_types = target_type list [@@ocaml.doc ""]
 
@@ -911,6 +926,7 @@ type nonrec generated_rules_type =
   | REJECTLIST [@ocaml.doc ""]
   | DENYLIST [@ocaml.doc ""]
   | ALLOWLIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rules_source_list = {
@@ -952,6 +968,7 @@ type nonrec stateful_action =
   | ALERT [@ocaml.doc ""]
   | DROP [@ocaml.doc ""]
   | PASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stateful_rule_protocol =
@@ -976,13 +993,17 @@ type nonrec stateful_rule_protocol =
   | UDP [@ocaml.doc ""]
   | TCP [@ocaml.doc ""]
   | ANY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec source = string [@@ocaml.doc ""]
 
 type nonrec port = string [@@ocaml.doc ""]
 
-type nonrec stateful_rule_direction = ANY [@ocaml.doc ""] | FORWARD [@ocaml.doc ""]
+type nonrec stateful_rule_direction =
+  | ANY [@ocaml.doc ""]
+  | FORWARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec destination = string [@@ocaml.doc ""]
@@ -1125,6 +1146,7 @@ type nonrec tcp_flag =
   | RST [@ocaml.doc ""]
   | SYN [@ocaml.doc ""]
   | FIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec flags = tcp_flag list [@@ocaml.doc ""]
@@ -1360,7 +1382,10 @@ type nonrec rules_source = {
    requires a single {!type-rules_source}. You can use an instance of this for either stateless \
    rules or stateful rules."]
 
-type nonrec rule_order = STRICT_ORDER [@ocaml.doc ""] | DEFAULT_ACTION_ORDER [@ocaml.doc ""]
+type nonrec rule_order =
+  | STRICT_ORDER [@ocaml.doc ""]
+  | DEFAULT_ACTION_ORDER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stateful_rule_options = {
@@ -1483,6 +1508,7 @@ type nonrec proxy_rule_phase_action =
   | ALERT [@ocaml.doc ""]
   | DENY [@ocaml.doc ""]
   | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec condition_operator = string [@@ocaml.doc ""]
@@ -1587,6 +1613,7 @@ type nonrec rule_group_request_phase =
   | POST_RES [@ocaml.doc ""]
   | PRE_REQ [@ocaml.doc ""]
   | PRE_DNS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec insert_position = int [@@ocaml.doc ""]
@@ -1745,19 +1772,25 @@ type nonrec proxy_state =
   | DETACHING [@ocaml.doc ""]
   | ATTACHED [@ocaml.doc ""]
   | ATTACHING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec proxy_modify_state =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | MODIFYING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec nat_gateway_id = string [@@ocaml.doc ""]
 
 type nonrec nat_gateway_port = int [@@ocaml.doc ""]
 
-type nonrec listener_property_type = HTTPS [@ocaml.doc ""] | HTTP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec listener_property_type =
+  | HTTPS [@ocaml.doc ""]
+  | HTTP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec listener_property = {
   type_ : listener_property_type option; [@ocaml.doc "Selection of HTTP or HTTPS traffic."]
@@ -1767,7 +1800,10 @@ type nonrec listener_property = {
 
 type nonrec listener_properties = listener_property list [@@ocaml.doc ""]
 
-type nonrec tls_intercept_mode = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec tls_intercept_mode =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tls_intercept_properties = {
@@ -1986,13 +2022,18 @@ type nonrec update_proxy_configuration_request = {
 type nonrec unsupported_operation_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc "The operation you requested isn't supported by Network Firewall."]
 
-type nonrec log_type = TLS [@ocaml.doc ""] | FLOW [@ocaml.doc ""] | ALERT [@ocaml.doc ""]
+type nonrec log_type =
+  | TLS [@ocaml.doc ""]
+  | FLOW [@ocaml.doc ""]
+  | ALERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_destination_type =
   | KINESIS_DATA_FIREHOSE [@ocaml.doc ""]
   | CLOUDWATCH_LOGS [@ocaml.doc ""]
   | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hash_map_value = string [@@ocaml.doc ""]
@@ -2179,7 +2220,10 @@ type nonrec stateless_rule_group_reference = {
 
 type nonrec stateless_rule_group_references = stateless_rule_group_reference list [@@ocaml.doc ""]
 
-type nonrec override_action = DROP_TO_ALERT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec override_action =
+  | DROP_TO_ALERT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stateful_rule_group_override = {
   action : override_action option;
@@ -2235,6 +2279,7 @@ type nonrec stream_exception_policy =
   | REJECT [@ocaml.doc ""]
   | CONTINUE [@ocaml.doc ""]
   | DROP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tcp_idle_timeout_range_bound = int [@@ocaml.doc ""]
@@ -2653,7 +2698,10 @@ type nonrec update_firewall_delete_protection_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec enabled_analysis_type = HTTP_HOST [@ocaml.doc ""] | TLS_SNI [@ocaml.doc ""]
+type nonrec enabled_analysis_type =
+  | HTTP_HOST [@ocaml.doc ""]
+  | TLS_SNI [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec enabled_analysis_types = enabled_analysis_type list [@@ocaml.doc ""]
@@ -2720,7 +2768,11 @@ type nonrec update_firewall_analysis_settings_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec container_monitoring_type = EKS [@ocaml.doc ""] | ECS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec container_monitoring_type =
+  | EKS [@ocaml.doc ""]
+  | ECS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec container_attribute_key = string [@@ocaml.doc ""]
 
@@ -2756,6 +2808,7 @@ type nonrec container_association_status =
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_container_association_response = {
@@ -2907,6 +2960,7 @@ type nonrec transit_gateway_attachment_status =
   | DELETED [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec transit_gateway_attachment_sync_state = {
@@ -2980,6 +3034,7 @@ type nonrec per_object_sync_status =
   | CAPACITY_CONSTRAINED [@ocaml.doc ""]
   | IN_SYNC [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec per_object_status = {
@@ -3066,7 +3121,10 @@ type nonrec summary = {
   \ Network Firewall extracts this information from selected fields in the rule group's Suricata \
    rules, based on your {!type-summary_configuration} settings."]
 
-type nonrec subscription_status = SUBSCRIBED [@ocaml.doc ""] | NOT_SUBSCRIBED [@ocaml.doc ""]
+type nonrec subscription_status =
+  | SUBSCRIBED [@ocaml.doc ""]
+  | NOT_SUBSCRIBED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec subnet_mappings = subnet_mapping list [@@ocaml.doc ""]
@@ -3082,6 +3140,7 @@ type nonrec flow_operation_status =
   | FAILED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_flow_flush_response = {
@@ -3240,9 +3299,13 @@ type nonrec resource_managed_type =
   | ACTIVE_THREAT_DEFENSE [@ocaml.doc ""]
   | AWS_MANAGED_DOMAIN_LISTS [@ocaml.doc ""]
   | AWS_MANAGED_THREAT_SIGNATURES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec resource_managed_status = ACCOUNT [@ocaml.doc ""] | MANAGED [@ocaml.doc ""]
+type nonrec resource_managed_status =
+  | ACCOUNT [@ocaml.doc ""]
+  | MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_arn_list = resource_arn list [@@ocaml.doc ""]
@@ -3661,7 +3724,10 @@ type nonrec list_proxies_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec flow_operation_type = FLOW_CAPTURE [@ocaml.doc ""] | FLOW_FLUSH [@ocaml.doc ""]
+type nonrec flow_operation_type =
+  | FLOW_CAPTURE [@ocaml.doc ""]
+  | FLOW_FLUSH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec flow_request_timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -4974,6 +5040,7 @@ type nonrec configuration_sync_state =
   | CAPACITY_CONSTRAINED [@ocaml.doc ""]
   | IN_SYNC [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cidr_count = int [@@ocaml.doc ""]

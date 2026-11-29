@@ -48,7 +48,8 @@ let verification_status_to_query path (x : verification_status) =
     | TemporaryFailure -> "TemporaryFailure"
     | Failed -> "Failed"
     | Success -> "Success"
-    | Pending -> "Pending")
+    | Pending -> "Pending"
+    | Unknown_value v -> v)
 
 let identity_verification_attributes_to_query path (x : identity_verification_attributes) =
   List.concat
@@ -123,7 +124,7 @@ let enabled_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field 
 
 let tls_policy_to_query path (x : tls_policy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Optional -> "Optional" | Require -> "Require")
+    (match x with Optional -> "Optional" | Require -> "Require" | Unknown_value v -> v)
 
 let recipient_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -174,7 +175,7 @@ let bounce_action_to_query path (x : bounce_action) =
 
 let invocation_type_to_query path (x : invocation_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with RequestResponse -> "RequestResponse" | Event -> "Event")
+    (match x with RequestResponse -> "RequestResponse" | Event -> "Event" | Unknown_value v -> v)
 
 let lambda_action_to_query path (x : lambda_action) =
   List.concat
@@ -189,7 +190,8 @@ let lambda_action_to_query path (x : lambda_action) =
     ]
 
 let stop_scope_to_query path (x : stop_scope) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with RULE_SET -> "RuleSet")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with RULE_SET -> "RuleSet" | Unknown_value v -> v)
 
 let stop_action_to_query path (x : stop_action) =
   List.concat
@@ -212,7 +214,7 @@ let add_header_action_to_query path (x : add_header_action) =
 
 let sns_action_encoding_to_query path (x : sns_action_encoding) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Base64 -> "Base64" | UTF8 -> "UTF-8")
+    (match x with Base64 -> "Base64" | UTF8 -> "UTF-8" | Unknown_value v -> v)
 
 let sns_action_to_query path (x : sns_action) =
   List.concat
@@ -518,7 +520,8 @@ let event_type_to_query path (x : event_type) =
     | COMPLAINT -> "complaint"
     | BOUNCE -> "bounce"
     | REJECT -> "reject"
-    | SEND -> "send")
+    | SEND -> "send"
+    | Unknown_value v -> v)
 
 let event_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" event_type_to_query path xs
@@ -539,7 +542,8 @@ let dimension_value_source_to_query path (x : dimension_value_source) =
     (match x with
     | LINK_TAG -> "linkTag"
     | EMAIL_HEADER -> "emailHeader"
-    | MESSAGE_TAG -> "messageTag")
+    | MESSAGE_TAG -> "messageTag"
+    | Unknown_value v -> v)
 
 let default_dimension_value_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -757,7 +761,11 @@ let set_identity_notification_topic_response_to_query path _x = []
 
 let notification_type_to_query path (x : notification_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Delivery -> "Delivery" | Complaint -> "Complaint" | Bounce -> "Bounce")
+    (match x with
+    | Delivery -> "Delivery"
+    | Complaint -> "Complaint"
+    | Bounce -> "Bounce"
+    | Unknown_value v -> v)
 
 let notification_topic_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -779,7 +787,10 @@ let mail_from_domain_name_to_query path v =
 
 let behavior_on_mx_failure_to_query path (x : behavior_on_mx_failure) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with RejectMessage -> "RejectMessage" | UseDefaultValue -> "UseDefaultValue")
+    (match x with
+    | RejectMessage -> "RejectMessage"
+    | UseDefaultValue -> "UseDefaultValue"
+    | Unknown_value v -> v)
 
 let set_identity_mail_from_domain_request_to_query path (x : set_identity_mail_from_domain_request)
     =
@@ -1071,7 +1082,8 @@ let bulk_email_status_to_query path (x : bulk_email_status) =
     | ConfigurationSetDoesNotExist -> "ConfigurationSetDoesNotExist"
     | MailFromDomainNotVerified -> "MailFromDomainNotVerified"
     | MessageRejected -> "MessageRejected"
-    | Success -> "Success")
+    | Success -> "Success"
+    | Unknown_value v -> v)
 
 let error_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -1189,7 +1201,8 @@ let bounce_type_to_query path (x : bounce_type) =
     | ContentRejected -> "ContentRejected"
     | ExceededQuota -> "ExceededQuota"
     | MessageTooLarge -> "MessageTooLarge"
-    | DoesNotExist -> "DoesNotExist")
+    | DoesNotExist -> "DoesNotExist"
+    | Unknown_value v -> v)
 
 let dsn_action_to_query path (x : dsn_action) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1198,7 +1211,8 @@ let dsn_action_to_query path (x : dsn_action) =
     | RELAYED -> "relayed"
     | DELIVERED -> "delivered"
     | DELAYED -> "delayed"
-    | FAILED -> "failed")
+    | FAILED -> "failed"
+    | Unknown_value v -> v)
 
 let remote_mta_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let dsn_status_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1402,7 +1416,7 @@ let receipt_filter_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize
 
 let receipt_filter_policy_to_query path (x : receipt_filter_policy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Allow -> "Allow" | Block -> "Block")
+    (match x with Allow -> "Allow" | Block -> "Block" | Unknown_value v -> v)
 
 let cidr_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -1456,7 +1470,7 @@ let list_identities_response_to_query path (x : list_identities_response) =
 
 let identity_type_to_query path (x : identity_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Domain -> "Domain" | EmailAddress -> "EmailAddress")
+    (match x with Domain -> "Domain" | EmailAddress -> "EmailAddress" | Unknown_value v -> v)
 
 let list_identities_request_to_query path (x : list_identities_request) =
   List.concat
@@ -1683,7 +1697,8 @@ let custom_mail_from_status_to_query path (x : custom_mail_from_status) =
     | TemporaryFailure -> "TemporaryFailure"
     | Failed -> "Failed"
     | Success -> "Success"
-    | Pending -> "Pending")
+    | Pending -> "Pending"
+    | Unknown_value v -> v)
 
 let identity_mail_from_domain_attributes_to_query path (x : identity_mail_from_domain_attributes) =
   List.concat
@@ -1852,7 +1867,8 @@ let configuration_set_attribute_to_query path (x : configuration_set_attribute) 
     | REPUTATION_OPTIONS -> "reputationOptions"
     | DELIVERY_OPTIONS -> "deliveryOptions"
     | TRACKING_OPTIONS -> "trackingOptions"
-    | EVENT_DESTINATIONS -> "eventDestinations")
+    | EVENT_DESTINATIONS -> "eventDestinations"
+    | Unknown_value v -> v)
 
 let configuration_set_attribute_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" configuration_set_attribute_to_query

@@ -38,7 +38,7 @@ let kinesis_firehose_input_update_to_yojson (x : kinesis_firehose_input_update) 
     ]
 
 let record_format_type_to_yojson (x : record_format_type) =
-  match x with CSV -> `String "CSV" | JSON -> `String "JSON"
+  match x with CSV -> `String "CSV" | JSON -> `String "JSON" | Unknown_value v -> `String v
 
 let record_row_path_to_yojson = string_to_yojson
 
@@ -311,6 +311,7 @@ let input_starting_position_to_yojson (x : input_starting_position) =
   | LAST_STOPPED_POINT -> `String "LAST_STOPPED_POINT"
   | TRIM_HORIZON -> `String "TRIM_HORIZON"
   | NOW -> `String "NOW"
+  | Unknown_value v -> `String v
 
 let input_starting_position_configuration_to_yojson (x : input_starting_position_configuration) =
   assoc_to_yojson
@@ -488,6 +489,7 @@ let application_status_to_yojson (x : application_status) =
   | STOPPING -> `String "STOPPING"
   | STARTING -> `String "STARTING"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let application_summary_to_yojson (x : application_summary) =
   assoc_to_yojson

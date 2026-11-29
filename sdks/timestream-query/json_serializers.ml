@@ -9,7 +9,10 @@ let validation_exception_to_yojson (x : validation_exception) =
 let amazon_resource_name_to_yojson = string_to_yojson
 
 let scheduled_query_state_to_yojson (x : scheduled_query_state) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let update_scheduled_query_request_to_yojson (x : update_scheduled_query_request) =
   assoc_to_yojson
@@ -42,10 +45,16 @@ let access_denied_exception_to_yojson (x : access_denied_exception) =
 let max_query_capacity_to_yojson = int_to_yojson
 
 let query_pricing_model_to_yojson (x : query_pricing_model) =
-  match x with COMPUTE_UNITS -> `String "COMPUTE_UNITS" | BYTES_SCANNED -> `String "BYTES_SCANNED"
+  match x with
+  | COMPUTE_UNITS -> `String "COMPUTE_UNITS"
+  | BYTES_SCANNED -> `String "BYTES_SCANNED"
+  | Unknown_value v -> `String v
 
 let compute_mode_to_yojson (x : compute_mode) =
-  match x with PROVISIONED -> `String "PROVISIONED" | ON_DEMAND -> `String "ON_DEMAND"
+  match x with
+  | PROVISIONED -> `String "PROVISIONED"
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let query_tc_u_to_yojson = int_to_yojson
 
@@ -65,6 +74,7 @@ let last_update_status_to_yojson (x : last_update_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -151,6 +161,7 @@ let scalar_type_to_yojson (x : scalar_type) =
   | BIGINT -> `String "BIGINT"
   | BOOLEAN -> `String "BOOLEAN"
   | VARCHAR -> `String "VARCHAR"
+  | Unknown_value v -> `String v
 
 let rec column_info_to_yojson (x : column_info) =
   assoc_to_yojson
@@ -291,6 +302,7 @@ let query_insights_mode_to_yojson (x : query_insights_mode) =
   match x with
   | DISABLED -> `String "DISABLED"
   | ENABLED_WITH_RATE_CONTROL -> `String "ENABLED_WITH_RATE_CONTROL"
+  | Unknown_value v -> `String v
 
 let query_insights_to_yojson (x : query_insights) =
   assoc_to_yojson [ ("Mode", Some (query_insights_mode_to_yojson x.mode)) ]
@@ -368,7 +380,10 @@ let s3_bucket_name_to_yojson = string_to_yojson
 let s3_object_key_prefix_to_yojson = string_to_yojson
 
 let s3_encryption_option_to_yojson (x : s3_encryption_option) =
-  match x with SSE_KMS -> `String "SSE_KMS" | SSE_S3 -> `String "SSE_S3"
+  match x with
+  | SSE_KMS -> `String "SSE_KMS"
+  | SSE_S3 -> `String "SSE_S3"
+  | Unknown_value v -> `String v
 
 let s3_configuration_to_yojson (x : s3_configuration) =
   assoc_to_yojson
@@ -401,6 +416,7 @@ let scheduled_query_run_status_to_yojson (x : scheduled_query_run_status) =
   | MANUAL_TRIGGER_SUCCESS -> `String "MANUAL_TRIGGER_SUCCESS"
   | AUTO_TRIGGER_FAILURE -> `String "AUTO_TRIGGER_FAILURE"
   | AUTO_TRIGGER_SUCCESS -> `String "AUTO_TRIGGER_SUCCESS"
+  | Unknown_value v -> `String v
 
 let scheduled_query_to_yojson (x : scheduled_query) =
   assoc_to_yojson
@@ -442,6 +458,7 @@ let scheduled_query_insights_mode_to_yojson (x : scheduled_query_insights_mode) 
   match x with
   | DISABLED -> `String "DISABLED"
   | ENABLED_WITH_RATE_CONTROL -> `String "ENABLED_WITH_RATE_CONTROL"
+  | Unknown_value v -> `String v
 
 let scheduled_query_insights_to_yojson (x : scheduled_query_insights) =
   assoc_to_yojson [ ("Mode", Some (scheduled_query_insights_mode_to_yojson x.mode)) ]
@@ -470,7 +487,7 @@ let notification_configuration_to_yojson (x : notification_configuration) =
 let schema_name_to_yojson = string_to_yojson
 
 let dimension_value_type_to_yojson (x : dimension_value_type) =
-  match x with VARCHAR -> `String "VARCHAR"
+  match x with VARCHAR -> `String "VARCHAR" | Unknown_value v -> `String v
 
 let dimension_mapping_to_yojson (x : dimension_mapping) =
   assoc_to_yojson
@@ -488,6 +505,7 @@ let scalar_measure_value_type_to_yojson (x : scalar_measure_value_type) =
   | DOUBLE -> `String "DOUBLE"
   | BOOLEAN -> `String "BOOLEAN"
   | BIGINT -> `String "BIGINT"
+  | Unknown_value v -> `String v
 
 let multi_measure_attribute_mapping_to_yojson (x : multi_measure_attribute_mapping) =
   assoc_to_yojson
@@ -516,6 +534,7 @@ let measure_value_type_to_yojson (x : measure_value_type) =
   | DOUBLE -> `String "DOUBLE"
   | BOOLEAN -> `String "BOOLEAN"
   | BIGINT -> `String "BIGINT"
+  | Unknown_value v -> `String v
 
 let mixed_measure_mapping_to_yojson (x : mixed_measure_mapping) =
   assoc_to_yojson

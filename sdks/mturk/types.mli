@@ -16,7 +16,10 @@ type nonrec entity_id = string [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec qualification_type_status = Inactive [@ocaml.doc ""] | Active [@ocaml.doc ""]
+type nonrec qualification_type_status =
+  | Inactive [@ocaml.doc ""]
+  | Active [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -158,6 +161,7 @@ type nonrec notification_transport =
   | SNS [@ocaml.doc ""]
   | SQS [@ocaml.doc ""]
   | Email [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type =
@@ -173,6 +177,7 @@ type nonrec event_type =
   | AssignmentReturned [@ocaml.doc ""]
   | AssignmentAbandoned [@ocaml.doc ""]
   | AssignmentAccepted [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_type_list = event_type list [@@ocaml.doc ""]
@@ -291,7 +296,10 @@ type nonrec send_bonus_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec reviewable_hit_status = Reviewing [@ocaml.doc ""] | Reviewable [@ocaml.doc ""]
+type nonrec reviewable_hit_status =
+  | Reviewing [@ocaml.doc ""]
+  | Reviewable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec review_result_detail = {
@@ -323,6 +331,7 @@ type nonrec review_action_status =
   | Failed [@ocaml.doc ""]
   | Succeeded [@ocaml.doc ""]
   | Intended [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec review_action_detail = {
@@ -356,7 +365,10 @@ type nonrec review_report = {
 }
 [@@ocaml.doc "Contains both ReviewResult and ReviewAction elements for a particular HIT."]
 
-type nonrec review_policy_level = HIT [@ocaml.doc ""] | Assignment [@ocaml.doc ""]
+type nonrec review_policy_level =
+  | HIT [@ocaml.doc ""]
+  | Assignment [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec review_policy_level_list = review_policy_level list [@@ocaml.doc ""]
@@ -428,7 +440,10 @@ type nonrec reject_assignment_request = {
 
 type nonrec qualification_type_list = qualification_type list [@@ocaml.doc ""]
 
-type nonrec qualification_status = Revoked [@ocaml.doc ""] | Granted [@ocaml.doc ""]
+type nonrec qualification_status =
+  | Revoked [@ocaml.doc ""]
+  | Granted [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec comparator =
@@ -442,6 +457,7 @@ type nonrec comparator =
   | GreaterThan [@ocaml.doc ""]
   | LessThanOrEqualTo [@ocaml.doc ""]
   | LessThan [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_list = integer list [@@ocaml.doc ""]
@@ -466,6 +482,7 @@ type nonrec hit_access_actions =
   | DiscoverPreviewAndAccept [@ocaml.doc ""]
   | PreviewAndAccept [@ocaml.doc ""]
   | Accept [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec qualification_requirement = {
@@ -596,6 +613,7 @@ type nonrec pagination_token = string [@@ocaml.doc ""]
 type nonrec notify_workers_failure_code =
   | HardFailure [@ocaml.doc ""]
   | SoftFailure [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec notify_workers_failure_status = {
@@ -716,6 +734,7 @@ type nonrec hit_status =
   | Reviewable [@ocaml.doc ""]
   | Unassignable [@ocaml.doc ""]
   | Assignable [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hit_review_status =
@@ -723,6 +742,7 @@ type nonrec hit_review_status =
   | ReviewedAppropriate [@ocaml.doc ""]
   | MarkedForReview [@ocaml.doc ""]
   | NotReviewed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hi_t = {
@@ -943,6 +963,7 @@ type nonrec assignment_status =
   | Rejected [@ocaml.doc ""]
   | Approved [@ocaml.doc ""]
   | Submitted [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec assignment = {

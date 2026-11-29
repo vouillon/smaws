@@ -31,6 +31,7 @@ let model_type_enum_to_yojson (x : model_type_enum) =
   | ACCOUNT_TAKEOVER_INSIGHTS -> `String "ACCOUNT_TAKEOVER_INSIGHTS"
   | TRANSACTION_FRAUD_INSIGHTS -> `String "TRANSACTION_FRAUD_INSIGHTS"
   | ONLINE_FRAUD_INSIGHTS -> `String "ONLINE_FRAUD_INSIGHTS"
+  | Unknown_value v -> `String v
 
 let float_version_string_to_yojson = string_to_yojson
 
@@ -38,6 +39,7 @@ let training_data_source_enum_to_yojson (x : training_data_source_enum) =
   match x with
   | INGESTED_EVENTS -> `String "INGESTED_EVENTS"
   | EXTERNAL_EVENTS -> `String "EXTERNAL_EVENTS"
+  | Unknown_value v -> `String v
 
 let list_of_strings_to_yojson tree = list_to_yojson string__to_yojson tree
 let label_mapper_to_yojson tree = map_to_yojson string__to_yojson list_of_strings_to_yojson tree
@@ -48,6 +50,7 @@ let unlabeled_events_treatment_to_yojson (x : unlabeled_events_treatment) =
   | LEGIT -> `String "LEGIT"
   | FRAUD -> `String "FRAUD"
   | IGNORE -> `String "IGNORE"
+  | Unknown_value v -> `String v
 
 let label_schema_to_yojson (x : label_schema) =
   assoc_to_yojson
@@ -365,7 +368,10 @@ let event_types_max_results_to_yojson = int_to_yojson
 let non_empty_list_of_strings_to_yojson tree = list_to_yojson string__to_yojson tree
 
 let event_ingestion_to_yojson (x : event_ingestion) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let long_to_yojson = long_to_yojson
 
@@ -430,12 +436,14 @@ let data_type_to_yojson (x : data_type) =
   | FLOAT -> `String "FLOAT"
   | INTEGER -> `String "INTEGER"
   | STRING -> `String "STRING"
+  | Unknown_value v -> `String v
 
 let data_source_to_yojson (x : data_source) =
   match x with
   | EXTERNAL_MODEL_SCORE -> `String "EXTERNAL_MODEL_SCORE"
   | MODEL_SCORE -> `String "MODEL_SCORE"
   | EVENT -> `String "EVENT"
+  | Unknown_value v -> `String v
 
 let variable_to_yojson (x : variable) =
   assoc_to_yojson
@@ -507,7 +515,8 @@ let rule_to_yojson (x : rule) =
 let update_rule_version_result_to_yojson (x : update_rule_version_result) =
   assoc_to_yojson [ ("rule", option_to_yojson rule_to_yojson x.rule) ]
 
-let language_to_yojson (x : language) = match x with DETECTORPL -> `String "DETECTORPL"
+let language_to_yojson (x : language) =
+  match x with DETECTORPL -> `String "DETECTORPL" | Unknown_value v -> `String v
 
 let update_rule_version_request_to_yojson (x : update_rule_version_request) =
   assoc_to_yojson
@@ -536,6 +545,7 @@ let model_version_status_to_yojson (x : model_version_status) =
   | TRAINING_CANCELLED -> `String "TRAINING_CANCELLED"
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_model_version_status_request_to_yojson (x : update_model_version_status_request) =
   assoc_to_yojson
@@ -587,6 +597,7 @@ let list_update_mode_to_yojson (x : list_update_mode) =
   | REMOVE -> `String "REMOVE"
   | APPEND -> `String "APPEND"
   | REPLACE -> `String "REPLACE"
+  | Unknown_value v -> `String v
 
 let update_list_request_to_yojson (x : update_list_request) =
   assoc_to_yojson
@@ -616,6 +627,7 @@ let detector_version_status_to_yojson (x : detector_version_status) =
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
   | DRAFT -> `String "DRAFT"
+  | Unknown_value v -> `String v
 
 let update_detector_version_status_request_to_yojson (x : update_detector_version_status_request) =
   assoc_to_yojson
@@ -640,7 +652,10 @@ let model_version_to_yojson (x : model_version) =
 let list_of_model_versions_to_yojson tree = list_to_yojson model_version_to_yojson tree
 
 let rule_execution_mode_to_yojson (x : rule_execution_mode) =
-  match x with FIRST_MATCHED -> `String "FIRST_MATCHED" | ALL_MATCHED -> `String "ALL_MATCHED"
+  match x with
+  | FIRST_MATCHED -> `String "FIRST_MATCHED"
+  | ALL_MATCHED -> `String "ALL_MATCHED"
+  | Unknown_value v -> `String v
 
 let update_detector_version_request_to_yojson (x : update_detector_version_request) =
   assoc_to_yojson
@@ -758,10 +773,15 @@ let put_kms_encryption_key_request_to_yojson (x : put_kms_encryption_key_request
     [ ("kmsEncryptionKeyArn", Some (kms_encryption_key_arn_to_yojson x.kms_encryption_key_arn)) ]
 
 let put_external_model_result_to_yojson = unit_to_yojson
-let model_source_to_yojson (x : model_source) = match x with SAGEMAKER -> `String "SAGEMAKER"
+
+let model_source_to_yojson (x : model_source) =
+  match x with SAGEMAKER -> `String "SAGEMAKER" | Unknown_value v -> `String v
 
 let model_input_data_format_to_yojson (x : model_input_data_format) =
-  match x with JSON -> `String "APPLICATION_JSON" | CSV -> `String "TEXT_CSV"
+  match x with
+  | JSON -> `String "APPLICATION_JSON"
+  | CSV -> `String "TEXT_CSV"
+  | Unknown_value v -> `String v
 
 let model_input_configuration_to_yojson (x : model_input_configuration) =
   assoc_to_yojson
@@ -774,7 +794,10 @@ let model_input_configuration_to_yojson (x : model_input_configuration) =
     ]
 
 let model_output_data_format_to_yojson (x : model_output_data_format) =
-  match x with JSONLINES -> `String "APPLICATION_JSONLINES" | CSV -> `String "TEXT_CSV"
+  match x with
+  | JSONLINES -> `String "APPLICATION_JSONLINES"
+  | CSV -> `String "TEXT_CSV"
+  | Unknown_value v -> `String v
 
 let json_key_to_variable_map_to_yojson tree = map_to_yojson string__to_yojson string__to_yojson tree
 
@@ -792,7 +815,10 @@ let model_output_configuration_to_yojson (x : model_output_configuration) =
     ]
 
 let model_endpoint_status_to_yojson (x : model_endpoint_status) =
-  match x with DISSOCIATED -> `String "DISSOCIATED" | ASSOCIATED -> `String "ASSOCIATED"
+  match x with
+  | DISSOCIATED -> `String "DISSOCIATED"
+  | ASSOCIATED -> `String "ASSOCIATED"
+  | Unknown_value v -> `String v
 
 let put_external_model_request_to_yojson (x : put_external_model_request) =
   assoc_to_yojson
@@ -1425,6 +1451,7 @@ let async_job_status_to_yojson (x : async_job_status) =
   | CANCEL_IN_PROGRESS -> `String "CANCEL_IN_PROGRESS"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | IN_PROGRESS_INITIALIZING -> `String "IN_PROGRESS_INITIALIZING"
+  | Unknown_value v -> `String v
 
 let get_delete_events_by_event_type_status_result_to_yojson
     (x : get_delete_events_by_event_type_status_result) =

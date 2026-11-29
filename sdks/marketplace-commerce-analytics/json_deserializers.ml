@@ -5,7 +5,7 @@ let support_data_set_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "test_customer_support_contacts_data" -> Test_customer_support_contacts_data
     | `String "customer_support_contacts_data" -> Customer_support_contacts_data
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SupportDataSetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SupportDataSetType")
      : support_data_set_type)
     : support_data_set_type)
@@ -51,7 +51,10 @@ let start_support_data_export_request_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          from_date_of_yojson "fromDate" _list path;
-     data_set_type = value_for_key support_data_set_type_of_yojson "dataSetType" _list path;
+     data_set_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : support_data_set_type)
+         support_data_set_type_of_yojson "dataSetType" _list path;
    }
     : start_support_data_export_request)
 
@@ -106,7 +109,7 @@ let data_set_type_of_yojson (tree : t) path =
     | `String "customer_subscriber_annual_subscriptions" -> CUSTOMER_SUBSCRIBER_ANNUAL_SUBSCRIPTIONS
     | `String "customer_subscriber_hourly_monthly_subscriptions" ->
         CUSTOMER_SUBSCRIBER_HOURLY_MONTHLY_SUBSCRIPTIONS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataSetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataSetType")
      : data_set_type)
     : data_set_type)
@@ -133,6 +136,9 @@ let generate_data_set_request_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          data_set_publication_date_of_yojson "dataSetPublicationDate" _list path;
-     data_set_type = value_for_key data_set_type_of_yojson "dataSetType" _list path;
+     data_set_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : data_set_type)
+         data_set_type_of_yojson "dataSetType" _list path;
    }
     : generate_data_set_request)

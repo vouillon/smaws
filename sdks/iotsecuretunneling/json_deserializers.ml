@@ -32,7 +32,7 @@ let tunnel_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLOSED" -> CLOSED
     | `String "OPEN" -> OPEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TunnelStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TunnelStatus")
      : tunnel_status)
     : tunnel_status)
@@ -59,7 +59,7 @@ let connection_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISCONNECTED" -> DISCONNECTED
     | `String "CONNECTED" -> CONNECTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ConnectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionStatus")
      : connection_status)
     : connection_status)
@@ -168,7 +168,7 @@ let client_mode_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "DESTINATION" -> DESTINATION
     | `String "SOURCE" -> SOURCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClientMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientMode")
      : client_mode)
     : client_mode)
@@ -178,7 +178,10 @@ let rotate_tunnel_access_token_request_of_yojson tree path =
   ({
      destination_config =
        option_of_yojson (value_for_key destination_config_of_yojson "destinationConfig") _list path;
-     client_mode = value_for_key client_mode_of_yojson "clientMode" _list path;
+     client_mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : client_mode)
+         client_mode_of_yojson "clientMode" _list path;
      tunnel_id = value_for_key_or ~default:"" tunnel_id_of_yojson "tunnelId" _list path;
    }
     : rotate_tunnel_access_token_request)

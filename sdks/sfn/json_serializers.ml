@@ -19,6 +19,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | CANNOT_UPDATE_COMPLETED_MAP_RUN -> `String "CANNOT_UPDATE_COMPLETED_MAP_RUN"
   | MISSING_REQUIRED_PARAMETER -> `String "MISSING_REQUIRED_PARAMETER"
   | API_DOES_NOT_SUPPORT_LABELED_ARNS -> `String "API_DOES_NOT_SUPPORT_LABELED_ARNS"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -33,11 +34,14 @@ let validate_state_machine_definition_truncated_to_yojson = bool_to_yojson
 
 let validate_state_machine_definition_severity_to_yojson
     (x : validate_state_machine_definition_severity) =
-  match x with WARNING -> `String "WARNING" | ERROR -> `String "ERROR"
+  match x with
+  | WARNING -> `String "WARNING"
+  | ERROR -> `String "ERROR"
+  | Unknown_value v -> `String v
 
 let validate_state_machine_definition_result_code_to_yojson
     (x : validate_state_machine_definition_result_code) =
-  match x with FAIL -> `String "FAIL" | OK -> `String "OK"
+  match x with FAIL -> `String "FAIL" | OK -> `String "OK" | Unknown_value v -> `String v
 
 let validate_state_machine_definition_code_to_yojson = string_to_yojson
 let validate_state_machine_definition_message_to_yojson = string_to_yojson
@@ -71,7 +75,10 @@ let validate_state_machine_definition_max_result_to_yojson = int_to_yojson
 let definition_to_yojson = string_to_yojson
 
 let state_machine_type_to_yojson (x : state_machine_type) =
-  match x with EXPRESS -> `String "EXPRESS" | STANDARD -> `String "STANDARD"
+  match x with
+  | EXPRESS -> `String "EXPRESS"
+  | STANDARD -> `String "STANDARD"
+  | Unknown_value v -> `String v
 
 let validate_state_machine_definition_input_to_yojson (x : validate_state_machine_definition_input)
     =
@@ -102,6 +109,7 @@ let log_level_to_yojson (x : log_level) =
   | FATAL -> `String "FATAL"
   | ERROR -> `String "ERROR"
   | ALL -> `String "ALL"
+  | Unknown_value v -> `String v
 
 let include_execution_data_to_yojson = bool_to_yojson
 
@@ -139,6 +147,7 @@ let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | CUSTOMER_MANAGED_KMS_KEY -> `String "CUSTOMER_MANAGED_KMS_KEY"
   | AWS_OWNED_KEY -> `String "AWS_OWNED_KEY"
+  | Unknown_value v -> `String v
 
 let encryption_configuration_to_yojson (x : encryption_configuration) =
   assoc_to_yojson
@@ -355,6 +364,7 @@ let test_execution_status_to_yojson (x : test_execution_status) =
   | RETRIABLE -> `String "RETRIABLE"
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let test_state_output_to_yojson (x : test_state_output) =
   assoc_to_yojson
@@ -368,7 +378,11 @@ let test_state_output_to_yojson (x : test_state_output) =
     ]
 
 let inspection_level_to_yojson (x : inspection_level) =
-  match x with TRACE -> `String "TRACE" | DEBUG -> `String "DEBUG" | INFO -> `String "INFO"
+  match x with
+  | TRACE -> `String "TRACE"
+  | DEBUG -> `String "DEBUG"
+  | INFO -> `String "INFO"
+  | Unknown_value v -> `String v
 
 let reveal_secrets_to_yojson = bool_to_yojson
 
@@ -380,7 +394,11 @@ let mock_error_output_to_yojson (x : mock_error_output) =
     ]
 
 let mock_response_validation_mode_to_yojson (x : mock_response_validation_mode) =
-  match x with NONE -> `String "NONE" | PRESENT -> `String "PRESENT" | STRICT -> `String "STRICT"
+  match x with
+  | NONE -> `String "NONE"
+  | PRESENT -> `String "PRESENT"
+  | STRICT -> `String "STRICT"
+  | Unknown_value v -> `String v
 
 let mock_input_to_yojson (x : mock_input) =
   assoc_to_yojson
@@ -540,6 +558,7 @@ let sync_execution_status_to_yojson (x : sync_execution_status) =
   | TIMED_OUT -> `String "TIMED_OUT"
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let stop_execution_output_to_yojson (x : stop_execution_output) =
   assoc_to_yojson [ ("stopDate", Some (timestamp_to_yojson x.stop_date)) ]
@@ -559,6 +578,7 @@ let kms_key_state_to_yojson (x : kms_key_state) =
   | PENDING_IMPORT -> `String "PENDING_IMPORT"
   | PENDING_DELETION -> `String "PENDING_DELETION"
   | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let kms_invalid_state_exception_to_yojson (x : kms_invalid_state_exception) =
   assoc_to_yojson
@@ -584,7 +604,10 @@ let state_machine_type_not_supported_to_yojson (x : state_machine_type_not_suppo
   assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
 
 let state_machine_status_to_yojson (x : state_machine_status) =
-  match x with DELETING -> `String "DELETING" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | DELETING -> `String "DELETING"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let state_machine_list_item_to_yojson (x : state_machine_list_item) =
   assoc_to_yojson
@@ -678,7 +701,10 @@ let start_sync_execution_output_to_yojson (x : start_sync_execution_output) =
     ]
 
 let included_data_to_yojson (x : included_data) =
-  match x with METADATA_ONLY -> `String "METADATA_ONLY" | ALL_DATA -> `String "ALL_DATA"
+  match x with
+  | METADATA_ONLY -> `String "METADATA_ONLY"
+  | ALL_DATA -> `String "ALL_DATA"
+  | Unknown_value v -> `String v
 
 let start_sync_execution_input_to_yojson (x : start_sync_execution_input) =
   assoc_to_yojson
@@ -795,6 +821,7 @@ let map_run_status_to_yojson (x : map_run_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | RUNNING -> `String "RUNNING"
+  | Unknown_value v -> `String v
 
 let map_run_started_event_details_to_yojson (x : map_run_started_event_details) =
   assoc_to_yojson [ ("mapRunArn", option_to_yojson long_arn_to_yojson x.map_run_arn) ]
@@ -939,6 +966,7 @@ let execution_status_to_yojson (x : execution_status) =
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
   | RUNNING -> `String "RUNNING"
+  | Unknown_value v -> `String v
 
 let execution_list_item_to_yojson (x : execution_list_item) =
   assoc_to_yojson
@@ -967,7 +995,10 @@ let list_executions_output_to_yojson (x : list_executions_output) =
     ]
 
 let execution_redrive_filter_to_yojson (x : execution_redrive_filter) =
-  match x with NOT_REDRIVEN -> `String "NOT_REDRIVEN" | REDRIVEN -> `String "REDRIVEN"
+  match x with
+  | NOT_REDRIVEN -> `String "NOT_REDRIVEN"
+  | REDRIVEN -> `String "REDRIVEN"
+  | Unknown_value v -> `String v
 
 let list_executions_input_to_yojson (x : list_executions_input) =
   assoc_to_yojson
@@ -1123,6 +1154,7 @@ let history_event_type_to_yojson (x : history_event_type) =
   | ActivityScheduleFailed -> `String "ActivityScheduleFailed"
   | ActivityScheduled -> `String "ActivityScheduled"
   | ActivityFailed -> `String "ActivityFailed"
+  | Unknown_value v -> `String v
 
 let event_id_to_yojson = long_to_yojson
 
@@ -1378,6 +1410,7 @@ let execution_redrive_status_to_yojson (x : execution_redrive_status) =
   | REDRIVABLE_BY_MAP_RUN -> `String "REDRIVABLE_BY_MAP_RUN"
   | NOT_REDRIVABLE -> `String "NOT_REDRIVABLE"
   | REDRIVABLE -> `String "REDRIVABLE"
+  | Unknown_value v -> `String v
 
 let describe_state_machine_output_to_yojson (x : describe_state_machine_output) =
   assoc_to_yojson

@@ -9,6 +9,7 @@ let page_based_warning_code_to_yojson (x : page_based_warning_code) =
       `String "INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL"
   | INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL ->
       `String "INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -51,9 +52,13 @@ let language_code_to_yojson (x : language_code) =
   | FR -> `String "fr"
   | ES -> `String "es"
   | EN -> `String "en"
+  | Unknown_value v -> `String v
 
 let document_classifier_mode_to_yojson (x : document_classifier_mode) =
-  match x with MULTI_LABEL -> `String "MULTI_LABEL" | MULTI_CLASS -> `String "MULTI_CLASS"
+  match x with
+  | MULTI_LABEL -> `String "MULTI_LABEL"
+  | MULTI_CLASS -> `String "MULTI_CLASS"
+  | Unknown_value v -> `String v
 
 let label_list_item_to_yojson = string_to_yojson
 let labels_list_to_yojson tree = list_to_yojson label_list_item_to_yojson tree
@@ -105,11 +110,13 @@ let flywheel_status_to_yojson (x : flywheel_status) =
   | UPDATING -> `String "UPDATING"
   | ACTIVE -> `String "ACTIVE"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let model_type_to_yojson (x : model_type) =
   match x with
   | ENTITY_RECOGNIZER -> `String "ENTITY_RECOGNIZER"
   | DOCUMENT_CLASSIFIER -> `String "DOCUMENT_CLASSIFIER"
+  | Unknown_value v -> `String v
 
 let any_length_string_to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -165,7 +172,7 @@ let kms_key_validation_exception_to_yojson (x : kms_key_validation_exception) =
   assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
 
 let invalid_request_reason_to_yojson (x : invalid_request_reason) =
-  match x with INVALID_DOCUMENT -> `String "INVALID_DOCUMENT"
+  match x with INVALID_DOCUMENT -> `String "INVALID_DOCUMENT" | Unknown_value v -> `String v
 
 let invalid_request_detail_reason_to_yojson (x : invalid_request_detail_reason) =
   match x with
@@ -173,6 +180,7 @@ let invalid_request_detail_reason_to_yojson (x : invalid_request_detail_reason) 
   | PAGE_LIMIT_EXCEEDED -> `String "PAGE_LIMIT_EXCEEDED"
   | UNSUPPORTED_DOC_TYPE -> `String "UNSUPPORTED_DOC_TYPE"
   | DOCUMENT_SIZE_EXCEEDED -> `String "DOCUMENT_SIZE_EXCEEDED"
+  | Unknown_value v -> `String v
 
 let invalid_request_detail_to_yojson (x : invalid_request_detail) =
   assoc_to_yojson [ ("Reason", option_to_yojson invalid_request_detail_reason_to_yojson x.reason) ]
@@ -246,6 +254,7 @@ let toxic_content_type_to_yojson (x : toxic_content_type) =
   | HATE_SPEECH -> `String "HATE_SPEECH"
   | HARASSMENT_OR_ABUSE -> `String "HARASSMENT_OR_ABUSE"
   | GRAPHIC -> `String "GRAPHIC"
+  | Unknown_value v -> `String v
 
 let float__to_yojson = float_to_yojson
 
@@ -276,24 +285,31 @@ let job_status_to_yojson (x : job_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let input_format_to_yojson (x : input_format) =
   match x with
   | ONE_DOC_PER_LINE -> `String "ONE_DOC_PER_LINE"
   | ONE_DOC_PER_FILE -> `String "ONE_DOC_PER_FILE"
+  | Unknown_value v -> `String v
 
 let document_read_action_to_yojson (x : document_read_action) =
   match x with
   | TEXTRACT_ANALYZE_DOCUMENT -> `String "TEXTRACT_ANALYZE_DOCUMENT"
   | TEXTRACT_DETECT_DOCUMENT_TEXT -> `String "TEXTRACT_DETECT_DOCUMENT_TEXT"
+  | Unknown_value v -> `String v
 
 let document_read_mode_to_yojson (x : document_read_mode) =
   match x with
   | FORCE_DOCUMENT_READ_ACTION -> `String "FORCE_DOCUMENT_READ_ACTION"
   | SERVICE_DEFAULT -> `String "SERVICE_DEFAULT"
+  | Unknown_value v -> `String v
 
 let document_read_feature_types_to_yojson (x : document_read_feature_types) =
-  match x with FORMS -> `String "FORMS" | TABLES -> `String "TABLES"
+  match x with
+  | FORMS -> `String "FORMS"
+  | TABLES -> `String "TABLES"
+  | Unknown_value v -> `String v
 
 let list_of_document_read_feature_types_to_yojson tree =
   list_to_yojson document_read_feature_types_to_yojson tree
@@ -383,6 +399,7 @@ let targeted_sentiment_entity_type_to_yojson (x : targeted_sentiment_entity_type
   | ORGANIZATION -> `String "ORGANIZATION"
   | LOCATION -> `String "LOCATION"
   | PERSON -> `String "PERSON"
+  | Unknown_value v -> `String v
 
 let sentiment_type_to_yojson (x : sentiment_type) =
   match x with
@@ -390,6 +407,7 @@ let sentiment_type_to_yojson (x : sentiment_type) =
   | NEUTRAL -> `String "NEUTRAL"
   | NEGATIVE -> `String "NEGATIVE"
   | POSITIVE -> `String "POSITIVE"
+  | Unknown_value v -> `String v
 
 let sentiment_score_to_yojson (x : sentiment_score) =
   assoc_to_yojson
@@ -504,6 +522,7 @@ let part_of_speech_tag_type_to_yojson (x : part_of_speech_tag_type) =
   | ADV -> `String "ADV"
   | ADP -> `String "ADP"
   | ADJ -> `String "ADJ"
+  | Unknown_value v -> `String v
 
 let part_of_speech_tag_to_yojson (x : part_of_speech_tag) =
   assoc_to_yojson
@@ -530,6 +549,7 @@ let syntax_language_code_to_yojson (x : syntax_language_code) =
   | FR -> `String "fr"
   | ES -> `String "es"
   | EN -> `String "en"
+  | Unknown_value v -> `String v
 
 let string_list_to_yojson tree = list_to_yojson string__to_yojson tree
 let stop_training_entity_recognizer_response_to_yojson = unit_to_yojson
@@ -720,7 +740,10 @@ let start_pii_entities_detection_job_response_to_yojson
     ]
 
 let pii_entities_detection_mode_to_yojson (x : pii_entities_detection_mode) =
-  match x with ONLY_OFFSETS -> `String "ONLY_OFFSETS" | ONLY_REDACTION -> `String "ONLY_REDACTION"
+  match x with
+  | ONLY_OFFSETS -> `String "ONLY_OFFSETS"
+  | ONLY_REDACTION -> `String "ONLY_REDACTION"
+  | Unknown_value v -> `String v
 
 let pii_entity_type_to_yojson (x : pii_entity_type) =
   match x with
@@ -761,6 +784,7 @@ let pii_entity_type_to_yojson (x : pii_entity_type) =
   | CREDIT_DEBIT_NUMBER -> `String "CREDIT_DEBIT_NUMBER"
   | BANK_ROUTING -> `String "BANK_ROUTING"
   | BANK_ACCOUNT_NUMBER -> `String "BANK_ACCOUNT_NUMBER"
+  | Unknown_value v -> `String v
 
 let list_of_pii_entity_types_to_yojson tree = list_to_yojson pii_entity_type_to_yojson tree
 
@@ -768,6 +792,7 @@ let pii_entities_detection_mask_mode_to_yojson (x : pii_entities_detection_mask_
   match x with
   | REPLACE_WITH_PII_ENTITY_TYPE -> `String "REPLACE_WITH_PII_ENTITY_TYPE"
   | MASK -> `String "MASK"
+  | Unknown_value v -> `String v
 
 let mask_character_to_yojson = string_to_yojson
 
@@ -951,7 +976,8 @@ let start_document_classification_job_request_to_yojson
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
     ]
 
-let split_to_yojson (x : split) = match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN"
+let split_to_yojson (x : split) =
+  match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN" | Unknown_value v -> `String v
 
 let sentiment_detection_job_properties_to_yojson (x : sentiment_detection_job_properties) =
   assoc_to_yojson
@@ -984,7 +1010,9 @@ let sentiment_detection_job_filter_to_yojson (x : sentiment_detection_job_filter
     ]
 
 let semi_structured_document_blob_to_yojson = blob_to_yojson
-let relationship_type_to_yojson (x : relationship_type) = match x with CHILD -> `String "CHILD"
+
+let relationship_type_to_yojson (x : relationship_type) =
+  match x with CHILD -> `String "CHILD" | Unknown_value v -> `String v
 
 let relationships_list_item_to_yojson (x : relationships_list_item) =
   assoc_to_yojson
@@ -1068,6 +1096,7 @@ let page_based_error_code_to_yojson (x : page_based_error_code) =
   | PAGE_CHARACTERS_EXCEEDED -> `String "PAGE_CHARACTERS_EXCEEDED"
   | TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED -> `String "TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED"
   | TEXTRACT_BAD_PAGE -> `String "TEXTRACT_BAD_PAGE"
+  | Unknown_value v -> `String v
 
 let number_of_documents_to_yojson = long_to_yojson
 
@@ -1081,6 +1110,7 @@ let model_status_to_yojson (x : model_status) =
   | DELETING -> `String "DELETING"
   | TRAINING -> `String "TRAINING"
   | SUBMITTED -> `String "SUBMITTED"
+  | Unknown_value v -> `String v
 
 let max_results_integer_to_yojson = int_to_yojson
 
@@ -1241,6 +1271,7 @@ let entity_type_to_yojson (x : entity_type) =
   | ORGANIZATION -> `String "ORGANIZATION"
   | LOCATION -> `String "LOCATION"
   | PERSON -> `String "PERSON"
+  | Unknown_value v -> `String v
 
 let child_block_to_yojson (x : child_block) =
   assoc_to_yojson
@@ -1294,6 +1325,7 @@ let document_type_to_yojson (x : document_type) =
   | MS_WORD -> `String "MS_WORD"
   | SCANNED_PDF -> `String "SCANNED_PDF"
   | NATIVE_PDF -> `String "NATIVE_PDF"
+  | Unknown_value v -> `String v
 
 let document_type_list_item_to_yojson (x : document_type_list_item) =
   assoc_to_yojson
@@ -1378,7 +1410,7 @@ let document_class_to_yojson (x : document_class) =
 let list_of_classes_to_yojson tree = list_to_yojson document_class_to_yojson tree
 
 let block_type_to_yojson (x : block_type) =
-  match x with WORD -> `String "WORD" | LINE -> `String "LINE"
+  match x with WORD -> `String "WORD" | LINE -> `String "LINE" | Unknown_value v -> `String v
 
 let bounding_box_to_yojson (x : bounding_box) =
   assoc_to_yojson
@@ -1507,6 +1539,7 @@ let flywheel_iteration_status_to_yojson (x : flywheel_iteration_status) =
   | COMPLETED -> `String "COMPLETED"
   | EVALUATING -> `String "EVALUATING"
   | TRAINING -> `String "TRAINING"
+  | Unknown_value v -> `String v
 
 let double_to_yojson = double_to_yojson
 
@@ -1619,6 +1652,7 @@ let entity_recognizer_data_format_to_yojson (x : entity_recognizer_data_format) 
   match x with
   | AUGMENTED_MANIFEST -> `String "AUGMENTED_MANIFEST"
   | COMPREHEND_CSV -> `String "COMPREHEND_CSV"
+  | Unknown_value v -> `String v
 
 let entity_recognizer_documents_to_yojson (x : entity_recognizer_documents) =
   assoc_to_yojson
@@ -1646,6 +1680,7 @@ let augmented_manifests_document_type_format_to_yojson
   match x with
   | SEMI_STRUCTURED_DOCUMENT -> `String "SEMI_STRUCTURED_DOCUMENT"
   | PLAIN_TEXT_DOCUMENT -> `String "PLAIN_TEXT_DOCUMENT"
+  | Unknown_value v -> `String v
 
 let augmented_manifests_list_item_to_yojson (x : augmented_manifests_list_item) =
   assoc_to_yojson
@@ -1865,6 +1900,7 @@ let endpoint_status_to_yojson (x : endpoint_status) =
   | FAILED -> `String "FAILED"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let endpoint_properties_to_yojson (x : endpoint_properties) =
   assoc_to_yojson
@@ -1966,6 +2002,7 @@ let document_classifier_data_format_to_yojson (x : document_classifier_data_form
   match x with
   | AUGMENTED_MANIFEST -> `String "AUGMENTED_MANIFEST"
   | COMPREHEND_CSV -> `String "COMPREHEND_CSV"
+  | Unknown_value v -> `String v
 
 let label_delimiter_to_yojson = string_to_yojson
 
@@ -1977,6 +2014,7 @@ let document_classifier_document_type_format_to_yojson
   match x with
   | SEMI_STRUCTURED_DOCUMENT -> `String "SEMI_STRUCTURED_DOCUMENT"
   | PLAIN_TEXT_DOCUMENT -> `String "PLAIN_TEXT_DOCUMENT"
+  | Unknown_value v -> `String v
 
 let document_classifier_documents_to_yojson (x : document_classifier_documents) =
   assoc_to_yojson
@@ -2176,7 +2214,7 @@ let list_document_classification_jobs_request_to_yojson
 let comprehend_dataset_arn_to_yojson = string_to_yojson
 
 let dataset_type_to_yojson (x : dataset_type) =
-  match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN"
+  match x with TEST -> `String "TEST" | TRAIN -> `String "TRAIN" | Unknown_value v -> `String v
 
 let description_to_yojson = string_to_yojson
 
@@ -2185,6 +2223,7 @@ let dataset_status_to_yojson (x : dataset_status) =
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let dataset_properties_to_yojson (x : dataset_properties) =
   assoc_to_yojson
@@ -2586,6 +2625,7 @@ let dataset_data_format_to_yojson (x : dataset_data_format) =
   match x with
   | AUGMENTED_MANIFEST -> `String "AUGMENTED_MANIFEST"
   | COMPREHEND_CSV -> `String "COMPREHEND_CSV"
+  | Unknown_value v -> `String v
 
 let dataset_document_classifier_input_data_config_to_yojson
     (x : dataset_document_classifier_input_data_config) =

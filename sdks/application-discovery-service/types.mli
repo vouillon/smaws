@@ -1,4 +1,8 @@
-type nonrec order_string = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order_string =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec warning_text = string [@@ocaml.doc ""]
 
@@ -71,9 +75,17 @@ type nonrec to_delete_identifier_list = import_task_identifier list [@@ocaml.doc
 
 type nonrec time_stamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec term_length = THREE_YEAR [@ocaml.doc ""] | ONE_YEAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec term_length =
+  | THREE_YEAR [@ocaml.doc ""]
+  | ONE_YEAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec tenancy = SHARED [@ocaml.doc ""] | DEDICATED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tenancy =
+  | SHARED [@ocaml.doc ""]
+  | DEDICATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
 
@@ -190,6 +202,7 @@ type nonrec import_status =
   | IMPORT_COMPLETE_WITH_ERRORS [@ocaml.doc ""]
   | IMPORT_COMPLETE [@ocaml.doc ""]
   | IMPORT_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec file_classification =
@@ -197,6 +210,7 @@ type nonrec file_classification =
   | VMWARE_NSX_EXPORT [@ocaml.doc ""]
   | RVTOOLS_EXPORT [@ocaml.doc ""]
   | MODELIZEIT_EXPORT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -305,7 +319,10 @@ type nonrec start_export_task_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec export_data_format = CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec export_data_format =
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec export_data_formats = export_data_format list [@@ocaml.doc ""]
 
@@ -339,9 +356,13 @@ type nonrec purchasing_option =
   | NO_UPFRONT [@ocaml.doc ""]
   | PARTIAL_UPFRONT [@ocaml.doc ""]
   | ALL_UPFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec offering_class = CONVERTIBLE [@ocaml.doc ""] | STANDARD [@ocaml.doc ""]
+type nonrec offering_class =
+  | CONVERTIBLE [@ocaml.doc ""]
+  | STANDARD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reserved_instance_options = {
@@ -391,6 +412,8 @@ type nonrec export_preferences =
       [@ocaml.doc
         "If enabled, exported data includes EC2 instance type matches for on-premises servers \
          discovered through Amazon Web Services Application Discovery Service."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Indicates the type of data that is being exported. Only one {!type-export_preferences} can be \
    enabled for a {{: \
@@ -452,7 +475,10 @@ type nonrec start_data_collection_by_agent_ids_request = {
 
 type nonrec s3_bucket = string [@@ocaml.doc ""]
 
-type nonrec data_source = AGENT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_source =
+  | AGENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec database_name = string [@@ocaml.doc ""]
 
@@ -486,7 +512,10 @@ type nonrec start_batch_delete_configuration_task_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec deletion_configuration_item_type = SERVER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec deletion_configuration_item_type =
+  | SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec configuration_id = string [@@ocaml.doc ""]
 
@@ -590,6 +619,7 @@ type nonrec configuration_item_type =
   | CONNECTIONS [@ocaml.doc ""]
   | PROCESS [@ocaml.doc ""]
   | SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter = {
@@ -657,6 +687,7 @@ type nonrec import_task_filter_name =
   | NAME [@ocaml.doc ""]
   | STATUS [@ocaml.doc ""]
   | IMPORT_TASK_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_task_filter = {
@@ -769,6 +800,7 @@ type nonrec export_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec export_status_message = string [@@ocaml.doc ""]
@@ -956,6 +988,7 @@ type nonrec continuous_export_status =
   | ACTIVE [@ocaml.doc ""]
   | START_FAILED [@ocaml.doc ""]
   | START_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec continuous_export_description = {
@@ -1094,6 +1127,7 @@ type nonrec batch_delete_configuration_task_status =
   | DELETING [@ocaml.doc ""]
   | VALIDATING [@ocaml.doc ""]
   | INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deletion_warning = {
@@ -1169,6 +1203,7 @@ type nonrec agent_status =
   | RUNNING [@ocaml.doc ""]
   | UNHEALTHY [@ocaml.doc ""]
   | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec agent_info = {
@@ -1275,6 +1310,7 @@ type nonrec delete_agent_error_code =
   | AGENT_IN_USE [@ocaml.doc ""]
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec create_tags_response = unit [@@ocaml.doc ""]
@@ -1309,6 +1345,7 @@ type nonrec batch_delete_import_data_error_code =
   | OVER_LIMIT [@ocaml.doc ""]
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_delete_import_data_error_description = string [@@ocaml.doc ""]

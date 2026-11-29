@@ -74,7 +74,7 @@ let os_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "SERVER_2019" -> VERSION_2019
     | `String "SERVER_2012" -> VERSION_2012
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OSVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OSVersion")
      : os_version)
     : os_version)
@@ -97,7 +97,7 @@ let update_type_of_yojson (tree : t) path =
     | `String "SIZE" -> SIZE
     | `String "NETWORK" -> NETWORK
     | `String "OS" -> OS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpdateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateType")
      : update_type)
     : update_type)
@@ -114,7 +114,7 @@ let selective_auth_of_yojson (tree : t) path =
   ((match tree with
     | `String "Disabled" -> DISABLED
     | `String "Enabled" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SelectiveAuth" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SelectiveAuth")
      : selective_auth)
     : selective_auth)
@@ -135,7 +135,7 @@ let update_status_of_yojson (tree : t) path =
     | `String "UpdateFailed" -> UPDATE_FAILED
     | `String "Updating" -> UPDATING
     | `String "Updated" -> UPDATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpdateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateStatus")
      : update_status)
     : update_status)
@@ -224,8 +224,7 @@ let radius_authentication_protocol_of_yojson (tree : t) path =
     | `String "MS-CHAPv1" -> MSCHAPV1
     | `String "CHAP" -> CHAP
     | `String "PAP" -> PAP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RadiusAuthenticationProtocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RadiusAuthenticationProtocol")
      : radius_authentication_protocol)
     : radius_authentication_protocol)
@@ -395,7 +394,7 @@ let directory_size_of_yojson (tree : t) path =
   ((match tree with
     | `String "Large" -> LARGE
     | `String "Small" -> SMALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DirectorySize" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectorySize")
      : directory_size)
     : directory_size)
@@ -413,7 +412,7 @@ let network_type_of_yojson (tree : t) path =
     | `String "IPv6" -> IPV6_ONLY
     | `String "IPv4" -> IPV4_ONLY
     | `String "Dual-stack" -> DUAL_STACK
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -449,7 +448,10 @@ let update_directory_setup_request_of_yojson tree path =
          _list path;
      os_update_settings =
        option_of_yojson (value_for_key os_update_settings_of_yojson "OSUpdateSettings") _list path;
-     update_type = value_for_key update_type_of_yojson "UpdateType" _list path;
+     update_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : update_type)
+         update_type_of_yojson "UpdateType" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : update_directory_setup_request)
@@ -503,7 +505,7 @@ let target_id_of_yojson = string_of_yojson
 let target_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TargetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TargetType")
      : target_type)
     : target_type)
@@ -511,7 +513,10 @@ let target_type_of_yojson (tree : t) path =
 let unshare_target_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key target_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_type)
+         target_type_of_yojson "Type" _list path;
      id = value_for_key_or ~default:"" target_id_of_yojson "Id" _list path;
    }
     : unshare_target)
@@ -527,7 +532,10 @@ let unshare_directory_result_of_yojson tree path =
 let unshare_directory_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unshare_target = value_for_key unshare_target_of_yojson "UnshareTarget" _list path;
+     unshare_target =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : target_type); id = "" } : unshare_target)
+         unshare_target_of_yojson "UnshareTarget" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : unshare_directory_request)
@@ -552,7 +560,7 @@ let trust_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "External" -> EXTERNAL
     | `String "Forest" -> FOREST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TrustType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrustType")
      : trust_type)
     : trust_type)
@@ -562,7 +570,7 @@ let trust_direction_of_yojson (tree : t) path =
     | `String "Two-Way" -> TWO_WAY
     | `String "One-Way: Incoming" -> ONE_WAY_INCOMING
     | `String "One-Way: Outgoing" -> ONE_WAY_OUTGOING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TrustDirection" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrustDirection")
      : trust_direction)
     : trust_direction)
@@ -580,7 +588,7 @@ let trust_state_of_yojson (tree : t) path =
     | `String "Verifying" -> VERIFYING
     | `String "Created" -> CREATED
     | `String "Creating" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TrustState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrustState")
      : trust_state)
     : trust_state)
@@ -627,7 +635,7 @@ let topic_status_of_yojson (tree : t) path =
     | `String "Failed" -> FAILED
     | `String "Topic not found" -> TOPIC_NOT_FOUND
     | `String "Registered" -> REGISTERED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TopicStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TopicStatus")
      : topic_status)
     : topic_status)
@@ -744,7 +752,7 @@ let snapshot_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Manual" -> MANUAL
     | `String "Auto" -> AUTO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotType")
      : snapshot_type)
     : snapshot_type)
@@ -756,7 +764,7 @@ let snapshot_status_of_yojson (tree : t) path =
     | `String "Failed" -> FAILED
     | `String "Completed" -> COMPLETED
     | `String "Creating" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SnapshotStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnapshotStatus")
      : snapshot_status)
     : snapshot_status)
@@ -798,7 +806,7 @@ let share_method_of_yojson (tree : t) path =
   ((match tree with
     | `String "HANDSHAKE" -> HANDSHAKE
     | `String "ORGANIZATIONS" -> ORGANIZATIONS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShareMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShareMethod")
      : share_method)
     : share_method)
@@ -814,7 +822,7 @@ let share_status_of_yojson (tree : t) path =
     | `String "Rejected" -> REJECTED
     | `String "PendingAcceptance" -> PENDING_ACCEPTANCE
     | `String "Shared" -> SHARED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShareStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShareStatus")
      : share_status)
     : share_status)
@@ -849,7 +857,10 @@ let shared_directories_of_yojson tree path = list_of_yojson shared_directory_of_
 let share_target_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key target_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : target_type)
+         target_type_of_yojson "Type" _list path;
      id = value_for_key_or ~default:"" target_id_of_yojson "Id" _list path;
    }
     : share_target)
@@ -873,8 +884,14 @@ let share_directory_result_of_yojson tree path =
 let share_directory_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     share_method = value_for_key share_method_of_yojson "ShareMethod" _list path;
-     share_target = value_for_key share_target_of_yojson "ShareTarget" _list path;
+     share_method =
+       value_for_key_or
+         ~default:(Unknown_value "" : share_method)
+         share_method_of_yojson "ShareMethod" _list path;
+     share_target =
+       value_for_key_or
+         ~default:({ type_ = (Unknown_value "" : target_type); id = "" } : share_target)
+         share_target_of_yojson "ShareTarget" _list path;
      share_notes = option_of_yojson (value_for_key notes_of_yojson "ShareNotes") _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
@@ -906,8 +923,7 @@ let directory_configuration_status_of_yojson (tree : t) path =
     | `String "Updated" -> UPDATED
     | `String "Updating" -> UPDATING
     | `String "Requested" -> REQUESTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DirectoryConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectoryConfigurationStatus")
      : directory_configuration_status)
     : directory_configuration_status)
@@ -992,8 +1008,7 @@ let schema_extension_status_of_yojson (tree : t) path =
     | `String "UpdatingSchema" -> UPDATING_SCHEMA
     | `String "CreatingSnapshot" -> CREATING_SNAPSHOT
     | `String "Initializing" -> INITIALIZING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SchemaExtensionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SchemaExtensionStatus")
      : schema_extension_status)
     : schema_extension_status)
@@ -1065,7 +1080,7 @@ let invalid_password_exception_of_yojson tree path =
 let replication_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "Domain" -> Domain
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReplicationScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReplicationScope")
      : replication_scope)
     : replication_scope)
@@ -1155,7 +1170,7 @@ let certificate_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ClientLDAPS" -> CLIENT_LDAPS
     | `String "ClientCertAuth" -> CLIENT_CERT_AUTH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CertificateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateType")
      : certificate_type)
     : certificate_type)
@@ -1221,7 +1236,7 @@ let region_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Additional" -> ADDITIONAL
     | `String "Primary" -> PRIMARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RegionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RegionType")
      : region_type)
     : region_type)
@@ -1240,7 +1255,7 @@ let directory_stage_of_yojson (tree : t) path =
     | `String "Created" -> CREATED
     | `String "Creating" -> CREATING
     | `String "Requested" -> REQUESTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DirectoryStage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectoryStage")
      : directory_stage)
     : directory_stage)
@@ -1288,7 +1303,7 @@ let radius_status_of_yojson (tree : t) path =
     | `String "Failed" -> FAILED
     | `String "Completed" -> COMPLETED
     | `String "Creating" -> CREATING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RadiusStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RadiusStatus")
      : radius_status)
     : radius_status)
@@ -1430,7 +1445,7 @@ let ip_route_status_msg_of_yojson (tree : t) path =
     | `String "Removing" -> REMOVING
     | `String "Added" -> ADDED
     | `String "Adding" -> ADDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpRouteStatusMsg" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpRouteStatusMsg")
      : ip_route_status_msg)
     : ip_route_status_msg)
@@ -1486,7 +1501,7 @@ let certificate_state_of_yojson (tree : t) path =
     | `String "RegisterFailed" -> REGISTER_FAILED
     | `String "Registered" -> REGISTERED
     | `String "Registering" -> REGISTERING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CertificateState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CertificateState")
      : certificate_state)
     : certificate_state)
@@ -1579,7 +1594,7 @@ let list_ad_assessments_request_of_yojson tree path =
 let ldaps_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Client" -> CLIENT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LDAPSType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LDAPSType")
      : ldaps_type)
     : ldaps_type)
@@ -1592,7 +1607,7 @@ let ldaps_status_of_yojson (tree : t) path =
     | `String "EnableFailed" -> ENABLE_FAILED
     | `String "Enabled" -> ENABLED
     | `String "Enabling" -> ENABLING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LDAPSStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LDAPSStatus")
      : ldaps_status)
     : ldaps_status)
@@ -1671,7 +1686,7 @@ let hybrid_update_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "HybridAdministratorAccount" -> HYBRID_ADMINISTRATOR_ACCOUNT
     | `String "SelfManagedInstances" -> SELF_MANAGED_INSTANCES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HybridUpdateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HybridUpdateType")
      : hybrid_update_type)
     : hybrid_update_type)
@@ -1869,7 +1884,10 @@ let enable_ldaps_result_of_yojson tree path =
 let enable_ldaps_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key ldaps_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ldaps_type)
+         ldaps_type_of_yojson "Type" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : enable_ldaps_request)
@@ -1891,8 +1909,7 @@ let client_authentication_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "SmartCardOrPassword" -> SMART_CARD_OR_PASSWORD
     | `String "SmartCard" -> SMART_CARD
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClientAuthenticationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientAuthenticationType")
      : client_authentication_type)
     : client_authentication_type)
@@ -1900,7 +1917,10 @@ let client_authentication_type_of_yojson (tree : t) path =
 let enable_client_authentication_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key client_authentication_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : client_authentication_type)
+         client_authentication_type_of_yojson "Type" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : enable_client_authentication_request)
@@ -1938,8 +1958,7 @@ let domain_controller_status_of_yojson (tree : t) path =
     | `String "Impaired" -> IMPAIRED
     | `String "Active" -> ACTIVE
     | `String "Creating" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DomainControllerStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DomainControllerStatus")
      : domain_controller_status)
     : domain_controller_status)
@@ -2008,7 +2027,10 @@ let disable_ldaps_result_of_yojson tree path =
 let disable_ldaps_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key ldaps_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ldaps_type)
+         ldaps_type_of_yojson "Type" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : disable_ldaps_request)
@@ -2029,7 +2051,10 @@ let disable_client_authentication_result_of_yojson tree path =
 let disable_client_authentication_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key client_authentication_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : client_authentication_type)
+         client_authentication_type_of_yojson "Type" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : disable_client_authentication_request)
@@ -2057,7 +2082,7 @@ let directory_type_of_yojson (tree : t) path =
     | `String "MicrosoftAD" -> MICROSOFT_AD
     | `String "ADConnector" -> AD_CONNECTOR
     | `String "SimpleAD" -> SIMPLE_AD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DirectoryType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectoryType")
      : directory_type)
     : directory_type)
@@ -2078,7 +2103,10 @@ let describe_update_directory_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      region_name = option_of_yojson (value_for_key region_name_of_yojson "RegionName") _list path;
-     update_type = value_for_key update_type_of_yojson "UpdateType" _list path;
+     update_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : update_type)
+         update_type_of_yojson "UpdateType" _list path;
      directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
    }
     : describe_update_directory_request)
@@ -2266,7 +2294,7 @@ let data_access_status_of_yojson (tree : t) path =
     | `String "Enabled" -> ENABLED
     | `String "Disabling" -> DISABLING
     | `String "Disabled" -> DISABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DataAccessStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataAccessStatus")
      : data_access_status)
     : data_access_status)
@@ -2289,7 +2317,7 @@ let directory_edition_of_yojson (tree : t) path =
     | `String "Hybrid" -> HYBRID
     | `String "Standard" -> STANDARD
     | `String "Enterprise" -> ENTERPRISE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DirectoryEdition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DirectoryEdition")
      : directory_edition)
     : directory_edition)
@@ -2436,8 +2464,7 @@ let client_authentication_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Disabled" -> DISABLED
     | `String "Enabled" -> ENABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ClientAuthenticationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClientAuthenticationStatus")
      : client_authentication_status)
     : client_authentication_status)
@@ -2539,8 +2566,7 @@ let ca_enrollment_policy_status_of_yojson (tree : t) path =
     | `String "Failed" -> FAILED
     | `String "Success" -> SUCCESS
     | `String "InProgress" -> IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CaEnrollmentPolicyStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CaEnrollmentPolicyStatus")
      : ca_enrollment_policy_status)
     : ca_enrollment_policy_status)
@@ -2809,7 +2835,10 @@ let create_trust_request_of_yojson tree path =
          (value_for_key dns_ip_addrs_of_yojson "ConditionalForwarderIpAddrs")
          _list path;
      trust_type = option_of_yojson (value_for_key trust_type_of_yojson "TrustType") _list path;
-     trust_direction = value_for_key trust_direction_of_yojson "TrustDirection" _list path;
+     trust_direction =
+       value_for_key_or
+         ~default:(Unknown_value "" : trust_direction)
+         trust_direction_of_yojson "TrustDirection" _list path;
      trust_password =
        value_for_key_or ~default:"" trust_password_of_yojson "TrustPassword" _list path;
      remote_domain_name =
@@ -2907,7 +2936,10 @@ let create_directory_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      vpc_settings =
        option_of_yojson (value_for_key directory_vpc_settings_of_yojson "VpcSettings") _list path;
-     size = value_for_key directory_size_of_yojson "Size" _list path;
+     size =
+       value_for_key_or
+         ~default:(Unknown_value "" : directory_size)
+         directory_size_of_yojson "Size" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      password = value_for_key_or ~default:"" password_of_yojson "Password" _list path;
      short_name =
@@ -3033,7 +3065,10 @@ let connect_directory_request_of_yojson tree path =
             }
              : directory_connect_settings)
          directory_connect_settings_of_yojson "ConnectSettings" _list path;
-     size = value_for_key directory_size_of_yojson "Size" _list path;
+     size =
+       value_for_key_or
+         ~default:(Unknown_value "" : directory_size)
+         directory_size_of_yojson "Size" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      password = value_for_key_or ~default:"" connect_password_of_yojson "Password" _list path;
      short_name =

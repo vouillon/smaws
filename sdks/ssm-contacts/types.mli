@@ -6,6 +6,7 @@ type nonrec day_of_week =
   | WED [@ocaml.doc ""]
   | TUE [@ocaml.doc ""]
   | MON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hour_of_day = int [@@ocaml.doc ""]
@@ -34,6 +35,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -420,7 +422,11 @@ type nonrec start_engagement_request = {
 
 type nonrec stage_index = int [@@ocaml.doc ""]
 
-type nonrec shift_type = OVERRIDDEN [@ocaml.doc ""] | REGULAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec shift_type =
+  | OVERRIDDEN [@ocaml.doc ""]
+  | REGULAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec shift_details = {
   overridden_contact_ids : ssm_contacts_arn_list;
@@ -716,6 +722,7 @@ type nonrec contact_type =
   | ONCALL_SCHEDULE [@ocaml.doc ""]
   | ESCALATION [@ocaml.doc ""]
   | PERSONAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resolution_contact = {
@@ -760,6 +767,7 @@ type nonrec receipt_type =
   | READ [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
   | DELIVERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec receipt_info = string [@@ocaml.doc ""]
@@ -871,10 +879,17 @@ type nonrec list_contacts_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec channel_type = EMAIL [@ocaml.doc ""] | VOICE [@ocaml.doc ""] | SMS [@ocaml.doc ""]
+type nonrec channel_type =
+  | EMAIL [@ocaml.doc ""]
+  | VOICE [@ocaml.doc ""]
+  | SMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec activation_status = NOT_ACTIVATED [@ocaml.doc ""] | ACTIVATED [@ocaml.doc ""]
+type nonrec activation_status =
+  | NOT_ACTIVATED [@ocaml.doc ""]
+  | ACTIVATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec contact_channel = {
@@ -1285,11 +1300,18 @@ type nonrec activate_contact_channel_request = {
 
 type nonrec accept_page_result = unit [@@ocaml.doc ""]
 
-type nonrec accept_type = READ [@ocaml.doc ""] | DELIVERED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec accept_type =
+  | READ [@ocaml.doc ""]
+  | DELIVERED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec accept_code = string [@@ocaml.doc ""]
 
-type nonrec accept_code_validation = ENFORCE [@ocaml.doc ""] | IGNORE [@ocaml.doc ""]
+type nonrec accept_code_validation =
+  | ENFORCE [@ocaml.doc ""]
+  | IGNORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec accept_page_request = {

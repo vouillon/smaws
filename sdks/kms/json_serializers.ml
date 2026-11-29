@@ -46,6 +46,7 @@ let xks_proxy_connectivity_type_to_yojson (x : xks_proxy_connectivity_type) =
   match x with
   | VPC_ENDPOINT_SERVICE -> `String "VPC_ENDPOINT_SERVICE"
   | PUBLIC_ENDPOINT -> `String "PUBLIC_ENDPOINT"
+  | Unknown_value v -> `String v
 
 let xks_proxy_authentication_access_key_id_type_to_yojson = string_to_yojson
 let account_id_type_to_yojson = string_to_yojson
@@ -98,6 +99,7 @@ let wrapping_key_spec_to_yojson (x : wrapping_key_spec) =
   | RSA_4096 -> `String "RSA_4096"
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let key_id_type_to_yojson = string_to_yojson
 let boolean_type_to_yojson = bool_to_yojson
@@ -117,6 +119,7 @@ let signing_algorithm_spec_to_yojson (x : signing_algorithm_spec) =
   | RSASSA_PSS_SHA_512 -> `String "RSASSA_PSS_SHA_512"
   | RSASSA_PSS_SHA_384 -> `String "RSASSA_PSS_SHA_384"
   | RSASSA_PSS_SHA_256 -> `String "RSASSA_PSS_SHA_256"
+  | Unknown_value v -> `String v
 
 let verify_response_to_yojson (x : verify_response) =
   assoc_to_yojson
@@ -133,6 +136,7 @@ let message_type_to_yojson (x : message_type) =
   | EXTERNAL_MU -> `String "EXTERNAL_MU"
   | DIGEST -> `String "DIGEST"
   | RAW -> `String "RAW"
+  | Unknown_value v -> `String v
 
 let ciphertext_type_to_yojson = blob_to_yojson
 let grant_token_type_to_yojson = string_to_yojson
@@ -157,6 +161,7 @@ let mac_algorithm_spec_to_yojson (x : mac_algorithm_spec) =
   | HMAC_SHA_384 -> `String "HMAC_SHA_384"
   | HMAC_SHA_256 -> `String "HMAC_SHA_256"
   | HMAC_SHA_224 -> `String "HMAC_SHA_224"
+  | Unknown_value v -> `String v
 
 let verify_mac_response_to_yojson (x : verify_mac_response) =
   assoc_to_yojson
@@ -360,6 +365,7 @@ let key_state_to_yojson (x : key_state) =
   | Disabled -> `String "Disabled"
   | Enabled -> `String "Enabled"
   | Creating -> `String "Creating"
+  | Unknown_value v -> `String v
 
 let pending_window_in_days_type_to_yojson = int_to_yojson
 
@@ -427,6 +433,7 @@ let key_usage_type_to_yojson (x : key_usage_type) =
   | GENERATE_VERIFY_MAC -> `String "GENERATE_VERIFY_MAC"
   | ENCRYPT_DECRYPT -> `String "ENCRYPT_DECRYPT"
   | SIGN_VERIFY -> `String "SIGN_VERIFY"
+  | Unknown_value v -> `String v
 
 let origin_type_to_yojson (x : origin_type) =
   match x with
@@ -434,14 +441,19 @@ let origin_type_to_yojson (x : origin_type) =
   | AWS_CLOUDHSM -> `String "AWS_CLOUDHSM"
   | EXTERNAL -> `String "EXTERNAL"
   | AWS_KMS -> `String "AWS_KMS"
+  | Unknown_value v -> `String v
 
 let expiration_model_type_to_yojson (x : expiration_model_type) =
   match x with
   | KEY_MATERIAL_DOES_NOT_EXPIRE -> `String "KEY_MATERIAL_DOES_NOT_EXPIRE"
   | KEY_MATERIAL_EXPIRES -> `String "KEY_MATERIAL_EXPIRES"
+  | Unknown_value v -> `String v
 
 let key_manager_type_to_yojson (x : key_manager_type) =
-  match x with CUSTOMER -> `String "CUSTOMER" | AWS -> `String "AWS"
+  match x with
+  | CUSTOMER -> `String "CUSTOMER"
+  | AWS -> `String "AWS"
+  | Unknown_value v -> `String v
 
 let customer_master_key_spec_to_yojson (x : customer_master_key_spec) =
   match x with
@@ -458,6 +470,7 @@ let customer_master_key_spec_to_yojson (x : customer_master_key_spec) =
   | RSA_4096 -> `String "RSA_4096"
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let key_spec_to_yojson (x : key_spec) =
   match x with
@@ -478,6 +491,7 @@ let key_spec_to_yojson (x : key_spec) =
   | RSA_4096 -> `String "RSA_4096"
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let encryption_algorithm_spec_to_yojson (x : encryption_algorithm_spec) =
   match x with
@@ -485,6 +499,7 @@ let encryption_algorithm_spec_to_yojson (x : encryption_algorithm_spec) =
   | RSAES_OAEP_SHA_256 -> `String "RSAES_OAEP_SHA_256"
   | RSAES_OAEP_SHA_1 -> `String "RSAES_OAEP_SHA_1"
   | SYMMETRIC_DEFAULT -> `String "SYMMETRIC_DEFAULT"
+  | Unknown_value v -> `String v
 
 let encryption_algorithm_spec_list_to_yojson tree =
   list_to_yojson encryption_algorithm_spec_to_yojson tree
@@ -493,13 +508,16 @@ let signing_algorithm_spec_list_to_yojson tree =
   list_to_yojson signing_algorithm_spec_to_yojson tree
 
 let key_agreement_algorithm_spec_to_yojson (x : key_agreement_algorithm_spec) =
-  match x with ECDH -> `String "ECDH"
+  match x with ECDH -> `String "ECDH" | Unknown_value v -> `String v
 
 let key_agreement_algorithm_spec_list_to_yojson tree =
   list_to_yojson key_agreement_algorithm_spec_to_yojson tree
 
 let multi_region_key_type_to_yojson (x : multi_region_key_type) =
-  match x with REPLICA -> `String "REPLICA" | PRIMARY -> `String "PRIMARY"
+  match x with
+  | REPLICA -> `String "REPLICA"
+  | PRIMARY -> `String "PRIMARY"
+  | Unknown_value v -> `String v
 
 let multi_region_key_to_yojson (x : multi_region_key) =
   assoc_to_yojson
@@ -613,7 +631,7 @@ let encryption_context_type_to_yojson tree =
   map_to_yojson encryption_context_key_to_yojson encryption_context_value_to_yojson tree
 
 let dry_run_modifier_type_to_yojson (x : dry_run_modifier_type) =
-  match x with IGNORE_CIPHERTEXT -> `String "IGNORE_CIPHERTEXT"
+  match x with IGNORE_CIPHERTEXT -> `String "IGNORE_CIPHERTEXT" | Unknown_value v -> `String v
 
 let dry_run_modifier_list_to_yojson tree = list_to_yojson dry_run_modifier_type_to_yojson tree
 
@@ -673,6 +691,7 @@ let grant_operation_to_yojson (x : grant_operation) =
   | GenerateDataKey -> `String "GenerateDataKey"
   | Encrypt -> `String "Encrypt"
   | Decrypt -> `String "Decrypt"
+  | Unknown_value v -> `String v
 
 let grant_operation_list_to_yojson tree = list_to_yojson grant_operation_to_yojson tree
 let grant_constraint_source_arn_type_to_yojson = string_to_yojson
@@ -773,7 +792,10 @@ let list_keys_request_to_yojson (x : list_keys_request) =
 let key_material_description_type_to_yojson = string_to_yojson
 
 let import_state_to_yojson (x : import_state) =
-  match x with PENDING_IMPORT -> `String "PENDING_IMPORT" | IMPORTED -> `String "IMPORTED"
+  match x with
+  | PENDING_IMPORT -> `String "PENDING_IMPORT"
+  | IMPORTED -> `String "IMPORTED"
+  | Unknown_value v -> `String v
 
 let key_material_state_to_yojson (x : key_material_state) =
   match x with
@@ -781,9 +803,13 @@ let key_material_state_to_yojson (x : key_material_state) =
   | PENDING_ROTATION -> `String "PENDING_ROTATION"
   | CURRENT -> `String "CURRENT"
   | NON_CURRENT -> `String "NON_CURRENT"
+  | Unknown_value v -> `String v
 
 let rotation_type_to_yojson (x : rotation_type) =
-  match x with ON_DEMAND -> `String "ON_DEMAND" | AUTOMATIC -> `String "AUTOMATIC"
+  match x with
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | AUTOMATIC -> `String "AUTOMATIC"
+  | Unknown_value v -> `String v
 
 let rotations_list_entry_to_yojson (x : rotations_list_entry) =
   assoc_to_yojson
@@ -814,6 +840,7 @@ let include_key_material_to_yojson (x : include_key_material) =
   match x with
   | ROTATIONS_ONLY -> `String "ROTATIONS_ONLY"
   | ALL_KEY_MATERIAL -> `String "ALL_KEY_MATERIAL"
+  | Unknown_value v -> `String v
 
 let list_key_rotations_request_to_yojson (x : list_key_rotations_request) =
   assoc_to_yojson
@@ -902,6 +929,7 @@ let import_type_to_yojson (x : import_type) =
   match x with
   | EXISTING_KEY_MATERIAL -> `String "EXISTING_KEY_MATERIAL"
   | NEW_KEY_MATERIAL -> `String "NEW_KEY_MATERIAL"
+  | Unknown_value v -> `String v
 
 let import_key_material_request_to_yojson (x : import_key_material_request) =
   assoc_to_yojson
@@ -960,6 +988,7 @@ let algorithm_spec_to_yojson (x : algorithm_spec) =
   | RSAES_OAEP_SHA_256 -> `String "RSAES_OAEP_SHA_256"
   | RSAES_OAEP_SHA_1 -> `String "RSAES_OAEP_SHA_1"
   | RSAES_PKCS1_V1_5 -> `String "RSAES_PKCS1_V1_5"
+  | Unknown_value v -> `String v
 
 let get_parameters_for_import_request_to_yojson (x : get_parameters_for_import_request) =
   assoc_to_yojson
@@ -1014,6 +1043,7 @@ let key_last_usage_tracking_operation_to_yojson (x : key_last_usage_tracking_ope
   | Encrypt -> `String "Encrypt"
   | DeriveSharedSecret -> `String "DeriveSharedSecret"
   | Decrypt -> `String "Decrypt"
+  | Unknown_value v -> `String v
 
 let cloud_trail_event_id_type_to_yojson = string_to_yojson
 let kms_request_id_type_to_yojson = string_to_yojson
@@ -1051,7 +1081,7 @@ let generate_random_response_to_yojson (x : generate_random_response) =
 let number_of_bytes_type_to_yojson = int_to_yojson
 
 let key_encryption_mechanism_to_yojson (x : key_encryption_mechanism) =
-  match x with RSAES_OAEP_SHA_256 -> `String "RSAES_OAEP_SHA_256"
+  match x with RSAES_OAEP_SHA_256 -> `String "RSAES_OAEP_SHA_256" | Unknown_value v -> `String v
 
 let attestation_document_type_to_yojson = blob_to_yojson
 
@@ -1100,7 +1130,10 @@ let generate_data_key_without_plaintext_response_to_yojson
     ]
 
 let data_key_spec_to_yojson (x : data_key_spec) =
-  match x with AES_128 -> `String "AES_128" | AES_256 -> `String "AES_256"
+  match x with
+  | AES_128 -> `String "AES_128"
+  | AES_256 -> `String "AES_256"
+  | Unknown_value v -> `String v
 
 let generate_data_key_without_plaintext_request_to_yojson
     (x : generate_data_key_without_plaintext_request) =
@@ -1125,6 +1158,7 @@ let data_key_pair_spec_to_yojson (x : data_key_pair_spec) =
   | RSA_4096 -> `String "RSA_4096"
   | RSA_3072 -> `String "RSA_3072"
   | RSA_2048 -> `String "RSA_2048"
+  | Unknown_value v -> `String v
 
 let generate_data_key_pair_without_plaintext_response_to_yojson
     (x : generate_data_key_pair_without_plaintext_response) =
@@ -1258,6 +1292,7 @@ let connection_state_type_to_yojson (x : connection_state_type) =
   | FAILED -> `String "FAILED"
   | CONNECTING -> `String "CONNECTING"
   | CONNECTED -> `String "CONNECTED"
+  | Unknown_value v -> `String v
 
 let connection_error_code_type_to_yojson (x : connection_error_code_type) =
   match x with
@@ -1280,11 +1315,13 @@ let connection_error_code_type_to_yojson (x : connection_error_code_type) =
   | NETWORK_ERRORS -> `String "NETWORK_ERRORS"
   | CLUSTER_NOT_FOUND -> `String "CLUSTER_NOT_FOUND"
   | INVALID_CREDENTIALS -> `String "INVALID_CREDENTIALS"
+  | Unknown_value v -> `String v
 
 let custom_key_store_type_to_yojson (x : custom_key_store_type) =
   match x with
   | EXTERNAL_KEY_STORE -> `String "EXTERNAL_KEY_STORE"
   | AWS_CLOUDHSM -> `String "AWS_CLOUDHSM"
+  | Unknown_value v -> `String v
 
 let custom_key_stores_list_entry_to_yojson (x : custom_key_stores_list_entry) =
   assoc_to_yojson

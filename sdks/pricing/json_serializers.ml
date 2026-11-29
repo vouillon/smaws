@@ -101,6 +101,7 @@ let filter_type_to_yojson (x : filter_type) =
   | CONTAINS -> `String "CONTAINS"
   | EQUALS -> `String "EQUALS"
   | TERM_MATCH -> `String "TERM_MATCH"
+  | Unknown_value v -> `String v
 
 let field_to_yojson = string_to_yojson
 

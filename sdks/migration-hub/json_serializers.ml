@@ -2,7 +2,9 @@ open Smaws_Lib.Json.SerializeHelpers
 open Types
 
 let update_type_to_yojson (x : update_type) =
-  match x with MigrationTaskStateUpdated -> `String "MIGRATION_TASK_STATE_UPDATED"
+  match x with
+  | MigrationTaskStateUpdated -> `String "MIGRATION_TASK_STATE_UPDATED"
+  | Unknown_value v -> `String v
 
 let update_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let error_message_to_yojson = string_to_yojson
@@ -26,6 +28,7 @@ let status_to_yojson (x : status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let status_detail_to_yojson = string_to_yojson
 let progress_percent_to_yojson = int_to_yojson
@@ -72,6 +75,7 @@ let resource_attribute_type_to_yojson (x : resource_attribute_type) =
   | MAC_ADDRESS -> `String "MAC_ADDRESS"
   | IPV6_ADDRESS -> `String "IPV6_ADDRESS"
   | IPV4_ADDRESS -> `String "IPV4_ADDRESS"
+  | Unknown_value v -> `String v
 
 let resource_attribute_to_yojson (x : resource_attribute) =
   assoc_to_yojson
@@ -145,6 +149,7 @@ let application_status_to_yojson (x : application_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | NOT_STARTED -> `String "NOT_STARTED"
+  | Unknown_value v -> `String v
 
 let notify_application_state_request_to_yojson (x : notify_application_state_request) =
   assoc_to_yojson

@@ -85,6 +85,7 @@ let queue_attribute_name_to_yojson (x : queue_attribute_name) =
   | VisibilityTimeout -> `String "VisibilityTimeout"
   | Policy -> `String "Policy"
   | All -> `String "All"
+  | Unknown_value v -> `String v
 
 let queue_attribute_map_to_yojson tree =
   map_to_yojson queue_attribute_name_to_yojson string__to_yojson tree
@@ -144,7 +145,7 @@ let message_system_attribute_value_to_yojson (x : message_system_attribute_value
 
 let message_system_attribute_name_for_sends_to_yojson (x : message_system_attribute_name_for_sends)
     =
-  match x with AWSTraceHeader -> `String "AWSTraceHeader"
+  match x with AWSTraceHeader -> `String "AWSTraceHeader" | Unknown_value v -> `String v
 
 let message_body_system_attribute_map_to_yojson tree =
   map_to_yojson message_system_attribute_name_for_sends_to_yojson
@@ -278,6 +279,7 @@ let message_system_attribute_name_to_yojson (x : message_system_attribute_name) 
   | SentTimestamp -> `String "SentTimestamp"
   | SenderId -> `String "SenderId"
   | All -> `String "All"
+  | Unknown_value v -> `String v
 
 let message_system_attribute_map_to_yojson tree =
   map_to_yojson message_system_attribute_name_to_yojson string__to_yojson tree

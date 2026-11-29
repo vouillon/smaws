@@ -157,6 +157,7 @@ type nonrec filter_type =
   | CONTAINS [@ocaml.doc ""]
   | EQUALS [@ocaml.doc ""]
   | TERM_MATCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec field = string [@@ocaml.doc ""]

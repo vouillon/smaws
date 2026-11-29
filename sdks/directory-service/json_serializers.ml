@@ -61,7 +61,10 @@ let user_does_not_exist_exception_to_yojson (x : user_does_not_exist_exception) 
 let use_same_username_to_yojson = bool_to_yojson
 
 let os_version_to_yojson (x : os_version) =
-  match x with VERSION_2019 -> `String "SERVER_2019" | VERSION_2012 -> `String "SERVER_2012"
+  match x with
+  | VERSION_2019 -> `String "SERVER_2019"
+  | VERSION_2012 -> `String "SERVER_2012"
+  | Unknown_value v -> `String v
 
 let os_update_settings_to_yojson (x : os_update_settings) =
   assoc_to_yojson [ ("OSVersion", option_to_yojson os_version_to_yojson x.os_version) ]
@@ -71,7 +74,11 @@ let update_value_to_yojson (x : update_value) =
     [ ("OSUpdateSettings", option_to_yojson os_update_settings_to_yojson x.os_update_settings) ]
 
 let update_type_to_yojson (x : update_type) =
-  match x with SIZE -> `String "SIZE" | NETWORK -> `String "NETWORK" | OS -> `String "OS"
+  match x with
+  | SIZE -> `String "SIZE"
+  | NETWORK -> `String "NETWORK"
+  | OS -> `String "OS"
+  | Unknown_value v -> `String v
 
 let update_trust_result_to_yojson (x : update_trust_result) =
   assoc_to_yojson
@@ -81,7 +88,10 @@ let update_trust_result_to_yojson (x : update_trust_result) =
     ]
 
 let selective_auth_to_yojson (x : selective_auth) =
-  match x with DISABLED -> `String "Disabled" | ENABLED -> `String "Enabled"
+  match x with
+  | DISABLED -> `String "Disabled"
+  | ENABLED -> `String "Enabled"
+  | Unknown_value v -> `String v
 
 let update_trust_request_to_yojson (x : update_trust_request) =
   assoc_to_yojson
@@ -97,6 +107,7 @@ let update_status_to_yojson (x : update_status) =
   | UPDATE_FAILED -> `String "UpdateFailed"
   | UPDATING -> `String "Updating"
   | UPDATED -> `String "Updated"
+  | Unknown_value v -> `String v
 
 let directory_id_to_yojson = string_to_yojson
 
@@ -165,6 +176,7 @@ let radius_authentication_protocol_to_yojson (x : radius_authentication_protocol
   | MSCHAPV1 -> `String "MS-CHAPv1"
   | CHAP -> `String "CHAP"
   | PAP -> `String "PAP"
+  | Unknown_value v -> `String v
 
 let radius_display_label_to_yojson = string_to_yojson
 
@@ -276,7 +288,7 @@ let ad_assessment_limit_exceeded_exception_to_yojson (x : ad_assessment_limit_ex
 let update_directory_setup_result_to_yojson = unit_to_yojson
 
 let directory_size_to_yojson (x : directory_size) =
-  match x with LARGE -> `String "Large" | SMALL -> `String "Small"
+  match x with LARGE -> `String "Large" | SMALL -> `String "Small" | Unknown_value v -> `String v
 
 let directory_size_update_settings_to_yojson (x : directory_size_update_settings) =
   assoc_to_yojson [ ("DirectorySize", option_to_yojson directory_size_to_yojson x.directory_size) ]
@@ -286,6 +298,7 @@ let network_type_to_yojson (x : network_type) =
   | IPV6_ONLY -> `String "IPv6"
   | IPV4_ONLY -> `String "IPv4"
   | DUAL_STACK -> `String "Dual-stack"
+  | Unknown_value v -> `String v
 
 let ipv6_addr_to_yojson = string_to_yojson
 let dns_ipv6_addrs_to_yojson tree = list_to_yojson ipv6_addr_to_yojson tree
@@ -350,7 +363,9 @@ let update_conditional_forwarder_request_to_yojson (x : update_conditional_forwa
 
 let update_activities_to_yojson tree = list_to_yojson update_info_entry_to_yojson tree
 let target_id_to_yojson = string_to_yojson
-let target_type_to_yojson (x : target_type) = match x with ACCOUNT -> `String "ACCOUNT"
+
+let target_type_to_yojson (x : target_type) =
+  match x with ACCOUNT -> `String "ACCOUNT" | Unknown_value v -> `String v
 
 let unshare_target_to_yojson (x : unshare_target) =
   assoc_to_yojson
@@ -382,13 +397,17 @@ let directory_not_shared_exception_to_yojson (x : directory_not_shared_exception
     ]
 
 let trust_type_to_yojson (x : trust_type) =
-  match x with EXTERNAL -> `String "External" | FOREST -> `String "Forest"
+  match x with
+  | EXTERNAL -> `String "External"
+  | FOREST -> `String "Forest"
+  | Unknown_value v -> `String v
 
 let trust_direction_to_yojson (x : trust_direction) =
   match x with
   | TWO_WAY -> `String "Two-Way"
   | ONE_WAY_INCOMING -> `String "One-Way: Incoming"
   | ONE_WAY_OUTGOING -> `String "One-Way: Outgoing"
+  | Unknown_value v -> `String v
 
 let trust_state_to_yojson (x : trust_state) =
   match x with
@@ -403,6 +422,7 @@ let trust_state_to_yojson (x : trust_state) =
   | VERIFYING -> `String "Verifying"
   | CREATED -> `String "Created"
   | CREATING -> `String "Creating"
+  | Unknown_value v -> `String v
 
 let created_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let state_last_updated_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -436,6 +456,7 @@ let topic_status_to_yojson (x : topic_status) =
   | FAILED -> `String "Failed"
   | TOPIC_NOT_FOUND -> `String "Topic not found"
   | REGISTERED -> `String "Registered"
+  | Unknown_value v -> `String v
 
 let topic_name_to_yojson = string_to_yojson
 let topic_names_to_yojson tree = list_to_yojson topic_name_to_yojson tree
@@ -521,7 +542,7 @@ let sso_enabled_to_yojson = bool_to_yojson
 let snapshot_id_to_yojson = string_to_yojson
 
 let snapshot_type_to_yojson (x : snapshot_type) =
-  match x with MANUAL -> `String "Manual" | AUTO -> `String "Auto"
+  match x with MANUAL -> `String "Manual" | AUTO -> `String "Auto" | Unknown_value v -> `String v
 
 let snapshot_name_to_yojson = string_to_yojson
 
@@ -530,6 +551,7 @@ let snapshot_status_to_yojson (x : snapshot_status) =
   | FAILED -> `String "Failed"
   | COMPLETED -> `String "Completed"
   | CREATING -> `String "Creating"
+  | Unknown_value v -> `String v
 
 let snapshot_to_yojson (x : snapshot) =
   assoc_to_yojson
@@ -561,7 +583,10 @@ let snapshot_ids_to_yojson tree = list_to_yojson snapshot_id_to_yojson tree
 let customer_id_to_yojson = string_to_yojson
 
 let share_method_to_yojson (x : share_method) =
-  match x with HANDSHAKE -> `String "HANDSHAKE" | ORGANIZATIONS -> `String "ORGANIZATIONS"
+  match x with
+  | HANDSHAKE -> `String "HANDSHAKE"
+  | ORGANIZATIONS -> `String "ORGANIZATIONS"
+  | Unknown_value v -> `String v
 
 let share_status_to_yojson (x : share_status) =
   match x with
@@ -574,6 +599,7 @@ let share_status_to_yojson (x : share_status) =
   | REJECTED -> `String "Rejected"
   | PENDING_ACCEPTANCE -> `String "PendingAcceptance"
   | SHARED -> `String "Shared"
+  | Unknown_value v -> `String v
 
 let notes_to_yojson = string_to_yojson
 
@@ -642,6 +668,7 @@ let directory_configuration_status_to_yojson (x : directory_configuration_status
   | UPDATED -> `String "Updated"
   | UPDATING -> `String "Updating"
   | REQUESTED -> `String "Requested"
+  | Unknown_value v -> `String v
 
 let directory_configuration_setting_request_detailed_status_to_yojson tree =
   map_to_yojson region_name_to_yojson directory_configuration_status_to_yojson tree
@@ -697,6 +724,7 @@ let schema_extension_status_to_yojson (x : schema_extension_status) =
   | UPDATING_SCHEMA -> `String "UpdatingSchema"
   | CREATING_SNAPSHOT -> `String "CreatingSnapshot"
   | INITIALIZING -> `String "Initializing"
+  | Unknown_value v -> `String v
 
 let schema_extension_status_reason_to_yojson = string_to_yojson
 let end_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -742,7 +770,9 @@ let invalid_password_exception_to_yojson (x : invalid_password_exception) =
       ("Message", option_to_yojson exception_message_to_yojson x.message);
     ]
 
-let replication_scope_to_yojson (x : replication_scope) = match x with Domain -> `String "Domain"
+let replication_scope_to_yojson (x : replication_scope) =
+  match x with Domain -> `String "Domain" | Unknown_value v -> `String v
+
 let remove_tags_from_resource_result_to_yojson = unit_to_yojson
 
 let remove_tags_from_resource_request_to_yojson (x : remove_tags_from_resource_request) =
@@ -800,6 +830,7 @@ let certificate_type_to_yojson (x : certificate_type) =
   match x with
   | CLIENT_LDAPS -> `String "ClientLDAPS"
   | CLIENT_CERT_AUTH -> `String "ClientCertAuth"
+  | Unknown_value v -> `String v
 
 let ocsp_url_to_yojson = string_to_yojson
 
@@ -847,7 +878,10 @@ let regions_info_to_yojson (x : regions_info) =
     ]
 
 let region_type_to_yojson (x : region_type) =
-  match x with ADDITIONAL -> `String "Additional" | PRIMARY -> `String "Primary"
+  match x with
+  | ADDITIONAL -> `String "Additional"
+  | PRIMARY -> `String "Primary"
+  | Unknown_value v -> `String v
 
 let directory_stage_to_yojson (x : directory_stage) =
   match x with
@@ -863,6 +897,7 @@ let directory_stage_to_yojson (x : directory_stage) =
   | CREATED -> `String "Created"
   | CREATING -> `String "Creating"
   | REQUESTED -> `String "Requested"
+  | Unknown_value v -> `String v
 
 let launch_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -898,6 +933,7 @@ let radius_status_to_yojson (x : radius_status) =
   | FAILED -> `String "Failed"
   | COMPLETED -> `String "Completed"
   | CREATING -> `String "Creating"
+  | Unknown_value v -> `String v
 
 let pca_connector_arn_to_yojson = string_to_yojson
 let password_to_yojson = string_to_yojson
@@ -1012,6 +1048,7 @@ let ip_route_status_msg_to_yojson (x : ip_route_status_msg) =
   | REMOVING -> `String "Removing"
   | ADDED -> `String "Added"
   | ADDING -> `String "Adding"
+  | Unknown_value v -> `String v
 
 let added_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let ip_route_status_reason_to_yojson = string_to_yojson
@@ -1056,6 +1093,7 @@ let certificate_state_to_yojson (x : certificate_state) =
   | REGISTER_FAILED -> `String "RegisterFailed"
   | REGISTERED -> `String "Registered"
   | REGISTERING -> `String "Registering"
+  | Unknown_value v -> `String v
 
 let certificate_expiry_date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -1124,7 +1162,9 @@ let list_ad_assessments_request_to_yojson (x : list_ad_assessments_request) =
       ("DirectoryId", option_to_yojson directory_id_to_yojson x.directory_id);
     ]
 
-let ldaps_type_to_yojson (x : ldaps_type) = match x with CLIENT -> `String "Client"
+let ldaps_type_to_yojson (x : ldaps_type) =
+  match x with CLIENT -> `String "Client" | Unknown_value v -> `String v
+
 let ldaps_status_reason_to_yojson = string_to_yojson
 
 let ldaps_status_to_yojson (x : ldaps_status) =
@@ -1133,6 +1173,7 @@ let ldaps_status_to_yojson (x : ldaps_status) =
   | ENABLE_FAILED -> `String "EnableFailed"
   | ENABLED -> `String "Enabled"
   | ENABLING -> `String "Enabling"
+  | Unknown_value v -> `String v
 
 let ldaps_setting_info_to_yojson (x : ldaps_setting_info) =
   assoc_to_yojson
@@ -1197,6 +1238,7 @@ let hybrid_update_type_to_yojson (x : hybrid_update_type) =
   match x with
   | HYBRID_ADMINISTRATOR_ACCOUNT -> `String "HybridAdministratorAccount"
   | SELF_MANAGED_INSTANCES -> `String "SelfManagedInstances"
+  | Unknown_value v -> `String v
 
 let hybrid_update_info_entry_to_yojson (x : hybrid_update_info_entry) =
   assoc_to_yojson
@@ -1337,6 +1379,7 @@ let client_authentication_type_to_yojson (x : client_authentication_type) =
   match x with
   | SMART_CARD_OR_PASSWORD -> `String "SmartCardOrPassword"
   | SMART_CARD -> `String "SmartCard"
+  | Unknown_value v -> `String v
 
 let enable_client_authentication_request_to_yojson (x : enable_client_authentication_request) =
   assoc_to_yojson
@@ -1373,6 +1416,7 @@ let domain_controller_status_to_yojson (x : domain_controller_status) =
   | IMPAIRED -> `String "Impaired"
   | ACTIVE -> `String "Active"
   | CREATING -> `String "Creating"
+  | Unknown_value v -> `String v
 
 let domain_controller_status_reason_to_yojson = string_to_yojson
 
@@ -1451,6 +1495,7 @@ let directory_type_to_yojson (x : directory_type) =
   | MICROSOFT_AD -> `String "MicrosoftAD"
   | AD_CONNECTOR -> `String "ADConnector"
   | SIMPLE_AD -> `String "SimpleAD"
+  | Unknown_value v -> `String v
 
 let directory_short_name_to_yojson = string_to_yojson
 
@@ -1616,6 +1661,7 @@ let data_access_status_to_yojson (x : data_access_status) =
   | ENABLED -> `String "Enabled"
   | DISABLING -> `String "Disabling"
   | DISABLED -> `String "Disabled"
+  | Unknown_value v -> `String v
 
 let describe_directory_data_access_result_to_yojson (x : describe_directory_data_access_result) =
   assoc_to_yojson
@@ -1629,6 +1675,7 @@ let directory_edition_to_yojson (x : directory_edition) =
   | HYBRID -> `String "Hybrid"
   | STANDARD -> `String "Standard"
   | ENTERPRISE -> `String "Enterprise"
+  | Unknown_value v -> `String v
 
 let alias_name_to_yojson = string_to_yojson
 let access_url_to_yojson = string_to_yojson
@@ -1729,7 +1776,10 @@ let describe_conditional_forwarders_request_to_yojson (x : describe_conditional_
     ]
 
 let client_authentication_status_to_yojson (x : client_authentication_status) =
-  match x with DISABLED -> `String "Disabled" | ENABLED -> `String "Enabled"
+  match x with
+  | DISABLED -> `String "Disabled"
+  | ENABLED -> `String "Enabled"
+  | Unknown_value v -> `String v
 
 let client_authentication_setting_info_to_yojson (x : client_authentication_setting_info) =
   assoc_to_yojson
@@ -1806,6 +1856,7 @@ let ca_enrollment_policy_status_to_yojson (x : ca_enrollment_policy_status) =
   | FAILED -> `String "Failed"
   | SUCCESS -> `String "Success"
   | IN_PROGRESS -> `String "InProgress"
+  | Unknown_value v -> `String v
 
 let ca_enrollment_policy_status_reason_to_yojson = string_to_yojson
 

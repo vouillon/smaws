@@ -95,7 +95,7 @@ let backup_state_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "READY" -> READY
     | `String "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BackupState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BackupState")
      : backup_state)
     : backup_state)
@@ -109,7 +109,7 @@ let cluster_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "NON_FIPS" -> NON_FIPS
     | `String "FIPS" -> FIPS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterMode")
      : cluster_mode)
     : cluster_mode)
@@ -176,7 +176,7 @@ let network_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUALSTACK" -> DUALSTACK
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkType")
      : network_type)
     : network_type)
@@ -184,7 +184,7 @@ let network_type_of_yojson (tree : t) path =
 let backup_policy_of_yojson (tree : t) path =
   ((match tree with
     | `String "DEFAULT" -> DEFAULT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BackupPolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BackupPolicy")
      : backup_policy)
     : backup_policy)
@@ -192,7 +192,7 @@ let backup_policy_of_yojson (tree : t) path =
 let backup_retention_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DAYS" -> DAYS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BackupRetentionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BackupRetentionType")
      : backup_retention_type)
     : backup_retention_type)
@@ -220,7 +220,7 @@ let hsm_state_of_yojson (tree : t) path =
     | `String "DEGRADED" -> DEGRADED
     | `String "ACTIVE" -> ACTIVE
     | `String "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "HsmState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "HsmState")
      : hsm_state)
     : hsm_state)
@@ -257,7 +257,7 @@ let cluster_state_of_yojson (tree : t) path =
     | `String "INITIALIZE_IN_PROGRESS" -> INITIALIZE_IN_PROGRESS
     | `String "UNINITIALIZED" -> UNINITIALIZED
     | `String "CREATE_IN_PROGRESS" -> CREATE_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ClusterState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ClusterState")
      : cluster_state)
     : cluster_state)

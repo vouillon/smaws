@@ -13,7 +13,7 @@ let date_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.timestamp
 
 let permissions_boundary_attachment_type_to_query path (x : permissions_boundary_attachment_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Policy -> "PermissionsBoundaryPolicy")
+    (match x with Policy -> "PermissionsBoundaryPolicy" | Unknown_value v -> v)
 
 let attached_permissions_boundary_to_query path (x : attached_permissions_boundary) =
   List.concat
@@ -185,7 +185,8 @@ let summary_state_type_to_query path (x : summary_state_type) =
     | FAILED -> "FAILED"
     | NOT_SUPPORTED -> "NOT_SUPPORTED"
     | NOT_AVAILABLE -> "NOT_AVAILABLE"
-    | AVAILABLE -> "AVAILABLE")
+    | AVAILABLE -> "AVAILABLE"
+    | Unknown_value v -> v)
 
 let summary_key_type_to_query path (x : summary_key_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -223,7 +224,8 @@ let summary_key_type_to_query path (x : summary_key_type) =
     | GroupsQuota -> "GroupsQuota"
     | Groups -> "Groups"
     | UsersQuota -> "UsersQuota"
-    | Users -> "Users")
+    | Users -> "Users"
+    | Unknown_value v -> v)
 
 let summary_map_type_to_query path pairs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.map_to_query "key" "value" summary_key_type_to_query
@@ -236,7 +238,11 @@ let string_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_
 
 let status_type_to_query path (x : status_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Expired -> "Expired" | Inactive -> "Inactive" | Active -> "Active")
+    (match x with
+    | Expired -> "Expired"
+    | Inactive -> "Inactive"
+    | Active -> "Active"
+    | Unknown_value v -> v)
 
 let state_type_to_query path (x : state_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -247,7 +253,8 @@ let state_type_to_query path (x : state_type) =
     | FINALIZED -> "FINALIZED"
     | PENDING_APPROVAL -> "PENDING_APPROVAL"
     | ASSIGNED -> "ASSIGNED"
-    | UNASSIGNED -> "UNASSIGNED")
+    | UNASSIGNED -> "UNASSIGNED"
+    | Unknown_value v -> v)
 
 let sort_key_type_to_query path (x : sort_key_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -255,7 +262,8 @@ let sort_key_type_to_query path (x : sort_key_type) =
     | LAST_AUTHENTICATED_TIME_DESCENDING -> "LAST_AUTHENTICATED_TIME_DESCENDING"
     | LAST_AUTHENTICATED_TIME_ASCENDING -> "LAST_AUTHENTICATED_TIME_ASCENDING"
     | SERVICE_NAMESPACE_DESCENDING -> "SERVICE_NAMESPACE_DESCENDING"
-    | SERVICE_NAMESPACE_ASCENDING -> "SERVICE_NAMESPACE_ASCENDING")
+    | SERVICE_NAMESPACE_ASCENDING -> "SERVICE_NAMESPACE_ASCENDING"
+    | Unknown_value v -> v)
 
 let session_duration_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let service_user_name_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -478,11 +486,11 @@ let policy_version_id_type_to_query path v =
 
 let policy_type_to_query path (x : policy_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with MANAGED -> "MANAGED" | INLINE -> "INLINE")
+    (match x with MANAGED -> "MANAGED" | INLINE -> "INLINE" | Unknown_value v -> v)
 
 let policy_scope_type_to_query path (x : policy_scope_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Local -> "Local" | AWS -> "AWS" | All -> "All")
+    (match x with Local -> "Local" | AWS -> "AWS" | All -> "All" | Unknown_value v -> v)
 
 let policy_path_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -498,7 +506,7 @@ let policy_parameter_name_type_to_query path v =
 
 let policy_parameter_type_enum_to_query path (x : policy_parameter_type_enum) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with STRING_LIST -> "stringList" | STRING -> "string")
+    (match x with STRING_LIST -> "stringList" | STRING -> "string" | Unknown_value v -> v)
 
 let policy_parameter_to_query path (x : policy_parameter) =
   List.concat
@@ -519,7 +527,7 @@ let policy_parameter_list_type_to_query path xs =
 
 let policy_owner_entity_type_to_query path (x : policy_owner_entity_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with GROUP -> "GROUP" | ROLE -> "ROLE" | USER -> "USER")
+    (match x with GROUP -> "GROUP" | ROLE -> "ROLE" | USER -> "USER" | Unknown_value v -> v)
 
 let policy_not_attachable_message_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -625,11 +633,19 @@ let permission_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.str
 
 let permission_check_status_type_to_query path (x : permission_check_status_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILED -> "FAILED" | IN_PROGRESS -> "IN_PROGRESS" | COMPLETE -> "COMPLETE")
+    (match x with
+    | FAILED -> "FAILED"
+    | IN_PROGRESS -> "IN_PROGRESS"
+    | COMPLETE -> "COMPLETE"
+    | Unknown_value v -> v)
 
 let permission_check_result_type_to_query path (x : permission_check_result_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with UNSURE -> "UNSURE" | DENIED -> "DENIED" | ALLOWED -> "ALLOWED")
+    (match x with
+    | UNSURE -> "UNSURE"
+    | DENIED -> "DENIED"
+    | ALLOWED -> "ALLOWED"
+    | Unknown_value v -> v)
 
 let path_prefix_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let password_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -710,7 +726,11 @@ let key_pair_mismatch_message_to_query path v =
 
 let job_status_type_to_query path (x : job_status_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with FAILED -> "FAILED" | COMPLETED -> "COMPLETED" | IN_PROGRESS -> "IN_PROGRESS")
+    (match x with
+    | FAILED -> "FAILED"
+    | COMPLETED -> "COMPLETED"
+    | IN_PROGRESS -> "IN_PROGRESS"
+    | Unknown_value v -> v)
 
 let job_id_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
@@ -774,7 +794,7 @@ let group_detail_list_type_to_query path xs =
 
 let global_endpoint_token_version_to_query path (x : global_endpoint_token_version) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with V2Token -> "v2Token" | V1Token -> "v1Token")
+    (match x with V2Token -> "v2Token" | V1Token -> "v1Token" | Unknown_value v -> v)
 
 let existing_user_name_type_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -789,7 +809,8 @@ let entity_type_to_query path (x : entity_type) =
     | LocalManagedPolicy -> "LocalManagedPolicy"
     | Group -> "Group"
     | Role -> "Role"
-    | User -> "User")
+    | User -> "User"
+    | Unknown_value v -> v)
 
 let entity_list_type_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" entity_type_to_query path xs
@@ -823,7 +844,7 @@ let entity_already_exists_message_to_query path v =
 
 let encoding_type_to_query path (x : encoding_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PEM -> "PEM" | SSH -> "SSH")
+    (match x with PEM -> "PEM" | SSH -> "SSH" | Unknown_value v -> v)
 
 let duplicate_ssh_public_key_message_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -976,11 +997,15 @@ let authentication_code_type_to_query path v =
 
 let assignment_status_type_to_query path (x : assignment_status_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Any -> "Any" | Unassigned -> "Unassigned" | Assigned -> "Assigned")
+    (match x with
+    | Any -> "Any"
+    | Unassigned -> "Unassigned"
+    | Assigned -> "Assigned"
+    | Unknown_value v -> v)
 
 let assertion_encryption_mode_type_to_query path (x : assertion_encryption_mode_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Allowed -> "Allowed" | Required -> "Required")
+    (match x with Allowed -> "Allowed" | Required -> "Required" | Unknown_value v -> v)
 
 let all_users_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 let account_alias_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1601,7 +1626,8 @@ let policy_source_type_to_query path (x : policy_source_type) =
     | AWS_MANAGED -> "aws-managed"
     | ROLE -> "role"
     | GROUP -> "group"
-    | USER -> "user")
+    | USER -> "user"
+    | Unknown_value v -> v)
 
 let line_number_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let column_number_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -1675,7 +1701,8 @@ let context_key_type_enum_to_query path (x : context_key_type_enum) =
     | NUMERIC_LIST -> "numericList"
     | NUMERIC -> "numeric"
     | STRING_LIST -> "stringList"
-    | STRING -> "string")
+    | STRING -> "string"
+    | Unknown_value v -> v)
 
 let context_entry_to_query path (x : context_entry) =
   List.concat
@@ -1751,7 +1778,8 @@ let policy_evaluation_decision_type_to_query path (x : policy_evaluation_decisio
     (match x with
     | IMPLICIT_DENY -> "implicitDeny"
     | EXPLICIT_DENY -> "explicitDeny"
-    | ALLOWED -> "allowed")
+    | ALLOWED -> "allowed"
+    | Unknown_value v -> v)
 
 let context_key_names_result_list_type_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" context_key_name_type_to_query path
@@ -2146,7 +2174,11 @@ let reset_service_specific_credential_request_to_query path
 
 let report_state_type_to_query path (x : report_state_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with COMPLETE -> "COMPLETE" | INPROGRESS -> "INPROGRESS" | STARTED -> "STARTED")
+    (match x with
+    | COMPLETE -> "COMPLETE"
+    | INPROGRESS -> "INPROGRESS"
+    | STARTED -> "STARTED"
+    | Unknown_value v -> v)
 
 let report_state_description_type_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -2162,7 +2194,8 @@ let report_generation_limit_exceeded_exception_to_query path
     ]
 
 let report_format_type_to_query path (x : report_format_type) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path (match x with Text_csv -> "text/csv")
+  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
+    (match x with Text_csv -> "text/csv" | Unknown_value v -> v)
 
 let report_content_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.blob_field path v
 
@@ -2272,7 +2305,8 @@ let policy_usage_type_to_query path (x : policy_usage_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | PermissionsBoundary -> "PermissionsBoundary"
-    | PermissionsPolicy -> "PermissionsPolicy")
+    | PermissionsPolicy -> "PermissionsPolicy"
+    | Unknown_value v -> v)
 
 let policy_role_to_query path (x : policy_role) =
   List.concat
@@ -2913,7 +2947,8 @@ let feature_type_to_query path (x : feature_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | ROOT_SESSIONS -> "RootSessions"
-    | ROOT_CREDENTIALS_MANAGEMENT -> "RootCredentialsManagement")
+    | ROOT_CREDENTIALS_MANAGEMENT -> "RootCredentialsManagement"
+    | Unknown_value v -> v)
 
 let features_list_type_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" feature_type_to_query path xs
@@ -3437,7 +3472,8 @@ let deletion_task_status_type_to_query path (x : deletion_task_status_type) =
     | NOT_STARTED -> "NOT_STARTED"
     | FAILED -> "FAILED"
     | IN_PROGRESS -> "IN_PROGRESS"
-    | SUCCEEDED -> "SUCCEEDED")
+    | SUCCEEDED -> "SUCCEEDED"
+    | Unknown_value v -> v)
 
 let deletion_task_failure_reason_type_to_query path (x : deletion_task_failure_reason_type) =
   List.concat
@@ -3513,7 +3549,10 @@ let get_service_last_accessed_details_with_entities_request_to_query path
 let access_advisor_usage_granularity_type_to_query path (x : access_advisor_usage_granularity_type)
     =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ACTION_LEVEL -> "ACTION_LEVEL" | SERVICE_LEVEL -> "SERVICE_LEVEL")
+    (match x with
+    | ACTION_LEVEL -> "ACTION_LEVEL"
+    | SERVICE_LEVEL -> "SERVICE_LEVEL"
+    | Unknown_value v -> v)
 
 let get_service_last_accessed_details_response_to_query path
     (x : get_service_last_accessed_details_response) =

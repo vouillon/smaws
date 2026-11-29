@@ -3,6 +3,7 @@ type nonrec validation_exception_reason =
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
   | CANNOT_PARSE [@ocaml.doc ""]
   | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Reason the request failed validation"]
 
 type nonrec string_ = string [@@ocaml.doc ""]
@@ -26,7 +27,11 @@ type nonrec update_routing_control_states_response = unit [@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
 
-type nonrec routing_control_state = Off [@ocaml.doc ""] | On [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec routing_control_state =
+  | Off [@ocaml.doc ""]
+  | On [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_routing_control_state_entry = {
   routing_control_state : routing_control_state;

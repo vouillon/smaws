@@ -29,6 +29,7 @@ let time_unit_to_yojson (x : time_unit) =
   | MONTHLY -> `String "MONTHLY"
   | DAILY -> `String "DAILY"
   | HOURLY -> `String "HOURLY"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 let tag_resource_response_to_yojson = unit_to_yojson
@@ -51,6 +52,7 @@ let schema_element_to_yojson (x : schema_element) =
   | MANUAL_DISCOUNT_COMPATIBILITY -> `String "MANUAL_DISCOUNT_COMPATIBILITY"
   | SPLIT_COST_ALLOCATION_DATA -> `String "SPLIT_COST_ALLOCATION_DATA"
   | RESOURCES -> `String "RESOURCES"
+  | Unknown_value v -> `String v
 
 let schema_element_list_to_yojson tree = list_to_yojson schema_element_to_yojson tree
 let s3_prefix_to_yojson = string_to_yojson
@@ -60,6 +62,7 @@ let report_versioning_to_yojson (x : report_versioning) =
   match x with
   | OVERWRITE_REPORT -> `String "OVERWRITE_REPORT"
   | CREATE_NEW_REPORT -> `String "CREATE_NEW_REPORT"
+  | Unknown_value v -> `String v
 
 let last_delivery_to_yojson = string_to_yojson
 
@@ -68,6 +71,7 @@ let last_status_to_yojson (x : last_status) =
   | ERROR_NO_BUCKET -> `String "ERROR_NO_BUCKET"
   | ERROR_PERMISSIONS -> `String "ERROR_PERMISSIONS"
   | SUCCESS -> `String "SUCCESS"
+  | Unknown_value v -> `String v
 
 let report_status_to_yojson (x : report_status) =
   assoc_to_yojson
@@ -80,10 +84,17 @@ let report_limit_reached_exception_to_yojson (x : report_limit_reached_exception
   assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let report_format_to_yojson (x : report_format) =
-  match x with Parquet -> `String "Parquet" | CSV -> `String "textORcsv"
+  match x with
+  | Parquet -> `String "Parquet"
+  | CSV -> `String "textORcsv"
+  | Unknown_value v -> `String v
 
 let compression_format_to_yojson (x : compression_format) =
-  match x with Parquet -> `String "Parquet" | GZIP -> `String "GZIP" | ZIP -> `String "ZIP"
+  match x with
+  | Parquet -> `String "Parquet"
+  | GZIP -> `String "GZIP"
+  | ZIP -> `String "ZIP"
+  | Unknown_value v -> `String v
 
 let aws_region_to_yojson (x : aws_region) =
   match x with
@@ -115,12 +126,14 @@ let aws_region_to_yojson (x : aws_region) =
   | MUMBAI -> `String "ap-south-1"
   | HONG_KONG -> `String "ap-east-1"
   | CAPE_TOWN -> `String "af-south-1"
+  | Unknown_value v -> `String v
 
 let additional_artifact_to_yojson (x : additional_artifact) =
   match x with
   | ATHENA -> `String "ATHENA"
   | QUICKSIGHT -> `String "QUICKSIGHT"
   | REDSHIFT -> `String "REDSHIFT"
+  | Unknown_value v -> `String v
 
 let additional_artifact_list_to_yojson tree = list_to_yojson additional_artifact_to_yojson tree
 let refresh_closed_reports_to_yojson = bool_to_yojson

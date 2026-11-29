@@ -3,6 +3,7 @@ type nonrec zip_blob = bytes [@@ocaml.doc ""]
 type nonrec zero_capacity_strategy =
   | SCALE_TO_AND_FROM_ZERO [@ocaml.doc ""]
   | MANUAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec whole_number_long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -437,9 +438,16 @@ type nonrec game_property_list = game_property list [@@ocaml.doc ""]
 
 type nonrec game_session_data = string [@@ocaml.doc ""]
 
-type nonrec backfill_mode = MANUAL [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec backfill_mode =
+  | MANUAL [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec flex_match_mode = WITH_QUEUE [@ocaml.doc ""] | STANDALONE [@ocaml.doc ""]
+type nonrec flex_match_mode =
+  | WITH_QUEUE [@ocaml.doc ""]
+  | STANDALONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec matchmaking_configuration = {
@@ -717,6 +725,7 @@ type nonrec priority_type =
   | DESTINATION [@ocaml.doc ""]
   | COST [@ocaml.doc ""]
   | LATENCY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec priority_type_list = priority_type list [@@ocaml.doc ""]
@@ -879,12 +888,14 @@ type nonrec game_session_status =
   | TERMINATED [@ocaml.doc ""]
   | ACTIVATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_session_status_reason =
   | FORCE_TERMINATED [@ocaml.doc ""]
   | TRIGGERED_ON_PROCESS_TERMINATE [@ocaml.doc ""]
   | INTERRUPTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ip_address = string [@@ocaml.doc ""]
@@ -893,7 +904,10 @@ type nonrec dns_name = string [@@ocaml.doc ""]
 
 type nonrec port_number = int [@@ocaml.doc ""]
 
-type nonrec player_session_creation_policy = DENY_ALL [@ocaml.doc ""] | ACCEPT_ALL [@ocaml.doc ""]
+type nonrec player_session_creation_policy =
+  | DENY_ALL [@ocaml.doc ""]
+  | ACCEPT_ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec large_game_session_data = string [@@ocaml.doc ""]
@@ -902,7 +916,10 @@ type nonrec matchmaker_data = string [@@ocaml.doc ""]
 
 type nonrec compute_name = string [@@ocaml.doc ""]
 
-type nonrec player_gateway_status = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec player_gateway_status =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_session = {
@@ -1044,7 +1061,10 @@ type nonrec update_game_session_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec protection_policy = FullProtection [@ocaml.doc ""] | NoProtection [@ocaml.doc ""]
+type nonrec protection_policy =
+  | FullProtection [@ocaml.doc ""]
+  | NoProtection [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_game_session_input = {
@@ -1119,9 +1139,15 @@ type nonrec game_server_connection_info = string [@@ocaml.doc ""]
 
 type nonrec game_server_data = string [@@ocaml.doc ""]
 
-type nonrec game_server_claim_status = CLAIMED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec game_server_claim_status =
+  | CLAIMED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec game_server_utilization_status = UTILIZED [@ocaml.doc ""] | AVAILABLE [@ocaml.doc ""]
+type nonrec game_server_utilization_status =
+  | UTILIZED [@ocaml.doc ""]
+  | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_server = {
@@ -1192,7 +1218,10 @@ type nonrec update_game_server_output = {
 
 type nonrec game_server_group_name_or_arn = string [@@ocaml.doc ""]
 
-type nonrec game_server_health_check = HEALTHY [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec game_server_health_check =
+  | HEALTHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_game_server_input = {
   health_check : game_server_health_check option;
@@ -1306,6 +1335,7 @@ type nonrec game_server_group_instance_type =
   | C4_2xlarge [@ocaml.doc ""]
   | C4_xlarge [@ocaml.doc ""]
   | C4_large [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_definition = {
@@ -1333,11 +1363,13 @@ type nonrec balancing_strategy =
   | ON_DEMAND_ONLY [@ocaml.doc ""]
   | SPOT_PREFERRED [@ocaml.doc ""]
   | SPOT_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_server_protection_policy =
   | FULL_PROTECTION [@ocaml.doc ""]
   | NO_PROTECTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec auto_scaling_group_arn = string [@@ocaml.doc ""]
@@ -1350,9 +1382,13 @@ type nonrec game_server_group_status =
   | ACTIVE [@ocaml.doc ""]
   | ACTIVATING [@ocaml.doc ""]
   | NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec game_server_group_action = REPLACE_INSTANCE_TYPES [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec game_server_group_action =
+  | REPLACE_INSTANCE_TYPES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec game_server_group_actions = game_server_group_action list [@@ocaml.doc ""]
 
@@ -1510,7 +1546,11 @@ type nonrec update_fleet_port_settings_output = {
 
 type nonrec ip_range = string [@@ocaml.doc ""]
 
-type nonrec ip_protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_protocol =
+  | UDP [@ocaml.doc ""]
+  | TCP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec ip_permission = {
   protocol : ip_protocol; [@ocaml.doc "The network communication protocol used by the fleet."]
@@ -1730,11 +1770,17 @@ type nonrec update_fleet_attributes_input = {
 
 type nonrec container_group_definition_arn = string [@@ocaml.doc ""]
 
-type nonrec container_operating_system = AMAZON_LINUX_2023 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec container_operating_system =
+  | AMAZON_LINUX_2023 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec container_group_definition_name = string [@@ocaml.doc ""]
 
-type nonrec container_group_type = PER_INSTANCE [@ocaml.doc ""] | GAME_SERVER [@ocaml.doc ""]
+type nonrec container_group_type =
+  | PER_INSTANCE [@ocaml.doc ""]
+  | GAME_SERVER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_total_memory_limit = int [@@ocaml.doc ""]
@@ -1748,6 +1794,7 @@ type nonrec container_dependency_condition =
   | SUCCESS [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | START [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_dependency = {
@@ -1794,6 +1841,7 @@ type nonrec container_path_string = string [@@ocaml.doc ""]
 type nonrec container_mount_point_access_level =
   | READ_AND_WRITE [@ocaml.doc ""]
   | READ_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_mount_point = {
@@ -1929,6 +1977,7 @@ type nonrec linux_capability =
   | BLOCK_SUSPEND [@ocaml.doc ""]
   | AUDIT_WRITE [@ocaml.doc ""]
   | AUDIT_CONTROL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec linux_capability_list = linux_capability list [@@ocaml.doc ""]
@@ -2191,6 +2240,7 @@ type nonrec container_group_definition_status =
   | FAILED [@ocaml.doc ""]
   | COPYING [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_group_definition = {
@@ -2554,7 +2604,10 @@ type nonrec game_server_container_groups_per_instance = int [@@ocaml.doc ""]
 
 type nonrec maximum_game_server_container_groups_per_instance = int [@@ocaml.doc ""]
 
-type nonrec container_fleet_billing_type = SPOT [@ocaml.doc ""] | ON_DEMAND [@ocaml.doc ""]
+type nonrec container_fleet_billing_type =
+  | SPOT [@ocaml.doc ""]
+  | ON_DEMAND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_session_creation_limit_policy = {
@@ -2585,6 +2638,7 @@ type nonrec container_fleet_status =
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_id = string [@@ocaml.doc ""]
@@ -2599,6 +2653,7 @@ type nonrec log_destination =
   | S3 [@ocaml.doc ""]
   | CLOUDWATCH [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_group_arn_string_model = string [@@ocaml.doc ""]
@@ -2633,6 +2688,7 @@ type nonrec container_fleet_location_status =
   | CREATED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_fleet_location_attributes = {
@@ -2669,6 +2725,7 @@ type nonrec player_gateway_mode =
   | REQUIRED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_fleet = {
@@ -2801,11 +2858,15 @@ type nonrec update_container_fleet_output = {
 type nonrec deployment_protection_strategy =
   | IGNORE_PROTECTION [@ocaml.doc ""]
   | WITH_PROTECTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec minimum_healthy_percentage = int [@@ocaml.doc ""]
 
-type nonrec deployment_impairment_strategy = ROLLBACK [@ocaml.doc ""] | MAINTAIN [@ocaml.doc ""]
+type nonrec deployment_impairment_strategy =
+  | ROLLBACK [@ocaml.doc ""]
+  | MAINTAIN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec deployment_configuration = {
@@ -2830,6 +2891,7 @@ type nonrec deployment_configuration = {
 
 type nonrec container_fleet_remove_attribute =
   | PER_INSTANCE_CONTAINER_GROUP_DEFINITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec container_fleet_remove_attribute_list = container_fleet_remove_attribute list
@@ -2925,6 +2987,7 @@ type nonrec build_status =
   | FAILED [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | INITIALIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec operating_system =
@@ -2934,6 +2997,7 @@ type nonrec operating_system =
   | AMAZON_LINUX_2 [@ocaml.doc ""]
   | AMAZON_LINUX [@ocaml.doc ""]
   | WINDOWS_2012 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec build = {
@@ -3023,7 +3087,10 @@ type nonrec non_blank_and_length_constraint_string = string [@@ocaml.doc ""]
 
 type nonrec alias_arn = string [@@ocaml.doc ""]
 
-type nonrec routing_strategy_type = TERMINAL [@ocaml.doc ""] | SIMPLE [@ocaml.doc ""]
+type nonrec routing_strategy_type =
+  | TERMINAL [@ocaml.doc ""]
+  | SIMPLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec routing_strategy = {
@@ -3149,6 +3216,7 @@ type nonrec udp_endpoint = {
 type nonrec termination_mode =
   | FORCE_TERMINATE [@ocaml.doc ""]
   | TRIGGER_ON_PROCESS_TERMINATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec terminate_game_session_output = { game_session : game_session option [@ocaml.doc ""] }
@@ -3305,6 +3373,7 @@ type nonrec game_session_placement_state =
   | CANCELLED [@ocaml.doc ""]
   | FULFILLED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec player_id = string [@@ocaml.doc ""]
@@ -3352,6 +3421,7 @@ type nonrec placed_player_session_list = placed_player_session list [@@ocaml.doc
 type nonrec placement_fallback_strategy =
   | NONE [@ocaml.doc ""]
   | DEFAULT_AFTER_SINGLE_PASS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec location_order_override_list = location_string_model list [@@ocaml.doc ""]
@@ -3559,7 +3629,10 @@ type nonrec stop_fleet_actions_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec fleet_action = AutoScaling [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_action =
+  | AutoScaling [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fleet_action_list = fleet_action list [@@ocaml.doc ""]
 
@@ -3585,6 +3658,7 @@ type nonrec matchmaking_configuration_status =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec player_attribute_string = string [@@ocaml.doc ""]
@@ -3969,7 +4043,11 @@ type nonrec start_fleet_actions_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec sort_order = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec sort_order =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec session_target = string [@@ocaml.doc ""]
 
@@ -4067,6 +4145,7 @@ type nonrec scaling_status_type =
   | UPDATING [@ocaml.doc ""]
   | UPDATE_REQUESTED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -4075,6 +4154,7 @@ type nonrec scaling_adjustment_type =
   | PercentChangeInCapacity [@ocaml.doc ""]
   | ExactCapacity [@ocaml.doc ""]
   | ChangeInCapacity [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec comparison_operator_type =
@@ -4082,6 +4162,7 @@ type nonrec comparison_operator_type =
   | LessThanThreshold [@ocaml.doc ""]
   | GreaterThanThreshold [@ocaml.doc ""]
   | GreaterThanOrEqualToThreshold [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metric_name =
@@ -4097,11 +4178,19 @@ type nonrec metric_name =
   | ActiveInstances [@ocaml.doc ""]
   | ActiveGameSessions [@ocaml.doc ""]
   | ActivatingGameSessions [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec policy_type = TargetBased [@ocaml.doc ""] | RuleBased [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_type =
+  | TargetBased [@ocaml.doc ""]
+  | RuleBased [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec location_update_status = PENDING_UPDATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec location_update_status =
+  | PENDING_UPDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec scaling_policy = {
   location : location_string_model option; [@ocaml.doc "The fleet location."]
@@ -4314,6 +4403,7 @@ type nonrec compute_status =
   | TERMINATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_instance_type =
@@ -4822,6 +4912,7 @@ type nonrec ec2_instance_type =
   | T2_medium [@ocaml.doc ""]
   | T2_small [@ocaml.doc ""]
   | T2_micro [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_lift_service_sdk_endpoint_output = string [@@ocaml.doc ""]
@@ -5028,6 +5119,7 @@ type nonrec player_session_status =
   | COMPLETED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | RESERVED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec player_session = {
@@ -5110,7 +5202,10 @@ type nonrec player_ids_for_accept_match = player_id list [@@ocaml.doc ""]
 
 type nonrec player_id_list = player_id list [@@ocaml.doc ""]
 
-type nonrec game_server_ip_protocol_supported = DUAL_STACK [@ocaml.doc ""] | IPv4 [@ocaml.doc ""]
+type nonrec game_server_ip_protocol_supported =
+  | DUAL_STACK [@ocaml.doc ""]
+  | IPv4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec player_gateway_configuration = {
@@ -5264,6 +5359,7 @@ type nonrec deployment_status =
   | COMPLETE [@ocaml.doc ""]
   | IMPAIRED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec locational_deployment = {
@@ -5295,6 +5391,7 @@ type nonrec fleet_status =
   | VALIDATING [@ocaml.doc ""]
   | DOWNLOADING [@ocaml.doc ""]
   | NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec location_state = {
@@ -5355,7 +5452,11 @@ type nonrec location_model = {
 
 type nonrec location_model_list = location_model list [@@ocaml.doc ""]
 
-type nonrec location_filter = CUSTOM [@ocaml.doc ""] | AWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec location_filter =
+  | CUSTOM [@ocaml.doc ""]
+  | AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec location_filter_list = location_filter list [@@ocaml.doc ""]
 
@@ -5723,7 +5824,10 @@ type nonrec list_compute_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_compute_input_status = IMPAIRED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec list_compute_input_status =
+  | IMPAIRED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_compute_input = {
@@ -5860,9 +5964,12 @@ type nonrec instance_status =
   | TERMINATING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec instance_role_credentials_provider = SHARED_CREDENTIAL_FILE [@ocaml.doc ""]
+type nonrec instance_role_credentials_provider =
+  | SHARED_CREDENTIAL_FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance = {
@@ -6172,6 +6279,7 @@ type nonrec game_server_instance_status =
   | SPOT_TERMINATING [@ocaml.doc ""]
   | DRAINING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_server_instance = {
@@ -6207,6 +6315,7 @@ type nonrec game_server_group_delete_option =
   | RETAIN [@ocaml.doc ""]
   | FORCE_DELETE [@ocaml.doc ""]
   | SAFE_DELETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec game_server_group_auto_scaling_policy = {
@@ -7015,6 +7124,7 @@ type nonrec event_code =
   | FLEET_DELETED [@ocaml.doc ""]
   | FLEET_CREATED [@ocaml.doc ""]
   | GENERIC_EVENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_count = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -7244,9 +7354,16 @@ type nonrec describe_fleet_capacity_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec fleet_type = Spot [@ocaml.doc ""] | OnDemand [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec fleet_type =
+  | Spot [@ocaml.doc ""]
+  | OnDemand [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec certificate_type = Generated [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec certificate_type =
+  | Generated [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec certificate_configuration = {
@@ -7265,7 +7382,11 @@ type nonrec certificate_configuration = {
    https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-serversdk.html }Amazon \
    GameLift Servers Server SDK} operation [GetInstanceCertificate]."]
 
-type nonrec compute_type = ANYWHERE [@ocaml.doc ""] | EC2 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec compute_type =
+  | ANYWHERE [@ocaml.doc ""]
+  | EC2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec fleet_attributes = {
   player_gateway_configuration : player_gateway_configuration option;
@@ -9141,7 +9262,10 @@ type nonrec claim_game_server_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec filter_instance_status = DRAINING [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec filter_instance_status =
+  | DRAINING [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec filter_instance_statuses = filter_instance_status list [@@ocaml.doc ""]
@@ -9176,7 +9300,11 @@ type nonrec claim_game_server_input = {
 
 type nonrec accept_match_output = unit [@@ocaml.doc ""]
 
-type nonrec acceptance_type = REJECT [@ocaml.doc ""] | ACCEPT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec acceptance_type =
+  | REJECT [@ocaml.doc ""]
+  | ACCEPT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec accept_match_input = {
   acceptance_type : acceptance_type; [@ocaml.doc "Player response to the proposed match."]

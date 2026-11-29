@@ -32,7 +32,7 @@ let query_language_of_yojson (tree : t) path =
     | `String "PPL" -> PPL
     | `String "SQL" -> SQL
     | `String "CWLI" -> CWLI
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueryLanguage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueryLanguage")
      : query_language)
     : query_language)
@@ -85,7 +85,7 @@ let scheduled_query_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScheduledQueryState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduledQueryState")
      : scheduled_query_state)
     : scheduled_query_state)
@@ -94,7 +94,7 @@ let schedule_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWS_MANAGED" -> AWS_MANAGED
     | `String "CUSTOMER_MANAGED" -> CUSTOMER_MANAGED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScheduleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduleType")
      : schedule_type)
     : schedule_type)
@@ -108,7 +108,7 @@ let execution_status_of_yojson (tree : t) path =
     | `String "Complete" -> Complete
     | `String "InvalidQuery" -> InvalidQuery
     | `String "Running" -> Running
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatus")
      : execution_status)
     : execution_status)
@@ -190,7 +190,10 @@ let update_scheduled_query_request_of_yojson tree path =
          (value_for_key scheduled_query_log_group_identifiers_of_yojson "logGroupIdentifiers")
          _list path;
      query_string = value_for_key_or ~default:"" query_string_of_yojson "queryString" _list path;
-     query_language = value_for_key query_language_of_yojson "queryLanguage" _list path;
+     query_language =
+       value_for_key_or
+         ~default:(Unknown_value "" : query_language)
+         query_language_of_yojson "queryLanguage" _list path;
      description =
        option_of_yojson
          (value_for_key scheduled_query_description_of_yojson "description")
@@ -268,7 +271,7 @@ let evaluation_frequency_of_yojson (tree : t) path =
     | `String "TEN_MIN" -> TEN_MIN
     | `String "FIVE_MIN" -> FIVE_MIN
     | `String "ONE_MIN" -> ONE_MIN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EvaluationFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EvaluationFrequency")
      : evaluation_frequency)
     : evaluation_frequency)
@@ -343,7 +346,7 @@ let suppression_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "INFINITE" -> INFINITE
     | `String "LIMITED" -> LIMITED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SuppressionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SuppressionType")
      : suppression_type)
     : suppression_type)
@@ -355,7 +358,7 @@ let suppression_unit_of_yojson (tree : t) path =
     | `String "HOURS" -> HOURS
     | `String "MINUTES" -> MINUTES
     | `String "SECONDS" -> SECONDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SuppressionUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SuppressionUnit")
      : suppression_unit)
     : suppression_unit)
@@ -425,7 +428,7 @@ let type__of_yojson (tree : t) path =
     | `String "double" -> DOUBLE
     | `String "integer" -> INTEGER
     | `String "boolean" -> BOOLEAN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Type" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Type")
      : type_)
     : type_)
@@ -433,7 +436,7 @@ let type__of_yojson (tree : t) path =
 let type_converter_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key type__of_yojson "type" _list path;
+     type_ = value_for_key_or ~default:(Unknown_value "" : type_) type__of_yojson "type" _list path;
      key = value_for_key_or ~default:"" key_of_yojson "key" _list path;
    }
     : type_converter_entry)
@@ -461,8 +464,7 @@ let string__of_yojson = string_of_yojson
 let scheduled_query_destination_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "S3" -> S3
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ScheduledQueryDestinationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScheduledQueryDestinationType")
      : scheduled_query_destination_type)
     : scheduled_query_destination_type)
@@ -473,7 +475,7 @@ let action_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "CLIENT_ERROR" -> CLIENT_ERROR
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionStatus")
      : action_status)
     : action_status)
@@ -669,7 +671,7 @@ let flattened_element_of_yojson (tree : t) path =
   ((match tree with
     | `String "last" -> LAST
     | `String "first" -> FIRST
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FlattenedElement" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FlattenedElement")
      : flattened_element)
     : flattened_element)
@@ -767,7 +769,7 @@ let event_source_of_yojson (tree : t) path =
     | `String "VPCFlow" -> VPC_FLOW
     | `String "Route53Resolver" -> ROUTE53_RESOLVER
     | `String "CloudTrail" -> CLOUD_TRAIL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EventSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EventSource")
      : event_source)
     : event_source)
@@ -776,7 +778,7 @@ let ocsf_version_of_yojson (tree : t) path =
   ((match tree with
     | `String "V1.5" -> V1_5
     | `String "V1.1" -> V1_1
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OCSFVersion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OCSFVersion")
      : ocsf_version)
     : ocsf_version)
@@ -788,8 +790,14 @@ let parse_to_ocs_f_of_yojson tree path =
   ({
      mapping_version =
        option_of_yojson (value_for_key mapping_version_of_yojson "mappingVersion") _list path;
-     ocsf_version = value_for_key ocsf_version_of_yojson "ocsfVersion" _list path;
-     event_source = value_for_key event_source_of_yojson "eventSource" _list path;
+     ocsf_version =
+       value_for_key_or
+         ~default:(Unknown_value "" : ocsf_version)
+         ocsf_version_of_yojson "ocsfVersion" _list path;
+     event_source =
+       value_for_key_or
+         ~default:(Unknown_value "" : event_source)
+         event_source_of_yojson "eventSource" _list path;
      source = option_of_yojson (value_for_key source_of_yojson "source") _list path;
    }
     : parse_to_ocs_f)
@@ -999,7 +1007,7 @@ let system_field_of_yojson = string_of_yojson
 let syslog_source_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "VPCE" -> VPCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SyslogSourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SyslogSourceType")
      : syslog_source_type)
     : syslog_source_type)
@@ -1026,7 +1034,7 @@ let suppression_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "UNSUPPRESSED" -> UNSUPPRESSED
     | `String "SUPPRESSED" -> SUPPRESSED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SuppressionState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SuppressionState")
      : suppression_state)
     : suppression_state)
@@ -1039,7 +1047,7 @@ let distribution_of_yojson (tree : t) path =
   ((match tree with
     | `String "ByLogStream" -> ByLogStream
     | `String "Random" -> Random
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Distribution" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Distribution")
      : distribution)
     : distribution)
@@ -1097,7 +1105,7 @@ let state_of_yojson (tree : t) path =
     | `String "Baseline" -> Baseline
     | `String "Suppressed" -> Suppressed
     | `String "Active" -> Active
-    | `String value -> raise (deserialize_unknown_enum_value_error path "State" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "State")
      : state)
     : state)
@@ -1257,8 +1265,7 @@ let start_live_tail_response_stream_of_yojson (tree : t) path =
        SessionTimeoutException (session_timeout_exception_of_yojson value_ path)
    | "sessionUpdate" -> SessionUpdate (live_tail_session_update_of_yojson value_ path)
    | "sessionStart" -> SessionStart (live_tail_session_start_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "StartLiveTailResponseStream" unknown)
+   | unknown -> Unknown_value unknown
     : start_live_tail_response_stream)
 
 let start_live_tail_response_of_yojson tree path =
@@ -1319,7 +1326,7 @@ let standard_unit_of_yojson (tree : t) path =
     | `String "Milliseconds" -> Milliseconds
     | `String "Microseconds" -> Microseconds
     | `String "Seconds" -> Seconds
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StandardUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StandardUnit")
      : standard_unit)
     : standard_unit)
@@ -1352,7 +1359,7 @@ let searched_log_streams_of_yojson tree path =
 let scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL" -> ALL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Scope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Scope")
      : scope)
     : scope)
@@ -1423,8 +1430,7 @@ let s3_table_integration_source_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "S3TableIntegrationSourceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "S3TableIntegrationSourceStatus")
      : s3_table_integration_source_status)
     : s3_table_integration_source_status)
@@ -1479,7 +1485,7 @@ let policy_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOURCE" -> RESOURCE
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyScope")
      : policy_scope)
     : policy_scope)
@@ -1526,7 +1532,7 @@ let resource_config_of_yojson (tree : t) path =
   (match key with
    | "openSearchResourceConfig" ->
        OpenSearchResourceConfig (open_search_resource_config_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ResourceConfig" unknown)
+   | unknown -> Unknown_value unknown
     : resource_config)
 
 let resource_arns_of_yojson tree path = list_of_yojson arn_of_yojson tree path
@@ -1565,15 +1571,19 @@ let entity_rejection_error_type_of_yojson (tree : t) path =
     | `String "InvalidKeyAttributes" -> INVALID_KEY_ATTRIBUTE
     | `String "InvalidTypeValue" -> INVALID_TYPE_VALUE
     | `String "InvalidEntity" -> INVALID_ENTITY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EntityRejectionErrorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityRejectionErrorType")
      : entity_rejection_error_type)
     : entity_rejection_error_type)
 
 let rejected_entity_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ error_type = value_for_key entity_rejection_error_type_of_yojson "errorType" _list path }
+  ({
+     error_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : entity_rejection_error_type)
+         entity_rejection_error_type_of_yojson "errorType" _list path;
+   }
     : rejected_entity_info)
 
 let records_count_of_yojson = long_of_yojson
@@ -1595,7 +1605,7 @@ let query_status_of_yojson (tree : t) path =
     | `String "Complete" -> Complete
     | `String "Running" -> Running
     | `String "Scheduled" -> Scheduled
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueryStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueryStatus")
      : query_status)
     : query_status)
@@ -1949,7 +1959,7 @@ let integration_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "ACTIVE" -> ACTIVE
     | `String "PROVISIONING" -> PROVISIONING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IntegrationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IntegrationStatus")
      : integration_status)
     : integration_status)
@@ -1967,7 +1977,7 @@ let put_integration_response_of_yojson tree path =
 let integration_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "OPENSEARCH" -> OPENSEARCH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IntegrationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IntegrationType")
      : integration_type)
     : integration_type)
@@ -1975,8 +1985,14 @@ let integration_type_of_yojson (tree : t) path =
 let put_integration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     integration_type = value_for_key integration_type_of_yojson "integrationType" _list path;
-     resource_config = value_for_key resource_config_of_yojson "resourceConfig" _list path;
+     integration_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : integration_type)
+         integration_type_of_yojson "integrationType" _list path;
+     resource_config =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_config)
+         resource_config_of_yojson "resourceConfig" _list path;
      integration_name =
        value_for_key_or ~default:"" integration_name_of_yojson "integrationName" _list path;
    }
@@ -1986,7 +2002,7 @@ let index_source_of_yojson (tree : t) path =
   ((match tree with
     | `String "LOG_GROUP" -> LOG_GROUP
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IndexSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IndexSource")
      : index_source)
     : index_source)
@@ -2082,8 +2098,7 @@ let delivery_source_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "INACTIVE" -> INACTIVE
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliverySourceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliverySourceStatus")
      : delivery_source_status)
     : delivery_source_status)
@@ -2091,8 +2106,7 @@ let delivery_source_status_of_yojson (tree : t) path =
 let delivery_source_status_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOURCE_DELETED" -> RESOURCE_DELETED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliverySourceStatusReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliverySourceStatusReason")
      : delivery_source_status_reason)
     : delivery_source_status_reason)
@@ -2149,8 +2163,7 @@ let delivery_destination_type_of_yojson (tree : t) path =
     | `String "FH" -> FH
     | `String "CWL" -> CWL
     | `String "S3" -> S3
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeliveryDestinationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliveryDestinationType")
      : delivery_destination_type)
     : delivery_destination_type)
@@ -2162,7 +2175,7 @@ let output_format_of_yojson (tree : t) path =
     | `String "w3c" -> W3C
     | `String "plain" -> PLAIN
     | `String "json" -> JSON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OutputFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OutputFormat")
      : output_format)
     : output_format)
@@ -2304,7 +2317,7 @@ let policy_type_of_yojson (tree : t) path =
     | `String "FIELD_INDEX_POLICY" -> FIELD_INDEX_POLICY
     | `String "SUBSCRIPTION_FILTER_POLICY" -> SUBSCRIPTION_FILTER_POLICY
     | `String "DATA_PROTECTION_POLICY" -> DATA_PROTECTION_POLICY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PolicyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PolicyType")
      : policy_type)
     : policy_type)
@@ -2341,7 +2354,10 @@ let put_account_policy_request_of_yojson tree path =
      selection_criteria =
        option_of_yojson (value_for_key selection_criteria_of_yojson "selectionCriteria") _list path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     policy_type = value_for_key policy_type_of_yojson "policyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
      policy_document =
        value_for_key_or ~default:"" account_policy_document_of_yojson "policyDocument" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "policyName" _list path;
@@ -2394,7 +2410,7 @@ let order_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "LastEventTime" -> LastEventTime
     | `String "LogStreamName" -> LogStreamName
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OrderBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OrderBy")
      : order_by)
     : order_by)
@@ -2406,8 +2422,7 @@ let open_search_resource_status_type_of_yojson (tree : t) path =
     | `String "ERROR" -> ERROR
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OpenSearchResourceStatusType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OpenSearchResourceStatusType")
      : open_search_resource_status_type)
     : open_search_resource_status_type)
@@ -2748,7 +2763,7 @@ let log_group_class_of_yojson (tree : t) path =
     | `String "DELIVERY" -> DELIVERY
     | `String "INFREQUENT_ACCESS" -> INFREQUENT_ACCESS
     | `String "STANDARD" -> STANDARD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LogGroupClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LogGroupClass")
      : log_group_class)
     : log_group_class)
@@ -2829,8 +2844,7 @@ let anomaly_detector_status_of_yojson (tree : t) path =
     | `String "ANALYZING" -> ANALYZING
     | `String "TRAINING" -> TRAINING
     | `String "INITIALIZING" -> INITIALIZING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AnomalyDetectorStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AnomalyDetectorStatus")
      : anomaly_detector_status)
     : anomaly_detector_status)
@@ -2967,7 +2981,7 @@ let anomaly_of_yojson tree path =
        value_for_key_or ~default:[] pattern_tokens_of_yojson "patternTokens" _list path;
      log_samples = value_for_key_or ~default:[] log_samples_of_yojson "logSamples" _list path;
      histogram = value_for_key_or ~default:[] histogram_of_yojson "histogram" _list path;
-     state = value_for_key state_of_yojson "state" _list path;
+     state = value_for_key_or ~default:(Unknown_value "" : state) state_of_yojson "state" _list path;
      active = value_for_key_or ~default:false boolean__of_yojson "active" _list path;
      description = value_for_key_or ~default:"" description_of_yojson "description" _list path;
      last_seen = value_for_key_or ~default:0L epoch_millis_of_yojson "lastSeen" _list path;
@@ -3055,9 +3069,7 @@ let list_aggregate_log_group_summaries_group_by_of_yojson (tree : t) path =
   ((match tree with
     | `String "DATA_SOURCE_NAME_AND_TYPE" -> DATA_SOURCE_NAME_AND_TYPE
     | `String "DATA_SOURCE_NAME_TYPE_AND_FORMAT" -> DATA_SOURCE_NAME_TYPE_AND_FORMAT
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ListAggregateLogGroupSummariesGroupBy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListAggregateLogGroupSummariesGroupBy")
      : list_aggregate_log_group_summaries_group_by)
     : list_aggregate_log_group_summaries_group_by)
@@ -3071,7 +3083,9 @@ let list_aggregate_log_group_summaries_request_of_yojson tree path =
        option_of_yojson (value_for_key list_log_groups_request_limit_of_yojson "limit") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      group_by =
-       value_for_key list_aggregate_log_group_summaries_group_by_of_yojson "groupBy" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : list_aggregate_log_group_summaries_group_by)
+         list_aggregate_log_group_summaries_group_by_of_yojson "groupBy" _list path;
      data_sources =
        option_of_yojson (value_for_key data_source_filters_of_yojson "dataSources") _list path;
      log_group_name_pattern =
@@ -3297,8 +3311,7 @@ let get_log_object_response_stream_of_yojson (tree : t) path =
    | "InternalStreamingException" ->
        InternalStreamingException (internal_streaming_exception_of_yojson value_ path)
    | "fields" -> Fields (fields_data_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "GetLogObjectResponseStream" unknown)
+   | unknown -> Unknown_value unknown
     : get_log_object_response_stream)
 
 let get_log_object_response_of_yojson tree path =
@@ -3470,7 +3483,7 @@ let integration_details_of_yojson (tree : t) path =
   (match key with
    | "openSearchIntegrationDetails" ->
        OpenSearchIntegrationDetails (open_search_integration_details_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "IntegrationDetails" unknown)
+   | unknown -> Unknown_value unknown
     : integration_details)
 
 let get_integration_response_of_yojson tree path =
@@ -3891,8 +3904,7 @@ let data_protection_status_of_yojson (tree : t) path =
     | `String "ARCHIVED" -> ARCHIVED
     | `String "DELETED" -> DELETED
     | `String "ACTIVATED" -> ACTIVATED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DataProtectionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DataProtectionStatus")
      : data_protection_status)
     : data_protection_status)
@@ -3900,7 +3912,7 @@ let data_protection_status_of_yojson (tree : t) path =
 let inherited_property_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT_DATA_PROTECTION" -> ACCOUNT_DATA_PROTECTION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InheritedProperty" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InheritedProperty")
      : inherited_property)
     : inherited_property)
@@ -4016,7 +4028,7 @@ let import_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "CANCELLED" -> CANCELLED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportStatus")
      : import_status)
     : import_status)
@@ -4090,7 +4102,10 @@ let import_batch_of_yojson tree path =
   ({
      error_message =
        option_of_yojson (value_for_key error_message_of_yojson "errorMessage") _list path;
-     status = value_for_key import_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : import_status)
+         import_status_of_yojson "status" _list path;
      batch_id = value_for_key_or ~default:"" batch_id_of_yojson "batchId" _list path;
    }
     : import_batch)
@@ -4125,7 +4140,7 @@ let index_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FIELD_INDEX" -> FIELD_INDEX
     | `String "FACET" -> FACET
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IndexType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IndexType")
      : index_type)
     : index_type)
@@ -4185,8 +4200,7 @@ let export_task_status_code_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETED" -> COMPLETED
     | `String "CANCELLED" -> CANCELLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportTaskStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportTaskStatusCode")
      : export_task_status_code)
     : export_task_status_code)
@@ -4366,10 +4380,7 @@ let delivery_source_configuration_schema_value_type_of_yojson (tree : t) path =
     | `String "int" -> INT
     | `String "boolean" -> BOOLEAN
     | `String "string" -> STRING
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "DeliverySourceConfigurationSchemaValueType"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeliverySourceConfigurationSchemaValueType")
      : delivery_source_configuration_schema_value_type)
     : delivery_source_configuration_schema_value_type)
@@ -4398,8 +4409,9 @@ let delivery_source_configuration_schema_of_yojson tree path =
        value_for_key_or ~default:"" delivery_source_configuration_schema_field_of_yojson
          "defaultValue" _list path;
      value_type =
-       value_for_key delivery_source_configuration_schema_value_type_of_yojson "valueType" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : delivery_source_configuration_schema_value_type)
+         delivery_source_configuration_schema_value_type_of_yojson "valueType" _list path;
      key_name =
        value_for_key_or ~default:"" delivery_source_configuration_schema_field_of_yojson "keyName"
          _list path;
@@ -4505,7 +4517,10 @@ let describe_account_policies_request_of_yojson tree path =
      account_identifiers =
        option_of_yojson (value_for_key account_ids_of_yojson "accountIdentifiers") _list path;
      policy_name = option_of_yojson (value_for_key policy_name_of_yojson "policyName") _list path;
-     policy_type = value_for_key policy_type_of_yojson "policyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
    }
     : describe_account_policies_request)
 
@@ -4691,7 +4706,10 @@ let delete_data_protection_policy_request_of_yojson tree path =
 let delete_account_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy_type = value_for_key policy_type_of_yojson "policyType" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
      policy_name = value_for_key_or ~default:"" policy_name_of_yojson "policyName" _list path;
    }
     : delete_account_policy_request)
@@ -4732,7 +4750,10 @@ let create_scheduled_query_request_of_yojson tree path =
          (value_for_key scheduled_query_log_group_identifiers_of_yojson "logGroupIdentifiers")
          _list path;
      query_string = value_for_key_or ~default:"" query_string_of_yojson "queryString" _list path;
-     query_language = value_for_key query_language_of_yojson "queryLanguage" _list path;
+     query_language =
+       value_for_key_or
+         ~default:(Unknown_value "" : query_language)
+         query_language_of_yojson "queryLanguage" _list path;
      description =
        option_of_yojson
          (value_for_key scheduled_query_description_of_yojson "description")

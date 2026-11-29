@@ -53,8 +53,7 @@ let no_such_entity_error_code_of_yojson (tree : t) path =
     | `String "ASSESSMENT_RUN_DOES_NOT_EXIST" -> ASSESSMENT_RUN_DOES_NOT_EXIST
     | `String "ASSESSMENT_TEMPLATE_DOES_NOT_EXIST" -> ASSESSMENT_TEMPLATE_DOES_NOT_EXIST
     | `String "ASSESSMENT_TARGET_DOES_NOT_EXIST" -> ASSESSMENT_TARGET_DOES_NOT_EXIST
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NoSuchEntityErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NoSuchEntityErrorCode")
      : no_such_entity_error_code)
     : no_such_entity_error_code)
@@ -63,7 +62,10 @@ let no_such_entity_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      can_retry = value_for_key_or ~default:false bool__of_yojson "canRetry" _list path;
-     error_code = value_for_key no_such_entity_error_code_of_yojson "errorCode" _list path;
+     error_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : no_such_entity_error_code)
+         no_such_entity_error_code_of_yojson "errorCode" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path;
    }
     : no_such_entity_exception)
@@ -128,8 +130,7 @@ let invalid_input_error_code_of_yojson (tree : t) path =
     | `String "INVALID_ASSESSMENT_RUN_ARN" -> INVALID_ASSESSMENT_RUN_ARN
     | `String "INVALID_ASSESSMENT_TEMPLATE_ARN" -> INVALID_ASSESSMENT_TEMPLATE_ARN
     | `String "INVALID_ASSESSMENT_TARGET_ARN" -> INVALID_ASSESSMENT_TARGET_ARN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InvalidInputErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvalidInputErrorCode")
      : invalid_input_error_code)
     : invalid_input_error_code)
@@ -138,7 +139,10 @@ let invalid_input_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      can_retry = value_for_key_or ~default:false bool__of_yojson "canRetry" _list path;
-     error_code = value_for_key invalid_input_error_code_of_yojson "errorCode" _list path;
+     error_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : invalid_input_error_code)
+         invalid_input_error_code_of_yojson "errorCode" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path;
    }
     : invalid_input_exception)
@@ -161,8 +165,7 @@ let access_denied_error_code_of_yojson (tree : t) path =
     | `String "ACCESS_DENIED_TO_ASSESSMENT_RUN" -> ACCESS_DENIED_TO_ASSESSMENT_RUN
     | `String "ACCESS_DENIED_TO_ASSESSMENT_TEMPLATE" -> ACCESS_DENIED_TO_ASSESSMENT_TEMPLATE
     | `String "ACCESS_DENIED_TO_ASSESSMENT_TARGET" -> ACCESS_DENIED_TO_ASSESSMENT_TARGET
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AccessDeniedErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AccessDeniedErrorCode")
      : access_denied_error_code)
     : access_denied_error_code)
@@ -171,7 +174,10 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      can_retry = value_for_key_or ~default:false bool__of_yojson "canRetry" _list path;
-     error_code = value_for_key access_denied_error_code_of_yojson "errorCode" _list path;
+     error_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_denied_error_code)
+         access_denied_error_code_of_yojson "errorCode" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path;
    }
     : access_denied_exception)
@@ -191,7 +197,7 @@ let inspector_event_of_yojson (tree : t) path =
     | `String "ASSESSMENT_RUN_STATE_CHANGED" -> ASSESSMENT_RUN_STATE_CHANGED
     | `String "ASSESSMENT_RUN_COMPLETED" -> ASSESSMENT_RUN_COMPLETED
     | `String "ASSESSMENT_RUN_STARTED" -> ASSESSMENT_RUN_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InspectorEvent" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InspectorEvent")
      : inspector_event)
     : inspector_event)
@@ -200,7 +206,10 @@ let unsubscribe_from_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      topic_arn = value_for_key_or ~default:"" arn_of_yojson "topicArn" _list path;
-     event = value_for_key inspector_event_of_yojson "event" _list path;
+     event =
+       value_for_key_or
+         ~default:(Unknown_value "" : inspector_event)
+         inspector_event_of_yojson "event" _list path;
      resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : unsubscribe_from_event_request)
@@ -253,7 +262,10 @@ let event_subscription_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "subscribedAt" _list path;
-     event = value_for_key inspector_event_of_yojson "event" _list path;
+     event =
+       value_for_key_or
+         ~default:(Unknown_value "" : inspector_event)
+         inspector_event_of_yojson "event" _list path;
    }
     : event_subscription)
 
@@ -277,7 +289,10 @@ let subscribe_to_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      topic_arn = value_for_key_or ~default:"" arn_of_yojson "topicArn" _list path;
-     event = value_for_key inspector_event_of_yojson "event" _list path;
+     event =
+       value_for_key_or
+         ~default:(Unknown_value "" : inspector_event)
+         inspector_event_of_yojson "event" _list path;
      resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : subscribe_to_event_request)
@@ -289,8 +304,7 @@ let limit_exceeded_error_code_of_yojson (tree : t) path =
     | `String "ASSESSMENT_RUN_LIMIT_EXCEEDED" -> ASSESSMENT_RUN_LIMIT_EXCEEDED
     | `String "ASSESSMENT_TEMPLATE_LIMIT_EXCEEDED" -> ASSESSMENT_TEMPLATE_LIMIT_EXCEEDED
     | `String "ASSESSMENT_TARGET_LIMIT_EXCEEDED" -> ASSESSMENT_TARGET_LIMIT_EXCEEDED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LimitExceededErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LimitExceededErrorCode")
      : limit_exceeded_error_code)
     : limit_exceeded_error_code)
@@ -299,7 +313,10 @@ let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      can_retry = value_for_key_or ~default:false bool__of_yojson "canRetry" _list path;
-     error_code = value_for_key limit_exceeded_error_code_of_yojson "errorCode" _list path;
+     error_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : limit_exceeded_error_code)
+         limit_exceeded_error_code_of_yojson "errorCode" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path;
    }
     : limit_exceeded_exception)
@@ -308,7 +325,7 @@ let stop_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "SKIP_EVALUATION" -> SKIP_EVALUATION
     | `String "START_EVALUATION" -> START_EVALUATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StopAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StopAction")
      : stop_action)
     : stop_action)
@@ -343,8 +360,7 @@ let invalid_cross_account_role_error_code_of_yojson (tree : t) path =
     | `String "ROLE_DOES_NOT_HAVE_CORRECT_POLICY" -> ROLE_DOES_NOT_HAVE_CORRECT_POLICY
     | `String "ROLE_DOES_NOT_EXIST_OR_INVALID_TRUST_RELATIONSHIP" ->
         ROLE_DOES_NOT_EXIST_OR_INVALID_TRUST_RELATIONSHIP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InvalidCrossAccountRoleErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvalidCrossAccountRoleErrorCode")
      : invalid_cross_account_role_error_code)
     : invalid_cross_account_role_error_code)
@@ -354,7 +370,9 @@ let invalid_cross_account_role_exception_of_yojson tree path =
   ({
      can_retry = value_for_key_or ~default:false bool__of_yojson "canRetry" _list path;
      error_code =
-       value_for_key invalid_cross_account_role_error_code_of_yojson "errorCode" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : invalid_cross_account_role_error_code)
+         invalid_cross_account_role_error_code_of_yojson "errorCode" _list path;
      message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path;
    }
     : invalid_cross_account_role_exception)
@@ -391,7 +409,7 @@ let severity_of_yojson (tree : t) path =
     | `String "High" -> HIGH
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Severity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Severity")
      : severity)
     : severity)
@@ -423,7 +441,7 @@ let scope_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RULES_PACKAGE_ARN" -> RULES_PACKAGE_ARN
     | `String "INSTANCE_ID" -> INSTANCE_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScopeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScopeType")
      : scope_type)
     : scope_type)
@@ -483,7 +501,7 @@ let report_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "FULL" -> FULL
     | `String "FINDING" -> FINDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportType")
      : report_type)
     : report_type)
@@ -493,7 +511,7 @@ let report_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "FAILED" -> FAILED
     | `String "WORK_IN_PROGRESS" -> WORK_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportStatus")
      : report_status)
     : report_status)
@@ -502,7 +520,7 @@ let report_file_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "PDF" -> PDF
     | `String "HTML" -> HTML
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportFileFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportFileFormat")
      : report_file_format)
     : report_file_format)
@@ -515,7 +533,7 @@ let failed_item_error_code_of_yojson (tree : t) path =
     | `String "ITEM_DOES_NOT_EXIST" -> ITEM_DOES_NOT_EXIST
     | `String "DUPLICATE_ARN" -> DUPLICATE_ARN
     | `String "INVALID_ARN" -> INVALID_ARN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FailedItemErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FailedItemErrorCode")
      : failed_item_error_code)
     : failed_item_error_code)
@@ -524,7 +542,10 @@ let failed_item_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retryable = value_for_key_or ~default:false bool__of_yojson "retryable" _list path;
-     failure_code = value_for_key failed_item_error_code_of_yojson "failureCode" _list path;
+     failure_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : failed_item_error_code)
+         failed_item_error_code_of_yojson "failureCode" _list path;
    }
     : failed_item_details)
 
@@ -570,7 +591,7 @@ let preview_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "COMPLETED" -> COMPLETED
     | `String "WORK_IN_PROGRESS" -> WORK_IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PreviewStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PreviewStatus")
      : preview_status)
     : preview_status)
@@ -588,7 +609,7 @@ let agent_health_of_yojson (tree : t) path =
     | `String "UNKNOWN" -> UNKNOWN
     | `String "UNHEALTHY" -> UNHEALTHY
     | `String "HEALTHY" -> HEALTHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AgentHealth" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgentHealth")
      : agent_health)
     : agent_health)
@@ -674,7 +695,7 @@ let message_of_yojson = string_of_yojson
 let locale_of_yojson (tree : t) path =
   ((match tree with
     | `String "EN_US" -> EN_US
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Locale" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Locale")
      : locale)
     : locale)
@@ -913,7 +934,7 @@ let assessment_run_state_of_yojson (tree : t) path =
     | `String "START_DATA_COLLECTION_IN_PROGRESS" -> START_DATA_COLLECTION_IN_PROGRESS
     | `String "START_DATA_COLLECTION_PENDING" -> START_DATA_COLLECTION_PENDING
     | `String "CREATED" -> CREATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssessmentRunState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssessmentRunState")
      : assessment_run_state)
     : assessment_run_state)
@@ -964,7 +985,7 @@ let agent_health_code_of_yojson (tree : t) path =
     | `String "SHUTDOWN" -> SHUTDOWN
     | `String "RUNNING" -> RUNNING
     | `String "IDLE" -> IDLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AgentHealthCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AgentHealthCode")
      : agent_health_code)
     : agent_health_code)
@@ -978,8 +999,14 @@ let assessment_run_agent_of_yojson tree path =
        option_of_yojson (value_for_key auto_scaling_group_of_yojson "autoScalingGroup") _list path;
      agent_health_details =
        option_of_yojson (value_for_key message_of_yojson "agentHealthDetails") _list path;
-     agent_health_code = value_for_key agent_health_code_of_yojson "agentHealthCode" _list path;
-     agent_health = value_for_key agent_health_of_yojson "agentHealth" _list path;
+     agent_health_code =
+       value_for_key_or
+         ~default:(Unknown_value "" : agent_health_code)
+         agent_health_code_of_yojson "agentHealthCode" _list path;
+     agent_health =
+       value_for_key_or
+         ~default:(Unknown_value "" : agent_health)
+         agent_health_of_yojson "agentHealth" _list path;
      assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
      agent_id = value_for_key_or ~default:"" agent_id_of_yojson "agentId" _list path;
    }
@@ -1073,7 +1100,10 @@ let get_exclusions_preview_response_of_yojson tree path =
        option_of_yojson
          (value_for_key exclusion_preview_list_of_yojson "exclusionPreviews")
          _list path;
-     preview_status = value_for_key preview_status_of_yojson "previewStatus" _list path;
+     preview_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : preview_status)
+         preview_status_of_yojson "previewStatus" _list path;
    }
     : get_exclusions_preview_response)
 
@@ -1109,15 +1139,24 @@ let get_assessment_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      url = option_of_yojson (value_for_key url_of_yojson "url") _list path;
-     status = value_for_key report_status_of_yojson "status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : report_status)
+         report_status_of_yojson "status" _list path;
    }
     : get_assessment_report_response)
 
 let get_assessment_report_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     report_type = value_for_key report_type_of_yojson "reportType" _list path;
-     report_file_format = value_for_key report_file_format_of_yojson "reportFileFormat" _list path;
+     report_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : report_type)
+         report_type_of_yojson "reportType" _list path;
+     report_file_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : report_file_format)
+         report_file_format_of_yojson "reportFileFormat" _list path;
      assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
    }
     : get_assessment_report_request)
@@ -1162,7 +1201,7 @@ let describe_resource_groups_request_of_yojson tree path =
 let asset_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ec2-instance" -> EC2_INSTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssetType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssetType")
      : asset_type)
     : asset_type)
@@ -1392,7 +1431,10 @@ let assessment_rules_package_arn_list_of_yojson tree path = list_of_yojson arn_o
 let assessment_run_state_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state = value_for_key assessment_run_state_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : assessment_run_state)
+         assessment_run_state_of_yojson "state" _list path;
      state_changed_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1409,9 +1451,7 @@ let assessment_run_notification_sns_status_code_of_yojson (tree : t) path =
     | `String "ACCESS_DENIED" -> ACCESS_DENIED
     | `String "TOPIC_DOES_NOT_EXIST" -> TOPIC_DOES_NOT_EXIST
     | `String "SUCCESS" -> SUCCESS
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "AssessmentRunNotificationSnsStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssessmentRunNotificationSnsStatusCode")
      : assessment_run_notification_sns_status_code)
     : assessment_run_notification_sns_status_code)
@@ -1426,7 +1466,10 @@ let assessment_run_notification_of_yojson tree path =
      sns_topic_arn = option_of_yojson (value_for_key arn_of_yojson "snsTopicArn") _list path;
      error = value_for_key_or ~default:false bool__of_yojson "error" _list path;
      message = option_of_yojson (value_for_key message_of_yojson "message") _list path;
-     event = value_for_key inspector_event_of_yojson "event" _list path;
+     event =
+       value_for_key_or
+         ~default:(Unknown_value "" : inspector_event)
+         inspector_event_of_yojson "event" _list path;
      date =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1473,7 +1516,10 @@ let assessment_run_of_yojson tree path =
          _list path;
      duration_in_seconds =
        value_for_key_or ~default:0 assessment_run_duration_of_yojson "durationInSeconds" _list path;
-     state = value_for_key assessment_run_state_of_yojson "state" _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : assessment_run_state)
+         assessment_run_state_of_yojson "state" _list path;
      assessment_template_arn =
        value_for_key_or ~default:"" arn_of_yojson "assessmentTemplateArn" _list path;
      name = value_for_key_or ~default:"" assessment_run_name_of_yojson "name" _list path;

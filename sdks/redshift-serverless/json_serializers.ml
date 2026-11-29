@@ -7,6 +7,7 @@ let workgroup_status_to_yojson (x : workgroup_status) =
   | AVAILABLE -> `String "AVAILABLE"
   | MODIFYING -> `String "MODIFYING"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let workgroup_name_to_yojson = string_to_yojson
 let workgroup_name_list_to_yojson tree = list_to_yojson workgroup_name_to_yojson tree
@@ -75,7 +76,10 @@ let vpc_ids_to_yojson tree =
 let ip_address_type_to_yojson = string_to_yojson
 
 let performance_target_status_to_yojson (x : performance_target_status) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let performance_target_to_yojson (x : performance_target) =
   assoc_to_yojson
@@ -162,18 +166,21 @@ let usage_limit_usage_type_to_yojson (x : usage_limit_usage_type) =
   match x with
   | SERVERLESS_COMPUTE -> `String "serverless-compute"
   | CROSS_REGION_DATASHARING -> `String "cross-region-datasharing"
+  | Unknown_value v -> `String v
 
 let usage_limit_period_to_yojson (x : usage_limit_period) =
   match x with
   | DAILY -> `String "daily"
   | WEEKLY -> `String "weekly"
   | MONTHLY -> `String "monthly"
+  | Unknown_value v -> `String v
 
 let usage_limit_breach_action_to_yojson (x : usage_limit_breach_action) =
   match x with
   | LOG -> `String "log"
   | EMIT_METRIC -> `String "emit-metric"
   | DEACTIVATE -> `String "deactivate"
+  | Unknown_value v -> `String v
 
 let usage_limit_to_yojson (x : usage_limit) =
   assoc_to_yojson
@@ -279,6 +286,7 @@ let snapshot_status_to_yojson (x : snapshot_status) =
   | CANCELLED -> `String "CANCELLED"
   | FAILED -> `String "FAILED"
   | COPYING -> `String "COPYING"
+  | Unknown_value v -> `String v
 
 let kms_key_id_to_yojson = string_to_yojson
 
@@ -417,6 +425,7 @@ let schedule_to_yojson (x : schedule) =
         [
           ("at", Some (Smaws_Lib.Smithy_api.Json_serializers.timestamp_epoch_seconds_to_yojson arg));
         ]
+  | Unknown_value _ -> Stdlib.invalid_arg "schedule: Unknown_value has no value to serialise"
 
 let next_invocations_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.timestamp_epoch_seconds_to_yojson tree
@@ -424,7 +433,10 @@ let next_invocations_list_to_yojson tree =
 let iam_role_arn_to_yojson = string_to_yojson
 
 let state_to_yojson (x : state) =
-  match x with ACTIVE -> `String "ACTIVE" | DISABLED -> `String "DISABLED"
+  match x with
+  | ACTIVE -> `String "ACTIVE"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let snapshot_name_prefix_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
@@ -453,6 +465,7 @@ let target_action_to_yojson (x : target_action) =
   | CreateSnapshot arg ->
       assoc_to_yojson
         [ ("createSnapshot", Some (create_snapshot_schedule_action_parameters_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "target_action: Unknown_value has no value to serialise"
 
 let scheduled_action_response_to_yojson (x : scheduled_action_response) =
   assoc_to_yojson
@@ -511,6 +524,7 @@ let log_export_to_yojson (x : log_export) =
   | USER_ACTIVITY_LOG -> `String "useractivitylog"
   | USER_LOG -> `String "userlog"
   | CONNECTION_LOG -> `String "connectionlog"
+  | Unknown_value v -> `String v
 
 let log_export_list_to_yojson tree = list_to_yojson log_export_to_yojson tree
 
@@ -519,6 +533,7 @@ let namespace_status_to_yojson (x : namespace_status) =
   | AVAILABLE -> `String "AVAILABLE"
   | MODIFYING -> `String "MODIFYING"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let namespace_to_yojson (x : namespace) =
   assoc_to_yojson
@@ -594,12 +609,18 @@ let update_lakehouse_configuration_response_to_yojson (x : update_lakehouse_conf
     ]
 
 let lakehouse_registration_to_yojson (x : lakehouse_registration) =
-  match x with REGISTER -> `String "Register" | DEREGISTER -> `String "Deregister"
+  match x with
+  | REGISTER -> `String "Register"
+  | DEREGISTER -> `String "Deregister"
+  | Unknown_value v -> `String v
 
 let catalog_name_string_to_yojson = string_to_yojson
 
 let lakehouse_idc_registration_to_yojson (x : lakehouse_idc_registration) =
-  match x with ASSOCIATE -> `String "Associate" | DISASSOCIATE -> `String "Disassociate"
+  match x with
+  | ASSOCIATE -> `String "Associate"
+  | DISASSOCIATE -> `String "Disassociate"
+  | Unknown_value v -> `String v
 
 let update_lakehouse_configuration_request_to_yojson (x : update_lakehouse_configuration_request) =
   assoc_to_yojson
@@ -927,7 +948,10 @@ let charge_to_yojson = double_to_yojson
 let currency_code_to_yojson = string_to_yojson
 
 let offering_type_to_yojson (x : offering_type) =
-  match x with ALL_UPFRONT -> `String "ALL_UPFRONT" | NO_UPFRONT -> `String "NO_UPFRONT"
+  match x with
+  | ALL_UPFRONT -> `String "ALL_UPFRONT"
+  | NO_UPFRONT -> `String "NO_UPFRONT"
+  | Unknown_value v -> `String v
 
 let reservation_offering_to_yojson (x : reservation_offering) =
   assoc_to_yojson
@@ -1182,6 +1206,7 @@ let managed_workgroup_status_to_yojson (x : managed_workgroup_status) =
   | MODIFYING -> `String "MODIFYING"
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let managed_workgroup_list_item_to_yojson (x : managed_workgroup_list_item) =
   assoc_to_yojson

@@ -85,6 +85,7 @@ type nonrec xks_proxy_incorrect_authentication_credential_exception = {
 type nonrec xks_proxy_connectivity_type =
   | VPC_ENDPOINT_SERVICE [@ocaml.doc ""]
   | PUBLIC_ENDPOINT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec xks_proxy_authentication_access_key_id_type = string [@@ocaml.doc ""]
@@ -193,6 +194,7 @@ type nonrec wrapping_key_spec =
   | RSA_4096 [@ocaml.doc ""]
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_id_type = string [@@ocaml.doc ""]
@@ -213,6 +215,7 @@ type nonrec signing_algorithm_spec =
   | RSASSA_PSS_SHA_512 [@ocaml.doc ""]
   | RSASSA_PSS_SHA_384 [@ocaml.doc ""]
   | RSASSA_PSS_SHA_256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verify_response = {
@@ -238,6 +241,7 @@ type nonrec message_type =
   | EXTERNAL_MU [@ocaml.doc ""]
   | DIGEST [@ocaml.doc ""]
   | RAW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ciphertext_type = bytes [@@ocaml.doc ""]
@@ -345,6 +349,7 @@ type nonrec mac_algorithm_spec =
   | HMAC_SHA_384 [@ocaml.doc ""]
   | HMAC_SHA_256 [@ocaml.doc ""]
   | HMAC_SHA_224 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec verify_mac_response = {
@@ -972,6 +977,7 @@ type nonrec key_state =
   | Disabled [@ocaml.doc ""]
   | Enabled [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pending_window_in_days_type = int [@@ocaml.doc ""]
@@ -1148,6 +1154,7 @@ type nonrec key_usage_type =
   | GENERATE_VERIFY_MAC [@ocaml.doc ""]
   | ENCRYPT_DECRYPT [@ocaml.doc ""]
   | SIGN_VERIFY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec origin_type =
@@ -1155,14 +1162,20 @@ type nonrec origin_type =
   | AWS_CLOUDHSM [@ocaml.doc ""]
   | EXTERNAL [@ocaml.doc ""]
   | AWS_KMS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec expiration_model_type =
   | KEY_MATERIAL_DOES_NOT_EXPIRE [@ocaml.doc ""]
   | KEY_MATERIAL_EXPIRES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec key_manager_type = CUSTOMER [@ocaml.doc ""] | AWS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_manager_type =
+  | CUSTOMER [@ocaml.doc ""]
+  | AWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec customer_master_key_spec =
   | SM2 [@ocaml.doc ""]
@@ -1178,6 +1191,7 @@ type nonrec customer_master_key_spec =
   | RSA_4096 [@ocaml.doc ""]
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_spec =
@@ -1198,6 +1212,7 @@ type nonrec key_spec =
   | RSA_4096 [@ocaml.doc ""]
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_algorithm_spec =
@@ -1205,17 +1220,24 @@ type nonrec encryption_algorithm_spec =
   | RSAES_OAEP_SHA_256 [@ocaml.doc ""]
   | RSAES_OAEP_SHA_1 [@ocaml.doc ""]
   | SYMMETRIC_DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec encryption_algorithm_spec_list = encryption_algorithm_spec list [@@ocaml.doc ""]
 
 type nonrec signing_algorithm_spec_list = signing_algorithm_spec list [@@ocaml.doc ""]
 
-type nonrec key_agreement_algorithm_spec = ECDH [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_agreement_algorithm_spec =
+  | ECDH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec key_agreement_algorithm_spec_list = key_agreement_algorithm_spec list [@@ocaml.doc ""]
 
-type nonrec multi_region_key_type = REPLICA [@ocaml.doc ""] | PRIMARY [@ocaml.doc ""]
+type nonrec multi_region_key_type =
+  | REPLICA [@ocaml.doc ""]
+  | PRIMARY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec multi_region_key = {
@@ -1586,7 +1608,10 @@ type nonrec encryption_context_key = string [@@ocaml.doc ""]
 type nonrec encryption_context_type = (encryption_context_key * encryption_context_value) list
 [@@ocaml.doc ""]
 
-type nonrec dry_run_modifier_type = IGNORE_CIPHERTEXT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec dry_run_modifier_type =
+  | IGNORE_CIPHERTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec dry_run_modifier_list = dry_run_modifier_type list [@@ocaml.doc ""]
 
@@ -1809,6 +1834,7 @@ type nonrec grant_operation =
   | GenerateDataKey [@ocaml.doc ""]
   | Encrypt [@ocaml.doc ""]
   | Decrypt [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec grant_operation_list = grant_operation list [@@ocaml.doc ""]
@@ -2064,7 +2090,10 @@ type nonrec list_keys_request = {
 
 type nonrec key_material_description_type = string [@@ocaml.doc ""]
 
-type nonrec import_state = PENDING_IMPORT [@ocaml.doc ""] | IMPORTED [@ocaml.doc ""]
+type nonrec import_state =
+  | PENDING_IMPORT [@ocaml.doc ""]
+  | IMPORTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_material_state =
@@ -2072,9 +2101,14 @@ type nonrec key_material_state =
   | PENDING_ROTATION [@ocaml.doc ""]
   | CURRENT [@ocaml.doc ""]
   | NON_CURRENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec rotation_type = ON_DEMAND [@ocaml.doc ""] | AUTOMATIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rotation_type =
+  | ON_DEMAND [@ocaml.doc ""]
+  | AUTOMATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rotations_list_entry = {
   rotation_type : rotation_type option;
@@ -2160,6 +2194,7 @@ type nonrec list_key_rotations_response = {
 type nonrec include_key_material =
   | ROTATIONS_ONLY [@ocaml.doc ""]
   | ALL_KEY_MATERIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_key_rotations_request = {
@@ -2375,7 +2410,10 @@ type nonrec import_key_material_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec import_type = EXISTING_KEY_MATERIAL [@ocaml.doc ""] | NEW_KEY_MATERIAL [@ocaml.doc ""]
+type nonrec import_type =
+  | EXISTING_KEY_MATERIAL [@ocaml.doc ""]
+  | NEW_KEY_MATERIAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_key_material_request = {
@@ -2572,6 +2610,7 @@ type nonrec algorithm_spec =
   | RSAES_OAEP_SHA_256 [@ocaml.doc ""]
   | RSAES_OAEP_SHA_1 [@ocaml.doc ""]
   | RSAES_PKCS1_V1_5 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_parameters_for_import_request = {
@@ -2693,6 +2732,7 @@ type nonrec key_last_usage_tracking_operation =
   | Encrypt [@ocaml.doc ""]
   | DeriveSharedSecret [@ocaml.doc ""]
   | Decrypt [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_trail_event_id_type = string [@@ocaml.doc ""]
@@ -2775,7 +2815,10 @@ type nonrec generate_random_response = {
 
 type nonrec number_of_bytes_type = int [@@ocaml.doc ""]
 
-type nonrec key_encryption_mechanism = RSAES_OAEP_SHA_256 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec key_encryption_mechanism =
+  | RSAES_OAEP_SHA_256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec attestation_document_type = bytes [@@ocaml.doc ""]
 
@@ -2901,7 +2944,11 @@ type nonrec generate_data_key_without_plaintext_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec data_key_spec = AES_128 [@ocaml.doc ""] | AES_256 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_key_spec =
+  | AES_128 [@ocaml.doc ""]
+  | AES_256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec generate_data_key_without_plaintext_request = {
   dry_run : nullable_boolean_type option;
@@ -2973,6 +3020,7 @@ type nonrec data_key_pair_spec =
   | RSA_4096 [@ocaml.doc ""]
   | RSA_3072 [@ocaml.doc ""]
   | RSA_2048 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec generate_data_key_pair_without_plaintext_response = {
@@ -3521,6 +3569,7 @@ type nonrec connection_state_type =
   | FAILED [@ocaml.doc ""]
   | CONNECTING [@ocaml.doc ""]
   | CONNECTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec connection_error_code_type =
@@ -3542,11 +3591,13 @@ type nonrec connection_error_code_type =
   | NETWORK_ERRORS [@ocaml.doc ""]
   | CLUSTER_NOT_FOUND [@ocaml.doc ""]
   | INVALID_CREDENTIALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_key_store_type =
   | EXTERNAL_KEY_STORE [@ocaml.doc ""]
   | AWS_CLOUDHSM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec custom_key_stores_list_entry = {

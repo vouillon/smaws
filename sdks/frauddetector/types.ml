@@ -46,6 +46,7 @@ type nonrec model_type_enum =
   | ACCOUNT_TAKEOVER_INSIGHTS [@ocaml.doc ""]
   | TRANSACTION_FRAUD_INSIGHTS [@ocaml.doc ""]
   | ONLINE_FRAUD_INSIGHTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec float_version_string = string [@@ocaml.doc ""]
@@ -53,6 +54,7 @@ type nonrec float_version_string = string [@@ocaml.doc ""]
 type nonrec training_data_source_enum =
   | INGESTED_EVENTS [@ocaml.doc ""]
   | EXTERNAL_EVENTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_of_strings = string_ list [@@ocaml.doc ""]
@@ -64,6 +66,7 @@ type nonrec unlabeled_events_treatment =
   | LEGIT [@ocaml.doc ""]
   | FRAUD [@ocaml.doc ""]
   | IGNORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec label_schema = {
@@ -502,7 +505,11 @@ type nonrec event_types_max_results = int [@@ocaml.doc ""]
 
 type nonrec non_empty_list_of_strings = string_ list [@@ocaml.doc ""]
 
-type nonrec event_ingestion = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec event_ingestion =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -581,12 +588,14 @@ type nonrec data_type =
   | FLOAT [@ocaml.doc ""]
   | INTEGER [@ocaml.doc ""]
   | STRING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec data_source =
   | EXTERNAL_MODEL_SCORE [@ocaml.doc ""]
   | MODEL_SCORE [@ocaml.doc ""]
   | EVENT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec variable = {
@@ -689,7 +698,10 @@ type nonrec update_rule_version_result = {
 }
 [@@ocaml.doc ""]
 
-type nonrec language = DETECTORPL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec language =
+  | DETECTORPL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_rule_version_request = {
   tags : tag_list option; [@ocaml.doc "The tags to assign to the rule version."]
@@ -715,6 +727,7 @@ type nonrec model_version_status =
   | TRAINING_CANCELLED [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_model_version_status_request = {
@@ -769,6 +782,7 @@ type nonrec list_update_mode =
   | REMOVE [@ocaml.doc ""]
   | APPEND [@ocaml.doc ""]
   | REPLACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_list_request = {
@@ -816,6 +830,7 @@ type nonrec detector_version_status =
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | DRAFT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_detector_version_status_request = {
@@ -840,7 +855,10 @@ type nonrec model_version = {
 
 type nonrec list_of_model_versions = model_version list [@@ocaml.doc ""]
 
-type nonrec rule_execution_mode = FIRST_MATCHED [@ocaml.doc ""] | ALL_MATCHED [@ocaml.doc ""]
+type nonrec rule_execution_mode =
+  | FIRST_MATCHED [@ocaml.doc ""]
+  | ALL_MATCHED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_detector_version_request = {
@@ -986,9 +1004,16 @@ type nonrec put_kms_encryption_key_request = {
 
 type nonrec put_external_model_result = unit [@@ocaml.doc ""]
 
-type nonrec model_source = SAGEMAKER [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_source =
+  | SAGEMAKER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec model_input_data_format = JSON [@ocaml.doc ""] | CSV [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec model_input_data_format =
+  | JSON [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec model_input_configuration = {
   csv_input_template : model_input_template option;
@@ -1010,7 +1035,10 @@ type nonrec model_input_configuration = {
 }
 [@@ocaml.doc "The Amazon SageMaker model input configuration."]
 
-type nonrec model_output_data_format = JSONLINES [@ocaml.doc ""] | CSV [@ocaml.doc ""]
+type nonrec model_output_data_format =
+  | JSONLINES [@ocaml.doc ""]
+  | CSV [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec json_key_to_variable_map = (string_ * string_) list [@@ocaml.doc ""]
@@ -1029,7 +1057,10 @@ type nonrec model_output_configuration = {
 }
 [@@ocaml.doc "Provides the Amazon Sagemaker model output configuration."]
 
-type nonrec model_endpoint_status = DISSOCIATED [@ocaml.doc ""] | ASSOCIATED [@ocaml.doc ""]
+type nonrec model_endpoint_status =
+  | DISSOCIATED [@ocaml.doc ""]
+  | ASSOCIATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec put_external_model_request = {
@@ -1752,6 +1783,7 @@ type nonrec async_job_status =
   | CANCEL_IN_PROGRESS [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | IN_PROGRESS_INITIALIZING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_delete_events_by_event_type_status_result = {

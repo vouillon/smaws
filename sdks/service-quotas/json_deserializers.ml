@@ -11,7 +11,7 @@ let opt_in_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "NotifyAndAdjust" -> NotifyAndAdjust
     | `String "NotifyOnly" -> NotifyOnly
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OptInType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OptInType")
      : opt_in_type)
     : opt_in_type)
@@ -139,7 +139,7 @@ let report_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportStatus")
      : report_status)
     : report_status)
@@ -171,7 +171,7 @@ let start_auto_management_response_of_yojson tree path =
 let opt_in_level_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OptInLevel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OptInLevel")
      : opt_in_level)
     : opt_in_level)
@@ -183,8 +183,14 @@ let start_auto_management_request_of_yojson tree path =
        option_of_yojson (value_for_key exclusion_list_of_yojson "ExclusionList") _list path;
      notification_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "NotificationArn") _list path;
-     opt_in_type = value_for_key opt_in_type_of_yojson "OptInType" _list path;
-     opt_in_level = value_for_key opt_in_level_of_yojson "OptInLevel" _list path;
+     opt_in_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : opt_in_type)
+         opt_in_type_of_yojson "OptInType" _list path;
+     opt_in_level =
+       value_for_key_or
+         ~default:(Unknown_value "" : opt_in_level)
+         opt_in_level_of_yojson "OptInLevel" _list path;
    }
     : start_auto_management_request)
 
@@ -213,7 +219,7 @@ let request_id_of_yojson = string_of_yojson
 let request_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "AutomaticManagement" -> AutomaticManagement
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RequestType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RequestType")
      : request_type)
     : request_type)
@@ -234,7 +240,7 @@ let request_status_of_yojson (tree : t) path =
     | `String "APPROVED" -> APPROVED
     | `String "CASE_OPENED" -> CASE_OPENED
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RequestStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RequestStatus")
      : request_status)
     : request_status)
@@ -250,7 +256,7 @@ let applied_level_enum_of_yojson (tree : t) path =
     | `String "ALL" -> ALL
     | `String "RESOURCE" -> RESOURCE
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AppliedLevelEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AppliedLevelEnum")
      : applied_level_enum)
     : applied_level_enum)
@@ -259,7 +265,7 @@ let quota_context_scope_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT" -> ACCOUNT
     | `String "RESOURCE" -> RESOURCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QuotaContextScope" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QuotaContextScope")
      : quota_context_scope)
     : quota_context_scope)
@@ -470,7 +476,7 @@ let period_unit_of_yojson (tree : t) path =
     | `String "SECOND" -> SECOND
     | `String "MILLISECOND" -> MILLISECOND
     | `String "MICROSECOND" -> MICROSECOND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PeriodUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PeriodUnit")
      : period_unit)
     : period_unit)
@@ -489,7 +495,7 @@ let error_code_of_yojson (tree : t) path =
     | `String "DEPENDENCY_SERVICE_ERROR" -> DEPENDENCY_SERVICE_ERROR
     | `String "DEPENDENCY_THROTTLING_ERROR" -> DEPENDENCY_THROTTLING_ERROR
     | `String "DEPENDENCY_ACCESS_DENIED_ERROR" -> DEPENDENCY_ACCESS_DENIED_ERROR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ErrorCode")
      : error_code)
     : error_code)
@@ -784,7 +790,7 @@ let opt_in_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "ENABLED" -> ENABLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OptInStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OptInStatus")
      : opt_in_status)
     : opt_in_status)
@@ -829,9 +835,7 @@ let service_quota_template_association_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISASSOCIATED" -> DISASSOCIATED
     | `String "ASSOCIATED" -> ASSOCIATED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ServiceQuotaTemplateAssociationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ServiceQuotaTemplateAssociationStatus")
      : service_quota_template_association_status)
     : service_quota_template_association_status)

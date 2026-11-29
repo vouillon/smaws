@@ -19,8 +19,7 @@ let traffic_policy_name_of_yojson = string_of_yojson
 let ingress_string_email_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECIPIENT" -> RECIPIENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressStringEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressStringEmailAttribute")
      : ingress_string_email_attribute)
     : ingress_string_email_attribute)
@@ -41,8 +40,7 @@ let ingress_string_to_evaluate_of_yojson (tree : t) path =
   (match key with
    | "Analysis" -> Analysis (ingress_analysis_of_yojson value_ path)
    | "Attribute" -> Attribute (ingress_string_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "IngressStringToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_string_to_evaluate)
 
 let ingress_string_operator_of_yojson (tree : t) path =
@@ -52,8 +50,7 @@ let ingress_string_operator_of_yojson (tree : t) path =
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressStringOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressStringOperator")
      : ingress_string_operator)
     : ingress_string_operator)
@@ -65,16 +62,21 @@ let ingress_string_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] string_list_of_yojson "Values" _list path;
-     operator = value_for_key ingress_string_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key ingress_string_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_string_operator)
+         ingress_string_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_string_to_evaluate)
+         ingress_string_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : ingress_string_expression)
 
 let ingress_ipv4_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "SENDER_IP" -> SENDER_IP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressIpv4Attribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressIpv4Attribute")
      : ingress_ipv4_attribute)
     : ingress_ipv4_attribute)
@@ -83,14 +85,14 @@ let ingress_ip_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_ipv4_attribute_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "IngressIpToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_ip_to_evaluate)
 
 let ingress_ip_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_CIDR_MATCHES" -> NOT_CIDR_MATCHES
     | `String "CIDR_MATCHES" -> CIDR_MATCHES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngressIpOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressIpOperator")
      : ingress_ip_operator)
     : ingress_ip_operator)
@@ -102,16 +104,21 @@ let ingress_ipv4_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] ipv4_cidrs_of_yojson "Values" _list path;
-     operator = value_for_key ingress_ip_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key ingress_ip_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_ip_operator)
+         ingress_ip_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_ip_to_evaluate)
+         ingress_ip_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : ingress_ipv4_expression)
 
 let ingress_ipv6_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "SENDER_IPV6" -> SENDER_IPV6
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressIpv6Attribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressIpv6Attribute")
      : ingress_ipv6_attribute)
     : ingress_ipv6_attribute)
@@ -120,8 +127,7 @@ let ingress_ipv6_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_ipv6_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "IngressIpv6ToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_ipv6_to_evaluate)
 
 let ipv6_cidr_of_yojson = string_of_yojson
@@ -131,15 +137,21 @@ let ingress_ipv6_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] ipv6_cidrs_of_yojson "Values" _list path;
-     operator = value_for_key ingress_ip_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key ingress_ipv6_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_ip_operator)
+         ingress_ip_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_ipv6_to_evaluate)
+         ingress_ipv6_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : ingress_ipv6_expression)
 
 let ingress_tls_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "TLS_PROTOCOL" -> TLS_PROTOCOL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngressTlsAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressTlsAttribute")
      : ingress_tls_attribute)
     : ingress_tls_attribute)
@@ -148,16 +160,14 @@ let ingress_tls_protocol_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_tls_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "IngressTlsProtocolToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_tls_protocol_to_evaluate)
 
 let ingress_tls_protocol_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "IS" -> IS
     | `String "MINIMUM_TLS_VERSION" -> MINIMUM_TLS_VERSION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressTlsProtocolOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressTlsProtocolOperator")
      : ingress_tls_protocol_operator)
     : ingress_tls_protocol_operator)
@@ -166,8 +176,7 @@ let ingress_tls_protocol_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "TLS1_3" -> TLS1_3
     | `String "TLS1_2" -> TLS1_2
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressTlsProtocolAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressTlsProtocolAttribute")
      : ingress_tls_protocol_attribute)
     : ingress_tls_protocol_attribute)
@@ -175,17 +184,25 @@ let ingress_tls_protocol_attribute_of_yojson (tree : t) path =
 let ingress_tls_protocol_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key ingress_tls_protocol_attribute_of_yojson "Value" _list path;
-     operator = value_for_key ingress_tls_protocol_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key ingress_tls_protocol_to_evaluate_of_yojson "Evaluate" _list path;
+     value =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_tls_protocol_attribute)
+         ingress_tls_protocol_attribute_of_yojson "Value" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_tls_protocol_operator)
+         ingress_tls_protocol_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_tls_protocol_to_evaluate)
+         ingress_tls_protocol_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : ingress_tls_protocol_expression)
 
 let ingress_address_list_email_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECIPIENT" -> RECIPIENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressAddressListEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressAddressListEmailAttribute")
      : ingress_address_list_email_attribute)
     : ingress_address_list_email_attribute)
@@ -201,7 +218,10 @@ let ingress_is_in_address_list_of_yojson tree path =
      address_lists =
        value_for_key_or ~default:[] ingress_address_list_arn_list_of_yojson "AddressLists" _list
          path;
-     attribute = value_for_key ingress_address_list_email_attribute_of_yojson "Attribute" _list path;
+     attribute =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_address_list_email_attribute)
+         ingress_address_list_email_attribute_of_yojson "Attribute" _list path;
    }
     : ingress_is_in_address_list)
 
@@ -210,16 +230,14 @@ let ingress_boolean_to_evaluate_of_yojson (tree : t) path =
   (match key with
    | "IsInAddressList" -> IsInAddressList (ingress_is_in_address_list_of_yojson value_ path)
    | "Analysis" -> Analysis (ingress_analysis_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "IngressBooleanToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_boolean_to_evaluate)
 
 let ingress_boolean_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "IS_FALSE" -> IS_FALSE
     | `String "IS_TRUE" -> IS_TRUE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressBooleanOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressBooleanOperator")
      : ingress_boolean_operator)
     : ingress_boolean_operator)
@@ -227,8 +245,14 @@ let ingress_boolean_operator_of_yojson (tree : t) path =
 let ingress_boolean_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     operator = value_for_key ingress_boolean_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key ingress_boolean_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_boolean_operator)
+         ingress_boolean_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_boolean_to_evaluate)
+         ingress_boolean_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : ingress_boolean_expression)
 
@@ -240,7 +264,7 @@ let policy_condition_of_yojson (tree : t) path =
    | "Ipv6Expression" -> Ipv6Expression (ingress_ipv6_expression_of_yojson value_ path)
    | "IpExpression" -> IpExpression (ingress_ipv4_expression_of_yojson value_ path)
    | "StringExpression" -> StringExpression (ingress_string_expression_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "PolicyCondition" unknown)
+   | unknown -> Unknown_value unknown
     : policy_condition)
 
 let policy_conditions_of_yojson tree path = list_of_yojson policy_condition_of_yojson tree path
@@ -249,7 +273,7 @@ let accept_action_of_yojson (tree : t) path =
   ((match tree with
     | `String "DENY" -> DENY
     | `String "ALLOW" -> ALLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AcceptAction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AcceptAction")
      : accept_action)
     : accept_action)
@@ -257,7 +281,10 @@ let accept_action_of_yojson (tree : t) path =
 let policy_statement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action = value_for_key accept_action_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : accept_action)
+         accept_action_of_yojson "Action" _list path;
      conditions = value_for_key_or ~default:[] policy_conditions_of_yojson "Conditions" _list path;
    }
     : policy_statement)
@@ -308,8 +335,7 @@ let rule_boolean_email_attribute_of_yojson (tree : t) path =
     | `String "TLS_WRAPPED" -> TLS_WRAPPED
     | `String "TLS" -> TLS
     | `String "READ_RECEIPT_REQUESTED" -> READ_RECEIPT_REQUESTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleBooleanEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleBooleanEmailAttribute")
      : rule_boolean_email_attribute)
     : rule_boolean_email_attribute)
@@ -330,8 +356,7 @@ let rule_address_list_email_attribute_of_yojson (tree : t) path =
     | `String "SENDER" -> SENDER
     | `String "MAIL_FROM" -> MAIL_FROM
     | `String "RECIPIENT" -> RECIPIENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleAddressListEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleAddressListEmailAttribute")
      : rule_address_list_email_attribute)
     : rule_address_list_email_attribute)
@@ -344,7 +369,10 @@ let rule_is_in_address_list_of_yojson tree path =
   ({
      address_lists =
        value_for_key_or ~default:[] rule_address_list_arn_list_of_yojson "AddressLists" _list path;
-     attribute = value_for_key rule_address_list_email_attribute_of_yojson "Attribute" _list path;
+     attribute =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_address_list_email_attribute)
+         rule_address_list_email_attribute_of_yojson "Attribute" _list path;
    }
     : rule_is_in_address_list)
 
@@ -354,15 +382,14 @@ let rule_boolean_to_evaluate_of_yojson (tree : t) path =
    | "IsInAddressList" -> IsInAddressList (rule_is_in_address_list_of_yojson value_ path)
    | "Analysis" -> Analysis (analysis_of_yojson value_ path)
    | "Attribute" -> Attribute (rule_boolean_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RuleBooleanToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : rule_boolean_to_evaluate)
 
 let rule_boolean_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "IS_FALSE" -> IS_FALSE
     | `String "IS_TRUE" -> IS_TRUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleBooleanOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleBooleanOperator")
      : rule_boolean_operator)
     : rule_boolean_operator)
@@ -370,8 +397,14 @@ let rule_boolean_operator_of_yojson (tree : t) path =
 let rule_boolean_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     operator = value_for_key rule_boolean_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key rule_boolean_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_boolean_operator)
+         rule_boolean_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_boolean_to_evaluate)
+         rule_boolean_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : rule_boolean_expression)
 
@@ -385,8 +418,7 @@ let rule_string_email_attribute_of_yojson (tree : t) path =
     | `String "RECIPIENT" -> RECIPIENT
     | `String "HELO" -> HELO
     | `String "MAIL_FROM" -> MAIL_FROM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleStringEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleStringEmailAttribute")
      : rule_string_email_attribute)
     : rule_string_email_attribute)
@@ -403,8 +435,7 @@ let rule_client_certificate_attribute_of_yojson (tree : t) path =
     | `String "SAN_DNS_NAME" -> SAN_DNS_NAME
     | `String "SAN_RFC822_NAME" -> SAN_RFC822_NAME
     | `String "CN" -> CN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleClientCertificateAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleClientCertificateAttribute")
      : rule_client_certificate_attribute)
     : rule_client_certificate_attribute)
@@ -417,8 +448,7 @@ let rule_string_to_evaluate_of_yojson (tree : t) path =
    | "Analysis" -> Analysis (analysis_of_yojson value_ path)
    | "MimeHeaderAttribute" -> MimeHeaderAttribute (mime_header_attribute_of_yojson value_ path)
    | "Attribute" -> Attribute (rule_string_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RuleStringToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : rule_string_to_evaluate)
 
 let rule_string_operator_of_yojson (tree : t) path =
@@ -428,7 +458,7 @@ let rule_string_operator_of_yojson (tree : t) path =
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleStringOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleStringOperator")
      : rule_string_operator)
     : rule_string_operator)
@@ -440,16 +470,21 @@ let rule_string_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] rule_string_list_of_yojson "Values" _list path;
-     operator = value_for_key rule_string_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key rule_string_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_string_operator)
+         rule_string_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_string_to_evaluate)
+         rule_string_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : rule_string_expression)
 
 let rule_number_email_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "MESSAGE_SIZE" -> MESSAGE_SIZE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleNumberEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleNumberEmailAttribute")
      : rule_number_email_attribute)
     : rule_number_email_attribute)
@@ -458,8 +493,7 @@ let rule_number_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (rule_number_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RuleNumberToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : rule_number_to_evaluate)
 
 let rule_number_operator_of_yojson (tree : t) path =
@@ -470,7 +504,7 @@ let rule_number_operator_of_yojson (tree : t) path =
     | `String "LESS_THAN" -> LESS_THAN
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleNumberOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleNumberOperator")
      : rule_number_operator)
     : rule_number_operator)
@@ -481,16 +515,21 @@ let rule_number_expression_of_yojson tree path =
      value =
        value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "Value"
          _list path;
-     operator = value_for_key rule_number_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key rule_number_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_number_operator)
+         rule_number_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_number_to_evaluate)
+         rule_number_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : rule_number_expression)
 
 let rule_ip_email_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "SOURCE_IP" -> SOURCE_IP
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleIpEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleIpEmailAttribute")
      : rule_ip_email_attribute)
     : rule_ip_email_attribute)
@@ -499,14 +538,14 @@ let rule_ip_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (rule_ip_email_attribute_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "RuleIpToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : rule_ip_to_evaluate)
 
 let rule_ip_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_CIDR_MATCHES" -> NOT_CIDR_MATCHES
     | `String "CIDR_MATCHES" -> CIDR_MATCHES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleIpOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleIpOperator")
      : rule_ip_operator)
     : rule_ip_operator)
@@ -518,8 +557,14 @@ let rule_ip_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] rule_ip_value_list_of_yojson "Values" _list path;
-     operator = value_for_key rule_ip_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key rule_ip_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_ip_operator)
+         rule_ip_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_ip_to_evaluate)
+         rule_ip_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : rule_ip_expression)
 
@@ -527,8 +572,7 @@ let rule_verdict_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "DKIM" -> DKIM
     | `String "SPF" -> SPF
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RuleVerdictAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleVerdictAttribute")
      : rule_verdict_attribute)
     : rule_verdict_attribute)
@@ -538,15 +582,14 @@ let rule_verdict_to_evaluate_of_yojson (tree : t) path =
   (match key with
    | "Analysis" -> Analysis (analysis_of_yojson value_ path)
    | "Attribute" -> Attribute (rule_verdict_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "RuleVerdictToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : rule_verdict_to_evaluate)
 
 let rule_verdict_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleVerdictOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleVerdictOperator")
      : rule_verdict_operator)
     : rule_verdict_operator)
@@ -557,7 +600,7 @@ let rule_verdict_of_yojson (tree : t) path =
     | `String "GRAY" -> GRAY
     | `String "FAIL" -> FAIL
     | `String "PASS" -> PASS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleVerdict" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleVerdict")
      : rule_verdict)
     : rule_verdict)
@@ -568,8 +611,14 @@ let rule_verdict_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] rule_verdict_value_list_of_yojson "Values" _list path;
-     operator = value_for_key rule_verdict_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key rule_verdict_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_verdict_operator)
+         rule_verdict_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_verdict_to_evaluate)
+         rule_verdict_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : rule_verdict_expression)
 
@@ -577,7 +626,7 @@ let rule_dmarc_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleDmarcOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleDmarcOperator")
      : rule_dmarc_operator)
     : rule_dmarc_operator)
@@ -587,7 +636,7 @@ let rule_dmarc_policy_of_yojson (tree : t) path =
     | `String "REJECT" -> REJECT
     | `String "QUARANTINE" -> QUARANTINE
     | `String "NONE" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleDmarcPolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleDmarcPolicy")
      : rule_dmarc_policy)
     : rule_dmarc_policy)
@@ -598,7 +647,10 @@ let rule_dmarc_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] rule_dmarc_value_list_of_yojson "Values" _list path;
-     operator = value_for_key rule_dmarc_operator_of_yojson "Operator" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_dmarc_operator)
+         rule_dmarc_operator_of_yojson "Operator" _list path;
    }
     : rule_dmarc_expression)
 
@@ -611,7 +663,7 @@ let rule_condition_of_yojson (tree : t) path =
    | "NumberExpression" -> NumberExpression (rule_number_expression_of_yojson value_ path)
    | "StringExpression" -> StringExpression (rule_string_expression_of_yojson value_ path)
    | "BooleanExpression" -> BooleanExpression (rule_boolean_expression_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "RuleCondition" unknown)
+   | unknown -> Unknown_value unknown
     : rule_condition)
 
 let rule_conditions_of_yojson tree path = list_of_yojson rule_condition_of_yojson tree path
@@ -624,7 +676,7 @@ let action_failure_policy_of_yojson (tree : t) path =
   ((match tree with
     | `String "DROP" -> DROP
     | `String "CONTINUE" -> CONTINUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionFailurePolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionFailurePolicy")
      : action_failure_policy)
     : action_failure_policy)
@@ -635,7 +687,7 @@ let mail_from_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRESERVE" -> PRESERVE
     | `String "REPLACE" -> REPLACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MailFrom" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MailFrom")
      : mail_from)
     : mail_from)
@@ -750,8 +802,7 @@ let sns_notification_encoding_of_yojson (tree : t) path =
   ((match tree with
     | `String "BASE64" -> BASE64
     | `String "UTF-8" -> UTF_8
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SnsNotificationEncoding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnsNotificationEncoding")
      : sns_notification_encoding)
     : sns_notification_encoding)
@@ -760,8 +811,7 @@ let sns_notification_payload_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONTENT" -> CONTENT
     | `String "HEADERS" -> HEADERS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SnsNotificationPayloadType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SnsNotificationPayloadType")
      : sns_notification_payload_type)
     : sns_notification_payload_type)
@@ -817,8 +867,7 @@ let lambda_invocation_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "REQUEST_RESPONSE" -> REQUEST_RESPONSE
     | `String "EVENT" -> EVENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaInvocationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaInvocationType")
      : lambda_invocation_type)
     : lambda_invocation_type)
@@ -833,7 +882,10 @@ let invoke_lambda_action_of_yojson tree path =
          (value_for_key lambda_retry_time_minutes_of_yojson "RetryTimeMinutes")
          _list path;
      role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
-     invocation_type = value_for_key lambda_invocation_type_of_yojson "InvocationType" _list path;
+     invocation_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : lambda_invocation_type)
+         lambda_invocation_type_of_yojson "InvocationType" _list path;
      function_arn =
        value_for_key_or ~default:"" lambda_function_arn_of_yojson "FunctionArn" _list path;
      action_failure_policy =
@@ -858,7 +910,7 @@ let rule_action_of_yojson (tree : t) path =
    | "Archive" -> Archive (archive_action_of_yojson value_ path)
    | "Relay" -> Relay (relay_action_of_yojson value_ path)
    | "Drop" -> Drop (drop_action_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "RuleAction" unknown)
+   | unknown -> Unknown_value unknown
     : rule_action)
 
 let rule_actions_of_yojson tree path = list_of_yojson rule_action_of_yojson tree path
@@ -904,7 +956,7 @@ let relay_authentication_of_yojson (tree : t) path =
   (match key with
    | "NoAuthentication" -> NoAuthentication (no_authentication_of_yojson value_ path)
    | "SecretArn" -> SecretArn (secret_arn_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "RelayAuthentication" unknown)
+   | unknown -> Unknown_value unknown
     : relay_authentication)
 
 let update_relay_request_of_yojson tree path =
@@ -932,8 +984,7 @@ let ingress_point_status_to_update_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLOSED" -> CLOSED
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IngressPointStatusToUpdate" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressPointStatusToUpdate")
      : ingress_point_status_to_update)
     : ingress_point_status_to_update)
@@ -963,8 +1014,7 @@ let ingress_point_configuration_of_yojson (tree : t) path =
    | "TlsAuthConfiguration" -> TlsAuthConfiguration (tls_auth_configuration_of_yojson value_ path)
    | "SecretArn" -> SecretArn (secret_arn_of_yojson value_ path)
    | "SmtpPassword" -> SmtpPassword (smtp_password_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "IngressPointConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : ingress_point_configuration)
 
 let tls_policy_of_yojson (tree : t) path =
@@ -972,7 +1022,7 @@ let tls_policy_of_yojson (tree : t) path =
     | `String "FIPS" -> FIPS
     | `String "OPTIONAL" -> OPTIONAL
     | `String "REQUIRED" -> REQUIRED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TlsPolicy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TlsPolicy")
      : tls_policy)
     : tls_policy)
@@ -1024,7 +1074,7 @@ let retention_period_of_yojson (tree : t) path =
     | `String "NINE_MONTHS" -> NINE_MONTHS
     | `String "SIX_MONTHS" -> SIX_MONTHS
     | `String "THREE_MONTHS" -> THREE_MONTHS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RetentionPeriod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RetentionPeriod")
      : retention_period)
     : retention_period)
@@ -1033,7 +1083,7 @@ let archive_retention_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "RetentionPeriod" -> RetentionPeriod (retention_period_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ArchiveRetention" unknown)
+   | unknown -> Unknown_value unknown
     : archive_retention)
 
 let update_archive_request_of_yojson tree path =
@@ -1082,8 +1132,7 @@ let trust_store_response_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "INCLUDE" -> INCLUDE
     | `String "EXCLUDE" -> EXCLUDE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TrustStoreResponseOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TrustStoreResponseOption")
      : trust_store_response_option)
     : trust_store_response_option)
@@ -1091,7 +1140,10 @@ let trust_store_response_option_of_yojson (tree : t) path =
 let traffic_policy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     default_action = value_for_key accept_action_of_yojson "DefaultAction" _list path;
+     default_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : accept_action)
+         accept_action_of_yojson "DefaultAction" _list path;
      traffic_policy_id =
        value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
      traffic_policy_name =
@@ -1177,8 +1229,7 @@ let archive_string_email_attribute_of_yojson (tree : t) path =
     | `String "CC" -> CC
     | `String "FROM" -> FROM
     | `String "TO" -> TO
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ArchiveStringEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveStringEmailAttribute")
      : archive_string_email_attribute)
     : archive_string_email_attribute)
@@ -1187,15 +1238,13 @@ let archive_string_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (archive_string_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ArchiveStringToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : archive_string_to_evaluate)
 
 let archive_string_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONTAINS" -> CONTAINS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ArchiveStringOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveStringOperator")
      : archive_string_operator)
     : archive_string_operator)
@@ -1204,16 +1253,21 @@ let archive_string_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] string_value_list_of_yojson "Values" _list path;
-     operator = value_for_key archive_string_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key archive_string_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_string_operator)
+         archive_string_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_string_to_evaluate)
+         archive_string_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : archive_string_expression)
 
 let archive_boolean_email_attribute_of_yojson (tree : t) path =
   ((match tree with
     | `String "HAS_ATTACHMENTS" -> HAS_ATTACHMENTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ArchiveBooleanEmailAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveBooleanEmailAttribute")
      : archive_boolean_email_attribute)
     : archive_boolean_email_attribute)
@@ -1222,16 +1276,14 @@ let archive_boolean_to_evaluate_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (archive_boolean_email_attribute_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ArchiveBooleanToEvaluate" unknown)
+   | unknown -> Unknown_value unknown
     : archive_boolean_to_evaluate)
 
 let archive_boolean_operator_of_yojson (tree : t) path =
   ((match tree with
     | `String "IS_FALSE" -> IS_FALSE
     | `String "IS_TRUE" -> IS_TRUE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ArchiveBooleanOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveBooleanOperator")
      : archive_boolean_operator)
     : archive_boolean_operator)
@@ -1239,8 +1291,14 @@ let archive_boolean_operator_of_yojson (tree : t) path =
 let archive_boolean_expression_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     operator = value_for_key archive_boolean_operator_of_yojson "Operator" _list path;
-     evaluate = value_for_key archive_boolean_to_evaluate_of_yojson "Evaluate" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_boolean_operator)
+         archive_boolean_operator_of_yojson "Operator" _list path;
+     evaluate =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_boolean_to_evaluate)
+         archive_boolean_to_evaluate_of_yojson "Evaluate" _list path;
    }
     : archive_boolean_expression)
 
@@ -1249,8 +1307,7 @@ let archive_filter_condition_of_yojson (tree : t) path =
   (match key with
    | "BooleanExpression" -> BooleanExpression (archive_boolean_expression_of_yojson value_ path)
    | "StringExpression" -> StringExpression (archive_string_expression_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ArchiveFilterCondition" unknown)
+   | unknown -> Unknown_value unknown
     : archive_filter_condition)
 
 let archive_filter_conditions_of_yojson tree path =
@@ -1304,8 +1361,7 @@ let export_destination_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3" -> S3 (s3_export_destination_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "ExportDestinationConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : export_destination_configuration)
 
 let start_archive_export_request_of_yojson tree path =
@@ -1316,8 +1372,9 @@ let start_archive_export_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "IncludeMetadata")
          _list path;
      export_destination_configuration =
-       value_for_key export_destination_configuration_of_yojson "ExportDestinationConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : export_destination_configuration)
+         export_destination_configuration_of_yojson "ExportDestinationConfiguration" _list path;
      max_results =
        option_of_yojson (value_for_key export_max_results_of_yojson "MaxResults") _list path;
      to_timestamp =
@@ -1353,7 +1410,7 @@ let search_state_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "RUNNING" -> RUNNING
     | `String "QUEUED" -> QUEUED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SearchState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SearchState")
      : search_state)
     : search_state)
@@ -1550,7 +1607,7 @@ let ip_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "DUAL_STACK" -> DUAL_STACK
     | `String "IPV4" -> IPV4
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IpType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IpType")
      : ip_type)
     : ip_type)
@@ -1579,8 +1636,7 @@ let network_configuration_of_yojson (tree : t) path =
        PrivateNetworkConfiguration (private_network_configuration_of_yojson value_ path)
    | "PublicNetworkConfiguration" ->
        PublicNetworkConfiguration (public_network_configuration_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "NetworkConfiguration" unknown)
+   | unknown -> Unknown_value unknown
     : network_configuration)
 
 let metadata_of_yojson tree path =
@@ -1721,7 +1777,7 @@ let export_state_of_yojson (tree : t) path =
     | `String "PROCESSING" -> PROCESSING
     | `String "PREPROCESSING" -> PREPROCESSING
     | `String "QUEUED" -> QUEUED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExportState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportState")
      : export_state)
     : export_state)
@@ -1781,7 +1837,7 @@ let import_job_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "PROCESSING" -> PROCESSING
     | `String "CREATED" -> CREATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportJobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportJobStatus")
      : import_job_status)
     : import_job_status)
@@ -1792,14 +1848,19 @@ let import_data_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "JSON" -> JSON
     | `String "CSV" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ImportDataType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ImportDataType")
      : import_data_type)
     : import_data_type)
 
 let import_data_format_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ import_data_type = value_for_key import_data_type_of_yojson "ImportDataType" _list path }
+  ({
+     import_data_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : import_data_type)
+         import_data_type_of_yojson "ImportDataType" _list path;
+   }
     : import_data_format)
 
 let import_job_of_yojson tree path =
@@ -1823,14 +1884,21 @@ let import_job_of_yojson tree path =
          "CreatedTimestamp" _list path;
      address_list_id =
        value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
-     import_data_format = value_for_key import_data_format_of_yojson "ImportDataFormat" _list path;
+     import_data_format =
+       value_for_key_or
+         ~default:
+           ({ import_data_type = (Unknown_value "" : import_data_type) } : import_data_format)
+         import_data_format_of_yojson "ImportDataFormat" _list path;
      failed_items_count =
        option_of_yojson (value_for_key job_items_count_of_yojson "FailedItemsCount") _list path;
      imported_items_count =
        option_of_yojson (value_for_key job_items_count_of_yojson "ImportedItemsCount") _list path;
      pre_signed_url =
        value_for_key_or ~default:"" pre_signed_url_of_yojson "PreSignedUrl" _list path;
-     status = value_for_key import_job_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : import_job_status)
+         import_job_status_of_yojson "Status" _list path;
      name = value_for_key_or ~default:"" job_name_of_yojson "Name" _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
@@ -1995,14 +2063,21 @@ let get_address_list_import_job_response_of_yojson tree path =
          "CreatedTimestamp" _list path;
      address_list_id =
        value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
-     import_data_format = value_for_key import_data_format_of_yojson "ImportDataFormat" _list path;
+     import_data_format =
+       value_for_key_or
+         ~default:
+           ({ import_data_type = (Unknown_value "" : import_data_type) } : import_data_format)
+         import_data_format_of_yojson "ImportDataFormat" _list path;
      failed_items_count =
        option_of_yojson (value_for_key job_items_count_of_yojson "FailedItemsCount") _list path;
      imported_items_count =
        option_of_yojson (value_for_key job_items_count_of_yojson "ImportedItemsCount") _list path;
      pre_signed_url =
        value_for_key_or ~default:"" pre_signed_url_of_yojson "PreSignedUrl" _list path;
-     status = value_for_key import_job_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : import_job_status)
+         import_job_status_of_yojson "Status" _list path;
      name = value_for_key_or ~default:"" job_name_of_yojson "Name" _list path;
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
@@ -2040,7 +2115,11 @@ let idempotency_token_of_yojson = string_of_yojson
 let create_address_list_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     import_data_format = value_for_key import_data_format_of_yojson "ImportDataFormat" _list path;
+     import_data_format =
+       value_for_key_or
+         ~default:
+           ({ import_data_type = (Unknown_value "" : import_data_type) } : import_data_format)
+         import_data_format_of_yojson "ImportDataFormat" _list path;
      name = value_for_key_or ~default:"" job_name_of_yojson "Name" _list path;
      address_list_id =
        value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
@@ -2110,7 +2189,7 @@ let ingress_point_status_of_yojson (tree : t) path =
     | `String "UPDATING" -> UPDATING
     | `String "DEPROVISIONING" -> DEPROVISIONING
     | `String "PROVISIONING" -> PROVISIONING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngressPointStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressPointStatus")
      : ingress_point_status)
     : ingress_point_status)
@@ -2120,7 +2199,7 @@ let ingress_point_type_of_yojson (tree : t) path =
     | `String "MTLS" -> MTLS
     | `String "AUTH" -> AUTH
     | `String "OPEN" -> OPEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IngressPointType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IngressPointType")
      : ingress_point_type)
     : ingress_point_type)
@@ -2132,8 +2211,14 @@ let ingress_point_of_yojson tree path =
   ({
      a_record =
        option_of_yojson (value_for_key ingress_point_a_record_of_yojson "ARecord") _list path;
-     type_ = value_for_key ingress_point_type_of_yojson "Type" _list path;
-     status = value_for_key ingress_point_status_of_yojson "Status" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_point_type)
+         ingress_point_type_of_yojson "Type" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_point_status)
+         ingress_point_status_of_yojson "Status" _list path;
      ingress_point_id =
        value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
      ingress_point_name =
@@ -2164,7 +2249,7 @@ let archive_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "PENDING_DELETION" -> PENDING_DELETION
     | `String "ACTIVE" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ArchiveState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArchiveState")
      : archive_state)
     : archive_state)
@@ -2532,8 +2617,14 @@ let get_archive_response_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
             "CreatedTimestamp")
          _list path;
-     retention = value_for_key archive_retention_of_yojson "Retention" _list path;
-     archive_state = value_for_key archive_state_of_yojson "ArchiveState" _list path;
+     retention =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_retention)
+         archive_retention_of_yojson "Retention" _list path;
+     archive_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_state)
+         archive_state_of_yojson "ArchiveState" _list path;
      archive_arn = value_for_key_or ~default:"" archive_arn_of_yojson "ArchiveArn" _list path;
      archive_name =
        value_for_key_or ~default:"" archive_name_string_of_yojson "ArchiveName" _list path;
@@ -2729,7 +2820,10 @@ let create_traffic_policy_request_of_yojson tree path =
        option_of_yojson
          (value_for_key max_message_size_bytes_of_yojson "MaxMessageSizeBytes")
          _list path;
-     default_action = value_for_key accept_action_of_yojson "DefaultAction" _list path;
+     default_action =
+       value_for_key_or
+         ~default:(Unknown_value "" : accept_action)
+         accept_action_of_yojson "DefaultAction" _list path;
      policy_statements =
        value_for_key_or ~default:[] policy_statement_list_of_yojson "PolicyStatements" _list path;
      traffic_policy_name =
@@ -2764,7 +2858,10 @@ let create_relay_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     authentication = value_for_key relay_authentication_of_yojson "Authentication" _list path;
+     authentication =
+       value_for_key_or
+         ~default:(Unknown_value "" : relay_authentication)
+         relay_authentication_of_yojson "Authentication" _list path;
      server_port = value_for_key_or ~default:0 relay_server_port_of_yojson "ServerPort" _list path;
      server_name = value_for_key_or ~default:"" relay_server_name_of_yojson "ServerName" _list path;
      relay_name = value_for_key_or ~default:"" relay_name_of_yojson "RelayName" _list path;
@@ -2797,7 +2894,10 @@ let create_ingress_point_request_of_yojson tree path =
      traffic_policy_id =
        value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
      rule_set_id = value_for_key_or ~default:"" rule_set_id_of_yojson "RuleSetId" _list path;
-     type_ = value_for_key ingress_point_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_point_type)
+         ingress_point_type_of_yojson "Type" _list path;
      ingress_point_name =
        value_for_key_or ~default:"" ingress_point_name_of_yojson "IngressPointName" _list path;
      client_token =

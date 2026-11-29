@@ -28,6 +28,7 @@ let event_type_category_to_yojson (x : event_type_category) =
   | SCHEDULED_CHANGE -> `String "scheduledChange"
   | ACCOUNT_NOTIFICATION -> `String "accountNotification"
   | ISSUE -> `String "issue"
+  | Unknown_value v -> `String v
 
 let event_type_category_list2_to_yojson tree = list_to_yojson event_type_category_to_yojson tree
 
@@ -36,6 +37,7 @@ let event_status_code_to_yojson (x : event_status_code) =
   | UPCOMING -> `String "upcoming"
   | CLOSED -> `String "closed"
   | OPEN -> `String "open"
+  | Unknown_value v -> `String v
 
 let event_status_code_list_to_yojson tree = list_to_yojson event_status_code_to_yojson tree
 
@@ -44,6 +46,7 @@ let event_scope_code_to_yojson (x : event_scope_code) =
   | NONE -> `String "NONE"
   | ACCOUNT_SPECIFIC -> `String "ACCOUNT_SPECIFIC"
   | PUBLIC -> `String "PUBLIC"
+  | Unknown_value v -> `String v
 
 let event_metadata_to_yojson tree =
   map_to_yojson metadata_key_to_yojson metadata_value_to_yojson tree
@@ -52,7 +55,7 @@ let event_arn_to_yojson = string_to_yojson
 let event_arn_list_to_yojson tree = list_to_yojson event_arn_to_yojson tree
 
 let event_aggregate_field_to_yojson (x : event_aggregate_field) =
-  match x with EventTypeCategory -> `String "eventTypeCategory"
+  match x with EventTypeCategory -> `String "eventTypeCategory" | Unknown_value v -> `String v
 
 let entity_value_to_yojson = string_to_yojson
 let entity_value_list_to_yojson tree = list_to_yojson entity_value_to_yojson tree
@@ -66,6 +69,7 @@ let entity_status_code_to_yojson (x : entity_status_code) =
   | UNKNOWN -> `String "UNKNOWN"
   | UNIMPAIRED -> `String "UNIMPAIRED"
   | IMPAIRED -> `String "IMPAIRED"
+  | Unknown_value v -> `String v
 
 let entity_statuses_to_yojson tree = map_to_yojson entity_status_code_to_yojson count_to_yojson tree
 let entity_status_code_list_to_yojson tree = list_to_yojson entity_status_code_to_yojson tree
@@ -101,12 +105,14 @@ let event_actionability_to_yojson (x : event_actionability) =
   | INFORMATIONAL -> `String "INFORMATIONAL"
   | ACTION_MAY_BE_REQUIRED -> `String "ACTION_MAY_BE_REQUIRED"
   | ACTION_REQUIRED -> `String "ACTION_REQUIRED"
+  | Unknown_value v -> `String v
 
 let event_persona_to_yojson (x : event_persona) =
   match x with
   | BILLING -> `String "BILLING"
   | SECURITY -> `String "SECURITY"
   | OPERATIONS -> `String "OPERATIONS"
+  | Unknown_value v -> `String v
 
 let event_persona_list_to_yojson tree = list_to_yojson event_persona_to_yojson tree
 
@@ -260,6 +266,7 @@ let event_type_persona_to_yojson (x : event_type_persona) =
   | BILLING -> `String "BILLING"
   | SECURITY -> `String "SECURITY"
   | OPERATIONS -> `String "OPERATIONS"
+  | Unknown_value v -> `String v
 
 let event_type_persona_list_to_yojson tree = list_to_yojson event_type_persona_to_yojson tree
 
@@ -268,6 +275,7 @@ let event_type_actionability_to_yojson (x : event_type_actionability) =
   | INFORMATIONAL -> `String "INFORMATIONAL"
   | ACTION_MAY_BE_REQUIRED -> `String "ACTION_MAY_BE_REQUIRED"
   | ACTION_REQUIRED -> `String "ACTION_REQUIRED"
+  | Unknown_value v -> `String v
 
 let event_type_to_yojson (x : event_type) =
   assoc_to_yojson

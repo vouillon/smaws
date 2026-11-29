@@ -19,8 +19,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "maxInvoiceUnitsExceeded" -> MAX_INVOICE_UNITS_EXCEEDED
     | `String "maxAccountsExceeded" -> MAX_ACCOUNTS_EXCEEDED
     | `String "nonMemberPresent" -> NON_MEMBERS_PRESENT
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -74,8 +73,7 @@ let procurement_portal_preference_status_of_yojson (tree : t) path =
     | `String "TEST_INITIALIZATION_FAILED" -> TEST_INITIALIZATION_FAILED
     | `String "TEST_INITIALIZED" -> TEST_INITIALIZED
     | `String "PENDING_VERIFICATION" -> PENDING_VERIFICATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProcurementPortalPreferenceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProcurementPortalPreferenceStatus")
      : procurement_portal_preference_status)
     : procurement_portal_preference_status)
@@ -229,7 +227,7 @@ let untag_resource_request_of_yojson tree path =
 let buyer_domain_of_yojson (tree : t) path =
   ((match tree with
     | `String "NetworkID" -> NetworkID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BuyerDomain" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BuyerDomain")
      : buyer_domain)
     : buyer_domain)
@@ -237,7 +235,7 @@ let buyer_domain_of_yojson (tree : t) path =
 let supplier_domain_of_yojson (tree : t) path =
   ((match tree with
     | `String "NetworkID" -> NetworkID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SupplierDomain" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SupplierDomain")
      : supplier_domain)
     : supplier_domain)
@@ -256,11 +254,17 @@ let test_env_preference_input_of_yojson tree path =
      supplier_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
          path;
-     supplier_domain = value_for_key supplier_domain_of_yojson "SupplierDomain" _list path;
+     supplier_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : supplier_domain)
+         supplier_domain_of_yojson "SupplierDomain" _list path;
      buyer_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
          path;
-     buyer_domain = value_for_key buyer_domain_of_yojson "BuyerDomain" _list path;
+     buyer_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : buyer_domain)
+         buyer_domain_of_yojson "BuyerDomain" _list path;
    }
     : test_env_preference_input)
 
@@ -282,11 +286,17 @@ let test_env_preference_of_yojson tree path =
      supplier_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
          path;
-     supplier_domain = value_for_key supplier_domain_of_yojson "SupplierDomain" _list path;
+     supplier_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : supplier_domain)
+         supplier_domain_of_yojson "SupplierDomain" _list path;
      buyer_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
          path;
-     buyer_domain = value_for_key buyer_domain_of_yojson "BuyerDomain" _list path;
+     buyer_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : buyer_domain)
+         buyer_domain_of_yojson "BuyerDomain" _list path;
    }
     : test_env_preference)
 
@@ -315,7 +325,7 @@ let tax_authority_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "CANCELLED" -> CANCELLED
     | `String "ISSUED" -> ISSUED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TaxAuthorityStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TaxAuthorityStatus")
      : tax_authority_status)
     : tax_authority_status)
@@ -351,8 +361,7 @@ let supplemental_document_type_of_yojson (tree : t) path =
     | `String "PAYMENT_RECEIPT" -> PAYMENT_RECEIPT
     | `String "TAX_E_INVOICE" -> TAX_E_INVOICE
     | `String "GOVERNMENT_INVOICE" -> GOVERNMENT_INVOICE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SupplementalDocumentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SupplementalDocumentType")
      : supplemental_document_type)
     : supplemental_document_type)
@@ -391,7 +400,7 @@ let receiver_role_of_yojson (tree : t) path =
     | `String "BUYER" -> BUYER
     | `String "RESELLER" -> RESELLER
     | `String "SELLER" -> SELLER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReceiverRole" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReceiverRole")
      : receiver_role)
     : receiver_role)
@@ -445,8 +454,7 @@ let einvoice_delivery_document_type_of_yojson (tree : t) path =
     | `String "AWS_MARKETPLACE_INVOICE" -> AWS_MARKETPLACE_INVOICE
     | `String "AWS_CLOUD_CREDIT_MEMO" -> AWS_CLOUD_CREDIT_MEMO
     | `String "AWS_CLOUD_INVOICE" -> AWS_CLOUD_INVOICE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EinvoiceDeliveryDocumentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EinvoiceDeliveryDocumentType")
      : einvoice_delivery_document_type)
     : einvoice_delivery_document_type)
@@ -458,8 +466,7 @@ let einvoice_delivery_attachment_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RFP_PDF" -> RFP_PDF
     | `String "INVOICE_PDF" -> INVOICE_PDF
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EinvoiceDeliveryAttachmentType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EinvoiceDeliveryAttachmentType")
      : einvoice_delivery_attachment_type)
     : einvoice_delivery_attachment_type)
@@ -470,7 +477,7 @@ let einvoice_delivery_attachment_types_of_yojson tree path =
 let protocol_of_yojson (tree : t) path =
   ((match tree with
     | `String "CXML" -> CXML
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Protocol" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Protocol")
      : protocol)
     : protocol)
@@ -479,8 +486,7 @@ let purchase_order_data_source_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PURCHASE_ORDER_NOT_REQUIRED" -> PURCHASE_ORDER_NOT_REQUIRED
     | `String "ASSOCIATED_PURCHASE_ORDER_REQUIRED" -> ASSOCIATED_PURCHASE_ORDER_REQUIRED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PurchaseOrderDataSourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PurchaseOrderDataSourceType")
      : purchase_order_data_source_type)
     : purchase_order_data_source_type)
@@ -506,8 +512,7 @@ let connection_testing_method_of_yojson (tree : t) path =
   ((match tree with
     | `String "TEST_ENV_REPLAY_TEST" -> TEST_ENV_REPLAY_TEST
     | `String "PROD_ENV_DOLLAR_TEST" -> PROD_ENV_DOLLAR_TEST
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ConnectionTestingMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ConnectionTestingMethod")
      : connection_testing_method)
     : connection_testing_method)
@@ -521,11 +526,16 @@ let einvoice_delivery_preference_of_yojson tree path =
          Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "EinvoiceDeliveryActivationDate" _list path;
      connection_testing_method =
-       value_for_key connection_testing_method_of_yojson "ConnectionTestingMethod" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_testing_method)
+         connection_testing_method_of_yojson "ConnectionTestingMethod" _list path;
      purchase_order_data_sources =
        value_for_key_or ~default:[] purchase_order_data_sources_of_yojson "PurchaseOrderDataSources"
          _list path;
-     protocol = value_for_key protocol_of_yojson "Protocol" _list path;
+     protocol =
+       value_for_key_or
+         ~default:(Unknown_value "" : protocol)
+         protocol_of_yojson "Protocol" _list path;
      einvoice_delivery_attachment_types =
        option_of_yojson
          (value_for_key einvoice_delivery_attachment_types_of_yojson
@@ -620,8 +630,7 @@ let procurement_portal_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "COUPA" -> COUPA
     | `String "SAP_BUSINESS_NETWORK" -> SAP_BUSINESS_NETWORK
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ProcurementPortalName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProcurementPortalName")
      : procurement_portal_name)
     : procurement_portal_name)
@@ -673,13 +682,21 @@ let procurement_portal_preference_summary_of_yojson tree path =
      supplier_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
          path;
-     supplier_domain = value_for_key supplier_domain_of_yojson "SupplierDomain" _list path;
+     supplier_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : supplier_domain)
+         supplier_domain_of_yojson "SupplierDomain" _list path;
      buyer_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
          path;
-     buyer_domain = value_for_key buyer_domain_of_yojson "BuyerDomain" _list path;
+     buyer_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : buyer_domain)
+         buyer_domain_of_yojson "BuyerDomain" _list path;
      procurement_portal_name =
-       value_for_key procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : procurement_portal_name)
+         procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
      procurement_portal_preference_arn =
        value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
          "ProcurementPortalPreferenceArn" _list path;
@@ -757,13 +774,21 @@ let procurement_portal_preference_of_yojson tree path =
      supplier_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
          path;
-     supplier_domain = value_for_key supplier_domain_of_yojson "SupplierDomain" _list path;
+     supplier_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : supplier_domain)
+         supplier_domain_of_yojson "SupplierDomain" _list path;
      buyer_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
          path;
-     buyer_domain = value_for_key buyer_domain_of_yojson "BuyerDomain" _list path;
+     buyer_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : buyer_domain)
+         buyer_domain_of_yojson "BuyerDomain" _list path;
      procurement_portal_name =
-       value_for_key procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : procurement_portal_name)
+         procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
      procurement_portal_preference_arn =
        value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
          "ProcurementPortalPreferenceArn" _list path;
@@ -885,7 +910,7 @@ let billing_entity_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWS_MARKETPLACE" -> AWS_MARKETPLACE
     | `String "AWS" -> AWS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BillingEntity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillingEntity")
      : billing_entity)
     : billing_entity)
@@ -912,7 +937,7 @@ let invoice_frequency_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECURRING" -> RECURRING
     | `String "ONE_TIME" -> ONE_TIME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InvoiceFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvoiceFrequency")
      : invoice_frequency)
     : invoice_frequency)
@@ -922,7 +947,7 @@ let bill_type_of_yojson (tree : t) path =
     | `String "REFUND" -> REFUND
     | `String "PURCHASE" -> PURCHASE
     | `String "ANNIVERSARY" -> ANNIVERSARY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BillType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillType")
      : bill_type)
     : bill_type)
@@ -932,7 +957,7 @@ let invoice_type_of_yojson (tree : t) path =
     | `String "PAYMENT_RECEIPT" -> PAYMENT_RECEIPT
     | `String "CREDIT_MEMO" -> CREDIT_MEMO
     | `String "INVOICE" -> INVOICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InvoiceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InvoiceType")
      : invoice_type)
     : invoice_type)
@@ -941,8 +966,7 @@ let einvoice_delivery_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_DELIVERED" -> NOT_DELIVERED
     | `String "DELIVERED" -> DELIVERED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EinvoiceDeliveryStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EinvoiceDeliveryStatus")
      : einvoice_delivery_status)
     : einvoice_delivery_status)
@@ -1112,8 +1136,7 @@ let list_invoice_summaries_resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "INVOICE_ID" -> INVOICE_ID
     | `String "ACCOUNT_ID" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListInvoiceSummariesResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListInvoiceSummariesResourceType")
      : list_invoice_summaries_resource_type)
     : list_invoice_summaries_resource_type)
@@ -1123,7 +1146,9 @@ let invoice_summaries_selector_of_yojson tree path =
   ({
      value = value_for_key_or ~default:"" string_without_new_line_of_yojson "Value" _list path;
      resource_type =
-       value_for_key list_invoice_summaries_resource_type_of_yojson "ResourceType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : list_invoice_summaries_resource_type)
+         list_invoice_summaries_resource_type_of_yojson "ResourceType" _list path;
    }
     : invoice_summaries_selector)
 
@@ -1170,7 +1195,15 @@ let list_invoice_summaries_request_of_yojson tree path =
        option_of_yojson (value_for_key next_token_string_of_yojson "NextToken") _list path;
      filter =
        option_of_yojson (value_for_key invoice_summaries_filter_of_yojson "Filter") _list path;
-     selector = value_for_key invoice_summaries_selector_of_yojson "Selector" _list path;
+     selector =
+       value_for_key_or
+         ~default:
+           ({
+              value = "";
+              resource_type = (Unknown_value "" : list_invoice_summaries_resource_type);
+            }
+             : invoice_summaries_selector)
+         invoice_summaries_selector_of_yojson "Selector" _list path;
    }
     : list_invoice_summaries_request)
 
@@ -1178,8 +1211,35 @@ let get_procurement_portal_preference_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      procurement_portal_preference =
-       value_for_key procurement_portal_preference_of_yojson "ProcurementPortalPreference" _list
-         path;
+       value_for_key_or
+         ~default:
+           ({
+              last_update_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              version = 0L;
+              purchase_order_retrieval_preference_status_reason = None;
+              purchase_order_retrieval_preference_status = None;
+              einvoice_delivery_preference_status_reason = None;
+              einvoice_delivery_preference_status = None;
+              contacts = None;
+              purchase_order_retrieval_enabled = false;
+              einvoice_delivery_preference = None;
+              einvoice_delivery_enabled = false;
+              test_env_preference = None;
+              purchase_order_retrieval_endpoint = None;
+              procurement_portal_instance_endpoint = None;
+              procurement_portal_shared_secret = None;
+              selector = None;
+              supplier_identifier = "";
+              supplier_domain = (Unknown_value "" : supplier_domain);
+              buyer_identifier = "";
+              buyer_domain = (Unknown_value "" : buyer_domain);
+              procurement_portal_name = (Unknown_value "" : procurement_portal_name);
+              procurement_portal_preference_arn = "";
+              aws_account_id = "";
+            }
+             : procurement_portal_preference)
+         procurement_portal_preference_of_yojson "ProcurementPortalPreference" _list path;
    }
     : get_procurement_portal_preference_response)
 
@@ -1350,13 +1410,21 @@ let create_procurement_portal_preference_request_of_yojson tree path =
      supplier_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
          path;
-     supplier_domain = value_for_key supplier_domain_of_yojson "SupplierDomain" _list path;
+     supplier_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : supplier_domain)
+         supplier_domain_of_yojson "SupplierDomain" _list path;
      buyer_identifier =
        value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
          path;
-     buyer_domain = value_for_key buyer_domain_of_yojson "BuyerDomain" _list path;
+     buyer_domain =
+       value_for_key_or
+         ~default:(Unknown_value "" : buyer_domain)
+         buyer_domain_of_yojson "BuyerDomain" _list path;
      procurement_portal_name =
-       value_for_key procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : procurement_portal_name)
+         procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
    }
     : create_procurement_portal_preference_request)
 

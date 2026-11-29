@@ -58,7 +58,10 @@ let start_access_logging_input_to_yojson (x : start_access_logging_input) =
 let put_metric_policy_output_to_yojson = unit_to_yojson
 
 let container_level_metrics_to_yojson (x : container_level_metrics) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let object_group_to_yojson = string_to_yojson
 let object_group_name_to_yojson = string_to_yojson
@@ -106,6 +109,7 @@ let method_name_to_yojson (x : method_name) =
   | DELETE -> `String "DELETE"
   | GET -> `String "GET"
   | PUT -> `String "PUT"
+  | Unknown_value v -> `String v
 
 let allowed_methods_to_yojson tree = list_to_yojson method_name_to_yojson tree
 let header_to_yojson = string_to_yojson
@@ -160,6 +164,7 @@ let container_status_to_yojson (x : container_status) =
   | DELETING -> `String "DELETING"
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let container_access_logging_enabled_to_yojson = bool_to_yojson
 

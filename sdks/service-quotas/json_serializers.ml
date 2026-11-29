@@ -5,7 +5,10 @@ let utilization_pct_to_yojson = double_to_yojson
 let update_auto_management_response_to_yojson = unit_to_yojson
 
 let opt_in_type_to_yojson (x : opt_in_type) =
-  match x with NotifyAndAdjust -> `String "NotifyAndAdjust" | NotifyOnly -> `String "NotifyOnly"
+  match x with
+  | NotifyAndAdjust -> `String "NotifyAndAdjust"
+  | NotifyOnly -> `String "NotifyOnly"
+  | Unknown_value v -> `String v
 
 let amazon_resource_name_to_yojson = string_to_yojson
 let excluded_limit_to_yojson = string_to_yojson
@@ -91,6 +94,7 @@ let report_status_to_yojson (x : report_status) =
   | COMPLETED -> `String "COMPLETED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let report_message_to_yojson = string_to_yojson
 
@@ -109,7 +113,9 @@ let invalid_pagination_token_exception_to_yojson (x : invalid_pagination_token_e
   assoc_to_yojson [ ("Message", option_to_yojson exception_message_to_yojson x.message) ]
 
 let start_auto_management_response_to_yojson = unit_to_yojson
-let opt_in_level_to_yojson (x : opt_in_level) = match x with ACCOUNT -> `String "ACCOUNT"
+
+let opt_in_level_to_yojson (x : opt_in_level) =
+  match x with ACCOUNT -> `String "ACCOUNT" | Unknown_value v -> `String v
 
 let start_auto_management_request_to_yojson (x : start_auto_management_request) =
   assoc_to_yojson
@@ -135,7 +141,7 @@ let dependency_access_denied_exception_to_yojson (x : dependency_access_denied_e
 let request_id_to_yojson = string_to_yojson
 
 let request_type_to_yojson (x : request_type) =
-  match x with AutomaticManagement -> `String "AutomaticManagement"
+  match x with AutomaticManagement -> `String "AutomaticManagement" | Unknown_value v -> `String v
 
 let customer_service_engagement_id_to_yojson = string_to_yojson
 let service_code_to_yojson = string_to_yojson
@@ -153,6 +159,7 @@ let request_status_to_yojson (x : request_status) =
   | APPROVED -> `String "APPROVED"
   | CASE_OPENED -> `String "CASE_OPENED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let date_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let requester_to_yojson = string_to_yojson
@@ -165,9 +172,13 @@ let applied_level_enum_to_yojson (x : applied_level_enum) =
   | ALL -> `String "ALL"
   | RESOURCE -> `String "RESOURCE"
   | ACCOUNT -> `String "ACCOUNT"
+  | Unknown_value v -> `String v
 
 let quota_context_scope_to_yojson (x : quota_context_scope) =
-  match x with ACCOUNT -> `String "ACCOUNT" | RESOURCE -> `String "RESOURCE"
+  match x with
+  | ACCOUNT -> `String "ACCOUNT"
+  | RESOURCE -> `String "RESOURCE"
+  | Unknown_value v -> `String v
 
 let quota_context_scope_type_to_yojson = string_to_yojson
 let quota_context_id_to_yojson = string_to_yojson
@@ -328,6 +339,7 @@ let period_unit_to_yojson (x : period_unit) =
   | SECOND -> `String "SECOND"
   | MILLISECOND -> `String "MILLISECOND"
   | MICROSECOND -> `String "MICROSECOND"
+  | Unknown_value v -> `String v
 
 let quota_period_to_yojson (x : quota_period) =
   assoc_to_yojson
@@ -342,6 +354,7 @@ let error_code_to_yojson (x : error_code) =
   | DEPENDENCY_SERVICE_ERROR -> `String "DEPENDENCY_SERVICE_ERROR"
   | DEPENDENCY_THROTTLING_ERROR -> `String "DEPENDENCY_THROTTLING_ERROR"
   | DEPENDENCY_ACCESS_DENIED_ERROR -> `String "DEPENDENCY_ACCESS_DENIED_ERROR"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -578,7 +591,10 @@ let get_aws_default_service_quota_request_to_yojson (x : get_aws_default_service
     ]
 
 let opt_in_status_to_yojson (x : opt_in_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let quota_info_to_yojson (x : quota_info) =
   assoc_to_yojson
@@ -611,7 +627,10 @@ let service_quota_template_not_in_use_exception_to_yojson
 
 let service_quota_template_association_status_to_yojson
     (x : service_quota_template_association_status) =
-  match x with DISASSOCIATED -> `String "DISASSOCIATED" | ASSOCIATED -> `String "ASSOCIATED"
+  match x with
+  | DISASSOCIATED -> `String "DISASSOCIATED"
+  | ASSOCIATED -> `String "ASSOCIATED"
+  | Unknown_value v -> `String v
 
 let get_association_for_service_quota_template_response_to_yojson
     (x : get_association_for_service_quota_template_response) =

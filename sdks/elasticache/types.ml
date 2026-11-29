@@ -20,6 +20,7 @@ type nonrec authentication_type =
   | IAM [@ocaml.doc ""]
   | NO_PASSWORD [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_optional = int [@@ocaml.doc ""]
@@ -118,15 +119,20 @@ type nonrec service_update_severity =
   | MEDIUM [@ocaml.doc ""]
   | IMPORTANT [@ocaml.doc ""]
   | CRITICAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec service_update_status =
   | EXPIRED [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
   | AVAILABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec service_update_type = SECURITY_UPDATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_update_type =
+  | SECURITY_UPDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_action_status =
   | NOT_APPLICABLE [@ocaml.doc ""]
@@ -138,9 +144,14 @@ type nonrec update_action_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | WAITING_TO_START [@ocaml.doc ""]
   | NOT_APPLIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec sla_met = NA [@ocaml.doc ""] | NO [@ocaml.doc ""] | YES [@ocaml.doc ""]
+type nonrec sla_met =
+  | NA [@ocaml.doc ""]
+  | NO [@ocaml.doc ""]
+  | YES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_update_status =
@@ -150,9 +161,13 @@ type nonrec node_update_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | WAITING_TO_START [@ocaml.doc ""]
   | NOT_APPLIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec node_update_initiated_by = CUSTOMER [@ocaml.doc ""] | SYSTEM [@ocaml.doc ""]
+type nonrec node_update_initiated_by =
+  | CUSTOMER [@ocaml.doc ""]
+  | SYSTEM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_group_member_update_status = {
@@ -289,7 +304,10 @@ type nonrec update_action_results_message = {
 }
 [@@ocaml.doc ""]
 
-type nonrec transit_encryption_mode = REQUIRED [@ocaml.doc ""] | PREFERRED [@ocaml.doc ""]
+type nonrec transit_encryption_mode =
+  | REQUIRED [@ocaml.doc ""]
+  | PREFERRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec time_range_filter = {
@@ -309,7 +327,10 @@ type nonrec global_replication_group_info = {
 [@@ocaml.doc
   "The name of the Global datastore and role of this replication group in the Global datastore."]
 
-type nonrec pending_automatic_failover_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec pending_automatic_failover_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec double = float [@@ocaml.doc ""]
@@ -326,12 +347,22 @@ type nonrec resharding_status = {
 }
 [@@ocaml.doc "The status of an online resharding operation."]
 
-type nonrec auth_token_update_status = ROTATING [@ocaml.doc ""] | SETTING [@ocaml.doc ""]
+type nonrec auth_token_update_status =
+  | ROTATING [@ocaml.doc ""]
+  | SETTING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec log_type = ENGINE_LOG [@ocaml.doc ""] | SLOW_LOG [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_type =
+  | ENGINE_LOG [@ocaml.doc ""]
+  | SLOW_LOG [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec destination_type = KinesisFirehose [@ocaml.doc ""] | CloudWatchLogs [@ocaml.doc ""]
+type nonrec destination_type =
+  | KinesisFirehose [@ocaml.doc ""]
+  | CloudWatchLogs [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_logs_destination_details = {
@@ -355,7 +386,11 @@ type nonrec destination_details = {
   "Configuration details of either a CloudWatch Logs destination or Kinesis Data Firehose \
    destination."]
 
-type nonrec log_format = JSON [@ocaml.doc ""] | TEXT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec log_format =
+  | JSON [@ocaml.doc ""]
+  | TEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pending_log_delivery_configuration = {
   log_format : log_format option; [@ocaml.doc "Returns the log format, either JSON or TEXT"]
@@ -379,6 +414,7 @@ type nonrec cluster_mode =
   | COMPATIBLE [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replication_group_pending_modified_values = {
@@ -480,9 +516,14 @@ type nonrec automatic_failover_status =
   | ENABLING [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec multi_az_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec multi_az_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec replication_group_outpost_arn_list = string_ list [@@ocaml.doc ""]
 
@@ -490,6 +531,7 @@ type nonrec storage_encryption_type =
   | SSE_KMS [@ocaml.doc ""]
   | SSE_ELASTICACHE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_delivery_configuration_status =
@@ -498,6 +540,7 @@ type nonrec log_delivery_configuration_status =
   | MODIFYING [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_delivery_configuration = {
@@ -521,7 +564,10 @@ type nonrec log_delivery_configuration = {
 
 type nonrec log_delivery_configuration_list = log_delivery_configuration list [@@ocaml.doc ""]
 
-type nonrec data_tiering_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec data_tiering_status =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
@@ -530,21 +576,28 @@ type nonrec network_type =
   | DUAL_STACK [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec ip_discovery = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_discovery =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec durability =
   | DISABLED [@ocaml.doc ""]
   | SYNC [@ocaml.doc ""]
   | ASYNC [@ocaml.doc ""]
   | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec effective_durability =
   | DISABLED [@ocaml.doc ""]
   | SYNC [@ocaml.doc ""]
   | ASYNC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replication_group = {
@@ -888,6 +941,7 @@ type nonrec source_type =
   | Cache_security_group [@ocaml.doc ""]
   | Cache_parameter_group [@ocaml.doc ""]
   | Cache_cluster [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_quota_exceeded_fault = { message : exception_message option [@ocaml.doc ""] }
@@ -1282,7 +1336,10 @@ type nonrec serverless_cache_not_found_fault = {
 }
 [@@ocaml.doc "The serverless cache was not found or does not exist."]
 
-type nonrec data_storage_unit = GB [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_storage_unit =
+  | GB [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec data_storage = {
   unit_ : data_storage_unit; [@ocaml.doc "The unit that the storage is measured in, in GB."]
@@ -2354,7 +2411,10 @@ type nonrec purchase_reserved_cache_nodes_offering_message = {
 
 type nonrec password_list_input = string_ list [@@ocaml.doc ""]
 
-type nonrec change_type = Requires_reboot [@ocaml.doc ""] | Immediate [@ocaml.doc ""]
+type nonrec change_type =
+  | Requires_reboot [@ocaml.doc ""]
+  | Immediate [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter = {
@@ -2383,7 +2443,10 @@ type nonrec parameter = {
 
 type nonrec parameters_list = parameter list [@@ocaml.doc ""]
 
-type nonrec outpost_mode = CROSS_OUTPOST [@ocaml.doc ""] | SINGLE_OUTPOST [@ocaml.doc ""]
+type nonrec outpost_mode =
+  | CROSS_OUTPOST [@ocaml.doc ""]
+  | SINGLE_OUTPOST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec node_type_list = string_ list [@@ocaml.doc ""]
@@ -2424,6 +2487,7 @@ type nonrec input_authentication_type =
   | IAM [@ocaml.doc ""]
   | NO_PASSWORD [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authentication_mode = {
@@ -2611,6 +2675,7 @@ type nonrec auth_token_update_strategy_type =
   | DELETE [@ocaml.doc ""]
   | ROTATE [@ocaml.doc ""]
   | SET [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec log_delivery_configuration_request = {
@@ -2904,7 +2969,11 @@ type nonrec modify_cache_parameter_group_message = {
 type nonrec modify_cache_cluster_result = { cache_cluster : cache_cluster option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
 
-type nonrec az_mode = CROSS_AZ [@ocaml.doc ""] | SINGLE_AZ [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec az_mode =
+  | CROSS_AZ [@ocaml.doc ""]
+  | SINGLE_AZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec modify_cache_cluster_message = {
   scale_config : scale_config option;

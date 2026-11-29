@@ -5,6 +5,7 @@ type nonrec log_level =
   | ERROR [@ocaml.doc ""]
   | WARN [@ocaml.doc ""]
   | INFO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec zeppelin_monitoring_configuration_update = {
@@ -75,7 +76,11 @@ type nonrec deploy_as_application_configuration_update = {
   "Updates to the configuration information required to deploy an Amazon Data Analytics Studio \
    notebook as an application with durable state."]
 
-type nonrec artifact_type = DEPENDENCY_JAR [@ocaml.doc ""] | UDF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec artifact_type =
+  | DEPENDENCY_JAR [@ocaml.doc ""]
+  | UDF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec file_key = string [@@ocaml.doc ""]
 
@@ -324,7 +329,10 @@ type nonrec vpc_configuration_description = {
 
 type nonrec vpc_configuration_descriptions = vpc_configuration_description list [@@ocaml.doc ""]
 
-type nonrec url_type = ZEPPELIN_UI_URL [@ocaml.doc ""] | FLINK_DASHBOARD_URL [@ocaml.doc ""]
+type nonrec url_type =
+  | ZEPPELIN_UI_URL [@ocaml.doc ""]
+  | FLINK_DASHBOARD_URL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_ar_n = string [@@ocaml.doc ""]
@@ -347,6 +355,7 @@ type nonrec runtime_environment =
   | FLINK_1_8 [@ocaml.doc ""]
   | FLINK_1_6 [@ocaml.doc ""]
   | SQL_1_0 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec role_ar_n = string [@@ocaml.doc ""]
@@ -363,6 +372,7 @@ type nonrec application_status =
   | STOPPING [@ocaml.doc ""]
   | STARTING [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_version_id = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
@@ -433,7 +443,11 @@ type nonrec kinesis_firehose_input_description = {
   "Describes the Amazon Kinesis Data Firehose delivery stream that is configured as the streaming \
    source in the application input configuration."]
 
-type nonrec record_format_type = CSV [@ocaml.doc ""] | JSON [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec record_format_type =
+  | CSV [@ocaml.doc ""]
+  | JSON [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec record_row_path = string [@@ocaml.doc ""]
 
@@ -548,6 +562,7 @@ type nonrec input_starting_position =
   | LAST_STOPPED_POINT [@ocaml.doc ""]
   | TRIM_HORIZON [@ocaml.doc ""]
   | NOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec input_starting_position_configuration = {
@@ -738,7 +753,10 @@ type nonrec sql_application_configuration_description = {
   "Describes the inputs, outputs, and reference data sources for a SQL-based Kinesis Data \
    Analytics application."]
 
-type nonrec code_content_type = ZIPFILE [@ocaml.doc ""] | PLAINTEXT [@ocaml.doc ""]
+type nonrec code_content_type =
+  | ZIPFILE [@ocaml.doc ""]
+  | PLAINTEXT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec text_content = string [@@ocaml.doc ""]
@@ -783,6 +801,7 @@ type nonrec application_restore_type =
   | RESTORE_FROM_CUSTOM_SNAPSHOT [@ocaml.doc ""]
   | RESTORE_FROM_LATEST_SNAPSHOT [@ocaml.doc ""]
   | SKIP_RESTORE_FROM_SNAPSHOT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_name = string [@@ocaml.doc ""]
@@ -827,7 +846,11 @@ type nonrec run_configuration_description = {
 [@@ocaml.doc
   "Describes the starting properties for a Managed Service for Apache Flink application."]
 
-type nonrec configuration_type = CUSTOM [@ocaml.doc ""] | DEFAULT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec configuration_type =
+  | CUSTOM [@ocaml.doc ""]
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec checkpoint_interval = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -872,6 +895,7 @@ type nonrec metrics_level =
   | OPERATOR [@ocaml.doc ""]
   | TASK [@ocaml.doc ""]
   | APPLICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec monitoring_configuration_description = {
@@ -1001,7 +1025,10 @@ type nonrec application_system_rollback_configuration_description = {
 
 type nonrec key_id = string [@@ocaml.doc ""]
 
-type nonrec key_type = CUSTOMER_MANAGED_KEY [@ocaml.doc ""] | AWS_OWNED_KEY [@ocaml.doc ""]
+type nonrec key_type =
+  | CUSTOMER_MANAGED_KEY [@ocaml.doc ""]
+  | AWS_OWNED_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_encryption_configuration_description = {
@@ -1086,7 +1113,10 @@ type nonrec application_maintenance_configuration_description = {
 
 type nonrec conditional_token = string [@@ocaml.doc ""]
 
-type nonrec application_mode = INTERACTIVE [@ocaml.doc ""] | STREAMING [@ocaml.doc ""]
+type nonrec application_mode =
+  | INTERACTIVE [@ocaml.doc ""]
+  | STREAMING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_detail = {
@@ -1992,6 +2022,7 @@ type nonrec snapshot_status =
   | DELETING [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_details = {
@@ -2099,6 +2130,7 @@ type nonrec operation_status =
   | SUCCESSFUL [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The status of the operation."]
 
 type nonrec error_string = string [@@ocaml.doc ""]

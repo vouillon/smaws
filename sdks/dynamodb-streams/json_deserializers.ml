@@ -22,7 +22,7 @@ let stream_view_type_of_yojson (tree : t) path =
     | `String "NEW_AND_OLD_IMAGES" -> NEW_AND_OLD_IMAGES
     | `String "OLD_IMAGE" -> OLD_IMAGE
     | `String "NEW_IMAGE" -> NEW_IMAGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StreamViewType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamViewType")
      : stream_view_type)
     : stream_view_type)
@@ -33,7 +33,7 @@ let stream_status_of_yojson (tree : t) path =
     | `String "DISABLING" -> DISABLING
     | `String "ENABLED" -> ENABLED
     | `String "ENABLING" -> ENABLING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StreamStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamStatus")
      : stream_status)
     : stream_status)
@@ -65,7 +65,7 @@ let rec attribute_value_of_yojson (tree : t) path =
    | "B" -> B (binary_attribute_value_of_yojson value_ path)
    | "N" -> N (number_attribute_value_of_yojson value_ path)
    | "S" -> S (string_attribute_value_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AttributeValue" unknown)
+   | unknown -> Unknown_value unknown
     : attribute_value)
 
 and list_attribute_value_of_yojson tree path = list_of_yojson attribute_value_of_yojson tree path
@@ -114,7 +114,7 @@ let key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RANGE" -> RANGE
     | `String "HASH" -> HASH
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyType")
      : key_type)
     : key_type)
@@ -122,7 +122,10 @@ let key_type_of_yojson (tree : t) path =
 let key_schema_element_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     key_type = value_for_key key_type_of_yojson "KeyType" _list path;
+     key_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_type)
+         key_type_of_yojson "KeyType" _list path;
      attribute_name =
        value_for_key_or ~default:"" key_schema_attribute_name_of_yojson "AttributeName" _list path;
    }
@@ -183,7 +186,7 @@ let shard_iterator_type_of_yojson (tree : t) path =
     | `String "AT_SEQUENCE_NUMBER" -> AT_SEQUENCE_NUMBER
     | `String "LATEST" -> LATEST
     | `String "TRIM_HORIZON" -> TRIM_HORIZON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShardIteratorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShardIteratorType")
      : shard_iterator_type)
     : shard_iterator_type)
@@ -193,7 +196,7 @@ let shard_iterator_of_yojson = string_of_yojson
 let shard_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CHILD_SHARDS" -> CHILD_SHARDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShardFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShardFilterType")
      : shard_filter_type)
     : shard_filter_type)
@@ -216,7 +219,7 @@ let operation_type_of_yojson (tree : t) path =
     | `String "REMOVE" -> REMOVE
     | `String "MODIFY" -> MODIFY
     | `String "INSERT" -> INSERT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OperationType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OperationType")
      : operation_type)
     : operation_type)
@@ -288,7 +291,9 @@ let get_shard_iterator_input_of_yojson tree path =
      sequence_number =
        option_of_yojson (value_for_key sequence_number_of_yojson "SequenceNumber") _list path;
      shard_iterator_type =
-       value_for_key shard_iterator_type_of_yojson "ShardIteratorType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : shard_iterator_type)
+         shard_iterator_type_of_yojson "ShardIteratorType" _list path;
      shard_id = value_for_key_or ~default:"" shard_id_of_yojson "ShardId" _list path;
      stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "StreamArn" _list path;
    }

@@ -132,6 +132,7 @@ let rescore_execution_plan_status_to_yojson (x : rescore_execution_plan_status) 
   | ACTIVE -> `String "ACTIVE"
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let rescore_execution_plan_summary_to_yojson (x : rescore_execution_plan_summary) =
   assoc_to_yojson

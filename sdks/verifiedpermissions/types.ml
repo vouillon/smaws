@@ -14,6 +14,7 @@ type nonrec resource_type =
   | POLICY [@ocaml.doc ""]
   | POLICY_STORE [@ocaml.doc ""]
   | IDENTITY_SOURCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -82,7 +83,11 @@ type nonrec list_tags_for_resource_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec validation_mode = STRICT [@ocaml.doc ""] | OFF [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec validation_mode =
+  | STRICT [@ocaml.doc ""]
+  | OFF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec validation_settings = {
   mode : validation_mode;
@@ -287,7 +292,10 @@ type nonrec update_policy_store_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec deletion_protection = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
+type nonrec deletion_protection =
+  | DISABLED [@ocaml.doc ""]
+  | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_store_description = string [@@ocaml.doc ""]
@@ -322,7 +330,10 @@ type nonrec update_policy_store_input = {
 
 type nonrec policy_id = string [@@ocaml.doc ""]
 
-type nonrec policy_type = TEMPLATE_LINKED [@ocaml.doc ""] | STATIC [@ocaml.doc ""]
+type nonrec policy_type =
+  | TEMPLATE_LINKED [@ocaml.doc ""]
+  | STATIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_type = string [@@ocaml.doc ""]
@@ -369,7 +380,11 @@ type nonrec action_identifier = {
 
 type nonrec action_identifier_list = action_identifier list [@@ocaml.doc ""]
 
-type nonrec policy_effect = FORBID [@ocaml.doc ""] | PERMIT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec policy_effect =
+  | FORBID [@ocaml.doc ""]
+  | PERMIT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_policy_output = {
   effect_ : policy_effect option;
@@ -403,6 +418,8 @@ type nonrec update_policy_output = {
 type nonrec update_policy_definition =
   | Static of update_static_policy_definition
       [@ocaml.doc "Contains details about the updates to be applied to a static policy."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains information about updates to be applied to a policy.\n\n\
   \ This data type is used as a request parameter in the {{: \
@@ -531,6 +548,8 @@ type nonrec update_open_id_connect_token_selection =
         "The OIDC configuration for processing access tokens. Contains allowed audience claims, \
          for example [https://auth.example.com], and the claim that you want to map to the \
          principal, for example [sub]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The token type that you want to process from your OIDC identity provider. Your policy store can \
    process either identity (ID) or access tokens from a given OIDC identity source.\n\n\
@@ -647,6 +666,8 @@ type nonrec update_configuration =
          store entity details."]
   | CognitoUserPoolConfiguration of update_cognito_user_pool_configuration
       [@ocaml.doc "Contains configuration details of a Amazon Cognito user pool."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains an update to replace the configuration in an existing identity source."]
 
 type nonrec principal_entity_type = string [@@ocaml.doc ""]
@@ -839,6 +860,8 @@ type attribute_value =
          https://docs.cedarpolicy.com/policies/syntax-datatypes.html#datatype-bool }Boolean} \
          type.\n\n\
         \ Example: [{\"boolean\": true}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The value of an attribute.\n\n\
   \ Contains information about the runtime context for a request for which an authorization \
@@ -868,6 +891,8 @@ type nonrec schema_definition =
          }PutSchema} with [{}] for this parameter. For more information, see {{: \
          https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/schema.html }Policy \
          store schema} in the {i Amazon Verified Permissions User Guide}."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains a list of principal types, resource types, and actions that can be specified in \
    policies stored in the same policy store. If the validation mode for the policy store is set to \
@@ -956,7 +981,10 @@ type nonrec policy_store_list = policy_store_item list [@@ocaml.doc ""]
 
 type nonrec alias = string [@@ocaml.doc ""]
 
-type nonrec alias_state = PENDING_DELETION [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""]
+type nonrec alias_state =
+  | PENDING_DELETION [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_store_alias_item = {
@@ -1000,6 +1028,8 @@ type nonrec policy_definition_item =
          template."]
   | Static of static_policy_definition_item
       [@ocaml.doc "Information about a static policy that wasn't created with a policy template."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that describes a {{: \
    https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_PolicyDefinintion.html \
@@ -1058,6 +1088,8 @@ type nonrec entity_reference =
       [@ocaml.doc
         "Used to indicate that a principal or resource is not specified. This can be used to \
          search for policies that are not associated with a specific principal or resource."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains information about a principal or resource that can be referenced in a Cedar policy.\n\n\
   \ This data type is used as part of the {{: \
@@ -1091,6 +1123,8 @@ type nonrec policy_definition_detail =
          template."]
   | Static of static_policy_definition_detail
       [@ocaml.doc "Information about a static policy that wasn't created with a policy template."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that describes a policy definition. It must always have either an [static] or a \
    [templateLinked] element.\n\n\
@@ -1110,6 +1144,8 @@ type nonrec policy_definition =
       [@ocaml.doc
         "A structure that describes a static policy. An static policy doesn't use a template or \
          allow placeholders for entities."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that contains the details for a Cedar policy definition. It includes the policy \
    type, a description, and a policy body. This is a top level data type used to create a policy.\n\n\
@@ -1122,7 +1158,10 @@ type nonrec policy = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec parent_list = entity_identifier list [@@ocaml.doc ""]
 
-type nonrec open_id_issuer = COGNITO [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec open_id_issuer =
+  | COGNITO [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec open_id_connect_access_token_configuration_item = {
   audiences : audiences option;
@@ -1173,6 +1212,8 @@ type nonrec open_id_connect_token_selection_item =
         "The OIDC configuration for processing access tokens. Contains allowed audience claims, \
          for example [https://auth.example.com], and the claim that you want to map to the \
          principal, for example [sub]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The token type that you want to process from your OIDC identity provider. Your policy store can \
    process either identity (ID) or access tokens from a given OIDC identity source.\n\n\
@@ -1231,6 +1272,8 @@ type nonrec open_id_connect_token_selection_detail =
         "The OIDC configuration for processing access tokens. Contains allowed audience claims, \
          for example [https://auth.example.com], and the claim that you want to map to the \
          principal, for example [sub]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The token type that you want to process from your OIDC identity provider. Your policy store can \
    process either identity (ID) or access tokens from a given OIDC identity source.\n\n\
@@ -1289,6 +1332,8 @@ type nonrec open_id_connect_token_selection =
         "The OIDC configuration for processing access tokens. Contains allowed audience claims, \
          for example [https://auth.example.com], and the claim that you want to map to the \
          principal, for example [sub]."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The token type that you want to process from your OIDC identity provider. Your policy store can \
    process either identity (ID) or access tokens from a given OIDC identity source.\n\n\
@@ -1733,6 +1778,8 @@ type nonrec configuration_item =
          [\"configuration\":{\"cognitoUserPoolConfiguration\":{\"userPoolArn\":\"arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_1a2b3c4d5\",\"clientIds\": \
          \\[\"a1b2c3d4e5f6g7h8i9j0kalbmc\"\\],\"groupConfiguration\": {\"groupEntityType\": \
          \"MyCorp::Group\"}}}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains configuration information about an identity source.\n\n\
   \ This data type is a response parameter to the {{: \
@@ -1879,7 +1926,11 @@ type nonrec kms_encryption_settings = {
    https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_EncryptionSettings.html \
    }EncryptionSettings} type."]
 
-type nonrec decision = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec decision =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec determining_policy_item = {
   policy_id : policy_id;
@@ -1954,6 +2005,8 @@ type nonrec context_definition =
          Each attribute in this array must include a map of a data type and its value.\n\n\
         \ Example: \
          [\"contextMap\":{\"<KeyName1>\":{\"boolean\":true},\"<KeyName2>\":{\"long\":1234}}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains additional details about the context of the request. Verified Permissions evaluates \
    this information in an authorization request as part of the [when] and [unless] clauses in a \
@@ -2038,6 +2091,8 @@ and cedar_tag_value =
          https://docs.cedarpolicy.com/policies/syntax-datatypes.html#datatype-bool }Boolean} \
          type.\n\n\
         \ Example: [{\"boolean\": false}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "The value of an entity's Cedar tag.\n\n\
   \ This data type is used as a member of the {{: \
@@ -2093,6 +2148,8 @@ type nonrec entities_definition =
          the entity, and a list of any parent entities.\n\n\
         \  If you include multiple entities with the same [identifier], only the last one is \
          processed in the request."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains the list of entities to be considered during an authorization request. This includes \
    all principals, resources, and actions required to successfully evaluate the request.\n\n\
@@ -2337,6 +2394,8 @@ type nonrec encryption_state =
       [@ocaml.doc
         "The KMS encryption settings currently configured for this policy store to encrypt data \
          with. It contains the customer-managed KMS key, and a user-defined encryption context."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that contains the encryption configuration for the policy store and child \
    resources.\n\n\
@@ -2344,7 +2403,11 @@ type nonrec encryption_state =
    https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_GetPolicyStore.html \
    }GetPolicyStore} operation."]
 
-type nonrec cedar_version = CEDAR_4 [@ocaml.doc ""] | CEDAR_2 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cedar_version =
+  | CEDAR_4 [@ocaml.doc ""]
+  | CEDAR_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec get_policy_store_output = {
   tags : tag_map option; [@ocaml.doc "The list of tags associated with the policy store."]
@@ -2552,6 +2615,8 @@ type nonrec configuration_detail =
          [\"configuration\":{\"cognitoUserPoolConfiguration\":{\"userPoolArn\":\"arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_1a2b3c4d5\",\"clientIds\": \
          \\[\"a1b2c3d4e5f6g7h8i9j0kalbmc\"\\],\"groupConfiguration\": {\"groupEntityType\": \
          \"MyCorp::Group\"}}}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains configuration information about an identity source.\n\n\
   \ This data type is a response parameter to the {{: \
@@ -2604,6 +2669,8 @@ type nonrec encryption_settings =
       [@ocaml.doc
         "The KMS encryption settings for this policy store to encrypt data with. It will contain \
          the customer-managed KMS key, and a user-defined encryption context."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "A structure that contains the encryption configuration for the policy store and child \
    resources. \n\n\
@@ -2611,7 +2678,10 @@ type nonrec encryption_settings =
    https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_CreatePolicyStore.html \
    }CreatePolicyStore} operation."]
 
-type nonrec deletion_mode = HARD_DELETE [@ocaml.doc ""] | SOFT_DELETE [@ocaml.doc ""]
+type nonrec deletion_mode =
+  | HARD_DELETE [@ocaml.doc ""]
+  | SOFT_DELETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "The deletion mode for a resource. The valid values are:\n\n\
   \ \n\
@@ -2999,6 +3069,8 @@ type nonrec configuration =
          [\"configuration\":{\"cognitoUserPoolConfiguration\":{\"userPoolArn\":\"arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_1a2b3c4d5\",\"clientIds\": \
          \\[\"a1b2c3d4e5f6g7h8i9j0kalbmc\"\\],\"groupConfiguration\": {\"groupEntityType\": \
          \"MyCorp::Group\"}}}]"]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Contains configuration information used when creating a new identity source.\n\n\
   \ This data type is used as a request parameter for the {{: \
@@ -3256,6 +3328,7 @@ type nonrec batch_get_policy_error_code =
   | POLICY_STORE_ALIAS_NOT_FOUND [@ocaml.doc ""]
   | POLICY_NOT_FOUND [@ocaml.doc ""]
   | POLICY_STORE_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_get_policy_error_item = {

@@ -42,11 +42,15 @@ let xml_string_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_f
 
 let warm_pool_status_to_query path (x : warm_pool_status) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PendingDelete -> "PendingDelete")
+    (match x with PendingDelete -> "PendingDelete" | Unknown_value v -> v)
 
 let warm_pool_state_to_query path (x : warm_pool_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Hibernated -> "Hibernated" | Running -> "Running" | Stopped -> "Stopped")
+    (match x with
+    | Hibernated -> "Hibernated"
+    | Running -> "Running"
+    | Stopped -> "Stopped"
+    | Unknown_value v -> v)
 
 let warm_pool_size_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let warm_pool_min_size_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -135,7 +139,8 @@ let cpu_manufacturer_to_query path (x : cpu_manufacturer) =
     | APPLE -> "apple"
     | AMAZON_WEB_SERVICES -> "amazon-web-services"
     | AMD -> "amd"
-    | INTEL -> "intel")
+    | INTEL -> "intel"
+    | Unknown_value v -> v)
 
 let cpu_manufacturers_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" cpu_manufacturer_to_query path xs
@@ -161,18 +166,26 @@ let excluded_instance_types_to_query path xs =
 
 let instance_generation_to_query path (x : instance_generation) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PREVIOUS -> "previous" | CURRENT -> "current")
+    (match x with PREVIOUS -> "previous" | CURRENT -> "current" | Unknown_value v -> v)
 
 let instance_generations_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" instance_generation_to_query path xs
 
 let bare_metal_to_query path (x : bare_metal) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REQUIRED -> "required" | EXCLUDED -> "excluded" | INCLUDED -> "included")
+    (match x with
+    | REQUIRED -> "required"
+    | EXCLUDED -> "excluded"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let burstable_performance_to_query path (x : burstable_performance) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REQUIRED -> "required" | EXCLUDED -> "excluded" | INCLUDED -> "included")
+    (match x with
+    | REQUIRED -> "required"
+    | EXCLUDED -> "excluded"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let nullable_boolean_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
@@ -189,11 +202,15 @@ let network_interface_count_request_to_query path (x : network_interface_count_r
 
 let local_storage_to_query path (x : local_storage) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with REQUIRED -> "required" | EXCLUDED -> "excluded" | INCLUDED -> "included")
+    (match x with
+    | REQUIRED -> "required"
+    | EXCLUDED -> "excluded"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let local_storage_type_to_query path (x : local_storage_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with SSD -> "ssd" | HDD -> "hdd")
+    (match x with SSD -> "ssd" | HDD -> "hdd" | Unknown_value v -> v)
 
 let local_storage_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" local_storage_type_to_query path xs
@@ -222,7 +239,7 @@ let baseline_ebs_bandwidth_mbps_request_to_query path (x : baseline_ebs_bandwidt
 
 let accelerator_type_to_query path (x : accelerator_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with INFERENCE -> "inference" | FPGA -> "fpga" | GPU -> "gpu")
+    (match x with INFERENCE -> "inference" | FPGA -> "fpga" | GPU -> "gpu" | Unknown_value v -> v)
 
 let accelerator_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" accelerator_type_to_query path xs
@@ -244,7 +261,8 @@ let accelerator_manufacturer_to_query path (x : accelerator_manufacturer) =
     | XILINX -> "xilinx"
     | AMAZON_WEB_SERVICES -> "amazon-web-services"
     | AMD -> "amd"
-    | NVIDIA -> "nvidia")
+    | NVIDIA -> "nvidia"
+    | Unknown_value v -> v)
 
 let accelerator_manufacturers_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" accelerator_manufacturer_to_query
@@ -259,7 +277,8 @@ let accelerator_name_to_query path (x : accelerator_name) =
     | T4 -> "t4"
     | K80 -> "k80"
     | V100 -> "v100"
-    | A100 -> "a100")
+    | A100 -> "a100"
+    | Unknown_value v -> v)
 
 let accelerator_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" accelerator_name_to_query path xs
@@ -574,7 +593,8 @@ let capacity_distribution_strategy_to_query path (x : capacity_distribution_stra
     (match x with
     | RESERVATIONS_THEN_BALANCED -> "reservations-then-balanced"
     | BALANCED_BEST_EFFORT -> "balanced-best-effort"
-    | BALANCED_ONLY -> "balanced-only")
+    | BALANCED_ONLY -> "balanced-only"
+    | Unknown_value v -> v)
 
 let availability_zone_distribution_to_query path (x : availability_zone_distribution) =
   List.concat
@@ -589,7 +609,10 @@ let availability_zone_distribution_to_query path (x : availability_zone_distribu
 
 let impaired_zone_health_check_behavior_to_query path (x : impaired_zone_health_check_behavior) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with IgnoreUnhealthy -> "IgnoreUnhealthy" | ReplaceUnhealthy -> "ReplaceUnhealthy")
+    (match x with
+    | IgnoreUnhealthy -> "IgnoreUnhealthy"
+    | ReplaceUnhealthy -> "ReplaceUnhealthy"
+    | Unknown_value v -> v)
 
 let availability_zone_impairment_policy_to_query path (x : availability_zone_impairment_policy) =
   List.concat
@@ -614,7 +637,8 @@ let capacity_reservation_preference_to_query path (x : capacity_reservation_pref
     | Default -> "default"
     | None_ -> "none"
     | CapacityReservationsFirst -> "capacity-reservations-first"
-    | CapacityReservationsOnly -> "capacity-reservations-only")
+    | CapacityReservationsOnly -> "capacity-reservations-only"
+    | Unknown_value v -> v)
 
 let ascii_string_max_len255_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -658,7 +682,7 @@ let capacity_reservation_specification_to_query path (x : capacity_reservation_s
 
 let retention_action_to_query path (x : retention_action) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Terminate -> "terminate" | Retain -> "retain")
+    (match x with Terminate -> "terminate" | Retain -> "retain" | Unknown_value v -> v)
 
 let retention_triggers_to_query path (x : retention_triggers) =
   List.concat
@@ -681,7 +705,8 @@ let deletion_protection_to_query path (x : deletion_protection) =
     (match x with
     | PreventAllDeletion -> "prevent-all-deletion"
     | PreventForceDeletion -> "prevent-force-deletion"
-    | None_ -> "none")
+    | None_ -> "none"
+    | Unknown_value v -> v)
 
 let update_auto_scaling_group_type_to_query path (x : update_auto_scaling_group_type) =
   List.concat
@@ -882,7 +907,8 @@ let scaling_activity_status_code_to_query path (x : scaling_activity_status_code
     | WaitingForInstanceId -> "WaitingForInstanceId"
     | WaitingForSpotInstanceId -> "WaitingForSpotInstanceId"
     | WaitingForSpotInstanceRequestId -> "WaitingForSpotInstanceRequestId"
-    | PendingSpotBidPlacement -> "PendingSpotBidPlacement")
+    | PendingSpotBidPlacement -> "PendingSpotBidPlacement"
+    | Unknown_value v -> v)
 
 let progress_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -1010,7 +1036,8 @@ let metric_type_to_query path (x : metric_type) =
     | ALBRequestCountPerTarget -> "ALBRequestCountPerTarget"
     | ASGAverageNetworkOut -> "ASGAverageNetworkOut"
     | ASGAverageNetworkIn -> "ASGAverageNetworkIn"
-    | ASGAverageCPUUtilization -> "ASGAverageCPUUtilization")
+    | ASGAverageCPUUtilization -> "ASGAverageCPUUtilization"
+    | Unknown_value v -> v)
 
 let predefined_metric_specification_to_query path (x : predefined_metric_specification) =
   List.concat
@@ -1028,7 +1055,8 @@ let metric_statistic_to_query path (x : metric_statistic) =
     | SampleCount -> "SampleCount"
     | Maximum -> "Maximum"
     | Minimum -> "Minimum"
-    | Average -> "Average")
+    | Average -> "Average"
+    | Unknown_value v -> v)
 
 let customized_metric_specification_to_query path (x : customized_metric_specification) =
   List.concat
@@ -1201,7 +1229,10 @@ let step_adjustments_to_query path xs =
 
 let refresh_strategy_to_query path (x : refresh_strategy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ReplaceRootVolume -> "ReplaceRootVolume" | Rolling -> "Rolling")
+    (match x with
+    | ReplaceRootVolume -> "ReplaceRootVolume"
+    | Rolling -> "Rolling"
+    | Unknown_value v -> v)
 
 let desired_configuration_to_query path (x : desired_configuration) =
   List.concat
@@ -1231,11 +1262,19 @@ let auto_rollback_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_
 
 let scale_in_protected_instances_to_query path (x : scale_in_protected_instances) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Wait -> "Wait" | Ignore -> "Ignore" | Refresh -> "Refresh")
+    (match x with
+    | Wait -> "Wait"
+    | Ignore -> "Ignore"
+    | Refresh -> "Refresh"
+    | Unknown_value v -> v)
 
 let standby_instances_to_query path (x : standby_instances) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Wait -> "Wait" | Ignore -> "Ignore" | Terminate -> "Terminate")
+    (match x with
+    | Wait -> "Wait"
+    | Ignore -> "Ignore"
+    | Terminate -> "Terminate"
+    | Unknown_value v -> v)
 
 let alarm_list_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
@@ -1515,7 +1554,8 @@ let predefined_metric_pair_type_to_query path (x : predefined_metric_pair_type) 
     | ALBRequestCount -> "ALBRequestCount"
     | ASGNetworkOut -> "ASGNetworkOut"
     | ASGNetworkIn -> "ASGNetworkIn"
-    | ASGCPUUtilization -> "ASGCPUUtilization")
+    | ASGCPUUtilization -> "ASGCPUUtilization"
+    | Unknown_value v -> v)
 
 let predictive_scaling_predefined_metric_pair_to_query path
     (x : predictive_scaling_predefined_metric_pair) =
@@ -1535,7 +1575,8 @@ let predefined_scaling_metric_type_to_query path (x : predefined_scaling_metric_
     | ALBRequestCountPerTarget -> "ALBRequestCountPerTarget"
     | ASGAverageNetworkOut -> "ASGAverageNetworkOut"
     | ASGAverageNetworkIn -> "ASGAverageNetworkIn"
-    | ASGAverageCPUUtilization -> "ASGAverageCPUUtilization")
+    | ASGAverageCPUUtilization -> "ASGAverageCPUUtilization"
+    | Unknown_value v -> v)
 
 let predictive_scaling_predefined_scaling_metric_to_query path
     (x : predictive_scaling_predefined_scaling_metric) =
@@ -1555,7 +1596,8 @@ let predefined_load_metric_type_to_query path (x : predefined_load_metric_type) 
     | ALBTargetGroupRequestCount -> "ALBTargetGroupRequestCount"
     | ASGTotalNetworkOut -> "ASGTotalNetworkOut"
     | ASGTotalNetworkIn -> "ASGTotalNetworkIn"
-    | ASGTotalCPUUtilization -> "ASGTotalCPUUtilization")
+    | ASGTotalCPUUtilization -> "ASGTotalCPUUtilization"
+    | Unknown_value v -> v)
 
 let predictive_scaling_predefined_load_metric_to_query path
     (x : predictive_scaling_predefined_load_metric) =
@@ -1670,7 +1712,10 @@ let predictive_scaling_metric_specifications_to_query path xs =
 
 let predictive_scaling_mode_to_query path (x : predictive_scaling_mode) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with ForecastOnly -> "ForecastOnly" | ForecastAndScale -> "ForecastAndScale")
+    (match x with
+    | ForecastOnly -> "ForecastOnly"
+    | ForecastAndScale -> "ForecastAndScale"
+    | Unknown_value v -> v)
 
 let predictive_scaling_scheduling_buffer_time_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -1680,7 +1725,8 @@ let predictive_scaling_max_capacity_breach_behavior_to_query path
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | IncreaseMaxCapacity -> "IncreaseMaxCapacity"
-    | HonorMaxCapacity -> "HonorMaxCapacity")
+    | HonorMaxCapacity -> "HonorMaxCapacity"
+    | Unknown_value v -> v)
 
 let predictive_scaling_max_capacity_buffer_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
@@ -1876,7 +1922,8 @@ let retry_strategy_to_query path (x : retry_strategy) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
     | NONE -> "none"
-    | RETRY_WITH_GROUP_CONFIGURATION -> "retry-with-group-configuration")
+    | RETRY_WITH_GROUP_CONFIGURATION -> "retry-with-group-configuration"
+    | Unknown_value v -> v)
 
 let requested_capacity_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -2282,7 +2329,8 @@ let lifecycle_state_to_query path (x : lifecycle_state) =
     | QUARANTINED -> "Quarantined"
     | PENDING_PROCEED -> "Pending:Proceed"
     | PENDING_WAIT -> "Pending:Wait"
-    | PENDING -> "Pending")
+    | PENDING -> "Pending"
+    | Unknown_value v -> v)
 
 let global_timeout_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
@@ -2563,14 +2611,14 @@ let associate_public_ip_address_to_query path v =
 
 let instance_metadata_http_tokens_state_to_query path (x : instance_metadata_http_tokens_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Required -> "required" | Optional -> "optional")
+    (match x with Required -> "required" | Optional -> "optional" | Unknown_value v -> v)
 
 let instance_metadata_http_put_response_hop_limit_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
 let instance_metadata_endpoint_state_to_query path (x : instance_metadata_endpoint_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_metadata_options_to_query path (x : instance_metadata_options) =
   List.concat
@@ -2747,7 +2795,8 @@ let instance_refresh_status_to_query path (x : instance_refresh_status) =
     | Failed -> "Failed"
     | Successful -> "Successful"
     | InProgress -> "InProgress"
-    | Pending -> "Pending")
+    | Pending -> "Pending"
+    | Unknown_value v -> v)
 
 let instance_refresh_to_query path (x : instance_refresh) =
   List.concat

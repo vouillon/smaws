@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let generic_string_to_yojson = string_to_yojson
 
@@ -60,17 +61,25 @@ let s3_output_type_to_yojson (x : s3_output_type) =
   | REDSHIFT -> `String "REDSHIFT"
   | ATHENA -> `String "ATHENA"
   | CUSTOM -> `String "CUSTOM"
+  | Unknown_value v -> `String v
 
 let format_option_to_yojson (x : format_option) =
-  match x with PARQUET -> `String "PARQUET" | TEXT_OR_CSV -> `String "TEXT_OR_CSV"
+  match x with
+  | PARQUET -> `String "PARQUET"
+  | TEXT_OR_CSV -> `String "TEXT_OR_CSV"
+  | Unknown_value v -> `String v
 
 let compression_option_to_yojson (x : compression_option) =
-  match x with PARQUET -> `String "PARQUET" | GZIP -> `String "GZIP"
+  match x with
+  | PARQUET -> `String "PARQUET"
+  | GZIP -> `String "GZIP"
+  | Unknown_value v -> `String v
 
 let overwrite_option_to_yojson (x : overwrite_option) =
   match x with
   | OVERWRITE_REPORT -> `String "OVERWRITE_REPORT"
   | CREATE_NEW_REPORT -> `String "CREATE_NEW_REPORT"
+  | Unknown_value v -> `String v
 
 let s3_output_configurations_to_yojson (x : s3_output_configurations) =
   assoc_to_yojson
@@ -96,7 +105,7 @@ let destination_configurations_to_yojson (x : destination_configurations) =
   assoc_to_yojson [ ("S3Destination", Some (s3_destination_to_yojson x.s3_destination)) ]
 
 let frequency_option_to_yojson (x : frequency_option) =
-  match x with SYNCHRONOUS -> `String "SYNCHRONOUS"
+  match x with SYNCHRONOUS -> `String "SYNCHRONOUS" | Unknown_value v -> `String v
 
 let refresh_cadence_to_yojson (x : refresh_cadence) =
   assoc_to_yojson [ ("Frequency", Some (frequency_option_to_yojson x.frequency)) ]
@@ -240,13 +249,17 @@ let list_tables_request_to_yojson (x : list_tables_request) =
     ]
 
 let export_status_code_to_yojson (x : export_status_code) =
-  match x with UNHEALTHY -> `String "UNHEALTHY" | HEALTHY -> `String "HEALTHY"
+  match x with
+  | UNHEALTHY -> `String "UNHEALTHY"
+  | HEALTHY -> `String "HEALTHY"
+  | Unknown_value v -> `String v
 
 let execution_status_reason_to_yojson (x : execution_status_reason) =
   match x with
   | INTERNAL_FAILURE -> `String "INTERNAL_FAILURE"
   | BILL_OWNER_CHANGED -> `String "BILL_OWNER_CHANGED"
   | INSUFFICIENT_PERMISSION -> `String "INSUFFICIENT_PERMISSION"
+  | Unknown_value v -> `String v
 
 let export_status_to_yojson (x : export_status) =
   assoc_to_yojson
@@ -297,6 +310,7 @@ let execution_status_code_to_yojson (x : execution_status_code) =
   | QUERY_IN_PROCESS -> `String "QUERY_IN_PROCESS"
   | QUERY_QUEUED -> `String "QUERY_QUEUED"
   | INITIATION_IN_PROCESS -> `String "INITIATION_IN_PROCESS"
+  | Unknown_value v -> `String v
 
 let execution_status_to_yojson (x : execution_status) =
   assoc_to_yojson

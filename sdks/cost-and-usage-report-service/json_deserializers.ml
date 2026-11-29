@@ -39,7 +39,7 @@ let time_unit_of_yojson (tree : t) path =
     | `String "MONTHLY" -> MONTHLY
     | `String "DAILY" -> DAILY
     | `String "HOURLY" -> HOURLY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TimeUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TimeUnit")
      : time_unit)
     : time_unit)
@@ -73,7 +73,7 @@ let schema_element_of_yojson (tree : t) path =
     | `String "MANUAL_DISCOUNT_COMPATIBILITY" -> MANUAL_DISCOUNT_COMPATIBILITY
     | `String "SPLIT_COST_ALLOCATION_DATA" -> SPLIT_COST_ALLOCATION_DATA
     | `String "RESOURCES" -> RESOURCES
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SchemaElement" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SchemaElement")
      : schema_element)
     : schema_element)
@@ -86,7 +86,7 @@ let report_versioning_of_yojson (tree : t) path =
   ((match tree with
     | `String "OVERWRITE_REPORT" -> OVERWRITE_REPORT
     | `String "CREATE_NEW_REPORT" -> CREATE_NEW_REPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportVersioning" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportVersioning")
      : report_versioning)
     : report_versioning)
@@ -98,7 +98,7 @@ let last_status_of_yojson (tree : t) path =
     | `String "ERROR_NO_BUCKET" -> ERROR_NO_BUCKET
     | `String "ERROR_PERMISSIONS" -> ERROR_PERMISSIONS
     | `String "SUCCESS" -> SUCCESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LastStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LastStatus")
      : last_status)
     : last_status)
@@ -121,7 +121,7 @@ let report_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "Parquet" -> Parquet
     | `String "textORcsv" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportFormat")
      : report_format)
     : report_format)
@@ -131,7 +131,7 @@ let compression_format_of_yojson (tree : t) path =
     | `String "Parquet" -> Parquet
     | `String "GZIP" -> GZIP
     | `String "ZIP" -> ZIP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CompressionFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CompressionFormat")
      : compression_format)
     : compression_format)
@@ -166,7 +166,7 @@ let aws_region_of_yojson (tree : t) path =
     | `String "ap-south-1" -> MUMBAI
     | `String "ap-east-1" -> HONG_KONG
     | `String "af-south-1" -> CAPE_TOWN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AWSRegion" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AWSRegion")
      : aws_region)
     : aws_region)
@@ -176,7 +176,7 @@ let additional_artifact_of_yojson (tree : t) path =
     | `String "ATHENA" -> ATHENA
     | `String "QUICKSIGHT" -> QUICKSIGHT
     | `String "REDSHIFT" -> REDSHIFT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AdditionalArtifact" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AdditionalArtifact")
      : additional_artifact)
     : additional_artifact)
@@ -204,15 +204,27 @@ let report_definition_of_yojson tree path =
        option_of_yojson
          (value_for_key additional_artifact_list_of_yojson "AdditionalArtifacts")
          _list path;
-     s3_region = value_for_key aws_region_of_yojson "S3Region" _list path;
+     s3_region =
+       value_for_key_or
+         ~default:(Unknown_value "" : aws_region)
+         aws_region_of_yojson "S3Region" _list path;
      s3_prefix = value_for_key_or ~default:"" s3_prefix_of_yojson "S3Prefix" _list path;
      s3_bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "S3Bucket" _list path;
      additional_schema_elements =
        value_for_key_or ~default:[] schema_element_list_of_yojson "AdditionalSchemaElements" _list
          path;
-     compression = value_for_key compression_format_of_yojson "Compression" _list path;
-     format = value_for_key report_format_of_yojson "Format" _list path;
-     time_unit = value_for_key time_unit_of_yojson "TimeUnit" _list path;
+     compression =
+       value_for_key_or
+         ~default:(Unknown_value "" : compression_format)
+         compression_format_of_yojson "Compression" _list path;
+     format =
+       value_for_key_or
+         ~default:(Unknown_value "" : report_format)
+         report_format_of_yojson "Format" _list path;
+     time_unit =
+       value_for_key_or
+         ~default:(Unknown_value "" : time_unit)
+         time_unit_of_yojson "TimeUnit" _list path;
      report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : report_definition)
@@ -228,7 +240,26 @@ let put_report_definition_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     report_definition = value_for_key report_definition_of_yojson "ReportDefinition" _list path;
+     report_definition =
+       value_for_key_or
+         ~default:
+           ({
+              report_status = None;
+              billing_view_arn = None;
+              report_versioning = None;
+              refresh_closed_reports = None;
+              additional_artifacts = None;
+              s3_region = (Unknown_value "" : aws_region);
+              s3_prefix = "";
+              s3_bucket = "";
+              additional_schema_elements = [];
+              compression = (Unknown_value "" : compression_format);
+              format = (Unknown_value "" : report_format);
+              time_unit = (Unknown_value "" : time_unit);
+              report_name = "";
+            }
+             : report_definition)
+         report_definition_of_yojson "ReportDefinition" _list path;
    }
     : put_report_definition_request)
 
@@ -244,7 +275,26 @@ let modify_report_definition_response_of_yojson tree path =
 let modify_report_definition_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     report_definition = value_for_key report_definition_of_yojson "ReportDefinition" _list path;
+     report_definition =
+       value_for_key_or
+         ~default:
+           ({
+              report_status = None;
+              billing_view_arn = None;
+              report_versioning = None;
+              refresh_closed_reports = None;
+              additional_artifacts = None;
+              s3_region = (Unknown_value "" : aws_region);
+              s3_prefix = "";
+              s3_bucket = "";
+              additional_schema_elements = [];
+              compression = (Unknown_value "" : compression_format);
+              format = (Unknown_value "" : report_format);
+              time_unit = (Unknown_value "" : time_unit);
+              report_name = "";
+            }
+             : report_definition)
+         report_definition_of_yojson "ReportDefinition" _list path;
      report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : modify_report_definition_request)

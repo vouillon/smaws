@@ -5,6 +5,7 @@ let verification_type_to_yojson (x : verification_type) =
   match x with
   | REGISTRANT_VERIFICATION -> `String "REGISTRANT_VERIFICATION"
   | BUSINESS_VERIFICATION -> `String "BUSINESS_VERIFICATION"
+  | Unknown_value v -> `String v
 
 let verification_status_reason_to_yojson = string_to_yojson
 
@@ -15,6 +16,7 @@ let verification_status_to_yojson (x : verification_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | PENDING_CUSTOMER_ACTION -> `String "PENDING_CUSTOMER_ACTION"
+  | Unknown_value v -> `String v
 
 let legal_name_to_yojson = string_to_yojson
 let registration_id_to_yojson = string_to_yojson
@@ -60,6 +62,8 @@ let verification_response_details_to_yojson (x : verification_response_details) 
   | BusinessVerificationResponse arg ->
       assoc_to_yojson
         [ ("BusinessVerificationResponse", Some (business_verification_response_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "verification_response_details: Unknown_value has no value to serialise"
 
 let registrant_verification_details_to_yojson = unit_to_yojson
 
@@ -71,11 +75,14 @@ let verification_details_to_yojson (x : verification_details) =
   | BusinessVerificationDetails arg ->
       assoc_to_yojson
         [ ("BusinessVerificationDetails", Some (business_verification_details_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "verification_details: Unknown_value has no value to serialise"
 
 let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   match x with
   | BUSINESS_VALIDATION_FAILED -> `String "BUSINESS_VALIDATION_FAILED"
   | REQUEST_VALIDATION_FAILED -> `String "REQUEST_VALIDATION_FAILED"
+  | Unknown_value v -> `String v
 
 let field_validation_code_to_yojson (x : field_validation_code) =
   match x with
@@ -86,6 +93,7 @@ let field_validation_code_to_yojson (x : field_validation_code) =
   | INVALID_VALUE -> `String "INVALID_VALUE"
   | DUPLICATE_VALUE -> `String "DUPLICATE_VALUE"
   | REQUIRED_FIELD_MISSING -> `String "REQUIRED_FIELD_MISSING"
+  | Unknown_value v -> `String v
 
 let field_validation_error_to_yojson (x : field_validation_error) =
   assoc_to_yojson
@@ -106,6 +114,7 @@ let business_validation_code_to_yojson (x : business_validation_code) =
   | INCOMPATIBLE_LEGAL_NAME -> `String "INCOMPATIBLE_LEGAL_NAME"
   | INCOMPATIBLE_CONNECTION_INVITATION_REQUEST ->
       `String "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"
+  | Unknown_value v -> `String v
 
 let business_validation_error_to_yojson (x : business_validation_error) =
   assoc_to_yojson
@@ -121,6 +130,8 @@ let validation_error_to_yojson (x : validation_error) =
         [ ("BusinessValidationError", Some (business_validation_error_to_yojson arg)) ]
   | FieldValidationError arg ->
       assoc_to_yojson [ ("FieldValidationError", Some (field_validation_error_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "validation_error: Unknown_value has no value to serialise"
 
 let validation_error_list_to_yojson tree = list_to_yojson validation_error_to_yojson tree
 
@@ -141,6 +152,7 @@ let access_type_to_yojson (x : access_type) =
   | ALLOW_BY_DEFAULT_DENY_SOME -> `String "ALLOW_BY_DEFAULT_DENY_SOME"
   | DENY_ALL -> `String "DENY_ALL"
   | ALLOW_ALL -> `String "ALLOW_ALL"
+  | Unknown_value v -> `String v
 
 let participant_identifier_to_yojson = string_to_yojson
 
@@ -201,6 +213,7 @@ let conflict_exception_reason_to_yojson (x : conflict_exception_reason) =
   | INCOMPATIBLE_PROFILE_STATE -> `String "INCOMPATIBLE_PROFILE_STATE"
   | DUPLICATE_PARTNER -> `String "DUPLICATE_PARTNER"
   | CONFLICT_CLIENT_TOKEN -> `String "CONFLICT_CLIENT_TOKEN"
+  | Unknown_value v -> `String v
 
 let conflict_exception_to_yojson (x : conflict_exception) =
   assoc_to_yojson
@@ -213,6 +226,7 @@ let access_denied_exception_reason_to_yojson (x : access_denied_exception_reason
   match x with
   | INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE -> `String "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"
   | ACCESS_DENIED -> `String "ACCESS_DENIED"
+  | Unknown_value v -> `String v
 
 let access_denied_exception_to_yojson (x : access_denied_exception) =
   assoc_to_yojson
@@ -244,6 +258,7 @@ let resource_not_found_exception_reason_to_yojson (x : resource_not_found_except
   | PARTNER_PROFILE_TASK_NOT_FOUND -> `String "PARTNER_PROFILE_TASK_NOT_FOUND"
   | PARTNER_PROFILE_NOT_FOUND -> `String "PARTNER_PROFILE_NOT_FOUND"
   | PARTNER_NOT_FOUND -> `String "PARTNER_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -265,6 +280,7 @@ let primary_solution_type_to_yojson (x : primary_solution_type) =
   | PROFESSIONAL_SERVICES -> `String "PROFESSIONAL_SERVICES"
   | CONSULTING_SERVICES -> `String "CONSULTING_SERVICES"
   | SOFTWARE_PRODUCTS -> `String "SOFTWARE_PRODUCTS"
+  | Unknown_value v -> `String v
 
 let industry_segment_to_yojson (x : industry_segment) =
   match x with
@@ -305,6 +321,7 @@ let industry_segment_to_yojson (x : industry_segment) =
   | BUSINESS_CONSUMER_SERVICES -> `String "BUSINESS_CONSUMER_SERVICES"
   | BIOTECHNOLOGY -> `String "BIOTECHNOLOGY"
   | AGRICULTURE_MINING -> `String "AGRICULTURE_MINING"
+  | Unknown_value v -> `String v
 
 let industry_segment_list_to_yojson tree = list_to_yojson industry_segment_to_yojson tree
 let locale_to_yojson = string_to_yojson
@@ -390,6 +407,7 @@ let service_quota_exceeded_exception_reason_to_yojson (x : service_quota_exceede
       `String "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY"
   | LIMIT_EXCEEDED_NUMBER_OF_DOMAIN -> `String "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN"
   | LIMIT_EXCEEDED_NUMBER_OF_EMAIL -> `String "LIMIT_EXCEEDED_NUMBER_OF_EMAIL"
+  | Unknown_value v -> `String v
 
 let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
   assoc_to_yojson
@@ -408,6 +426,7 @@ let profile_task_status_to_yojson (x : profile_task_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | CANCELED -> `String "CANCELED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let profile_validation_error_reason_to_yojson (x : profile_validation_error_reason) =
   match x with
@@ -418,6 +437,7 @@ let profile_validation_error_reason_to_yojson (x : profile_validation_error_reas
   | INVALID_LOGO -> `String "INVALID_LOGO"
   | DUPLICATE_PROFILE -> `String "DUPLICATE_PROFILE"
   | INVALID_CONTENT -> `String "INVALID_CONTENT"
+  | Unknown_value v -> `String v
 
 let error_detail_to_yojson (x : error_detail) =
   assoc_to_yojson
@@ -482,9 +502,13 @@ let connection_type_to_yojson (x : connection_type) =
   match x with
   | SUBSIDIARY -> `String "SUBSIDIARY"
   | OPPORTUNITY_COLLABORATION -> `String "OPPORTUNITY_COLLABORATION"
+  | Unknown_value v -> `String v
 
 let participant_type_to_yojson (x : participant_type) =
-  match x with RECEIVER -> `String "RECEIVER" | SENDER -> `String "SENDER"
+  match x with
+  | RECEIVER -> `String "RECEIVER"
+  | SENDER -> `String "SENDER"
+  | Unknown_value v -> `String v
 
 let invitation_status_to_yojson (x : invitation_status) =
   match x with
@@ -493,6 +517,7 @@ let invitation_status_to_yojson (x : invitation_status) =
   | REJECTED -> `String "REJECTED"
   | ACCEPTED -> `String "ACCEPTED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let reject_connection_invitation_response_to_yojson (x : reject_connection_invitation_response) =
   assoc_to_yojson
@@ -524,7 +549,10 @@ let reject_connection_invitation_request_to_yojson (x : reject_connection_invita
     ]
 
 let profile_visibility_to_yojson (x : profile_visibility) =
-  match x with PUBLIC -> `String "PUBLIC" | PRIVATE -> `String "PRIVATE"
+  match x with
+  | PUBLIC -> `String "PUBLIC"
+  | PRIVATE -> `String "PRIVATE"
+  | Unknown_value v -> `String v
 
 let partner_profile_id_to_yojson = string_to_yojson
 
@@ -656,6 +684,7 @@ let participant_to_yojson (x : participant) =
       assoc_to_yojson [ ("SellerProfile", Some (seller_profile_summary_to_yojson arg)) ]
   | PartnerProfile arg ->
       assoc_to_yojson [ ("PartnerProfile", Some (partner_profile_summary_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "participant: Unknown_value has no value to serialise"
 
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
@@ -678,7 +707,10 @@ let connection_arn_to_yojson = string_to_yojson
 let aws_account_id_to_yojson = string_to_yojson
 
 let connection_type_status_to_yojson (x : connection_type_status) =
-  match x with CANCELED -> `String "CANCELED" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | CANCELED -> `String "CANCELED"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let connection_type_summary_to_yojson (x : connection_type_summary) =
   assoc_to_yojson

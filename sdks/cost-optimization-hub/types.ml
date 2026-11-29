@@ -52,6 +52,7 @@ type nonrec work_spaces = { cost_calculation : resource_cost_calculation option 
 type nonrec validation_exception_reason =
   | OTHER [@ocaml.doc ""]
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_exception_detail = {
@@ -78,17 +79,26 @@ type nonrec validation_exception = {
 type nonrec savings_estimation_mode =
   | AFTER_DISCOUNTS [@ocaml.doc ""]
   | BEFORE_DISCOUNTS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec member_account_discount_visibility = NONE [@ocaml.doc ""] | ALL [@ocaml.doc ""]
+type nonrec member_account_discount_visibility =
+  | NONE [@ocaml.doc ""]
+  | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec term = THREE_YEARS [@ocaml.doc ""] | ONE_YEAR [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec term =
+  | THREE_YEARS [@ocaml.doc ""]
+  | ONE_YEAR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec payment_option =
   | NO_UPFRONT [@ocaml.doc ""]
   | PARTIAL_UPFRONT [@ocaml.doc ""]
   | ALL_UPFRONT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec preferred_commitment = {
@@ -151,7 +161,11 @@ type nonrec update_enrollment_status_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec enrollment_status = INACTIVE [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec enrollment_status =
+  | INACTIVE [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_enrollment_status_request = {
   include_member_accounts : Smaws_Lib.Smithy_api.Types.boolean_ option;
@@ -196,7 +210,10 @@ type nonrec summary_metrics_result = {
   "The results or descriptions for the additional metrics, based on whether the metrics were or \
    were not requested."]
 
-type nonrec summary_metrics = SAVINGS_PERCENTAGE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec summary_metrics =
+  | SAVINGS_PERCENTAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec summary_metrics_list = summary_metrics list [@@ocaml.doc ""]
 
@@ -206,7 +223,10 @@ type nonrec storage_configuration = {
 }
 [@@ocaml.doc "The storage configuration used for recommendations."]
 
-type nonrec source = COST_EXPLORER [@ocaml.doc ""] | COMPUTE_OPTIMIZER [@ocaml.doc ""]
+type nonrec source =
+  | COST_EXPLORER [@ocaml.doc ""]
+  | COMPUTE_OPTIMIZER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec savings_plans_pricing = {
@@ -279,6 +299,7 @@ type nonrec resource_type =
   | EBS_VOLUME [@ocaml.doc ""]
   | LAMBDA_FUNCTION [@ocaml.doc ""]
   | EC2_INSTANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_type_list = resource_type list [@@ocaml.doc ""]
@@ -396,9 +417,13 @@ type nonrec mixed_instance_configuration_list = mixed_instance_configuration lis
 type nonrec ec2_auto_scaling_group_type =
   | MIXED_INSTANCE_TYPES [@ocaml.doc ""]
   | SINGLE_INSTANCE_TYPE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec allocation_strategy = LOWEST_PRICE [@ocaml.doc ""] | PRIORITIZED [@ocaml.doc ""]
+type nonrec allocation_strategy =
+  | LOWEST_PRICE [@ocaml.doc ""]
+  | PRIORITIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_auto_scaling_group_configuration = {
@@ -921,6 +946,8 @@ type nonrec resource_details =
   | Ec2Instance of ec2_instance [@ocaml.doc "The EC2 instance recommendation details."]
   | EcsService of ecs_service [@ocaml.doc "The ECS service recommendation details."]
   | LambdaFunction of lambda_function [@ocaml.doc "The Lambda function recommendation details."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Contains detailed information about the specified resource."]
 
 type nonrec resource_arn_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
@@ -994,7 +1021,11 @@ type nonrec recommendation_list = recommendation list [@@ocaml.doc ""]
 
 type nonrec recommendation_id_list = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
 
-type nonrec order = DESC [@ocaml.doc ""] | ASC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec order_by = {
   order : order option; [@ocaml.doc "The order that's used to sort the data."]
@@ -1040,6 +1071,7 @@ type nonrec implementation_effort =
   | MEDIUM [@ocaml.doc ""]
   | LOW [@ocaml.doc ""]
   | VERY_LOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec implementation_effort_list = implementation_effort list [@@ocaml.doc ""]
@@ -1057,6 +1089,7 @@ type nonrec action_type =
   | UPGRADE [@ocaml.doc ""]
   | STOP [@ocaml.doc ""]
   | RIGHTSIZE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_type_list = action_type list [@@ocaml.doc ""]
@@ -1223,6 +1256,7 @@ type nonrec granularity_type =
       [@ocaml.doc
         "Metrics are aggregated daily, with each data point representing a single day's worth of \
          efficiency data. Timestamps are formatted as YYYY-MM-DD."]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The time granularity for aggregating the cost efficiency metrics."]
 
 type nonrec list_efficiency_metrics_request = {

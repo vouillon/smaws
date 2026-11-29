@@ -44,6 +44,7 @@ type nonrec user_role =
   | SYSTEM_USER [@ocaml.doc ""]
   | RESOURCE [@ocaml.doc ""]
   | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec user_attribute = string [@@ocaml.doc ""]
@@ -132,7 +133,11 @@ type nonrec booking_options = {
 
 type nonrec new_resource_description = string [@@ocaml.doc ""]
 
-type nonrec resource_type = EQUIPMENT [@ocaml.doc ""] | ROOM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_type =
+  | EQUIPMENT [@ocaml.doc ""]
+  | ROOM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_resource_request = {
   hidden_from_global_address_list : boolean_object option;
@@ -184,7 +189,10 @@ type nonrec mobile_device_access_rule_name = string [@@ocaml.doc ""]
 
 type nonrec mobile_device_access_rule_description = string [@@ocaml.doc ""]
 
-type nonrec mobile_device_access_rule_effect = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec mobile_device_access_rule_effect =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec device_type = string [@@ocaml.doc ""]
@@ -273,7 +281,10 @@ type nonrec impersonation_role_id = string [@@ocaml.doc ""]
 
 type nonrec impersonation_role_name = string [@@ocaml.doc ""]
 
-type nonrec impersonation_role_type = READ_ONLY [@ocaml.doc ""] | FULL_ACCESS [@ocaml.doc ""]
+type nonrec impersonation_role_type =
+  | READ_ONLY [@ocaml.doc ""]
+  | FULL_ACCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec impersonation_role_description = string [@@ocaml.doc ""]
@@ -284,7 +295,11 @@ type nonrec impersonation_rule_name = string [@@ocaml.doc ""]
 
 type nonrec impersonation_rule_description = string [@@ocaml.doc ""]
 
-type nonrec access_effect = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_effect =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec target_users = entity_identifier list [@@ocaml.doc ""]
 
@@ -571,12 +586,14 @@ type nonrec folder_name =
   | SENT_ITEMS [@ocaml.doc ""]
   | DELETED_ITEMS [@ocaml.doc ""]
   | INBOX [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retention_action =
   | PERMANENTLY_DELETE [@ocaml.doc ""]
   | DELETE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retention_period = int [@@ocaml.doc ""]
@@ -635,6 +652,7 @@ type nonrec permission_type =
   | SEND_ON_BEHALF [@ocaml.doc ""]
   | SEND_AS [@ocaml.doc ""]
   | FULL_ACCESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec permission_values = permission_type list [@@ocaml.doc ""]
@@ -686,6 +704,7 @@ type nonrec put_identity_provider_configuration_response = unit [@@ocaml.doc ""]
 type nonrec identity_provider_authentication_mode =
   | IDENTITY_PROVIDER_AND_DIRECTORY [@ocaml.doc ""]
   | IDENTITY_PROVIDER_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instance_arn = string [@@ocaml.doc ""]
@@ -707,6 +726,7 @@ type nonrec identity_center_configuration = {
 type nonrec personal_access_token_configuration_status =
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec personal_access_token_lifetime_in_days = int [@@ocaml.doc ""]
@@ -762,7 +782,10 @@ type nonrec put_access_control_rule_response = unit [@@ocaml.doc ""]
 
 type nonrec access_control_rule_name = string [@@ocaml.doc ""]
 
-type nonrec access_control_rule_effect = DENY [@ocaml.doc ""] | ALLOW [@ocaml.doc ""]
+type nonrec access_control_rule_effect =
+  | DENY [@ocaml.doc ""]
+  | ALLOW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec access_control_rule_description = string [@@ocaml.doc ""]
@@ -809,6 +832,7 @@ type nonrec entity_state =
   | DELETED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -955,7 +979,11 @@ type nonrec list_resources_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec member_type = USER [@ocaml.doc ""] | GROUP [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec member_type =
+  | USER [@ocaml.doc ""]
+  | GROUP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec delegate = {
   type_ : member_type; [@ocaml.doc "The type of the delegate: user or group."]
@@ -1275,6 +1303,7 @@ type nonrec mailbox_export_job_state =
   | FAILED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | RUNNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mailbox_export_job = {
@@ -1491,7 +1520,10 @@ type nonrec list_group_members_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec availability_provider_type = LAMBDA [@ocaml.doc ""] | EWS [@ocaml.doc ""]
+type nonrec availability_provider_type =
+  | LAMBDA [@ocaml.doc ""]
+  | EWS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec redacted_ews_availability_provider = {
@@ -1715,6 +1747,7 @@ type nonrec dns_record_verification_status =
   | FAILED [@ocaml.doc ""]
   | VERIFIED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_mail_domain_response = {
@@ -2150,7 +2183,11 @@ type nonrec describe_group_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec entity_type = RESOURCE [@ocaml.doc ""] | USER [@ocaml.doc ""] | GROUP [@ocaml.doc ""]
+type nonrec entity_type =
+  | RESOURCE [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | GROUP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_entity_response = {

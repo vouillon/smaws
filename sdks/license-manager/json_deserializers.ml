@@ -131,7 +131,7 @@ let report_type_of_yojson (tree : t) path =
     | `String "LicenseAssetGroupUsageReport" -> LICENSE_ASSET_GROUP_USAGE_REPORT
     | `String "LicenseConfigurationUsageReport" -> LICENSE_CONFIGURATION_USAGE_REPORT
     | `String "LicenseConfigurationSummaryReport" -> LICENSE_CONFIGURATION_SUMMARY_REPORT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportType")
      : report_type)
     : report_type)
@@ -163,7 +163,7 @@ let report_frequency_type_of_yojson (tree : t) path =
     | `String "MONTH" -> MONTH
     | `String "WEEK" -> WEEK
     | `String "DAY" -> DAY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReportFrequencyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReportFrequencyType")
      : report_frequency_type)
     : report_frequency_type)
@@ -225,8 +225,7 @@ let license_configuration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DISABLED" -> DISABLED
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseConfigurationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseConfigurationStatus")
      : license_configuration_status)
     : license_configuration_status)
@@ -489,8 +488,7 @@ let license_asset_group_status_of_yojson (tree : t) path =
     | `String "DELETED" -> DELETED
     | `String "DISABLED" -> DISABLED
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseAssetGroupStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseAssetGroupStatus")
      : license_asset_group_status)
     : license_asset_group_status)
@@ -545,7 +543,7 @@ let unsupported_digital_signature_method_exception_of_yojson tree path =
 let token_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "REFRESH_TOKEN" -> REFRESH_TOKEN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TokenType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TokenType")
      : token_type)
     : token_type)
@@ -643,7 +641,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "EC2_AMI" -> EC2_AMI
     | `String "EC2_HOST" -> EC2_HOST
     | `String "EC2_INSTANCE" -> EC2_INSTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -710,7 +708,7 @@ let renew_type_of_yojson (tree : t) path =
     | `String "Monthly" -> MONTHLY
     | `String "Weekly" -> WEEKLY
     | `String "None" -> NONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RenewType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RenewType")
      : renew_type)
     : renew_type)
@@ -726,7 +724,7 @@ let grant_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "PENDING_ACCEPT" -> PENDING_ACCEPT
     | `String "PENDING_WORKFLOW" -> PENDING_WORKFLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "GrantStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GrantStatus")
      : grant_status)
     : grant_status)
@@ -765,7 +763,7 @@ let received_status_of_yojson (tree : t) path =
     | `String "REJECTED" -> REJECTED
     | `String "PENDING_ACCEPT" -> PENDING_ACCEPT
     | `String "PENDING_WORKFLOW" -> PENDING_WORKFLOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ReceivedStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ReceivedStatus")
      : received_status)
     : received_status)
@@ -779,7 +777,7 @@ let allowed_operation_of_yojson (tree : t) path =
     | `String "CheckoutBorrowLicense" -> CHECKOUT_BORROW_LICENSE
     | `String "CheckoutLicense" -> CHECKOUT_LICENSE
     | `String "CreateGrant" -> CREATE_GRANT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AllowedOperation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AllowedOperation")
      : allowed_operation)
     : allowed_operation)
@@ -816,7 +814,7 @@ let provisional_configuration_of_yojson tree path =
 let product_code_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "marketplace" -> MARKETPLACE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ProductCodeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ProductCodeType")
      : product_code_type)
     : product_code_type)
@@ -826,7 +824,10 @@ let product_code_id_of_yojson = string_of_yojson
 let product_code_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     product_code_type = value_for_key product_code_type_of_yojson "ProductCodeType" _list path;
+     product_code_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : product_code_type)
+         product_code_type_of_yojson "ProductCodeType" _list path;
      product_code_id =
        value_for_key_or ~default:"" product_code_id_of_yojson "ProductCodeId" _list path;
    }
@@ -841,8 +842,7 @@ let activation_override_behavior_of_yojson (tree : t) path =
   ((match tree with
     | `String "ALL_GRANTS_PERMITTED_BY_ISSUER" -> ALL_GRANTS_PERMITTED_BY_ISSUER
     | `String "DISTRIBUTED_GRANTS_ONLY" -> DISTRIBUTED_GRANTS_ONLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ActivationOverrideBehavior" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActivationOverrideBehavior")
      : activation_override_behavior)
     : activation_override_behavior)
@@ -996,8 +996,7 @@ let inventory_filter_condition_of_yojson (tree : t) path =
     | `String "BEGINS_WITH" -> BEGINS_WITH
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InventoryFilterCondition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InventoryFilterCondition")
      : inventory_filter_condition)
     : inventory_filter_condition)
@@ -1006,7 +1005,10 @@ let inventory_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
-     condition = value_for_key inventory_filter_condition_of_yojson "Condition" _list path;
+     condition =
+       value_for_key_or
+         ~default:(Unknown_value "" : inventory_filter_condition)
+         inventory_filter_condition_of_yojson "Condition" _list path;
      name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : inventory_filter)
@@ -1049,7 +1051,7 @@ let license_status_of_yojson (tree : t) path =
     | `String "DEACTIVATED" -> DEACTIVATED
     | `String "PENDING_AVAILABLE" -> PENDING_AVAILABLE
     | `String "AVAILABLE" -> AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseStatus")
      : license_status)
     : license_status)
@@ -1091,7 +1093,7 @@ let entitlement_unit_of_yojson (tree : t) path =
     | `String "Seconds" -> SECONDS
     | `String "None" -> NONE
     | `String "Count" -> COUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntitlementUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntitlementUnit")
      : entitlement_unit)
     : entitlement_unit)
@@ -1101,7 +1103,10 @@ let entitlement_of_yojson tree path =
   ({
      allow_check_in =
        option_of_yojson (value_for_key box_boolean_of_yojson "AllowCheckIn") _list path;
-     unit_ = value_for_key entitlement_unit_of_yojson "Unit" _list path;
+     unit_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_unit)
+         entitlement_unit_of_yojson "Unit" _list path;
      overage = option_of_yojson (value_for_key box_boolean_of_yojson "Overage") _list path;
      max_count = option_of_yojson (value_for_key long_of_yojson "MaxCount") _list path;
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
@@ -1212,7 +1217,10 @@ let grant_of_yojson tree path =
      version = value_for_key_or ~default:"" string__of_yojson "Version" _list path;
      status_reason =
        option_of_yojson (value_for_key status_reason_message_of_yojson "StatusReason") _list path;
-     grant_status = value_for_key grant_status_of_yojson "GrantStatus" _list path;
+     grant_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_status)
+         grant_status_of_yojson "GrantStatus" _list path;
      home_region = value_for_key_or ~default:"" string__of_yojson "HomeRegion" _list path;
      grantee_principal_arn =
        value_for_key_or ~default:"" arn_of_yojson "GranteePrincipalArn" _list path;
@@ -1381,8 +1389,7 @@ let license_conversion_task_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseConversionTaskStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseConversionTaskStatus")
      : license_conversion_task_status)
     : license_conversion_task_status)
@@ -1442,7 +1449,7 @@ let license_counting_type_of_yojson (tree : t) path =
     | `String "Core" -> CORE
     | `String "Instance" -> INSTANCE
     | `String "vCPU" -> VCPU
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseCountingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseCountingType")
      : license_counting_type)
     : license_counting_type)
@@ -1603,7 +1610,10 @@ let license_asset_group_of_yojson tree path =
      latest_usage_analysis_time =
        option_of_yojson (value_for_key date_time_of_yojson "LatestUsageAnalysisTime") _list path;
      status_message = option_of_yojson (value_for_key string__of_yojson "StatusMessage") _list path;
-     status = value_for_key license_asset_group_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : license_asset_group_status)
+         license_asset_group_status_of_yojson "Status" _list path;
      license_asset_group_arn =
        value_for_key_or ~default:"" arn_of_yojson "LicenseAssetGroupArn" _list path;
      properties =
@@ -1805,7 +1815,7 @@ let entitlement_data_unit_of_yojson (tree : t) path =
     | `String "Seconds" -> SECONDS
     | `String "None" -> NONE
     | `String "Count" -> COUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntitlementDataUnit" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntitlementDataUnit")
      : entitlement_data_unit)
     : entitlement_data_unit)
@@ -1813,7 +1823,10 @@ let entitlement_data_unit_of_yojson (tree : t) path =
 let entitlement_usage_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unit_ = value_for_key entitlement_data_unit_of_yojson "Unit" _list path;
+     unit_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_data_unit)
+         entitlement_data_unit_of_yojson "Unit" _list path;
      max_count = option_of_yojson (value_for_key string__of_yojson "MaxCount") _list path;
      consumed_value = value_for_key_or ~default:"" string__of_yojson "ConsumedValue" _list path;
      name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
@@ -1837,8 +1850,7 @@ let license_deletion_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELETED" -> DELETED
     | `String "PENDING_DELETE" -> PENDING_DELETE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseDeletionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseDeletionStatus")
      : license_deletion_status)
     : license_deletion_status)
@@ -2040,7 +2052,22 @@ let get_license_asset_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_asset_group =
-       value_for_key license_asset_group_of_yojson "LicenseAssetGroup" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              latest_resource_discovery_time = None;
+              latest_usage_analysis_time = None;
+              status_message = None;
+              status = (Unknown_value "" : license_asset_group_status);
+              license_asset_group_arn = "";
+              properties = None;
+              associated_license_asset_ruleset_ar_ns = [];
+              license_asset_group_configurations = None;
+              description = None;
+              name = "";
+            }
+             : license_asset_group)
+         license_asset_group_of_yojson "LicenseAssetGroup" _list path;
    }
     : get_license_asset_group_response)
 
@@ -2108,7 +2135,10 @@ let entitlement_not_allowed_exception_of_yojson tree path =
 let entitlement_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unit_ = value_for_key entitlement_data_unit_of_yojson "Unit" _list path;
+     unit_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : entitlement_data_unit)
+         entitlement_data_unit_of_yojson "Unit" _list path;
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
      name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
@@ -2119,8 +2149,7 @@ let entitlement_data_list_of_yojson tree path = list_of_yojson entitlement_data_
 let digital_signature_method_of_yojson (tree : t) path =
   ((match tree with
     | `String "JWT_PS384" -> JWT_PS384
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DigitalSignatureMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DigitalSignatureMethod")
      : digital_signature_method)
     : digital_signature_method)
@@ -2189,7 +2218,12 @@ let delete_license_asset_ruleset_request_of_yojson tree path =
 
 let delete_license_asset_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key license_asset_group_status_of_yojson "Status" _list path }
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : license_asset_group_status)
+         license_asset_group_status_of_yojson "Status" _list path;
+   }
     : delete_license_asset_group_response)
 
 let delete_license_asset_group_request_of_yojson tree path =
@@ -2257,7 +2291,10 @@ let create_license_version_request_of_yojson tree path =
   ({
      source_version = option_of_yojson (value_for_key string__of_yojson "SourceVersion") _list path;
      client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     status = value_for_key license_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : license_status)
+         license_status_of_yojson "Status" _list path;
      consumption_configuration =
        value_for_key_or
          ~default:
@@ -2411,7 +2448,9 @@ let create_license_configuration_request_of_yojson tree path =
        option_of_yojson (value_for_key box_boolean_of_yojson "LicenseCountHardLimit") _list path;
      license_count = option_of_yojson (value_for_key box_long_of_yojson "LicenseCount") _list path;
      license_counting_type =
-       value_for_key license_counting_type_of_yojson "LicenseCountingType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : license_counting_type)
+         license_counting_type_of_yojson "LicenseCountingType" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
@@ -2525,7 +2564,7 @@ let checkout_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PERPETUAL" -> PERPETUAL
     | `String "PROVISIONAL" -> PROVISIONAL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CheckoutType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CheckoutType")
      : checkout_type)
     : checkout_type)
@@ -2559,7 +2598,10 @@ let checkout_license_request_of_yojson tree path =
      entitlements =
        value_for_key_or ~default:[] entitlement_data_list_of_yojson "Entitlements" _list path;
      key_fingerprint = value_for_key_or ~default:"" string__of_yojson "KeyFingerprint" _list path;
-     checkout_type = value_for_key checkout_type_of_yojson "CheckoutType" _list path;
+     checkout_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : checkout_type)
+         checkout_type_of_yojson "CheckoutType" _list path;
      product_sk_u = value_for_key_or ~default:"" string__of_yojson "ProductSKU" _list path;
    }
     : checkout_license_request)
@@ -2592,7 +2634,9 @@ let checkout_borrow_license_request_of_yojson tree path =
        option_of_yojson (value_for_key metadata_list_of_yojson "CheckoutMetadata") _list path;
      node_id = option_of_yojson (value_for_key string__of_yojson "NodeId") _list path;
      digital_signature_method =
-       value_for_key digital_signature_method_of_yojson "DigitalSignatureMethod" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : digital_signature_method)
+         digital_signature_method_of_yojson "DigitalSignatureMethod" _list path;
      entitlements =
        value_for_key_or ~default:[] entitlement_data_list_of_yojson "Entitlements" _list path;
      license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;

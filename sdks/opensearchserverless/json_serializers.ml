@@ -17,6 +17,7 @@ let vpc_endpoint_status_to_yojson (x : vpc_endpoint_status) =
   | DELETING -> `String "DELETING"
   | ACTIVE -> `String "ACTIVE"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let vpc_endpoint_summary_to_yojson (x : vpc_endpoint_summary) =
   assoc_to_yojson
@@ -75,6 +76,7 @@ let serverless_vector_acceleration_status_to_yojson (x : serverless_vector_accel
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
   | ALLOWED -> `String "ALLOWED"
+  | Unknown_value v -> `String v
 
 let vector_options_to_yojson (x : vector_options) =
   assoc_to_yojson
@@ -139,7 +141,10 @@ let conflict_exception_to_yojson (x : conflict_exception) =
     ]
 
 let security_policy_type_to_yojson (x : security_policy_type) =
-  match x with Encryption -> `String "encryption" | Network -> `String "network"
+  match x with
+  | Encryption -> `String "encryption"
+  | Network -> `String "network"
+  | Unknown_value v -> `String v
 
 let policy_name_to_yojson = string_to_yojson
 let policy_version_to_yojson = string_to_yojson
@@ -209,6 +214,7 @@ let security_config_type_to_yojson (x : security_config_type) =
   | Saml -> `String "saml"
   | Iamidentitycenter -> `String "iamidentitycenter"
   | Iamfederation -> `String "iamfederation"
+  | Unknown_value v -> `String v
 
 let config_description_to_yojson = string_to_yojson
 
@@ -234,9 +240,13 @@ let iam_identity_center_user_attribute_to_yojson (x : iam_identity_center_user_a
   | UserId -> `String "UserId"
   | UserName -> `String "UserName"
   | Email -> `String "Email"
+  | Unknown_value v -> `String v
 
 let iam_identity_center_group_attribute_to_yojson (x : iam_identity_center_group_attribute) =
-  match x with GroupId -> `String "GroupId" | GroupName -> `String "GroupName"
+  match x with
+  | GroupId -> `String "GroupId"
+  | GroupName -> `String "GroupName"
+  | Unknown_value v -> `String v
 
 let iam_identity_center_config_options_to_yojson (x : iam_identity_center_config_options) =
   assoc_to_yojson
@@ -319,7 +329,7 @@ let update_security_config_request_to_yojson (x : update_security_config_request
     ]
 
 let lifecycle_policy_type_to_yojson (x : lifecycle_policy_type) =
-  match x with Retention -> `String "retention"
+  match x with Retention -> `String "retention" | Unknown_value v -> `String v
 
 let lifecycle_policy_detail_to_yojson (x : lifecycle_policy_detail) =
   assoc_to_yojson
@@ -380,15 +390,20 @@ let collection_status_to_yojson (x : collection_status) =
   | ACTIVE -> `String "ACTIVE"
   | FAILED -> `String "FAILED"
   | UPDATE_FAILED -> `String "UPDATE_FAILED"
+  | Unknown_value v -> `String v
 
 let collection_type_to_yojson (x : collection_type) =
   match x with
   | SEARCH -> `String "SEARCH"
   | TIMESERIES -> `String "TIMESERIES"
   | VECTORSEARCH -> `String "VECTORSEARCH"
+  | Unknown_value v -> `String v
 
 let deletion_protection_to_yojson (x : deletion_protection) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let update_collection_detail_to_yojson (x : update_collection_detail) =
   assoc_to_yojson
@@ -455,7 +470,10 @@ let collection_group_capacity_limits_to_yojson (x : collection_group_capacity_li
     ]
 
 let serverless_generation_to_yojson (x : serverless_generation) =
-  match x with CLASSIC -> `String "CLASSIC" | NEXTGEN -> `String "NEXTGEN"
+  match x with
+  | CLASSIC -> `String "CLASSIC"
+  | NEXTGEN -> `String "NEXTGEN"
+  | Unknown_value v -> `String v
 
 let update_collection_group_detail_to_yojson (x : update_collection_group_detail) =
   assoc_to_yojson
@@ -524,7 +542,8 @@ let update_account_settings_request_to_yojson (x : update_account_settings_reque
   assoc_to_yojson
     [ ("capacityLimits", option_to_yojson capacity_limits_to_yojson x.capacity_limits) ]
 
-let access_policy_type_to_yojson (x : access_policy_type) = match x with Data -> `String "data"
+let access_policy_type_to_yojson (x : access_policy_type) =
+  match x with Data -> `String "data" | Unknown_value v -> `String v
 
 let access_policy_detail_to_yojson (x : access_policy_detail) =
   assoc_to_yojson
@@ -587,7 +606,10 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
     [ ("tags", Some (tags_to_yojson x.tags)); ("resourceArn", Some (arn_to_yojson x.resource_arn)) ]
 
 let standby_replicas_to_yojson (x : standby_replicas) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let security_policy_summary_to_yojson (x : security_policy_summary) =
   assoc_to_yojson
@@ -639,7 +661,9 @@ let security_config_stats_to_yojson (x : security_config_stats) =
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.long_to_yojson x.saml_config_count );
     ]
 
-let resource_type_to_yojson (x : resource_type) = match x with Index -> `String "index"
+let resource_type_to_yojson (x : resource_type) =
+  match x with Index -> `String "index" | Unknown_value v -> `String v
+
 let resource_name_to_yojson = string_to_yojson
 let resource_to_yojson = string_to_yojson
 let resource_filter_to_yojson tree = list_to_yojson resource_to_yojson tree
@@ -849,6 +873,7 @@ let autoscaling_status_to_yojson (x : autoscaling_status) =
   | ACTION_SCALING_UP -> `String "ACTION_SCALING_UP"
   | ACTION_SCALING_DOWN -> `String "ACTION_SCALING_DOWN"
   | NO_ACTION -> `String "NO_ACTION"
+  | Unknown_value v -> `String v
 
 let capacity_details_to_yojson (x : capacity_details) =
   assoc_to_yojson

@@ -13,6 +13,7 @@ let attach_point_to_yojson (x : attach_point) =
   | DirectConnectGateway arg ->
       assoc_to_yojson
         [ ("directConnectGateway", Some (direct_connect_gateway_attach_point_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "attach_point: Unknown_value has no value to serialise"
 
 let environment_id_to_yojson = string_to_yojson
 let cloud_service_provider_to_yojson = string_to_yojson
@@ -24,6 +25,7 @@ let provider_to_yojson (x : provider) =
       assoc_to_yojson [ ("lastMileProvider", Some (last_mile_provider_to_yojson arg)) ]
   | CloudServiceProvider arg ->
       assoc_to_yojson [ ("cloudServiceProvider", Some (cloud_service_provider_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "provider: Unknown_value has no value to serialise"
 
 let location_to_yojson = string_to_yojson
 let product_type_to_yojson = string_to_yojson
@@ -38,6 +40,7 @@ let connection_state_to_yojson (x : connection_state) =
   | PENDING -> `String "pending"
   | REQUESTED -> `String "requested"
   | AVAILABLE -> `String "available"
+  | Unknown_value v -> `String v
 
 let connection_shared_id_to_yojson = string_to_yojson
 let billing_tier_to_yojson = int_to_yojson
@@ -121,11 +124,16 @@ let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
 let remote_owner_account_to_yojson = string_to_yojson
 
 let remote_account_identifier_type_to_yojson (x : remote_account_identifier_type) =
-  match x with EMAIL -> `String "email" | ACCOUNT -> `String "account"
+  match x with
+  | EMAIL -> `String "email"
+  | ACCOUNT -> `String "account"
+  | Unknown_value v -> `String v
 
 let remote_account_identifier_to_yojson (x : remote_account_identifier) =
   match x with
   | Identifier arg -> assoc_to_yojson [ ("identifier", Some (remote_owner_account_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "remote_account_identifier: Unknown_value has no value to serialise"
 
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
@@ -141,6 +149,7 @@ let environment_state_to_yojson (x : environment_state) =
   | UNAVAILABLE -> `String "unavailable"
   | LIMITED -> `String "limited"
   | AVAILABLE -> `String "available"
+  | Unknown_value v -> `String v
 
 let bandwidth_list_to_yojson tree = list_to_yojson connection_bandwidth_to_yojson tree
 
@@ -224,7 +233,9 @@ let list_connections_request_to_yojson (x : list_connections_request) =
     ]
 
 let attach_point_type_to_yojson (x : attach_point_type) =
-  match x with DirectConnectGateway -> `String "DirectConnectGateway"
+  match x with
+  | DirectConnectGateway -> `String "DirectConnectGateway"
+  | Unknown_value v -> `String v
 
 let attach_point_descriptor_to_yojson (x : attach_point_descriptor) =
   assoc_to_yojson

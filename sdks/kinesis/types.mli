@@ -77,7 +77,11 @@ type nonrec invalid_argument_exception = {
 type nonrec access_denied_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc "Specifies that you do not have the permissions required to perform this operation."]
 
-type nonrec stream_mode = ON_DEMAND [@ocaml.doc ""] | PROVISIONED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec stream_mode =
+  | ON_DEMAND [@ocaml.doc ""]
+  | PROVISIONED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec stream_mode_details = {
   stream_mode : stream_mode;
@@ -118,7 +122,10 @@ type nonrec update_shard_count_output = {
 }
 [@@ocaml.doc ""]
 
-type nonrec scaling_type = UNIFORM_SCALING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec scaling_type =
+  | UNIFORM_SCALING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_shard_count_input = {
   stream_id : stream_id option; [@ocaml.doc "Not Implemented. Reserved for future use."]
@@ -158,6 +165,7 @@ type nonrec minimum_throughput_billing_commitment_output_status =
   | ENABLED_UNTIL_EARLIEST_ALLOWED_END [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -183,6 +191,7 @@ type nonrec update_account_settings_output = {
 type nonrec minimum_throughput_billing_commitment_input_status =
   | DISABLED [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec minimum_throughput_billing_commitment_input = {
@@ -261,7 +270,11 @@ type nonrec data = bytes [@@ocaml.doc ""]
 
 type nonrec partition_key = string [@@ocaml.doc ""]
 
-type nonrec encryption_type = KMS [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec encryption_type =
+  | KMS [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec record = {
   encryption_type : encryption_type option;
@@ -401,6 +414,8 @@ type nonrec subscribe_to_shard_event_stream =
          consumer. For an example of how to handle these events, see {{: \
          /streams/latest/dev/building-enhanced-consumers-api.html }Enhanced Fan-Out Using the \
          Kinesis Data Streams API}."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "This is a tagged union for all of the types of events an enhanced fan-out consumer can receive \
    over HTTP/2 after a call to [SubscribeToShard]."]
@@ -419,6 +434,7 @@ type nonrec shard_iterator_type =
   | TRIM_HORIZON [@ocaml.doc ""]
   | AFTER_SEQUENCE_NUMBER [@ocaml.doc ""]
   | AT_SEQUENCE_NUMBER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec starting_position = {
@@ -470,6 +486,7 @@ type nonrec stream_status =
   | ACTIVE [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec stream_summary = {
@@ -497,6 +514,7 @@ type nonrec metrics_name =
   | OUTGOING_BYTES [@ocaml.doc ""]
   | INCOMING_RECORDS [@ocaml.doc ""]
   | INCOMING_BYTES [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec metrics_name_list = metrics_name list [@@ocaml.doc ""]
@@ -738,6 +756,7 @@ type nonrec shard_filter_type =
   | FROM_TRIM_HORIZON [@ocaml.doc ""]
   | AT_TRIM_HORIZON [@ocaml.doc ""]
   | AFTER_SHARD_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shard_filter = {
@@ -787,6 +806,7 @@ type nonrec consumer_status =
   | ACTIVE [@ocaml.doc ""]
   | DELETING [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec consumer = {

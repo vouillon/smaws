@@ -9,13 +9,17 @@ let validation_exception_to_yojson (x : validation_exception) =
 let resource_name_to_yojson = string_to_yojson
 
 let template_type_to_yojson (x : template_type) =
-  match x with ENVIRONMENT -> `String "ENVIRONMENT" | SERVICE -> `String "SERVICE"
+  match x with
+  | ENVIRONMENT -> `String "ENVIRONMENT"
+  | SERVICE -> `String "SERVICE"
+  | Unknown_value v -> `String v
 
 let repository_provider_to_yojson (x : repository_provider) =
   match x with
   | GITHUB -> `String "GITHUB"
   | GITHUB_ENTERPRISE -> `String "GITHUB_ENTERPRISE"
   | BITBUCKET -> `String "BITBUCKET"
+  | Unknown_value v -> `String v
 
 let repository_name_to_yojson = string_to_yojson
 let git_branch_name_to_yojson = string_to_yojson
@@ -72,6 +76,7 @@ let template_version_status_to_yojson (x : template_version_status) =
   | REGISTRATION_FAILED -> `String "REGISTRATION_FAILED"
   | DRAFT -> `String "DRAFT"
   | PUBLISHED -> `String "PUBLISHED"
+  | Unknown_value v -> `String v
 
 let status_message_to_yojson = string_to_yojson
 let description_to_yojson = string_to_yojson
@@ -91,7 +96,7 @@ let template_schema_to_yojson = string_to_yojson
 
 let service_template_supported_component_source_type_to_yojson
     (x : service_template_supported_component_source_type) =
-  match x with DIRECTLY_DEFINED -> `String "DIRECTLY_DEFINED"
+  match x with DIRECTLY_DEFINED -> `String "DIRECTLY_DEFINED" | Unknown_value v -> `String v
 
 let service_template_supported_component_source_input_list_to_yojson tree =
   list_to_yojson service_template_supported_component_source_type_to_yojson tree
@@ -162,7 +167,7 @@ let full_template_version_number_to_yojson = string_to_yojson
 let arn_to_yojson = string_to_yojson
 
 let provisioning_to_yojson (x : provisioning) =
-  match x with CUSTOMER_MANAGED -> `String "CUSTOMER_MANAGED"
+  match x with CUSTOMER_MANAGED -> `String "CUSTOMER_MANAGED" | Unknown_value v -> `String v
 
 let service_template_to_yojson (x : service_template) =
   assoc_to_yojson
@@ -221,10 +226,14 @@ let update_service_sync_config_input_to_yojson (x : update_service_sync_config_i
       ("serviceName", Some (resource_name_to_yojson x.service_name));
     ]
 
-let blocker_type_to_yojson (x : blocker_type) = match x with AUTOMATED -> `String "AUTOMATED"
+let blocker_type_to_yojson (x : blocker_type) =
+  match x with AUTOMATED -> `String "AUTOMATED" | Unknown_value v -> `String v
 
 let blocker_status_to_yojson (x : blocker_status) =
-  match x with ACTIVE -> `String "ACTIVE" | RESOLVED -> `String "RESOLVED"
+  match x with
+  | ACTIVE -> `String "ACTIVE"
+  | RESOLVED -> `String "RESOLVED"
+  | Unknown_value v -> `String v
 
 let sync_blocker_context_to_yojson (x : sync_blocker_context) =
   assoc_to_yojson
@@ -281,6 +290,7 @@ let deployment_status_to_yojson (x : deployment_status) =
   | DELETE_COMPLETE -> `String "DELETE_COMPLETE"
   | CANCELLING -> `String "CANCELLING"
   | CANCELLED -> `String "CANCELLED"
+  | Unknown_value v -> `String v
 
 let spec_contents_to_yojson = string_to_yojson
 let deployment_id_to_yojson = string_to_yojson
@@ -322,6 +332,7 @@ let deployment_update_type_to_yojson (x : deployment_update_type) =
   | CURRENT_VERSION -> `String "CURRENT_VERSION"
   | MINOR_VERSION -> `String "MINOR_VERSION"
   | MAJOR_VERSION -> `String "MAJOR_VERSION"
+  | Unknown_value v -> `String v
 
 let update_service_pipeline_input_to_yojson (x : update_service_pipeline_input) =
   assoc_to_yojson
@@ -353,6 +364,7 @@ let service_status_to_yojson (x : service_status) =
   | UPDATE_FAILED_CLEANUP_FAILED -> `String "UPDATE_FAILED_CLEANUP_FAILED"
   | UPDATE_FAILED -> `String "UPDATE_FAILED"
   | UPDATE_COMPLETE_CLEANUP_FAILED -> `String "UPDATE_COMPLETE_CLEANUP_FAILED"
+  | Unknown_value v -> `String v
 
 let repository_id_to_yojson = string_to_yojson
 
@@ -623,6 +635,7 @@ let environment_account_connection_status_to_yojson (x : environment_account_con
   | PENDING -> `String "PENDING"
   | CONNECTED -> `String "CONNECTED"
   | REJECTED -> `String "REJECTED"
+  | Unknown_value v -> `String v
 
 let environment_account_connection_to_yojson (x : environment_account_connection) =
   assoc_to_yojson
@@ -705,7 +718,10 @@ let update_component_output_to_yojson (x : update_component_output) =
   assoc_to_yojson [ ("component", Some (component_to_yojson x.component)) ]
 
 let component_deployment_update_type_to_yojson (x : component_deployment_update_type) =
-  match x with NONE -> `String "NONE" | CURRENT_VERSION -> `String "CURRENT_VERSION"
+  match x with
+  | NONE -> `String "NONE"
+  | CURRENT_VERSION -> `String "CURRENT_VERSION"
+  | Unknown_value v -> `String v
 
 let resource_name_or_empty_to_yojson = string_to_yojson
 let template_file_contents_to_yojson = string_to_yojson
@@ -776,7 +792,10 @@ let s3_object_source_to_yojson (x : s3_object_source) =
     [ ("key", Some (s3_key_to_yojson x.key)); ("bucket", Some (s3_bucket_to_yojson x.bucket)) ]
 
 let template_version_source_input_to_yojson (x : template_version_source_input) =
-  match x with S3 arg -> assoc_to_yojson [ ("s3", Some (s3_object_source_to_yojson arg)) ]
+  match x with
+  | S3 arg -> assoc_to_yojson [ ("s3", Some (s3_object_source_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "template_version_source_input: Unknown_value has no value to serialise"
 
 let template_manifest_contents_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -796,10 +815,16 @@ let tag_resource_input_to_yojson (x : tag_resource_input) =
     ]
 
 let sync_type_to_yojson (x : sync_type) =
-  match x with TEMPLATE_SYNC -> `String "TEMPLATE_SYNC" | SERVICE_SYNC -> `String "SERVICE_SYNC"
+  match x with
+  | TEMPLATE_SYNC -> `String "TEMPLATE_SYNC"
+  | SERVICE_SYNC -> `String "SERVICE_SYNC"
+  | Unknown_value v -> `String v
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with ASCENDING -> `String "ASCENDING" | DESCENDING -> `String "DESCENDING"
+  match x with
+  | ASCENDING -> `String "ASCENDING"
+  | DESCENDING -> `String "DESCENDING"
+  | Unknown_value v -> `String v
 
 let service_template_version_summary_to_yojson (x : service_template_version_summary) =
   assoc_to_yojson
@@ -957,6 +982,7 @@ let resource_sync_status_to_yojson (x : resource_sync_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
+  | Unknown_value v -> `String v
 
 let resource_sync_event_to_yojson (x : resource_sync_event) =
   assoc_to_yojson
@@ -988,6 +1014,7 @@ let resource_deployment_status_to_yojson (x : resource_deployment_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | FAILED -> `String "FAILED"
   | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
 
 let resource_counts_summary_to_yojson (x : resource_counts_summary) =
   assoc_to_yojson
@@ -1009,6 +1036,7 @@ let repository_sync_status_to_yojson (x : repository_sync_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | FAILED -> `String "FAILED"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let repository_sync_event_to_yojson (x : repository_sync_event) =
   assoc_to_yojson
@@ -1081,7 +1109,10 @@ let provisioned_resource_name_to_yojson = string_to_yojson
 let provisioned_resource_identifier_to_yojson = string_to_yojson
 
 let provisioned_resource_engine_to_yojson (x : provisioned_resource_engine) =
-  match x with CLOUDFORMATION -> `String "CLOUDFORMATION" | TERRAFORM -> `String "TERRAFORM"
+  match x with
+  | CLOUDFORMATION -> `String "CLOUDFORMATION"
+  | TERRAFORM -> `String "TERRAFORM"
+  | Unknown_value v -> `String v
 
 let provisioned_resource_to_yojson (x : provisioned_resource) =
   assoc_to_yojson
@@ -1224,6 +1255,7 @@ let list_service_instances_sort_by_to_yojson (x : list_service_instances_sort_by
   | ENVIRONMENT_NAME -> `String "environmentName"
   | LAST_DEPLOYMENT_ATTEMPTED_AT -> `String "lastDeploymentAttemptedAt"
   | CREATED_AT -> `String "createdAt"
+  | Unknown_value v -> `String v
 
 let list_service_instances_output_to_yojson (x : list_service_instances_output) =
   assoc_to_yojson
@@ -1244,6 +1276,7 @@ let list_service_instances_filter_by_to_yojson (x : list_service_instances_filte
   | LAST_DEPLOYMENT_ATTEMPTED_AT_AFTER -> `String "lastDeploymentAttemptedAtAfter"
   | CREATED_AT_BEFORE -> `String "createdAtBefore"
   | CREATED_AT_AFTER -> `String "createdAtAfter"
+  | Unknown_value v -> `String v
 
 let list_service_instances_filter_value_to_yojson = string_to_yojson
 
@@ -1546,6 +1579,7 @@ let environment_account_connection_requester_account_type_to_yojson
   match x with
   | MANAGEMENT_ACCOUNT -> `String "MANAGEMENT_ACCOUNT"
   | ENVIRONMENT_ACCOUNT -> `String "ENVIRONMENT_ACCOUNT"
+  | Unknown_value v -> `String v
 
 let environment_account_connection_status_list_to_yojson tree =
   list_to_yojson environment_account_connection_status_to_yojson tree
@@ -1570,6 +1604,7 @@ let deployment_target_resource_type_to_yojson (x : deployment_target_resource_ty
   | SERVICE_PIPELINE -> `String "SERVICE_PIPELINE"
   | SERVICE_INSTANCE -> `String "SERVICE_INSTANCE"
   | COMPONENT -> `String "COMPONENT"
+  | Unknown_value v -> `String v
 
 let deployment_summary_to_yojson (x : deployment_summary) =
   assoc_to_yojson
@@ -1918,6 +1953,8 @@ let deployment_state_to_yojson (x : deployment_state) =
   | Environment arg -> assoc_to_yojson [ ("environment", Some (environment_state_to_yojson arg)) ]
   | ServiceInstance arg ->
       assoc_to_yojson [ ("serviceInstance", Some (service_instance_state_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "deployment_state: Unknown_value has no value to serialise"
 
 let deployment_to_yojson (x : deployment) =
   assoc_to_yojson

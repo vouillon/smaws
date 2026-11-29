@@ -7,8 +7,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -35,7 +34,10 @@ let validation_exception_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_exception_field_list_of_yojson "fieldList")
          _list path;
-     reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "reason" _list path;
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
@@ -56,7 +58,7 @@ let severity_of_yojson (tree : t) path =
     | `String "CRITICAL" -> CRITICAL
     | `String "WARNING" -> WARNING
     | `String "INFO" -> INFO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Severity" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Severity")
      : severity)
     : severity)
@@ -66,7 +68,7 @@ let filter_name_of_yojson (tree : t) path =
     | `String "TYPE" -> TYPE
     | `String "SEVERITY" -> SEVERITY
     | `String "FEATURE" -> FEATURE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterName")
      : filter_name)
     : filter_name)
@@ -75,7 +77,7 @@ let match_option_of_yojson (tree : t) path =
   ((match tree with
     | `String "NOT_EQUALS" -> NOT_EQUALS
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MatchOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MatchOption")
      : match_option)
     : match_option)
@@ -87,8 +89,14 @@ let action_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
-     match_option = value_for_key match_option_of_yojson "matchOption" _list path;
-     key = value_for_key filter_name_of_yojson "key" _list path;
+     match_option =
+       value_for_key_or
+         ~default:(Unknown_value "" : match_option)
+         match_option_of_yojson "matchOption" _list path;
+     key =
+       value_for_key_or
+         ~default:(Unknown_value "" : filter_name)
+         filter_name_of_yojson "key" _list path;
    }
     : action_filter)
 
@@ -122,7 +130,7 @@ let action_type_of_yojson (tree : t) path =
     | `String "CREATE_BUDGET" -> CREATE_BUDGET
     | `String "CREATE_ANOMALY_MONITOR" -> CREATE_ANOMALY_MONITOR
     | `String "ADD_ALTERNATE_BILLING_CONTACT" -> ADD_ALTERNATE_BILLING_CONTACT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ActionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ActionType")
      : action_type)
     : action_type)
@@ -141,7 +149,7 @@ let feature_of_yojson (tree : t) path =
     | `String "COST_ANOMALY_DETECTION" -> COST_ANOMALY_DETECTION
     | `String "BUDGETS" -> BUDGETS
     | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Feature" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Feature")
      : feature)
     : feature)

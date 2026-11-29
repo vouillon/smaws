@@ -4,7 +4,7 @@ open Types
 let update_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MIGRATION_TASK_STATE_UPDATED" -> MigrationTaskStateUpdated
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UpdateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UpdateType")
      : update_type)
     : update_type)
@@ -36,7 +36,7 @@ let status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "NOT_STARTED" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Status" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Status")
      : status)
     : status)
@@ -51,7 +51,8 @@ let task_of_yojson tree path =
        option_of_yojson (value_for_key progress_percent_of_yojson "ProgressPercent") _list path;
      status_detail =
        option_of_yojson (value_for_key status_detail_of_yojson "StatusDetail") _list path;
-     status = value_for_key status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or ~default:(Unknown_value "" : status) status_of_yojson "Status" _list path;
    }
     : task)
 
@@ -98,8 +99,7 @@ let resource_attribute_type_of_yojson (tree : t) path =
     | `String "MAC_ADDRESS" -> MAC_ADDRESS
     | `String "IPV6_ADDRESS" -> IPV6_ADDRESS
     | `String "IPV4_ADDRESS" -> IPV4_ADDRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ResourceAttributeType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceAttributeType")
      : resource_attribute_type)
     : resource_attribute_type)
@@ -108,7 +108,10 @@ let resource_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:"" resource_attribute_value_of_yojson "Value" _list path;
-     type_ = value_for_key resource_attribute_type_of_yojson "Type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_attribute_type)
+         resource_attribute_type_of_yojson "Type" _list path;
    }
     : resource_attribute)
 
@@ -197,7 +200,12 @@ let notify_migration_task_state_request_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          update_date_time_of_yojson "UpdateDateTime" _list path;
-     task = value_for_key task_of_yojson "Task" _list path;
+     task =
+       value_for_key_or
+         ~default:
+           ({ progress_percent = None; status_detail = None; status = (Unknown_value "" : status) }
+             : task)
+         task_of_yojson "Task" _list path;
      migration_task_name =
        value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
@@ -217,7 +225,7 @@ let application_status_of_yojson (tree : t) path =
     | `String "COMPLETED" -> COMPLETED
     | `String "IN_PROGRESS" -> IN_PROGRESS
     | `String "NOT_STARTED" -> NOT_STARTED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ApplicationStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ApplicationStatus")
      : application_status)
     : application_status)
@@ -228,7 +236,10 @@ let notify_application_state_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      update_date_time =
        option_of_yojson (value_for_key update_date_time_of_yojson "UpdateDateTime") _list path;
-     status = value_for_key application_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : application_status)
+         application_status_of_yojson "Status" _list path;
      application_id =
        value_for_key_or ~default:"" application_id_of_yojson "ApplicationId" _list path;
    }

@@ -292,7 +292,7 @@ let failover_status_of_xml i =
    | "cancelling" -> CANCELLING
    | "failing-over" -> FAILING_OVER
    | "pending" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : failover_status)
 
 let failover_state_of_xml i =
@@ -1418,7 +1418,7 @@ let source_type_of_xml i =
    | "db-security-group" -> Db_security_group
    | "db-parameter-group" -> Db_parameter_group
    | "db-instance" -> Db_instance
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : source_type)
 
 let source_not_found_fault_of_xml i =
@@ -2210,7 +2210,7 @@ let apply_method_of_xml i =
   (match s with
    | "pending-reboot" -> Pending_reboot
    | "immediate" -> Immediate
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : apply_method)
 
 let parameter_of_xml i =

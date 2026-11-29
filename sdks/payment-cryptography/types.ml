@@ -1,12 +1,14 @@
 type nonrec wrapping_key_spec =
   | RSA_OAEP_SHA_256 [@ocaml.doc ""]
   | RSA_OAEP_SHA_512 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec wrapped_key_material_format =
   | KEY_CRYPTOGRAM [@ocaml.doc ""]
   | TR31_KEY_BLOCK [@ocaml.doc ""]
   | TR34_KEY_BLOCK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec wrapped_key_cryptogram = string [@@ocaml.doc ""]
@@ -22,6 +24,7 @@ type nonrec key_check_value_algorithm =
   | ANSI_X9_24 [@ocaml.doc ""]
   | HMAC [@ocaml.doc ""]
   | SHA_1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec wrapped_key = {
@@ -179,6 +182,7 @@ type nonrec key_usage =
   | TR31_V1_IBM3624_PIN_VERIFICATION_KEY [@ocaml.doc ""]
   | TR31_V2_VISA_PIN_VERIFICATION_KEY [@ocaml.doc ""]
   | TR31_K2_TR34_ASYMMETRIC_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_class =
@@ -186,6 +190,7 @@ type nonrec key_class =
   | ASYMMETRIC_KEY_PAIR [@ocaml.doc ""]
   | PRIVATE_KEY [@ocaml.doc ""]
   | PUBLIC_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_algorithm =
@@ -204,6 +209,7 @@ type nonrec key_algorithm =
   | ECC_NIST_P256 [@ocaml.doc ""]
   | ECC_NIST_P384 [@ocaml.doc ""]
   | ECC_NIST_P521 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_modes_of_use = {
@@ -292,7 +298,10 @@ type nonrec trusted_certificate_public_key = {
 
 type nonrec tr34_wrapped_key_block = string [@@ocaml.doc ""]
 
-type nonrec tr34_key_block_format = X9_TR34_2012 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec tr34_key_block_format =
+  | X9_TR34_2012 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec tr31_wrapped_key_block = string [@@ocaml.doc ""]
 
@@ -348,6 +357,7 @@ type nonrec symmetric_key_algorithm =
   | AES_128 [@ocaml.doc ""]
   | TDES_3KEY [@ocaml.doc ""]
   | TDES_2KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_state =
@@ -355,9 +365,13 @@ type nonrec key_state =
   | CREATE_COMPLETE [@ocaml.doc ""]
   | DELETE_PENDING [@ocaml.doc ""]
   | DELETE_COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec key_origin = EXTERNAL [@ocaml.doc ""] | AWS_PAYMENT_CRYPTOGRAPHY [@ocaml.doc ""]
+type nonrec key_origin =
+  | EXTERNAL [@ocaml.doc ""]
+  | AWS_PAYMENT_CRYPTOGRAPHY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec derive_key_usage =
@@ -380,9 +394,13 @@ type nonrec derive_key_usage =
   | TR31_P1_PIN_GENERATION_KEY [@ocaml.doc ""]
   | TR31_V1_IBM3624_PIN_VERIFICATION_KEY [@ocaml.doc ""]
   | TR31_V2_VISA_PIN_VERIFICATION_KEY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec multi_region_key_type = PRIMARY [@ocaml.doc ""] | REPLICA [@ocaml.doc ""]
+type nonrec multi_region_key_type =
+  | PRIMARY [@ocaml.doc ""]
+  | REPLICA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec region = string [@@ocaml.doc ""]
@@ -392,6 +410,7 @@ type nonrec key_replication_state =
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | SYNCHRONIZED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replication_status_type = {
@@ -426,6 +445,7 @@ type nonrec session_status =
   | APPROVED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | CANCELLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mpa_status_message = string [@@ocaml.doc ""]
@@ -550,6 +570,7 @@ type nonrec signing_algorithm_type =
   | SHA256 [@ocaml.doc ""]
   | SHA384 [@ocaml.doc ""]
   | SHA512 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec shared_information = string [@@ocaml.doc ""]
@@ -729,13 +750,17 @@ type nonrec import_key_cryptogram = {
   "Parameter information for key material import using asymmetric RSA wrap and unwrap key exchange \
    method."]
 
-type nonrec key_derivation_function = ANSI_X963 [@ocaml.doc ""] | NIST_SP800 [@ocaml.doc ""]
+type nonrec key_derivation_function =
+  | ANSI_X963 [@ocaml.doc ""]
+  | NIST_SP800 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_derivation_hash_algorithm =
   | SHA_512 [@ocaml.doc ""]
   | SHA_384 [@ocaml.doc ""]
   | SHA_256 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec diffie_hellman_derivation_data =
@@ -747,6 +772,8 @@ type nonrec diffie_hellman_derivation_data =
          the operation, session IDs, and optionally a nonce. It must not contain zero bytes. It is \
          not recommended to reuse shared information for multiple ECDH key derivations, as it \
          could result in derived key material being the same across different derivations."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The shared information used when deriving a key using ECDH."]
 
 type nonrec import_diffie_hellman_tr31_key_block = {
@@ -782,6 +809,7 @@ type nonrec as2805_key_variant =
   | MESSAGE_AUTHENTICATION_KEY_VARIANT_24 [@ocaml.doc ""]
   | PIN_ENCRYPTION_KEY_VARIANT_28 [@ocaml.doc ""]
   | TERMINAL_MAJOR_KEY_VARIANT_00 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec import_as2805_key_cryptogram = {
@@ -821,6 +849,8 @@ type nonrec import_key_material =
       [@ocaml.doc "Parameter information for trusted public key certificate import."]
   | RootCertificatePublicKey of root_certificate_public_key
       [@ocaml.doc "Parameter information for root public key certificate import."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Parameter information for key material import into Amazon Web Services Payment Cryptography \
    using TR-31 or TR-34 or RSA wrap and unwrap key exchange method."]
@@ -931,6 +961,7 @@ type nonrec key_material_type =
   | ROOT_PUBLIC_KEY_CERTIFICATE [@ocaml.doc ""]
   | TRUSTED_PUBLIC_KEY_CERTIFICATE [@ocaml.doc ""]
   | KEY_CRYPTOGRAM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec get_parameters_for_import_input = {
@@ -1005,7 +1036,10 @@ type nonrec get_parameters_for_export_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec mpa_operation = IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec mpa_operation =
+  | IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec mpa_team_arn = string [@@ocaml.doc ""]
 
@@ -1013,6 +1047,7 @@ type nonrec association_state =
   | ACTIVE [@ocaml.doc ""]
   | UPDATE_PENDING [@ocaml.doc ""]
   | DELETE_PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec mpa_team_association = {
@@ -1099,6 +1134,7 @@ type nonrec key_exportability =
   | EXPORTABLE [@ocaml.doc ""]
   | NON_EXPORTABLE [@ocaml.doc ""]
   | SENSITIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec key_version = string [@@ocaml.doc ""]
@@ -1261,6 +1297,8 @@ type nonrec export_key_material =
   | Tr31KeyBlock of export_tr31_key_block
       [@ocaml.doc
         "Parameter information for key material export using symmetric TR-31 key exchange method."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc
   "Parameter information for key material export from Amazon Web Services Payment Cryptography \
    using TR-31 or TR-34 or RSA wrap and unwrap key exchange method."]

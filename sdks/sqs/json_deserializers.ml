@@ -108,7 +108,7 @@ let queue_attribute_name_of_yojson (tree : t) path =
     | `String "VisibilityTimeout" -> VisibilityTimeout
     | `String "Policy" -> Policy
     | `String "All" -> All
-    | `String value -> raise (deserialize_unknown_enum_value_error path "QueueAttributeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "QueueAttributeName")
      : queue_attribute_name)
     : queue_attribute_name)
@@ -189,8 +189,7 @@ let message_system_attribute_value_of_yojson tree path =
 let message_system_attribute_name_for_sends_of_yojson (tree : t) path =
   ((match tree with
     | `String "AWSTraceHeader" -> AWSTraceHeader
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MessageSystemAttributeNameForSends" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MessageSystemAttributeNameForSends")
      : message_system_attribute_name_for_sends)
     : message_system_attribute_name_for_sends)
@@ -381,8 +380,7 @@ let message_system_attribute_name_of_yojson (tree : t) path =
     | `String "SentTimestamp" -> SentTimestamp
     | `String "SenderId" -> SenderId
     | `String "All" -> All
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MessageSystemAttributeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MessageSystemAttributeName")
      : message_system_attribute_name)
     : message_system_attribute_name)

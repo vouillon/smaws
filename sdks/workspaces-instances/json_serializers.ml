@@ -9,6 +9,7 @@ let provision_state_enum_to_yojson (x : provision_state_enum) =
   | DEALLOCATING -> `String "DEALLOCATING"
   | ALLOCATED -> `String "ALLOCATED"
   | ALLOCATING -> `String "ALLOCATING"
+  | Unknown_value v -> `String v
 
 let workspace_instance_id_to_yojson = string_to_yojson
 
@@ -51,6 +52,7 @@ let volume_type_enum_to_yojson (x : volume_type_enum) =
   | IO2 -> `String "io2"
   | IO1 -> `String "io1"
   | STANDARD -> `String "standard"
+  | Unknown_value v -> `String v
 
 let volume_id_to_yojson = string_to_yojson
 let virtual_name_to_yojson = string_to_yojson
@@ -63,6 +65,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | CANNOT_PARSE -> `String "CANNOT_PARSE"
   | UNSUPPORTED_OPERATION -> `String "UNSUPPORTED_OPERATION"
   | UNKNOWN_OPERATION -> `String "UNKNOWN_OPERATION"
+  | Unknown_value v -> `String v
 
 let validation_exception_field_to_yojson (x : validation_exception_field) =
   assoc_to_yojson
@@ -135,6 +138,7 @@ let tenancy_enum_to_yojson (x : tenancy_enum) =
   | HOST -> `String "host"
   | DEDICATED -> `String "dedicated"
   | DEFAULT -> `String "default"
+  | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
 
@@ -144,6 +148,7 @@ let resource_type_enum_to_yojson (x : resource_type_enum) =
   | SPOT_INSTANCES_REQUEST -> `String "spot-instances-request"
   | VOLUME -> `String "volume"
   | INSTANCE -> `String "instance"
+  | Unknown_value v -> `String v
 
 let tag_to_yojson (x : tag) =
   assoc_to_yojson
@@ -172,7 +177,10 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
     ]
 
 let billing_mode_to_yojson (x : billing_mode) =
-  match x with HOURLY -> `String "HOURLY" | MONTHLY -> `String "MONTHLY"
+  match x with
+  | HOURLY -> `String "HOURLY"
+  | MONTHLY -> `String "MONTHLY"
+  | Unknown_value v -> `String v
 
 let platform_type_enum_to_yojson (x : platform_type_enum) =
   match x with
@@ -183,9 +191,13 @@ let platform_type_enum_to_yojson (x : platform_type_enum) =
   | LINUX_UNIX -> `String "Linux/UNIX"
   | WINDOWS_BYOL -> `String "Windows BYOL"
   | WINDOWS -> `String "Windows"
+  | Unknown_value v -> `String v
 
 let instance_configuration_tenancy_enum_to_yojson (x : instance_configuration_tenancy_enum) =
-  match x with DEDICATED -> `String "DEDICATED" | SHARED -> `String "SHARED"
+  match x with
+  | DEDICATED -> `String "DEDICATED"
+  | SHARED -> `String "SHARED"
+  | Unknown_value v -> `String v
 
 let supported_instance_configuration_to_yojson (x : supported_instance_configuration) =
   assoc_to_yojson
@@ -204,10 +216,16 @@ let string128_to_yojson = string_to_yojson
 let non_negative_integer_to_yojson = int_to_yojson
 
 let instance_interruption_behavior_enum_to_yojson (x : instance_interruption_behavior_enum) =
-  match x with STOP -> `String "stop" | HIBERNATE -> `String "hibernate"
+  match x with
+  | STOP -> `String "stop"
+  | HIBERNATE -> `String "hibernate"
+  | Unknown_value v -> `String v
 
 let spot_instance_type_enum_to_yojson (x : spot_instance_type_enum) =
-  match x with PERSISTENT -> `String "persistent" | ONE_TIME -> `String "one-time"
+  match x with
+  | PERSISTENT -> `String "persistent"
+  | ONE_TIME -> `String "one-time"
+  | Unknown_value v -> `String v
 
 let spot_market_options_to_yojson (x : spot_market_options) =
   assoc_to_yojson
@@ -270,7 +288,10 @@ let private_ip_addresses_to_yojson tree =
   list_to_yojson private_ip_address_specification_to_yojson tree
 
 let hostname_type_enum_to_yojson (x : hostname_type_enum) =
-  match x with RESOURCE_NAME -> `String "resource-name" | IP_NAME -> `String "ip-name"
+  match x with
+  | RESOURCE_NAME -> `String "resource-name"
+  | IP_NAME -> `String "ip-name"
+  | Unknown_value v -> `String v
 
 let private_dns_name_options_request_to_yojson (x : private_dns_name_options_request) =
   assoc_to_yojson
@@ -339,6 +360,7 @@ let interface_type_enum_to_yojson (x : interface_type_enum) =
   | EFA_ONLY -> `String "efa-only"
   | EFA -> `String "efa"
   | INTERFACE -> `String "interface"
+  | Unknown_value v -> `String v
 
 let ipv4_prefix_to_yojson = string_to_yojson
 
@@ -408,7 +430,10 @@ let network_interfaces_to_yojson tree =
 let max_results_to_yojson = int_to_yojson
 
 let market_type_enum_to_yojson (x : market_type_enum) =
-  match x with CAPACITY_BLOCK -> `String "capacity-block" | SPOT -> `String "spot"
+  match x with
+  | CAPACITY_BLOCK -> `String "capacity-block"
+  | SPOT -> `String "spot"
+  | Unknown_value v -> `String v
 
 let device_name_to_yojson = string_to_yojson
 let kms_key_id_to_yojson = string_to_yojson
@@ -442,6 +467,7 @@ let capacity_reservation_preference_enum_to_yojson (x : capacity_reservation_pre
   | NONE -> `String "none"
   | OPEN -> `String "open"
   | CAPACITY_RESERVATIONS_ONLY -> `String "capacity-reservations-only"
+  | Unknown_value v -> `String v
 
 let capacity_reservation_target_to_yojson (x : capacity_reservation_target) =
   assoc_to_yojson
@@ -462,7 +488,10 @@ let capacity_reservation_specification_to_yojson (x : capacity_reservation_speci
     ]
 
 let amd_sev_snp_enum_to_yojson (x : amd_sev_snp_enum) =
-  match x with DISABLED -> `String "disabled" | ENABLED -> `String "enabled"
+  match x with
+  | DISABLED -> `String "disabled"
+  | ENABLED -> `String "enabled"
+  | Unknown_value v -> `String v
 
 let cpu_options_request_to_yojson (x : cpu_options_request) =
   assoc_to_yojson
@@ -473,7 +502,10 @@ let cpu_options_request_to_yojson (x : cpu_options_request) =
     ]
 
 let cpu_credits_enum_to_yojson (x : cpu_credits_enum) =
-  match x with UNLIMITED -> `String "unlimited" | STANDARD -> `String "standard"
+  match x with
+  | UNLIMITED -> `String "unlimited"
+  | STANDARD -> `String "standard"
+  | Unknown_value v -> `String v
 
 let credit_specification_request_to_yojson (x : credit_specification_request) =
   assoc_to_yojson [ ("CpuCredits", option_to_yojson cpu_credits_enum_to_yojson x.cpu_credits) ]
@@ -518,25 +550,40 @@ let license_specifications_to_yojson tree =
   list_to_yojson license_configuration_request_to_yojson tree
 
 let auto_recovery_enum_to_yojson (x : auto_recovery_enum) =
-  match x with DEFAULT -> `String "default" | DISABLED -> `String "disabled"
+  match x with
+  | DEFAULT -> `String "default"
+  | DISABLED -> `String "disabled"
+  | Unknown_value v -> `String v
 
 let instance_maintenance_options_request_to_yojson (x : instance_maintenance_options_request) =
   assoc_to_yojson
     [ ("AutoRecovery", option_to_yojson auto_recovery_enum_to_yojson x.auto_recovery) ]
 
 let http_endpoint_enum_to_yojson (x : http_endpoint_enum) =
-  match x with DISABLED -> `String "disabled" | ENABLED -> `String "enabled"
+  match x with
+  | DISABLED -> `String "disabled"
+  | ENABLED -> `String "enabled"
+  | Unknown_value v -> `String v
 
 let http_protocol_ipv6_enum_to_yojson (x : http_protocol_ipv6_enum) =
-  match x with DISABLED -> `String "disabled" | ENABLED -> `String "enabled"
+  match x with
+  | DISABLED -> `String "disabled"
+  | ENABLED -> `String "enabled"
+  | Unknown_value v -> `String v
 
 let http_put_response_hop_limit_to_yojson = int_to_yojson
 
 let http_tokens_enum_to_yojson (x : http_tokens_enum) =
-  match x with REQUIRED -> `String "required" | OPTIONAL -> `String "optional"
+  match x with
+  | REQUIRED -> `String "required"
+  | OPTIONAL -> `String "optional"
+  | Unknown_value v -> `String v
 
 let instance_metadata_tags_enum_to_yojson (x : instance_metadata_tags_enum) =
-  match x with DISABLED -> `String "disabled" | ENABLED -> `String "enabled"
+  match x with
+  | DISABLED -> `String "disabled"
+  | ENABLED -> `String "enabled"
+  | Unknown_value v -> `String v
 
 let instance_metadata_options_request_to_yojson (x : instance_metadata_options_request) =
   assoc_to_yojson
@@ -551,7 +598,11 @@ let instance_metadata_options_request_to_yojson (x : instance_metadata_options_r
     ]
 
 let bandwidth_weighting_enum_to_yojson (x : bandwidth_weighting_enum) =
-  match x with EBS_1 -> `String "ebs-1" | VPC_1 -> `String "vpc-1" | DEFAULT -> `String "default"
+  match x with
+  | EBS_1 -> `String "ebs-1"
+  | VPC_1 -> `String "vpc-1"
+  | DEFAULT -> `String "default"
+  | Unknown_value v -> `String v
 
 let instance_network_performance_options_request_to_yojson
     (x : instance_network_performance_options_request) =
@@ -737,7 +788,10 @@ let conflict_exception_to_yojson (x : conflict_exception) =
 let disassociate_volume_response_to_yojson = unit_to_yojson
 
 let disassociate_mode_enum_to_yojson (x : disassociate_mode_enum) =
-  match x with NO_FORCE -> `String "NO_FORCE" | FORCE -> `String "FORCE"
+  match x with
+  | NO_FORCE -> `String "NO_FORCE"
+  | FORCE -> `String "FORCE"
+  | Unknown_value v -> `String v
 
 let disassociate_volume_request_to_yojson (x : disassociate_volume_request) =
   assoc_to_yojson

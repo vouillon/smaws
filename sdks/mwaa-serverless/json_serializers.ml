@@ -48,7 +48,10 @@ let name_string_to_yojson = string_to_yojson
 let description_string_to_yojson = string_to_yojson
 
 let workflow_status_to_yojson (x : workflow_status) =
-  match x with DELETING -> `String "DELETING" | READY -> `String "READY"
+  match x with
+  | DELETING -> `String "DELETING"
+  | READY -> `String "READY"
+  | Unknown_value v -> `String v
 
 let workflow_summary_to_yojson (x : workflow_summary) =
   assoc_to_yojson
@@ -68,7 +71,10 @@ let id_string_to_yojson = string_to_yojson
 let version_id_to_yojson = string_to_yojson
 
 let run_type_to_yojson (x : run_type) =
-  match x with SCHEDULED -> `String "SCHEDULED" | ON_DEMAND -> `String "ON_DEMAND"
+  match x with
+  | SCHEDULED -> `String "SCHEDULED"
+  | ON_DEMAND -> `String "ON_DEMAND"
+  | Unknown_value v -> `String v
 
 let workflow_run_status_to_yojson (x : workflow_run_status) =
   match x with
@@ -80,6 +86,7 @@ let workflow_run_status_to_yojson (x : workflow_run_status) =
   | RUNNING -> `String "RUNNING"
   | QUEUED -> `String "QUEUED"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let run_detail_summary_to_yojson (x : run_detail_summary) =
   assoc_to_yojson
@@ -130,6 +137,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let error_message_to_yojson = string_to_yojson
 
@@ -169,7 +177,9 @@ let logging_configuration_to_yojson (x : logging_configuration) =
         Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.log_group_name) );
     ]
 
-let engine_version_to_yojson (x : engine_version) = match x with ONE -> `Int 1
+let engine_version_to_yojson (x : engine_version) =
+  match x with ONE -> `Int 1 | Unknown_value v -> `Int v
+
 let security_group_string_to_yojson = string_to_yojson
 let security_group_ids_to_yojson tree = list_to_yojson security_group_string_to_yojson tree
 let subnet_string_to_yojson = string_to_yojson
@@ -280,6 +290,7 @@ let task_instance_status_to_yojson (x : task_instance_status) =
   | SCHEDULED -> `String "SCHEDULED"
   | FAILED -> `String "FAILED"
   | QUEUED -> `String "QUEUED"
+  | Unknown_value v -> `String v
 
 let task_instance_summary_to_yojson (x : task_instance_summary) =
   assoc_to_yojson
@@ -450,6 +461,7 @@ let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | CUSTOMER_MANAGED_KEY -> `String "CUSTOMER_MANAGED_KEY"
   | AWS_MANAGED_KEY -> `String "AWS_MANAGED_KEY"
+  | Unknown_value v -> `String v
 
 let encryption_configuration_to_yojson (x : encryption_configuration) =
   assoc_to_yojson

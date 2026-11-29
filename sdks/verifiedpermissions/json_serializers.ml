@@ -19,6 +19,7 @@ let resource_type_to_yojson (x : resource_type) =
   | POLICY -> `String "POLICY"
   | POLICY_STORE -> `String "POLICY_STORE"
   | IDENTITY_SOURCE -> `String "IDENTITY_SOURCE"
+  | Unknown_value v -> `String v
 
 let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
   assoc_to_yojson
@@ -73,7 +74,7 @@ let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
   assoc_to_yojson [ ("resourceArn", Some (amazon_resource_name_to_yojson x.resource_arn)) ]
 
 let validation_mode_to_yojson (x : validation_mode) =
-  match x with STRICT -> `String "STRICT" | OFF -> `String "OFF"
+  match x with STRICT -> `String "STRICT" | OFF -> `String "OFF" | Unknown_value v -> `String v
 
 let validation_settings_to_yojson (x : validation_settings) =
   assoc_to_yojson [ ("mode", Some (validation_mode_to_yojson x.mode)) ]
@@ -160,7 +161,10 @@ let update_policy_store_output_to_yojson (x : update_policy_store_output) =
     ]
 
 let deletion_protection_to_yojson (x : deletion_protection) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let policy_store_description_to_yojson = string_to_yojson
 
@@ -176,7 +180,10 @@ let update_policy_store_input_to_yojson (x : update_policy_store_input) =
 let policy_id_to_yojson = string_to_yojson
 
 let policy_type_to_yojson (x : policy_type) =
-  match x with TEMPLATE_LINKED -> `String "TEMPLATE_LINKED" | STATIC -> `String "STATIC"
+  match x with
+  | TEMPLATE_LINKED -> `String "TEMPLATE_LINKED"
+  | STATIC -> `String "STATIC"
+  | Unknown_value v -> `String v
 
 let entity_type_to_yojson = string_to_yojson
 let entity_id_to_yojson = string_to_yojson
@@ -201,7 +208,10 @@ let action_identifier_to_yojson (x : action_identifier) =
 let action_identifier_list_to_yojson tree = list_to_yojson action_identifier_to_yojson tree
 
 let policy_effect_to_yojson (x : policy_effect) =
-  match x with FORBID -> `String "Forbid" | PERMIT -> `String "Permit"
+  match x with
+  | FORBID -> `String "Forbid"
+  | PERMIT -> `String "Permit"
+  | Unknown_value v -> `String v
 
 let update_policy_output_to_yojson (x : update_policy_output) =
   assoc_to_yojson
@@ -221,6 +231,8 @@ let update_policy_definition_to_yojson (x : update_policy_definition) =
   match x with
   | Static arg ->
       assoc_to_yojson [ ("static", Some (update_static_policy_definition_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "update_policy_definition: Unknown_value has no value to serialise"
 
 let policy_name_to_yojson = string_to_yojson
 
@@ -282,6 +294,9 @@ let update_open_id_connect_token_selection_to_yojson (x : update_open_id_connect
         [
           ("accessTokenOnly", Some (update_open_id_connect_access_token_configuration_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "update_open_id_connect_token_selection: Unknown_value has no value to serialise"
 
 let group_entity_type_to_yojson = string_to_yojson
 
@@ -343,6 +358,8 @@ let update_configuration_to_yojson (x : update_configuration) =
           ( "cognitoUserPoolConfiguration",
             Some (update_cognito_user_pool_configuration_to_yojson arg) );
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "update_configuration: Unknown_value has no value to serialise"
 
 let principal_entity_type_to_yojson = string_to_yojson
 
@@ -423,6 +440,7 @@ let rec attribute_value_to_yojson (x : attribute_value) =
   | EntityIdentifier arg ->
       assoc_to_yojson [ ("entityIdentifier", Some (entity_identifier_to_yojson arg)) ]
   | Boolean arg -> assoc_to_yojson [ ("boolean", Some (boolean_attribute_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "attribute_value: Unknown_value has no value to serialise"
 
 and record_attribute_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson attribute_value_to_yojson
@@ -435,6 +453,8 @@ let schema_json_to_yojson = string_to_yojson
 let schema_definition_to_yojson (x : schema_definition) =
   match x with
   | CedarJson arg -> assoc_to_yojson [ ("cedarJson", Some (schema_json_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "schema_definition: Unknown_value has no value to serialise"
 
 let namespace_to_yojson = string_to_yojson
 let namespace_list_to_yojson tree = list_to_yojson namespace_to_yojson tree
@@ -482,7 +502,10 @@ let policy_store_list_to_yojson tree = list_to_yojson policy_store_item_to_yojso
 let alias_to_yojson = string_to_yojson
 
 let alias_state_to_yojson (x : alias_state) =
-  match x with PENDING_DELETION -> `String "PendingDeletion" | ACTIVE -> `String "Active"
+  match x with
+  | PENDING_DELETION -> `String "PendingDeletion"
+  | ACTIVE -> `String "Active"
+  | Unknown_value v -> `String v
 
 let policy_store_alias_item_to_yojson (x : policy_store_alias_item) =
   assoc_to_yojson
@@ -506,6 +529,8 @@ let policy_definition_item_to_yojson (x : policy_definition_item) =
       assoc_to_yojson
         [ ("templateLinked", Some (template_linked_policy_definition_item_to_yojson arg)) ]
   | Static arg -> assoc_to_yojson [ ("static", Some (static_policy_definition_item_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "policy_definition_item: Unknown_value has no value to serialise"
 
 let policy_item_to_yojson (x : policy_item) =
   assoc_to_yojson
@@ -531,6 +556,8 @@ let entity_reference_to_yojson (x : entity_reference) =
   | Unspecified arg ->
       assoc_to_yojson
         [ ("unspecified", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "entity_reference: Unknown_value has no value to serialise"
 
 let policy_filter_to_yojson (x : policy_filter) =
   assoc_to_yojson
@@ -548,15 +575,21 @@ let policy_definition_detail_to_yojson (x : policy_definition_detail) =
         [ ("templateLinked", Some (template_linked_policy_definition_detail_to_yojson arg)) ]
   | Static arg ->
       assoc_to_yojson [ ("static", Some (static_policy_definition_detail_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "policy_definition_detail: Unknown_value has no value to serialise"
 
 let policy_definition_to_yojson (x : policy_definition) =
   match x with
   | TemplateLinked arg ->
       assoc_to_yojson [ ("templateLinked", Some (template_linked_policy_definition_to_yojson arg)) ]
   | Static arg -> assoc_to_yojson [ ("static", Some (static_policy_definition_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "policy_definition: Unknown_value has no value to serialise"
 
 let parent_list_to_yojson tree = list_to_yojson entity_identifier_to_yojson tree
-let open_id_issuer_to_yojson (x : open_id_issuer) = match x with COGNITO -> `String "COGNITO"
+
+let open_id_issuer_to_yojson (x : open_id_issuer) =
+  match x with COGNITO -> `String "COGNITO" | Unknown_value v -> `String v
 
 let open_id_connect_access_token_configuration_item_to_yojson
     (x : open_id_connect_access_token_configuration_item) =
@@ -587,6 +620,9 @@ let open_id_connect_token_selection_item_to_yojson (x : open_id_connect_token_se
         [
           ("accessTokenOnly", Some (open_id_connect_access_token_configuration_item_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "open_id_connect_token_selection_item: Unknown_value has no value to serialise"
 
 let open_id_connect_access_token_configuration_detail_to_yojson
     (x : open_id_connect_access_token_configuration_detail) =
@@ -617,6 +653,9 @@ let open_id_connect_token_selection_detail_to_yojson (x : open_id_connect_token_
         [
           ("accessTokenOnly", Some (open_id_connect_access_token_configuration_detail_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "open_id_connect_token_selection_detail: Unknown_value has no value to serialise"
 
 let open_id_connect_access_token_configuration_to_yojson
     (x : open_id_connect_access_token_configuration) =
@@ -642,6 +681,8 @@ let open_id_connect_token_selection_to_yojson (x : open_id_connect_token_selecti
   | AccessTokenOnly arg ->
       assoc_to_yojson
         [ ("accessTokenOnly", Some (open_id_connect_access_token_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "open_id_connect_token_selection: Unknown_value has no value to serialise"
 
 let open_id_connect_group_configuration_item_to_yojson
     (x : open_id_connect_group_configuration_item) =
@@ -795,6 +836,8 @@ let configuration_item_to_yojson (x : configuration_item) =
         [
           ("cognitoUserPoolConfiguration", Some (cognito_user_pool_configuration_item_to_yojson arg));
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "configuration_item: Unknown_value has no value to serialise"
 
 let identity_source_item_to_yojson (x : identity_source_item) =
   assoc_to_yojson
@@ -859,7 +902,7 @@ let kms_encryption_settings_to_yojson (x : kms_encryption_settings) =
     ]
 
 let decision_to_yojson (x : decision) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let determining_policy_item_to_yojson (x : determining_policy_item) =
   assoc_to_yojson [ ("policyId", Some (policy_id_to_yojson x.policy_id)) ]
@@ -894,6 +937,8 @@ let context_definition_to_yojson (x : context_definition) =
   match x with
   | CedarJson arg -> assoc_to_yojson [ ("cedarJson", Some (cedar_json_to_yojson arg)) ]
   | ContextMap arg -> assoc_to_yojson [ ("contextMap", Some (context_map_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "context_definition: Unknown_value has no value to serialise"
 
 let entity_attributes_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson attribute_value_to_yojson
@@ -918,6 +963,7 @@ and cedar_tag_value_to_yojson (x : cedar_tag_value) =
   | EntityIdentifier arg ->
       assoc_to_yojson [ ("entityIdentifier", Some (entity_identifier_to_yojson arg)) ]
   | Boolean arg -> assoc_to_yojson [ ("boolean", Some (boolean_attribute_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "cedar_tag_value: Unknown_value has no value to serialise"
 
 let entity_cedar_tags_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson cedar_tag_value_to_yojson
@@ -938,6 +984,8 @@ let entities_definition_to_yojson (x : entities_definition) =
   match x with
   | CedarJson arg -> assoc_to_yojson [ ("cedarJson", Some (cedar_json_to_yojson arg)) ]
   | EntityList arg -> assoc_to_yojson [ ("entityList", Some (entity_list_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "entities_definition: Unknown_value has no value to serialise"
 
 let is_authorized_with_token_input_to_yojson (x : is_authorized_with_token_input) =
   assoc_to_yojson
@@ -1024,9 +1072,14 @@ let encryption_state_to_yojson (x : encryption_state) =
         [ ("default", Some (Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson arg)) ]
   | KmsEncryptionState arg ->
       assoc_to_yojson [ ("kmsEncryptionState", Some (kms_encryption_state_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "encryption_state: Unknown_value has no value to serialise"
 
 let cedar_version_to_yojson (x : cedar_version) =
-  match x with CEDAR_4 -> `String "CEDAR_4" | CEDAR_2 -> `String "CEDAR_2"
+  match x with
+  | CEDAR_4 -> `String "CEDAR_4"
+  | CEDAR_2 -> `String "CEDAR_2"
+  | Unknown_value v -> `String v
 
 let get_policy_store_output_to_yojson (x : get_policy_store_output) =
   assoc_to_yojson
@@ -1113,6 +1166,8 @@ let configuration_detail_to_yojson (x : configuration_detail) =
           ( "cognitoUserPoolConfiguration",
             Some (cognito_user_pool_configuration_detail_to_yojson arg) );
         ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "configuration_detail: Unknown_value has no value to serialise"
 
 let get_identity_source_output_to_yojson (x : get_identity_source_output) =
   assoc_to_yojson
@@ -1140,9 +1195,14 @@ let encryption_settings_to_yojson (x : encryption_settings) =
         [ ("default", Some (Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson arg)) ]
   | KmsEncryptionSettings arg ->
       assoc_to_yojson [ ("kmsEncryptionSettings", Some (kms_encryption_settings_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "encryption_settings: Unknown_value has no value to serialise"
 
 let deletion_mode_to_yojson (x : deletion_mode) =
-  match x with HARD_DELETE -> `String "HardDelete" | SOFT_DELETE -> `String "SoftDelete"
+  match x with
+  | HARD_DELETE -> `String "HardDelete"
+  | SOFT_DELETE -> `String "SoftDelete"
+  | Unknown_value v -> `String v
 
 let delete_policy_template_output_to_yojson = unit_to_yojson
 
@@ -1301,6 +1361,7 @@ let configuration_to_yojson (x : configuration) =
   | CognitoUserPoolConfiguration arg ->
       assoc_to_yojson
         [ ("cognitoUserPoolConfiguration", Some (cognito_user_pool_configuration_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "configuration: Unknown_value has no value to serialise"
 
 let create_identity_source_input_to_yojson (x : create_identity_source_input) =
   assoc_to_yojson
@@ -1412,6 +1473,7 @@ let batch_get_policy_error_code_to_yojson (x : batch_get_policy_error_code) =
   | POLICY_STORE_ALIAS_NOT_FOUND -> `String "POLICY_STORE_ALIAS_NOT_FOUND"
   | POLICY_NOT_FOUND -> `String "POLICY_NOT_FOUND"
   | POLICY_STORE_NOT_FOUND -> `String "POLICY_STORE_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let batch_get_policy_error_item_to_yojson (x : batch_get_policy_error_item) =
   assoc_to_yojson

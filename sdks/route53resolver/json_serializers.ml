@@ -12,6 +12,7 @@ let validation_to_yojson (x : validation) =
   | USE_LOCAL_RESOURCE_SETTING -> `String "USE_LOCAL_RESOURCE_SETTING"
   | DISABLE -> `String "DISABLE"
   | ENABLE -> `String "ENABLE"
+  | Unknown_value v -> `String v
 
 let resource_id_to_yojson = string_to_yojson
 let creator_request_id_to_yojson = string_to_yojson
@@ -24,6 +25,7 @@ let resolver_rule_status_to_yojson (x : resolver_rule_status) =
   | Updating -> `String "UPDATING"
   | Deleting -> `String "DELETING"
   | Complete -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let status_message_to_yojson = string_to_yojson
 
@@ -33,6 +35,7 @@ let rule_type_option_to_yojson (x : rule_type_option) =
   | Recursive -> `String "RECURSIVE"
   | System -> `String "SYSTEM"
   | Forward -> `String "FORWARD"
+  | Unknown_value v -> `String v
 
 let name_to_yojson = string_to_yojson
 let ip_to_yojson = string_to_yojson
@@ -40,7 +43,11 @@ let port_to_yojson = int_to_yojson
 let ipv6_to_yojson = string_to_yojson
 
 let protocol_to_yojson (x : protocol) =
-  match x with DOHFIPS -> `String "DoH-FIPS" | DO53 -> `String "Do53" | DOH -> `String "DoH"
+  match x with
+  | DOHFIPS -> `String "DoH-FIPS"
+  | DO53 -> `String "Do53"
+  | DOH -> `String "DoH"
+  | Unknown_value v -> `String v
 
 let server_name_indication_to_yojson = string_to_yojson
 
@@ -63,6 +70,7 @@ let share_status_to_yojson (x : share_status) =
   | SharedByMe -> `String "SHARED_BY_ME"
   | SharedWithMe -> `String "SHARED_WITH_ME"
   | NotShared -> `String "NOT_SHARED"
+  | Unknown_value v -> `String v
 
 let rfc3339_time_string_to_yojson = string_to_yojson
 let delegation_record_to_yojson = string_to_yojson
@@ -154,6 +162,7 @@ let resolver_endpoint_direction_to_yojson (x : resolver_endpoint_direction) =
   | InboundDelegation -> `String "INBOUND_DELEGATION"
   | Outbound -> `String "OUTBOUND"
   | Inbound -> `String "INBOUND"
+  | Unknown_value v -> `String v
 
 let ip_address_count_to_yojson = int_to_yojson
 
@@ -165,12 +174,17 @@ let resolver_endpoint_status_to_yojson (x : resolver_endpoint_status) =
   | Updating -> `String "UPDATING"
   | Operational -> `String "OPERATIONAL"
   | Creating -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let outpost_arn_to_yojson = string_to_yojson
 let outpost_instance_type_to_yojson = string_to_yojson
 
 let resolver_endpoint_type_to_yojson (x : resolver_endpoint_type) =
-  match x with DUALSTACK -> `String "DUALSTACK" | IPV4 -> `String "IPV4" | IPV6 -> `String "IPV6"
+  match x with
+  | DUALSTACK -> `String "DUALSTACK"
+  | IPV4 -> `String "IPV4"
+  | IPV6 -> `String "IPV6"
+  | Unknown_value v -> `String v
 
 let protocol_list_to_yojson tree = list_to_yojson protocol_to_yojson tree
 let rni_enhanced_metrics_enabled_to_yojson = bool_to_yojson
@@ -246,6 +260,7 @@ let resolver_dnssec_validation_status_to_yojson (x : resolver_dnssec_validation_
   | Disabling -> `String "DISABLING"
   | Enabled -> `String "ENABLED"
   | Enabling -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let resolver_dnssec_config_to_yojson (x : resolver_dnssec_config) =
   assoc_to_yojson
@@ -279,6 +294,7 @@ let resolver_autodefined_reverse_status_to_yojson (x : resolver_autodefined_reve
   | Disabling -> `String "DISABLING"
   | Enabled -> `String "ENABLED"
   | Enabling -> `String "ENABLING"
+  | Unknown_value v -> `String v
 
 let resolver_config_to_yojson (x : resolver_config) =
   assoc_to_yojson
@@ -299,6 +315,7 @@ let autodefined_reverse_flag_to_yojson (x : autodefined_reverse_flag) =
   | USE_LOCAL_RESOURCE_SETTING -> `String "USE_LOCAL_RESOURCE_SETTING"
   | DISABLE -> `String "DISABLE"
   | ENABLE -> `String "ENABLE"
+  | Unknown_value v -> `String v
 
 let update_resolver_config_request_to_yojson (x : update_resolver_config_request) =
   assoc_to_yojson
@@ -320,6 +337,7 @@ let outpost_resolver_status_to_yojson (x : outpost_resolver_status) =
   | UPDATING -> `String "UPDATING"
   | OPERATIONAL -> `String "OPERATIONAL"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let outpost_resolver_status_message_to_yojson = string_to_yojson
 
@@ -363,18 +381,23 @@ let conflict_exception_to_yojson (x : conflict_exception) =
 let priority_to_yojson = int_to_yojson
 
 let action_to_yojson (x : action) =
-  match x with ALERT -> `String "ALERT" | BLOCK -> `String "BLOCK" | ALLOW -> `String "ALLOW"
+  match x with
+  | ALERT -> `String "ALERT"
+  | BLOCK -> `String "BLOCK"
+  | ALLOW -> `String "ALLOW"
+  | Unknown_value v -> `String v
 
 let block_response_to_yojson (x : block_response) =
   match x with
   | OVERRIDE -> `String "OVERRIDE"
   | NXDOMAIN -> `String "NXDOMAIN"
   | NODATA -> `String "NODATA"
+  | Unknown_value v -> `String v
 
 let block_override_domain_to_yojson = string_to_yojson
 
 let block_override_dns_type_to_yojson (x : block_override_dns_type) =
-  match x with CNAME -> `String "CNAME"
+  match x with CNAME -> `String "CNAME" | Unknown_value v -> `String v
 
 let unsigned_to_yojson = int_to_yojson
 
@@ -382,6 +405,7 @@ let firewall_domain_redirection_action_to_yojson (x : firewall_domain_redirectio
   match x with
   | TRUST_REDIRECTION_DOMAIN -> `String "TRUST_REDIRECTION_DOMAIN"
   | INSPECT_REDIRECTION_DOMAIN -> `String "INSPECT_REDIRECTION_DOMAIN"
+  | Unknown_value v -> `String v
 
 let qtype_to_yojson = string_to_yojson
 
@@ -390,9 +414,14 @@ let dns_threat_protection_to_yojson (x : dns_threat_protection) =
   | DICTIONARY_DGA -> `String "DICTIONARY_DGA"
   | DNS_TUNNELING -> `String "DNS_TUNNELING"
   | DGA -> `String "DGA"
+  | Unknown_value v -> `String v
 
 let confidence_threshold_to_yojson (x : confidence_threshold) =
-  match x with HIGH -> `String "HIGH" | MEDIUM -> `String "MEDIUM" | LOW -> `String "LOW"
+  match x with
+  | HIGH -> `String "HIGH"
+  | MEDIUM -> `String "MEDIUM"
+  | LOW -> `String "LOW"
+  | Unknown_value v -> `String v
 
 let partner_value_to_yojson = string_to_yojson
 
@@ -503,7 +532,10 @@ let update_firewall_rule_request_to_yojson (x : update_firewall_rule_request) =
     ]
 
 let mutation_protection_status_to_yojson (x : mutation_protection_status) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let service_principle_to_yojson = string_to_yojson
 
@@ -512,6 +544,7 @@ let firewall_rule_group_association_status_to_yojson (x : firewall_rule_group_as
   | UPDATING -> `String "UPDATING"
   | DELETING -> `String "DELETING"
   | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let firewall_rule_group_association_to_yojson (x : firewall_rule_group_association) =
   assoc_to_yojson
@@ -589,6 +622,7 @@ let firewall_domain_list_status_to_yojson (x : firewall_domain_list_status) =
   | IMPORTING -> `String "IMPORTING"
   | COMPLETE_IMPORT_FAILED -> `String "COMPLETE_IMPORT_FAILED"
   | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let update_firewall_domains_response_to_yojson (x : update_firewall_domains_response) =
   assoc_to_yojson
@@ -600,7 +634,11 @@ let update_firewall_domains_response_to_yojson (x : update_firewall_domains_resp
     ]
 
 let firewall_domain_update_operation_to_yojson (x : firewall_domain_update_operation) =
-  match x with REPLACE -> `String "REPLACE" | REMOVE -> `String "REMOVE" | ADD -> `String "ADD"
+  match x with
+  | REPLACE -> `String "REPLACE"
+  | REMOVE -> `String "REMOVE"
+  | ADD -> `String "ADD"
+  | Unknown_value v -> `String v
 
 let firewall_domain_name_to_yojson = string_to_yojson
 let firewall_domains_to_yojson tree = list_to_yojson firewall_domain_name_to_yojson tree
@@ -618,6 +656,7 @@ let firewall_fail_open_status_to_yojson (x : firewall_fail_open_status) =
   | USE_LOCAL_RESOURCE_SETTING -> `String "USE_LOCAL_RESOURCE_SETTING"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let firewall_config_to_yojson (x : firewall_config) =
   assoc_to_yojson
@@ -684,7 +723,10 @@ let subscription_info_to_yojson (x : subscription_info) =
 let subnet_id_to_yojson = string_to_yojson
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with Descending -> `String "DESCENDING" | Ascending -> `String "ASCENDING"
+  match x with
+  | Descending -> `String "DESCENDING"
+  | Ascending -> `String "ASCENDING"
+  | Unknown_value v -> `String v
 
 let sort_by_key_to_yojson = string_to_yojson
 let rule_type_value_to_yojson = string_to_yojson
@@ -797,6 +839,7 @@ let resolver_rule_association_status_to_yojson (x : resolver_rule_association_st
   | Deleting -> `String "DELETING"
   | Complete -> `String "COMPLETE"
   | Creating -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let resolver_rule_association_to_yojson (x : resolver_rule_association) =
   assoc_to_yojson
@@ -839,6 +882,7 @@ let resolver_query_log_config_status_to_yojson (x : resolver_query_log_config_st
   | Deleting -> `String "DELETING"
   | Created -> `String "CREATED"
   | Creating -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let resolver_query_log_config_name_to_yojson = string_to_yojson
 let destination_arn_to_yojson = string_to_yojson
@@ -891,6 +935,7 @@ let resolver_query_log_config_association_status_to_yojson
   | ActionNeeded -> `String "ACTION_NEEDED"
   | Active -> `String "ACTIVE"
   | Creating -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let resolver_query_log_config_association_error_to_yojson
     (x : resolver_query_log_config_association_error) =
@@ -899,6 +944,7 @@ let resolver_query_log_config_association_error_to_yojson
   | AccessDenied -> `String "ACCESS_DENIED"
   | DestinationNotFound -> `String "DESTINATION_NOT_FOUND"
   | None_ -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let resolver_query_log_config_association_error_message_to_yojson = string_to_yojson
 
@@ -978,6 +1024,7 @@ let ip_address_status_to_yojson (x : ip_address_status) =
       `String "FAILED_CREATION_INSUFFICIENT_EC2_CAPACITY_IN_OUTPOST"
   | FailedCreation -> `String "FAILED_CREATION"
   | Creating -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let ip_address_response_to_yojson (x : ip_address_response) =
   assoc_to_yojson
@@ -1188,7 +1235,10 @@ let list_firewall_domains_request_to_yojson (x : list_firewall_domains_request) 
     ]
 
 let domain_list_type_to_yojson (x : domain_list_type) =
-  match x with CONTENT -> `String "CONTENT" | THREAT -> `String "THREAT"
+  match x with
+  | CONTENT -> `String "CONTENT"
+  | THREAT -> `String "THREAT"
+  | Unknown_value v -> `String v
 
 let category_to_yojson = string_to_yojson
 
@@ -1250,7 +1300,7 @@ let import_firewall_domains_response_to_yojson (x : import_firewall_domains_resp
     ]
 
 let firewall_domain_import_operation_to_yojson (x : firewall_domain_import_operation) =
-  match x with REPLACE -> `String "REPLACE"
+  match x with REPLACE -> `String "REPLACE" | Unknown_value v -> `String v
 
 let domain_list_file_url_to_yojson = string_to_yojson
 
@@ -1393,6 +1443,7 @@ let firewall_rule_group_status_to_yojson (x : firewall_rule_group_status) =
   | UPDATING -> `String "UPDATING"
   | DELETING -> `String "DELETING"
   | COMPLETE -> `String "COMPLETE"
+  | Unknown_value v -> `String v
 
 let firewall_rule_group_to_yojson (x : firewall_rule_group) =
   assoc_to_yojson

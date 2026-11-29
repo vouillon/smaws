@@ -156,9 +156,13 @@ type nonrec compression_format =
   | ZIP [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
   | UNCOMPRESSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec no_encryption_config = NoEncryption [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec no_encryption_config =
+  | NoEncryption [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec awskms_key_ar_n = string [@@ocaml.doc ""]
 
@@ -250,6 +254,7 @@ type nonrec processor_type =
   | CloudWatchLogProcessing [@ocaml.doc ""]
   | Decompression [@ocaml.doc ""]
   | RecordDeAggregation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec processor_parameter_name =
@@ -264,6 +269,7 @@ type nonrec processor_parameter_name =
   | METADATA_EXTRACTION_QUERY [@ocaml.doc ""]
   | LAMBDA_NUMBER_OF_RETRIES [@ocaml.doc ""]
   | LAMBDA_ARN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec processor_parameter_value = string [@@ocaml.doc ""]
@@ -299,7 +305,11 @@ type nonrec processing_configuration = {
 }
 [@@ocaml.doc "Describes a data processing configuration."]
 
-type nonrec s3_backup_mode = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec s3_backup_mode =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec schema_configuration = {
   version_id : non_empty_string_without_whitespace option;
@@ -430,11 +440,16 @@ type nonrec parquet_compression =
   | SNAPPY [@ocaml.doc ""]
   | GZIP [@ocaml.doc ""]
   | UNCOMPRESSED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec non_negative_integer_object = int [@@ocaml.doc ""]
 
-type nonrec parquet_writer_version = V2 [@ocaml.doc ""] | V1 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec parquet_writer_version =
+  | V2 [@ocaml.doc ""]
+  | V1 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec parquet_ser_de = {
   writer_version : parquet_writer_version option;
@@ -473,13 +488,21 @@ type nonrec orc_row_index_stride = int [@@ocaml.doc ""]
 
 type nonrec proportion = float [@@ocaml.doc ""]
 
-type nonrec orc_compression = SNAPPY [@ocaml.doc ""] | ZLIB [@ocaml.doc ""] | NONE [@ocaml.doc ""]
+type nonrec orc_compression =
+  | SNAPPY [@ocaml.doc ""]
+  | ZLIB [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_of_non_empty_strings_without_whitespace = non_empty_string_without_whitespace list
 [@@ocaml.doc ""]
 
-type nonrec orc_format_version = V0_12 [@ocaml.doc ""] | V0_11 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec orc_format_version =
+  | V0_12 [@ocaml.doc ""]
+  | V0_11 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec orc_ser_de = {
   format_version : orc_format_version option;
@@ -723,7 +746,10 @@ type nonrec redshift_retry_options = {
 [@@ocaml.doc
   "Configures retry behavior in case Firehose is unable to deliver documents to Amazon Redshift."]
 
-type nonrec redshift_s3_backup_mode = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""]
+type nonrec redshift_s3_backup_mode =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec secret_ar_n = string [@@ocaml.doc ""]
@@ -800,6 +826,7 @@ type nonrec elasticsearch_index_rotation_period =
   | OneDay [@ocaml.doc ""]
   | OneHour [@ocaml.doc ""]
   | NoRotation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec elasticsearch_buffering_interval_in_seconds = int [@@ocaml.doc ""]
@@ -840,6 +867,7 @@ type nonrec elasticsearch_retry_options = {
 type nonrec default_document_id_format =
   | NO_DOCUMENT_ID [@ocaml.doc ""]
   | FIREHOSE_DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec document_id_options = {
@@ -938,6 +966,7 @@ type nonrec amazonopensearchservice_index_rotation_period =
   | OneDay [@ocaml.doc ""]
   | OneHour [@ocaml.doc ""]
   | NoRotation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec amazonopensearchservice_buffering_interval_in_seconds = int [@@ocaml.doc ""]
@@ -1024,7 +1053,11 @@ type nonrec amazonopensearchservice_destination_update = {
 
 type nonrec hec_endpoint = string [@@ocaml.doc ""]
 
-type nonrec hec_endpoint_type = Event [@ocaml.doc ""] | Raw [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec hec_endpoint_type =
+  | Event [@ocaml.doc ""]
+  | Raw [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec hec_token = string [@@ocaml.doc ""]
 
@@ -1043,7 +1076,10 @@ type nonrec splunk_retry_options = {
   "Configures retry behavior in case Firehose is unable to deliver documents to Splunk, or if it \
    doesn't receive an acknowledgment from Splunk."]
 
-type nonrec splunk_s3_backup_mode = AllEvents [@ocaml.doc ""] | FailedEventsOnly [@ocaml.doc ""]
+type nonrec splunk_s3_backup_mode =
+  | AllEvents [@ocaml.doc ""]
+  | FailedEventsOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec splunk_buffering_interval_in_seconds = int [@@ocaml.doc ""]
@@ -1151,7 +1187,11 @@ type nonrec http_endpoint_buffering_hints = {
    {!type-http_endpoint_buffering_hints.interval_in_seconds} parameters are optional. However, if \
    specify a value for one of them, you must also provide a value for the other."]
 
-type nonrec content_encoding = GZIP [@ocaml.doc ""] | NONE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec content_encoding =
+  | GZIP [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec http_endpoint_attribute_name = string [@@ocaml.doc ""]
 
@@ -1198,6 +1238,7 @@ type nonrec http_endpoint_retry_options = {
 type nonrec http_endpoint_s3_backup_mode =
   | AllData [@ocaml.doc ""]
   | FailedDataOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec http_endpoint_destination_update = {
@@ -1328,6 +1369,7 @@ type nonrec snowflake_data_loading_option =
   | VARIANT_CONTENT_AND_METADATA_MAPPING [@ocaml.doc ""]
   | VARIANT_CONTENT_MAPPING [@ocaml.doc ""]
   | JSON_MAPPING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snowflake_meta_data_column_name = string [@@ocaml.doc ""]
@@ -1356,7 +1398,10 @@ type nonrec snowflake_retry_options = {
    acknowledgment or determines that the retry time has expired. If you don't want Firehose to \
    retry sending data, set this value to 0."]
 
-type nonrec snowflake_s3_backup_mode = AllData [@ocaml.doc ""] | FailedDataOnly [@ocaml.doc ""]
+type nonrec snowflake_s3_backup_mode =
+  | AllData [@ocaml.doc ""]
+  | FailedDataOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snowflake_buffering_size_in_m_bs = int [@@ocaml.doc ""]
@@ -1522,7 +1567,10 @@ type nonrec table_creation_configuration = {
   "The configuration to enable automatic table creation.\n\n\
   \ Amazon Data Firehose is in preview release and is subject to change."]
 
-type nonrec iceberg_s3_backup_mode = AllData [@ocaml.doc ""] | FailedDataOnly [@ocaml.doc ""]
+type nonrec iceberg_s3_backup_mode =
+  | AllData [@ocaml.doc ""]
+  | FailedDataOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec glue_data_catalog_ar_n = string [@@ocaml.doc ""]
@@ -1748,7 +1796,10 @@ type nonrec start_delivery_stream_encryption_output = unit [@@ocaml.doc ""]
 
 type nonrec awskms_key_arn_for_ss_e = string [@@ocaml.doc ""]
 
-type nonrec key_type = CUSTOMER_MANAGED_CMK [@ocaml.doc ""] | AWS_OWNED_CMK [@ocaml.doc ""]
+type nonrec key_type =
+  | CUSTOMER_MANAGED_CMK [@ocaml.doc ""]
+  | AWS_OWNED_CMK [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_stream_encryption_configuration_input = {
@@ -1966,7 +2017,11 @@ type nonrec kinesis_stream_source_description = {
 
 type nonrec msk_cluster_ar_n = string [@@ocaml.doc ""]
 
-type nonrec connectivity = PRIVATE [@ocaml.doc ""] | PUBLIC [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec connectivity =
+  | PRIVATE [@ocaml.doc ""]
+  | PUBLIC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec authentication_configuration = {
   connectivity : connectivity;
@@ -1996,13 +2051,21 @@ type nonrec msk_source_description = {
 }
 [@@ocaml.doc "Details about the Amazon MSK cluster used as the source for a Firehose stream."]
 
-type nonrec database_type = PostgreSQL [@ocaml.doc ""] | MySQL [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec database_type =
+  | PostgreSQL [@ocaml.doc ""]
+  | MySQL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec database_endpoint = string [@@ocaml.doc ""]
 
 type nonrec database_port = int [@@ocaml.doc ""]
 
-type nonrec ssl_mode = Enabled [@ocaml.doc ""] | Disabled [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ssl_mode =
+  | Enabled [@ocaml.doc ""]
+  | Disabled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec database_name = string [@@ocaml.doc ""]
 
@@ -2065,13 +2128,17 @@ type nonrec database_column_list = {
    Firehose to read from. \n\n\
   \ Amazon Data Firehose is in preview release and is subject to change."]
 
-type nonrec snapshot_requested_by = FIREHOSE [@ocaml.doc ""] | USER [@ocaml.doc ""]
+type nonrec snapshot_requested_by =
+  | FIREHOSE [@ocaml.doc ""]
+  | USER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_status =
   | SUSPENDED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_stream_failure_type =
@@ -2092,6 +2159,7 @@ type nonrec delivery_stream_failure_type =
   | RETIRE_KMS_GRANT_FAILED [@ocaml.doc ""]
   | VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED [@ocaml.doc ""]
   | VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec failure_description = {
@@ -2588,6 +2656,7 @@ type nonrec delivery_stream_type =
   | MSKAsSource [@ocaml.doc ""]
   | KinesisStreamAsSource [@ocaml.doc ""]
   | DirectPut [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec list_delivery_streams_input = {
@@ -2798,6 +2867,7 @@ type nonrec delivery_stream_status =
   | DELETING [@ocaml.doc ""]
   | CREATING_FAILED [@ocaml.doc ""]
   | CREATING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_stream_encryption_status =
@@ -2807,6 +2877,7 @@ type nonrec delivery_stream_encryption_status =
   | ENABLING_FAILED [@ocaml.doc ""]
   | ENABLING [@ocaml.doc ""]
   | ENABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec delivery_stream_encryption_configuration = {
@@ -2900,6 +2971,7 @@ type nonrec extended_s3_destination_description = {
 type nonrec elasticsearch_s3_backup_mode =
   | AllDocuments [@ocaml.doc ""]
   | FailedDocumentsOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec elasticsearch_destination_description = {
@@ -2955,6 +3027,7 @@ type nonrec elasticsearch_destination_description = {
 type nonrec amazonopensearchservice_s3_backup_mode =
   | AllDocuments [@ocaml.doc ""]
   | FailedDocumentsOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec amazonopensearchservice_destination_description = {
@@ -2995,6 +3068,7 @@ type nonrec amazonopensearchservice_destination_description = {
 type nonrec amazon_open_search_serverless_s3_backup_mode =
   | AllDocuments [@ocaml.doc ""]
   | FailedDocumentsOnly [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec amazon_open_search_serverless_destination_description = {

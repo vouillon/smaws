@@ -74,6 +74,7 @@ type nonrec resource_type =
   | SESSION [@ocaml.doc ""]
   | SPEAKER [@ocaml.doc ""]
   | WATCHLIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = {
@@ -101,6 +102,7 @@ type nonrec conflict_type =
   | DOMAIN_LOCKED_FROM_ENCRYPTION_UPDATES [@ocaml.doc ""]
   | CANNOT_DELETE_NON_EMPTY_WATCHLIST [@ocaml.doc ""]
   | FRAUDSTER_MUST_BELONG_TO_AT_LEAST_ONE_WATCHLIST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conflict_exception = {
@@ -201,14 +203,21 @@ type nonrec speaker_enrollment_job_status =
   | COMPLETED [@ocaml.doc ""]
   | COMPLETED_WITH_ERRORS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_role_arn = string [@@ocaml.doc ""]
 
-type nonrec existing_enrollment_action = SKIP [@ocaml.doc ""] | OVERWRITE [@ocaml.doc ""]
+type nonrec existing_enrollment_action =
+  | SKIP [@ocaml.doc ""]
+  | OVERWRITE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec fraud_detection_action = IGNORE [@ocaml.doc ""] | FAIL [@ocaml.doc ""]
+type nonrec fraud_detection_action =
+  | IGNORE [@ocaml.doc ""]
+  | FAIL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec enrollment_job_fraud_detection_config_watchlist_ids = watchlist_id list [@@ocaml.doc ""]
@@ -378,9 +387,13 @@ type nonrec fraudster_registration_job_status =
   | COMPLETED [@ocaml.doc ""]
   | COMPLETED_WITH_ERRORS [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec duplicate_registration_action = SKIP [@ocaml.doc ""] | REGISTER_AS_NEW [@ocaml.doc ""]
+type nonrec duplicate_registration_action =
+  | SKIP [@ocaml.doc ""]
+  | REGISTER_AS_NEW [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec registration_config_watchlist_ids = watchlist_id list [@@ocaml.doc ""]
@@ -498,6 +511,7 @@ type nonrec speaker_status =
   | EXPIRED [@ocaml.doc ""]
   | OPTED_OUT [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec speaker = {
@@ -807,6 +821,7 @@ type nonrec streaming_status =
   | PENDING_CONFIGURATION [@ocaml.doc ""]
   | ONGOING [@ocaml.doc ""]
   | ENDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec unique_id_large = string [@@ocaml.doc ""]
@@ -819,6 +834,7 @@ type nonrec authentication_decision =
   | SPEAKER_OPTED_OUT [@ocaml.doc ""]
   | SPEAKER_ID_NOT_PROVIDED [@ocaml.doc ""]
   | SPEAKER_EXPIRED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec authentication_configuration = {
@@ -878,11 +894,13 @@ type nonrec fraud_detection_decision =
   | HIGH_RISK [@ocaml.doc ""]
   | LOW_RISK [@ocaml.doc ""]
   | NOT_ENOUGH_SPEECH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fraud_detection_reason =
   | KNOWN_FRAUDSTER [@ocaml.doc ""]
   | VOICE_SPOOFING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec fraud_detection_reasons = fraud_detection_reason list [@@ocaml.doc ""]
@@ -1127,6 +1145,7 @@ type nonrec domain_status =
   | ACTIVE [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | SUSPENDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec server_side_encryption_configuration = {
@@ -1143,6 +1162,7 @@ type nonrec server_side_encryption_update_status =
   | IN_PROGRESS [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec server_side_encryption_update_details = {

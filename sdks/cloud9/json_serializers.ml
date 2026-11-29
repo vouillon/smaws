@@ -8,7 +8,10 @@ let environment_name_to_yojson = string_to_yojson
 let environment_description_to_yojson = string_to_yojson
 
 let managed_credentials_action_to_yojson (x : managed_credentials_action) =
-  match x with DISABLE -> `String "DISABLE" | ENABLE -> `String "ENABLE"
+  match x with
+  | DISABLE -> `String "DISABLE"
+  | ENABLE -> `String "ENABLE"
+  | Unknown_value v -> `String v
 
 let update_environment_request_to_yojson (x : update_environment_request) =
   assoc_to_yojson
@@ -25,6 +28,7 @@ let permissions_to_yojson (x : permissions) =
   | READ_ONLY -> `String "read-only"
   | READ_WRITE -> `String "read-write"
   | OWNER -> `String "owner"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -43,7 +47,10 @@ let update_environment_membership_result_to_yojson (x : update_environment_membe
   assoc_to_yojson [ ("membership", option_to_yojson environment_member_to_yojson x.membership) ]
 
 let member_permissions_to_yojson (x : member_permissions) =
-  match x with READ_ONLY -> `String "read-only" | READ_WRITE -> `String "read-write"
+  match x with
+  | READ_ONLY -> `String "read-only"
+  | READ_WRITE -> `String "read-write"
+  | Unknown_value v -> `String v
 
 let update_environment_membership_request_to_yojson (x : update_environment_membership_request) =
   assoc_to_yojson
@@ -165,6 +172,7 @@ let managed_credentials_status_to_yojson (x : managed_credentials_status) =
   | DISABLED_BY_DEFAULT -> `String "DISABLED_BY_DEFAULT"
   | ENABLED_BY_OWNER -> `String "ENABLED_BY_OWNER"
   | ENABLED_ON_CREATE -> `String "ENABLED_ON_CREATE"
+  | Unknown_value v -> `String v
 
 let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
   assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
@@ -192,7 +200,7 @@ let instance_type_to_yojson = string_to_yojson
 let image_id_to_yojson = string_to_yojson
 
 let environment_type_to_yojson (x : environment_type) =
-  match x with EC2 -> `String "ec2" | SSH -> `String "ssh"
+  match x with EC2 -> `String "ec2" | SSH -> `String "ssh" | Unknown_value v -> `String v
 
 let environment_status_to_yojson (x : environment_status) =
   match x with
@@ -203,11 +211,15 @@ let environment_status_to_yojson (x : environment_status) =
   | CONNECTING -> `String "connecting"
   | CREATING -> `String "creating"
   | ERROR -> `String "error"
+  | Unknown_value v -> `String v
 
 let environment_members_list_to_yojson tree = list_to_yojson environment_member_to_yojson tree
 
 let connection_type_to_yojson (x : connection_type) =
-  match x with CONNECT_SSM -> `String "CONNECT_SSM" | CONNECT_SSH -> `String "CONNECT_SSH"
+  match x with
+  | CONNECT_SSM -> `String "CONNECT_SSM"
+  | CONNECT_SSH -> `String "CONNECT_SSH"
+  | Unknown_value v -> `String v
 
 let environment_lifecycle_status_to_yojson (x : environment_lifecycle_status) =
   match x with
@@ -216,6 +228,7 @@ let environment_lifecycle_status_to_yojson (x : environment_lifecycle_status) =
   | CREATE_FAILED -> `String "CREATE_FAILED"
   | CREATED -> `String "CREATED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let environment_lifecycle_to_yojson (x : environment_lifecycle) =
   assoc_to_yojson

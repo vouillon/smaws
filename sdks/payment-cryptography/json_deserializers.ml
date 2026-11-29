@@ -5,7 +5,7 @@ let wrapping_key_spec_of_yojson (tree : t) path =
   ((match tree with
     | `String "RSA_OAEP_SHA_256" -> RSA_OAEP_SHA_256
     | `String "RSA_OAEP_SHA_512" -> RSA_OAEP_SHA_512
-    | `String value -> raise (deserialize_unknown_enum_value_error path "WrappingKeySpec" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WrappingKeySpec")
      : wrapping_key_spec)
     : wrapping_key_spec)
@@ -15,8 +15,7 @@ let wrapped_key_material_format_of_yojson (tree : t) path =
     | `String "KEY_CRYPTOGRAM" -> KEY_CRYPTOGRAM
     | `String "TR31_KEY_BLOCK" -> TR31_KEY_BLOCK
     | `String "TR34_KEY_BLOCK" -> TR34_KEY_BLOCK
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WrappedKeyMaterialFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WrappedKeyMaterialFormat")
      : wrapped_key_material_format)
     : wrapped_key_material_format)
@@ -32,8 +31,7 @@ let key_check_value_algorithm_of_yojson (tree : t) path =
     | `String "ANSI_X9_24" -> ANSI_X9_24
     | `String "HMAC" -> HMAC
     | `String "SHA_1" -> SHA_1
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyCheckValueAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyCheckValueAlgorithm")
      : key_check_value_algorithm)
     : key_check_value_algorithm)
@@ -49,7 +47,9 @@ let wrapped_key_of_yojson tree path =
        option_of_yojson (value_for_key key_check_value_of_yojson "KeyCheckValue") _list path;
      key_material = value_for_key_or ~default:"" key_material_of_yojson "KeyMaterial" _list path;
      wrapped_key_material_format =
-       value_for_key wrapped_key_material_format_of_yojson "WrappedKeyMaterialFormat" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : wrapped_key_material_format)
+         wrapped_key_material_format_of_yojson "WrappedKeyMaterialFormat" _list path;
      wrapping_key_arn = value_for_key_or ~default:"" key_arn_of_yojson "WrappingKeyArn" _list path;
    }
     : wrapped_key)
@@ -196,7 +196,7 @@ let key_usage_of_yojson (tree : t) path =
     | `String "TR31_V1_IBM3624_PIN_VERIFICATION_KEY" -> TR31_V1_IBM3624_PIN_VERIFICATION_KEY
     | `String "TR31_V2_VISA_PIN_VERIFICATION_KEY" -> TR31_V2_VISA_PIN_VERIFICATION_KEY
     | `String "TR31_K2_TR34_ASYMMETRIC_KEY" -> TR31_K2_TR34_ASYMMETRIC_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyUsage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyUsage")
      : key_usage)
     : key_usage)
@@ -207,7 +207,7 @@ let key_class_of_yojson (tree : t) path =
     | `String "ASYMMETRIC_KEY_PAIR" -> ASYMMETRIC_KEY_PAIR
     | `String "PRIVATE_KEY" -> PRIVATE_KEY
     | `String "PUBLIC_KEY" -> PUBLIC_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyClass" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyClass")
      : key_class)
     : key_class)
@@ -229,7 +229,7 @@ let key_algorithm_of_yojson (tree : t) path =
     | `String "ECC_NIST_P256" -> ECC_NIST_P256
     | `String "ECC_NIST_P384" -> ECC_NIST_P384
     | `String "ECC_NIST_P521" -> ECC_NIST_P521
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyAlgorithm")
      : key_algorithm)
     : key_algorithm)
@@ -298,9 +298,18 @@ let key_attributes_of_yojson tree path =
             }
              : key_modes_of_use)
          key_modes_of_use_of_yojson "KeyModesOfUse" _list path;
-     key_algorithm = value_for_key key_algorithm_of_yojson "KeyAlgorithm" _list path;
-     key_class = value_for_key key_class_of_yojson "KeyClass" _list path;
-     key_usage = value_for_key key_usage_of_yojson "KeyUsage" _list path;
+     key_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "KeyAlgorithm" _list path;
+     key_class =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_class)
+         key_class_of_yojson "KeyClass" _list path;
+     key_usage =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_usage)
+         key_usage_of_yojson "KeyUsage" _list path;
    }
     : key_attributes)
 
@@ -315,7 +324,29 @@ let trusted_certificate_public_key_of_yojson tree path =
          "CertificateAuthorityPublicKeyIdentifier" _list path;
      public_key_certificate =
        value_for_key_or ~default:"" certificate_type_of_yojson "PublicKeyCertificate" _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
    }
     : trusted_certificate_public_key)
 
@@ -324,7 +355,7 @@ let tr34_wrapped_key_block_of_yojson = string_of_yojson
 let tr34_key_block_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "X9_TR34_2012" -> X9_TR34_2012
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Tr34KeyBlockFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Tr34KeyBlockFormat")
      : tr34_key_block_format)
     : tr34_key_block_format)
@@ -376,8 +407,7 @@ let symmetric_key_algorithm_of_yojson (tree : t) path =
     | `String "AES_128" -> AES_128
     | `String "TDES_3KEY" -> TDES_3KEY
     | `String "TDES_2KEY" -> TDES_2KEY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SymmetricKeyAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SymmetricKeyAlgorithm")
      : symmetric_key_algorithm)
     : symmetric_key_algorithm)
@@ -388,7 +418,7 @@ let key_state_of_yojson (tree : t) path =
     | `String "CREATE_COMPLETE" -> CREATE_COMPLETE
     | `String "DELETE_PENDING" -> DELETE_PENDING
     | `String "DELETE_COMPLETE" -> DELETE_COMPLETE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyState")
      : key_state)
     : key_state)
@@ -397,7 +427,7 @@ let key_origin_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXTERNAL" -> EXTERNAL
     | `String "AWS_PAYMENT_CRYPTOGRAPHY" -> AWS_PAYMENT_CRYPTOGRAPHY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyOrigin" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyOrigin")
      : key_origin)
     : key_origin)
@@ -423,7 +453,7 @@ let derive_key_usage_of_yojson (tree : t) path =
     | `String "TR31_P1_PIN_GENERATION_KEY" -> TR31_P1_PIN_GENERATION_KEY
     | `String "TR31_V1_IBM3624_PIN_VERIFICATION_KEY" -> TR31_V1_IBM3624_PIN_VERIFICATION_KEY
     | `String "TR31_V2_VISA_PIN_VERIFICATION_KEY" -> TR31_V2_VISA_PIN_VERIFICATION_KEY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeriveKeyUsage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeriveKeyUsage")
      : derive_key_usage)
     : derive_key_usage)
@@ -432,7 +462,7 @@ let multi_region_key_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIMARY" -> PRIMARY
     | `String "REPLICA" -> REPLICA
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MultiRegionKeyType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MultiRegionKeyType")
      : multi_region_key_type)
     : multi_region_key_type)
@@ -445,7 +475,7 @@ let key_replication_state_of_yojson (tree : t) path =
     | `String "DELETE_IN_PROGRESS" -> DELETE_IN_PROGRESS
     | `String "FAILED" -> FAILED
     | `String "SYNCHRONIZED" -> SYNCHRONIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyReplicationState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyReplicationState")
      : key_replication_state)
     : key_replication_state)
@@ -457,7 +487,10 @@ let replication_status_type_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "StatusMessage")
          _list path;
-     status = value_for_key key_replication_state_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_replication_state)
+         key_replication_state_of_yojson "Status" _list path;
    }
     : replication_status_type)
 
@@ -472,7 +505,7 @@ let session_status_of_yojson (tree : t) path =
     | `String "APPROVED" -> APPROVED
     | `String "FAILED" -> FAILED
     | `String "CANCELLED" -> CANCELLED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SessionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SessionStatus")
      : session_status)
     : session_status)
@@ -488,7 +521,10 @@ let mpa_status_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "InitiationDate" _list path;
-     status = value_for_key session_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : session_status)
+         session_status_of_yojson "Status" _list path;
      mpa_session_arn =
        value_for_key_or ~default:"" mpa_session_arn_of_yojson "MpaSessionArn" _list path;
    }
@@ -524,8 +560,14 @@ let key_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "CreateTimestamp" _list path;
-     key_origin = value_for_key key_origin_of_yojson "KeyOrigin" _list path;
-     key_state = value_for_key key_state_of_yojson "KeyState" _list path;
+     key_origin =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_origin)
+         key_origin_of_yojson "KeyOrigin" _list path;
+     key_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_state)
+         key_state_of_yojson "KeyState" _list path;
      exportable =
        value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "Exportable" _list path;
@@ -533,17 +575,88 @@ let key_of_yojson tree path =
        value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "Enabled" _list path;
      key_check_value_algorithm =
-       value_for_key key_check_value_algorithm_of_yojson "KeyCheckValueAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_check_value_algorithm)
+         key_check_value_algorithm_of_yojson "KeyCheckValueAlgorithm" _list path;
      key_check_value =
        value_for_key_or ~default:"" key_check_value_of_yojson "KeyCheckValue" _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
      key_arn = value_for_key_or ~default:"" key_arn_of_yojson "KeyArn" _list path;
    }
     : key)
 
 let stop_key_usage_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : stop_key_usage_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : stop_key_usage_output)
 
 let stop_key_usage_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -555,7 +668,54 @@ let stop_key_usage_input_of_yojson tree path =
 
 let start_key_usage_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : start_key_usage_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : start_key_usage_output)
 
 let start_key_usage_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -571,8 +731,7 @@ let signing_algorithm_type_of_yojson (tree : t) path =
     | `String "SHA256" -> SHA256
     | `String "SHA384" -> SHA384
     | `String "SHA512" -> SHA512
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SigningAlgorithmType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SigningAlgorithmType")
      : signing_algorithm_type)
     : signing_algorithm_type)
@@ -584,13 +743,82 @@ let root_certificate_public_key_of_yojson tree path =
   ({
      public_key_certificate =
        value_for_key_or ~default:"" certificate_type_of_yojson "PublicKeyCertificate" _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
    }
     : root_certificate_public_key)
 
 let restore_key_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : restore_key_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : restore_key_output)
 
 let restore_key_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -604,7 +832,54 @@ let resource_policy_of_yojson = string_of_yojson
 
 let remove_key_replication_regions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : remove_key_replication_regions_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : remove_key_replication_regions_output)
 
 let regions_of_yojson tree path = list_of_yojson region_of_yojson tree path
 
@@ -667,7 +942,54 @@ let list_tags_for_resource_input_of_yojson tree path =
 
 let import_key_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : import_key_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : import_key_output)
 
 let import_tr31_key_block_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -690,7 +1012,10 @@ let import_tr34_key_block_of_yojson tree path =
        option_of_yojson
          (value_for_key even_hex_length_between16_and32_of_yojson "RandomNonce")
          _list path;
-     key_block_format = value_for_key tr34_key_block_format_of_yojson "KeyBlockFormat" _list path;
+     key_block_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : tr34_key_block_format)
+         tr34_key_block_format_of_yojson "KeyBlockFormat" _list path;
      wrapped_key_block =
        value_for_key_or ~default:"" tr34_wrapped_key_block_of_yojson "WrappedKeyBlock" _list path;
      wrapping_key_certificate =
@@ -723,7 +1048,29 @@ let import_key_cryptogram_of_yojson tree path =
      exportable =
        value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "Exportable" _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
    }
     : import_key_cryptogram)
 
@@ -731,8 +1078,7 @@ let key_derivation_function_of_yojson (tree : t) path =
   ((match tree with
     | `String "ANSI_X963" -> ANSI_X963
     | `String "NIST_SP800" -> NIST_SP800
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyDerivationFunction" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyDerivationFunction")
      : key_derivation_function)
     : key_derivation_function)
@@ -742,8 +1088,7 @@ let key_derivation_hash_algorithm_of_yojson (tree : t) path =
     | `String "SHA_512" -> SHA_512
     | `String "SHA_384" -> SHA_384
     | `String "SHA_256" -> SHA_256
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "KeyDerivationHashAlgorithm" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyDerivationHashAlgorithm")
      : key_derivation_hash_algorithm)
     : key_derivation_hash_algorithm)
@@ -752,8 +1097,7 @@ let diffie_hellman_derivation_data_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "SharedInformation" -> SharedInformation (shared_information_of_yojson value_ path)
-   | _ as unknown ->
-       raise (deserialize_unknown_enum_value_error path "DiffieHellmanDerivationData" unknown)
+   | unknown -> Unknown_value unknown
     : diffie_hellman_derivation_data)
 
 let import_diffie_hellman_tr31_key_block_of_yojson tree path =
@@ -762,13 +1106,21 @@ let import_diffie_hellman_tr31_key_block_of_yojson tree path =
      wrapped_key_block =
        value_for_key_or ~default:"" tr31_wrapped_key_block_of_yojson "WrappedKeyBlock" _list path;
      derivation_data =
-       value_for_key diffie_hellman_derivation_data_of_yojson "DerivationData" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : diffie_hellman_derivation_data)
+         diffie_hellman_derivation_data_of_yojson "DerivationData" _list path;
      key_derivation_hash_algorithm =
-       value_for_key key_derivation_hash_algorithm_of_yojson "KeyDerivationHashAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_derivation_hash_algorithm)
+         key_derivation_hash_algorithm_of_yojson "KeyDerivationHashAlgorithm" _list path;
      key_derivation_function =
-       value_for_key key_derivation_function_of_yojson "KeyDerivationFunction" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_derivation_function)
+         key_derivation_function_of_yojson "KeyDerivationFunction" _list path;
      derive_key_algorithm =
-       value_for_key symmetric_key_algorithm_of_yojson "DeriveKeyAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : symmetric_key_algorithm)
+         symmetric_key_algorithm_of_yojson "DeriveKeyAlgorithm" _list path;
      public_key_certificate =
        value_for_key_or ~default:"" certificate_type_of_yojson "PublicKeyCertificate" _list path;
      certificate_authority_public_key_identifier =
@@ -786,7 +1138,7 @@ let as2805_key_variant_of_yojson (tree : t) path =
     | `String "MESSAGE_AUTHENTICATION_KEY_VARIANT_24" -> MESSAGE_AUTHENTICATION_KEY_VARIANT_24
     | `String "PIN_ENCRYPTION_KEY_VARIANT_28" -> PIN_ENCRYPTION_KEY_VARIANT_28
     | `String "TERMINAL_MAJOR_KEY_VARIANT_00" -> TERMINAL_MAJOR_KEY_VARIANT_00
-    | `String value -> raise (deserialize_unknown_enum_value_error path "As2805KeyVariant" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "As2805KeyVariant")
      : as2805_key_variant)
     : as2805_key_variant)
@@ -803,7 +1155,10 @@ let import_as2805_key_cryptogram_of_yojson tree path =
      exportable =
        value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "Exportable" _list path;
-     key_algorithm = value_for_key key_algorithm_of_yojson "KeyAlgorithm" _list path;
+     key_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "KeyAlgorithm" _list path;
      key_modes_of_use =
        value_for_key_or
          ~default:
@@ -820,7 +1175,10 @@ let import_as2805_key_cryptogram_of_yojson tree path =
             }
              : key_modes_of_use)
          key_modes_of_use_of_yojson "KeyModesOfUse" _list path;
-     as2805_key_variant = value_for_key as2805_key_variant_of_yojson "As2805KeyVariant" _list path;
+     as2805_key_variant =
+       value_for_key_or
+         ~default:(Unknown_value "" : as2805_key_variant)
+         as2805_key_variant_of_yojson "As2805KeyVariant" _list path;
    }
     : import_as2805_key_cryptogram)
 
@@ -838,7 +1196,7 @@ let import_key_material_of_yojson (tree : t) path =
        TrustedCertificatePublicKey (trusted_certificate_public_key_of_yojson value_ path)
    | "RootCertificatePublicKey" ->
        RootCertificatePublicKey (root_certificate_public_key_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ImportKeyMaterial" unknown)
+   | unknown -> Unknown_value unknown
     : import_key_material)
 
 let mpa_requester_comment_of_yojson = string_of_yojson
@@ -861,7 +1219,10 @@ let import_key_input_of_yojson tree path =
        option_of_yojson
          (value_for_key key_check_value_algorithm_of_yojson "KeyCheckValueAlgorithm")
          _list path;
-     key_material = value_for_key import_key_material_of_yojson "KeyMaterial" _list path;
+     key_material =
+       value_for_key_or
+         ~default:(Unknown_value "" : import_key_material)
+         import_key_material_of_yojson "KeyMaterial" _list path;
    }
     : import_key_input)
 
@@ -905,7 +1266,9 @@ let get_parameters_for_import_output_of_yojson tree path =
          timestamp_of_yojson "ParametersValidUntilTimestamp" _list path;
      import_token = value_for_key_or ~default:"" import_token_id_of_yojson "ImportToken" _list path;
      wrapping_key_algorithm =
-       value_for_key key_algorithm_of_yojson "WrappingKeyAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "WrappingKeyAlgorithm" _list path;
      wrapping_key_certificate_chain =
        value_for_key_or ~default:"" certificate_type_of_yojson "WrappingKeyCertificateChain" _list
          path;
@@ -921,7 +1284,7 @@ let key_material_type_of_yojson (tree : t) path =
     | `String "ROOT_PUBLIC_KEY_CERTIFICATE" -> ROOT_PUBLIC_KEY_CERTIFICATE
     | `String "TRUSTED_PUBLIC_KEY_CERTIFICATE" -> TRUSTED_PUBLIC_KEY_CERTIFICATE
     | `String "KEY_CRYPTOGRAM" -> KEY_CRYPTOGRAM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyMaterialType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyMaterialType")
      : key_material_type)
     : key_material_type)
@@ -935,8 +1298,13 @@ let get_parameters_for_import_input_of_yojson tree path =
             "ReuseLastGeneratedToken")
          _list path;
      wrapping_key_algorithm =
-       value_for_key key_algorithm_of_yojson "WrappingKeyAlgorithm" _list path;
-     key_material_type = value_for_key key_material_type_of_yojson "KeyMaterialType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "WrappingKeyAlgorithm" _list path;
+     key_material_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_material_type)
+         key_material_type_of_yojson "KeyMaterialType" _list path;
    }
     : get_parameters_for_import_input)
 
@@ -950,7 +1318,10 @@ let get_parameters_for_export_output_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "ParametersValidUntilTimestamp" _list path;
      export_token = value_for_key_or ~default:"" export_token_id_of_yojson "ExportToken" _list path;
-     signing_key_algorithm = value_for_key key_algorithm_of_yojson "SigningKeyAlgorithm" _list path;
+     signing_key_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "SigningKeyAlgorithm" _list path;
      signing_key_certificate_chain =
        value_for_key_or ~default:"" certificate_type_of_yojson "SigningKeyCertificateChain" _list
          path;
@@ -967,15 +1338,21 @@ let get_parameters_for_export_input_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "ReuseLastGeneratedToken")
          _list path;
-     signing_key_algorithm = value_for_key key_algorithm_of_yojson "SigningKeyAlgorithm" _list path;
-     key_material_type = value_for_key key_material_type_of_yojson "KeyMaterialType" _list path;
+     signing_key_algorithm =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_algorithm)
+         key_algorithm_of_yojson "SigningKeyAlgorithm" _list path;
+     key_material_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_material_type)
+         key_material_type_of_yojson "KeyMaterialType" _list path;
    }
     : get_parameters_for_export_input)
 
 let mpa_operation_of_yojson (tree : t) path =
   ((match tree with
     | `String "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE" -> IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MpaOperation" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MpaOperation")
      : mpa_operation)
     : mpa_operation)
@@ -987,7 +1364,7 @@ let association_state_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "UPDATE_PENDING" -> UPDATE_PENDING
     | `String "DELETE_PENDING" -> DELETE_PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AssociationState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AssociationState")
      : association_state)
     : association_state)
@@ -996,9 +1373,15 @@ let mpa_team_association_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      mpa_status = option_of_yojson (value_for_key mpa_status_of_yojson "MpaStatus") _list path;
-     association_state = value_for_key association_state_of_yojson "AssociationState" _list path;
+     association_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : association_state)
+         association_state_of_yojson "AssociationState" _list path;
      mpa_team_arn = value_for_key_or ~default:"" mpa_team_arn_of_yojson "MpaTeamArn" _list path;
-     action = value_for_key mpa_operation_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : mpa_operation)
+         mpa_operation_of_yojson "Action" _list path;
    }
     : mpa_team_association)
 
@@ -1006,13 +1389,27 @@ let get_mpa_team_association_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      mpa_team_association =
-       value_for_key mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              association_state = (Unknown_value "" : association_state);
+              mpa_team_arn = "";
+              action = (Unknown_value "" : mpa_operation);
+            }
+             : mpa_team_association)
+         mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
    }
     : get_mpa_team_association_output)
 
 let get_mpa_team_association_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ action = value_for_key mpa_operation_of_yojson "Action" _list path }
+  ({
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : mpa_operation)
+         mpa_operation_of_yojson "Action" _list path;
+   }
     : get_mpa_team_association_input)
 
 let get_default_key_replication_regions_output_of_yojson tree path =
@@ -1089,7 +1486,9 @@ let get_certificate_signing_request_input_of_yojson tree path =
              : certificate_subject_type)
          certificate_subject_type_of_yojson "CertificateSubject" _list path;
      signing_algorithm =
-       value_for_key signing_algorithm_type_of_yojson "SigningAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : signing_algorithm_type)
+         signing_algorithm_type_of_yojson "SigningAlgorithm" _list path;
      key_identifier =
        value_for_key_or ~default:"" key_arn_or_key_alias_type_of_yojson "KeyIdentifier" _list path;
    }
@@ -1105,7 +1504,7 @@ let key_exportability_of_yojson (tree : t) path =
     | `String "EXPORTABLE" -> EXPORTABLE
     | `String "NON_EXPORTABLE" -> NON_EXPORTABLE
     | `String "SENSITIVE" -> SENSITIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "KeyExportability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "KeyExportability")
      : key_exportability)
     : key_exportability)
@@ -1150,7 +1549,10 @@ let export_tr34_key_block_of_yojson tree path =
        option_of_yojson
          (value_for_key even_hex_length_between16_and32_of_yojson "RandomNonce")
          _list path;
-     key_block_format = value_for_key tr34_key_block_format_of_yojson "KeyBlockFormat" _list path;
+     key_block_format =
+       value_for_key_or
+         ~default:(Unknown_value "" : tr34_key_block_format)
+         tr34_key_block_format_of_yojson "KeyBlockFormat" _list path;
      signing_key_certificate =
        option_of_yojson
          (value_for_key certificate_type_of_yojson "SigningKeyCertificate")
@@ -1188,13 +1590,21 @@ let export_diffie_hellman_tr31_key_block_of_yojson tree path =
      key_block_headers =
        option_of_yojson (value_for_key key_block_headers_of_yojson "KeyBlockHeaders") _list path;
      derivation_data =
-       value_for_key diffie_hellman_derivation_data_of_yojson "DerivationData" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : diffie_hellman_derivation_data)
+         diffie_hellman_derivation_data_of_yojson "DerivationData" _list path;
      key_derivation_hash_algorithm =
-       value_for_key key_derivation_hash_algorithm_of_yojson "KeyDerivationHashAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_derivation_hash_algorithm)
+         key_derivation_hash_algorithm_of_yojson "KeyDerivationHashAlgorithm" _list path;
      key_derivation_function =
-       value_for_key key_derivation_function_of_yojson "KeyDerivationFunction" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : key_derivation_function)
+         key_derivation_function_of_yojson "KeyDerivationFunction" _list path;
      derive_key_algorithm =
-       value_for_key symmetric_key_algorithm_of_yojson "DeriveKeyAlgorithm" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : symmetric_key_algorithm)
+         symmetric_key_algorithm_of_yojson "DeriveKeyAlgorithm" _list path;
      public_key_certificate =
        value_for_key_or ~default:"" certificate_type_of_yojson "PublicKeyCertificate" _list path;
      certificate_authority_public_key_identifier =
@@ -1209,7 +1619,10 @@ let export_diffie_hellman_tr31_key_block_of_yojson tree path =
 let export_as2805_key_cryptogram_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     as2805_key_variant = value_for_key as2805_key_variant_of_yojson "As2805KeyVariant" _list path;
+     as2805_key_variant =
+       value_for_key_or
+         ~default:(Unknown_value "" : as2805_key_variant)
+         as2805_key_variant_of_yojson "As2805KeyVariant" _list path;
      wrapping_key_identifier =
        value_for_key_or ~default:"" key_arn_or_key_alias_type_of_yojson "WrappingKeyIdentifier"
          _list path;
@@ -1226,7 +1639,7 @@ let export_key_material_of_yojson (tree : t) path =
    | "KeyCryptogram" -> KeyCryptogram (export_key_cryptogram_of_yojson value_ path)
    | "Tr34KeyBlock" -> Tr34KeyBlock (export_tr34_key_block_of_yojson value_ path)
    | "Tr31KeyBlock" -> Tr31KeyBlock (export_tr31_key_block_of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ExportKeyMaterial" unknown)
+   | unknown -> Unknown_value unknown
     : export_key_material)
 
 let hex_length20_or24_of_yojson = string_of_yojson
@@ -1261,7 +1674,10 @@ let export_key_input_of_yojson tree path =
      export_key_identifier =
        value_for_key_or ~default:"" key_arn_or_key_alias_type_of_yojson "ExportKeyIdentifier" _list
          path;
-     key_material = value_for_key export_key_material_of_yojson "KeyMaterial" _list path;
+     key_material =
+       value_for_key_or
+         ~default:(Unknown_value "" : export_key_material)
+         export_key_material_of_yojson "KeyMaterial" _list path;
    }
     : export_key_input)
 
@@ -1285,7 +1701,16 @@ let disassociate_mpa_team_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      mpa_team_association =
-       value_for_key mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              association_state = (Unknown_value "" : association_state);
+              mpa_team_arn = "";
+              action = (Unknown_value "" : mpa_operation);
+            }
+             : mpa_team_association)
+         mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
    }
     : disassociate_mpa_team_output)
 
@@ -1296,7 +1721,10 @@ let disassociate_mpa_team_input_of_yojson tree path =
        option_of_yojson
          (value_for_key mpa_requester_comment_of_yojson "RequesterComment")
          _list path;
-     action = value_for_key mpa_operation_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : mpa_operation)
+         mpa_operation_of_yojson "Action" _list path;
    }
     : disassociate_mpa_team_input)
 
@@ -1329,7 +1757,16 @@ let associate_mpa_team_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      mpa_team_association =
-       value_for_key mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              association_state = (Unknown_value "" : association_state);
+              mpa_team_arn = "";
+              action = (Unknown_value "" : mpa_operation);
+            }
+             : mpa_team_association)
+         mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
    }
     : associate_mpa_team_output)
 
@@ -1341,7 +1778,10 @@ let associate_mpa_team_input_of_yojson tree path =
          (value_for_key mpa_requester_comment_of_yojson "RequesterComment")
          _list path;
      mpa_team_arn = value_for_key_or ~default:"" mpa_team_arn_of_yojson "MpaTeamArn" _list path;
-     action = value_for_key mpa_operation_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:(Unknown_value "" : mpa_operation)
+         mpa_operation_of_yojson "Action" _list path;
    }
     : associate_mpa_team_input)
 
@@ -1361,8 +1801,33 @@ let key_summary_of_yojson tree path =
          "Exportable" _list path;
      key_check_value =
        value_for_key_or ~default:"" key_check_value_of_yojson "KeyCheckValue" _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
-     key_state = value_for_key key_state_of_yojson "KeyState" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
+     key_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_state)
+         key_state_of_yojson "KeyState" _list path;
      key_arn = value_for_key_or ~default:"" key_arn_of_yojson "KeyArn" _list path;
    }
     : key_summary)
@@ -1407,7 +1872,54 @@ let list_aliases_input_of_yojson tree path =
 
 let get_key_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : get_key_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : get_key_output)
 
 let get_key_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1434,7 +1946,54 @@ let get_alias_input_of_yojson tree path =
 
 let delete_key_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : delete_key_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : delete_key_output)
 
 let delete_key_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1459,7 +2018,54 @@ let delete_alias_input_of_yojson tree path =
 
 let create_key_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : create_key_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : create_key_output)
 
 let create_key_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1480,7 +2086,29 @@ let create_key_input_of_yojson tree path =
        option_of_yojson
          (value_for_key key_check_value_algorithm_of_yojson "KeyCheckValueAlgorithm")
          _list path;
-     key_attributes = value_for_key key_attributes_of_yojson "KeyAttributes" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
    }
     : create_key_input)
 
@@ -1504,7 +2132,54 @@ let create_alias_input_of_yojson tree path =
 
 let add_key_replication_regions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key = value_for_key key_of_yojson "Key" _list path } : add_key_replication_regions_output)
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : add_key_replication_regions_output)
 
 let add_key_replication_regions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

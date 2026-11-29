@@ -54,7 +54,7 @@ let test_int_enum_of_yojson (tree : t) path =
   ((match tree with
     | `Int 2 -> TWO
     | `Int 1 -> ONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TestIntEnum" value)
+    | `Int value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestIntEnum")
      : test_int_enum)
     : test_int_enum)
@@ -64,7 +64,7 @@ let test_enum_of_yojson (tree : t) path =
     | `String "BAZ" -> BAZ
     | `String "BAR" -> BAR
     | `String "FOO" -> FOO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TestEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestEnum")
      : test_enum)
     : test_enum)
@@ -108,7 +108,7 @@ let required_int_enum_of_yojson (tree : t) path =
   ((match tree with
     | `Int 2 -> TWO
     | `Int 1 -> ONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RequiredIntEnum" value)
+    | `Int value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RequiredIntEnum")
      : required_int_enum)
     : required_int_enum)
@@ -118,7 +118,7 @@ let required_enum_of_yojson (tree : t) path =
     | `String "BAZ" -> BAZ
     | `String "BAR" -> BAR
     | `String "FOO" -> FOO
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RequiredEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RequiredEnum")
      : required_enum)
     : required_enum)
@@ -552,7 +552,7 @@ let my_union_of_yojson (tree : t) path =
        BooleanValue (Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson value_ path)
    | "stringValue" ->
        StringValue (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "MyUnion" unknown)
+   | unknown -> Unknown_value unknown
     : my_union)
 
 let json_unions_output_of_yojson tree path =

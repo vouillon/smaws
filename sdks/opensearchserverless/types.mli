@@ -21,6 +21,7 @@ type nonrec vpc_endpoint_status =
   | DELETING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vpc_endpoint_summary = {
@@ -87,6 +88,7 @@ type nonrec serverless_vector_acceleration_status =
   | ENABLED [@ocaml.doc ""]
   | DISABLED [@ocaml.doc ""]
   | ALLOWED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec vector_options = {
@@ -156,7 +158,10 @@ type nonrec conflict_exception = {
    created. When deleting a resource, thrown when the resource is not in the ACTIVE, FAILED, or \
    UPDATE_FAILED state."]
 
-type nonrec security_policy_type = Encryption [@ocaml.doc ""] | Network [@ocaml.doc ""]
+type nonrec security_policy_type =
+  | Encryption [@ocaml.doc ""]
+  | Network [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec policy_name = string [@@ocaml.doc ""]
@@ -228,6 +233,7 @@ type nonrec security_config_type =
   | Saml [@ocaml.doc ""]
   | Iamidentitycenter [@ocaml.doc ""]
   | Iamfederation [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec config_description = string [@@ocaml.doc ""]
@@ -257,11 +263,13 @@ type nonrec iam_identity_center_user_attribute =
   | UserId [@ocaml.doc ""]
   | UserName [@ocaml.doc ""]
   | Email [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_identity_center_group_attribute =
   | GroupId [@ocaml.doc ""]
   | GroupName [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec iam_identity_center_config_options = {
@@ -371,7 +379,10 @@ type nonrec update_security_config_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec lifecycle_policy_type = Retention [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec lifecycle_policy_type =
+  | Retention [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec lifecycle_policy_detail = {
   last_modified_date : Smaws_Lib.Smithy_api.Types.long option;
@@ -432,15 +443,20 @@ type nonrec collection_status =
   | ACTIVE [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | UPDATE_FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec collection_type =
   | SEARCH [@ocaml.doc ""]
   | TIMESERIES [@ocaml.doc ""]
   | VECTORSEARCH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec deletion_protection = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""]
+type nonrec deletion_protection =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_collection_detail = {
@@ -512,7 +528,10 @@ type nonrec collection_group_capacity_limits = {
    Compute Units (OCUs) for indexing and search operations that can be used by collections in the \
    group."]
 
-type nonrec serverless_generation = CLASSIC [@ocaml.doc ""] | NEXTGEN [@ocaml.doc ""]
+type nonrec serverless_generation =
+  | CLASSIC [@ocaml.doc ""]
+  | NEXTGEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_collection_group_detail = {
@@ -584,7 +603,10 @@ type nonrec update_account_settings_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec access_policy_type = Data [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec access_policy_type =
+  | Data [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec access_policy_detail = {
   last_modified_date : Smaws_Lib.Smithy_api.Types.long option;
@@ -666,7 +688,11 @@ type nonrec tag_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec standby_replicas = ENABLED [@ocaml.doc ""] | DISABLED [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec standby_replicas =
+  | ENABLED [@ocaml.doc ""]
+  | DISABLED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec security_policy_summary = {
   last_modified_date : Smaws_Lib.Smithy_api.Types.long option;
@@ -715,7 +741,10 @@ type nonrec security_config_stats = {
 
 type nonrec security_config = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec resource_type = Index [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec resource_type =
+  | Index [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec resource_name = string [@@ocaml.doc ""]
 
@@ -924,6 +953,7 @@ type nonrec autoscaling_status =
   | ACTION_SCALING_UP [@ocaml.doc ""]
   | ACTION_SCALING_DOWN [@ocaml.doc ""]
   | NO_ACTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec capacity_details = {

@@ -10,7 +10,7 @@ let upload_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UploadStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UploadStatus")
      : upload_status)
     : upload_status)
@@ -25,7 +25,7 @@ let upload_entity_definitions_response_of_yojson tree path =
 let definition_language_of_yojson (tree : t) path =
   ((match tree with
     | `String "GRAPHQL" -> GRAPHQL
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DefinitionLanguage" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DefinitionLanguage")
      : definition_language)
     : definition_language)
@@ -36,7 +36,10 @@ let definition_document_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      text = value_for_key_or ~default:"" definition_text_of_yojson "text" _list path;
-     language = value_for_key definition_language_of_yojson "language" _list path;
+     language =
+       value_for_key_or
+         ~default:(Unknown_value "" : definition_language)
+         definition_language_of_yojson "language" _list path;
    }
     : definition_document)
 
@@ -102,7 +105,12 @@ let update_system_template_request_of_yojson tree path =
   ({
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
-     definition = value_for_key definition_document_of_yojson "definition" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({ text = ""; language = (Unknown_value "" : definition_language) }
+             : definition_document)
+         definition_document_of_yojson "definition" _list path;
      id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : update_system_template_request)
@@ -135,7 +143,12 @@ let update_flow_template_request_of_yojson tree path =
   ({
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
-     definition = value_for_key definition_document_of_yojson "definition" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({ text = ""; language = (Unknown_value "" : definition_language) }
+             : definition_document)
+         definition_document_of_yojson "definition" _list path;
      id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : update_flow_template_request)
@@ -171,8 +184,7 @@ let system_instance_deployment_status_of_yojson (tree : t) path =
     | `String "DEPLOY_IN_PROGRESS" -> DEPLOY_IN_PROGRESS
     | `String "BOOTSTRAP" -> BOOTSTRAP
     | `String "NOT_DEPLOYED" -> NOT_DEPLOYED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SystemInstanceDeploymentStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SystemInstanceDeploymentStatus")
      : system_instance_deployment_status)
     : system_instance_deployment_status)
@@ -181,7 +193,7 @@ let deployment_target_of_yojson (tree : t) path =
   ((match tree with
     | `String "CLOUD" -> CLOUD
     | `String "GREENGRASS" -> GREENGRASS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeploymentTarget" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeploymentTarget")
      : deployment_target)
     : deployment_target)
@@ -273,8 +285,7 @@ let system_template_summaries_of_yojson tree path =
 let system_template_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "FLOW_TEMPLATE_ID" -> FLOW_TEMPLATE_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SystemTemplateFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SystemTemplateFilterName")
      : system_template_filter_name)
     : system_template_filter_name)
@@ -288,7 +299,10 @@ let system_template_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:[] system_template_filter_values_of_yojson "value" _list path;
-     name = value_for_key system_template_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : system_template_filter_name)
+         system_template_filter_name_of_yojson "name" _list path;
    }
     : system_template_filter)
 
@@ -315,8 +329,7 @@ let system_instance_filter_name_of_yojson (tree : t) path =
     | `String "GREENGRASS_GROUP_NAME" -> GREENGRASS_GROUP_NAME
     | `String "STATUS" -> STATUS
     | `String "SYSTEM_TEMPLATE_ID" -> SYSTEM_TEMPLATE_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SystemInstanceFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SystemInstanceFilterName")
      : system_instance_filter_name)
     : system_instance_filter_name)
@@ -466,8 +479,7 @@ let search_flow_templates_response_of_yojson tree path =
 let flow_template_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "DEVICE_MODEL_ID" -> DEVICE_MODEL_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FlowTemplateFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FlowTemplateFilterName")
      : flow_template_filter_name)
     : flow_template_filter_name)
@@ -481,7 +493,10 @@ let flow_template_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = value_for_key_or ~default:[] flow_template_filter_values_of_yojson "value" _list path;
-     name = value_for_key flow_template_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : flow_template_filter_name)
+         flow_template_filter_name_of_yojson "name" _list path;
    }
     : flow_template_filter)
 
@@ -505,7 +520,7 @@ let flow_execution_status_of_yojson (tree : t) path =
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "ABORTED" -> ABORTED
     | `String "RUNNING" -> RUNNING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FlowExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FlowExecutionStatus")
      : flow_execution_status)
     : flow_execution_status)
@@ -561,7 +576,7 @@ let entity_type_of_yojson (tree : t) path =
     | `String "DEVICE_MODEL" -> DEVICE_MODEL
     | `String "SERVICE" -> SERVICE
     | `String "DEVICE" -> DEVICE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityType")
      : entity_type)
     : entity_type)
@@ -597,7 +612,7 @@ let entity_filter_name_of_yojson (tree : t) path =
     | `String "SEMANTIC_TYPE_PATH" -> SEMANTIC_TYPE_PATH
     | `String "NAMESPACE" -> NAMESPACE
     | `String "NAME" -> NAME
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EntityFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EntityFilterName")
      : entity_filter_name)
     : entity_filter_name)
@@ -634,8 +649,7 @@ let namespace_name_of_yojson = string_of_yojson
 let namespace_deletion_status_error_codes_of_yojson (tree : t) path =
   ((match tree with
     | `String "VALIDATION_FAILED" -> VALIDATION_FAILED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NamespaceDeletionStatusErrorCodes" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NamespaceDeletionStatusErrorCodes")
      : namespace_deletion_status_error_codes)
     : namespace_deletion_status_error_codes)
@@ -645,8 +659,7 @@ let namespace_deletion_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "NamespaceDeletionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NamespaceDeletionStatus")
      : namespace_deletion_status)
     : namespace_deletion_status)
@@ -689,8 +702,7 @@ let flow_execution_event_type_of_yojson (tree : t) path =
     | `String "EXECUTION_ABORTED" -> EXECUTION_ABORTED
     | `String "EXECUTION_FAILED" -> EXECUTION_FAILED
     | `String "EXECUTION_STARTED" -> EXECUTION_STARTED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "FlowExecutionEventType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FlowExecutionEventType")
      : flow_execution_event_type)
     : flow_execution_event_type)
@@ -753,7 +765,10 @@ let get_upload_status_response_of_yojson tree path =
      namespace_name =
        option_of_yojson (value_for_key namespace_name_of_yojson "namespaceName") _list path;
      namespace_arn = option_of_yojson (value_for_key arn_of_yojson "namespaceArn") _list path;
-     upload_status = value_for_key upload_status_of_yojson "uploadStatus" _list path;
+     upload_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : upload_status)
+         upload_status_of_yojson "uploadStatus" _list path;
      upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path;
    }
     : get_upload_status_response)
@@ -905,7 +920,10 @@ let dissociate_entity_from_thing_response_of_yojson tree path =
 let dissociate_entity_from_thing_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entity_type = value_for_key entity_type_of_yojson "entityType" _list path;
+     entity_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : entity_type)
+         entity_type_of_yojson "entityType" _list path;
      thing_name = value_for_key_or ~default:"" thing_name_of_yojson "thingName" _list path;
    }
     : dissociate_entity_from_thing_request)
@@ -1037,7 +1055,12 @@ let create_system_template_request_of_yojson tree path =
   ({
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
-     definition = value_for_key definition_document_of_yojson "definition" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({ text = ""; language = (Unknown_value "" : definition_language) }
+             : definition_document)
+         definition_document_of_yojson "definition" _list path;
    }
     : create_system_template_request)
 
@@ -1062,8 +1085,16 @@ let create_system_instance_request_of_yojson tree path =
        option_of_yojson (value_for_key s3_bucket_name_of_yojson "s3BucketName") _list path;
      greengrass_group_name =
        option_of_yojson (value_for_key group_name_of_yojson "greengrassGroupName") _list path;
-     target = value_for_key deployment_target_of_yojson "target" _list path;
-     definition = value_for_key definition_document_of_yojson "definition" _list path;
+     target =
+       value_for_key_or
+         ~default:(Unknown_value "" : deployment_target)
+         deployment_target_of_yojson "target" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({ text = ""; language = (Unknown_value "" : definition_language) }
+             : definition_document)
+         definition_document_of_yojson "definition" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
    }
     : create_system_instance_request)
@@ -1080,7 +1111,12 @@ let create_flow_template_request_of_yojson tree path =
   ({
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
-     definition = value_for_key definition_document_of_yojson "definition" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({ text = ""; language = (Unknown_value "" : definition_language) }
+             : definition_document)
+         definition_document_of_yojson "definition" _list path;
    }
     : create_flow_template_request)
 

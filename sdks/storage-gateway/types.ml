@@ -222,6 +222,7 @@ type nonrec error_code =
   | ActivationKeyNotFound [@ocaml.doc ""]
   | ActivationKeyInvalid [@ocaml.doc ""]
   | ActivationKeyExpired [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec storage_gateway_error = {
@@ -324,6 +325,7 @@ type nonrec smb_security_strategy =
   | MandatoryEncryption [@ocaml.doc ""]
   | MandatorySigning [@ocaml.doc ""]
   | ClientSpecified [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_smb_security_strategy_input = {
@@ -400,6 +402,7 @@ type nonrec encryption_type =
   | DsseKms [@ocaml.doc ""]
   | SseKms [@ocaml.doc ""]
   | SseS3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec kms_key = string [@@ocaml.doc ""]
@@ -414,13 +417,17 @@ type nonrec object_ac_l =
   | Public_read_write [@ocaml.doc ""]
   | Public_read [@ocaml.doc ""]
   | Private [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc
   "A value that sets the access control list (ACL) permission for objects in the S3 bucket that an \
    S3 File Gateway puts objects into. The default value is [private]."]
 
 type nonrec audit_destination_ar_n = string [@@ocaml.doc ""]
 
-type nonrec case_sensitivity = CaseSensitive [@ocaml.doc ""] | ClientSpecified [@ocaml.doc ""]
+type nonrec case_sensitivity =
+  | CaseSensitive [@ocaml.doc ""]
+  | ClientSpecified [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec file_share_name = string [@@ocaml.doc ""]
@@ -751,6 +758,7 @@ type nonrec day_of_month = int [@@ocaml.doc ""]
 type nonrec automatic_update_policy =
   | EMERGENCY_VERSIONS_ONLY [@ocaml.doc ""]
   | ALL_VERSIONS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec software_update_preferences = {
@@ -830,6 +838,7 @@ type nonrec gateway_capacity =
   | Large [@ocaml.doc ""]
   | Medium [@ocaml.doc ""]
   | Small [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec update_gateway_information_input = {
@@ -1115,7 +1124,10 @@ type nonrec tape = {
 
 type nonrec tapes = tape list [@@ocaml.doc ""]
 
-type nonrec tape_storage_class = GLACIER [@ocaml.doc ""] | DEEP_ARCHIVE [@ocaml.doc ""]
+type nonrec tape_storage_class =
+  | GLACIER [@ocaml.doc ""]
+  | DEEP_ARCHIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec tape_recovery_point_status = string [@@ocaml.doc ""]
@@ -1314,6 +1326,7 @@ type nonrec dns_host_name = string [@@ocaml.doc ""]
 type nonrec cache_report_filter_name =
   | UploadFailureReason [@ocaml.doc ""]
   | UploadState [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cache_report_filter_value = string [@@ocaml.doc ""]
@@ -1636,11 +1649,16 @@ type nonrec retention_lock_type =
   | NONE [@ocaml.doc ""]
   | GOVERNANCE [@ocaml.doc ""]
   | COMPLIANCE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec retention_lock_time_in_days = int [@@ocaml.doc ""]
 
-type nonrec pool_status = DELETED [@ocaml.doc ""] | ACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec pool_status =
+  | DELETED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec pool_info = {
   pool_status : pool_status option;
@@ -1778,6 +1796,7 @@ type nonrec host_environment =
   | EC2 [@ocaml.doc ""]
   | HYPER_V [@ocaml.doc ""]
   | VMWARE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec host_environment_id = string [@@ocaml.doc ""]
@@ -1907,7 +1926,10 @@ type nonrec list_file_system_associations_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec file_share_type = SMB [@ocaml.doc ""] | NFS [@ocaml.doc ""]
+type nonrec file_share_type =
+  | SMB [@ocaml.doc ""]
+  | NFS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "The type of the file share."]
 
 type nonrec file_share_id = string [@@ocaml.doc ""]
@@ -1963,6 +1985,7 @@ type nonrec cache_report_status =
   | CANCELED [@ocaml.doc ""]
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec report_completion_percent = int [@@ocaml.doc ""]
@@ -2062,6 +2085,7 @@ type nonrec active_directory_status =
   | JOINED [@ocaml.doc ""]
   | DETACHED [@ocaml.doc ""]
   | ACCESS_DENIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec join_domain_output = {
@@ -3238,6 +3262,7 @@ type nonrec availability_monitor_test_status =
   | PENDING [@ocaml.doc ""]
   | FAILED [@ocaml.doc ""]
   | COMPLETE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec describe_availability_monitor_test_output = {

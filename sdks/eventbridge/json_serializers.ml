@@ -11,7 +11,7 @@ let dead_letter_config_to_yojson (x : dead_letter_config) =
   assoc_to_yojson [ ("Arn", option_to_yojson resource_arn_to_yojson x.arn) ]
 
 let include_detail_to_yojson (x : include_detail) =
-  match x with FULL -> `String "FULL" | NONE -> `String "NONE"
+  match x with FULL -> `String "FULL" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let level_to_yojson (x : level) =
   match x with
@@ -19,6 +19,7 @@ let level_to_yojson (x : level) =
   | INFO -> `String "INFO"
   | ERROR -> `String "ERROR"
   | OFF -> `String "OFF"
+  | Unknown_value v -> `String v
 
 let log_config_to_yojson (x : log_config) =
   assoc_to_yojson
@@ -85,7 +86,10 @@ let routing_config_to_yojson (x : routing_config) =
   assoc_to_yojson [ ("FailoverConfig", Some (failover_config_to_yojson x.failover_config)) ]
 
 let replication_state_to_yojson (x : replication_state) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let replication_config_to_yojson (x : replication_config) =
   assoc_to_yojson [ ("State", option_to_yojson replication_state_to_yojson x.state) ]
@@ -109,6 +113,7 @@ let endpoint_state_to_yojson (x : endpoint_state) =
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_endpoint_response_to_yojson (x : update_endpoint_response) =
   assoc_to_yojson
@@ -150,6 +155,7 @@ let connection_state_to_yojson (x : connection_state) =
   | DELETING -> `String "DELETING"
   | UPDATING -> `String "UPDATING"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 
@@ -171,6 +177,7 @@ let connection_authorization_type_to_yojson (x : connection_authorization_type) 
   | API_KEY -> `String "API_KEY"
   | OAUTH_CLIENT_CREDENTIALS -> `String "OAUTH_CLIENT_CREDENTIALS"
   | BASIC -> `String "BASIC"
+  | Unknown_value v -> `String v
 
 let auth_header_parameters_to_yojson = string_to_yojson
 let auth_header_parameters_sensitive_to_yojson = string_to_yojson
@@ -194,7 +201,11 @@ let update_connection_o_auth_client_request_parameters_to_yojson
 let https_endpoint_to_yojson = string_to_yojson
 
 let connection_o_auth_http_method_to_yojson (x : connection_o_auth_http_method) =
-  match x with PUT -> `String "PUT" | POST -> `String "POST" | GET -> `String "GET"
+  match x with
+  | PUT -> `String "PUT"
+  | POST -> `String "POST"
+  | GET -> `String "GET"
+  | Unknown_value v -> `String v
 
 let header_key_to_yojson = string_to_yojson
 let header_value_sensitive_to_yojson = string_to_yojson
@@ -341,6 +352,7 @@ let archive_state_to_yojson (x : archive_state) =
   | CREATING -> `String "CREATING"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let archive_state_reason_to_yojson = string_to_yojson
 
@@ -374,7 +386,10 @@ let invalid_event_pattern_exception_to_yojson (x : invalid_event_pattern_excepti
 let api_destination_arn_to_yojson = string_to_yojson
 
 let api_destination_state_to_yojson (x : api_destination_state) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let update_api_destination_response_to_yojson (x : update_api_destination_response) =
   assoc_to_yojson
@@ -398,6 +413,7 @@ let api_destination_http_method_to_yojson (x : api_destination_http_method) =
   | HEAD -> `String "HEAD"
   | GET -> `String "GET"
   | POST -> `String "POST"
+  | Unknown_value v -> `String v
 
 let api_destination_invocation_rate_limit_per_second_to_yojson = int_to_yojson
 
@@ -491,11 +507,15 @@ let launch_type_to_yojson (x : launch_type) =
   | EXTERNAL -> `String "EXTERNAL"
   | FARGATE -> `String "FARGATE"
   | EC2 -> `String "EC2"
+  | Unknown_value v -> `String v
 
 let string_list_to_yojson tree = list_to_yojson string__to_yojson tree
 
 let assign_public_ip_to_yojson (x : assign_public_ip) =
-  match x with DISABLED -> `String "DISABLED" | ENABLED -> `String "ENABLED"
+  match x with
+  | DISABLED -> `String "DISABLED"
+  | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let aws_vpc_configuration_to_yojson (x : aws_vpc_configuration) =
   assoc_to_yojson
@@ -528,7 +548,10 @@ let capacity_provider_strategy_to_yojson tree =
   list_to_yojson capacity_provider_strategy_item_to_yojson tree
 
 let placement_constraint_type_to_yojson (x : placement_constraint_type) =
-  match x with MEMBER_OF -> `String "memberOf" | DISTINCT_INSTANCE -> `String "distinctInstance"
+  match x with
+  | MEMBER_OF -> `String "memberOf"
+  | DISTINCT_INSTANCE -> `String "distinctInstance"
+  | Unknown_value v -> `String v
 
 let placement_constraint_expression_to_yojson = string_to_yojson
 
@@ -546,6 +569,7 @@ let placement_strategy_type_to_yojson (x : placement_strategy_type) =
   | BINPACK -> `String "binpack"
   | SPREAD -> `String "spread"
   | RANDOM -> `String "random"
+  | Unknown_value v -> `String v
 
 let placement_strategy_field_to_yojson = string_to_yojson
 
@@ -559,7 +583,7 @@ let placement_strategy_to_yojson (x : placement_strategy) =
 let placement_strategies_to_yojson tree = list_to_yojson placement_strategy_to_yojson tree
 
 let propagate_tags_to_yojson (x : propagate_tags) =
-  match x with TASK_DEFINITION -> `String "TASK_DEFINITION"
+  match x with TASK_DEFINITION -> `String "TASK_DEFINITION" | Unknown_value v -> `String v
 
 let reference_id_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -742,6 +766,7 @@ let replay_state_to_yojson (x : replay_state) =
   | CANCELLING -> `String "CANCELLING"
   | RUNNING -> `String "RUNNING"
   | STARTING -> `String "STARTING"
+  | Unknown_value v -> `String v
 
 let replay_state_reason_to_yojson = string_to_yojson
 
@@ -788,6 +813,7 @@ let rule_state_to_yojson (x : rule_state) =
       `String "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let rule_name_to_yojson = string_to_yojson
 let rule_arn_to_yojson = string_to_yojson
@@ -1035,6 +1061,7 @@ let event_source_state_to_yojson (x : event_source_state) =
   | DELETED -> `String "DELETED"
   | ACTIVE -> `String "ACTIVE"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let partner_event_source_account_to_yojson (x : partner_event_source_account) =
   assoc_to_yojson

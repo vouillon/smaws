@@ -26,7 +26,7 @@ let usage_group_of_yojson = string_of_yojson
 let currency_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "USD" -> USD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyCode")
      : currency_code)
     : currency_code)
@@ -36,8 +36,7 @@ let workload_estimate_cost_status_of_yojson (tree : t) path =
     | `String "STALE" -> STALE
     | `String "INVALID" -> INVALID
     | `String "VALID" -> VALID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkloadEstimateCostStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkloadEstimateCostStatus")
      : workload_estimate_cost_status)
     : workload_estimate_cost_status)
@@ -163,9 +162,7 @@ let workload_estimate_update_usage_error_code_of_yojson (tree : t) path =
     | `String "CONFLICT" -> CONFLICT
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "WorkloadEstimateUpdateUsageErrorCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkloadEstimateUpdateUsageErrorCode")
      : workload_estimate_update_usage_error_code)
     : workload_estimate_update_usage_error_code)
@@ -177,8 +174,7 @@ let workload_estimate_rate_type_of_yojson (tree : t) path =
     | `String "AFTER_DISCOUNTS_AND_COMMITMENTS" -> AFTER_DISCOUNTS_AND_COMMITMENTS
     | `String "AFTER_DISCOUNTS" -> AFTER_DISCOUNTS
     | `String "BEFORE_DISCOUNTS" -> BEFORE_DISCOUNTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkloadEstimateRateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkloadEstimateRateType")
      : workload_estimate_rate_type)
     : workload_estimate_rate_type)
@@ -189,8 +185,7 @@ let workload_estimate_status_of_yojson (tree : t) path =
     | `String "INVALID" -> INVALID
     | `String "VALID" -> VALID
     | `String "UPDATING" -> UPDATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "WorkloadEstimateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "WorkloadEstimateStatus")
      : workload_estimate_status)
     : workload_estimate_status)
@@ -243,8 +238,7 @@ let validation_exception_reason_of_yojson (tree : t) path =
     | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
     | `String "cannotParse" -> CANNOT_PARSE
     | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionReason" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
      : validation_exception_reason)
     : validation_exception_reason)
@@ -426,7 +420,7 @@ let rate_type_of_yojson (tree : t) path =
     | `String "AFTER_DISCOUNTS_AND_COMMITMENTS" -> AFTER_DISCOUNTS_AND_COMMITMENTS
     | `String "AFTER_DISCOUNTS" -> AFTER_DISCOUNTS
     | `String "BEFORE_DISCOUNTS" -> BEFORE_DISCOUNTS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RateType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RateType")
      : rate_type)
     : rate_type)
@@ -500,7 +494,7 @@ let bill_scenario_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "LOCKED" -> LOCKED
     | `String "READY" -> READY
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BillScenarioStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillScenarioStatus")
      : bill_scenario_status)
     : bill_scenario_status)
@@ -510,8 +504,7 @@ let group_sharing_preference_enum_of_yojson (tree : t) path =
     | `String "RESTRICTED" -> RESTRICTED
     | `String "PRIORITIZED" -> PRIORITIZED
     | `String "OPEN" -> OPEN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "GroupSharingPreferenceEnum" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "GroupSharingPreferenceEnum")
      : group_sharing_preference_enum)
     : group_sharing_preference_enum)
@@ -579,7 +572,7 @@ let bill_estimate_status_of_yojson (tree : t) path =
     | `String "FAILED" -> FAILED
     | `String "COMPLETE" -> COMPLETE
     | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BillEstimateStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillEstimateStatus")
      : bill_estimate_status)
     : bill_estimate_status)
@@ -742,8 +735,7 @@ let purchase_agreement_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESERVED_INSTANCE" -> RESERVED_INSTANCE
     | `String "SAVINGS_PLANS" -> SAVINGS_PLANS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PurchaseAgreementType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PurchaseAgreementType")
      : purchase_agreement_type)
     : purchase_agreement_type)
@@ -770,7 +762,7 @@ let match_option_of_yojson (tree : t) path =
     | `String "CONTAINS" -> CONTAINS
     | `String "STARTS_WITH" -> STARTS_WITH
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MatchOption" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MatchOption")
      : match_option)
     : match_option)
@@ -804,8 +796,7 @@ let list_workload_estimates_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "NAME" -> NAME
     | `String "STATUS" -> STATUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListWorkloadEstimatesFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListWorkloadEstimatesFilterName")
      : list_workload_estimates_filter_name)
     : list_workload_estimates_filter_name)
@@ -820,7 +811,10 @@ let list_workload_estimates_filter_of_yojson tree path =
      values =
        value_for_key_or ~default:[] list_workload_estimates_filter_values_of_yojson "values" _list
          path;
-     name = value_for_key list_workload_estimates_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_workload_estimates_filter_name)
+         list_workload_estimates_filter_name_of_yojson "name" _list path;
    }
     : list_workload_estimates_filter)
 
@@ -865,7 +859,7 @@ let list_usage_filter_name_of_yojson (tree : t) path =
     | `String "USAGE_TYPE" -> USAGE_TYPE
     | `String "SERVICE_CODE" -> SERVICE_CODE
     | `String "USAGE_ACCOUNT_ID" -> USAGE_ACCOUNT_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ListUsageFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListUsageFilterName")
      : list_usage_filter_name)
     : list_usage_filter_name)
@@ -878,7 +872,10 @@ let list_usage_filter_of_yojson tree path =
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
      values = value_for_key_or ~default:[] list_usage_filter_values_of_yojson "values" _list path;
-     name = value_for_key list_usage_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_usage_filter_name)
+         list_usage_filter_name_of_yojson "name" _list path;
    }
     : list_usage_filter)
 
@@ -958,8 +955,7 @@ let list_bill_scenarios_filter_name_of_yojson (tree : t) path =
     | `String "GROUP_SHARING_PREFERENCE" -> GROUP_SHARING_PREFERENCE
     | `String "NAME" -> NAME
     | `String "STATUS" -> STATUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListBillScenariosFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListBillScenariosFilterName")
      : list_bill_scenarios_filter_name)
     : list_bill_scenarios_filter_name)
@@ -973,7 +969,10 @@ let list_bill_scenarios_filter_of_yojson tree path =
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
      values =
        value_for_key_or ~default:[] list_bill_scenarios_filter_values_of_yojson "values" _list path;
-     name = value_for_key list_bill_scenarios_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_bill_scenarios_filter_name)
+         list_bill_scenarios_filter_name_of_yojson "name" _list path;
    }
     : list_bill_scenarios_filter)
 
@@ -1078,10 +1077,7 @@ let bill_scenario_commitment_modification_action_of_yojson (tree : t) path =
    | "addSavingsPlanAction" -> AddSavingsPlanAction (add_savings_plan_action_of_yojson value_ path)
    | "addReservedInstanceAction" ->
        AddReservedInstanceAction (add_reserved_instance_action_of_yojson value_ path)
-   | _ as unknown ->
-       raise
-         (deserialize_unknown_enum_value_error path "BillScenarioCommitmentModificationAction"
-            unknown)
+   | unknown -> Unknown_value unknown
     : bill_scenario_commitment_modification_action)
 
 let bill_scenario_commitment_modification_item_of_yojson tree path =
@@ -1158,8 +1154,7 @@ let list_bill_estimates_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "NAME" -> NAME
     | `String "STATUS" -> STATUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ListBillEstimatesFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListBillEstimatesFilterName")
      : list_bill_estimates_filter_name)
     : list_bill_estimates_filter_name)
@@ -1173,7 +1168,10 @@ let list_bill_estimates_filter_of_yojson tree path =
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
      values =
        value_for_key_or ~default:[] list_bill_estimates_filter_values_of_yojson "values" _list path;
-     name = value_for_key list_bill_estimates_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_bill_estimates_filter_name)
+         list_bill_estimates_filter_name_of_yojson "name" _list path;
    }
     : list_bill_estimates_filter)
 
@@ -1258,9 +1256,7 @@ let list_bill_estimate_line_items_filter_name_of_yojson (tree : t) path =
     | `String "USAGE_TYPE" -> USAGE_TYPE
     | `String "SERVICE_CODE" -> SERVICE_CODE
     | `String "USAGE_ACCOUNT_ID" -> USAGE_ACCOUNT_ID
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ListBillEstimateLineItemsFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ListBillEstimateLineItemsFilterName")
      : list_bill_estimate_line_items_filter_name)
     : list_bill_estimate_line_items_filter_name)
@@ -1275,7 +1271,10 @@ let list_bill_estimate_line_items_filter_of_yojson tree path =
      values =
        value_for_key_or ~default:[] list_bill_estimate_line_items_filter_values_of_yojson "values"
          _list path;
-     name = value_for_key list_bill_estimate_line_items_filter_name_of_yojson "name" _list path;
+     name =
+       value_for_key_or
+         ~default:(Unknown_value "" : list_bill_estimate_line_items_filter_name)
+         list_bill_estimate_line_items_filter_name_of_yojson "name" _list path;
    }
     : list_bill_estimate_line_items_filter)
 
@@ -1845,10 +1844,7 @@ let batch_update_bill_scenario_usage_modification_error_code_of_yojson (tree : t
     | `String "CONFLICT" -> CONFLICT
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchUpdateBillScenarioUsageModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path "BatchUpdateBillScenarioUsageModificationErrorCode")
@@ -1917,10 +1913,7 @@ let batch_update_bill_scenario_commitment_modification_error_code_of_yojson (tre
     | `String "CONFLICT" -> CONFLICT
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchUpdateBillScenarioCommitmentModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path
@@ -2031,10 +2024,7 @@ let batch_delete_bill_scenario_usage_modification_error_code_of_yojson (tree : t
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
     | `String "CONFLICT" -> CONFLICT
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchDeleteBillScenarioUsageModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path "BatchDeleteBillScenarioUsageModificationErrorCode")
@@ -2089,10 +2079,7 @@ let batch_delete_bill_scenario_commitment_modification_error_code_of_yojson (tre
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
     | `String "CONFLICT" -> CONFLICT
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchDeleteBillScenarioCommitmentModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path
@@ -2185,9 +2172,7 @@ let batch_create_workload_estimate_usage_code_of_yojson (tree : t) path =
     | `String "CONFLICT" -> CONFLICT
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "BatchCreateWorkloadEstimateUsageCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BatchCreateWorkloadEstimateUsageCode")
      : batch_create_workload_estimate_usage_code)
     : batch_create_workload_estimate_usage_code)
@@ -2294,10 +2279,7 @@ let batch_create_bill_scenario_usage_modification_error_code_of_yojson (tree : t
     | `String "CONFLICT" -> CONFLICT
     | `String "NOT_FOUND" -> NOT_FOUND
     | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchCreateBillScenarioUsageModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path "BatchCreateBillScenarioUsageModificationErrorCode")
@@ -2395,10 +2377,7 @@ let batch_create_bill_scenario_commitment_modification_error_code_of_yojson (tre
     | `String "INVALID_ACCOUNT" -> INVALID_ACCOUNT
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
     | `String "CONFLICT" -> CONFLICT
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path
-             "BatchCreateBillScenarioCommitmentModificationErrorCode" value)
+    | `String value -> Unknown_value value
     | _ ->
         raise
           (deserialize_wrong_type_error path
@@ -2443,8 +2422,9 @@ let batch_create_bill_scenario_commitment_modification_entry_of_yojson tree path
   let _list = assoc_of_yojson tree path in
   ({
      commitment_action =
-       value_for_key bill_scenario_commitment_modification_action_of_yojson "commitmentAction" _list
-         path;
+       value_for_key_or
+         ~default:(Unknown_value "" : bill_scenario_commitment_modification_action)
+         bill_scenario_commitment_modification_action_of_yojson "commitmentAction" _list path;
      usage_account_id =
        value_for_key_or ~default:"" account_id_of_yojson "usageAccountId" _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;

@@ -7,6 +7,7 @@ let validation_exception_reason_to_yojson (x : validation_exception_reason) =
   | FIELD_VALIDATION_FAILED -> `String "fieldValidationFailed"
   | CANNOT_PARSE -> `String "cannotParse"
   | UNKNOWN_OPERATION -> `String "unknownOperation"
+  | Unknown_value v -> `String v
 
 let string__to_yojson = string_to_yojson
 
@@ -29,7 +30,7 @@ let update_routing_control_states_response_to_yojson = unit_to_yojson
 let arn_to_yojson = string_to_yojson
 
 let routing_control_state_to_yojson (x : routing_control_state) =
-  match x with Off -> `String "Off" | On -> `String "On"
+  match x with Off -> `String "Off" | On -> `String "On" | Unknown_value v -> `String v
 
 let update_routing_control_state_entry_to_yojson (x : update_routing_control_state_entry) =
   assoc_to_yojson

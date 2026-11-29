@@ -13,7 +13,8 @@ let snapshot_state_to_query path (x : snapshot_state) =
     | Recoverable -> "recoverable"
     | Error_ -> "error"
     | Completed -> "completed"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let string__to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -31,7 +32,7 @@ let tag_list_to_query path xs =
 
 let storage_tier_to_query path (x : storage_tier) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Standard -> "standard" | Archive -> "archive")
+    (match x with Standard -> "standard" | Archive -> "archive" | Unknown_value v -> v)
 
 let millisecond_date_time_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.timestamp_iso_field path v
@@ -49,7 +50,8 @@ let tiering_operation_status_to_query path (x : tiering_operation_status) =
     | Temporary_restore_in_progress -> "temporary-restore-in-progress"
     | Archival_failed -> "archival-failed"
     | Archival_completed -> "archival-completed"
-    | Archival_in_progress -> "archival-in-progress")
+    | Archival_in_progress -> "archival-in-progress"
+    | Unknown_value v -> v)
 
 let snapshot_tier_status_to_query path (x : snapshot_tier_status) =
   List.concat
@@ -99,7 +101,10 @@ let snapshot_tier_status_set_to_query path xs =
 
 let scope_to_query path (x : scope) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with REGIONAL -> "Region" | AVAILABILITY_ZONE -> "Availability Zone")
+    (match x with
+    | REGIONAL -> "Region"
+    | AVAILABILITY_ZONE -> "Availability Zone"
+    | Unknown_value v -> v)
 
 let pre_shared_key_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -125,7 +130,8 @@ let asn_association_state_to_query path (x : asn_association_state) =
     | Pending_disassociation -> "pending-disassociation"
     | Failed_association -> "failed-association"
     | Failed_disassociation -> "failed-disassociation"
-    | Disassociated -> "disassociated")
+    | Disassociated -> "disassociated"
+    | Unknown_value v -> v)
 
 let asn_association_to_query path (x : asn_association) =
   List.concat
@@ -155,7 +161,8 @@ let byoip_cidr_state_to_query path (x : byoip_cidr_state) =
     | Failed_provision -> "failed-provision"
     | Failed_deprovision -> "failed-deprovision"
     | Deprovisioned -> "deprovisioned"
-    | Advertised -> "advertised")
+    | Advertised -> "advertised"
+    | Unknown_value v -> v)
 
 let byoip_cidr_to_query path (x : byoip_cidr) =
   List.concat
@@ -209,11 +216,16 @@ let week_day_to_query path (x : week_day) =
     | Wednesday -> "wednesday"
     | Tuesday -> "tuesday"
     | Monday -> "monday"
-    | Sunday -> "sunday")
+    | Sunday -> "sunday"
+    | Unknown_value v -> v)
 
 let vpn_tunnel_provisioning_status_to_query path (x : vpn_tunnel_provisioning_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Failed -> "failed" | Pending -> "pending" | Available -> "available")
+    (match x with
+    | Failed -> "failed"
+    | Pending -> "pending"
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let phase1_encryption_algorithms_request_list_value_to_query path
     (x : phase1_encryption_algorithms_request_list_value) =
@@ -464,10 +476,11 @@ let vpn_tunnel_log_options_to_query path (x : vpn_tunnel_log_options) =
 
 let vpn_tunnel_bandwidth_to_query path (x : vpn_tunnel_bandwidth) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Large -> "large" | Standard -> "standard")
+    (match x with Large -> "large" | Standard -> "standard" | Unknown_value v -> v)
 
 let vpn_static_route_source_to_query path (x : vpn_static_route_source) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Static -> "Static")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Static -> "Static" | Unknown_value v -> v)
 
 let vpn_state_to_query path (x : vpn_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -475,7 +488,8 @@ let vpn_state_to_query path (x : vpn_state) =
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let vpn_static_route_to_query path (x : vpn_static_route) =
   List.concat
@@ -495,12 +509,14 @@ let vpn_static_route_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query vpn_static_route_to_query path xs
 
 let vpn_protocol_to_query path (x : vpn_protocol) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Openvpn -> "openvpn")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Openvpn -> "openvpn" | Unknown_value v -> v)
 
 let long_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.long_field path v
 
 let gateway_type_to_query path (x : gateway_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Ipsec_1 -> "ipsec.1")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Ipsec_1 -> "ipsec.1" | Unknown_value v -> v)
 
 let attachment_status_to_query path (x : attachment_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -508,7 +524,8 @@ let attachment_status_to_query path (x : attachment_status) =
     | Detached -> "detached"
     | Detaching -> "detaching"
     | Attached -> "attached"
-    | Attaching -> "attaching")
+    | Attaching -> "attaching"
+    | Unknown_value v -> v)
 
 let vpc_attachment_to_query path (x : vpc_attachment) =
   List.concat
@@ -560,11 +577,11 @@ let vpn_gateway_id_string_list_to_query path xs =
 
 let vpn_ecmp_support_value_to_query path (x : vpn_ecmp_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let tunnel_inside_ip_version_to_query path (x : tunnel_inside_ip_version) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4")
+    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4" | Unknown_value v -> v)
 
 let transit_gateway_attachment_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -828,13 +845,14 @@ let gateway_association_state_to_query path (x : gateway_association_state) =
     | Disassociating -> "disassociating"
     | Associating -> "associating"
     | Not_associated -> "not-associated"
-    | Associated -> "associated")
+    | Associated -> "associated"
+    | Unknown_value v -> v)
 
 let date_time_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.timestamp_iso_field path v
 
 let telemetry_status_to_query path (x : telemetry_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DOWN -> "DOWN" | UP -> "UP")
+    (match x with DOWN -> "DOWN" | UP -> "UP" | Unknown_value v -> v)
 
 let vgw_telemetry_to_query path (x : vgw_telemetry) =
   List.concat
@@ -958,7 +976,8 @@ let vpn_connection_device_sample_configuration_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let vpn_concentrator_type_to_query path (x : vpn_concentrator_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Ipsec_1 -> "ipsec.1")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Ipsec_1 -> "ipsec.1" | Unknown_value v -> v)
 
 let vpn_concentrator_to_query path (x : vpn_concentrator) =
   List.concat
@@ -991,11 +1010,12 @@ let vpn_concentrator_id_string_list_to_query path xs =
     xs
 
 let vpc_tenancy_to_query path (x : vpc_tenancy) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Default -> "default")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Default -> "default" | Unknown_value v -> v)
 
 let vpc_state_to_query path (x : vpc_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Available -> "available" | Pending -> "pending")
+    (match x with Available -> "available" | Pending -> "pending" | Unknown_value v -> v)
 
 let ipv6_cidr_block_to_query path (x : ipv6_cidr_block) =
   List.concat
@@ -1077,7 +1097,8 @@ let vpc_peering_connection_state_reason_code_to_query path
     | Deleted -> "deleted"
     | Active -> "active"
     | Pending_acceptance -> "pending-acceptance"
-    | Initiating_request -> "initiating-request")
+    | Initiating_request -> "initiating-request"
+    | Unknown_value v -> v)
 
 let vpc_peering_connection_state_reason_to_query path (x : vpc_peering_connection_state_reason) =
   List.concat
@@ -1131,7 +1152,11 @@ let vpc_peering_connection_id_list_to_query path xs =
 
 let tenancy_to_query path (x : tenancy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Host -> "host" | Dedicated -> "dedicated" | Default -> "default")
+    (match x with
+    | Host -> "host"
+    | Dedicated -> "dedicated"
+    | Default -> "default"
+    | Unknown_value v -> v)
 
 let vpc_cidr_block_state_code_to_query path (x : vpc_cidr_block_state_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -1141,7 +1166,8 @@ let vpc_cidr_block_state_code_to_query path (x : vpc_cidr_block_state_code) =
     | Disassociated -> "disassociated"
     | Disassociating -> "disassociating"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let vpc_cidr_block_state_to_query path (x : vpc_cidr_block_state) =
   List.concat
@@ -1156,11 +1182,11 @@ let vpc_cidr_block_state_to_query path (x : vpc_cidr_block_state) =
 
 let ipv6_address_attribute_to_query path (x : ipv6_address_attribute) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Private -> "private" | Public -> "public")
+    (match x with Private -> "private" | Public -> "public" | Unknown_value v -> v)
 
 let ip_source_to_query path (x : ip_source) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with None_ -> "none" | Byoip -> "byoip" | Amazon -> "amazon")
+    (match x with None_ -> "none" | Byoip -> "byoip" | Amazon -> "amazon" | Unknown_value v -> v)
 
 let vpc_ipv6_cidr_block_association_to_query path (x : vpc_ipv6_cidr_block_association) =
   List.concat
@@ -1217,7 +1243,7 @@ let vpc_encryption_control_id_to_query path v =
 
 let vpc_encryption_control_mode_to_query path (x : vpc_encryption_control_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enforce -> "enforce" | Monitor -> "monitor")
+    (match x with Enforce -> "enforce" | Monitor -> "monitor" | Unknown_value v -> v)
 
 let vpc_encryption_control_state_to_query path (x : vpc_encryption_control_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -1230,7 +1256,8 @@ let vpc_encryption_control_state_to_query path (x : vpc_encryption_control_state
     | Monitor_failed -> "monitor-failed"
     | Enforce_failed -> "enforce-failed"
     | Monitor_in_progress -> "monitor-in-progress"
-    | Enforce_in_progress -> "enforce-in-progress")
+    | Enforce_in_progress -> "enforce-in-progress"
+    | Unknown_value v -> v)
 
 let vpc_encryption_control_exclusion_state_to_query path
     (x : vpc_encryption_control_exclusion_state) =
@@ -1239,7 +1266,8 @@ let vpc_encryption_control_exclusion_state_to_query path
     | Disabled -> "disabled"
     | Disabling -> "disabling"
     | Enabled -> "enabled"
-    | Enabling -> "enabling")
+    | Enabling -> "enabling"
+    | Unknown_value v -> v)
 
 let vpc_encryption_control_exclusion_to_query path (x : vpc_encryption_control_exclusion) =
   List.concat
@@ -1320,7 +1348,8 @@ let block_public_access_mode_to_query path (x : block_public_access_mode) =
     (match x with
     | Block_ingress -> "block-ingress"
     | Block_bidirectional -> "block-bidirectional"
-    | Off -> "off")
+    | Off -> "off"
+    | Unknown_value v -> v)
 
 let block_public_access_states_to_query path (x : block_public_access_states) =
   List.concat
@@ -1392,7 +1421,8 @@ let vpc_endpoint_type_to_query path (x : vpc_endpoint_type) =
     | Resource -> "Resource"
     | GatewayLoadBalancer -> "GatewayLoadBalancer"
     | Gateway -> "Gateway"
-    | Interface -> "Interface")
+    | Interface -> "Interface"
+    | Unknown_value v -> v)
 
 let subnet_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -1410,7 +1440,8 @@ let state_to_query path (x : state) =
     | Deleting -> "Deleting"
     | Available -> "Available"
     | Pending -> "Pending"
-    | PendingAcceptance -> "PendingAcceptance")
+    | PendingAcceptance -> "PendingAcceptance"
+    | Unknown_value v -> v)
 
 let value_string_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
@@ -1432,7 +1463,11 @@ let group_identifier_set_to_query path xs =
 
 let ip_address_type_to_query path (x : ip_address_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ipv6 -> "ipv6" | Dualstack -> "dualstack" | Ipv4 -> "ipv4")
+    (match x with
+    | Ipv6 -> "ipv6"
+    | Dualstack -> "dualstack"
+    | Ipv4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let dns_record_ip_type_to_query path (x : dns_record_ip_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -1440,7 +1475,8 @@ let dns_record_ip_type_to_query path (x : dns_record_ip_type) =
     | Service_defined -> "service-defined"
     | Ipv6 -> "ipv6"
     | Dualstack -> "dualstack"
-    | Ipv4 -> "ipv4")
+    | Ipv4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let private_dns_specified_domain_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
@@ -1510,13 +1546,14 @@ let resource_configuration_arn_to_query path v =
 
 let payer_responsibility_scope_to_query path (x : payer_responsibility_scope) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with VpcEndpointCharges -> "vpc-endpoint-charges")
+    (match x with VpcEndpointCharges -> "vpc-endpoint-charges" | Unknown_value v -> v)
 
 let payer_responsibility_type_to_query path (x : payer_responsibility_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | VpcEndpointServiceAccount -> "vpc-endpoint-service-account"
-    | VpcEndpointAccount -> "vpc-endpoint-account")
+    | VpcEndpointAccount -> "vpc-endpoint-account"
+    | Unknown_value v -> v)
 
 let payer_responsibility_entry_to_query path (x : payer_responsibility_entry) =
   List.concat
@@ -1763,7 +1800,7 @@ let vpc_encryption_control_id_list_to_query path xs =
 let vpc_encryption_control_exclusion_state_input_to_query path
     (x : vpc_encryption_control_exclusion_state_input) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let vpc_encryption_control_configuration_to_query path (x : vpc_encryption_control_configuration) =
   List.concat
@@ -1847,23 +1884,28 @@ let vpc_block_public_access_state_to_query path (x : vpc_block_public_access_sta
     (match x with
     | Update_complete -> "update-complete"
     | Update_in_progress -> "update-in-progress"
-    | Default_state -> "default-state")
+    | Default_state -> "default-state"
+    | Unknown_value v -> v)
 
 let internet_gateway_block_mode_to_query path (x : internet_gateway_block_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Block_ingress -> "block-ingress"
     | Block_bidirectional -> "block-bidirectional"
-    | Off -> "off")
+    | Off -> "off"
+    | Unknown_value v -> v)
 
 let managed_by_to_query path (x : managed_by) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Declarative_policy -> "declarative-policy" | Account -> "account")
+    (match x with
+    | Declarative_policy -> "declarative-policy"
+    | Account -> "account"
+    | Unknown_value v -> v)
 
 let vpc_block_public_access_exclusions_allowed_to_query path
     (x : vpc_block_public_access_exclusions_allowed) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Not_allowed -> "not-allowed" | Allowed -> "allowed")
+    (match x with Not_allowed -> "not-allowed" | Allowed -> "allowed" | Unknown_value v -> v)
 
 let vpc_block_public_access_options_to_query path (x : vpc_block_public_access_options) =
   List.concat
@@ -1911,14 +1953,18 @@ let vpc_block_public_access_exclusion_state_to_query path
     | Update_in_progress -> "update-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let vpc_block_public_access_exclusion_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let internet_gateway_exclusion_mode_to_query path (x : internet_gateway_exclusion_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Allow_egress -> "allow-egress" | Allow_bidirectional -> "allow-bidirectional")
+    (match x with
+    | Allow_egress -> "allow-egress"
+    | Allow_bidirectional -> "allow-bidirectional"
+    | Unknown_value v -> v)
 
 let resource_arn_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -1971,7 +2017,8 @@ let vpc_attribute_name_to_query path (x : vpc_attribute_name) =
     (match x with
     | EnableNetworkAddressUsageMetrics -> "enableNetworkAddressUsageMetrics"
     | EnableDnsHostnames -> "enableDnsHostnames"
-    | EnableDnsSupport -> "enableDnsSupport")
+    | EnableDnsSupport -> "enableDnsSupport"
+    | Unknown_value v -> v)
 
 let volume_type_to_query path (x : volume_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -1982,14 +2029,16 @@ let volume_type_to_query path (x : volume_type) =
     | Gp2 -> "gp2"
     | Io2 -> "io2"
     | Io1 -> "io1"
-    | Standard -> "standard")
+    | Standard -> "standard"
+    | Unknown_value v -> v)
 
 let volume_status_name_to_query path (x : volume_status_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Initialization_state -> "initialization-state"
     | Io_performance -> "io-performance"
-    | Io_enabled -> "io-enabled")
+    | Io_enabled -> "io-enabled"
+    | Unknown_value v -> v)
 
 let volume_status_action_to_query path (x : volume_status_action) =
   List.concat
@@ -2058,7 +2107,8 @@ let volume_status_info_status_to_query path (x : volume_status_info_status) =
     | Warning -> "warning"
     | Insufficient_data -> "insufficient-data"
     | Impaired -> "impaired"
-    | Ok_ -> "ok")
+    | Ok_ -> "ok"
+    | Unknown_value v -> v)
 
 let volume_status_info_to_query path (x : volume_status_info) =
   List.concat
@@ -2091,7 +2141,8 @@ let initialization_type_to_query path (x : initialization_type) =
     (match x with
     | Volume_copy -> "volume-copy"
     | Provisioned_rate -> "provisioned-rate"
-    | Default -> "default")
+    | Default -> "default"
+    | Unknown_value v -> v)
 
 let initialization_status_details_to_query path (x : initialization_status_details) =
   List.concat
@@ -2173,7 +2224,8 @@ let volume_state_to_query path (x : volume_state) =
     | Deleting -> "deleting"
     | In_use -> "in-use"
     | Available -> "available"
-    | Creating -> "creating")
+    | Creating -> "creating"
+    | Unknown_value v -> v)
 
 let volume_recycle_bin_info_to_query path (x : volume_recycle_bin_info) =
   List.concat
@@ -2231,7 +2283,8 @@ let volume_modification_state_to_query path (x : volume_modification_state) =
     | Failed -> "failed"
     | Completed -> "completed"
     | Optimizing -> "optimizing"
-    | Modifying -> "modifying")
+    | Modifying -> "modifying"
+    | Unknown_value v -> v)
 
 let volume_modification_to_query path (x : volume_modification) =
   List.concat
@@ -2295,7 +2348,11 @@ let volume_modification_list_to_query path xs =
 
 let sse_type_to_query path (x : sse_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with None_ -> "none" | Sse_kms -> "sse-kms" | Sse_ebs -> "sse-ebs")
+    (match x with
+    | None_ -> "none"
+    | Sse_kms -> "sse-kms"
+    | Sse_ebs -> "sse-ebs"
+    | Unknown_value v -> v)
 
 let volume_attachment_state_to_query path (x : volume_attachment_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -2304,7 +2361,8 @@ let volume_attachment_state_to_query path (x : volume_attachment_state) =
     | Detached -> "detached"
     | Detaching -> "detaching"
     | Attached -> "attached"
-    | Attaching -> "attaching")
+    | Attaching -> "attaching"
+    | Unknown_value v -> v)
 
 let volume_attachment_to_query path (x : volume_attachment) =
   List.concat
@@ -2419,11 +2477,14 @@ let volume_detail_to_query path (x : volume_detail) =
 
 let volume_attribute_name_to_query path (x : volume_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with ProductCodes -> "productCodes" | AutoEnableIO -> "autoEnableIO")
+    (match x with
+    | ProductCodes -> "productCodes"
+    | AutoEnableIO -> "autoEnableIO"
+    | Unknown_value v -> v)
 
 let virtualization_type_to_query path (x : virtualization_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Paravirtual -> "paravirtual" | Hvm -> "hvm")
+    (match x with Paravirtual -> "paravirtual" | Hvm -> "hvm" | Unknown_value v -> v)
 
 let virtualization_type_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query virtualization_type_to_query path
@@ -2440,15 +2501,22 @@ let version_description_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize
 
 let trust_provider_type_to_query path (x : trust_provider_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Device -> "device" | User -> "user")
+    (match x with Device -> "device" | User -> "user" | Unknown_value v -> v)
 
 let user_trust_provider_type_to_query path (x : user_trust_provider_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Oidc -> "oidc" | Iam_identity_center -> "iam-identity-center")
+    (match x with
+    | Oidc -> "oidc"
+    | Iam_identity_center -> "iam-identity-center"
+    | Unknown_value v -> v)
 
 let device_trust_provider_type_to_query path (x : device_trust_provider_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Jumpcloud -> "jumpcloud" | Crowdstrike -> "crowdstrike" | Jamf -> "jamf")
+    (match x with
+    | Jumpcloud -> "jumpcloud"
+    | Crowdstrike -> "crowdstrike"
+    | Jamf -> "jamf"
+    | Unknown_value v -> v)
 
 let client_secret_type_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -2632,7 +2700,7 @@ let verified_access_sse_specification_request_to_query path
 let verified_access_log_delivery_status_code_to_query path
     (x : verified_access_log_delivery_status_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with FAILED -> "failed" | SUCCESS -> "success")
+    (match x with FAILED -> "failed" | SUCCESS -> "success" | Unknown_value v -> v)
 
 let verified_access_log_delivery_status_to_query path (x : verified_access_log_delivery_status) =
   List.concat
@@ -2980,7 +3048,8 @@ let verified_access_endpoint_type_to_query path (x : verified_access_endpoint_ty
     | Cidr -> "cidr"
     | Rds -> "rds"
     | Network_interface -> "network-interface"
-    | Load_balancer -> "load-balancer")
+    | Load_balancer -> "load-balancer"
+    | Unknown_value v -> v)
 
 let verified_access_endpoint_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -3014,7 +3083,8 @@ let verified_access_endpoint_status_code_to_query path (x : verified_access_endp
     | Deleting -> "deleting"
     | Updating -> "updating"
     | Active -> "active"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let verified_access_endpoint_status_to_query path (x : verified_access_endpoint_status) =
   List.concat
@@ -3029,7 +3099,7 @@ let verified_access_endpoint_status_to_query path (x : verified_access_endpoint_
 
 let verified_access_endpoint_protocol_to_query path (x : verified_access_endpoint_protocol) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Tcp -> "tcp" | Https -> "https" | Http -> "http")
+    (match x with Tcp -> "tcp" | Https -> "https" | Http -> "http" | Unknown_value v -> v)
 
 let verified_access_endpoint_port_number_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -3101,7 +3171,8 @@ let verified_access_endpoint_load_balancer_options_to_query path
 
 let verified_access_endpoint_attachment_type_to_query path
     (x : verified_access_endpoint_attachment_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Vpc -> "vpc")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Vpc -> "vpc" | Unknown_value v -> v)
 
 let security_group_id_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query security_group_id_to_query path xs
@@ -3237,7 +3308,10 @@ let verified_access_endpoint_id_list_to_query path xs =
 
 let verification_method_to_query path (x : verification_method) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Dns_token -> "dns-token" | Remarks_x509 -> "remarks-x509")
+    (match x with
+    | Dns_token -> "dns-token"
+    | Remarks_x509 -> "remarks-x509"
+    | Unknown_value v -> v)
 
 let validation_error_to_query path (x : validation_error) =
   List.concat
@@ -3374,7 +3448,11 @@ let user_bucket_to_query path (x : user_bucket) =
 
 let usage_class_type_to_query path (x : usage_class_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Capacity_block -> "capacity-block" | On_demand -> "on-demand" | Spot -> "spot")
+    (match x with
+    | Capacity_block -> "capacity-block"
+    | On_demand -> "on-demand"
+    | Spot -> "spot"
+    | Unknown_value v -> v)
 
 let usage_class_type_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query usage_class_type_to_query path xs
@@ -3545,10 +3623,12 @@ let interruptible_capacity_reservation_allocation_status_to_query path
     | Canceling -> "canceling"
     | Updating -> "updating"
     | Active -> "active"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let interruption_type_to_query path (x : interruption_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Adhoc -> "adhoc")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Adhoc -> "adhoc" | Unknown_value v -> v)
 
 let update_interruptible_capacity_reservation_allocation_result_to_query path
     (x : update_interruptible_capacity_reservation_allocation_result) =
@@ -3595,7 +3675,7 @@ let update_interruptible_capacity_reservation_allocation_request_to_query path
 
 let capacity_manager_status_to_query path (x : capacity_manager_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let update_capacity_manager_organizations_access_result_to_query path
     (x : update_capacity_manager_organizations_access_result) =
@@ -3631,7 +3711,8 @@ let capacity_manager_monitored_tag_key_status_to_query path
     | SUSPENDED -> "suspended"
     | DEACTIVATING -> "deactivating"
     | ACTIVATED -> "activated"
-    | ACTIVATING -> "activating")
+    | ACTIVATING -> "activating"
+    | Unknown_value v -> v)
 
 let capacity_manager_monitored_tag_key_to_query path (x : capacity_manager_monitored_tag_key) =
   List.concat
@@ -3722,7 +3803,8 @@ let unsuccessful_instance_credit_specification_error_code_to_query path
     | INSTANCE_CREDIT_SPECIFICATION_NOT_SUPPORTED -> "InstanceCreditSpecification.NotSupported"
     | INCORRECT_INSTANCE_STATE -> "IncorrectInstanceState"
     | INSTANCE_NOT_FOUND -> "InvalidInstanceID.NotFound"
-    | INVALID_INSTANCE_ID -> "InvalidInstanceID.Malformed")
+    | INVALID_INSTANCE_ID -> "InvalidInstanceID.Malformed"
+    | Unknown_value v -> v)
 
 let unsuccessful_instance_credit_specification_item_error_to_query path
     (x : unsuccessful_instance_credit_specification_item_error) =
@@ -3762,7 +3844,8 @@ let monitoring_state_to_query path (x : monitoring_state) =
     | Pending -> "pending"
     | Enabled -> "enabled"
     | Disabling -> "disabling"
-    | Disabled -> "disabled")
+    | Disabled -> "disabled"
+    | Unknown_value v -> v)
 
 let monitoring_to_query path (x : monitoring) =
   List.concat
@@ -3828,7 +3911,7 @@ let unlock_snapshot_request_to_query path (x : unlock_snapshot_request) =
 
 let unlimited_supported_instance_family_to_query path (x : unlimited_supported_instance_family) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with T4g -> "t4g" | T3a -> "t3a" | T3 -> "t3" | T2 -> "t2")
+    (match x with T4g -> "t4g" | T3a -> "t3a" | T3 -> "t3" | T2 -> "t2" | Unknown_value v -> v)
 
 let nat_gateway_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -3840,7 +3923,8 @@ let nat_gateway_address_status_to_query path (x : nat_gateway_address_status) =
     | DISASSOCIATING -> "disassociating"
     | ASSOCIATING -> "associating"
     | UNASSIGNING -> "unassigning"
-    | ASSIGNING -> "assigning")
+    | ASSIGNING -> "assigning"
+    | Unknown_value v -> v)
 
 let availability_zone_name_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -3976,7 +4060,7 @@ let trunk_interface_association_id_to_query path v =
 
 let interface_protocol_type_to_query path (x : interface_protocol_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with GRE -> "GRE" | VLAN -> "VLAN")
+    (match x with GRE -> "GRE" | VLAN -> "VLAN" | Unknown_value v -> v)
 
 let trunk_interface_association_to_query path (x : trunk_interface_association) =
   List.concat
@@ -4014,24 +4098,24 @@ let trunk_interface_association_id_list_to_query path xs =
 
 let transport_protocol_to_query path (x : transport_protocol) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Udp -> "udp" | Tcp -> "tcp")
+    (match x with Udp -> "udp" | Tcp -> "tcp" | Unknown_value v -> v)
 
 let dns_support_value_to_query path (x : dns_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let security_group_referencing_support_value_to_query path
     (x : security_group_referencing_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let ipv6_support_value_to_query path (x : ipv6_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let appliance_mode_support_value_to_query path (x : appliance_mode_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let transit_gateway_vpc_attachment_options_to_query path
     (x : transit_gateway_vpc_attachment_options) =
@@ -4070,7 +4154,8 @@ let transit_gateway_attachment_state_to_query path (x : transit_gateway_attachme
     | RollingBack -> "rollingBack"
     | PendingAcceptance -> "pendingAcceptance"
     | InitiatingRequest -> "initiatingRequest"
-    | Initiating -> "initiating")
+    | Initiating -> "initiating"
+    | Unknown_value v -> v)
 
 let transit_gateway_vpc_attachment_to_query path (x : transit_gateway_vpc_attachment) =
   List.concat
@@ -4118,11 +4203,12 @@ let transit_gateway_state_to_query path (x : transit_gateway_state) =
     | Deleting -> "deleting"
     | Modifying -> "modifying"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let transit_gateway_route_type_to_query path (x : transit_gateway_route_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Propagated -> "propagated" | Static -> "static")
+    (match x with Propagated -> "propagated" | Static -> "static" | Unknown_value v -> v)
 
 let transit_gateway_route_table_state_to_query path (x : transit_gateway_route_table_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -4130,7 +4216,8 @@ let transit_gateway_route_table_state_to_query path (x : transit_gateway_route_t
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let transit_gateway_route_table_route_to_query path (x : transit_gateway_route_table_route) =
   List.concat
@@ -4170,7 +4257,8 @@ let transit_gateway_attachment_resource_type_to_query path
     | Direct_connect_gateway -> "direct-connect-gateway"
     | Vpn_concentrator -> "vpn-concentrator"
     | Vpn -> "vpn"
-    | Vpc -> "vpc")
+    | Vpc -> "vpc"
+    | Unknown_value v -> v)
 
 let transit_gateway_propagation_state_to_query path (x : transit_gateway_propagation_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -4178,7 +4266,8 @@ let transit_gateway_propagation_state_to_query path (x : transit_gateway_propaga
     | Disabled -> "disabled"
     | Disabling -> "disabling"
     | Enabled -> "enabled"
-    | Enabling -> "enabling")
+    | Enabling -> "enabling"
+    | Unknown_value v -> v)
 
 let transit_gateway_route_table_announcement_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -4255,7 +4344,8 @@ let transit_gateway_association_state_to_query path (x : transit_gateway_associa
     | Disassociated -> "disassociated"
     | Disassociating -> "disassociating"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let transit_gateway_route_table_association_to_query path
     (x : transit_gateway_route_table_association) =
@@ -4289,14 +4379,15 @@ let transit_gateway_route_table_announcement_state_to_query path
     | Failed -> "failed"
     | Failing -> "failing"
     | Pending -> "pending"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let transit_gateway_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let transit_gateway_route_table_announcement_direction_to_query path
     (x : transit_gateway_route_table_announcement_direction) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Incoming -> "incoming" | Outgoing -> "outgoing")
+    (match x with Incoming -> "incoming" | Outgoing -> "outgoing" | Unknown_value v -> v)
 
 let transit_gateway_route_table_announcement_to_query path
     (x : transit_gateway_route_table_announcement) =
@@ -4363,7 +4454,8 @@ let transit_gateway_route_state_to_query path (x : transit_gateway_route_state) 
     | Deleting -> "deleting"
     | Blackhole -> "blackhole"
     | Active -> "active"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let prefix_list_resource_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -4422,21 +4514,21 @@ let transit_gateway_route_list_to_query path xs =
 
 let auto_accept_shared_attachments_value_to_query path (x : auto_accept_shared_attachments_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let default_route_table_association_value_to_query path (x : default_route_table_association_value)
     =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let default_route_table_propagation_value_to_query path (x : default_route_table_propagation_value)
     =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let multicast_support_value_to_query path (x : multicast_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let transit_gateway_cidr_block_string_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
@@ -4525,7 +4617,8 @@ let transit_gateway_prefix_list_reference_state_to_query path
     | Deleting -> "deleting"
     | Modifying -> "modifying"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let transit_gateway_prefix_list_attachment_to_query path
     (x : transit_gateway_prefix_list_attachment) =
@@ -4587,7 +4680,8 @@ let transit_gateway_policy_table_state_to_query path (x : transit_gateway_policy
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let transit_gateway_policy_table_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -4711,7 +4805,7 @@ let transit_gateway_policy_table_association_list_to_query path xs =
 
 let dynamic_routing_value_to_query path (x : dynamic_routing_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let transit_gateway_peering_attachment_options_to_query path
     (x : transit_gateway_peering_attachment_options) =
@@ -4791,7 +4885,8 @@ let encryption_state_value_to_query path (x : encryption_state_value) =
     | Disabled -> "disabled"
     | Disabling -> "disabling"
     | Enabled -> "enabled"
-    | Enabling -> "enabling")
+    | Enabling -> "enabling"
+    | Unknown_value v -> v)
 
 let encryption_support_to_query path (x : encryption_support) =
   List.concat
@@ -4895,7 +4990,7 @@ let transit_gateway_multicast_registered_group_members_to_query path
 
 let membership_type_to_query path (x : membership_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Igmp -> "igmp" | Static -> "static")
+    (match x with Igmp -> "igmp" | Static -> "static" | Unknown_value v -> v)
 
 let transit_gateway_multicast_group_to_query path (x : transit_gateway_multicast_group) =
   List.concat
@@ -4947,20 +5042,21 @@ let transit_gateway_multicast_domain_state_to_query path
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let igmpv2_support_value_to_query path (x : igmpv2_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let static_sources_support_value_to_query path (x : static_sources_support_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let auto_accept_shared_associations_value_to_query path (x : auto_accept_shared_associations_value)
     =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let transit_gateway_multicast_domain_options_to_query path
     (x : transit_gateway_multicast_domain_options) =
@@ -5032,7 +5128,8 @@ let transit_gateway_mulitcast_domain_association_state_to_query path
     | Disassociating -> "disassociating"
     | Associated -> "associated"
     | Associating -> "associating"
-    | PendingAcceptance -> "pendingAcceptance")
+    | PendingAcceptance -> "pendingAcceptance"
+    | Unknown_value v -> v)
 
 let subnet_association_to_query path (x : subnet_association) =
   List.concat
@@ -5141,7 +5238,8 @@ let transit_gateway_metering_policy_state_to_query path (x : transit_gateway_met
     | Modifying -> "modifying"
     | Pending -> "pending"
     | Deleted -> "deleted"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let transit_gateway_metering_policy_rule_to_query path (x : transit_gateway_metering_policy_rule) =
   List.concat
@@ -5227,14 +5325,15 @@ let transit_gateway_metering_policy_id_string_list_to_query path xs =
 let transit_gateway_metering_policy_entry_state_to_query path
     (x : transit_gateway_metering_policy_entry_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Deleted -> "deleted" | Available -> "available")
+    (match x with Deleted -> "deleted" | Available -> "available" | Unknown_value v -> v)
 
 let transit_gateway_metering_payer_type_to_query path (x : transit_gateway_metering_payer_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Transit_gateway_owner -> "transit-gateway-owner"
     | Destination_attachment_owner -> "destination-attachment-owner"
-    | Source_attachment_owner -> "source-attachment-owner")
+    | Source_attachment_owner -> "source-attachment-owner"
+    | Unknown_value v -> v)
 
 let transit_gateway_metering_policy_entry_to_query path (x : transit_gateway_metering_policy_entry)
     =
@@ -5322,7 +5421,8 @@ let transit_gateway_connect_peer_state_to_query path (x : transit_gateway_connec
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let transit_gateway_connect_peer_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -5331,11 +5431,12 @@ let inside_cidr_blocks_string_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
 
 let protocol_value_to_query path (x : protocol_value) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Gre -> "gre")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Gre -> "gre" | Unknown_value v -> v)
 
 let bgp_status_to_query path (x : bgp_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Down -> "down" | Up -> "up")
+    (match x with Down -> "down" | Up -> "up" | Unknown_value v -> v)
 
 let transit_gateway_attachment_bgp_configuration_to_query path
     (x : transit_gateway_attachment_bgp_configuration) =
@@ -5533,7 +5634,8 @@ let transit_gateway_attachment_status_type_to_query path
     | Available -> "available"
     | Rejected -> "rejected"
     | Pending -> "pending"
-    | Pending_acceptance -> "pending-acceptance")
+    | Pending_acceptance -> "pending-acceptance"
+    | Unknown_value v -> v)
 
 let transit_gateway_client_vpn_attachment_to_query path (x : transit_gateway_client_vpn_attachment)
     =
@@ -5667,11 +5769,11 @@ let transit_association_gateway_id_to_query path v =
 
 let transfer_type_to_query path (x : transfer_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Standard -> "standard" | Time_based -> "time-based")
+    (match x with Standard -> "standard" | Time_based -> "time-based" | Unknown_value v -> v)
 
 let traffic_type_to_query path (x : traffic_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with ALL -> "ALL" | REJECT -> "REJECT" | ACCEPT -> "ACCEPT")
+    (match x with ALL -> "ALL" | REJECT -> "REJECT" | ACCEPT -> "ACCEPT" | Unknown_value v -> v)
 
 let traffic_mirroring_max_results_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -5681,7 +5783,8 @@ let traffic_mirror_target_type_to_query path (x : traffic_mirror_target_type) =
     (match x with
     | Gateway_load_balancer_endpoint -> "gateway-load-balancer-endpoint"
     | Network_load_balancer -> "network-load-balancer"
-    | Network_interface -> "network-interface")
+    | Network_interface -> "network-interface"
+    | Unknown_value v -> v)
 
 let traffic_mirror_target_to_query path (x : traffic_mirror_target) =
   List.concat
@@ -5774,7 +5877,8 @@ let traffic_mirror_session_field_to_query path (x : traffic_mirror_session_field
     (match x with
     | Virtual_network_id -> "virtual-network-id"
     | Description -> "description"
-    | Packet_length -> "packet-length")
+    | Packet_length -> "packet-length"
+    | Unknown_value v -> v)
 
 let traffic_mirror_session_field_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -5782,7 +5886,7 @@ let traffic_mirror_session_field_list_to_query path xs =
 
 let traffic_mirror_rule_action_to_query path (x : traffic_mirror_rule_action) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Reject -> "reject" | Accept -> "accept")
+    (match x with Reject -> "reject" | Accept -> "accept" | Unknown_value v -> v)
 
 let traffic_mirror_port_range_request_to_query path (x : traffic_mirror_port_range_request) =
   List.concat
@@ -5808,7 +5912,7 @@ let traffic_mirror_port_range_to_query path (x : traffic_mirror_port_range) =
 
 let traffic_mirror_network_service_to_query path (x : traffic_mirror_network_service) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Amazon_dns -> "amazon-dns")
+    (match x with Amazon_dns -> "amazon-dns" | Unknown_value v -> v)
 
 let traffic_mirror_network_service_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -5816,7 +5920,7 @@ let traffic_mirror_network_service_list_to_query path xs =
 
 let traffic_direction_to_query path (x : traffic_direction) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Egress -> "egress" | Ingress -> "ingress")
+    (match x with Egress -> "egress" | Ingress -> "ingress" | Unknown_value v -> v)
 
 let traffic_mirror_filter_rule_to_query path (x : traffic_mirror_filter_rule) =
   List.concat
@@ -5910,7 +6014,8 @@ let traffic_mirror_filter_rule_field_to_query path (x : traffic_mirror_filter_ru
     | Description -> "description"
     | Protocol -> "protocol"
     | Source_port_range -> "source-port-range"
-    | Destination_port_range -> "destination-port-range")
+    | Destination_port_range -> "destination-port-range"
+    | Unknown_value v -> v)
 
 let traffic_mirror_filter_rule_field_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -5925,10 +6030,15 @@ let traffic_mirror_filter_id_list_to_query path xs =
 
 let traffic_ip_address_type_to_query path (x : traffic_ip_address_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Dual_stack -> "dual-stack" | Ipv6 -> "ipv6" | Ipv4 -> "ipv4")
+    (match x with
+    | Dual_stack -> "dual-stack"
+    | Ipv6 -> "ipv6"
+    | Ipv4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let tpm_support_values_to_query path (x : tpm_support_values) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with V2_0 -> "v2.0")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with V2_0 -> "v2.0" | Unknown_value v -> v)
 
 let total_neuron_memory_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 let total_media_memory_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -5950,7 +6060,7 @@ let total_local_storage_g_b_to_query path (x : total_local_storage_g_b) =
 
 let token_state_to_query path (x : token_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Expired -> "expired" | Valid -> "valid")
+    (match x with Expired -> "expired" | Valid -> "valid" | Unknown_value v -> v)
 
 let resource_statement_request_to_query path (x : resource_statement_request) =
   List.concat
@@ -6006,7 +6116,8 @@ let instance_state_name_to_query path (x : instance_state_name) =
     | Terminated -> "terminated"
     | Shutting_down -> "shutting-down"
     | Running -> "running"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let instance_state_to_query path (x : instance_state) =
   List.concat
@@ -6064,7 +6175,8 @@ let client_vpn_connection_status_code_to_query path (x : client_vpn_connection_s
     | Terminated -> "terminated"
     | Terminating -> "terminating"
     | Failed_to_terminate -> "failed-to-terminate"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let client_vpn_connection_status_to_query path (x : client_vpn_connection_status) =
   List.concat
@@ -6130,7 +6242,8 @@ let terminate_client_vpn_connections_request_to_query path
     ]
 
 let target_storage_tier_to_query path (x : target_storage_tier) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Archive -> "archive")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Archive -> "archive" | Unknown_value v -> v)
 
 let reservation_value_to_query path (x : reservation_value) =
   List.concat
@@ -6179,7 +6292,8 @@ let association_status_code_to_query path (x : association_status_code) =
     | Disassociating -> "disassociating"
     | Association_failed -> "association-failed"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let association_status_to_query path (x : association_status) =
   List.concat
@@ -6261,7 +6375,11 @@ let target_configuration_request_set_to_query path xs =
 
 let target_capacity_unit_type_to_query path (x : target_capacity_unit_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with UNITS -> "units" | MEMORY_MIB -> "memory-mib" | VCPU -> "vcpu")
+    (match x with
+    | UNITS -> "units"
+    | MEMORY_MIB -> "memory-mib"
+    | VCPU -> "vcpu"
+    | Unknown_value v -> v)
 
 let default_target_capacity_type_to_query path (x : default_target_capacity_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -6269,7 +6387,8 @@ let default_target_capacity_type_to_query path (x : default_target_capacity_type
     | RESERVED_CAPACITY -> "reserved-capacity"
     | CAPACITY_BLOCK -> "capacity-block"
     | ON_DEMAND -> "on-demand"
-    | SPOT -> "spot")
+    | SPOT -> "spot"
+    | Unknown_value v -> v)
 
 let target_capacity_specification_request_to_query path (x : target_capacity_specification_request)
     =
@@ -6319,7 +6438,8 @@ let taggable_resource_type_to_query path (x : taggable_resource_type) =
     (match x with
     | Auto_scaling_group -> "auto-scaling-group"
     | Instance -> "instance"
-    | Network_interface -> "network-interface")
+    | Network_interface -> "network-interface"
+    | Unknown_value v -> v)
 
 let taggable_resource_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -6436,7 +6556,8 @@ let resource_type_to_query path (x : resource_type) =
     | Carrier_gateway -> "carrier-gateway"
     | Customer_gateway -> "customer-gateway"
     | Client_vpn_endpoint -> "client-vpn-endpoint"
-    | Capacity_reservation -> "capacity-reservation")
+    | Capacity_reservation -> "capacity-reservation"
+    | Unknown_value v -> v)
 
 let tag_specification_to_query path (x : tag_specification) =
   List.concat
@@ -6520,7 +6641,7 @@ let supported_region_set_to_query path xs =
 
 let service_connectivity_type_to_query path (x : service_connectivity_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4")
+    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4" | Unknown_value v -> v)
 
 let supported_ip_address_types_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query service_connectivity_type_to_query
@@ -6531,7 +6652,10 @@ let supported_in_region_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize
 let supported_additional_processor_feature_to_query path
     (x : supported_additional_processor_feature) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with NESTED_VIRTUALIZATION -> "nested-virtualization" | AMD_SEV_SNP -> "amd-sev-snp")
+    (match x with
+    | NESTED_VIRTUALIZATION -> "nested-virtualization"
+    | AMD_SEV_SNP -> "amd-sev-snp"
+    | Unknown_value v -> v)
 
 let supported_additional_processor_feature_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -6544,7 +6668,8 @@ let summary_status_to_query path (x : summary_status) =
     | Not_applicable -> "not-applicable"
     | Insufficient_data -> "insufficient-data"
     | Impaired -> "impaired"
-    | Ok_ -> "ok")
+    | Ok_ -> "ok"
+    | Unknown_value v -> v)
 
 let successful_queued_purchase_deletion_to_query path (x : successful_queued_purchase_deletion) =
   List.concat
@@ -6573,10 +6698,11 @@ let successful_instance_credit_specification_set_to_query path xs =
 
 let metric_type_to_query path (x : metric_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Aggregate_latency -> "aggregate-latency")
+    (match x with Aggregate_latency -> "aggregate-latency" | Unknown_value v -> v)
 
 let statistic_type_to_query path (x : statistic_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with P50 -> "p50")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with P50 -> "p50" | Unknown_value v -> v)
 
 let period_type_to_query path (x : period_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -6586,7 +6712,8 @@ let period_type_to_query path (x : period_type) =
     | Three_hours -> "three-hours"
     | One_hour -> "one-hour"
     | Fifteen_minutes -> "fifteen-minutes"
-    | Five_minutes -> "five-minutes")
+    | Five_minutes -> "five-minutes"
+    | Unknown_value v -> v)
 
 let subscription_to_query path (x : subscription) =
   List.concat
@@ -6618,7 +6745,8 @@ let subnet_state_to_query path (x : subnet_state) =
     | Failed -> "failed"
     | Unavailable -> "unavailable"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let coip_pool_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -6633,7 +6761,8 @@ let subnet_cidr_block_state_code_to_query path (x : subnet_cidr_block_state_code
     | Disassociated -> "disassociated"
     | Disassociating -> "disassociating"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let subnet_cidr_block_state_to_query path (x : subnet_cidr_block_state) =
   List.concat
@@ -6672,7 +6801,7 @@ let subnet_ipv6_cidr_block_association_set_to_query path xs =
 
 let hostname_type_to_query path (x : hostname_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Resource_name -> "resource-name" | Ip_name -> "ip-name")
+    (match x with Resource_name -> "resource-name" | Ip_name -> "ip-name" | Unknown_value v -> v)
 
 let private_dns_name_options_on_launch_to_query path (x : private_dns_name_options_on_launch) =
   List.concat
@@ -6792,7 +6921,7 @@ let subnet_configurations_list_to_query path xs =
 
 let subnet_cidr_reservation_type_to_query path (x : subnet_cidr_reservation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Explicit -> "explicit" | Prefix -> "prefix")
+    (match x with Explicit -> "explicit" | Prefix -> "prefix" | Unknown_value v -> v)
 
 let subnet_cidr_reservation_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -6932,18 +7061,20 @@ let status_type_to_query path (x : status_type) =
     | Initializing -> "initializing"
     | Insufficient_data -> "insufficient-data"
     | Failed -> "failed"
-    | Passed -> "passed")
+    | Passed -> "passed"
+    | Unknown_value v -> v)
 
 let status_name_to_query path (x : status_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Reachability -> "reachability")
+    (match x with Reachability -> "reachability" | Unknown_value v -> v)
 
 let status_to_query path (x : status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | InClassic -> "InClassic"
     | InVpc -> "InVpc"
-    | MoveInProgress -> "MoveInProgress")
+    | MoveInProgress -> "MoveInProgress"
+    | Unknown_value v -> v)
 
 let state_reason_to_query path (x : state_reason) =
   List.concat
@@ -6984,7 +7115,11 @@ let arn_list_to_query path xs =
 
 let analysis_status_to_query path (x : analysis_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Failed -> "failed" | Succeeded -> "succeeded" | Running -> "running")
+    (match x with
+    | Failed -> "failed"
+    | Succeeded -> "succeeded"
+    | Running -> "running"
+    | Unknown_value v -> v)
 
 let port_range_to_query path (x : port_range) =
   List.concat
@@ -7660,7 +7795,7 @@ let network_insights_access_scope_id_to_query path v =
 
 let findings_found_to_query path (x : findings_found) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Unknown -> "unknown" | False -> "false" | True -> "true")
+    (match x with Unknown -> "unknown" | False -> "false" | True -> "true" | Unknown_value v -> v)
 
 let network_insights_access_scope_analysis_to_query path
     (x : network_insights_access_scope_analysis) =
@@ -7845,11 +7980,11 @@ let stale_security_group_set_to_query path xs =
 
 let sql_server_license_usage_to_query path (x : sql_server_license_usage) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Waived -> "waived" | Full -> "full")
+    (match x with Waived -> "waived" | Full -> "full" | Unknown_value v -> v)
 
 let spread_level_to_query path (x : spread_level) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Rack -> "rack" | Host -> "host")
+    (match x with Rack -> "rack" | Host -> "host" | Unknown_value v -> v)
 
 let instance_type_to_query path (x : instance_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -9065,7 +9200,8 @@ let instance_type_to_query path (x : instance_type) =
     | A1_2xlarge -> "a1.2xlarge"
     | A1_xlarge -> "a1.xlarge"
     | A1_large -> "a1.large"
-    | A1_medium -> "a1.medium")
+    | A1_medium -> "a1.medium"
+    | Unknown_value v -> v)
 
 let ri_product_description_to_query path (x : ri_product_description) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -9073,7 +9209,8 @@ let ri_product_description_to_query path (x : ri_product_description) =
     | Windows_Amazon_VPC_ -> "Windows (Amazon VPC)"
     | Windows -> "Windows"
     | Linux_UNIX_Amazon_VPC_ -> "Linux/UNIX (Amazon VPC)"
-    | Linux_UNIX -> "Linux/UNIX")
+    | Linux_UNIX -> "Linux/UNIX"
+    | Unknown_value v -> v)
 
 let spot_price_to_query path (x : spot_price) =
   List.concat
@@ -9152,11 +9289,15 @@ let spot_allocation_strategy_to_query path (x : spot_allocation_strategy) =
     | CAPACITY_OPTIMIZED_PRIORITIZED -> "capacity-optimized-prioritized"
     | CAPACITY_OPTIMIZED -> "capacity-optimized"
     | DIVERSIFIED -> "diversified"
-    | LOWEST_PRICE -> "lowest-price")
+    | LOWEST_PRICE -> "lowest-price"
+    | Unknown_value v -> v)
 
 let fleet_replacement_strategy_to_query path (x : fleet_replacement_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with LAUNCH_BEFORE_TERMINATE -> "launch-before-terminate" | LAUNCH -> "launch")
+    (match x with
+    | LAUNCH_BEFORE_TERMINATE -> "launch-before-terminate"
+    | LAUNCH -> "launch"
+    | Unknown_value v -> v)
 
 let fleet_spot_capacity_rebalance_request_to_query path (x : fleet_spot_capacity_rebalance_request)
     =
@@ -9184,7 +9325,11 @@ let fleet_spot_maintenance_strategies_request_to_query path
 
 let spot_instance_interruption_behavior_to_query path (x : spot_instance_interruption_behavior) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Terminate -> "terminate" | Stop -> "stop" | Hibernate -> "hibernate")
+    (match x with
+    | Terminate -> "terminate"
+    | Stop -> "stop"
+    | Hibernate -> "hibernate"
+    | Unknown_value v -> v)
 
 let spot_options_request_to_query path (x : spot_options_request) =
   List.concat
@@ -9278,11 +9423,15 @@ let spot_options_to_query path (x : spot_options) =
 
 let spot_instance_type_to_query path (x : spot_instance_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Persistent -> "persistent" | One_time -> "one-time")
+    (match x with Persistent -> "persistent" | One_time -> "one-time" | Unknown_value v -> v)
 
 let instance_interruption_behavior_to_query path (x : instance_interruption_behavior) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Terminate -> "terminate" | Stop -> "stop" | Hibernate -> "hibernate")
+    (match x with
+    | Terminate -> "terminate"
+    | Stop -> "stop"
+    | Hibernate -> "hibernate"
+    | Unknown_value v -> v)
 
 let spot_market_options_to_query path (x : spot_market_options) =
   List.concat
@@ -9309,7 +9458,10 @@ let spot_market_options_to_query path (x : spot_market_options) =
 
 let replacement_strategy_to_query path (x : replacement_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with LAUNCH_BEFORE_TERMINATE -> "launch-before-terminate" | LAUNCH -> "launch")
+    (match x with
+    | LAUNCH_BEFORE_TERMINATE -> "launch-before-terminate"
+    | LAUNCH -> "launch"
+    | Unknown_value v -> v)
 
 let spot_capacity_rebalance_to_query path (x : spot_capacity_rebalance) =
   List.concat
@@ -9359,7 +9511,8 @@ let spot_instance_state_to_query path (x : spot_instance_state) =
     | Cancelled -> "cancelled"
     | Closed -> "closed"
     | Active -> "active"
-    | Open -> "open")
+    | Open -> "open"
+    | Unknown_value v -> v)
 
 let sensitive_user_data_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -9789,7 +9942,8 @@ let activity_status_to_query path (x : activity_status) =
     | FULFILLED -> "fulfilled"
     | PENDING_TERMINATION -> "pending_termination"
     | PENDING_FULFILLMENT -> "pending_fulfillment"
-    | ERROR -> "error")
+    | ERROR -> "error"
+    | Unknown_value v -> v)
 
 let allocation_strategy_to_query path (x : allocation_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -9798,15 +9952,19 @@ let allocation_strategy_to_query path (x : allocation_strategy) =
     | CAPACITY_OPTIMIZED_PRIORITIZED -> "capacityOptimizedPrioritized"
     | CAPACITY_OPTIMIZED -> "capacityOptimized"
     | DIVERSIFIED -> "diversified"
-    | LOWEST_PRICE -> "lowestPrice")
+    | LOWEST_PRICE -> "lowestPrice"
+    | Unknown_value v -> v)
 
 let on_demand_allocation_strategy_to_query path (x : on_demand_allocation_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with PRIORITIZED -> "prioritized" | LOWEST_PRICE -> "lowestPrice")
+    (match x with
+    | PRIORITIZED -> "prioritized"
+    | LOWEST_PRICE -> "lowestPrice"
+    | Unknown_value v -> v)
 
 let excess_capacity_termination_policy_to_query path (x : excess_capacity_termination_policy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DEFAULT -> "default" | NO_TERMINATION -> "noTermination")
+    (match x with DEFAULT -> "default" | NO_TERMINATION -> "noTermination" | Unknown_value v -> v)
 
 let image_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 let key_pair_name_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -9832,7 +9990,8 @@ let cpu_manufacturer_to_query path (x : cpu_manufacturer) =
     | APPLE -> "apple"
     | AMAZON_WEB_SERVICES -> "amazon-web-services"
     | AMD -> "amd"
-    | INTEL -> "intel")
+    | INTEL -> "intel"
+    | Unknown_value v -> v)
 
 let cpu_manufacturer_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query cpu_manufacturer_to_query path xs
@@ -9853,7 +10012,7 @@ let excluded_instance_type_set_to_query path xs =
 
 let instance_generation_to_query path (x : instance_generation) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with PREVIOUS -> "previous" | CURRENT -> "current")
+    (match x with PREVIOUS -> "previous" | CURRENT -> "current" | Unknown_value v -> v)
 
 let instance_generation_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query instance_generation_to_query path
@@ -9861,11 +10020,19 @@ let instance_generation_set_to_query path xs =
 
 let bare_metal_to_query path (x : bare_metal) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EXCLUDED -> "excluded" | REQUIRED -> "required" | INCLUDED -> "included")
+    (match x with
+    | EXCLUDED -> "excluded"
+    | REQUIRED -> "required"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let burstable_performance_to_query path (x : burstable_performance) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EXCLUDED -> "excluded" | REQUIRED -> "required" | INCLUDED -> "included")
+    (match x with
+    | EXCLUDED -> "excluded"
+    | REQUIRED -> "required"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let network_interface_count_to_query path (x : network_interface_count) =
   List.concat
@@ -9876,11 +10043,15 @@ let network_interface_count_to_query path (x : network_interface_count) =
 
 let local_storage_to_query path (x : local_storage) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EXCLUDED -> "excluded" | REQUIRED -> "required" | INCLUDED -> "included")
+    (match x with
+    | EXCLUDED -> "excluded"
+    | REQUIRED -> "required"
+    | INCLUDED -> "included"
+    | Unknown_value v -> v)
 
 let local_storage_type_to_query path (x : local_storage_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SSD -> "ssd" | HDD -> "hdd")
+    (match x with SSD -> "ssd" | HDD -> "hdd" | Unknown_value v -> v)
 
 let local_storage_type_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query local_storage_type_to_query path xs
@@ -9894,7 +10065,12 @@ let baseline_ebs_bandwidth_mbps_to_query path (x : baseline_ebs_bandwidth_mbps) 
 
 let accelerator_type_to_query path (x : accelerator_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with MEDIA -> "media" | INFERENCE -> "inference" | FPGA -> "fpga" | GPU -> "gpu")
+    (match x with
+    | MEDIA -> "media"
+    | INFERENCE -> "inference"
+    | FPGA -> "fpga"
+    | GPU -> "gpu"
+    | Unknown_value v -> v)
 
 let accelerator_type_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query accelerator_type_to_query path xs
@@ -9913,7 +10089,8 @@ let accelerator_manufacturer_to_query path (x : accelerator_manufacturer) =
     | XILINX -> "xilinx"
     | NVIDIA -> "nvidia"
     | AMD -> "amd"
-    | AMAZON_WEB_SERVICES -> "amazon-web-services")
+    | AMAZON_WEB_SERVICES -> "amazon-web-services"
+    | Unknown_value v -> v)
 
 let accelerator_manufacturer_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query accelerator_manufacturer_to_query
@@ -9940,7 +10117,8 @@ let accelerator_name_to_query path (x : accelerator_name) =
     | K80 -> "k80"
     | K520 -> "k520"
     | INFERENTIA -> "inferentia"
-    | A100 -> "a100")
+    | A100 -> "a100"
+    | Unknown_value v -> v)
 
 let accelerator_name_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query accelerator_name_to_query path xs
@@ -10232,7 +10410,11 @@ let launch_template_config_list_to_query path xs =
 
 let fleet_type_to_query path (x : fleet_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with INSTANT -> "instant" | MAINTAIN -> "maintain" | REQUEST -> "request")
+    (match x with
+    | INSTANT -> "instant"
+    | MAINTAIN -> "maintain"
+    | REQUEST -> "request"
+    | Unknown_value v -> v)
 
 let classic_load_balancer_to_query path (x : classic_load_balancer) =
   List.concat
@@ -10366,7 +10548,8 @@ let batch_state_to_query path (x : batch_state) =
     | FAILED -> "failed"
     | CANCELLED -> "cancelled"
     | ACTIVE -> "active"
-    | SUBMITTED -> "submitted")
+    | SUBMITTED -> "submitted"
+    | Unknown_value v -> v)
 
 let spot_fleet_request_config_to_query path (x : spot_fleet_request_config) =
   List.concat
@@ -10398,7 +10581,7 @@ let spot_fleet_request_config_set_to_query path xs =
 
 let datafeed_subscription_state_to_query path (x : datafeed_subscription_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Inactive -> "Inactive" | Active -> "Active")
+    (match x with Inactive -> "Inactive" | Active -> "Active" | Unknown_value v -> v)
 
 let spot_datafeed_subscription_to_query path (x : spot_datafeed_subscription) =
   List.concat
@@ -10514,7 +10697,8 @@ let snapshot_return_codes_to_query path (x : snapshot_return_codes) =
     | ERROR_CODE_INTERNAL_ERROR -> "internal-error"
     | ERROR_MISSING_PERMISSIONS -> "missing-permissions"
     | WARN_SKIPPED -> "skipped"
-    | SUCCESS -> "success")
+    | SUCCESS -> "success"
+    | Unknown_value v -> v)
 
 let snapshot_recycle_bin_info_to_query path (x : snapshot_recycle_bin_info) =
   List.concat
@@ -10542,7 +10726,7 @@ let snapshot_recycle_bin_info_list_to_query path xs =
 
 let snapshot_location_enum_to_query path (x : snapshot_location_enum) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with LOCAL -> "local" | REGIONAL -> "regional")
+    (match x with LOCAL -> "local" | REGIONAL -> "regional" | Unknown_value v -> v)
 
 let snapshot_completion_duration_minutes_response_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -10693,13 +10877,15 @@ let snapshot_block_public_access_state_to_query path (x : snapshot_block_public_
     (match x with
     | Unblocked -> "unblocked"
     | Block_new_sharing -> "block-new-sharing"
-    | Block_all_sharing -> "block-all-sharing")
+    | Block_all_sharing -> "block-all-sharing"
+    | Unknown_value v -> v)
 
 let snapshot_attribute_name_to_query path (x : snapshot_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | CreateVolumePermission -> "createVolumePermission"
-    | ProductCodes -> "productCodes")
+    | ProductCodes -> "productCodes"
+    | Unknown_value v -> v)
 
 let slot_start_time_range_request_to_query path (x : slot_start_time_range_request) =
   List.concat
@@ -10721,14 +10907,15 @@ let slot_date_time_range_request_to_query path (x : slot_date_time_range_request
 
 let shutdown_behavior_to_query path (x : shutdown_behavior) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Terminate -> "terminate" | Stop -> "stop")
+    (match x with Terminate -> "terminate" | Stop -> "stop" | Unknown_value v -> v)
 
 let service_type_to_query path (x : service_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | GatewayLoadBalancer -> "GatewayLoadBalancer"
     | Gateway -> "Gateway"
-    | Interface -> "Interface")
+    | Interface -> "Interface"
+    | Unknown_value v -> v)
 
 let service_type_detail_to_query path (x : service_type_detail) =
   List.concat
@@ -10749,11 +10936,17 @@ let service_state_to_query path (x : service_state) =
     | Deleted -> "Deleted"
     | Deleting -> "Deleting"
     | Available -> "Available"
-    | Pending -> "Pending")
+    | Pending -> "Pending"
+    | Unknown_value v -> v)
 
 let service_managed_to_query path (x : service_managed) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Rds -> "rds" | Rnat -> "rnat" | Nlb -> "nlb" | Alb -> "alb")
+    (match x with
+    | Rds -> "rds"
+    | Rnat -> "rnat"
+    | Nlb -> "nlb"
+    | Alb -> "alb"
+    | Unknown_value v -> v)
 
 let service_link_virtual_interface_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -10767,7 +10960,8 @@ let service_link_virtual_interface_configuration_state_to_query path
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let service_link_virtual_interface_to_query path (x : service_link_virtual_interface) =
   List.concat
@@ -10839,14 +11033,15 @@ let private_dns_details_set_to_query path xs =
 
 let payer_responsibility_to_query path (x : payer_responsibility) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with ServiceOwner -> "ServiceOwner")
+    (match x with ServiceOwner -> "ServiceOwner" | Unknown_value v -> v)
 
 let dns_name_state_to_query path (x : dns_name_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Failed -> "failed"
     | Verified -> "verified"
-    | PendingVerification -> "pendingVerification")
+    | PendingVerification -> "pendingVerification"
+    | Unknown_value v -> v)
 
 let service_detail_to_query path (x : service_detail) =
   List.concat
@@ -11002,7 +11197,7 @@ let send_diagnostic_interrupt_request_to_query path (x : send_diagnostic_interru
 
 let self_service_portal_to_query path (x : self_service_portal) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Enabled -> "enabled")
+    (match x with Disabled -> "disabled" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let security_group_vpc_association_state_to_query path (x : security_group_vpc_association_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -11012,7 +11207,8 @@ let security_group_vpc_association_state_to_query path (x : security_group_vpc_a
     | Disassociating -> "disassociating"
     | Association_failed -> "association-failed"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let security_group_vpc_association_to_query path (x : security_group_vpc_association) =
   List.concat
@@ -11265,7 +11461,8 @@ let secondary_subnet_state_to_query path (x : secondary_subnet_state) =
     | Delete_in_progress -> "delete-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let secondary_subnet_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -11273,7 +11470,8 @@ let secondary_network_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let secondary_network_type_to_query path (x : secondary_network_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Rdma -> "rdma")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Rdma -> "rdma" | Unknown_value v -> v)
 
 let secondary_subnet_cidr_association_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -11287,7 +11485,8 @@ let secondary_subnet_cidr_block_association_state_to_query path
     | Disassociating -> "disassociating"
     | Association_failed -> "association-failed"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let secondary_subnet_ipv4_cidr_block_association_to_query path
     (x : secondary_subnet_ipv4_cidr_block_association) =
@@ -11372,7 +11571,8 @@ let secondary_network_state_to_query path (x : secondary_network_state) =
     | Delete_in_progress -> "delete-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let secondary_network_cidr_association_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -11386,7 +11586,8 @@ let secondary_network_cidr_block_association_state_to_query path
     | Disassociating -> "disassociating"
     | Association_failed -> "association-failed"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let secondary_network_ipv4_cidr_block_association_to_query path
     (x : secondary_network_ipv4_cidr_block_association) =
@@ -11452,11 +11653,12 @@ let secondary_network_id_list_to_query path xs =
     xs
 
 let secondary_interface_type_to_query path (x : secondary_interface_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with SECONDARY -> "secondary")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with SECONDARY -> "secondary" | Unknown_value v -> v)
 
 let secondary_interface_status_to_query path (x : secondary_interface_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with In_use -> "in-use" | Available -> "available")
+    (match x with In_use -> "in-use" | Available -> "available" | Unknown_value v -> v)
 
 let secondary_interface_private_ip_address_specification_request_to_query path
     (x : secondary_interface_private_ip_address_specification_request) =
@@ -11674,7 +11876,7 @@ let local_gateway_virtual_interface_group_id_to_query path v =
 
 let local_gateway_route_type_to_query path (x : local_gateway_route_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Propagated -> "propagated" | Static -> "static")
+    (match x with Propagated -> "propagated" | Static -> "static" | Unknown_value v -> v)
 
 let local_gateway_route_state_to_query path (x : local_gateway_route_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -11683,7 +11885,8 @@ let local_gateway_route_state_to_query path (x : local_gateway_route_state) =
     | Deleting -> "deleting"
     | Blackhole -> "blackhole"
     | Active -> "active"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let local_gateway_routetable_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -12137,7 +12340,8 @@ let scheduled_instance_availability_set_to_query path xs =
     scheduled_instance_availability_to_query path xs
 
 let schedule_to_query path (x : schedule) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with HOURLY -> "hourly")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with HOURLY -> "hourly" | Unknown_value v -> v)
 
 let s3_object_tag_to_query path (x : s3_object_tag) =
   List.concat
@@ -12270,7 +12474,8 @@ let market_type_to_query path (x : market_type) =
     (match x with
     | Interruptible_capacity_reservation -> "interruptible-capacity-reservation"
     | Capacity_block -> "capacity-block"
-    | Spot -> "spot")
+    | Spot -> "spot"
+    | Unknown_value v -> v)
 
 let instance_market_options_request_to_query path (x : instance_market_options_request) =
   List.concat
@@ -12288,11 +12493,11 @@ let credit_specification_request_to_query path (x : credit_specification_request
 
 let amd_sev_snp_specification_to_query path (x : amd_sev_snp_specification) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Enabled -> "enabled")
+    (match x with Disabled -> "disabled" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let nested_virtualization_specification_to_query path (x : nested_virtualization_specification) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Enabled -> "enabled")
+    (match x with Disabled -> "disabled" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let cpu_options_request_to_query path (x : cpu_options_request) =
   List.concat
@@ -12319,7 +12524,8 @@ let capacity_reservation_preference_to_query path (x : capacity_reservation_pref
     (match x with
     | None_ -> "none"
     | Open -> "open"
-    | Capacity_reservations_only -> "capacity-reservations-only")
+    | Capacity_reservations_only -> "capacity-reservations-only"
+    | Unknown_value v -> v)
 
 let capacity_reservation_target_to_query path (x : capacity_reservation_target) =
   List.concat
@@ -12369,19 +12575,19 @@ let license_specification_list_request_to_query path xs =
 
 let http_tokens_state_to_query path (x : http_tokens_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Required -> "required" | Optional -> "optional")
+    (match x with Required -> "required" | Optional -> "optional" | Unknown_value v -> v)
 
 let instance_metadata_endpoint_state_to_query path (x : instance_metadata_endpoint_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_metadata_protocol_state_to_query path (x : instance_metadata_protocol_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_metadata_tags_state_to_query path (x : instance_metadata_tags_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_metadata_options_request_to_query path (x : instance_metadata_options_request) =
   List.concat
@@ -12429,7 +12635,7 @@ let private_dns_name_options_request_to_query path (x : private_dns_name_options
 
 let instance_auto_recovery_state_to_query path (x : instance_auto_recovery_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Default -> "default" | Disabled -> "disabled")
+    (match x with Default -> "default" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_maintenance_options_request_to_query path (x : instance_maintenance_options_request) =
   List.concat
@@ -12441,7 +12647,11 @@ let instance_maintenance_options_request_to_query path (x : instance_maintenance
 
 let instance_bandwidth_weighting_to_query path (x : instance_bandwidth_weighting) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EBS_1 -> "ebs-1" | VPC_1 -> "vpc-1" | DEFAULT -> "default")
+    (match x with
+    | EBS_1 -> "ebs-1"
+    | VPC_1 -> "vpc-1"
+    | DEFAULT -> "default"
+    | Unknown_value v -> v)
 
 let instance_network_performance_options_request_to_query path
     (x : instance_network_performance_options_request) =
@@ -12672,7 +12882,8 @@ let architecture_values_to_query path (x : architecture_values) =
     | X86_64_mac -> "x86_64_mac"
     | Arm64 -> "arm64"
     | X86_64 -> "x86_64"
-    | I386 -> "i386")
+    | I386 -> "i386"
+    | Unknown_value v -> v)
 
 let ebs_instance_block_device_to_query path (x : ebs_instance_block_device) =
   List.concat
@@ -12720,7 +12931,7 @@ let instance_block_device_mapping_list_to_query path xs =
 
 let hypervisor_type_to_query path (x : hypervisor_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Xen -> "xen" | Ovm -> "ovm")
+    (match x with Xen -> "xen" | Ovm -> "ovm" | Unknown_value v -> v)
 
 let iam_instance_profile_to_query path (x : iam_instance_profile) =
   List.concat
@@ -12735,7 +12946,8 @@ let instance_lifecycle_type_to_query path (x : instance_lifecycle_type) =
     | Interruptible_capacity_reservation -> "interruptible-capacity-reservation"
     | Capacity_block -> "capacity-block"
     | Scheduled -> "scheduled"
-    | Spot -> "spot")
+    | Spot -> "spot"
+    | Unknown_value v -> v)
 
 let elastic_gpu_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -12892,7 +13104,8 @@ let network_interface_status_to_query path (x : network_interface_status) =
     | In_use -> "in-use"
     | Attaching -> "attaching"
     | Associated -> "associated"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let instance_ipv4_prefix_to_query path (x : instance_ipv4_prefix) =
   List.concat
@@ -13010,7 +13223,7 @@ let instance_network_interface_list_to_query path xs =
 
 let device_type_to_query path (x : device_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Instance_store -> "instance-store" | Ebs -> "ebs")
+    (match x with Instance_store -> "instance-store" | Ebs -> "ebs" | Unknown_value v -> v)
 
 let cpu_options_to_query path (x : cpu_options) =
   List.concat
@@ -13083,7 +13296,7 @@ let license_list_to_query path xs =
 
 let instance_metadata_options_state_to_query path (x : instance_metadata_options_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Applied -> "applied" | Pending -> "pending")
+    (match x with Applied -> "applied" | Pending -> "pending" | Unknown_value v -> v)
 
 let instance_metadata_options_response_to_query path (x : instance_metadata_options_response) =
   List.concat
@@ -13123,7 +13336,8 @@ let boot_mode_values_to_query path (x : boot_mode_values) =
     (match x with
     | Uefi_preferred -> "uefi-preferred"
     | Uefi -> "uefi"
-    | Legacy_bios -> "legacy-bios")
+    | Legacy_bios -> "legacy-bios"
+    | Unknown_value v -> v)
 
 let private_dns_name_options_response_to_query path (x : private_dns_name_options_response) =
   List.concat
@@ -13141,7 +13355,7 @@ let private_dns_name_options_response_to_query path (x : private_dns_name_option
 
 let instance_reboot_migration_state_to_query path (x : instance_reboot_migration_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Default -> "default" | Disabled -> "disabled")
+    (match x with Default -> "default" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_maintenance_options_to_query path (x : instance_maintenance_options) =
   List.concat
@@ -13157,7 +13371,7 @@ let instance_maintenance_options_to_query path (x : instance_maintenance_options
 
 let instance_boot_mode_values_to_query path (x : instance_boot_mode_values) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Uefi -> "uefi" | Legacy_bios -> "legacy-bios")
+    (match x with Uefi -> "uefi" | Legacy_bios -> "legacy-bios" | Unknown_value v -> v)
 
 let instance_network_performance_options_to_query path (x : instance_network_performance_options) =
   List.concat
@@ -13250,7 +13464,7 @@ let instance_secondary_interface_list_to_query path xs =
 
 let product_code_values_to_query path (x : product_code_values) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Marketplace -> "marketplace" | Devpay -> "devpay")
+    (match x with Marketplace -> "marketplace" | Devpay -> "devpay" | Unknown_value v -> v)
 
 let product_code_to_query path (x : product_code) =
   List.concat
@@ -13267,7 +13481,8 @@ let product_code_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query product_code_to_query path xs
 
 let platform_values_to_query path (x : platform_values) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Windows -> "Windows")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Windows -> "Windows" | Unknown_value v -> v)
 
 let instance_to_query path (x : instance) =
   List.concat
@@ -13503,7 +13718,7 @@ let reservation_to_query path (x : reservation) =
 
 let rule_action_to_query path (x : rule_action) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Deny -> "deny" | Allow -> "allow")
+    (match x with Deny -> "deny" | Allow -> "allow" | Unknown_value v -> v)
 
 let route_table_association_state_code_to_query path (x : route_table_association_state_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -13512,7 +13727,8 @@ let route_table_association_state_code_to_query path (x : route_table_associatio
     | Disassociated -> "disassociated"
     | Disassociating -> "disassociating"
     | Associated -> "associated"
-    | Associating -> "associating")
+    | Associating -> "associating"
+    | Unknown_value v -> v)
 
 let route_table_association_state_to_query path (x : route_table_association_state) =
   List.concat
@@ -13572,11 +13788,16 @@ let route_origin_to_query path (x : route_origin) =
     | Advertisement -> "Advertisement"
     | EnableVgwRoutePropagation -> "EnableVgwRoutePropagation"
     | CreateRoute -> "CreateRoute"
-    | CreateRouteTable -> "CreateRouteTable")
+    | CreateRouteTable -> "CreateRouteTable"
+    | Unknown_value v -> v)
 
 let route_state_to_query path (x : route_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Filtered -> "filtered" | Blackhole -> "blackhole" | Active -> "active")
+    (match x with
+    | Filtered -> "filtered"
+    | Blackhole -> "blackhole"
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let core_network_arn_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 let odb_network_arn_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -13687,7 +13908,8 @@ let route_server_state_to_query path (x : route_server_state) =
     | DELETING -> "deleting"
     | MODIFYING -> "modifying"
     | AVAILABLE -> "available"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let route_server_persist_routes_state_to_query path (x : route_server_persist_routes_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -13697,7 +13919,8 @@ let route_server_persist_routes_state_to_query path (x : route_server_persist_ro
     | DISABLING -> "disabling"
     | RESETTING -> "resetting"
     | ENABLED -> "enabled"
-    | ENABLING -> "enabling")
+    | ENABLING -> "enabling"
+    | Unknown_value v -> v)
 
 let boxed_long_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.long_field path v
 
@@ -13736,7 +13959,7 @@ let route_servers_list_to_query path xs =
 
 let route_server_route_status_to_query path (x : route_server_route_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with IN_FIB -> "in-fib" | IN_RIB -> "in-rib")
+    (match x with IN_FIB -> "in-fib" | IN_RIB -> "in-rib" | Unknown_value v -> v)
 
 let route_server_endpoint_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -13747,7 +13970,7 @@ let route_server_peer_id_to_query path v =
 let route_server_route_installation_status_to_query path
     (x : route_server_route_installation_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with REJECTED -> "rejected" | INSTALLED -> "installed")
+    (match x with REJECTED -> "rejected" | INSTALLED -> "installed" | Unknown_value v -> v)
 
 let route_server_route_installation_detail_to_query path
     (x : route_server_route_installation_detail) =
@@ -13809,7 +14032,11 @@ let route_server_route_list_to_query path xs =
 
 let route_server_propagation_state_to_query path (x : route_server_propagation_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DELETING -> "deleting" | AVAILABLE -> "available" | PENDING -> "pending")
+    (match x with
+    | DELETING -> "deleting"
+    | AVAILABLE -> "available"
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let route_server_propagation_to_query path (x : route_server_propagation) =
   List.concat
@@ -13831,7 +14058,11 @@ let route_server_propagations_list_to_query path xs =
 
 let route_server_persist_routes_action_to_query path (x : route_server_persist_routes_action) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with RESET -> "reset" | DISABLE -> "disable" | ENABLE -> "enable")
+    (match x with
+    | RESET -> "reset"
+    | DISABLE -> "disable"
+    | ENABLE -> "enable"
+    | Unknown_value v -> v)
 
 let route_server_peer_state_to_query path (x : route_server_peer_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -13841,11 +14072,12 @@ let route_server_peer_state_to_query path (x : route_server_peer_state) =
     | DELETED -> "deleted"
     | DELETING -> "deleting"
     | AVAILABLE -> "available"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let route_server_peer_liveness_mode_to_query path (x : route_server_peer_liveness_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with BGP_KEEPALIVE -> "bgp-keepalive" | BFD -> "bfd")
+    (match x with BGP_KEEPALIVE -> "bgp-keepalive" | BFD -> "bfd" | Unknown_value v -> v)
 
 let route_server_bgp_options_to_query path (x : route_server_bgp_options) =
   List.concat
@@ -13861,7 +14093,7 @@ let route_server_bgp_options_to_query path (x : route_server_bgp_options) =
 
 let route_server_bgp_state_to_query path (x : route_server_bgp_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DOWN -> "down" | UP -> "up")
+    (match x with DOWN -> "down" | UP -> "up" | Unknown_value v -> v)
 
 let route_server_bgp_status_to_query path (x : route_server_bgp_status) =
   List.concat
@@ -13873,7 +14105,7 @@ let route_server_bgp_status_to_query path (x : route_server_bgp_status) =
 
 let route_server_bfd_state_to_query path (x : route_server_bfd_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DOWN -> "down" | UP -> "up")
+    (match x with DOWN -> "down" | UP -> "up" | Unknown_value v -> v)
 
 let route_server_bfd_status_to_query path (x : route_server_bfd_status) =
   List.concat
@@ -13952,7 +14184,8 @@ let route_server_endpoint_state_to_query path (x : route_server_endpoint_state) 
     | DELETED -> "deleted"
     | DELETING -> "deleting"
     | AVAILABLE -> "available"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let route_server_endpoint_to_query path (x : route_server_endpoint) =
   List.concat
@@ -14009,7 +14242,8 @@ let route_server_association_state_to_query path (x : route_server_association_s
     (match x with
     | DISASSOCIATING -> "disassociating"
     | ASSOCIATED -> "associated"
-    | ASSOCIATING -> "associating")
+    | ASSOCIATING -> "associating"
+    | Unknown_value v -> v)
 
 let route_server_association_to_query path (x : route_server_association) =
   List.concat
@@ -14033,7 +14267,7 @@ let route_gateway_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.st
 
 let root_device_type_to_query path (x : root_device_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Instance_store -> "instance-store" | Ebs -> "ebs")
+    (match x with Instance_store -> "instance-store" | Ebs -> "ebs" | Unknown_value v -> v)
 
 let root_device_type_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query root_device_type_to_query path xs
@@ -14197,7 +14431,8 @@ let client_vpn_authorization_rule_status_code_to_query path
     | Revoking -> "revoking"
     | Failed -> "failed"
     | Active -> "active"
-    | Authorizing -> "authorizing")
+    | Authorizing -> "authorizing"
+    | Unknown_value v -> v)
 
 let client_vpn_authorization_rule_status_to_query path (x : client_vpn_authorization_rule_status) =
   List.concat
@@ -14364,7 +14599,8 @@ let prefix_list_state_to_query path (x : prefix_list_state) =
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let managed_prefix_list_to_query path (x : managed_prefix_list) =
   List.concat
@@ -14875,26 +15111,26 @@ let launch_template_hibernation_options_to_query path (x : launch_template_hiber
 let launch_template_instance_metadata_options_state_to_query path
     (x : launch_template_instance_metadata_options_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Applied -> "applied" | Pending -> "pending")
+    (match x with Applied -> "applied" | Pending -> "pending" | Unknown_value v -> v)
 
 let launch_template_http_tokens_state_to_query path (x : launch_template_http_tokens_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Required -> "required" | Optional -> "optional")
+    (match x with Required -> "required" | Optional -> "optional" | Unknown_value v -> v)
 
 let launch_template_instance_metadata_endpoint_state_to_query path
     (x : launch_template_instance_metadata_endpoint_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let launch_template_instance_metadata_protocol_ipv6_to_query path
     (x : launch_template_instance_metadata_protocol_ipv6) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let launch_template_instance_metadata_tags_state_to_query path
     (x : launch_template_instance_metadata_tags_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let launch_template_instance_metadata_options_to_query path
     (x : launch_template_instance_metadata_options) =
@@ -14955,7 +15191,7 @@ let launch_template_private_dns_name_options_to_query path
 
 let launch_template_auto_recovery_state_to_query path (x : launch_template_auto_recovery_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Default -> "default")
+    (match x with Disabled -> "disabled" | Default -> "default" | Unknown_value v -> v)
 
 let launch_template_instance_maintenance_options_to_query path
     (x : launch_template_instance_maintenance_options) =
@@ -15173,7 +15409,8 @@ let launch_template_error_code_to_query path (x : launch_template_error_code) =
     | LAUNCH_TEMPLATE_NAME_MALFORMED -> "launchTemplateNameMalformed"
     | LAUNCH_TEMPLATE_NAME_DOES_NOT_EXIST -> "launchTemplateNameDoesNotExist"
     | LAUNCH_TEMPLATE_ID_MALFORMED -> "launchTemplateIdMalformed"
-    | LAUNCH_TEMPLATE_ID_DOES_NOT_EXIST -> "launchTemplateIdDoesNotExist")
+    | LAUNCH_TEMPLATE_ID_DOES_NOT_EXIST -> "launchTemplateIdDoesNotExist"
+    | Unknown_value v -> v)
 
 let response_error_to_query path (x : response_error) =
   List.concat
@@ -15193,11 +15430,15 @@ let image_reference_resource_type_to_query path (x : image_reference_resource_ty
     | IMAGE_BUILDER_IMAGE_RECIPE -> "imagebuilder:ImageRecipe"
     | SSM_PARAMETER -> "ssm:Parameter"
     | EC2_LAUNCH_TEMPLATE -> "ec2:LaunchTemplate"
-    | EC2_INSTANCE -> "ec2:Instance")
+    | EC2_INSTANCE -> "ec2:Instance"
+    | Unknown_value v -> v)
 
 let image_reference_option_name_to_query path (x : image_reference_option_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with VERSION_DEPTH -> "version-depth" | STATE_NAME -> "state-name")
+    (match x with
+    | VERSION_DEPTH -> "version-depth"
+    | STATE_NAME -> "state-name"
+    | Unknown_value v -> v)
 
 let resource_type_option_value_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -15286,7 +15527,8 @@ let instance_attribute_name_to_query path (x : instance_attribute_name) =
     | UserData -> "userData"
     | Ramdisk -> "ramdisk"
     | Kernel -> "kernel"
-    | InstanceType -> "instanceType")
+    | InstanceType -> "instanceType"
+    | Unknown_value v -> v)
 
 let reset_instance_attribute_request_to_query path (x : reset_instance_attribute_request) =
   List.concat
@@ -15300,7 +15542,7 @@ let reset_instance_attribute_request_to_query path (x : reset_instance_attribute
 
 let reset_image_attribute_name_to_query path (x : reset_image_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with LaunchPermission -> "launchPermission")
+    (match x with LaunchPermission -> "launchPermission" | Unknown_value v -> v)
 
 let reset_image_attribute_request_to_query path (x : reset_image_attribute_request) =
   List.concat
@@ -15324,7 +15566,7 @@ let fpga_image_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.strin
 
 let reset_fpga_image_attribute_name_to_query path (x : reset_fpga_image_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with LoadPermission -> "loadPermission")
+    (match x with LoadPermission -> "loadPermission" | Unknown_value v -> v)
 
 let reset_fpga_image_attribute_request_to_query path (x : reset_fpga_image_attribute_request) =
   List.concat
@@ -15398,7 +15640,7 @@ let reset_address_attribute_result_to_query path (x : reset_address_attribute_re
 
 let address_attribute_name_to_query path (x : address_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Domain_name -> "domain-name")
+    (match x with Domain_name -> "domain-name" | Unknown_value v -> v)
 
 let reset_address_attribute_request_to_query path (x : reset_address_attribute_request) =
   List.concat
@@ -15423,11 +15665,12 @@ let reserved_intances_ids_to_query path xs =
     xs
 
 let currency_code_values_to_query path (x : currency_code_values) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with USD -> "USD")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with USD -> "USD" | Unknown_value v -> v)
 
 let offering_class_type_to_query path (x : offering_class_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with CONVERTIBLE -> "convertible" | STANDARD -> "standard")
+    (match x with CONVERTIBLE -> "convertible" | STANDARD -> "standard" | Unknown_value v -> v)
 
 let offering_type_values_to_query path (x : offering_type_values) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -15437,7 +15680,8 @@ let offering_type_values_to_query path (x : offering_type_values) =
     | No_Upfront -> "No Upfront"
     | Light_Utilization -> "Light Utilization"
     | Medium_Utilization -> "Medium Utilization"
-    | Heavy_Utilization -> "Heavy Utilization")
+    | Heavy_Utilization -> "Heavy Utilization"
+    | Unknown_value v -> v)
 
 let pricing_detail_to_query path (x : pricing_detail) =
   List.concat
@@ -15452,7 +15696,8 @@ let pricing_details_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query pricing_detail_to_query path xs
 
 let recurring_charge_frequency_to_query path (x : recurring_charge_frequency) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Hourly -> "Hourly")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Hourly -> "Hourly" | Unknown_value v -> v)
 
 let recurring_charge_to_query path (x : recurring_charge) =
   List.concat
@@ -15619,7 +15864,8 @@ let listing_state_to_query path (x : listing_state) =
     | Pending -> "pending"
     | Cancelled -> "cancelled"
     | Sold -> "sold"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let instance_count_to_query path (x : instance_count) =
   List.concat
@@ -15657,7 +15903,8 @@ let listing_status_to_query path (x : listing_status) =
     | Closed -> "closed"
     | Cancelled -> "cancelled"
     | Pending -> "pending"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let reserved_instances_listing_to_query path (x : reserved_instances_listing) =
   List.concat
@@ -15709,7 +15956,8 @@ let reserved_instance_state_to_query path (x : reserved_instance_state) =
     | Retired -> "retired"
     | Payment_failed -> "payment-failed"
     | Active -> "active"
-    | Payment_pending -> "payment-pending")
+    | Payment_pending -> "payment-pending"
+    | Unknown_value v -> v)
 
 let reserved_instances_to_query path (x : reserved_instances) =
   List.concat
@@ -15812,7 +16060,9 @@ let reserved_instance_id_set_to_query path xs =
 
 let fleet_reservation_type_to_query path (x : fleet_reservation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with INTERRUPTIBLE_CAPACITY_RESERVATION -> "interruptible-capacity-reservation")
+    (match x with
+    | INTERRUPTIBLE_CAPACITY_RESERVATION -> "interruptible-capacity-reservation"
+    | Unknown_value v -> v)
 
 let reservation_type_list_request_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query fleet_reservation_type_to_query
@@ -15840,7 +16090,7 @@ let reserved_capacity_options_to_query path (x : reserved_capacity_options) =
 
 let reservation_type_to_query path (x : reservation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with ODCR -> "odcr" | CAPACITY_BLOCK -> "capacity-block")
+    (match x with ODCR -> "odcr" | CAPACITY_BLOCK -> "capacity-block" | Unknown_value v -> v)
 
 let reservation_state_to_query path (x : reservation_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -15855,7 +16105,8 @@ let reservation_state_to_query path (x : reservation_state) =
     | SCHEDULED -> "scheduled"
     | CANCELLED -> "cancelled"
     | EXPIRED -> "expired"
-    | ACTIVE -> "active")
+    | ACTIVE -> "active"
+    | Unknown_value v -> v)
 
 let reservation_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query reservation_to_query path xs
@@ -15881,7 +16132,8 @@ let capacity_reservation_instance_platform_to_query path
     | WINDOWS -> "Windows"
     | SUSE_LINUX -> "SUSE Linux"
     | RED_HAT_ENTERPRISE_LINUX -> "Red Hat Enterprise Linux"
-    | LINUX_UNIX -> "Linux/UNIX")
+    | LINUX_UNIX -> "Linux/UNIX"
+    | Unknown_value v -> v)
 
 let double_with_constraints_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.float_field path v
@@ -15925,7 +16177,7 @@ let reservation_fleet_instance_specification_list_to_query path xs =
 
 let reservation_end_date_type_to_query path (x : reservation_end_date_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with UNLIMITED -> "unlimited" | LIMITED -> "limited")
+    (match x with UNLIMITED -> "unlimited" | LIMITED -> "limited" | Unknown_value v -> v)
 
 let request_spot_launch_specification_security_group_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
@@ -16888,7 +17140,7 @@ let request_filter_port_range_to_query path (x : request_filter_port_range) =
 
 let report_status_type_to_query path (x : report_status_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Impaired -> "impaired" | Ok_ -> "ok")
+    (match x with Impaired -> "impaired" | Ok_ -> "ok" | Unknown_value v -> v)
 
 let report_state_to_query path (x : report_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -16896,7 +17148,8 @@ let report_state_to_query path (x : report_state) =
     | Error_ -> "error"
     | Complete -> "complete"
     | Cancelled -> "cancelled"
-    | Running -> "running")
+    | Running -> "running"
+    | Unknown_value v -> v)
 
 let report_instance_status_request_description_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -16912,7 +17165,8 @@ let report_instance_reason_codes_to_query path (x : report_instance_reason_codes
     | Password_not_available -> "password-not-available"
     | Not_accepting_credentials -> "not-accepting-credentials"
     | Unresponsive -> "unresponsive"
-    | Instance_stuck_in_state -> "instance-stuck-in-state")
+    | Instance_stuck_in_state -> "instance-stuck-in-state"
+    | Unknown_value v -> v)
 
 let reason_codes_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -17093,7 +17347,8 @@ let replace_root_volume_task_state_to_query path (x : replace_root_volume_task_s
     | Succeeded -> "succeeded"
     | Failing -> "failing"
     | In_progress -> "in-progress"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let replace_root_volume_task_to_query path (x : replace_root_volume_task) =
   List.concat
@@ -17326,7 +17581,8 @@ let iam_instance_profile_association_state_to_query path
     | DISASSOCIATED -> "disassociated"
     | DISASSOCIATING -> "disassociating"
     | ASSOCIATED -> "associated"
-    | ASSOCIATING -> "associating")
+    | ASSOCIATING -> "associating"
+    | Unknown_value v -> v)
 
 let iam_instance_profile_association_to_query path (x : iam_instance_profile_association) =
   List.concat
@@ -17639,7 +17895,8 @@ let ha_status_to_query path (x : ha_status) =
     | Invalid -> "invalid"
     | Standby -> "standby"
     | Active -> "active"
-    | Processing -> "processing")
+    | Processing -> "processing"
+    | Unknown_value v -> v)
 
 let registered_instance_to_query path (x : registered_instance) =
   List.concat
@@ -17796,7 +18053,8 @@ let image_uefi_data_request_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let imds_support_values_to_query path (x : imds_support_values) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with V2_0 -> "v2.0")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with V2_0 -> "v2.0" | Unknown_value v -> v)
 
 let image_name_request_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -17915,7 +18173,7 @@ let region_list_to_query path xs =
 
 let reboot_migration_support_to_query path (x : reboot_migration_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported")
+    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported" | Unknown_value v -> v)
 
 let reboot_instances_request_to_query path (x : reboot_instances_request) =
   List.concat
@@ -17940,7 +18198,8 @@ let payment_option_to_query path (x : payment_option) =
     (match x with
     | NO_UPFRONT -> "NoUpfront"
     | PARTIAL_UPFRONT -> "PartialUpfront"
-    | ALL_UPFRONT -> "AllUpfront")
+    | ALL_UPFRONT -> "AllUpfront"
+    | Unknown_value v -> v)
 
 let purchase_to_query path (x : purchase) =
   List.concat
@@ -18076,7 +18335,7 @@ let purchase_host_reservation_request_to_query path (x : purchase_host_reservati
 
 let capacity_reservation_tenancy_to_query path (x : capacity_reservation_tenancy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Dedicated -> "dedicated" | Default -> "default")
+    (match x with Dedicated -> "dedicated" | Default -> "default" | Unknown_value v -> v)
 
 let capacity_reservation_state_to_query path (x : capacity_reservation_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -18093,22 +18352,27 @@ let capacity_reservation_state_to_query path (x : capacity_reservation_state) =
     | Pending -> "pending"
     | Cancelled -> "cancelled"
     | Expired -> "expired"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let end_date_type_to_query path (x : end_date_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Limited -> "limited" | Unlimited -> "unlimited")
+    (match x with Limited -> "limited" | Unlimited -> "unlimited" | Unknown_value v -> v)
 
 let instance_match_criteria_to_query path (x : instance_match_criteria) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Targeted -> "targeted" | Open -> "open")
+    (match x with Targeted -> "targeted" | Open -> "open" | Unknown_value v -> v)
 
 let outpost_arn_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 let placement_group_arn_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let allocation_type_to_query path (x : allocation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Cancelling -> "cancelling" | Future -> "future" | Used -> "used")
+    (match x with
+    | Cancelling -> "cancelling"
+    | Future -> "future"
+    | Used -> "used"
+    | Unknown_value v -> v)
 
 let capacity_allocation_metadata_entry_to_query path (x : capacity_allocation_metadata_entry) =
   List.concat
@@ -18146,7 +18410,10 @@ let capacity_allocations_to_query path xs =
 
 let capacity_reservation_type_to_query path (x : capacity_reservation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with CAPACITY_BLOCK -> "capacity-block" | DEFAULT -> "default")
+    (match x with
+    | CAPACITY_BLOCK -> "capacity-block"
+    | DEFAULT -> "default"
+    | Unknown_value v -> v)
 
 let account_i_d_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -18164,7 +18431,7 @@ let capacity_reservation_commitment_info_to_query path (x : capacity_reservation
 let capacity_reservation_delivery_preference_to_query path
     (x : capacity_reservation_delivery_preference) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with INCREMENTAL -> "incremental" | FIXED -> "fixed")
+    (match x with INCREMENTAL -> "incremental" | FIXED -> "fixed" | Unknown_value v -> v)
 
 let capacity_block_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -18323,7 +18590,8 @@ let capacity_block_resource_state_to_query path (x : capacity_block_resource_sta
     | Cancelled -> "cancelled"
     | Unavailable -> "unavailable"
     | Expired -> "expired"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let capacity_block_to_query path (x : capacity_block) =
   List.concat
@@ -18397,7 +18665,8 @@ let capacity_block_extension_status_to_query path (x : capacity_block_extension_
     (match x with
     | PAYMENT_SUCCEEDED -> "payment-succeeded"
     | PAYMENT_FAILED -> "payment-failed"
-    | PAYMENT_PENDING -> "payment-pending")
+    | PAYMENT_PENDING -> "payment-pending"
+    | Unknown_value v -> v)
 
 let capacity_block_extension_to_query path (x : capacity_block_extension) =
   List.concat
@@ -18546,7 +18815,8 @@ let public_ip_dns_option_to_query path (x : public_ip_dns_option) =
     (match x with
     | Public_ipv6_dns_name -> "public-ipv6-dns-name"
     | Public_ipv4_dns_name -> "public-ipv4-dns-name"
-    | Public_dual_stack_dns_name -> "public-dual-stack-dns-name")
+    | Public_dual_stack_dns_name -> "public-dual-stack-dns-name"
+    | Unknown_value v -> v)
 
 let public_ip_dns_name_options_to_query path (x : public_ip_dns_name_options) =
   List.concat
@@ -18622,11 +18892,15 @@ let ipam_pool_cidr_state_to_query path (x : ipam_pool_cidr_state) =
     | Pending_deprovision -> "pending-deprovision"
     | Failed_provision -> "failed-provision"
     | Provisioned -> "provisioned"
-    | Pending_provision -> "pending-provision")
+    | Pending_provision -> "pending-provision"
+    | Unknown_value v -> v)
 
 let ipam_pool_cidr_failure_code_to_query path (x : ipam_pool_cidr_failure_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Limit_exceeded -> "limit-exceeded" | Cidr_not_available -> "cidr-not-available")
+    (match x with
+    | Limit_exceeded -> "limit-exceeded"
+    | Cidr_not_available -> "cidr-not-available"
+    | Unknown_value v -> v)
 
 let ipam_pool_cidr_failure_reason_to_query path (x : ipam_pool_cidr_failure_reason) =
   List.concat
@@ -18722,7 +18996,8 @@ let asn_state_to_query path (x : asn_state) =
     | Pending_deprovision -> "pending-deprovision"
     | Failed_provision -> "failed-provision"
     | Failed_deprovision -> "failed-deprovision"
-    | Deprovisioned -> "deprovisioned")
+    | Deprovisioned -> "deprovisioned"
+    | Unknown_value v -> v)
 
 let byoasn_to_query path (x : byoasn) =
   List.concat
@@ -18812,7 +19087,7 @@ let provision_byoip_cidr_request_to_query path (x : provision_byoip_cidr_request
 
 let protocol_to_query path (x : protocol) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Udp -> "udp" | Tcp -> "tcp")
+    (match x with Udp -> "udp" | Tcp -> "tcp" | Unknown_value v -> v)
 
 let protocol_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query protocol_to_query path xs
@@ -18833,7 +19108,8 @@ let architecture_type_to_query path (x : architecture_type) =
     | X86_64_mac -> "x86_64_mac"
     | Arm64 -> "arm64"
     | X86_64 -> "x86_64"
-    | I386 -> "i386")
+    | I386 -> "i386"
+    | Unknown_value v -> v)
 
 let architecture_type_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query architecture_type_to_query path xs
@@ -18875,7 +19151,8 @@ let principal_type_to_query path (x : principal_type) =
     | Account -> "Account"
     | OrganizationUnit -> "OrganizationUnit"
     | Service -> "Service"
-    | All -> "All")
+    | All -> "All"
+    | Unknown_value v -> v)
 
 let id_format_to_query path (x : id_format) =
   List.concat
@@ -18991,7 +19268,8 @@ let placement_strategy_to_query path (x : placement_strategy) =
     | Precision_time -> "precision-time"
     | Partition -> "partition"
     | Spread -> "spread"
-    | Cluster -> "cluster")
+    | Cluster -> "cluster"
+    | Unknown_value v -> v)
 
 let placement_response_to_query path (x : placement_response) =
   List.concat
@@ -19007,7 +19285,11 @@ let placement_group_string_list_to_query path xs =
 
 let placement_group_strategy_to_query path (x : placement_group_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Spread -> "spread" | Partition -> "partition" | Cluster -> "cluster")
+    (match x with
+    | Spread -> "spread"
+    | Partition -> "partition"
+    | Cluster -> "cluster"
+    | Unknown_value v -> v)
 
 let placement_group_strategy_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query placement_group_strategy_to_query
@@ -19019,7 +19301,8 @@ let placement_group_state_to_query path (x : placement_group_state) =
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let placement_group_name_with_resolver_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -19079,10 +19362,11 @@ let placement_group_id_string_list_to_query path xs =
 
 let phc_support_to_query path (x : phc_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported")
+    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported" | Unknown_value v -> v)
 
 let permission_group_to_query path (x : permission_group) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with All -> "all")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with All -> "all" | Unknown_value v -> v)
 
 let period_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 
@@ -19262,14 +19546,19 @@ let password_data_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.strin
 
 let partition_load_frequency_to_query path (x : partition_load_frequency) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with MONTHLY -> "monthly" | WEEKLY -> "weekly" | DAILY -> "daily" | NONE -> "none")
+    (match x with
+    | MONTHLY -> "monthly"
+    | WEEKLY -> "weekly"
+    | DAILY -> "daily"
+    | NONE -> "none"
+    | Unknown_value v -> v)
 
 let owner_string_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query string__to_query path xs
 
 let output_format_to_query path (x : output_format) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with PARQUET -> "parquet" | CSV -> "csv")
+    (match x with PARQUET -> "parquet" | CSV -> "csv" | Unknown_value v -> v)
 
 let local_gateway_virtual_interface_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -19327,16 +19616,21 @@ let organization_arn_string_list_to_query path xs =
 
 let operation_type_to_query path (x : operation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Remove -> "remove" | Add -> "add")
+    (match x with Remove -> "remove" | Add -> "add" | Unknown_value v -> v)
 
 let fleet_on_demand_allocation_strategy_to_query path (x : fleet_on_demand_allocation_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with PRIORITIZED -> "prioritized" | LOWEST_PRICE -> "lowest-price")
+    (match x with
+    | PRIORITIZED -> "prioritized"
+    | LOWEST_PRICE -> "lowest-price"
+    | Unknown_value v -> v)
 
 let fleet_capacity_reservation_usage_strategy_to_query path
     (x : fleet_capacity_reservation_usage_strategy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with USE_CAPACITY_RESERVATIONS_FIRST -> "use-capacity-reservations-first")
+    (match x with
+    | USE_CAPACITY_RESERVATIONS_FIRST -> "use-capacity-reservations-first"
+    | Unknown_value v -> v)
 
 let capacity_reservation_options_request_to_query path (x : capacity_reservation_options_request) =
   List.concat
@@ -19423,7 +19717,7 @@ let nitro_tpm_supported_versions_list_to_query path xs =
 
 let nitro_tpm_support_to_query path (x : nitro_tpm_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported")
+    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported" | Unknown_value v -> v)
 
 let nitro_tpm_info_to_query path (x : nitro_tpm_info) =
   List.concat
@@ -19436,7 +19730,7 @@ let nitro_tpm_info_to_query path (x : nitro_tpm_info) =
 
 let nitro_enclaves_support_to_query path (x : nitro_enclaves_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported")
+    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported" | Unknown_value v -> v)
 
 let next_token_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -19544,7 +19838,8 @@ let network_interface_type_to_query path (x : network_interface_type) =
     | Efa_only -> "efa-only"
     | Efa -> "efa"
     | NatGateway -> "natGateway"
-    | Interface -> "interface")
+    | Interface -> "interface"
+    | Unknown_value v -> v)
 
 let network_interface_association_to_query path (x : network_interface_association) =
   List.concat
@@ -19600,7 +19895,8 @@ let network_interface_permission_state_code_to_query path
     | Revoked -> "revoked"
     | Revoking -> "revoking"
     | Granted -> "granted"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let network_interface_permission_state_to_query path (x : network_interface_permission_state) =
   List.concat
@@ -19615,7 +19911,10 @@ let network_interface_permission_state_to_query path (x : network_interface_perm
 
 let interface_permission_type_to_query path (x : interface_permission_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EIP_ASSOCIATE -> "EIP-ASSOCIATE" | INSTANCE_ATTACH -> "INSTANCE-ATTACH")
+    (match x with
+    | EIP_ASSOCIATE -> "EIP-ASSOCIATE"
+    | INSTANCE_ATTACH -> "INSTANCE-ATTACH"
+    | Unknown_value v -> v)
 
 let network_interface_permission_to_query path (x : network_interface_permission) =
   List.concat
@@ -19890,7 +20189,12 @@ let network_interface_id_list_to_query path xs =
 
 let network_interface_creation_type_to_query path (x : network_interface_creation_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Trunk -> "trunk" | Branch -> "branch" | Efa_only -> "efa-only" | Efa -> "efa")
+    (match x with
+    | Trunk -> "trunk"
+    | Branch -> "branch"
+    | Efa_only -> "efa-only"
+    | Efa -> "efa"
+    | Unknown_value v -> v)
 
 let network_interface_attribute_to_query path (x : network_interface_attribute) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -19899,7 +20203,8 @@ let network_interface_attribute_to_query path (x : network_interface_attribute) 
     | Attachment -> "attachment"
     | SourceDestCheck -> "sourceDestCheck"
     | GroupSet -> "groupSet"
-    | Description -> "description")
+    | Description -> "description"
+    | Unknown_value v -> v)
 
 let network_interface_attachment_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -20147,7 +20452,8 @@ let ena_support_to_query path (x : ena_support) =
     (match x with
     | Required -> "required"
     | Supported -> "supported"
-    | Unsupported -> "unsupported")
+    | Unsupported -> "unsupported"
+    | Unknown_value v -> v)
 
 let efa_supported_flag_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.bool_field path v
 let maximum_efa_interfaces_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -20167,7 +20473,11 @@ let ena_srd_supported_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.b
 
 let bandwidth_weighting_type_to_query path (x : bandwidth_weighting_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with EBS_1 -> "ebs-1" | VPC_1 -> "vpc-1" | DEFAULT -> "default")
+    (match x with
+    | EBS_1 -> "ebs-1"
+    | VPC_1 -> "vpc-1"
+    | DEFAULT -> "default"
+    | Unknown_value v -> v)
 
 let bandwidth_weighting_type_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query bandwidth_weighting_type_to_query
@@ -20175,7 +20485,7 @@ let bandwidth_weighting_type_list_to_query path xs =
 
 let flexible_ena_queues_support_to_query path (x : flexible_ena_queues_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported")
+    (match x with SUPPORTED -> "supported" | UNSUPPORTED -> "unsupported" | Unknown_value v -> v)
 
 let default_tcp_established_timeout_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -20384,27 +20694,28 @@ let nat_gateway_state_to_query path (x : nat_gateway_state) =
     | DELETING -> "deleting"
     | AVAILABLE -> "available"
     | FAILED -> "failed"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let connectivity_type_to_query path (x : connectivity_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with PUBLIC -> "public" | PRIVATE -> "private")
+    (match x with PUBLIC -> "public" | PRIVATE -> "private" | Unknown_value v -> v)
 
 let availability_mode_to_query path (x : availability_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with REGIONAL -> "regional" | ZONAL -> "zonal")
+    (match x with REGIONAL -> "regional" | ZONAL -> "zonal" | Unknown_value v -> v)
 
 let auto_scaling_ips_state_to_query path (x : auto_scaling_ips_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let auto_provision_zones_state_to_query path (x : auto_provision_zones_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DISABLED -> "disabled" | ENABLED -> "enabled")
+    (match x with DISABLED -> "disabled" | ENABLED -> "enabled" | Unknown_value v -> v)
 
 let nat_gateway_appliance_type_to_query path (x : nat_gateway_appliance_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with NETWORK_FIREWALL_PROXY -> "network-firewall-proxy")
+    (match x with NETWORK_FIREWALL_PROXY -> "network-firewall-proxy" | Unknown_value v -> v)
 
 let nat_gateway_appliance_state_to_query path (x : nat_gateway_appliance_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -20414,11 +20725,16 @@ let nat_gateway_appliance_state_to_query path (x : nat_gateway_appliance_state) 
     | DETACHED -> "detached"
     | DETACHING -> "detaching"
     | ATTACHED -> "attached"
-    | ATTACHING -> "attaching")
+    | ATTACHING -> "attaching"
+    | Unknown_value v -> v)
 
 let nat_gateway_appliance_modify_state_to_query path (x : nat_gateway_appliance_modify_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with FAILED -> "failed" | COMPLETED -> "completed" | MODIFYING -> "modifying")
+    (match x with
+    | FAILED -> "failed"
+    | COMPLETED -> "completed"
+    | MODIFYING -> "modifying"
+    | Unknown_value v -> v)
 
 let nat_gateway_attached_appliance_to_query path (x : nat_gateway_attached_appliance) =
   List.concat
@@ -20518,7 +20834,10 @@ let nat_gateway_id_string_list_to_query path xs =
 
 let move_status_to_query path (x : move_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with RestoringToClassic -> "restoringToClassic" | MovingToVpc -> "movingToVpc")
+    (match x with
+    | RestoringToClassic -> "restoringToClassic"
+    | MovingToVpc -> "movingToVpc"
+    | Unknown_value v -> v)
 
 let moving_address_status_to_query path (x : moving_address_status) =
   List.concat
@@ -21839,7 +22158,7 @@ let modify_transit_gateway_result_to_query path (x : modify_transit_gateway_resu
 
 let encryption_support_option_value_to_query path (x : encryption_support_option_value) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disable -> "disable" | Enable -> "enable")
+    (match x with Disable -> "disable" | Enable -> "enable" | Unknown_value v -> v)
 
 let modify_transit_gateway_options_to_query path (x : modify_transit_gateway_options) =
   List.concat
@@ -22472,7 +22791,7 @@ let modify_network_interface_attribute_request_to_query path
 
 let managed_resource_default_visibility_to_query path (x : managed_resource_default_visibility) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Visible -> "visible" | Hidden -> "hidden")
+    (match x with Visible -> "visible" | Hidden -> "hidden" | Unknown_value v -> v)
 
 let managed_resource_visibility_settings_to_query path (x : managed_resource_visibility_settings) =
   List.concat
@@ -22650,7 +22969,7 @@ let ipam_scope_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.strin
 
 let ipam_scope_type_to_query path (x : ipam_scope_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Private -> "private" | Public -> "public")
+    (match x with Private -> "private" | Public -> "public" | Unknown_value v -> v)
 
 let ipam_scope_state_to_query path (x : ipam_scope_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -22666,10 +22985,12 @@ let ipam_scope_state_to_query path (x : ipam_scope_state) =
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_scope_external_authority_type_to_query path (x : ipam_scope_external_authority_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Infoblox -> "infoblox")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Infoblox -> "infoblox" | Unknown_value v -> v)
 
 let ipam_scope_external_authority_configuration_to_query path
     (x : ipam_scope_external_authority_configuration) =
@@ -22793,7 +23114,8 @@ let ipam_state_to_query path (x : ipam_state) =
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_resource_discovery_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -22803,11 +23125,14 @@ let ipam_resource_discovery_association_id_to_query path v =
 
 let ipam_tier_to_query path (x : ipam_tier) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Advanced -> "advanced" | Free -> "free")
+    (match x with Advanced -> "advanced" | Free -> "free" | Unknown_value v -> v)
 
 let ipam_metered_account_to_query path (x : ipam_metered_account) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Resource_owner -> "resource-owner" | Ipam_owner -> "ipam-owner")
+    (match x with
+    | Resource_owner -> "resource-owner"
+    | Ipam_owner -> "ipam-owner"
+    | Unknown_value v -> v)
 
 let ipam_to_query path (x : ipam) =
   List.concat
@@ -22890,7 +23215,8 @@ let ipam_resource_discovery_state_to_query path (x : ipam_resource_discovery_sta
     | MODIFY_IN_PROGRESS -> "modify-in-progress"
     | CREATE_FAILED -> "create-failed"
     | CREATE_COMPLETE -> "create-complete"
-    | CREATE_IN_PROGRESS -> "create-in-progress")
+    | CREATE_IN_PROGRESS -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_organizational_unit_exclusion_to_query path (x : ipam_organizational_unit_exclusion) =
   List.concat
@@ -23021,7 +23347,8 @@ let ipam_resource_type_to_query path (x : ipam_resource_type) =
     | Public_ipv4_pool -> "public-ipv4-pool"
     | Eip -> "eip"
     | Subnet -> "subnet"
-    | Vpc -> "vpc")
+    | Vpc -> "vpc"
+    | Unknown_value v -> v)
 
 let ipam_resource_tag_to_query path (x : ipam_resource_tag) =
   List.concat
@@ -23043,18 +23370,24 @@ let ipam_compliance_status_to_query path (x : ipam_compliance_status) =
     | Ignored -> "ignored"
     | Unmanaged -> "unmanaged"
     | Noncompliant -> "noncompliant"
-    | Compliant -> "compliant")
+    | Compliant -> "compliant"
+    | Unknown_value v -> v)
 
 let ipam_management_state_to_query path (x : ipam_management_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ignored -> "ignored" | Unmanaged -> "unmanaged" | Managed -> "managed")
+    (match x with
+    | Ignored -> "ignored"
+    | Unmanaged -> "unmanaged"
+    | Managed -> "managed"
+    | Unknown_value v -> v)
 
 let ipam_overlap_status_to_query path (x : ipam_overlap_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Ignored -> "ignored"
     | Nonoverlapping -> "nonoverlapping"
-    | Overlapping -> "overlapping")
+    | Overlapping -> "overlapping"
+    | Unknown_value v -> v)
 
 let ipam_resource_cidr_to_query path (x : ipam_resource_cidr) =
   List.concat
@@ -23186,7 +23519,8 @@ let ipam_prefix_list_resolver_target_state_to_query path
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_target_to_query path (x : ipam_prefix_list_resolver_target) =
   List.concat
@@ -23268,7 +23602,7 @@ let modify_ipam_prefix_list_resolver_target_request_to_query path
 
 let address_family_to_query path (x : address_family) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4")
+    (match x with Ipv6 -> "ipv6" | Ipv4 -> "ipv4" | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_state_to_query path (x : ipam_prefix_list_resolver_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -23284,12 +23618,17 @@ let ipam_prefix_list_resolver_state_to_query path (x : ipam_prefix_list_resolver
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_version_creation_status_to_query path
     (x : ipam_prefix_list_resolver_version_creation_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Failure -> "failure" | Success -> "success" | Pending -> "pending")
+    (match x with
+    | Failure -> "failure"
+    | Success -> "success"
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_to_query path (x : ipam_prefix_list_resolver) =
   List.concat
@@ -23348,12 +23687,17 @@ let ipam_prefix_list_resolver_rule_type_to_query path (x : ipam_prefix_list_reso
     (match x with
     | Ipam_pool_cidr -> "ipam-pool-cidr"
     | Ipam_resource_cidr -> "ipam-resource-cidr"
-    | Static_cidr -> "static-cidr")
+    | Static_cidr -> "static-cidr"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_rule_condition_operation_to_query path
     (x : ipam_prefix_list_resolver_rule_condition_operation) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Subnet_of -> "subnet-of" | Not_equals -> "not-equals" | Equals -> "equals")
+    (match x with
+    | Subnet_of -> "subnet-of"
+    | Not_equals -> "not-equals"
+    | Equals -> "equals"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_rule_condition_request_to_query path
     (x : ipam_prefix_list_resolver_rule_condition_request) =
@@ -23443,20 +23787,22 @@ let ipam_pool_state_to_query path (x : ipam_pool_state) =
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_netmask_length_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 
 let ipam_pool_aws_service_to_query path (x : ipam_pool_aws_service) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Global_services -> "global-services" | Ec2 -> "ec2")
+    (match x with Global_services -> "global-services" | Ec2 -> "ec2" | Unknown_value v -> v)
 
 let ipam_pool_public_ip_source_to_query path (x : ipam_pool_public_ip_source) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Byoip -> "byoip" | Amazon -> "amazon")
+    (match x with Byoip -> "byoip" | Amazon -> "amazon" | Unknown_value v -> v)
 
 let ipam_pool_source_resource_type_to_query path (x : ipam_pool_source_resource_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Vpc -> "vpc")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Vpc -> "vpc" | Unknown_value v -> v)
 
 let ipam_pool_source_resource_to_query path (x : ipam_pool_source_resource) =
   List.concat
@@ -23611,7 +23957,8 @@ let ipam_pool_allocation_resource_type_to_query path (x : ipam_pool_allocation_r
     | Custom -> "custom"
     | Ec2_public_ipv4_pool -> "ec2-public-ipv4-pool"
     | Vpc -> "vpc"
-    | Ipam_pool -> "ipam-pool")
+    | Ipam_pool -> "ipam-pool"
+    | Unknown_value v -> v)
 
 let ipam_pool_allocation_to_query path (x : ipam_pool_allocation) =
   List.concat
@@ -23667,7 +24014,12 @@ let ipam_policy_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.stri
 
 let ipam_policy_resource_type_to_query path (x : ipam_policy_resource_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Rnat -> "rnat" | Rds -> "rds" | Eip -> "eip" | Alb -> "alb")
+    (match x with
+    | Rnat -> "rnat"
+    | Rds -> "rds"
+    | Eip -> "eip"
+    | Alb -> "alb"
+    | Unknown_value v -> v)
 
 let ipam_policy_allocation_rule_to_query path (x : ipam_policy_allocation_rule) =
   List.concat
@@ -23748,11 +24100,15 @@ let modify_instance_placement_result_to_query path (x : modify_instance_placemen
 
 let host_tenancy_to_query path (x : host_tenancy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Host -> "host" | Dedicated -> "dedicated" | Default -> "default")
+    (match x with
+    | Host -> "host"
+    | Dedicated -> "dedicated"
+    | Default -> "default"
+    | Unknown_value v -> v)
 
 let affinity_to_query path (x : affinity) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Host -> "host" | Default -> "default")
+    (match x with Host -> "host" | Default -> "default" | Unknown_value v -> v)
 
 let modify_instance_placement_request_to_query path (x : modify_instance_placement_request) =
   List.concat
@@ -23863,7 +24219,8 @@ let metadata_default_http_tokens_state_to_query path (x : metadata_default_http_
     (match x with
     | No_preference -> "no-preference"
     | Required -> "required"
-    | Optional -> "optional")
+    | Optional -> "optional"
+    | Unknown_value v -> v)
 
 let boxed_integer_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 
@@ -23873,21 +24230,24 @@ let default_instance_metadata_endpoint_state_to_query path
     (match x with
     | No_preference -> "no-preference"
     | Enabled -> "enabled"
-    | Disabled -> "disabled")
+    | Disabled -> "disabled"
+    | Unknown_value v -> v)
 
 let default_instance_metadata_tags_state_to_query path (x : default_instance_metadata_tags_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | No_preference -> "no-preference"
     | Enabled -> "enabled"
-    | Disabled -> "disabled")
+    | Disabled -> "disabled"
+    | Unknown_value v -> v)
 
 let default_http_tokens_enforced_state_to_query path (x : default_http_tokens_enforced_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | No_preference -> "no-preference"
     | Enabled -> "enabled"
-    | Disabled -> "disabled")
+    | Disabled -> "disabled"
+    | Unknown_value v -> v)
 
 let modify_instance_metadata_defaults_request_to_query path
     (x : modify_instance_metadata_defaults_request) =
@@ -24007,7 +24367,8 @@ let instance_event_window_state_to_query path (x : instance_event_window_state) 
     | Deleted -> "deleted"
     | Active -> "active"
     | Deleting -> "deleting"
-    | Creating -> "creating")
+    | Creating -> "creating"
+    | Unknown_value v -> v)
 
 let instance_event_window_to_query path (x : instance_event_window) =
   List.concat
@@ -24097,7 +24458,8 @@ let event_code_to_query path (x : event_code) =
     | Instance_retirement -> "instance-retirement"
     | System_maintenance -> "system-maintenance"
     | System_reboot -> "system-reboot"
-    | Instance_reboot -> "instance-reboot")
+    | Instance_reboot -> "instance-reboot"
+    | Unknown_value v -> v)
 
 let instance_status_event_to_query path (x : instance_status_event) =
   List.concat
@@ -24494,15 +24856,15 @@ let modify_hosts_result_to_query path (x : modify_hosts_result) =
 
 let host_recovery_to_query path (x : host_recovery) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let host_maintenance_to_query path (x : host_maintenance) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let auto_placement_to_query path (x : auto_placement) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let modify_hosts_request_to_query path (x : modify_hosts_request) =
   List.concat
@@ -24571,7 +24933,8 @@ let fpga_image_attribute_name_to_query path (x : fpga_image_attribute_name) =
     | ProductCodes -> "productCodes"
     | LoadPermission -> "loadPermission"
     | Name -> "name"
-    | Description -> "description")
+    | Description -> "description"
+    | Unknown_value v -> v)
 
 let load_permission_request_to_query path (x : load_permission_request) =
   List.concat
@@ -24641,7 +25004,10 @@ let modify_fleet_result_to_query path (x : modify_fleet_result) =
 let fleet_excess_capacity_termination_policy_to_query path
     (x : fleet_excess_capacity_termination_policy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with TERMINATION -> "termination" | NO_TERMINATION -> "no-termination")
+    (match x with
+    | TERMINATION -> "termination"
+    | NO_TERMINATION -> "no-termination"
+    | Unknown_value v -> v)
 
 let fleet_launch_template_specification_request_to_query path
     (x : fleet_launch_template_specification_request) =
@@ -25063,7 +25429,7 @@ let modify_capacity_reservation_fleet_request_to_query path
 let modify_availability_zone_opt_in_status_to_query path
     (x : modify_availability_zone_opt_in_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Not_opted_in -> "not-opted-in" | Opted_in -> "opted-in")
+    (match x with Not_opted_in -> "not-opted-in" | Opted_in -> "opted-in" | Unknown_value v -> v)
 
 let modify_availability_zone_group_result_to_query path (x : modify_availability_zone_group_result)
     =
@@ -25114,14 +25480,16 @@ let account_vpc_encryption_control_state_to_query path (x : account_vpc_encrypti
     | Transitions_successful -> "transitions-successful"
     | Transitions_partially_successful -> "transitions-partially-successful"
     | Transitions_in_progress -> "transitions-in-progress"
-    | Default_state -> "default-state")
+    | Default_state -> "default-state"
+    | Unknown_value v -> v)
 
 let account_vpc_encryption_control_mode_to_query path (x : account_vpc_encryption_control_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Attempt_enforce -> "attempt-enforce"
     | Attempt_monitor -> "attempt-monitor"
-    | Unmanaged -> "unmanaged")
+    | Unmanaged -> "unmanaged"
+    | Unknown_value v -> v)
 
 let account_vpc_encryption_control_exclusions_to_query path
     (x : account_vpc_encryption_control_exclusions) =
@@ -25308,7 +25676,8 @@ let metric_to_query path (x : metric) =
     | RESERVATION_MAX_SIZE_INST -> "reservation-max-size-inst"
     | RESERVATION_MAX_SIZE_VCPU -> "reservation-max-size-vcpu"
     | RESERVATION_TOTAL_CAPACITY_HRS_INST -> "reservation-total-capacity-hrs-inst"
-    | RESERVATION_TOTAL_CAPACITY_HRS_VCPU -> "reservation-total-capacity-hrs-vcpu")
+    | RESERVATION_TOTAL_CAPACITY_HRS_VCPU -> "reservation-total-capacity-hrs-vcpu"
+    | Unknown_value v -> v)
 
 let metric_value_to_query path (x : metric_value) =
   List.concat
@@ -25345,7 +25714,7 @@ let metric_points_to_query path xs =
 
 let capacity_tenancy_to_query path (x : capacity_tenancy) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DEDICATED -> "dedicated" | DEFAULT -> "default")
+    (match x with DEDICATED -> "dedicated" | DEFAULT -> "default" | Unknown_value v -> v)
 
 let capacity_manager_tag_dimension_to_query path (x : capacity_manager_tag_dimension) =
   List.concat
@@ -25549,7 +25918,7 @@ let maintenance_details_to_query path (x : maintenance_details) =
 let mac_system_integrity_protection_setting_status_to_query path
     (x : mac_system_integrity_protection_setting_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Enabled -> "enabled")
+    (match x with Disabled -> "disabled" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let mac_system_integrity_protection_configuration_request_to_query path
     (x : mac_system_integrity_protection_configuration_request) =
@@ -25658,7 +26027,8 @@ let mac_modification_task_type_to_query path (x : mac_modification_task_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | VolumeOwnershipDelegation -> "volume-ownership-delegation"
-    | SIPModification -> "sip-modification")
+    | SIPModification -> "sip-modification"
+    | Unknown_value v -> v)
 
 let mac_modification_task_state_to_query path (x : mac_modification_task_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -25666,7 +26036,8 @@ let mac_modification_task_state_to_query path (x : mac_modification_task_state) 
     | Pending -> "pending"
     | Inprogress -> "in-progress"
     | Failed -> "failed"
-    | Successful -> "successful")
+    | Successful -> "successful"
+    | Unknown_value v -> v)
 
 let mac_modification_task_id_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
@@ -25732,7 +26103,8 @@ let log_destination_type_to_query path (x : log_destination_type) =
     (match x with
     | Kinesis_data_firehose -> "kinesis-data-firehose"
     | S3 -> "s3"
-    | Cloud_watch_logs -> "cloud-watch-logs")
+    | Cloud_watch_logs -> "cloud-watch-logs"
+    | Unknown_value v -> v)
 
 let lock_state_to_query path (x : lock_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -25740,7 +26112,8 @@ let lock_state_to_query path (x : lock_state) =
     | Expired -> "expired"
     | Compliance_cooloff -> "compliance-cooloff"
     | Governance -> "governance"
-    | Compliance -> "compliance")
+    | Compliance -> "compliance"
+    | Unknown_value v -> v)
 
 let cool_off_period_response_hours_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -25812,7 +26185,7 @@ let lock_snapshot_result_to_query path (x : lock_snapshot_result) =
 
 let lock_mode_to_query path (x : lock_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Governance -> "governance" | Compliance -> "compliance")
+    (match x with Governance -> "governance" | Compliance -> "compliance" | Unknown_value v -> v)
 
 let cool_off_period_request_hours_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -25842,7 +26215,8 @@ let location_type_to_query path (x : location_type) =
     | Outpost -> "outpost"
     | Availability_zone_id -> "availability-zone-id"
     | Availability_zone -> "availability-zone"
-    | Region -> "region")
+    | Region -> "region"
+    | Unknown_value v -> v)
 
 let location_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -25853,7 +26227,8 @@ let local_gateway_virtual_interface_configuration_state_to_query path
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let local_gateway_virtual_interface_to_query path (x : local_gateway_virtual_interface) =
   List.concat
@@ -25921,7 +26296,8 @@ let local_gateway_virtual_interface_group_configuration_state_to_query path
     | Deleting -> "deleting"
     | Available -> "available"
     | Incomplete -> "incomplete"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let local_gateway_virtual_interface_group_to_query path (x : local_gateway_virtual_interface_group)
     =
@@ -26090,7 +26466,10 @@ let local_gateway_route_table_virtual_interface_group_association_id_set_to_quer
 
 let local_gateway_route_table_mode_to_query path (x : local_gateway_route_table_mode) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Coip -> "coip" | Direct_vpc_routing -> "direct-vpc-routing")
+    (match x with
+    | Coip -> "coip"
+    | Direct_vpc_routing -> "direct-vpc-routing"
+    | Unknown_value v -> v)
 
 let local_gateway_route_table_to_query path (x : local_gateway_route_table) =
   List.concat
@@ -26411,7 +26790,7 @@ let launch_template_and_overrides_response_to_query path
 
 let key_type_to_query path (x : key_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ed25519 -> "ed25519" | Rsa -> "rsa")
+    (match x with Ed25519 -> "ed25519" | Rsa -> "rsa" | Unknown_value v -> v)
 
 let key_pair_info_to_query path (x : key_pair_info) =
   List.concat
@@ -26472,7 +26851,7 @@ let key_name_string_list_to_query path xs =
 
 let key_format_to_query path (x : key_format) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ppk -> "ppk" | Pem -> "pem")
+    (match x with Ppk -> "ppk" | Pem -> "pem" | Unknown_value v -> v)
 
 let ipv6_pool_to_query path (x : ipv6_pool) =
   List.concat
@@ -26539,12 +26918,13 @@ let ipam_resource_discovery_association_state_to_query path
     | DISASSOCIATE_IN_PROGRESS -> "disassociate-in-progress"
     | ASSOCIATE_FAILED -> "associate-failed"
     | ASSOCIATE_COMPLETE -> "associate-complete"
-    | ASSOCIATE_IN_PROGRESS -> "associate-in-progress")
+    | ASSOCIATE_IN_PROGRESS -> "associate-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_associated_resource_discovery_status_to_query path
     (x : ipam_associated_resource_discovery_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with NOT_FOUND -> "not-found" | ACTIVE -> "active")
+    (match x with NOT_FOUND -> "not-found" | ACTIVE -> "active" | Unknown_value v -> v)
 
 let ipam_resource_discovery_association_to_query path (x : ipam_resource_discovery_association) =
   List.concat
@@ -26601,7 +26981,7 @@ let ipam_resource_cidr_set_to_query path xs =
 
 let ipam_resource_cidr_ip_source_to_query path (x : ipam_resource_cidr_ip_source) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with None_ -> "none" | Byoip -> "byoip" | Amazon -> "amazon")
+    (match x with None_ -> "none" | Byoip -> "byoip" | Amazon -> "amazon" | Unknown_value v -> v)
 
 let ipam_public_address_type_to_query path (x : ipam_public_address_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -26612,7 +26992,8 @@ let ipam_public_address_type_to_query path (x : ipam_public_address_type) =
     | AMAZON_OWNED_CONTIG -> "amazon-owned-contig"
     | AMAZON_OWNED_EIP -> "amazon-owned-eip"
     | SERVICE_MANAGED_BYOIP -> "service-managed-byoip"
-    | SERVICE_MANAGED_IP -> "service-managed-ip")
+    | SERVICE_MANAGED_IP -> "service-managed-ip"
+    | Unknown_value v -> v)
 
 let ipam_public_address_tag_to_query path (x : ipam_public_address_tag) =
   List.concat
@@ -26662,12 +27043,16 @@ let ipam_public_address_aws_service_to_query path (x : ipam_public_address_aws_s
     | ECS -> "elastic-container-service"
     | REDSHIFT -> "redshift"
     | DMS -> "database-migration-service"
-    | NAT_GATEWAY -> "nat-gateway")
+    | NAT_GATEWAY -> "nat-gateway"
+    | Unknown_value v -> v)
 
 let ipam_public_address_association_status_to_query path
     (x : ipam_public_address_association_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DISASSOCIATED -> "disassociated" | ASSOCIATED -> "associated")
+    (match x with
+    | DISASSOCIATED -> "disassociated"
+    | ASSOCIATED -> "associated"
+    | Unknown_value v -> v)
 
 let ipam_prefix_list_resolver_version_to_query path (x : ipam_prefix_list_resolver_version) =
   List.concat
@@ -26809,7 +27194,8 @@ let ipam_policy_state_to_query path (x : ipam_policy_state) =
     | Modify_in_progress -> "modify-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_policy_to_query path (x : ipam_policy) =
   List.concat
@@ -26859,7 +27245,8 @@ let ipam_policy_managed_by_to_query path (x : ipam_policy_managed_by) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Delegated_administrator_for_ipam -> "delegated-administrator-for-ipam"
-    | Account -> "account")
+    | Account -> "account"
+    | Unknown_value v -> v)
 
 let ipam_policy_document_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query ipam_policy_document_to_query path
@@ -26868,7 +27255,7 @@ let ipam_policy_document_set_to_query path xs =
 let ipam_network_interface_attachment_status_to_query path
     (x : ipam_network_interface_attachment_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with In_use -> "in-use" | Available -> "available")
+    (match x with In_use -> "in-use" | Available -> "available" | Unknown_value v -> v)
 
 let ipam_max_results_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 
@@ -26881,7 +27268,8 @@ let ipam_external_resource_verification_token_state_to_query path
     | DELETE_IN_PROGRESS -> "delete-in-progress"
     | CREATE_FAILED -> "create-failed"
     | CREATE_COMPLETE -> "create-complete"
-    | CREATE_IN_PROGRESS -> "create-in-progress")
+    | CREATE_IN_PROGRESS -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let ipam_external_resource_verification_token_to_query path
     (x : ipam_external_resource_verification_token) =
@@ -26936,7 +27324,8 @@ let ipam_discovery_failure_code_to_query path (x : ipam_discovery_failure_code) 
     (match x with
     | Unauthorized_failure -> "unauthorized-failure"
     | Throttling_failure -> "throttling-failure"
-    | Assume_role_failure -> "assume-role-failure")
+    | Assume_role_failure -> "assume-role-failure"
+    | Unknown_value v -> v)
 
 let ipam_discovery_failure_reason_to_query path (x : ipam_discovery_failure_reason) =
   List.concat
@@ -27113,7 +27502,8 @@ let ipam_address_history_resource_type_to_query path (x : ipam_address_history_r
     | Network_interface -> "network-interface"
     | Subnet -> "subnet"
     | Vpc -> "vpc"
-    | Eip -> "eip")
+    | Eip -> "eip"
+    | Unknown_value v -> v)
 
 let ipam_address_history_record_to_query path (x : ipam_address_history_record) =
   List.concat
@@ -27282,7 +27672,7 @@ let bare_metal_flag_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.boo
 
 let instance_type_hypervisor_to_query path (x : instance_type_hypervisor) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with XEN -> "xen" | NITRO -> "nitro")
+    (match x with XEN -> "xen" | NITRO -> "nitro" | Unknown_value v -> v)
 
 let instance_storage_flag_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.bool_field path v
 let disk_size_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.long_field path v
@@ -27290,7 +27680,7 @@ let disk_count_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_fiel
 
 let disk_type_to_query path (x : disk_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ssd -> "ssd" | Hdd -> "hdd")
+    (match x with Ssd -> "ssd" | Hdd -> "hdd" | Unknown_value v -> v)
 
 let disk_info_to_query path (x : disk_info) =
   List.concat
@@ -27314,11 +27704,12 @@ let ephemeral_nvme_support_to_query path (x : ephemeral_nvme_support) =
     (match x with
     | REQUIRED -> "required"
     | SUPPORTED -> "supported"
-    | UNSUPPORTED -> "unsupported")
+    | UNSUPPORTED -> "unsupported"
+    | Unknown_value v -> v)
 
 let instance_storage_encryption_support_to_query path (x : instance_storage_encryption_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Required -> "required" | Unsupported -> "unsupported")
+    (match x with Required -> "required" | Unsupported -> "unsupported" | Unknown_value v -> v)
 
 let instance_storage_info_to_query path (x : instance_storage_info) =
   List.concat
@@ -27340,11 +27731,15 @@ let instance_storage_info_to_query path (x : instance_storage_info) =
 
 let ebs_optimized_support_to_query path (x : ebs_optimized_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Default -> "default" | Supported -> "supported" | Unsupported -> "unsupported")
+    (match x with
+    | Default -> "default"
+    | Supported -> "supported"
+    | Unsupported -> "unsupported"
+    | Unknown_value v -> v)
 
 let ebs_encryption_support_to_query path (x : ebs_encryption_support) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Supported -> "supported" | Unsupported -> "unsupported")
+    (match x with Supported -> "supported" | Unsupported -> "unsupported" | Unknown_value v -> v)
 
 let baseline_bandwidth_in_mbps_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
@@ -27386,11 +27781,12 @@ let ebs_nvme_support_to_query path (x : ebs_nvme_support) =
     (match x with
     | REQUIRED -> "required"
     | SUPPORTED -> "supported"
-    | UNSUPPORTED -> "unsupported")
+    | UNSUPPORTED -> "unsupported"
+    | Unknown_value v -> v)
 
 let attachment_limit_type_to_query path (x : attachment_limit_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with DEDICATED -> "dedicated" | SHARED -> "shared")
+    (match x with DEDICATED -> "dedicated" | SHARED -> "shared" | Unknown_value v -> v)
 
 let ebs_card_index_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.int_field path v
 
@@ -27625,7 +28021,7 @@ let auto_recovery_flag_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.
 
 let boot_mode_type_to_query path (x : boot_mode_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Uefi -> "uefi" | Legacy_bios -> "legacy-bios")
+    (match x with Uefi -> "uefi" | Legacy_bios -> "legacy-bios" | Unknown_value v -> v)
 
 let boot_mode_type_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query boot_mode_type_to_query path xs
@@ -27917,7 +28313,7 @@ let instance_requirements_with_metadata_request_to_query path
 
 let http_tokens_enforced_state_to_query path (x : http_tokens_enforced_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Enabled -> "enabled" | Disabled -> "disabled")
+    (match x with Enabled -> "enabled" | Disabled -> "disabled" | Unknown_value v -> v)
 
 let instance_metadata_defaults_response_to_query path (x : instance_metadata_defaults_response) =
   List.concat
@@ -27951,7 +28347,8 @@ let instance_lifecycle_to_query path (x : instance_lifecycle) =
     (match x with
     | INTERRUPTIBLE_CAPACITY_RESERVATION -> "interruptible-capacity-reservation"
     | ON_DEMAND -> "on-demand"
-    | SPOT -> "spot")
+    | SPOT -> "spot"
+    | Unknown_value v -> v)
 
 let image_state_to_query path (x : image_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -27963,7 +28360,8 @@ let image_state_to_query path (x : image_state) =
     | Deregistered -> "deregistered"
     | Invalid -> "invalid"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let image_watermark_to_query path (x : image_watermark) =
   List.concat
@@ -28071,11 +28469,18 @@ let instance_id_for_resolver_to_query path v =
 
 let instance_health_status_to_query path (x : instance_health_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with UNHEALTHY_STATUS -> "unhealthy" | HEALTHY_STATUS -> "healthy")
+    (match x with
+    | UNHEALTHY_STATUS -> "unhealthy"
+    | HEALTHY_STATUS -> "healthy"
+    | Unknown_value v -> v)
 
 let export_environment_to_query path (x : export_environment) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Microsoft -> "microsoft" | Vmware -> "vmware" | Citrix -> "citrix")
+    (match x with
+    | Microsoft -> "microsoft"
+    | Vmware -> "vmware"
+    | Citrix -> "citrix"
+    | Unknown_value v -> v)
 
 let instance_export_details_to_query path (x : instance_export_details) =
   List.concat
@@ -28163,7 +28568,8 @@ let ec2_instance_connect_endpoint_state_to_query path (x : ec2_instance_connect_
     | Delete_in_progress -> "delete-in-progress"
     | Create_failed -> "create-failed"
     | Create_complete -> "create-complete"
-    | Create_in_progress -> "create-in-progress")
+    | Create_in_progress -> "create-in-progress"
+    | Unknown_value v -> v)
 
 let instance_connect_endpoint_dns_names_to_query path (x : instance_connect_endpoint_dns_names) =
   List.concat
@@ -28335,14 +28741,15 @@ let ingestion_status_to_query path (x : ingestion_status) =
     (match x with
     | INGESTION_FAILED -> "ingestion-failed"
     | INGESTION_COMPLETE -> "ingestion-complete"
-    | INITIAL_INGESTION_IN_PROGRESS -> "initial-ingestion-in-progress")
+    | INITIAL_INGESTION_IN_PROGRESS -> "initial-ingestion-in-progress"
+    | Unknown_value v -> v)
 
 let include_unsupported_in_region_to_query path v =
   Smaws_Lib.Protocols.Ec2Query.Serialize.bool_field path v
 
 let disk_image_format_to_query path (x : disk_image_format) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with VHD -> "VHD" | RAW -> "RAW" | VMDK -> "VMDK")
+    (match x with VHD -> "VHD" | RAW -> "RAW" | VMDK -> "VMDK" | Unknown_value v -> v)
 
 let import_manifest_url_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -28447,7 +28854,8 @@ let conversion_task_state_to_query path (x : conversion_task_state) =
     | Completed -> "completed"
     | Cancelled -> "cancelled"
     | Cancelling -> "cancelling"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let conversion_task_to_query path (x : conversion_task) =
   List.concat
@@ -29166,7 +29574,11 @@ let image_usage_report_entry_list_to_query path xs =
 
 let image_type_values_to_query path (x : image_type_values) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Ramdisk -> "ramdisk" | Kernel -> "kernel" | Machine -> "machine")
+    (match x with
+    | Ramdisk -> "ramdisk"
+    | Kernel -> "kernel"
+    | Machine -> "machine"
+    | Unknown_value v -> v)
 
 let image_reference_to_query path (x : image_reference) =
   List.concat
@@ -29372,11 +29784,12 @@ let image_criterion_list_to_query path xs =
 let image_block_public_access_enabled_state_to_query path
     (x : image_block_public_access_enabled_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Block_new_sharing -> "block-new-sharing")
+    (match x with Block_new_sharing -> "block-new-sharing" | Unknown_value v -> v)
 
 let image_block_public_access_disabled_state_to_query path
     (x : image_block_public_access_disabled_state) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Unblocked -> "unblocked")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Unblocked -> "unblocked" | Unknown_value v -> v)
 
 let image_attribute_name_to_query path (x : image_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -29393,7 +29806,8 @@ let image_attribute_name_to_query path (x : image_attribute_name) =
     | LaunchPermission -> "launchPermission"
     | Ramdisk -> "ramdisk"
     | Kernel -> "kernel"
-    | Description -> "description")
+    | Description -> "description"
+    | Unknown_value v -> v)
 
 let image_attribute_to_query path (x : image_attribute) =
   List.concat
@@ -29614,17 +30028,18 @@ let allocation_state_to_query path (x : allocation_state) =
     | Released -> "released"
     | Permanent_failure -> "permanent-failure"
     | Under_assessment -> "under-assessment"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let allows_multiple_instance_types_to_query path (x : allows_multiple_instance_types) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Off -> "off" | On -> "on")
+    (match x with Off -> "off" | On -> "on" | Unknown_value v -> v)
 
 let asset_id_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
 let amd_sev_snp_to_query path (x : amd_sev_snp) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "disabled" | Enabled -> "enabled")
+    (match x with Disabled -> "disabled" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let host_cpu_options_to_query path (x : host_cpu_options) =
   List.concat
@@ -29736,7 +30151,8 @@ let event_type_to_query path (x : event_type) =
     | INFORMATION -> "information"
     | ERROR -> "error"
     | BATCH_CHANGE -> "fleetRequestChange"
-    | INSTANCE_CHANGE -> "instanceChange")
+    | INSTANCE_CHANGE -> "instanceChange"
+    | Unknown_value v -> v)
 
 let history_record_to_query path (x : history_record) =
   List.concat
@@ -29760,7 +30176,8 @@ let fleet_event_type_to_query path (x : fleet_event_type) =
     (match x with
     | SERVICE_ERROR -> "service-error"
     | FLEET_CHANGE -> "fleet-change"
-    | INSTANCE_CHANGE -> "instance-change")
+    | INSTANCE_CHANGE -> "instance-change"
+    | Unknown_value v -> v)
 
 let history_record_entry_to_query path (x : history_record_entry) =
   List.concat
@@ -29803,7 +30220,8 @@ let group_by_to_query path (x : group_by) =
     | ACCOUNT_NAME -> "account-name"
     | ACCOUNT_ID -> "account-id"
     | AVAILABILITY_ZONE_ID -> "availability-zone-id"
-    | RESOURCE_REGION -> "resource-region")
+    | RESOURCE_REGION -> "resource-region"
+    | Unknown_value v -> v)
 
 let group_by_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query group_by_to_query path xs
@@ -31340,11 +31758,11 @@ let get_instance_types_from_instance_requirements_request_to_query path
 
 let ek_pub_key_type_to_query path (x : ek_pub_key_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with ECC_SEC_P384 -> "ecc-sec-p384" | RSA_2048 -> "rsa-2048")
+    (match x with ECC_SEC_P384 -> "ecc-sec-p384" | RSA_2048 -> "rsa-2048" | Unknown_value v -> v)
 
 let ek_pub_key_format_to_query path (x : ek_pub_key_format) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Tpmt -> "tpmt" | Der -> "der")
+    (match x with Tpmt -> "tpmt" | Der -> "der" | Unknown_value v -> v)
 
 let ek_pub_key_value_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -31924,11 +32342,12 @@ let filter_by_dimension_to_query path (x : filter_by_dimension) =
     | ACCOUNT_NAME -> "account-name"
     | ACCOUNT_ID -> "account-id"
     | AVAILABILITY_ZONE_ID -> "availability-zone-id"
-    | RESOURCE_REGION -> "resource-region")
+    | RESOURCE_REGION -> "resource-region"
+    | Unknown_value v -> v)
 
 let comparison_to_query path (x : comparison) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with IN -> "in" | EQUALS -> "equals")
+    (match x with IN -> "in" | EQUALS -> "equals" | Unknown_value v -> v)
 
 let condition_value_to_query path v = Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path v
 
@@ -32295,7 +32714,8 @@ let fpga_image_state_code_to_query path (x : fpga_image_state_code) =
     | Unavailable -> "unavailable"
     | Available -> "available"
     | Failed -> "failed"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let fpga_image_state_to_query path (x : fpga_image_state) =
   List.concat
@@ -32371,11 +32791,12 @@ let flow_logs_resource_type_to_query path (x : flow_logs_resource_type) =
     | TransitGateway -> "TransitGateway"
     | NetworkInterface -> "NetworkInterface"
     | Subnet -> "Subnet"
-    | VPC -> "VPC")
+    | VPC -> "VPC"
+    | Unknown_value v -> v)
 
 let destination_file_format_to_query path (x : destination_file_format) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Parquet -> "parquet" | Plain_text -> "plain-text")
+    (match x with Parquet -> "parquet" | Plain_text -> "plain-text" | Unknown_value v -> v)
 
 let destination_options_response_to_query path (x : destination_options_response) =
   List.concat
@@ -32473,7 +32894,8 @@ let fleet_state_code_to_query path (x : fleet_state_code) =
     | FAILED -> "failed"
     | DELETED -> "deleted"
     | ACTIVE -> "active"
-    | SUBMITTED -> "submitted")
+    | SUBMITTED -> "submitted"
+    | Unknown_value v -> v)
 
 let fleet_activity_status_to_query path (x : fleet_activity_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -32481,7 +32903,8 @@ let fleet_activity_status_to_query path (x : fleet_activity_status) =
     | FULFILLED -> "fulfilled"
     | PENDING_TERMINATION -> "pending_termination"
     | PENDING_FULFILLMENT -> "pending_fulfillment"
-    | ERROR -> "error")
+    | ERROR -> "error"
+    | Unknown_value v -> v)
 
 let fleet_launch_template_overrides_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query
@@ -32641,13 +33064,15 @@ let fleet_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query fleet_data_to_query path xs
 
 let fleet_instance_match_criteria_to_query path (x : fleet_instance_match_criteria) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Open -> "open")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Open -> "open" | Unknown_value v -> v)
 
 let fleet_id_set_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query fleet_id_to_query path xs
 
 let fleet_capacity_reservation_tenancy_to_query path (x : fleet_capacity_reservation_tenancy) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Default -> "default")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Default -> "default" | Unknown_value v -> v)
 
 let fleet_capacity_reservation_to_query path (x : fleet_capacity_reservation) =
   List.concat
@@ -32723,7 +33148,8 @@ let fast_snapshot_restore_state_code_to_query path (x : fast_snapshot_restore_st
     | Disabling -> "disabling"
     | Enabled -> "enabled"
     | Optimizing -> "optimizing"
-    | Enabling -> "enabling")
+    | Enabling -> "enabling"
+    | Unknown_value v -> v)
 
 let fast_launch_state_code_to_query path (x : fast_launch_state_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
@@ -32733,7 +33159,8 @@ let fast_launch_state_code_to_query path (x : fast_launch_state_code) =
     | Enabled_failed -> "enabled-failed"
     | Enabled -> "enabled"
     | Enabling_failed -> "enabling-failed"
-    | Enabling -> "enabling")
+    | Enabling -> "enabling"
+    | Unknown_value v -> v)
 
 let fast_launch_snapshot_configuration_response_to_query path
     (x : fast_launch_snapshot_configuration_response) =
@@ -32754,7 +33181,8 @@ let fast_launch_snapshot_configuration_request_to_query path
     ]
 
 let fast_launch_resource_type_to_query path (x : fast_launch_resource_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with SNAPSHOT -> "snapshot")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with SNAPSHOT -> "snapshot" | Unknown_value v -> v)
 
 let fast_launch_launch_template_specification_response_to_query path
     (x : fast_launch_launch_template_specification_response) =
@@ -32793,7 +33221,8 @@ let delete_queued_reserved_instances_error_code_to_query path
     (match x with
     | UNEXPECTED_ERROR -> "unexpected-error"
     | RESERVED_INSTANCES_NOT_IN_QUEUED_STATE -> "reserved-instances-not-in-queued-state"
-    | RESERVED_INSTANCES_ID_INVALID -> "reserved-instances-id-invalid")
+    | RESERVED_INSTANCES_ID_INVALID -> "reserved-instances-id-invalid"
+    | Unknown_value v -> v)
 
 let delete_queued_reserved_instances_error_to_query path
     (x : delete_queued_reserved_instances_error) =
@@ -32940,7 +33369,8 @@ let export_transit_gateway_routes_request_to_query path (x : export_transit_gate
     ]
 
 let container_format_to_query path (x : container_format) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Ova -> "ova")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Ova -> "ova" | Unknown_value v -> v)
 
 let export_to_s3_task_specification_to_query path (x : export_to_s3_task_specification) =
   List.concat
@@ -32982,7 +33412,8 @@ let export_task_state_to_query path (x : export_task_state) =
     | Completed -> "completed"
     | Cancelled -> "cancelled"
     | Cancelling -> "cancelling"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let export_task_s3_location_request_to_query path (x : export_task_s3_location_request) =
   List.concat
@@ -33161,7 +33592,7 @@ let export_client_vpn_client_configuration_request_to_query path
 let client_certificate_revocation_list_status_code_to_query path
     (x : client_certificate_revocation_list_status_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Active -> "active" | Pending -> "pending")
+    (match x with Active -> "active" | Pending -> "pending" | Unknown_value v -> v)
 
 let client_certificate_revocation_list_status_to_query path
     (x : client_certificate_revocation_list_status) =
@@ -33211,7 +33642,8 @@ let client_vpn_endpoint_status_code_to_query path (x : client_vpn_endpoint_statu
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending_associate -> "pending-associate")
+    | Pending_associate -> "pending-associate"
+    | Unknown_value v -> v)
 
 let client_vpn_endpoint_status_to_query path (x : client_vpn_endpoint_status) =
   List.concat
@@ -33225,7 +33657,8 @@ let client_vpn_endpoint_status_to_query path (x : client_vpn_endpoint_status) =
     ]
 
 let associated_network_type_to_query path (x : associated_network_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Vpc -> "vpc")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Vpc -> "vpc" | Unknown_value v -> v)
 
 let associated_target_network_to_query path (x : associated_target_network) =
   List.concat
@@ -33247,7 +33680,8 @@ let client_vpn_authentication_type_to_query path (x : client_vpn_authentication_
     (match x with
     | Federated_authentication -> "federated-authentication"
     | Directory_service_authentication -> "directory-service-authentication"
-    | Certificate_authentication -> "certificate-authentication")
+    | Certificate_authentication -> "certificate-authentication"
+    | Unknown_value v -> v)
 
 let directory_service_authentication_to_query path (x : directory_service_authentication) =
   List.concat
@@ -33306,7 +33740,7 @@ let connection_log_response_options_to_query path (x : connection_log_response_o
 let client_vpn_endpoint_attribute_status_code_to_query path
     (x : client_vpn_endpoint_attribute_status_code) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Applied -> "applied" | Applying -> "applying")
+    (match x with Applied -> "applied" | Applying -> "applying" | Unknown_value v -> v)
 
 let client_vpn_endpoint_attribute_status_to_query path (x : client_vpn_endpoint_attribute_status) =
   List.concat
@@ -33355,7 +33789,11 @@ let client_route_enforcement_response_options_to_query path
 
 let endpoint_ip_address_type_to_query path (x : endpoint_ip_address_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Dual_stack -> "dual-stack" | Ipv6 -> "ipv6" | Ipv4 -> "ipv4")
+    (match x with
+    | Dual_stack -> "dual-stack"
+    | Ipv6 -> "ipv6"
+    | Ipv4 -> "ipv4"
+    | Unknown_value v -> v)
 
 let client_vpn_endpoint_to_query path (x : client_vpn_endpoint) =
   List.concat
@@ -34040,7 +34478,7 @@ let enable_aws_network_performance_metric_subscription_request_to_query path
 let allowed_images_settings_enabled_state_to_query path (x : allowed_images_settings_enabled_state)
     =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Audit_mode -> "audit-mode" | Enabled -> "enabled")
+    (match x with Audit_mode -> "audit-mode" | Enabled -> "enabled" | Unknown_value v -> v)
 
 let enable_allowed_images_settings_result_to_query path (x : enable_allowed_images_settings_result)
     =
@@ -34068,7 +34506,11 @@ let enable_allowed_images_settings_request_to_query path
 
 let address_transfer_status_to_query path (x : address_transfer_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Accepted -> "accepted" | Disabled -> "disabled" | Pending -> "pending")
+    (match x with
+    | Accepted -> "accepted"
+    | Disabled -> "disabled"
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let address_transfer_to_query path (x : address_transfer) =
   List.concat
@@ -34118,7 +34560,7 @@ let elastic_ip_association_id_to_query path v =
 
 let elastic_gpu_status_to_query path (x : elastic_gpu_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Impaired -> "IMPAIRED" | Ok_ -> "OK")
+    (match x with Impaired -> "IMPAIRED" | Ok_ -> "OK" | Unknown_value v -> v)
 
 let elastic_gpu_health_to_query path (x : elastic_gpu_health) =
   List.concat
@@ -34129,7 +34571,8 @@ let elastic_gpu_health_to_query path (x : elastic_gpu_health) =
     ]
 
 let elastic_gpu_state_to_query path (x : elastic_gpu_state) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Attached -> "ATTACHED")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Attached -> "ATTACHED" | Unknown_value v -> v)
 
 let elastic_gpus_to_query path (x : elastic_gpus) =
   List.concat
@@ -34197,7 +34640,7 @@ let egress_only_internet_gateway_id_list_to_query path xs =
 
 let domain_type_to_query path (x : domain_type) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Standard -> "standard" | Vpc -> "vpc")
+    (match x with Standard -> "standard" | Vpc -> "vpc" | Unknown_value v -> v)
 
 let disassociate_vpc_cidr_block_result_to_query path (x : disassociate_vpc_cidr_block_result) =
   List.concat
@@ -35108,7 +35551,8 @@ let disable_aws_network_performance_metric_subscription_request_to_query path
 
 let allowed_images_settings_disabled_state_to_query path
     (x : allowed_images_settings_disabled_state) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Disabled -> "disabled")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Disabled -> "disabled" | Unknown_value v -> v)
 
 let disable_allowed_images_settings_result_to_query path
     (x : disable_allowed_images_settings_result) =
@@ -35672,11 +36116,12 @@ let describe_vpc_endpoint_connections_request_to_query path
     ]
 
 let connection_notification_type_to_query path (x : connection_notification_type) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Topic -> "Topic")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Topic -> "Topic" | Unknown_value v -> v)
 
 let connection_notification_state_to_query path (x : connection_notification_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Disabled -> "Disabled" | Enabled -> "Enabled")
+    (match x with Disabled -> "Disabled" | Enabled -> "Enabled" | Unknown_value v -> v)
 
 let connection_notification_to_query path (x : connection_notification) =
   List.concat
@@ -41308,7 +41753,8 @@ let client_vpn_route_status_code_to_query path (x : client_vpn_route_status_code
     | Deleting -> "deleting"
     | Failed -> "failed"
     | Active -> "active"
-    | Creating -> "creating")
+    | Creating -> "creating"
+    | Unknown_value v -> v)
 
 let client_vpn_route_status_to_query path (x : client_vpn_route_status) =
   List.concat
@@ -41650,7 +42096,8 @@ let carrier_gateway_state_to_query path (x : carrier_gateway_state) =
     | Deleted -> "deleted"
     | Deleting -> "deleting"
     | Available -> "available"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let carrier_gateway_to_query path (x : carrier_gateway) =
   List.concat
@@ -41842,7 +42289,8 @@ let capacity_reservation_fleet_state_to_query path (x : capacity_reservation_fle
     | PARTIALLY_FULFILLED -> "partially_fulfilled"
     | ACTIVE -> "active"
     | MODIFYING -> "modifying"
-    | SUBMITTED -> "submitted")
+    | SUBMITTED -> "submitted"
+    | Unknown_value v -> v)
 
 let capacity_reservation_fleet_to_query path (x : capacity_reservation_fleet) =
   List.concat
@@ -41951,7 +42399,11 @@ let capacity_reservation_cancellation_quote_id_to_query path v =
 let capacity_reservation_cancellation_quote_state_to_query path
     (x : capacity_reservation_cancellation_quote_state) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Expired -> "expired" | Active -> "active" | Pending -> "pending")
+    (match x with
+    | Expired -> "expired"
+    | Active -> "active"
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let capacity_reservation_configuration_to_query path (x : capacity_reservation_configuration) =
   List.concat
@@ -41966,7 +42418,7 @@ let capacity_reservation_configuration_to_query path (x : capacity_reservation_c
 
 let apply_cancellation_charges_to_query path (x : apply_cancellation_charges) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with COMMITMENT_WIND_DOWN -> "commitment-wind-down")
+    (match x with COMMITMENT_WIND_DOWN -> "commitment-wind-down" | Unknown_value v -> v)
 
 let cancellation_terms_to_query path (x : cancellation_terms) =
   List.concat
@@ -42092,7 +42544,8 @@ let capacity_reservation_billing_request_status_to_query path
     | Cancelled -> "cancelled"
     | Rejected -> "rejected"
     | Accepted -> "accepted"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let capacity_reservation_info_to_query path (x : capacity_reservation_info) =
   List.concat
@@ -42165,7 +42618,8 @@ let caller_role_to_query path (x : caller_role) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
     (match x with
     | Unused_reservation_billing_owner -> "unused-reservation-billing-owner"
-    | Odcr_owner -> "odcr-owner")
+    | Odcr_owner -> "odcr-owner"
+    | Unknown_value v -> v)
 
 let describe_capacity_reservation_billing_requests_request_to_query path
     (x : describe_capacity_reservation_billing_requests_request) =
@@ -42202,7 +42656,8 @@ let capacity_manager_data_export_status_to_query path (x : capacity_manager_data
     | FAILED -> "failed"
     | DELIVERED -> "delivered"
     | IN_PROGRESS -> "in-progress"
-    | PENDING -> "pending")
+    | PENDING -> "pending"
+    | Unknown_value v -> v)
 
 let capacity_manager_data_export_response_to_query path (x : capacity_manager_data_export_response)
     =
@@ -42342,7 +42797,11 @@ let describe_capacity_blocks_request_to_query path (x : describe_capacity_blocks
 
 let capacity_block_interconnect_status_to_query path (x : capacity_block_interconnect_status) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Insufficient_data -> "insufficient-data" | Impaired -> "impaired" | Ok_ -> "ok")
+    (match x with
+    | Insufficient_data -> "insufficient-data"
+    | Impaired -> "impaired"
+    | Ok_ -> "ok"
+    | Unknown_value v -> v)
 
 let capacity_reservation_status_to_query path (x : capacity_reservation_status) =
   List.concat
@@ -42707,7 +43166,8 @@ let bundle_task_state_to_query path (x : bundle_task_state) =
     | Storing -> "storing"
     | Bundling -> "bundling"
     | Waiting_for_shutdown -> "waiting-for-shutdown"
-    | Pending -> "pending")
+    | Pending -> "pending"
+    | Unknown_value v -> v)
 
 let bundle_task_error_to_query path (x : bundle_task_error) =
   List.concat
@@ -42812,7 +43272,8 @@ let availability_zone_opt_in_status_to_query path (x : availability_zone_opt_in_
     (match x with
     | Not_opted_in -> "not-opted-in"
     | Opted_in -> "opted-in"
-    | Opt_in_not_required -> "opt-in-not-required")
+    | Opt_in_not_required -> "opt-in-not-required"
+    | Unknown_value v -> v)
 
 let availability_zone_message_to_query path (x : availability_zone_message) =
   List.concat
@@ -42853,7 +43314,8 @@ let availability_zone_state_to_query path (x : availability_zone_state) =
     | Unavailable -> "unavailable"
     | Impaired -> "impaired"
     | Information -> "information"
-    | Available -> "available")
+    | Available -> "available"
+    | Unknown_value v -> v)
 
 let availability_zone_to_query path (x : availability_zone) =
   List.concat
@@ -43168,7 +43630,10 @@ let describe_account_attributes_result_to_query path (x : describe_account_attri
 
 let account_attribute_name_to_query path (x : account_attribute_name) =
   Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
-    (match x with Default_vpc -> "default-vpc" | Supported_platforms -> "supported-platforms")
+    (match x with
+    | Default_vpc -> "default-vpc"
+    | Supported_platforms -> "supported-platforms"
+    | Unknown_value v -> v)
 
 let account_attribute_name_string_list_to_query path xs =
   Smaws_Lib.Protocols.Ec2Query.Serialize.flattened_list_to_query account_attribute_name_to_query
@@ -45107,7 +45572,8 @@ let delete_fleet_error_code_to_query path (x : delete_fleet_error_code) =
     | UNEXPECTED_ERROR -> "unexpectedError"
     | FLEET_NOT_IN_DELETABLE_STATE -> "fleetNotInDeletableState"
     | FLEET_ID_MALFORMED -> "fleetIdMalformed"
-    | FLEET_ID_DOES_NOT_EXIST -> "fleetIdDoesNotExist")
+    | FLEET_ID_DOES_NOT_EXIST -> "fleetIdDoesNotExist"
+    | Unknown_value v -> v)
 
 let delete_fleet_error_to_query path (x : delete_fleet_error) =
   List.concat
@@ -46928,7 +47394,8 @@ let create_snapshots_result_to_query path (x : create_snapshots_result) =
     ]
 
 let copy_tags_from_source_to_query path (x : copy_tags_from_source) =
-  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path (match x with Volume -> "volume")
+  Smaws_Lib.Protocols.Ec2Query.Serialize.string_field path
+    (match x with Volume -> "volume" | Unknown_value v -> v)
 
 let create_snapshots_request_to_query path (x : create_snapshots_request) =
   List.concat
@@ -49637,7 +50104,8 @@ let cancel_spot_instance_request_state_to_query path (x : cancel_spot_instance_r
     | Cancelled -> "cancelled"
     | Closed -> "closed"
     | Open -> "open"
-    | Active -> "active")
+    | Active -> "active"
+    | Unknown_value v -> v)
 
 let cancelled_spot_instance_request_to_query path (x : cancelled_spot_instance_request) =
   List.concat
@@ -49702,7 +50170,8 @@ let cancel_batch_error_code_to_query path (x : cancel_batch_error_code) =
     | UNEXPECTED_ERROR -> "unexpectedError"
     | FLEET_REQUEST_NOT_IN_CANCELLABLE_STATE -> "fleetRequestNotInCancellableState"
     | FLEET_REQUEST_ID_MALFORMED -> "fleetRequestIdMalformed"
-    | FLEET_REQUEST_ID_DOES_NOT_EXIST -> "fleetRequestIdDoesNotExist")
+    | FLEET_REQUEST_ID_DOES_NOT_EXIST -> "fleetRequestIdDoesNotExist"
+    | Unknown_value v -> v)
 
 let cancel_spot_fleet_requests_error_to_query path (x : cancel_spot_fleet_requests_error) =
   List.concat

@@ -55,9 +55,10 @@ let compression_format_to_yojson (x : compression_format) =
   | ZIP -> `String "ZIP"
   | GZIP -> `String "GZIP"
   | UNCOMPRESSED -> `String "UNCOMPRESSED"
+  | Unknown_value v -> `String v
 
 let no_encryption_config_to_yojson (x : no_encryption_config) =
-  match x with NoEncryption -> `String "NoEncryption"
+  match x with NoEncryption -> `String "NoEncryption" | Unknown_value v -> `String v
 
 let awskms_key_ar_n_to_yojson = string_to_yojson
 
@@ -107,6 +108,7 @@ let processor_type_to_yojson (x : processor_type) =
   | CloudWatchLogProcessing -> `String "CloudWatchLogProcessing"
   | Decompression -> `String "Decompression"
   | RecordDeAggregation -> `String "RecordDeAggregation"
+  | Unknown_value v -> `String v
 
 let processor_parameter_name_to_yojson (x : processor_parameter_name) =
   match x with
@@ -121,6 +123,7 @@ let processor_parameter_name_to_yojson (x : processor_parameter_name) =
   | METADATA_EXTRACTION_QUERY -> `String "MetadataExtractionQuery"
   | LAMBDA_NUMBER_OF_RETRIES -> `String "NumberOfRetries"
   | LAMBDA_ARN -> `String "LambdaArn"
+  | Unknown_value v -> `String v
 
 let processor_parameter_value_to_yojson = string_to_yojson
 
@@ -150,7 +153,10 @@ let processing_configuration_to_yojson (x : processing_configuration) =
     ]
 
 let s3_backup_mode_to_yojson (x : s3_backup_mode) =
-  match x with Enabled -> `String "Enabled" | Disabled -> `String "Disabled"
+  match x with
+  | Enabled -> `String "Enabled"
+  | Disabled -> `String "Disabled"
+  | Unknown_value v -> `String v
 
 let schema_configuration_to_yojson (x : schema_configuration) =
   assoc_to_yojson
@@ -205,11 +211,12 @@ let parquet_compression_to_yojson (x : parquet_compression) =
   | SNAPPY -> `String "SNAPPY"
   | GZIP -> `String "GZIP"
   | UNCOMPRESSED -> `String "UNCOMPRESSED"
+  | Unknown_value v -> `String v
 
 let non_negative_integer_object_to_yojson = int_to_yojson
 
 let parquet_writer_version_to_yojson (x : parquet_writer_version) =
-  match x with V2 -> `String "V2" | V1 -> `String "V1"
+  match x with V2 -> `String "V2" | V1 -> `String "V1" | Unknown_value v -> `String v
 
 let parquet_ser_de_to_yojson (x : parquet_ser_de) =
   assoc_to_yojson
@@ -228,13 +235,17 @@ let orc_row_index_stride_to_yojson = int_to_yojson
 let proportion_to_yojson = double_to_yojson
 
 let orc_compression_to_yojson (x : orc_compression) =
-  match x with SNAPPY -> `String "SNAPPY" | ZLIB -> `String "ZLIB" | NONE -> `String "NONE"
+  match x with
+  | SNAPPY -> `String "SNAPPY"
+  | ZLIB -> `String "ZLIB"
+  | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let list_of_non_empty_strings_without_whitespace_to_yojson tree =
   list_to_yojson non_empty_string_without_whitespace_to_yojson tree
 
 let orc_format_version_to_yojson (x : orc_format_version) =
-  match x with V0_12 -> `String "V0_12" | V0_11 -> `String "V0_11"
+  match x with V0_12 -> `String "V0_12" | V0_11 -> `String "V0_11" | Unknown_value v -> `String v
 
 let orc_ser_de_to_yojson (x : orc_ser_de) =
   assoc_to_yojson
@@ -345,7 +356,10 @@ let redshift_retry_options_to_yojson (x : redshift_retry_options) =
     ]
 
 let redshift_s3_backup_mode_to_yojson (x : redshift_s3_backup_mode) =
-  match x with Enabled -> `String "Enabled" | Disabled -> `String "Disabled"
+  match x with
+  | Enabled -> `String "Enabled"
+  | Disabled -> `String "Disabled"
+  | Unknown_value v -> `String v
 
 let secret_ar_n_to_yojson = string_to_yojson
 
@@ -389,6 +403,7 @@ let elasticsearch_index_rotation_period_to_yojson (x : elasticsearch_index_rotat
   | OneDay -> `String "OneDay"
   | OneHour -> `String "OneHour"
   | NoRotation -> `String "NoRotation"
+  | Unknown_value v -> `String v
 
 let elasticsearch_buffering_interval_in_seconds_to_yojson = int_to_yojson
 let elasticsearch_buffering_size_in_m_bs_to_yojson = int_to_yojson
@@ -415,6 +430,7 @@ let default_document_id_format_to_yojson (x : default_document_id_format) =
   match x with
   | NO_DOCUMENT_ID -> `String "NO_DOCUMENT_ID"
   | FIREHOSE_DEFAULT -> `String "FIREHOSE_DEFAULT"
+  | Unknown_value v -> `String v
 
 let document_id_options_to_yojson (x : document_id_options) =
   assoc_to_yojson
@@ -457,6 +473,7 @@ let amazonopensearchservice_index_rotation_period_to_yojson
   | OneDay -> `String "OneDay"
   | OneHour -> `String "OneHour"
   | NoRotation -> `String "NoRotation"
+  | Unknown_value v -> `String v
 
 let amazonopensearchservice_buffering_interval_in_seconds_to_yojson = int_to_yojson
 let amazonopensearchservice_buffering_size_in_m_bs_to_yojson = int_to_yojson
@@ -510,7 +527,7 @@ let amazonopensearchservice_destination_update_to_yojson
 let hec_endpoint_to_yojson = string_to_yojson
 
 let hec_endpoint_type_to_yojson (x : hec_endpoint_type) =
-  match x with Event -> `String "Event" | Raw -> `String "Raw"
+  match x with Event -> `String "Event" | Raw -> `String "Raw" | Unknown_value v -> `String v
 
 let hec_token_to_yojson = string_to_yojson
 let hec_acknowledgment_timeout_in_seconds_to_yojson = int_to_yojson
@@ -524,7 +541,10 @@ let splunk_retry_options_to_yojson (x : splunk_retry_options) =
     ]
 
 let splunk_s3_backup_mode_to_yojson (x : splunk_s3_backup_mode) =
-  match x with AllEvents -> `String "AllEvents" | FailedEventsOnly -> `String "FailedEventsOnly"
+  match x with
+  | AllEvents -> `String "AllEvents"
+  | FailedEventsOnly -> `String "FailedEventsOnly"
+  | Unknown_value v -> `String v
 
 let splunk_buffering_interval_in_seconds_to_yojson = int_to_yojson
 let splunk_buffering_size_in_m_bs_to_yojson = int_to_yojson
@@ -583,7 +603,7 @@ let http_endpoint_buffering_hints_to_yojson (x : http_endpoint_buffering_hints) 
     ]
 
 let content_encoding_to_yojson (x : content_encoding) =
-  match x with GZIP -> `String "GZIP" | NONE -> `String "NONE"
+  match x with GZIP -> `String "GZIP" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let http_endpoint_attribute_name_to_yojson = string_to_yojson
 let http_endpoint_attribute_value_to_yojson = string_to_yojson
@@ -616,7 +636,10 @@ let http_endpoint_retry_options_to_yojson (x : http_endpoint_retry_options) =
     ]
 
 let http_endpoint_s3_backup_mode_to_yojson (x : http_endpoint_s3_backup_mode) =
-  match x with AllData -> `String "AllData" | FailedDataOnly -> `String "FailedDataOnly"
+  match x with
+  | AllData -> `String "AllData"
+  | FailedDataOnly -> `String "FailedDataOnly"
+  | Unknown_value v -> `String v
 
 let http_endpoint_destination_update_to_yojson (x : http_endpoint_destination_update) =
   assoc_to_yojson
@@ -708,6 +731,7 @@ let snowflake_data_loading_option_to_yojson (x : snowflake_data_loading_option) 
   | VARIANT_CONTENT_AND_METADATA_MAPPING -> `String "VARIANT_CONTENT_AND_METADATA_MAPPING"
   | VARIANT_CONTENT_MAPPING -> `String "VARIANT_CONTENT_MAPPING"
   | JSON_MAPPING -> `String "JSON_MAPPING"
+  | Unknown_value v -> `String v
 
 let snowflake_meta_data_column_name_to_yojson = string_to_yojson
 let snowflake_content_column_name_to_yojson = string_to_yojson
@@ -721,7 +745,10 @@ let snowflake_retry_options_to_yojson (x : snowflake_retry_options) =
     ]
 
 let snowflake_s3_backup_mode_to_yojson (x : snowflake_s3_backup_mode) =
-  match x with AllData -> `String "AllData" | FailedDataOnly -> `String "FailedDataOnly"
+  match x with
+  | AllData -> `String "AllData"
+  | FailedDataOnly -> `String "FailedDataOnly"
+  | Unknown_value v -> `String v
 
 let snowflake_buffering_size_in_m_bs_to_yojson = int_to_yojson
 let snowflake_buffering_interval_in_seconds_to_yojson = int_to_yojson
@@ -800,7 +827,10 @@ let table_creation_configuration_to_yojson (x : table_creation_configuration) =
   assoc_to_yojson [ ("Enabled", Some (boolean_object_to_yojson x.enabled)) ]
 
 let iceberg_s3_backup_mode_to_yojson (x : iceberg_s3_backup_mode) =
-  match x with AllData -> `String "AllData" | FailedDataOnly -> `String "FailedDataOnly"
+  match x with
+  | AllData -> `String "AllData"
+  | FailedDataOnly -> `String "FailedDataOnly"
+  | Unknown_value v -> `String v
 
 let glue_data_catalog_ar_n_to_yojson = string_to_yojson
 
@@ -948,6 +978,7 @@ let key_type_to_yojson (x : key_type) =
   match x with
   | CUSTOMER_MANAGED_CMK -> `String "CUSTOMER_MANAGED_CMK"
   | AWS_OWNED_CMK -> `String "AWS_OWNED_CMK"
+  | Unknown_value v -> `String v
 
 let delivery_stream_encryption_configuration_input_to_yojson
     (x : delivery_stream_encryption_configuration_input) =
@@ -1055,7 +1086,10 @@ let kinesis_stream_source_description_to_yojson (x : kinesis_stream_source_descr
 let msk_cluster_ar_n_to_yojson = string_to_yojson
 
 let connectivity_to_yojson (x : connectivity) =
-  match x with PRIVATE -> `String "PRIVATE" | PUBLIC -> `String "PUBLIC"
+  match x with
+  | PRIVATE -> `String "PRIVATE"
+  | PUBLIC -> `String "PUBLIC"
+  | Unknown_value v -> `String v
 
 let authentication_configuration_to_yojson (x : authentication_configuration) =
   assoc_to_yojson
@@ -1079,13 +1113,19 @@ let msk_source_description_to_yojson (x : msk_source_description) =
     ]
 
 let database_type_to_yojson (x : database_type) =
-  match x with PostgreSQL -> `String "PostgreSQL" | MySQL -> `String "MySQL"
+  match x with
+  | PostgreSQL -> `String "PostgreSQL"
+  | MySQL -> `String "MySQL"
+  | Unknown_value v -> `String v
 
 let database_endpoint_to_yojson = string_to_yojson
 let database_port_to_yojson = int_to_yojson
 
 let ssl_mode_to_yojson (x : ssl_mode) =
-  match x with Enabled -> `String "Enabled" | Disabled -> `String "Disabled"
+  match x with
+  | Enabled -> `String "Enabled"
+  | Disabled -> `String "Disabled"
+  | Unknown_value v -> `String v
 
 let database_name_to_yojson = string_to_yojson
 let database_include_or_exclude_list_to_yojson tree = list_to_yojson database_name_to_yojson tree
@@ -1122,13 +1162,17 @@ let database_column_list_to_yojson (x : database_column_list) =
     ]
 
 let snapshot_requested_by_to_yojson (x : snapshot_requested_by) =
-  match x with FIREHOSE -> `String "FIREHOSE" | USER -> `String "USER"
+  match x with
+  | FIREHOSE -> `String "FIREHOSE"
+  | USER -> `String "USER"
+  | Unknown_value v -> `String v
 
 let snapshot_status_to_yojson (x : snapshot_status) =
   match x with
   | SUSPENDED -> `String "SUSPENDED"
   | COMPLETE -> `String "COMPLETE"
   | IN_PROGRESS -> `String "IN_PROGRESS"
+  | Unknown_value v -> `String v
 
 let delivery_stream_failure_type_to_yojson (x : delivery_stream_failure_type) =
   match x with
@@ -1150,6 +1194,7 @@ let delivery_stream_failure_type_to_yojson (x : delivery_stream_failure_type) =
   | VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED ->
       `String "VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED"
   | VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND -> `String "VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND"
+  | Unknown_value v -> `String v
 
 let failure_description_to_yojson (x : failure_description) =
   assoc_to_yojson
@@ -1441,6 +1486,7 @@ let delivery_stream_type_to_yojson (x : delivery_stream_type) =
   | MSKAsSource -> `String "MSKAsSource"
   | KinesisStreamAsSource -> `String "KinesisStreamAsSource"
   | DirectPut -> `String "DirectPut"
+  | Unknown_value v -> `String v
 
 let list_delivery_streams_input_to_yojson (x : list_delivery_streams_input) =
   assoc_to_yojson
@@ -1566,6 +1612,7 @@ let delivery_stream_status_to_yojson (x : delivery_stream_status) =
   | DELETING -> `String "DELETING"
   | CREATING_FAILED -> `String "CREATING_FAILED"
   | CREATING -> `String "CREATING"
+  | Unknown_value v -> `String v
 
 let delivery_stream_encryption_status_to_yojson (x : delivery_stream_encryption_status) =
   match x with
@@ -1575,6 +1622,7 @@ let delivery_stream_encryption_status_to_yojson (x : delivery_stream_encryption_
   | ENABLING_FAILED -> `String "ENABLING_FAILED"
   | ENABLING -> `String "ENABLING"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let delivery_stream_encryption_configuration_to_yojson
     (x : delivery_stream_encryption_configuration) =
@@ -1618,6 +1666,7 @@ let elasticsearch_s3_backup_mode_to_yojson (x : elasticsearch_s3_backup_mode) =
   match x with
   | AllDocuments -> `String "AllDocuments"
   | FailedDocumentsOnly -> `String "FailedDocumentsOnly"
+  | Unknown_value v -> `String v
 
 let elasticsearch_destination_description_to_yojson (x : elasticsearch_destination_description) =
   assoc_to_yojson
@@ -1648,6 +1697,7 @@ let amazonopensearchservice_s3_backup_mode_to_yojson (x : amazonopensearchservic
   match x with
   | AllDocuments -> `String "AllDocuments"
   | FailedDocumentsOnly -> `String "FailedDocumentsOnly"
+  | Unknown_value v -> `String v
 
 let amazonopensearchservice_destination_description_to_yojson
     (x : amazonopensearchservice_destination_description) =
@@ -1684,6 +1734,7 @@ let amazon_open_search_serverless_s3_backup_mode_to_yojson
   match x with
   | AllDocuments -> `String "AllDocuments"
   | FailedDocumentsOnly -> `String "FailedDocumentsOnly"
+  | Unknown_value v -> `String v
 
 let amazon_open_search_serverless_destination_description_to_yojson
     (x : amazon_open_search_serverless_destination_description) =

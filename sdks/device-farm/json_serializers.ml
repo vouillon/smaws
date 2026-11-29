@@ -73,6 +73,7 @@ let upload_type_to_yojson (x : upload_type) =
   | WEB_APP -> `String "WEB_APP"
   | IOS_APP -> `String "IOS_APP"
   | ANDROID_APP -> `String "ANDROID_APP"
+  | Unknown_value v -> `String v
 
 let upload_status_to_yojson (x : upload_status) =
   match x with
@@ -80,6 +81,7 @@ let upload_status_to_yojson (x : upload_status) =
   | SUCCEEDED -> `String "SUCCEEDED"
   | PROCESSING -> `String "PROCESSING"
   | INITIALIZED -> `String "INITIALIZED"
+  | Unknown_value v -> `String v
 
 let sensitive_ur_l_to_yojson = string_to_yojson
 let metadata_to_yojson = string_to_yojson
@@ -87,7 +89,10 @@ let content_type_to_yojson = string_to_yojson
 let message_to_yojson = string_to_yojson
 
 let upload_category_to_yojson (x : upload_category) =
-  match x with PRIVATE -> `String "PRIVATE" | CURATED -> `String "CURATED"
+  match x with
+  | PRIVATE -> `String "PRIVATE"
+  | CURATED -> `String "CURATED"
+  | Unknown_value v -> `String v
 
 let upload_to_yojson (x : upload) =
   assoc_to_yojson
@@ -239,7 +244,10 @@ let update_project_request_to_yojson (x : update_project_request) =
     ]
 
 let network_profile_type_to_yojson (x : network_profile_type) =
-  match x with PRIVATE -> `String "PRIVATE" | CURATED -> `String "CURATED"
+  match x with
+  | PRIVATE -> `String "PRIVATE"
+  | CURATED -> `String "CURATED"
+  | Unknown_value v -> `String v
 
 let long_to_yojson = long_to_yojson
 let percent_integer_to_yojson = int_to_yojson
@@ -313,7 +321,10 @@ let update_instance_profile_request_to_yojson (x : update_instance_profile_reque
     ]
 
 let device_pool_type_to_yojson (x : device_pool_type) =
-  match x with PRIVATE -> `String "PRIVATE" | CURATED -> `String "CURATED"
+  match x with
+  | PRIVATE -> `String "PRIVATE"
+  | CURATED -> `String "CURATED"
+  | Unknown_value v -> `String v
 
 let device_attribute_to_yojson (x : device_attribute) =
   match x with
@@ -330,6 +341,7 @@ let device_attribute_to_yojson (x : device_attribute) =
   | FORM_FACTOR -> `String "FORM_FACTOR"
   | PLATFORM -> `String "PLATFORM"
   | ARN -> `String "ARN"
+  | Unknown_value v -> `String v
 
 let rule_operator_to_yojson (x : rule_operator) =
   match x with
@@ -341,6 +353,7 @@ let rule_operator_to_yojson (x : rule_operator) =
   | LESS_THAN_OR_EQUALS -> `String "LESS_THAN_OR_EQUALS"
   | LESS_THAN -> `String "LESS_THAN"
   | EQUALS -> `String "EQUALS"
+  | Unknown_value v -> `String v
 
 let rule_to_yojson (x : rule) =
   assoc_to_yojson
@@ -386,6 +399,7 @@ let instance_status_to_yojson (x : instance_status) =
   | AVAILABLE -> `String "AVAILABLE"
   | PREPARING -> `String "PREPARING"
   | IN_USE -> `String "IN_USE"
+  | Unknown_value v -> `String v
 
 let device_instance_to_yojson (x : device_instance) =
   assoc_to_yojson
@@ -438,10 +452,13 @@ let problem_detail_to_yojson (x : problem_detail) =
     ]
 
 let device_form_factor_to_yojson (x : device_form_factor) =
-  match x with TABLET -> `String "TABLET" | PHONE -> `String "PHONE"
+  match x with
+  | TABLET -> `String "TABLET"
+  | PHONE -> `String "PHONE"
+  | Unknown_value v -> `String v
 
 let device_platform_to_yojson (x : device_platform) =
-  match x with IOS -> `String "IOS" | ANDROID -> `String "ANDROID"
+  match x with IOS -> `String "IOS" | ANDROID -> `String "ANDROID" | Unknown_value v -> `String v
 
 let double_to_yojson = double_to_yojson
 
@@ -468,6 +485,7 @@ let device_availability_to_yojson (x : device_availability) =
   | AVAILABLE -> `String "AVAILABLE"
   | BUSY -> `String "BUSY"
   | TEMPORARY_NOT_AVAILABLE -> `String "TEMPORARY_NOT_AVAILABLE"
+  | Unknown_value v -> `String v
 
 let device_to_yojson (x : device) =
   assoc_to_yojson
@@ -504,6 +522,7 @@ let execution_result_to_yojson (x : execution_result) =
   | WARNED -> `String "WARNED"
   | PASSED -> `String "PASSED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let problem_to_yojson (x : problem) =
   assoc_to_yojson
@@ -565,6 +584,7 @@ let test_type_to_yojson (x : test_type) =
   | APPIUM_JAVA_TESTNG -> `String "APPIUM_JAVA_TESTNG"
   | APPIUM_JAVA_JUNIT -> `String "APPIUM_JAVA_JUNIT"
   | BUILTIN_FUZZ -> `String "BUILTIN_FUZZ"
+  | Unknown_value v -> `String v
 
 let execution_status_to_yojson (x : execution_status) =
   match x with
@@ -577,6 +597,7 @@ let execution_status_to_yojson (x : execution_status) =
   | PENDING_DEVICE -> `String "PENDING_DEVICE"
   | PENDING_CONCURRNECY -> `String "PENDING_CONCURRENCY"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let counters_to_yojson (x : counters) =
   assoc_to_yojson
@@ -623,6 +644,7 @@ let test_grid_session_status_to_yojson (x : test_grid_session_status) =
   | ERRORED -> `String "ERRORED"
   | CLOSED -> `String "CLOSED"
   | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let test_grid_session_to_yojson (x : test_grid_session) =
   assoc_to_yojson
@@ -642,6 +664,7 @@ let test_grid_session_artifact_type_to_yojson (x : test_grid_session_artifact_ty
   | SELENIUM_LOG -> `String "SELENIUM_LOG"
   | VIDEO -> `String "VIDEO"
   | UNKNOWN -> `String "UNKNOWN"
+  | Unknown_value v -> `String v
 
 let sensitive_string_to_yojson = string_to_yojson
 
@@ -657,7 +680,7 @@ let test_grid_session_artifacts_to_yojson tree =
   list_to_yojson test_grid_session_artifact_to_yojson tree
 
 let test_grid_session_artifact_category_to_yojson (x : test_grid_session_artifact_category) =
-  match x with LOG -> `String "LOG" | VIDEO -> `String "VIDEO"
+  match x with LOG -> `String "LOG" | VIDEO -> `String "VIDEO" | Unknown_value v -> `String v
 
 let test_grid_session_action_to_yojson (x : test_grid_session_action) =
   assoc_to_yojson
@@ -715,7 +738,10 @@ let suite_to_yojson (x : suite) =
 let suites_to_yojson tree = list_to_yojson suite_to_yojson tree
 
 let billing_method_to_yojson (x : billing_method) =
-  match x with UNMETERED -> `String "UNMETERED" | METERED -> `String "METERED"
+  match x with
+  | UNMETERED -> `String "UNMETERED"
+  | METERED -> `String "METERED"
+  | Unknown_value v -> `String v
 
 let device_proxy_host_to_yojson = string_to_yojson
 let device_proxy_port_to_yojson = int_to_yojson
@@ -731,6 +757,7 @@ let execution_result_code_to_yojson (x : execution_result_code) =
   match x with
   | VPC_ENDPOINT_SETUP_FAILED -> `String "VPC_ENDPOINT_SETUP_FAILED"
   | PARSING_FAILED -> `String "PARSING_FAILED"
+  | Unknown_value v -> `String v
 
 let radios_to_yojson (x : radios) =
   assoc_to_yojson
@@ -776,6 +803,7 @@ let device_filter_attribute_to_yojson (x : device_filter_attribute) =
   | OS_VERSION -> `String "OS_VERSION"
   | PLATFORM -> `String "PLATFORM"
   | ARN -> `String "ARN"
+  | Unknown_value v -> `String v
 
 let device_filter_values_to_yojson tree = list_to_yojson string__to_yojson tree
 
@@ -851,6 +879,7 @@ let interaction_mode_to_yojson (x : interaction_mode) =
   | VIDEO_ONLY -> `String "VIDEO_ONLY"
   | NO_VIDEO -> `String "NO_VIDEO"
   | INTERACTIVE -> `String "INTERACTIVE"
+  | Unknown_value v -> `String v
 
 let remote_access_endpoints_to_yojson (x : remote_access_endpoints) =
   assoc_to_yojson
@@ -1016,6 +1045,7 @@ let sample_type_to_yojson (x : sample_type) =
   | THREADS -> `String "THREADS"
   | MEMORY -> `String "MEMORY"
   | CPU -> `String "CPU"
+  | Unknown_value v -> `String v
 
 let sample_to_yojson (x : sample) =
   assoc_to_yojson
@@ -1034,10 +1064,15 @@ let offering_transaction_type_to_yojson (x : offering_transaction_type) =
   | SYSTEM -> `String "SYSTEM"
   | RENEW -> `String "RENEW"
   | PURCHASE -> `String "PURCHASE"
+  | Unknown_value v -> `String v
 
 let offering_identifier_to_yojson = string_to_yojson
-let offering_type_to_yojson (x : offering_type) = match x with RECURRING -> `String "RECURRING"
-let currency_code_to_yojson (x : currency_code) = match x with USD -> `String "USD"
+
+let offering_type_to_yojson (x : offering_type) =
+  match x with RECURRING -> `String "RECURRING" | Unknown_value v -> `String v
+
+let currency_code_to_yojson (x : currency_code) =
+  match x with USD -> `String "USD" | Unknown_value v -> `String v
 
 let monetary_amount_to_yojson (x : monetary_amount) =
   assoc_to_yojson
@@ -1047,7 +1082,7 @@ let monetary_amount_to_yojson (x : monetary_amount) =
     ]
 
 let recurring_charge_frequency_to_yojson (x : recurring_charge_frequency) =
-  match x with MONTHLY -> `String "MONTHLY"
+  match x with MONTHLY -> `String "MONTHLY" | Unknown_value v -> `String v
 
 let recurring_charge_to_yojson (x : recurring_charge) =
   assoc_to_yojson
@@ -1504,6 +1539,7 @@ let artifact_type_to_yojson (x : artifact_type) =
   | DEVICE_LOG -> `String "DEVICE_LOG"
   | SCREENSHOT -> `String "SCREENSHOT"
   | UNKNOWN -> `String "UNKNOWN"
+  | Unknown_value v -> `String v
 
 let artifact_to_yojson (x : artifact) =
   assoc_to_yojson
@@ -1525,7 +1561,11 @@ let list_artifacts_result_to_yojson (x : list_artifacts_result) =
     ]
 
 let artifact_category_to_yojson (x : artifact_category) =
-  match x with LOG -> `String "LOG" | FILE -> `String "FILE" | SCREENSHOT -> `String "SCREENSHOT"
+  match x with
+  | LOG -> `String "LOG"
+  | FILE -> `String "FILE"
+  | SCREENSHOT -> `String "SCREENSHOT"
+  | Unknown_value v -> `String v
 
 let list_artifacts_request_to_yojson (x : list_artifacts_request) =
   assoc_to_yojson

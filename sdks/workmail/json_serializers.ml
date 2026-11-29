@@ -38,6 +38,7 @@ let user_role_to_yojson (x : user_role) =
   | SYSTEM_USER -> `String "SYSTEM_USER"
   | RESOURCE -> `String "RESOURCE"
   | USER -> `String "USER"
+  | Unknown_value v -> `String v
 
 let user_attribute_to_yojson = string_to_yojson
 let boolean_object_to_yojson = bool_to_yojson
@@ -101,7 +102,10 @@ let booking_options_to_yojson (x : booking_options) =
 let new_resource_description_to_yojson = string_to_yojson
 
 let resource_type_to_yojson (x : resource_type) =
-  match x with EQUIPMENT -> `String "EQUIPMENT" | ROOM -> `String "ROOM"
+  match x with
+  | EQUIPMENT -> `String "EQUIPMENT"
+  | ROOM -> `String "ROOM"
+  | Unknown_value v -> `String v
 
 let update_resource_request_to_yojson (x : update_resource_request) =
   assoc_to_yojson
@@ -133,7 +137,7 @@ let mobile_device_access_rule_name_to_yojson = string_to_yojson
 let mobile_device_access_rule_description_to_yojson = string_to_yojson
 
 let mobile_device_access_rule_effect_to_yojson (x : mobile_device_access_rule_effect) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let device_type_to_yojson = string_to_yojson
 let device_type_list_to_yojson tree = list_to_yojson device_type_to_yojson tree
@@ -192,7 +196,10 @@ let impersonation_role_id_to_yojson = string_to_yojson
 let impersonation_role_name_to_yojson = string_to_yojson
 
 let impersonation_role_type_to_yojson (x : impersonation_role_type) =
-  match x with READ_ONLY -> `String "READ_ONLY" | FULL_ACCESS -> `String "FULL_ACCESS"
+  match x with
+  | READ_ONLY -> `String "READ_ONLY"
+  | FULL_ACCESS -> `String "FULL_ACCESS"
+  | Unknown_value v -> `String v
 
 let impersonation_role_description_to_yojson = string_to_yojson
 let impersonation_rule_id_to_yojson = string_to_yojson
@@ -200,7 +207,7 @@ let impersonation_rule_name_to_yojson = string_to_yojson
 let impersonation_rule_description_to_yojson = string_to_yojson
 
 let access_effect_to_yojson (x : access_effect) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let target_users_to_yojson tree = list_to_yojson entity_identifier_to_yojson tree
 
@@ -406,12 +413,14 @@ let folder_name_to_yojson (x : folder_name) =
   | SENT_ITEMS -> `String "SENT_ITEMS"
   | DELETED_ITEMS -> `String "DELETED_ITEMS"
   | INBOX -> `String "INBOX"
+  | Unknown_value v -> `String v
 
 let retention_action_to_yojson (x : retention_action) =
   match x with
   | PERMANENTLY_DELETE -> `String "PERMANENTLY_DELETE"
   | DELETE -> `String "DELETE"
   | NONE -> `String "NONE"
+  | Unknown_value v -> `String v
 
 let retention_period_to_yojson = int_to_yojson
 
@@ -456,6 +465,7 @@ let permission_type_to_yojson (x : permission_type) =
   | SEND_ON_BEHALF -> `String "SEND_ON_BEHALF"
   | SEND_AS -> `String "SEND_AS"
   | FULL_ACCESS -> `String "FULL_ACCESS"
+  | Unknown_value v -> `String v
 
 let permission_values_to_yojson tree = list_to_yojson permission_type_to_yojson tree
 
@@ -483,6 +493,7 @@ let identity_provider_authentication_mode_to_yojson (x : identity_provider_authe
   match x with
   | IDENTITY_PROVIDER_AND_DIRECTORY -> `String "IDENTITY_PROVIDER_AND_DIRECTORY"
   | IDENTITY_PROVIDER_ONLY -> `String "IDENTITY_PROVIDER_ONLY"
+  | Unknown_value v -> `String v
 
 let instance_arn_to_yojson = string_to_yojson
 let application_arn_to_yojson = string_to_yojson
@@ -496,7 +507,10 @@ let identity_center_configuration_to_yojson (x : identity_center_configuration) 
 
 let personal_access_token_configuration_status_to_yojson
     (x : personal_access_token_configuration_status) =
-  match x with INACTIVE -> `String "INACTIVE" | ACTIVE -> `String "ACTIVE"
+  match x with
+  | INACTIVE -> `String "INACTIVE"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
 
 let personal_access_token_lifetime_in_days_to_yojson = int_to_yojson
 
@@ -538,7 +552,7 @@ let put_access_control_rule_response_to_yojson = unit_to_yojson
 let access_control_rule_name_to_yojson = string_to_yojson
 
 let access_control_rule_effect_to_yojson (x : access_control_rule_effect) =
-  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW"
+  match x with DENY -> `String "DENY" | ALLOW -> `String "ALLOW" | Unknown_value v -> `String v
 
 let access_control_rule_description_to_yojson = string_to_yojson
 let ip_range_to_yojson = string_to_yojson
@@ -574,6 +588,7 @@ let entity_state_to_yojson (x : entity_state) =
   | DELETED -> `String "DELETED"
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
+  | Unknown_value v -> `String v
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let identity_provider_user_id_to_yojson = string_to_yojson
@@ -679,7 +694,7 @@ let list_resources_request_to_yojson (x : list_resources_request) =
     ]
 
 let member_type_to_yojson (x : member_type) =
-  match x with USER -> `String "USER" | GROUP -> `String "GROUP"
+  match x with USER -> `String "USER" | GROUP -> `String "GROUP" | Unknown_value v -> `String v
 
 let delegate_to_yojson (x : delegate) =
   assoc_to_yojson
@@ -898,6 +913,7 @@ let mailbox_export_job_state_to_yojson (x : mailbox_export_job_state) =
   | FAILED -> `String "FAILED"
   | COMPLETED -> `String "COMPLETED"
   | RUNNING -> `String "RUNNING"
+  | Unknown_value v -> `String v
 
 let mailbox_export_job_to_yojson (x : mailbox_export_job) =
   assoc_to_yojson
@@ -1056,7 +1072,7 @@ let list_group_members_request_to_yojson (x : list_group_members_request) =
     ]
 
 let availability_provider_type_to_yojson (x : availability_provider_type) =
-  match x with LAMBDA -> `String "LAMBDA" | EWS -> `String "EWS"
+  match x with LAMBDA -> `String "LAMBDA" | EWS -> `String "EWS" | Unknown_value v -> `String v
 
 let redacted_ews_availability_provider_to_yojson (x : redacted_ews_availability_provider) =
   assoc_to_yojson
@@ -1233,6 +1249,7 @@ let dns_record_verification_status_to_yojson (x : dns_record_verification_status
   | FAILED -> `String "FAILED"
   | VERIFIED -> `String "VERIFIED"
   | PENDING -> `String "PENDING"
+  | Unknown_value v -> `String v
 
 let get_mail_domain_response_to_yojson (x : get_mail_domain_response) =
   assoc_to_yojson
@@ -1530,7 +1547,11 @@ let describe_group_request_to_yojson (x : describe_group_request) =
     ]
 
 let entity_type_to_yojson (x : entity_type) =
-  match x with RESOURCE -> `String "RESOURCE" | USER -> `String "USER" | GROUP -> `String "GROUP"
+  match x with
+  | RESOURCE -> `String "RESOURCE"
+  | USER -> `String "USER"
+  | GROUP -> `String "GROUP"
+  | Unknown_value v -> `String v
 
 let describe_entity_response_to_yojson (x : describe_entity_response) =
   assoc_to_yojson

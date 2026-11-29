@@ -6,7 +6,10 @@ type nonrec version_labels_list = version_label list [@@ocaml.doc ""]
 
 type nonrec version_labels = version_label list [@@ocaml.doc ""]
 
-type nonrec validation_severity = Warning [@ocaml.doc ""] | Error_ [@ocaml.doc ""]
+type nonrec validation_severity =
+  | Warning [@ocaml.doc ""]
+  | Error_ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec validation_message_string = string [@@ocaml.doc ""]
@@ -284,6 +287,7 @@ type nonrec environment_status =
   | Updating [@ocaml.doc ""]
   | Launching [@ocaml.doc ""]
   | Aborting [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec abortable_operation_in_progress = bool [@@ocaml.doc ""]
@@ -293,6 +297,7 @@ type nonrec environment_health =
   | Red [@ocaml.doc ""]
   | Yellow [@ocaml.doc ""]
   | Green [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_health_status =
@@ -305,6 +310,7 @@ type nonrec environment_health_status =
   | Pending [@ocaml.doc ""]
   | Unknown [@ocaml.doc ""]
   | NoData [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -447,6 +453,7 @@ type nonrec configuration_deployment_status =
   | Failed [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Deployed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_settings_description = {
@@ -498,9 +505,17 @@ type nonrec update_application_version_message = {
 
 type nonrec application_version_arn = string [@@ocaml.doc ""]
 
-type nonrec source_type = Zip [@ocaml.doc ""] | Git [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec source_type =
+  | Zip [@ocaml.doc ""]
+  | Git [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec source_repository = S3 [@ocaml.doc ""] | CodeCommit [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec source_repository =
+  | S3 [@ocaml.doc ""]
+  | CodeCommit [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec source_location = string [@@ocaml.doc ""]
 
@@ -536,6 +551,7 @@ type nonrec application_version_status =
   | Failed [@ocaml.doc ""]
   | Unprocessed [@ocaml.doc ""]
   | Processed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec application_version_description = {
@@ -1101,6 +1117,7 @@ type nonrec environment_info_type =
   | Analyze [@ocaml.doc ""]
   | Bundle [@ocaml.doc ""]
   | Tail [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ec2_instance_id = string [@@ocaml.doc ""]
@@ -1262,6 +1279,7 @@ type nonrec platform_status =
   | Ready [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Creating [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec platform_category = string [@@ocaml.doc ""]
@@ -1485,6 +1503,7 @@ type nonrec action_type =
   | Unknown [@ocaml.doc ""]
   | PlatformUpdate [@ocaml.doc ""]
   | InstanceRefresh [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_status =
@@ -1492,6 +1511,7 @@ type nonrec action_status =
   | Running [@ocaml.doc ""]
   | Pending [@ocaml.doc ""]
   | Scheduled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_action = {
@@ -1525,12 +1545,14 @@ type nonrec failure_type =
   | RollbackFailed [@ocaml.doc ""]
   | CancellationFailed [@ocaml.doc ""]
   | UpdateCancelled [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec action_history_status =
   | Unknown [@ocaml.doc ""]
   | Failed [@ocaml.doc ""]
   | Completed [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec managed_action_history_item = {
@@ -1688,6 +1710,7 @@ type nonrec instances_health_attribute =
   | Causes [@ocaml.doc ""]
   | Color [@ocaml.doc ""]
   | HealthStatus [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec instances_health_attributes = instances_health_attribute list [@@ocaml.doc ""]
@@ -1745,6 +1768,7 @@ type nonrec event_severity =
   | INFO [@ocaml.doc ""]
   | DEBUG [@ocaml.doc ""]
   | TRACE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_message = string [@@ocaml.doc ""]
@@ -1825,6 +1849,7 @@ type nonrec environment_health_attribute =
   | Causes [@ocaml.doc ""]
   | Color [@ocaml.doc ""]
   | Status [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec environment_health_attributes = environment_health_attribute list [@@ocaml.doc ""]
@@ -2126,7 +2151,10 @@ type nonrec configuration_option_default_value = string [@@ocaml.doc ""]
 
 type nonrec configuration_option_severity = string [@@ocaml.doc ""]
 
-type nonrec configuration_option_value_type = List [@ocaml.doc ""] | Scalar [@ocaml.doc ""]
+type nonrec configuration_option_value_type =
+  | List [@ocaml.doc ""]
+  | Scalar [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec configuration_option_possible_value = string [@@ocaml.doc ""]
@@ -2500,6 +2528,7 @@ type nonrec compute_type =
   | BUILD_GENERAL1_LARGE [@ocaml.doc ""]
   | BUILD_GENERAL1_MEDIUM [@ocaml.doc ""]
   | BUILD_GENERAL1_SMALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec build_configuration = {

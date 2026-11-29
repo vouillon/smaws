@@ -12,7 +12,7 @@ let zero_etl_integration_status_of_xml i =
    | "modifying" -> MODIFYING
    | "active" -> ACTIVE
    | "creating" -> CREATING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : zero_etl_integration_status)
 
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -138,15 +138,12 @@ let usage_limit_feature_type_of_xml i =
    | "cross-region-datasharing" -> CROSS_REGION_DATASHARING
    | "concurrency-scaling" -> CONCURRENCY_SCALING
    | "spectrum" -> SPECTRUM
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : usage_limit_feature_type)
 
 let usage_limit_limit_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "data-scanned" -> DATA_SCANNED
-   | "time" -> TIME
-   | _ -> failwith "unknown enum value"
+  (match s with "data-scanned" -> DATA_SCANNED | "time" -> TIME | _ -> Unknown_value s
     : usage_limit_limit_type)
 
 let long_of_xml i =
@@ -158,7 +155,7 @@ let usage_limit_period_of_xml i =
    | "monthly" -> MONTHLY
    | "weekly" -> WEEKLY
    | "daily" -> DAILY
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : usage_limit_period)
 
 let usage_limit_breach_action_of_xml i =
@@ -167,7 +164,7 @@ let usage_limit_breach_action_of_xml i =
    | "disable" -> DISABLE
    | "emit-metric" -> EMIT_METRIC
    | "log" -> LOG
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : usage_limit_breach_action)
 
 let tag_of_xml i =
@@ -378,7 +375,7 @@ let partner_integration_status_of_xml i =
    | "RuntimeFailure" -> RuntimeFailure
    | "Inactive" -> Inactive
    | "Active" -> Active
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : partner_integration_status)
 
 let partner_integration_status_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -433,7 +430,8 @@ let update_partner_status_input_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status_message = ( ! ) r_status_message;
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     status =
+       Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : partner_integration_status);
      partner_name = Stdlib.Option.value (( ! ) r_partner_name) ~default:"";
      database_name = Stdlib.Option.value (( ! ) r_database_name) ~default:"";
      cluster_identifier = Stdlib.Option.value (( ! ) r_cluster_identifier) ~default:"";
@@ -694,7 +692,7 @@ let table_restore_status_type_of_xml i =
    | "SUCCEEDED" -> SUCCEEDED
    | "IN_PROGRESS" -> IN_PROGRESS
    | "PENDING" -> PENDING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : table_restore_status_type)
 
 let t_stamp_of_xml i =
@@ -1043,7 +1041,7 @@ let source_type_of_xml i =
    | "cluster-security-group" -> Cluster_security_group
    | "cluster-parameter-group" -> Cluster_parameter_group
    | "cluster" -> Cluster
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : source_type)
 
 let source_not_found_fault_of_xml i =
@@ -1066,8 +1064,7 @@ let source_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let sort_by_order_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "DESC" -> DESCENDING | "ASC" -> ASCENDING | _ -> failwith "unknown enum value"
-    : sort_by_order)
+  (match s with "DESC" -> DESCENDING | "ASC" -> ASCENDING | _ -> Unknown_value s : sort_by_order)
 
 let snapshot_attribute_to_sort_by_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -1075,7 +1072,7 @@ let snapshot_attribute_to_sort_by_of_xml i =
    | "CREATE_TIME" -> CREATE_TIME
    | "TOTAL_SIZE" -> TOTAL_SIZE
    | "SOURCE_TYPE" -> SOURCE_TYPE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : snapshot_attribute_to_sort_by)
 
 let snapshot_sorting_entity_of_xml i =
@@ -1098,7 +1095,9 @@ let snapshot_sorting_entity_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      sort_order = ( ! ) r_sort_order;
-     attribute = Smaws_Lib.Xml.Parse.required "Attribute" (( ! ) r_attribute) i;
+     attribute =
+       Stdlib.Option.value (( ! ) r_attribute)
+         ~default:(Unknown_value "" : snapshot_attribute_to_sort_by);
    }
     : snapshot_sorting_entity)
 
@@ -1161,7 +1160,7 @@ let schedule_state_of_xml i =
    | "FAILED" -> FAILED
    | "ACTIVE" -> ACTIVE
    | "MODIFYING" -> MODIFYING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : schedule_state)
 
 let cluster_associated_to_schedule_of_xml i =
@@ -1844,7 +1843,7 @@ let snapshot_copy_already_disabled_fault_of_xml i =
 
 let service_authorization_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Disabled" -> DISABLED | "Enabled" -> ENABLED | _ -> failwith "unknown enum value"
+  (match s with "Disabled" -> DISABLED | "Enabled" -> ENABLED | _ -> Unknown_value s
     : service_authorization)
 
 let lake_formation_query_of_xml i =
@@ -1858,10 +1857,15 @@ let lake_formation_query_of_xml i =
                  (fun i _ -> service_authorization_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ authorization = Smaws_Lib.Xml.Parse.required "Authorization" (( ! ) r_authorization) i }
+  ({
+     authorization =
+       Stdlib.Option.value (( ! ) r_authorization)
+         ~default:(Unknown_value "" : service_authorization);
+   }
     : lake_formation_query)
 
 let lake_formation_scope_union_of_xml i =
+  let unknown__ = ref None in
   let r_lake_formation_query = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "LakeFormationQuery" ] (fun tag _ ->
       match tag with
@@ -1871,10 +1875,15 @@ let lake_formation_scope_union_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "LakeFormationQuery"
                  (fun i _ -> lake_formation_query_of_xml i)
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_lake_formation_query with
    | Some v -> LakeFormationQuery v
-   | None -> failwith "no union member present in xml response"
+   | None -> (
+       match !unknown__ with
+       | Some tag -> Unknown_value tag
+       | None -> failwith "no union member present in xml response")
     : lake_formation_scope_union)
 
 let lake_formation_service_integrations_of_xml i =
@@ -1891,10 +1900,15 @@ let read_write_access_of_xml i =
                  (fun i _ -> service_authorization_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ authorization = Smaws_Lib.Xml.Parse.required "Authorization" (( ! ) r_authorization) i }
+  ({
+     authorization =
+       Stdlib.Option.value (( ! ) r_authorization)
+         ~default:(Unknown_value "" : service_authorization);
+   }
     : read_write_access)
 
 let s3_access_grants_scope_union_of_xml i =
+  let unknown__ = ref None in
   let r_read_write_access = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ReadWriteAccess" ] (fun tag _ ->
       match tag with
@@ -1904,10 +1918,15 @@ let s3_access_grants_scope_union_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ReadWriteAccess"
                  (fun i _ -> read_write_access_of_xml i)
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_read_write_access with
    | Some v -> ReadWriteAccess v
-   | None -> failwith "no union member present in xml response"
+   | None -> (
+       match !unknown__ with
+       | Some tag -> Unknown_value tag
+       | None -> failwith "no union member present in xml response")
     : s3_access_grants_scope_union)
 
 let s3_access_grants_service_integrations_of_xml i =
@@ -1926,26 +1945,37 @@ let connect_of_xml i =
                  (fun i _ -> service_authorization_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ authorization = Smaws_Lib.Xml.Parse.required "Authorization" (( ! ) r_authorization) i }
+  ({
+     authorization =
+       Stdlib.Option.value (( ! ) r_authorization)
+         ~default:(Unknown_value "" : service_authorization);
+   }
     : connect)
 
 let redshift_scope_union_of_xml i =
+  let unknown__ = ref None in
   let r_connect = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Connect" ] (fun tag _ ->
       match tag with
       | "Connect" ->
           r_connect :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Connect" (fun i _ -> connect_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_connect with
    | Some v -> Connect v
-   | None -> failwith "no union member present in xml response"
+   | None -> (
+       match !unknown__ with
+       | Some tag -> Unknown_value tag
+       | None -> failwith "no union member present in xml response")
     : redshift_scope_union)
 
 let redshift_service_integrations_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> redshift_scope_union_of_xml i) ()
 
 let service_integrations_union_of_xml i =
+  let unknown__ = ref None in
   let r_redshift = ref None in
   let r_s3_access_grants = ref None in
   let r_lake_formation = ref None in
@@ -1979,7 +2009,9 @@ let service_integrations_union_of_xml i =
                      (fun i _ -> lake_formation_scope_union_of_xml i)
                      ())
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_redshift with
    | Some v -> Redshift v
    | None -> (
@@ -1988,7 +2020,10 @@ let service_integrations_union_of_xml i =
        | None -> (
            match ( ! ) r_lake_formation with
            | Some v -> LakeFormation v
-           | None -> failwith "no union member present in xml response"))
+           | None -> (
+               match !unknown__ with
+               | Some tag -> Unknown_value tag
+               | None -> failwith "no union member present in xml response")))
     : service_integrations_union)
 
 let service_integration_list_of_xml i =
@@ -2212,7 +2247,7 @@ let scheduled_action_type_of_xml i =
 
 let scheduled_action_state_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "DISABLED" -> DISABLED | "ACTIVE" -> ACTIVE | _ -> failwith "unknown enum value"
+  (match s with "DISABLED" -> DISABLED | "ACTIVE" -> ACTIVE | _ -> Unknown_value s
     : scheduled_action_state)
 
 let scheduled_action_time_list_of_xml i =
@@ -2330,7 +2365,7 @@ let scheduled_action_type_values_of_xml i =
    | "ResumeCluster" -> RESUME_CLUSTER
    | "PauseCluster" -> PAUSE_CLUSTER
    | "ResizeCluster" -> RESIZE_CLUSTER
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : scheduled_action_type_values)
 
 let scheduled_action_type_unsupported_fault_of_xml i =
@@ -2377,7 +2412,7 @@ let scheduled_action_filter_name_of_xml i =
   (match s with
    | "iam-role" -> IAM_ROLE
    | "cluster-identifier" -> CLUSTER_IDENTIFIER
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : scheduled_action_filter_name)
 
 let scheduled_action_filter_of_xml i =
@@ -2401,7 +2436,8 @@ let scheduled_action_filter_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      values = Stdlib.Option.value (( ! ) r_values) ~default:[];
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     name =
+       Stdlib.Option.value (( ! ) r_name) ~default:(Unknown_value "" : scheduled_action_filter_name);
    }
     : scheduled_action_filter)
 
@@ -3003,7 +3039,7 @@ let aqua_status_of_xml i =
    | "applying" -> APPLYING
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : aqua_status)
 
 let aqua_configuration_status_of_xml i =
@@ -3012,7 +3048,7 @@ let aqua_configuration_status_of_xml i =
    | "auto" -> AUTO
    | "disabled" -> DISABLED
    | "enabled" -> ENABLED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : aqua_configuration_status)
 
 let aqua_configuration_of_xml i =
@@ -3049,7 +3085,7 @@ let reserved_node_exchange_status_type_of_xml i =
    | "IN_PROGRESS" -> IN_PROGRESS
    | "PENDING" -> PENDING
    | "REQUESTED" -> REQUESTED
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : reserved_node_exchange_status_type)
 
 let reserved_node_exchange_status_of_xml i =
@@ -3950,10 +3986,7 @@ let endpoint_authorization_not_found_fault_of_xml i =
 
 let authorization_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Revoking" -> REVOKING
-   | "Authorized" -> AUTHORIZED
-   | _ -> failwith "unknown enum value"
+  (match s with "Revoking" -> REVOKING | "Authorized" -> AUTHORIZED | _ -> Unknown_value s
     : authorization_status)
 
 let endpoint_authorization_of_xml i =
@@ -5332,7 +5365,7 @@ let resize_cluster_result_of_xml i =
 
 let parameter_apply_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "dynamic" -> Dynamic | "static" -> Static | _ -> failwith "unknown enum value"
+  (match s with "dynamic" -> Dynamic | "static" -> Static | _ -> Unknown_value s
     : parameter_apply_type)
 
 let parameter_of_xml i =
@@ -5519,10 +5552,7 @@ let recurring_charge_list_of_xml i =
 
 let reserved_node_offering_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Upgradable" -> Upgradable
-   | "Regular" -> Regular
-   | _ -> failwith "unknown enum value"
+  (match s with "Upgradable" -> Upgradable | "Regular" -> Regular | _ -> Unknown_value s
     : reserved_node_offering_type)
 
 let reserved_node_of_xml i =
@@ -5793,7 +5823,7 @@ let reserved_node_exchange_action_type_of_xml i =
   (match s with
    | "resize-cluster" -> RESIZE_CLUSTER
    | "restore-cluster" -> RESTORE_CLUSTER
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : reserved_node_exchange_action_type)
 
 let reserved_node_configuration_option_of_xml i =
@@ -5868,7 +5898,7 @@ let data_share_status_of_xml i =
    | "AUTHORIZED" -> AUTHORIZED
    | "PENDING_AUTHORIZATION" -> PENDING_AUTHORIZATION
    | "ACTIVE" -> ACTIVE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : data_share_status)
 
 let data_share_association_of_xml i =
@@ -5947,7 +5977,7 @@ let data_share_association_list_of_xml i =
 
 let data_share_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "INTERNAL" -> INTERNAL | _ -> failwith "unknown enum value" : data_share_type)
+  (match s with "INTERNAL" -> INTERNAL | _ -> Unknown_value s : data_share_type)
 
 let data_share_of_xml i =
   let r_data_share_type = ref None in
@@ -6014,7 +6044,7 @@ let namespace_registration_status_of_xml i =
   (match s with
    | "Deregistering" -> DEREGISTERING
    | "Registering" -> REGISTERING
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : namespace_registration_status)
 
 let register_namespace_output_message_of_xml i =
@@ -6045,6 +6075,7 @@ let provisioned_identifier_of_xml i =
     : provisioned_identifier)
 
 let namespace_identifier_union_of_xml i =
+  let unknown__ = ref None in
   let r_provisioned_identifier = ref None in
   let r_serverless_identifier = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ProvisionedIdentifier"; "ServerlessIdentifier" ]
@@ -6062,13 +6093,18 @@ let namespace_identifier_union_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ServerlessIdentifier"
                  (fun i _ -> serverless_identifier_of_xml i)
                  ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
+      | _ ->
+          if !unknown__ = None then unknown__ := Some tag;
+          Smaws_Lib.Xml.Parse.Read.skip_element i);
   (match ( ! ) r_provisioned_identifier with
    | Some v -> ProvisionedIdentifier v
    | None -> (
        match ( ! ) r_serverless_identifier with
        | Some v -> ServerlessIdentifier v
-       | None -> failwith "no union member present in xml response")
+       | None -> (
+           match !unknown__ with
+           | Some tag -> Unknown_value tag
+           | None -> failwith "no union member present in xml response"))
     : namespace_identifier_union)
 
 let consumer_identifier_list_of_xml i =
@@ -6097,7 +6133,8 @@ let register_namespace_input_message_of_xml i =
   ({
      consumer_identifiers = Stdlib.Option.value (( ! ) r_consumer_identifiers) ~default:[];
      namespace_identifier =
-       Smaws_Lib.Xml.Parse.required "NamespaceIdentifier" (( ! ) r_namespace_identifier) i;
+       Stdlib.Option.value (( ! ) r_namespace_identifier)
+         ~default:(Unknown_value "" : namespace_identifier_union);
    }
     : register_namespace_input_message)
 
@@ -6518,7 +6555,7 @@ let authorized_token_issuer_list_of_xml i =
 
 let application_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Lakehouse" -> LAKEHOUSE | "None" -> NONE | _ -> failwith "unknown enum value"
+  (match s with "Lakehouse" -> LAKEHOUSE | "None" -> NONE | _ -> Unknown_value s
     : application_type)
 
 let redshift_idc_application_of_xml i =
@@ -6777,18 +6814,12 @@ let lakehouse_configuration_of_xml i =
 
 let lakehouse_registration_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Deregister" -> DEREGISTER
-   | "Register" -> REGISTER
-   | _ -> failwith "unknown enum value"
+  (match s with "Deregister" -> DEREGISTER | "Register" -> REGISTER | _ -> Unknown_value s
     : lakehouse_registration)
 
 let lakehouse_idc_registration_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Disassociate" -> DISASSOCIATE
-   | "Associate" -> ASSOCIATE
-   | _ -> failwith "unknown enum value"
+  (match s with "Disassociate" -> DISASSOCIATE | "Associate" -> ASSOCIATE | _ -> Unknown_value s
     : lakehouse_idc_registration)
 
 let modify_lakehouse_configuration_message_of_xml i =
@@ -8353,17 +8384,12 @@ let modify_aqua_input_message_of_xml i =
 
 let impact_ranking_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "LOW" -> LOW
-   | "MEDIUM" -> MEDIUM
-   | "HIGH" -> HIGH
-   | _ -> failwith "unknown enum value"
+  (match s with "LOW" -> LOW | "MEDIUM" -> MEDIUM | "HIGH" -> HIGH | _ -> Unknown_value s
     : impact_ranking_type)
 
 let recommended_action_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "CLI" -> CLI | "SQL" -> SQL | _ -> failwith "unknown enum value"
-    : recommended_action_type)
+  (match s with "CLI" -> CLI | "SQL" -> SQL | _ -> Unknown_value s : recommended_action_type)
 
 let recommended_action_of_xml i =
   let r_type_ = ref None in
@@ -8714,7 +8740,9 @@ let get_reserved_node_exchange_configuration_options_input_message_of_xml i =
      max_records = ( ! ) r_max_records;
      snapshot_identifier = ( ! ) r_snapshot_identifier;
      cluster_identifier = ( ! ) r_cluster_identifier;
-     action_type = Smaws_Lib.Xml.Parse.required "ActionType" (( ! ) r_action_type) i;
+     action_type =
+       Stdlib.Option.value (( ! ) r_action_type)
+         ~default:(Unknown_value "" : reserved_node_exchange_action_type);
    }
     : get_reserved_node_exchange_configuration_options_input_message)
 
@@ -9108,7 +9136,7 @@ let bucket_not_found_fault_of_xml i =
 
 let log_destination_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "cloudwatch" -> CLOUDWATCH | "s3" -> S3 | _ -> failwith "unknown enum value"
+  (match s with "cloudwatch" -> CLOUDWATCH | "s3" -> S3 | _ -> Unknown_value s
     : log_destination_type)
 
 let log_type_list_of_xml i =
@@ -10118,7 +10146,7 @@ let mode_of_xml i =
   (match s with
    | "high-performance" -> HIGH_PERFORMANCE
    | "standard" -> STANDARD
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : mode)
 
 let node_configuration_option_of_xml i =
@@ -10189,7 +10217,7 @@ let action_type_of_xml i =
    | "resize-cluster" -> RESIZE_CLUSTER
    | "recommend-node-config" -> RECOMMEND_NODE_CONFIG
    | "restore-cluster" -> RESTORE_CLUSTER
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : action_type)
 
 let node_configuration_options_filter_name_of_xml i =
@@ -10199,7 +10227,7 @@ let node_configuration_options_filter_name_of_xml i =
    | "EstimatedDiskUtilizationPercent" -> ESTIMATED_DISK_UTILIZATION_PERCENT
    | "NumberOfNodes" -> NUM_NODES
    | "NodeType" -> NODE_TYPE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : node_configuration_options_filter_name)
 
 let operator_type_of_xml i =
@@ -10212,7 +10240,7 @@ let operator_type_of_xml i =
    | "gt" -> GT
    | "lt" -> LT
    | "eq" -> EQ
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : operator_type)
 
 let node_configuration_options_filter_of_xml i =
@@ -10323,7 +10351,8 @@ let describe_node_configuration_options_message_of_xml i =
      snapshot_arn = ( ! ) r_snapshot_arn;
      snapshot_identifier = ( ! ) r_snapshot_identifier;
      cluster_identifier = ( ! ) r_cluster_identifier;
-     action_type = Smaws_Lib.Xml.Parse.required "ActionType" (( ! ) r_action_type) i;
+     action_type =
+       Stdlib.Option.value (( ! ) r_action_type) ~default:(Unknown_value "" : action_type);
    }
     : describe_node_configuration_options_message)
 
@@ -10371,7 +10400,7 @@ let describe_integrations_filter_name_of_xml i =
    | "source-types" -> SOURCE_TYPES
    | "source-arn" -> SOURCE_ARN
    | "integration-arn" -> INTEGRATION_ARN
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : describe_integrations_filter_name)
 
 let describe_integrations_filter_value_list_of_xml i =
@@ -10398,7 +10427,9 @@ let describe_integrations_filter_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      values = Stdlib.Option.value (( ! ) r_values) ~default:[];
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     name =
+       Stdlib.Option.value (( ! ) r_name)
+         ~default:(Unknown_value "" : describe_integrations_filter_name);
    }
     : describe_integrations_filter)
 
@@ -11341,7 +11372,7 @@ let data_share_status_for_producer_of_xml i =
    | "PENDING_AUTHORIZATION" -> PENDING_AUTHORIZATION
    | "AUTHORIZED" -> AUTHORIZED
    | "ACTIVE" -> ACTIVE
-   | _ -> failwith "unknown enum value"
+   | _ -> Unknown_value s
     : data_share_status_for_producer)
 
 let describe_data_shares_for_producer_message_of_xml i =
@@ -11401,7 +11432,7 @@ let describe_data_shares_for_consumer_result_of_xml i =
 
 let data_share_status_for_consumer_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "AVAILABLE" -> AVAILABLE | "ACTIVE" -> ACTIVE | _ -> failwith "unknown enum value"
+  (match s with "AVAILABLE" -> AVAILABLE | "ACTIVE" -> ACTIVE | _ -> Unknown_value s
     : data_share_status_for_consumer)
 
 let describe_data_shares_for_consumer_message_of_xml i =
@@ -12519,7 +12550,8 @@ let deregister_namespace_input_message_of_xml i =
   ({
      consumer_identifiers = Stdlib.Option.value (( ! ) r_consumer_identifiers) ~default:[];
      namespace_identifier =
-       Smaws_Lib.Xml.Parse.required "NamespaceIdentifier" (( ! ) r_namespace_identifier) i;
+       Stdlib.Option.value (( ! ) r_namespace_identifier)
+         ~default:(Unknown_value "" : namespace_identifier_union);
    }
     : deregister_namespace_input_message)
 
@@ -13097,8 +13129,11 @@ let create_usage_limit_message_of_xml i =
      breach_action = ( ! ) r_breach_action;
      period = ( ! ) r_period;
      amount = Stdlib.Option.value (( ! ) r_amount) ~default:0L;
-     limit_type = Smaws_Lib.Xml.Parse.required "LimitType" (( ! ) r_limit_type) i;
-     feature_type = Smaws_Lib.Xml.Parse.required "FeatureType" (( ! ) r_feature_type) i;
+     limit_type =
+       Stdlib.Option.value (( ! ) r_limit_type) ~default:(Unknown_value "" : usage_limit_limit_type);
+     feature_type =
+       Stdlib.Option.value (( ! ) r_feature_type)
+         ~default:(Unknown_value "" : usage_limit_feature_type);
      cluster_identifier = Stdlib.Option.value (( ! ) r_cluster_identifier) ~default:"";
    }
     : create_usage_limit_message)

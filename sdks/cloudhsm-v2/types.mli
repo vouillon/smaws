@@ -98,6 +98,7 @@ type nonrec backup_state =
   | DELETED [@ocaml.doc ""]
   | READY [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec cluster_id = string [@@ocaml.doc ""]
@@ -108,7 +109,11 @@ type nonrec region = string [@@ocaml.doc ""]
 
 type nonrec hsm_type = string [@@ocaml.doc ""]
 
-type nonrec cluster_mode = NON_FIPS [@ocaml.doc ""] | FIPS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec cluster_mode =
+  | NON_FIPS [@ocaml.doc ""]
+  | FIPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec backup = {
   mode : cluster_mode option; [@ocaml.doc "The mode of the cluster that was backed up."]
@@ -189,11 +194,21 @@ type nonrec pre_co_password = string [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
 
-type nonrec network_type = DUALSTACK [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec network_type =
+  | DUALSTACK [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec backup_policy = DEFAULT [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec backup_policy =
+  | DEFAULT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec backup_retention_type = DAYS [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec backup_retention_type =
+  | DAYS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec backup_retention_value = string [@@ocaml.doc ""]
 
@@ -222,6 +237,7 @@ type nonrec hsm_state =
   | DEGRADED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hsm = {
@@ -257,6 +273,7 @@ type nonrec cluster_state =
   | INITIALIZE_IN_PROGRESS [@ocaml.doc ""]
   | UNINITIALIZED [@ocaml.doc ""]
   | CREATE_IN_PROGRESS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec external_subnet_mapping = (external_az * subnet_id) list [@@ocaml.doc ""]

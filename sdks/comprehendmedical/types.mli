@@ -13,6 +13,7 @@ type nonrec entity_type =
   | PROTECTED_HEALTH_INFORMATION [@ocaml.doc ""]
   | MEDICAL_CONDITION [@ocaml.doc ""]
   | MEDICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec entity_sub_type =
@@ -61,6 +62,7 @@ type nonrec entity_sub_type =
   | DOSAGE [@ocaml.doc ""]
   | DX_NAME [@ocaml.doc ""]
   | NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec float_ = float [@@ocaml.doc ""]
@@ -88,6 +90,7 @@ type nonrec relationship_type =
   | ADMINISTERED_VIA [@ocaml.doc ""]
   | WITH_DOSAGE [@ocaml.doc ""]
   | EVERY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
@@ -102,6 +105,7 @@ type nonrec attribute_name =
   | DIAGNOSIS [@ocaml.doc ""]
   | SYMPTOM [@ocaml.doc ""]
   | SIGN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec trait = {
@@ -299,7 +303,10 @@ type nonrec client_request_token_string = string [@@ocaml.doc ""]
 
 type nonrec kms_key = string [@@ocaml.doc ""]
 
-type nonrec language_code = EN [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec language_code =
+  | EN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec start_snomedct_inference_job_request = {
   language_code : language_code;
@@ -476,6 +483,7 @@ type nonrec snomedct_trait_name =
   | SIGN [@ocaml.doc ""]
   | DIAGNOSIS [@ocaml.doc ""]
   | NEGATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snomedct_trait = {
@@ -498,6 +506,7 @@ type nonrec snomedct_relationship_type =
   | TEST_VALUE [@ocaml.doc ""]
   | QUALITY [@ocaml.doc ""]
   | ACUITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snomedct_entity_type =
@@ -505,6 +514,7 @@ type nonrec snomedct_entity_type =
   | PROCEDURE_NAME [@ocaml.doc ""]
   | TEST_NAME [@ocaml.doc ""]
   | DX_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec ontology_linking_bounded_length_string = string [@@ocaml.doc ""]
@@ -513,6 +523,7 @@ type nonrec snomedct_entity_category =
   | TEST_TREATMENT_PROCEDURE [@ocaml.doc ""]
   | ANATOMY [@ocaml.doc ""]
   | MEDICAL_CONDITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snomedct_attribute_type =
@@ -522,6 +533,7 @@ type nonrec snomedct_attribute_type =
   | DIRECTION [@ocaml.doc ""]
   | QUALITY [@ocaml.doc ""]
   | ACUITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snomedct_concept = {
@@ -648,7 +660,10 @@ type nonrec snomedct_details = {
   "The information about the revision of the SNOMED-CT ontology in the response. Specifically, the \
    details include the SNOMED-CT edition, language, and version date."]
 
-type nonrec rx_norm_trait_name = PAST_HISTORY [@ocaml.doc ""] | NEGATION [@ocaml.doc ""]
+type nonrec rx_norm_trait_name =
+  | PAST_HISTORY [@ocaml.doc ""]
+  | NEGATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rx_norm_trait = {
@@ -665,10 +680,16 @@ type nonrec rx_norm_trait = {
 
 type nonrec rx_norm_trait_list = rx_norm_trait list [@@ocaml.doc ""]
 
-type nonrec rx_norm_entity_type = GENERIC_NAME [@ocaml.doc ""] | BRAND_NAME [@ocaml.doc ""]
+type nonrec rx_norm_entity_type =
+  | GENERIC_NAME [@ocaml.doc ""]
+  | BRAND_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec rx_norm_entity_category = MEDICATION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec rx_norm_entity_category =
+  | MEDICATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec rx_norm_attribute_type =
   | STRENGTH [@ocaml.doc ""]
@@ -678,6 +699,7 @@ type nonrec rx_norm_attribute_type =
   | FORM [@ocaml.doc ""]
   | DURATION [@ocaml.doc ""]
   | DOSAGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec rx_norm_attribute = {
@@ -791,6 +813,7 @@ type nonrec job_status =
   | COMPLETED [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | SUBMITTED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec any_length_string = string [@@ocaml.doc ""]
@@ -1012,9 +1035,15 @@ type nonrec infer_rx_norm_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec icd10cm_entity_category = MEDICAL_CONDITION [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec icd10cm_entity_category =
+  | MEDICAL_CONDITION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec icd10cm_entity_type = TIME_EXPRESSION [@ocaml.doc ""] | DX_NAME [@ocaml.doc ""]
+type nonrec icd10cm_entity_type =
+  | TIME_EXPRESSION [@ocaml.doc ""]
+  | DX_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec icd10cm_attribute_type =
@@ -1025,6 +1054,7 @@ type nonrec icd10cm_attribute_type =
   | SYSTEM_ORGAN_SITE [@ocaml.doc ""]
   | DIRECTION [@ocaml.doc ""]
   | ACUITY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec icd10cm_trait_name =
@@ -1035,6 +1065,7 @@ type nonrec icd10cm_trait_name =
   | SIGN [@ocaml.doc ""]
   | DIAGNOSIS [@ocaml.doc ""]
   | NEGATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec icd10cm_trait = {
@@ -1055,6 +1086,7 @@ type nonrec icd10cm_relationship_type =
   | QUALITY [@ocaml.doc ""]
   | SYSTEM_ORGAN_SITE [@ocaml.doc ""]
   | OVERLAP [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec icd10cm_attribute = {

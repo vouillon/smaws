@@ -147,7 +147,10 @@ type nonrec last_modified_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""
 
 type nonrec creation_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
-type nonrec pull_request_status_enum = CLOSED [@ocaml.doc ""] | OPEN [@ocaml.doc ""]
+type nonrec pull_request_status_enum =
+  | CLOSED [@ocaml.doc ""]
+  | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
@@ -162,6 +165,7 @@ type nonrec merge_option_type_enum =
   | THREE_WAY_MERGE [@ocaml.doc ""]
   | SQUASH_MERGE [@ocaml.doc ""]
   | FAST_FORWARD_MERGE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec merge_metadata = {
@@ -401,7 +405,11 @@ type nonrec invalid_description_exception = {
 [@@ocaml.doc
   "The pull request description is not valid. Descriptions cannot be more than 1,000 characters."]
 
-type nonrec approval_state = REVOKE [@ocaml.doc ""] | APPROVE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec approval_state =
+  | REVOKE [@ocaml.doc ""]
+  | APPROVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec update_pull_request_approval_state_input = {
   approval_state : approval_state;
@@ -893,6 +901,7 @@ type nonrec repository_trigger_event_enum =
   | CREATE_REFERENCE [@ocaml.doc ""]
   | UPDATE_REFERENCE [@ocaml.doc ""]
   | ALL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec repository_trigger_event_list = repository_trigger_event_enum list [@@ocaml.doc ""]
@@ -1068,6 +1077,7 @@ type nonrec file_mode_type_enum =
   | SYMLINK [@ocaml.doc ""]
   | NORMAL [@ocaml.doc ""]
   | EXECUTABLE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec symbolic_link = {
@@ -1121,7 +1131,10 @@ type nonrec source_and_destination_are_same_exception = {
   "The source branch and destination branch for the pull request are the same. You must specify \
    different branches for the source and destination."]
 
-type nonrec sort_by_enum = MODIFIED_DATE [@ocaml.doc ""] | REPOSITORY_NAME [@ocaml.doc ""]
+type nonrec sort_by_enum =
+  | MODIFIED_DATE [@ocaml.doc ""]
+  | REPOSITORY_NAME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec set_file_mode_entry = {
@@ -1279,6 +1292,7 @@ type nonrec replacement_type_enum =
   | KEEP_DESTINATION [@ocaml.doc ""]
   | KEEP_SOURCE [@ocaml.doc ""]
   | KEEP_BASE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec replacement_content_required_exception = {
@@ -1304,7 +1318,10 @@ type nonrec replace_content_entry = {
 
 type nonrec replace_content_entries = replace_content_entry list [@@ocaml.doc ""]
 
-type nonrec relative_file_version_enum = AFTER [@ocaml.doc ""] | BEFORE [@ocaml.doc ""]
+type nonrec relative_file_version_enum =
+  | AFTER [@ocaml.doc ""]
+  | BEFORE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec reference_type_not_supported_exception = {
@@ -1644,6 +1661,7 @@ type nonrec pull_request_event_type =
   | PULL_REQUEST_SOURCE_REFERENCE_UPDATED [@ocaml.doc ""]
   | PULL_REQUEST_STATUS_CHANGED [@ocaml.doc ""]
   | PULL_REQUEST_CREATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec event_date = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
@@ -1682,7 +1700,11 @@ type nonrec approval_state_changed_event_metadata = {
 }
 [@@ocaml.doc "Returns information about a change in the approval state for a pull request."]
 
-type nonrec override_status = REVOKE [@ocaml.doc ""] | OVERRIDE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec override_status =
+  | REVOKE [@ocaml.doc ""]
+  | OVERRIDE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec approval_rule_overridden_event_metadata = {
   override_status : override_status option; [@ocaml.doc "The status of the override event."]
@@ -1972,7 +1994,11 @@ type nonrec invalid_override_status_exception = {
 
 type nonrec overridden = bool [@@ocaml.doc ""]
 
-type nonrec order_enum = DESCENDING [@ocaml.doc ""] | ASCENDING [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec order_enum =
+  | DESCENDING [@ocaml.doc ""]
+  | ASCENDING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec operation_not_allowed_exception = {
   message : message option; [@ocaml.doc "Any message associated with the exception."]
@@ -1984,6 +2010,7 @@ type nonrec object_type_enum =
   | GIT_LINK [@ocaml.doc ""]
   | DIRECTORY [@ocaml.doc ""]
   | FILE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec object_types = {
@@ -2046,6 +2073,7 @@ type nonrec merge_pull_request_by_three_way_output = {
 type nonrec conflict_detail_level_type_enum =
   | LINE_LEVEL [@ocaml.doc ""]
   | FILE_LEVEL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec conflict_resolution_strategy_type_enum =
@@ -2053,6 +2081,7 @@ type nonrec conflict_resolution_strategy_type_enum =
   | ACCEPT_DESTINATION [@ocaml.doc ""]
   | ACCEPT_SOURCE [@ocaml.doc ""]
   | NONE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec keep_empty_folders = bool [@@ocaml.doc ""]
@@ -2262,6 +2291,7 @@ type nonrec change_type_enum =
   | DELETED [@ocaml.doc ""]
   | MODIFIED [@ocaml.doc ""]
   | ADDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec merge_operations = {
@@ -4172,6 +4202,7 @@ type nonrec batch_get_repositories_error_code_enum =
   | ENCRYPTION_KEY_DISABLED_EXCEPTION [@ocaml.doc ""]
   | ENCRYPTION_KEY_ACCESS_DENIED_EXCEPTION [@ocaml.doc ""]
   | ENCRYPTION_INTEGRITY_CHECKS_FAILED_EXCEPTION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec batch_get_repositories_error = {

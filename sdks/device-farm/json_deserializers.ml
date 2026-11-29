@@ -84,7 +84,7 @@ let upload_type_of_yojson (tree : t) path =
     | `String "WEB_APP" -> WEB_APP
     | `String "IOS_APP" -> IOS_APP
     | `String "ANDROID_APP" -> ANDROID_APP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UploadType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UploadType")
      : upload_type)
     : upload_type)
@@ -95,7 +95,7 @@ let upload_status_of_yojson (tree : t) path =
     | `String "SUCCEEDED" -> SUCCEEDED
     | `String "PROCESSING" -> PROCESSING
     | `String "INITIALIZED" -> INITIALIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UploadStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UploadStatus")
      : upload_status)
     : upload_status)
@@ -109,7 +109,7 @@ let upload_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIVATE" -> PRIVATE
     | `String "CURATED" -> CURATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "UploadCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "UploadCategory")
      : upload_category)
     : upload_category)
@@ -325,7 +325,7 @@ let network_profile_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIVATE" -> PRIVATE
     | `String "CURATED" -> CURATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "NetworkProfileType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "NetworkProfileType")
      : network_profile_type)
     : network_profile_type)
@@ -437,7 +437,7 @@ let device_pool_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "PRIVATE" -> PRIVATE
     | `String "CURATED" -> CURATED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DevicePoolType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DevicePoolType")
      : device_pool_type)
     : device_pool_type)
@@ -457,7 +457,7 @@ let device_attribute_of_yojson (tree : t) path =
     | `String "FORM_FACTOR" -> FORM_FACTOR
     | `String "PLATFORM" -> PLATFORM
     | `String "ARN" -> ARN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeviceAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeviceAttribute")
      : device_attribute)
     : device_attribute)
@@ -472,7 +472,7 @@ let rule_operator_of_yojson (tree : t) path =
     | `String "LESS_THAN_OR_EQUALS" -> LESS_THAN_OR_EQUALS
     | `String "LESS_THAN" -> LESS_THAN
     | `String "EQUALS" -> EQUALS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RuleOperator" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RuleOperator")
      : rule_operator)
     : rule_operator)
@@ -527,7 +527,7 @@ let instance_status_of_yojson (tree : t) path =
     | `String "AVAILABLE" -> AVAILABLE
     | `String "PREPARING" -> PREPARING
     | `String "IN_USE" -> IN_USE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceStatus")
      : instance_status)
     : instance_status)
@@ -602,7 +602,7 @@ let device_form_factor_of_yojson (tree : t) path =
   ((match tree with
     | `String "TABLET" -> TABLET
     | `String "PHONE" -> PHONE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeviceFormFactor" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeviceFormFactor")
      : device_form_factor)
     : device_form_factor)
@@ -611,7 +611,7 @@ let device_platform_of_yojson (tree : t) path =
   ((match tree with
     | `String "IOS" -> IOS
     | `String "ANDROID" -> ANDROID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DevicePlatform" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DevicePlatform")
      : device_platform)
     : device_platform)
@@ -643,7 +643,7 @@ let device_availability_of_yojson (tree : t) path =
     | `String "AVAILABLE" -> AVAILABLE
     | `String "BUSY" -> BUSY
     | `String "TEMPORARY_NOT_AVAILABLE" -> TEMPORARY_NOT_AVAILABLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "DeviceAvailability" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeviceAvailability")
      : device_availability)
     : device_availability)
@@ -688,7 +688,7 @@ let execution_result_of_yojson (tree : t) path =
     | `String "WARNED" -> WARNED
     | `String "PASSED" -> PASSED
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionResult" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionResult")
      : execution_result)
     : execution_result)
@@ -758,7 +758,7 @@ let test_type_of_yojson (tree : t) path =
     | `String "APPIUM_JAVA_TESTNG" -> APPIUM_JAVA_TESTNG
     | `String "APPIUM_JAVA_JUNIT" -> APPIUM_JAVA_JUNIT
     | `String "BUILTIN_FUZZ" -> BUILTIN_FUZZ
-    | `String value -> raise (deserialize_unknown_enum_value_error path "TestType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestType")
      : test_type)
     : test_type)
@@ -774,7 +774,7 @@ let execution_status_of_yojson (tree : t) path =
     | `String "PENDING_DEVICE" -> PENDING_DEVICE
     | `String "PENDING_CONCURRENCY" -> PENDING_CONCURRNECY
     | `String "PENDING" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionStatus")
      : execution_status)
     : execution_status)
@@ -831,8 +831,7 @@ let test_grid_session_status_of_yojson (tree : t) path =
     | `String "ERRORED" -> ERRORED
     | `String "CLOSED" -> CLOSED
     | `String "ACTIVE" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TestGridSessionStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestGridSessionStatus")
      : test_grid_session_status)
     : test_grid_session_status)
@@ -858,8 +857,7 @@ let test_grid_session_artifact_type_of_yojson (tree : t) path =
     | `String "SELENIUM_LOG" -> SELENIUM_LOG
     | `String "VIDEO" -> VIDEO
     | `String "UNKNOWN" -> UNKNOWN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TestGridSessionArtifactType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestGridSessionArtifactType")
      : test_grid_session_artifact_type)
     : test_grid_session_artifact_type)
@@ -883,8 +881,7 @@ let test_grid_session_artifact_category_of_yojson (tree : t) path =
   ((match tree with
     | `String "LOG" -> LOG
     | `String "VIDEO" -> VIDEO
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "TestGridSessionArtifactCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "TestGridSessionArtifactCategory")
      : test_grid_session_artifact_category)
     : test_grid_session_artifact_category)
@@ -961,7 +958,7 @@ let billing_method_of_yojson (tree : t) path =
   ((match tree with
     | `String "UNMETERED" -> UNMETERED
     | `String "METERED" -> METERED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "BillingMethod" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "BillingMethod")
      : billing_method)
     : billing_method)
@@ -981,7 +978,7 @@ let execution_result_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "VPC_ENDPOINT_SETUP_FAILED" -> VPC_ENDPOINT_SETUP_FAILED
     | `String "PARSING_FAILED" -> PARSING_FAILED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExecutionResultCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExecutionResultCode")
      : execution_result_code)
     : execution_result_code)
@@ -1035,8 +1032,7 @@ let device_filter_attribute_of_yojson (tree : t) path =
     | `String "OS_VERSION" -> OS_VERSION
     | `String "PLATFORM" -> PLATFORM
     | `String "ARN" -> ARN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "DeviceFilterAttribute" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "DeviceFilterAttribute")
      : device_filter_attribute)
     : device_filter_attribute)
@@ -1047,8 +1043,14 @@ let device_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      values = value_for_key_or ~default:[] device_filter_values_of_yojson "values" _list path;
-     operator = value_for_key rule_operator_of_yojson "operator" _list path;
-     attribute = value_for_key device_filter_attribute_of_yojson "attribute" _list path;
+     operator =
+       value_for_key_or
+         ~default:(Unknown_value "" : rule_operator)
+         rule_operator_of_yojson "operator" _list path;
+     attribute =
+       value_for_key_or
+         ~default:(Unknown_value "" : device_filter_attribute)
+         device_filter_attribute_of_yojson "attribute" _list path;
    }
     : device_filter)
 
@@ -1141,7 +1143,7 @@ let interaction_mode_of_yojson (tree : t) path =
     | `String "VIDEO_ONLY" -> VIDEO_ONLY
     | `String "NO_VIDEO" -> NO_VIDEO
     | `String "INTERACTIVE" -> INTERACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InteractionMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InteractionMode")
      : interaction_mode)
     : interaction_mode)
@@ -1248,7 +1250,10 @@ let schedule_run_test_of_yojson tree path =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "testSpecArn") _list path;
      test_package_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "testPackageArn") _list path;
-     type_ = value_for_key test_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : test_type)
+         test_type_of_yojson "type" _list path;
    }
     : schedule_run_test)
 
@@ -1337,7 +1342,18 @@ let schedule_run_request_of_yojson tree path =
        option_of_yojson
          (value_for_key schedule_run_configuration_of_yojson "configuration")
          _list path;
-     test = value_for_key schedule_run_test_of_yojson "test" _list path;
+     test =
+       value_for_key_or
+         ~default:
+           ({
+              parameters = None;
+              filter = None;
+              test_spec_arn = None;
+              test_package_arn = None;
+              type_ = (Unknown_value "" : test_type);
+            }
+             : schedule_run_test)
+         schedule_run_test_of_yojson "test" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
      device_selection_configuration =
        option_of_yojson
@@ -1375,7 +1391,7 @@ let sample_type_of_yojson (tree : t) path =
     | `String "THREADS" -> THREADS
     | `String "MEMORY" -> MEMORY
     | `String "CPU" -> CPU
-    | `String value -> raise (deserialize_unknown_enum_value_error path "SampleType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SampleType")
      : sample_type)
     : sample_type)
@@ -1398,8 +1414,7 @@ let offering_transaction_type_of_yojson (tree : t) path =
     | `String "SYSTEM" -> SYSTEM
     | `String "RENEW" -> RENEW
     | `String "PURCHASE" -> PURCHASE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "OfferingTransactionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OfferingTransactionType")
      : offering_transaction_type)
     : offering_transaction_type)
@@ -1409,7 +1424,7 @@ let offering_identifier_of_yojson = string_of_yojson
 let offering_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RECURRING" -> RECURRING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OfferingType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OfferingType")
      : offering_type)
     : offering_type)
@@ -1417,7 +1432,7 @@ let offering_type_of_yojson (tree : t) path =
 let currency_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "USD" -> USD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "CurrencyCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrencyCode")
      : currency_code)
     : currency_code)
@@ -1434,8 +1449,7 @@ let monetary_amount_of_yojson tree path =
 let recurring_charge_frequency_of_yojson (tree : t) path =
   ((match tree with
     | `String "MONTHLY" -> MONTHLY
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecurringChargeFrequency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecurringChargeFrequency")
      : recurring_charge_frequency)
     : recurring_charge_frequency)
@@ -2008,7 +2022,7 @@ let artifact_type_of_yojson (tree : t) path =
     | `String "DEVICE_LOG" -> DEVICE_LOG
     | `String "SCREENSHOT" -> SCREENSHOT
     | `String "UNKNOWN" -> UNKNOWN
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ArtifactType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArtifactType")
      : artifact_type)
     : artifact_type)
@@ -2039,7 +2053,7 @@ let artifact_category_of_yojson (tree : t) path =
     | `String "LOG" -> LOG
     | `String "FILE" -> FILE
     | `String "SCREENSHOT" -> SCREENSHOT
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ArtifactCategory" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ArtifactCategory")
      : artifact_category)
     : artifact_category)
@@ -2048,7 +2062,10 @@ let list_artifacts_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     type_ = value_for_key artifact_category_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : artifact_category)
+         artifact_category_of_yojson "type" _list path;
      arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_artifacts_request)
@@ -2481,7 +2498,10 @@ let create_upload_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      content_type = option_of_yojson (value_for_key content_type_of_yojson "contentType") _list path;
-     type_ = value_for_key upload_type_of_yojson "type" _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : upload_type)
+         upload_type_of_yojson "type" _list path;
      name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
      project_arn =
        value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;

@@ -6,6 +6,7 @@ let workflow_target_action_to_yojson (x : workflow_target_action) =
   | POST_RECOVERY -> `String "postRecovery"
   | DEACTIVATE -> `String "deactivate"
   | ACTIVATE -> `String "activate"
+  | Unknown_value v -> `String v
 
 let step_name_to_yojson = string_to_yojson
 let iam_role_arn_to_yojson = string_to_yojson
@@ -28,9 +29,10 @@ let region_to_run_in_to_yojson (x : region_to_run_in) =
   | ACTIVE_REGION -> `String "activeRegion"
   | DEACTIVATING_REGION -> `String "deactivatingRegion"
   | ACTIVATING_REGION -> `String "activatingRegion"
+  | Unknown_value v -> `String v
 
 let lambda_ungraceful_behavior_to_yojson (x : lambda_ungraceful_behavior) =
-  match x with SKIP -> `String "skip"
+  match x with SKIP -> `String "skip" | Unknown_value v -> `String v
 
 let lambda_ungraceful_to_yojson (x : lambda_ungraceful) =
   assoc_to_yojson [ ("behavior", option_to_yojson lambda_ungraceful_behavior_to_yojson x.behavior) ]
@@ -73,6 +75,7 @@ let ec2_asg_capacity_monitoring_approach_to_yojson (x : ec2_asg_capacity_monitor
   match x with
   | AUTOSCALING_MAX_IN_LAST_24_HOURS -> `String "autoscalingMaxInLast24Hours"
   | SAMPLED_MAX_IN_LAST_24_HOURS -> `String "sampledMaxInLast24Hours"
+  | Unknown_value v -> `String v
 
 let ec2_asg_capacity_increase_configuration_to_yojson (x : ec2_asg_capacity_increase_configuration)
     =
@@ -104,7 +107,7 @@ let execution_approval_configuration_to_yojson (x : execution_approval_configura
 let routing_control_arn_to_yojson = string_to_yojson
 
 let routing_control_state_change_to_yojson (x : routing_control_state_change) =
-  match x with OFF -> `String "Off" | ON -> `String "On"
+  match x with OFF -> `String "Off" | ON -> `String "On" | Unknown_value v -> `String v
 
 let arc_routing_control_state_to_yojson (x : arc_routing_control_state) =
   assoc_to_yojson
@@ -134,10 +137,13 @@ let arc_routing_control_configuration_to_yojson (x : arc_routing_control_configu
     ]
 
 let global_aurora_default_behavior_to_yojson (x : global_aurora_default_behavior) =
-  match x with FAILOVER -> `String "failover" | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  match x with
+  | FAILOVER -> `String "failover"
+  | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  | Unknown_value v -> `String v
 
 let global_aurora_ungraceful_behavior_to_yojson (x : global_aurora_ungraceful_behavior) =
-  match x with FAILOVER -> `String "failover"
+  match x with FAILOVER -> `String "failover" | Unknown_value v -> `String v
 
 let global_aurora_ungraceful_to_yojson (x : global_aurora_ungraceful) =
   assoc_to_yojson
@@ -201,6 +207,7 @@ let ecs_capacity_monitoring_approach_to_yojson (x : ecs_capacity_monitoring_appr
   match x with
   | CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS -> `String "containerInsightsMaxInLast24Hours"
   | SAMPLED_MAX_IN_LAST_24_HOURS -> `String "sampledMaxInLast24Hours"
+  | Unknown_value v -> `String v
 
 let ecs_capacity_increase_configuration_to_yojson (x : ecs_capacity_increase_configuration) =
   assoc_to_yojson
@@ -269,7 +276,9 @@ let eks_resource_scaling_ungraceful_to_yojson (x : eks_resource_scaling_ungracef
     ]
 
 let eks_capacity_monitoring_approach_to_yojson (x : eks_capacity_monitoring_approach) =
-  match x with SAMPLED_MAX_IN_LAST_24_HOURS -> `String "sampledMaxInLast24Hours"
+  match x with
+  | SAMPLED_MAX_IN_LAST_24_HOURS -> `String "sampledMaxInLast24Hours"
+  | Unknown_value v -> `String v
 
 let eks_resource_scaling_configuration_to_yojson (x : eks_resource_scaling_configuration) =
   assoc_to_yojson
@@ -319,10 +328,13 @@ let route53_health_check_configuration_to_yojson (x : route53_health_check_confi
     ]
 
 let document_db_default_behavior_to_yojson (x : document_db_default_behavior) =
-  match x with FAILOVER -> `String "failover" | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  match x with
+  | FAILOVER -> `String "failover"
+  | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  | Unknown_value v -> `String v
 
 let document_db_ungraceful_behavior_to_yojson (x : document_db_ungraceful_behavior) =
-  match x with FAILOVER -> `String "failover"
+  match x with FAILOVER -> `String "failover" | Unknown_value v -> `String v
 
 let document_db_ungraceful_to_yojson (x : document_db_ungraceful) =
   assoc_to_yojson
@@ -379,7 +391,10 @@ let rds_create_cross_region_replica_configuration_to_yojson
     ]
 
 let event_source_mapping_action_to_yojson (x : event_source_mapping_action) =
-  match x with DISABLE -> `String "disable" | ENABLE -> `String "enable"
+  match x with
+  | DISABLE -> `String "disable"
+  | ENABLE -> `String "enable"
+  | Unknown_value v -> `String v
 
 let event_source_mapping_arn_to_yojson = string_to_yojson
 
@@ -397,7 +412,7 @@ let region_event_source_mapping_map_to_yojson tree =
 
 let lambda_event_source_mapping_ungraceful_behavior_to_yojson
     (x : lambda_event_source_mapping_ungraceful_behavior) =
-  match x with SKIP -> `String "skip"
+  match x with SKIP -> `String "skip" | Unknown_value v -> `String v
 
 let lambda_event_source_mapping_ungraceful_to_yojson (x : lambda_event_source_mapping_ungraceful) =
   assoc_to_yojson
@@ -463,10 +478,13 @@ let aurora_provisioned_scaling_configuration_to_yojson
     ]
 
 let neptune_default_behavior_to_yojson (x : neptune_default_behavior) =
-  match x with FAILOVER -> `String "failover" | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  match x with
+  | FAILOVER -> `String "failover"
+  | SWITCHOVER_ONLY -> `String "switchoverOnly"
+  | Unknown_value v -> `String v
 
 let neptune_ungraceful_behavior_to_yojson (x : neptune_ungraceful_behavior) =
-  match x with FAILOVER -> `String "failover"
+  match x with FAILOVER -> `String "failover" | Unknown_value v -> `String v
 
 let neptune_ungraceful_to_yojson (x : neptune_ungraceful) =
   assoc_to_yojson
@@ -514,6 +532,7 @@ let execution_block_type_to_yojson (x : execution_block_type) =
   | AURORA -> `String "AuroraGlobalDatabase"
   | EXECUTION_APPROVAL -> `String "ManualApproval"
   | CUSTOM_ACTION_LAMBDA -> `String "CustomActionLambda"
+  | Unknown_value v -> `String v
 
 let rec execution_block_configuration_to_yojson (x : execution_block_configuration) =
   match x with
@@ -586,6 +605,8 @@ let rec execution_block_configuration_to_yojson (x : execution_block_configurati
   | CustomActionLambdaConfig arg ->
       assoc_to_yojson
         [ ("customActionLambdaConfig", Some (custom_action_lambda_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "execution_block_configuration: Unknown_value has no value to serialise"
 
 and parallel_execution_block_configuration_to_yojson (x : parallel_execution_block_configuration) =
   assoc_to_yojson [ ("steps", Some (steps_to_yojson x.steps)) ]
@@ -617,7 +638,10 @@ let workflow_to_yojson (x : workflow) =
 let workflow_list_to_yojson tree = list_to_yojson workflow_to_yojson tree
 
 let alarm_type_to_yojson (x : alarm_type) =
-  match x with TRIGGER -> `String "trigger" | APPLICATION_HEALTH -> `String "applicationHealth"
+  match x with
+  | TRIGGER -> `String "trigger"
+  | APPLICATION_HEALTH -> `String "applicationHealth"
+  | Unknown_value v -> `String v
 
 let associated_alarm_to_yojson (x : associated_alarm) =
   assoc_to_yojson
@@ -635,7 +659,7 @@ let associated_alarm_map_to_yojson tree =
     tree
 
 let alarm_condition_to_yojson (x : alarm_condition) =
-  match x with GREEN -> `String "green" | RED -> `String "red"
+  match x with GREEN -> `String "green" | RED -> `String "red" | Unknown_value v -> `String v
 
 let trigger_condition_to_yojson (x : trigger_condition) =
   assoc_to_yojson
@@ -676,6 +700,8 @@ let report_output_configuration_to_yojson (x : report_output_configuration) =
   match x with
   | S3Configuration arg ->
       assoc_to_yojson [ ("s3Configuration", Some (s3_report_output_configuration_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "report_output_configuration: Unknown_value has no value to serialise"
 
 let report_output_list_to_yojson tree = list_to_yojson report_output_configuration_to_yojson tree
 
@@ -687,7 +713,10 @@ let plan_name_to_yojson = string_to_yojson
 let region_list_to_yojson tree = list_to_yojson region_to_yojson tree
 
 let recovery_approach_to_yojson (x : recovery_approach) =
-  match x with ACTIVE_PASSIVE -> `String "activePassive" | ACTIVE_ACTIVE -> `String "activeActive"
+  match x with
+  | ACTIVE_PASSIVE -> `String "activePassive"
+  | ACTIVE_ACTIVE -> `String "activeActive"
+  | Unknown_value v -> `String v
 
 let plan_to_yojson (x : plan) =
   assoc_to_yojson
@@ -738,7 +767,10 @@ let execution_id_to_yojson = string_to_yojson
 let execution_comment_to_yojson = string_to_yojson
 
 let update_plan_execution_step_action_to_yojson (x : update_plan_execution_step_action) =
-  match x with SKIP -> `String "skip" | SWITCH_TO_UNGRACEFUL -> `String "switchToUngraceful"
+  match x with
+  | SKIP -> `String "skip"
+  | SWITCH_TO_UNGRACEFUL -> `String "switchToUngraceful"
+  | Unknown_value v -> `String v
 
 let update_plan_execution_step_request_to_yojson (x : update_plan_execution_step_request) =
   assoc_to_yojson
@@ -766,6 +798,7 @@ let update_plan_execution_action_to_yojson (x : update_plan_execution_action) =
   | PAUSE -> `String "pause"
   | SWITCH_TO_UNGRACEFUL -> `String "switchToUngraceful"
   | SWITCH_TO_GRACEFUL -> `String "switchToGraceful"
+  | Unknown_value v -> `String v
 
 let update_plan_execution_request_to_yojson (x : update_plan_execution_request) =
   assoc_to_yojson
@@ -812,9 +845,13 @@ let step_status_to_yojson (x : step_status) =
   | FAILED -> `String "failed"
   | RUNNING -> `String "running"
   | NOT_STARTED -> `String "notStarted"
+  | Unknown_value v -> `String v
 
 let execution_mode_to_yojson (x : execution_mode) =
-  match x with UNGRACEFUL -> `String "ungraceful" | GRACEFUL -> `String "graceful"
+  match x with
+  | UNGRACEFUL -> `String "ungraceful"
+  | GRACEFUL -> `String "graceful"
+  | Unknown_value v -> `String v
 
 let step_state_to_yojson (x : step_state) =
   assoc_to_yojson
@@ -852,6 +889,7 @@ let execution_action_to_yojson (x : execution_action) =
   | POST_RECOVERY -> `String "postRecovery"
   | DEACTIVATE -> `String "deactivate"
   | ACTIVATE -> `String "activate"
+  | Unknown_value v -> `String v
 
 let recovery_execution_id_to_yojson = string_to_yojson
 
@@ -886,6 +924,7 @@ let route53_health_check_status_to_yojson (x : route53_health_check_status) =
   | UNKNOWN -> `String "unknown"
   | UNHEALTHY -> `String "unhealthy"
   | HEALTHY -> `String "healthy"
+  | Unknown_value v -> `String v
 
 let route53_health_check_id_to_yojson = string_to_yojson
 
@@ -905,7 +944,10 @@ let resources_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
 let resource_warning_status_to_yojson (x : resource_warning_status) =
-  match x with RESOLVED -> `String "resolved" | ACTIVE -> `String "active"
+  match x with
+  | RESOLVED -> `String "resolved"
+  | ACTIVE -> `String "active"
+  | Unknown_value v -> `String v
 
 let minimal_workflow_to_yojson (x : minimal_workflow) =
   assoc_to_yojson
@@ -937,6 +979,7 @@ let failed_report_error_code_to_yojson (x : failed_report_error_code) =
   | CONFIGURATION_ERROR -> `String "configurationError"
   | INVALID_RESOURCE -> `String "invalidResource"
   | INSUFFICIENT_PERMISSIONS -> `String "insufficientPermissions"
+  | Unknown_value v -> `String v
 
 let failed_report_output_to_yojson (x : failed_report_output) =
   assoc_to_yojson
@@ -952,6 +995,7 @@ let report_output_to_yojson (x : report_output) =
       assoc_to_yojson [ ("failedReportOutput", Some (failed_report_output_to_yojson arg)) ]
   | S3ReportOutput arg ->
       assoc_to_yojson [ ("s3ReportOutput", Some (s3_report_output_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "report_output: Unknown_value has no value to serialise"
 
 let plan_warnings_to_yojson tree = list_to_yojson resource_warning_to_yojson tree
 
@@ -1065,6 +1109,7 @@ let execution_state_to_yojson (x : execution_state) =
   | PAUSED_BY_OPERATOR -> `String "pausedByOperator"
   | PAUSED_BY_FAILED_STEP -> `String "pausedByFailedStep"
   | IN_PROGRESS -> `String "inProgress"
+  | Unknown_value v -> `String v
 
 let duration_to_yojson = string_to_yojson
 
@@ -1148,6 +1193,7 @@ let execution_event_type_to_yojson (x : execution_event_type) =
   | EXECUTION_STARTED -> `String "executionStarted"
   | EXECUTION_PENDING -> `String "executionPending"
   | UNKNOWN -> `String "unknown"
+  | Unknown_value v -> `String v
 
 let execution_event_to_yojson (x : execution_event) =
   assoc_to_yojson
@@ -1266,6 +1312,7 @@ let evaluation_status_to_yojson (x : evaluation_status) =
   | PENDING_EVALUATION -> `String "pendingEvaluation"
   | ACTION_REQUIRED -> `String "actionRequired"
   | PASSED -> `String "passed"
+  | Unknown_value v -> `String v
 
 let get_plan_evaluation_status_response_to_yojson (x : get_plan_evaluation_status_response) =
   assoc_to_yojson
@@ -1332,7 +1379,10 @@ let cancel_plan_execution_request_to_yojson (x : cancel_plan_execution_request) 
 let approve_plan_execution_step_response_to_yojson = unit_to_yojson
 
 let approval_to_yojson (x : approval) =
-  match x with DECLINE -> `String "decline" | APPROVE -> `String "approve"
+  match x with
+  | DECLINE -> `String "decline"
+  | APPROVE -> `String "approve"
+  | Unknown_value v -> `String v
 
 let approve_plan_execution_step_request_to_yojson (x : approve_plan_execution_step_request) =
   assoc_to_yojson

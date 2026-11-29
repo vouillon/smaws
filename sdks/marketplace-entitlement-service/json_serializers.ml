@@ -61,6 +61,7 @@ let get_entitlement_filter_name_to_yojson (x : get_entitlement_filter_name) =
   | CUSTOMER_AWS_ACCOUNT_ID -> `String "CUSTOMER_AWS_ACCOUNT_ID"
   | DIMENSION -> `String "DIMENSION"
   | CUSTOMER_IDENTIFIER -> `String "CUSTOMER_IDENTIFIER"
+  | Unknown_value v -> `String v
 
 let get_entitlement_filters_to_yojson tree =
   map_to_yojson get_entitlement_filter_name_to_yojson filter_value_list_to_yojson tree

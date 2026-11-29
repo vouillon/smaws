@@ -2,13 +2,19 @@ open Smaws_Lib.Json.SerializeHelpers
 open Types
 
 let rs_to_yojson (x : rs) =
-  match x with SINGLE_REGION -> `String "SINGLE_REGION" | MULTI_REGION -> `String "MULTI_REGION"
+  match x with
+  | SINGLE_REGION -> `String "SINGLE_REGION"
+  | MULTI_REGION -> `String "MULTI_REGION"
+  | Unknown_value v -> `String v
 
 let region_to_yojson = string_to_yojson
 let kms_key_ar_n_to_yojson = string_to_yojson
 
 let warm_throughput_status_to_yojson (x : warm_throughput_status) =
-  match x with AVAILABLE -> `String "AVAILABLE" | UPDATING -> `String "UPDATING"
+  match x with
+  | AVAILABLE -> `String "AVAILABLE"
+  | UPDATING -> `String "UPDATING"
+  | Unknown_value v -> `String v
 
 let warm_throughput_specification_summary_to_yojson (x : warm_throughput_specification_summary) =
   assoc_to_yojson
@@ -37,6 +43,7 @@ let view_type_to_yojson (x : view_type) =
   | OLD_IMAGE -> `String "OLD_IMAGE"
   | KEYS_ONLY -> `String "KEYS_ONLY"
   | NEW_AND_OLD_IMAGES -> `String "NEW_AND_OLD_IMAGES"
+  | Unknown_value v -> `String v
 
 let validation_exception_to_yojson (x : validation_exception) =
   assoc_to_yojson
@@ -63,7 +70,10 @@ let column_definition_to_yojson (x : column_definition) =
 let column_definition_list_to_yojson tree = list_to_yojson column_definition_to_yojson tree
 
 let throughput_mode_to_yojson (x : throughput_mode) =
-  match x with PAY_PER_REQUEST -> `String "PAY_PER_REQUEST" | PROVISIONED -> `String "PROVISIONED"
+  match x with
+  | PAY_PER_REQUEST -> `String "PAY_PER_REQUEST"
+  | PROVISIONED -> `String "PROVISIONED"
+  | Unknown_value v -> `String v
 
 let capacity_units_to_yojson = long_to_yojson
 
@@ -79,6 +89,7 @@ let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | CUSTOMER_MANAGED_KMS_KEY -> `String "CUSTOMER_MANAGED_KMS_KEY"
   | AWS_OWNED_KMS_KEY -> `String "AWS_OWNED_KMS_KEY"
+  | Unknown_value v -> `String v
 
 let encryption_specification_to_yojson (x : encryption_specification) =
   assoc_to_yojson
@@ -88,13 +99,16 @@ let encryption_specification_to_yojson (x : encryption_specification) =
     ]
 
 let point_in_time_recovery_status_to_yojson (x : point_in_time_recovery_status) =
-  match x with ENABLED -> `String "ENABLED" | DISABLED -> `String "DISABLED"
+  match x with
+  | ENABLED -> `String "ENABLED"
+  | DISABLED -> `String "DISABLED"
+  | Unknown_value v -> `String v
 
 let point_in_time_recovery_to_yojson (x : point_in_time_recovery) =
   assoc_to_yojson [ ("status", Some (point_in_time_recovery_status_to_yojson x.status)) ]
 
 let time_to_live_status_to_yojson (x : time_to_live_status) =
-  match x with ENABLED -> `String "ENABLED"
+  match x with ENABLED -> `String "ENABLED" | Unknown_value v -> `String v
 
 let time_to_live_to_yojson (x : time_to_live) =
   assoc_to_yojson [ ("status", Some (time_to_live_status_to_yojson x.status)) ]
@@ -102,7 +116,7 @@ let time_to_live_to_yojson (x : time_to_live) =
 let default_time_to_live_to_yojson = int_to_yojson
 
 let client_side_timestamps_status_to_yojson (x : client_side_timestamps_status) =
-  match x with ENABLED -> `String "ENABLED"
+  match x with ENABLED -> `String "ENABLED" | Unknown_value v -> `String v
 
 let client_side_timestamps_to_yojson (x : client_side_timestamps) =
   assoc_to_yojson [ ("status", Some (client_side_timestamps_status_to_yojson x.status)) ]
@@ -164,6 +178,7 @@ let cdc_status_to_yojson (x : cdc_status) =
   | ENABLING -> `String "ENABLING"
   | DISABLED -> `String "DISABLED"
   | DISABLING -> `String "DISABLING"
+  | Unknown_value v -> `String v
 
 let tag_key_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
@@ -175,7 +190,7 @@ let tag_to_yojson (x : tag) =
 let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
 
 let cdc_propagate_tags_to_yojson (x : cdc_propagate_tags) =
-  match x with TABLE -> `String "TABLE" | NONE -> `String "NONE"
+  match x with TABLE -> `String "TABLE" | NONE -> `String "NONE" | Unknown_value v -> `String v
 
 let cdc_specification_to_yojson (x : cdc_specification) =
   assoc_to_yojson
@@ -279,6 +294,7 @@ let type_status_to_yojson (x : type_status) =
   | CREATING -> `String "CREATING"
   | DELETING -> `String "DELETING"
   | RESTORING -> `String "RESTORING"
+  | Unknown_value v -> `String v
 
 let type_name_to_yojson = string_to_yojson
 let type_name_list_to_yojson tree = list_to_yojson type_name_to_yojson tree
@@ -313,6 +329,7 @@ let table_status_to_yojson (x : table_status) =
   | DELETED -> `String "DELETED"
   | RESTORING -> `String "RESTORING"
   | INACCESSIBLE_ENCRYPTION_CREDENTIALS -> `String "INACCESSIBLE_ENCRYPTION_CREDENTIALS"
+  | Unknown_value v -> `String v
 
 let table_name_list_to_yojson tree = list_to_yojson table_name_to_yojson tree
 let stream_arn_to_yojson = string_to_yojson
@@ -323,7 +340,7 @@ let static_column_to_yojson (x : static_column) =
 let static_column_list_to_yojson tree = list_to_yojson static_column_to_yojson tree
 
 let sort_order_to_yojson (x : sort_order) =
-  match x with ASC -> `String "ASC" | DESC -> `String "DESC"
+  match x with ASC -> `String "ASC" | DESC -> `String "DESC" | Unknown_value v -> `String v
 
 let partition_key_to_yojson (x : partition_key) =
   assoc_to_yojson [ ("name", Some (generic_string_to_yojson x.name)) ]
@@ -378,6 +395,7 @@ let keyspace_status_to_yojson (x : keyspace_status) =
   | CREATING -> `String "CREATING"
   | UPDATING -> `String "UPDATING"
   | DELETING -> `String "DELETING"
+  | Unknown_value v -> `String v
 
 let replication_group_status_to_yojson (x : replication_group_status) =
   assoc_to_yojson

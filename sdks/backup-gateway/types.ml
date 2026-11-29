@@ -234,6 +234,7 @@ type nonrec sync_metadata_status =
   | FAILED [@ocaml.doc ""]
   | PARTIALLY_FAILED [@ocaml.doc ""]
   | SUCCEEDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec start_virtual_machines_metadata_sync_output = {
@@ -431,6 +432,7 @@ type nonrec hypervisor_state =
   | ONLINE [@ocaml.doc ""]
   | OFFLINE [@ocaml.doc ""]
   | ERROR [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec hypervisor = {
@@ -478,7 +480,10 @@ type nonrec list_hypervisors_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec gateway_type = BACKUP_VM [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec gateway_type =
+  | BACKUP_VM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec hypervisor_id = string [@@ocaml.doc ""]
 

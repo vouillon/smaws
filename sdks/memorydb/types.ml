@@ -23,6 +23,7 @@ type nonrec authentication_type =
   | IAM [@ocaml.doc ""]
   | NO_PASSWORD [@ocaml.doc ""]
   | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec integer_optional = int [@@ocaml.doc ""]
@@ -63,7 +64,10 @@ type nonrec user_already_exists_fault = { message : exception_message option [@o
 type nonrec update_user_response = { user : user option [@ocaml.doc "The updated user"] }
 [@@ocaml.doc ""]
 
-type nonrec input_authentication_type = IAM [@ocaml.doc ""] | PASSWORD [@ocaml.doc ""]
+type nonrec input_authentication_type =
+  | IAM [@ocaml.doc ""]
+  | PASSWORD [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec password_list_input = string_ list [@@ocaml.doc ""]
@@ -115,6 +119,7 @@ type nonrec network_type =
   | DUAL_STACK [@ocaml.doc ""]
   | IPV6 [@ocaml.doc ""]
   | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec network_type_list = network_type list [@@ocaml.doc ""]
@@ -191,7 +196,10 @@ type nonrec service_linked_role_not_found_fault = {
 type nonrec invalid_subnet = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc "The specified subnet is not valid."]
 
-type nonrec update_strategy = UNCOORDINATED [@ocaml.doc ""] | COORDINATED [@ocaml.doc ""]
+type nonrec update_strategy =
+  | UNCOORDINATED [@ocaml.doc ""]
+  | COORDINATED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec parameter_group = {
@@ -340,6 +348,7 @@ type nonrec service_update_status =
   | COMPLETE [@ocaml.doc ""]
   | IN_PROGRESS [@ocaml.doc ""]
   | NOT_APPLIED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec pending_modified_service_update = {
@@ -402,7 +411,11 @@ type nonrec shard = {
 
 type nonrec shard_list = shard list [@@ocaml.doc ""]
 
-type nonrec az_status = MultiAZ [@ocaml.doc ""] | SingleAZ [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec az_status =
+  | MultiAZ [@ocaml.doc ""]
+  | SingleAZ [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec security_group_membership = {
   status : string_ option;
@@ -415,9 +428,17 @@ type nonrec security_group_membership = {
 
 type nonrec security_group_membership_list = security_group_membership list [@@ocaml.doc ""]
 
-type nonrec data_tiering_status = FALSE [@ocaml.doc ""] | TRUE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec data_tiering_status =
+  | FALSE [@ocaml.doc ""]
+  | TRUE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
-type nonrec ip_discovery = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec ip_discovery =
+  | IPV6 [@ocaml.doc ""]
+  | IPV4 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec cluster = {
   ip_discovery : ip_discovery option;
@@ -764,6 +785,7 @@ type nonrec source_type =
   | Subnet_group [@ocaml.doc ""]
   | Parameter_group [@ocaml.doc ""]
   | Node [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
 type nonrec snapshot_quota_exceeded_fault = { message : exception_message option [@ocaml.doc ""] }
@@ -854,7 +876,10 @@ type nonrec snapshot_already_exists_fault = { message : exception_message option
 type nonrec shard_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc "The specified shard does not exist."]
 
-type nonrec service_update_type = SECURITY_UPDATE [@ocaml.doc ""] [@@ocaml.doc ""]
+type nonrec service_update_type =
+  | SECURITY_UPDATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
 
 type nonrec service_update_status_list = service_update_status list [@@ocaml.doc ""]
 

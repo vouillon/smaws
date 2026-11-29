@@ -180,8 +180,7 @@ let rescore_execution_plan_status_of_yojson (tree : t) path =
     | `String "ACTIVE" -> ACTIVE
     | `String "UPDATING" -> UPDATING
     | `String "CREATING" -> CREATING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RescoreExecutionPlanStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RescoreExecutionPlanStatus")
      : rescore_execution_plan_status)
     : rescore_execution_plan_status)

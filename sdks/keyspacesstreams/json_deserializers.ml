@@ -7,8 +7,7 @@ let validation_exception_type_of_yojson (tree : t) path =
     | `String "ExpiredIterator" -> ExpiredIterator
     | `String "TrimmedDataAccess" -> TrimmedDataAccess
     | `String "InvalidFormat" -> InvalidFormat
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ValidationExceptionType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionType")
      : validation_exception_type)
     : validation_exception_type)
@@ -43,7 +42,7 @@ let stream_view_type_of_yojson (tree : t) path =
     | `String "NEW_AND_OLD_IMAGES" -> NEW_AND_OLD_IMAGES
     | `String "OLD_IMAGE" -> OLD_IMAGE
     | `String "NEW_IMAGE" -> NEW_IMAGE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StreamViewType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamViewType")
      : stream_view_type)
     : stream_view_type)
@@ -54,7 +53,7 @@ let stream_status_of_yojson (tree : t) path =
     | `String "DISABLING" -> DISABLING
     | `String "ENABLED" -> ENABLED
     | `String "ENABLING" -> ENABLING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "StreamStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "StreamStatus")
      : stream_status)
     : stream_status)
@@ -83,7 +82,7 @@ let shard_iterator_type_of_yojson (tree : t) path =
     | `String "AT_SEQUENCE_NUMBER" -> AT_SEQUENCE_NUMBER
     | `String "LATEST" -> LATEST
     | `String "TRIM_HORIZON" -> TRIM_HORIZON
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShardIteratorType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShardIteratorType")
      : shard_iterator_type)
     : shard_iterator_type)
@@ -96,7 +95,7 @@ let shard_id_list_of_yojson tree path = list_of_yojson shard_id_of_yojson tree p
 let shard_filter_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CHILD_SHARDS" -> CHILD_SHARDS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ShardFilterType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ShardFilterType")
      : shard_filter_type)
     : shard_filter_type)
@@ -155,7 +154,7 @@ let origin_type_of_yojson (tree : t) path =
     | `String "TTL" -> TTL
     | `String "REPLICATION" -> REPLICATION
     | `String "USER" -> USER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "OriginType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "OriginType")
      : origin_type)
     : origin_type)
@@ -229,7 +228,7 @@ and keyspaces_cell_value_of_yojson (tree : t) path =
    | "blobT" -> BlobT (Smaws_Lib.Smithy_api.Json_deserializers.blob_of_yojson value_ path)
    | "bigintT" -> BigintT (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
    | "asciiT" -> AsciiT (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
-   | _ as unknown -> raise (deserialize_unknown_enum_value_error path "KeyspacesCellValue" unknown)
+   | unknown -> Unknown_value unknown
     : keyspaces_cell_value)
 
 and keyspaces_udt_map_of_yojson tree path =
@@ -331,8 +330,14 @@ let get_stream_output_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          date_of_yojson "creationRequestDateTime" _list path;
-     stream_view_type = value_for_key stream_view_type_of_yojson "streamViewType" _list path;
-     stream_status = value_for_key stream_status_of_yojson "streamStatus" _list path;
+     stream_view_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : stream_view_type)
+         stream_view_type_of_yojson "streamViewType" _list path;
+     stream_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : stream_status)
+         stream_status_of_yojson "streamStatus" _list path;
      stream_label =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "streamLabel" _list path;
@@ -367,7 +372,9 @@ let get_shard_iterator_input_of_yojson tree path =
      sequence_number =
        option_of_yojson (value_for_key sequence_number_of_yojson "sequenceNumber") _list path;
      shard_iterator_type =
-       value_for_key shard_iterator_type_of_yojson "shardIteratorType" _list path;
+       value_for_key_or
+         ~default:(Unknown_value "" : shard_iterator_type)
+         shard_iterator_type_of_yojson "shardIteratorType" _list path;
      shard_id = value_for_key_or ~default:"" shard_id_of_yojson "shardId" _list path;
      stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
    }
@@ -377,7 +384,7 @@ let iterator_position_of_yojson (tree : t) path =
   ((match tree with
     | `String "BEHIND_TIP" -> BEHIND_TIP
     | `String "AT_TIP" -> AT_TIP
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IteratorPosition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IteratorPosition")
      : iterator_position)
     : iterator_position)

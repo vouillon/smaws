@@ -38,7 +38,7 @@ let ebs_finding_of_yojson (tree : t) path =
   ((match tree with
     | `String "NotOptimized" -> NOT_OPTIMIZED
     | `String "Optimized" -> OPTIMIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EBSFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EBSFinding")
      : ebs_finding)
     : ebs_finding)
@@ -51,7 +51,7 @@ let ebs_metric_name_of_yojson (tree : t) path =
     | `String "VolumeReadBytesPerSecond" -> VOLUME_READ_BYTES_PER_SECOND
     | `String "VolumeWriteOpsPerSecond" -> VOLUME_WRITE_OPS_PER_SECOND
     | `String "VolumeReadOpsPerSecond" -> VOLUME_READ_OPS_PER_SECOND
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EBSMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EBSMetricName")
      : ebs_metric_name)
     : ebs_metric_name)
@@ -60,7 +60,7 @@ let metric_statistic_of_yojson (tree : t) path =
   ((match tree with
     | `String "Average" -> AVERAGE
     | `String "Maximum" -> MAXIMUM
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricStatistic")
      : metric_statistic)
     : metric_statistic)
@@ -88,7 +88,7 @@ let currency_of_yojson (tree : t) path =
   ((match tree with
     | `String "CNY" -> CNY
     | `String "USD" -> USD
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Currency" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Currency")
      : currency)
     : currency)
@@ -170,8 +170,7 @@ let current_performance_risk_of_yojson (tree : t) path =
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
     | `String "VeryLow" -> VERY_LOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CurrentPerformanceRisk" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CurrentPerformanceRisk")
      : current_performance_risk)
     : current_performance_risk)
@@ -181,8 +180,7 @@ let ebs_savings_estimation_mode_source_of_yojson (tree : t) path =
     | `String "CostOptimizationHub" -> COST_OPTIMIZATION_HUB
     | `String "CostExplorerRightsizing" -> COST_EXPLORER_RIGHTSIZING
     | `String "PublicPricing" -> PUBLIC_PRICING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EBSSavingsEstimationModeSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EBSSavingsEstimationModeSource")
      : ebs_savings_estimation_mode_source)
     : ebs_savings_estimation_mode_source)
@@ -202,8 +200,7 @@ let look_back_period_preference_of_yojson (tree : t) path =
     | `String "DAYS_93" -> DAYS_93
     | `String "DAYS_32" -> DAYS_32
     | `String "DAYS_14" -> DAYS_14
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LookBackPeriodPreference" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LookBackPeriodPreference")
      : look_back_period_preference)
     : look_back_period_preference)
@@ -284,8 +281,7 @@ let customizable_metric_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "MemoryUtilization" -> MEMORY_UTILIZATION
     | `String "CpuUtilization" -> CPU_UTILIZATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomizableMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomizableMetricName")
      : customizable_metric_name)
     : customizable_metric_name)
@@ -295,8 +291,7 @@ let customizable_metric_threshold_of_yojson (tree : t) path =
     | `String "P99_5" -> P99_5
     | `String "P95" -> P95
     | `String "P90" -> P90
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomizableMetricThreshold" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomizableMetricThreshold")
      : customizable_metric_threshold)
     : customizable_metric_threshold)
@@ -307,8 +302,7 @@ let customizable_metric_headroom_of_yojson (tree : t) path =
     | `String "PERCENT_10" -> PERCENT_10
     | `String "PERCENT_20" -> PERCENT_20
     | `String "PERCENT_30" -> PERCENT_30
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CustomizableMetricHeadroom" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CustomizableMetricHeadroom")
      : customizable_metric_headroom)
     : customizable_metric_headroom)
@@ -358,7 +352,7 @@ let metric_name_of_yojson (tree : t) path =
     | `String "EBS_READ_OPS_PER_SECOND" -> EBS_READ_OPS_PER_SECOND
     | `String "Memory" -> MEMORY
     | `String "Cpu" -> CPU
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricName")
      : metric_name)
     : metric_name)
@@ -381,7 +375,7 @@ let status_of_yojson (tree : t) path =
     | `String "Pending" -> PENDING
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Status" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Status")
      : status)
     : status)
@@ -406,7 +400,8 @@ let update_enrollment_status_request_of_yojson tree path =
        option_of_yojson
          (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
          _list path;
-     status = value_for_key status_of_yojson "status" _list path;
+     status =
+       value_for_key_or ~default:(Unknown_value "" : status) status_of_yojson "status" _list path;
    }
     : update_enrollment_status_request)
 
@@ -453,7 +448,7 @@ let finding_of_yojson (tree : t) path =
     | `String "Optimized" -> OPTIMIZED
     | `String "Overprovisioned" -> OVER_PROVISIONED
     | `String "Underprovisioned" -> UNDER_PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Finding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Finding")
      : finding)
     : finding)
@@ -462,7 +457,7 @@ let finding_reason_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "MemoryUnderprovisioned" -> MEMORY_UNDER_PROVISIONED
     | `String "MemoryOverprovisioned" -> MEMORY_OVER_PROVISIONED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FindingReasonCode")
      : finding_reason_code)
     : finding_reason_code)
@@ -528,8 +523,7 @@ let auto_scaling_configuration_of_yojson (tree : t) path =
   ((match tree with
     | `String "TargetTrackingScalingMemory" -> TARGET_TRACKING_SCALING_MEMORY
     | `String "TargetTrackingScalingCpu" -> TARGET_TRACKING_SCALING_CPU
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "AutoScalingConfiguration" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AutoScalingConfiguration")
      : auto_scaling_configuration)
     : auto_scaling_configuration)
@@ -561,7 +555,7 @@ let scope_name_of_yojson (tree : t) path =
     | `String "ResourceArn" -> RESOURCE_ARN
     | `String "AccountId" -> ACCOUNT_ID
     | `String "Organization" -> ORGANIZATION
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ScopeName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ScopeName")
      : scope_name)
     : scope_name)
@@ -578,8 +572,7 @@ let savings_estimation_mode_of_yojson (tree : t) path =
   ((match tree with
     | `String "BeforeDiscounts" -> BEFORE_DISCOUNTS
     | `String "AfterDiscounts" -> AFTER_DISCOUNTS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "SavingsEstimationMode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "SavingsEstimationMode")
      : savings_estimation_mode)
     : savings_estimation_mode)
@@ -620,7 +613,7 @@ let resource_type_of_yojson (tree : t) path =
     | `String "EbsVolume" -> EBS_VOLUME
     | `String "AutoScalingGroup" -> AUTO_SCALING_GROUP
     | `String "Ec2Instance" -> EC2_INSTANCE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ResourceType")
      : resource_type)
     : resource_type)
@@ -670,7 +663,7 @@ let idle_finding_of_yojson (tree : t) path =
     | `String "Unused" -> UNUSED
     | `String "Unattached" -> UNATTACHED
     | `String "Idle" -> IDLE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IdleFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdleFinding")
      : idle_finding)
     : idle_finding)
@@ -703,8 +696,7 @@ let recommendation_source_type_of_yojson (tree : t) path =
     | `String "EbsVolume" -> EBS_VOLUME
     | `String "AutoScalingGroup" -> AUTO_SCALING_GROUP
     | `String "Ec2Instance" -> EC2_INSTANCE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecommendationSourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendationSourceType")
      : recommendation_source_type)
     : recommendation_source_type)
@@ -734,8 +726,7 @@ let inferred_workload_type_of_yojson (tree : t) path =
     | `String "ApacheHadoop" -> APACHE_HADOOP
     | `String "ApacheCassandra" -> APACHE_CASSANDRA
     | `String "AmazonEmr" -> AMAZON_EMR
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InferredWorkloadType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InferredWorkloadType")
      : inferred_workload_type)
     : inferred_workload_type)
@@ -820,8 +811,7 @@ let enhanced_infrastructure_metrics_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EnhancedInfrastructureMetrics" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnhancedInfrastructureMetrics")
      : enhanced_infrastructure_metrics)
     : enhanced_infrastructure_metrics)
@@ -830,8 +820,7 @@ let inferred_workload_types_preference_of_yojson (tree : t) path =
   ((match tree with
     | `String "Inactive" -> INACTIVE
     | `String "Active" -> ACTIVE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "InferredWorkloadTypesPreference" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InferredWorkloadTypesPreference")
      : inferred_workload_types_preference)
     : inferred_workload_types_preference)
@@ -842,8 +831,7 @@ let external_metrics_source_of_yojson (tree : t) path =
     | `String "NewRelic" -> NEWRELIC
     | `String "Dynatrace" -> DYNATRACE
     | `String "Datadog" -> DATADOG
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExternalMetricsSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExternalMetricsSource")
      : external_metrics_source)
     : external_metrics_source)
@@ -858,8 +846,7 @@ let external_metrics_preference_of_yojson tree path =
 let preferred_resource_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Ec2InstanceTypes" -> EC2_INSTANCE_TYPES
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "PreferredResourceName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PreferredResourceName")
      : preferred_resource_name)
     : preferred_resource_name)
@@ -931,8 +918,7 @@ let cpu_vendor_architecture_of_yojson (tree : t) path =
   ((match tree with
     | `String "CURRENT" -> CURRENT
     | `String "AWS_ARM64" -> AWS_ARM64
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "CpuVendorArchitecture" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "CpuVendorArchitecture")
      : cpu_vendor_architecture)
     : cpu_vendor_architecture)
@@ -958,8 +944,7 @@ let recommendation_preference_name_of_yojson (tree : t) path =
     | `String "ExternalMetricsPreference" -> EXTERNAL_METRICS_PREFERENCE
     | `String "InferredWorkloadTypes" -> INFERRED_WORKLOAD_TYPES
     | `String "EnhancedInfrastructureMetrics" -> ENHANCED_INFRASTRUCTURE_METRICS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RecommendationPreferenceName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RecommendationPreferenceName")
      : recommendation_preference_name)
     : recommendation_preference_name)
@@ -999,7 +984,7 @@ let platform_difference_of_yojson (tree : t) path =
     | `String "StorageInterface" -> STORAGE_INTERFACE
     | `String "NetworkInterface" -> NETWORK_INTERFACE
     | `String "Hypervisor" -> HYPERVISOR
-    | `String value -> raise (deserialize_unknown_enum_value_error path "PlatformDifference" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "PlatformDifference")
      : platform_difference)
     : platform_difference)
@@ -1035,7 +1020,7 @@ let migration_effort_of_yojson (tree : t) path =
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
     | `String "VeryLow" -> VERY_LOW
-    | `String value -> raise (deserialize_unknown_enum_value_error path "MigrationEffort" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MigrationEffort")
      : migration_effort)
     : migration_effort)
@@ -1088,7 +1073,7 @@ let job_status_of_yojson (tree : t) path =
     | `String "Complete" -> COMPLETE
     | `String "InProgress" -> IN_PROGRESS
     | `String "Queued" -> QUEUED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobStatus" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobStatus")
      : job_status)
     : job_status)
@@ -1152,8 +1137,7 @@ let rds_storage_finding_reason_code_of_yojson (tree : t) path =
     | `String "EBSVolumeThroughputUnderprovisioned" -> EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED
     | `String "EBSVolumeAllocatedStorageUnderprovisioned" ->
         EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSStorageFindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSStorageFindingReasonCode")
      : rds_storage_finding_reason_code)
     : rds_storage_finding_reason_code)
@@ -1167,7 +1151,7 @@ let rds_storage_finding_of_yojson (tree : t) path =
     | `String "Overprovisioned" -> OVER_PROVISIONED
     | `String "Underprovisioned" -> UNDER_PROVISIONED
     | `String "Optimized" -> OPTIMIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RDSStorageFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSStorageFinding")
      : rds_storage_finding)
     : rds_storage_finding)
@@ -1177,8 +1161,7 @@ let rds_savings_estimation_mode_source_of_yojson (tree : t) path =
     | `String "CostOptimizationHub" -> COST_OPTIMIZATION_HUB
     | `String "CostExplorerRightsizing" -> COST_EXPLORER_RIGHTSIZING
     | `String "PublicPricing" -> PUBLIC_PRICING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSSavingsEstimationModeSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSSavingsEstimationModeSource")
      : rds_savings_estimation_mode_source)
     : rds_savings_estimation_mode_source)
@@ -1233,8 +1216,7 @@ let rds_instance_finding_reason_code_of_yojson (tree : t) path =
     | `String "EBSIOPSOverprovisioned" -> EBS_IOPS_OVER_PROVISIONED
     | `String "NetworkBandwidthOverprovisioned" -> NETWORK_BANDWIDTH_OVER_PROVISIONED
     | `String "CPUOverprovisioned" -> CPU_OVER_PROVISIONED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSInstanceFindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSInstanceFindingReasonCode")
      : rds_instance_finding_reason_code)
     : rds_instance_finding_reason_code)
@@ -1247,7 +1229,7 @@ let rds_instance_finding_of_yojson (tree : t) path =
     | `String "Overprovisioned" -> OVER_PROVISIONED
     | `String "Underprovisioned" -> UNDER_PROVISIONED
     | `String "Optimized" -> OPTIMIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RDSInstanceFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSInstanceFinding")
      : rds_instance_finding)
     : rds_instance_finding)
@@ -1258,10 +1240,7 @@ let rds_estimated_monthly_volume_io_ps_cost_variation_of_yojson (tree : t) path 
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
     | `String "None" -> NONE
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "RDSEstimatedMonthlyVolumeIOPsCostVariation"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSEstimatedMonthlyVolumeIOPsCostVariation")
      : rds_estimated_monthly_volume_io_ps_cost_variation)
     : rds_estimated_monthly_volume_io_ps_cost_variation)
@@ -1311,7 +1290,7 @@ let rdsdb_metric_name_of_yojson (tree : t) path =
     | `String "EBSVolumeStorageSpaceUtilization" -> EBS_VOLUME_STORAGE_SPACE_UTILIZATION
     | `String "Memory" -> MEMORY
     | `String "CPU" -> CPU
-    | `String value -> raise (deserialize_unknown_enum_value_error path "RDSDBMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSDBMetricName")
      : rdsdb_metric_name)
     : rdsdb_metric_name)
@@ -1351,8 +1330,7 @@ let rdsdb_metric_statistic_of_yojson (tree : t) path =
     | `String "Average" -> AVERAGE
     | `String "Minimum" -> MINIMUM
     | `String "Maximum" -> MAXIMUM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSDBMetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSDBMetricStatistic")
      : rdsdb_metric_statistic)
     : rdsdb_metric_statistic)
@@ -1431,7 +1409,7 @@ let idle_of_yojson (tree : t) path =
   ((match tree with
     | `String "False" -> FALSE
     | `String "True" -> TRUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Idle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Idle")
      : idle)
     : idle)
@@ -1442,8 +1420,7 @@ let rds_current_instance_performance_risk_of_yojson (tree : t) path =
     | `String "Medium" -> MEDIUM
     | `String "Low" -> LOW
     | `String "VeryLow" -> VERY_LOW
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSCurrentInstancePerformanceRisk" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSCurrentInstancePerformanceRisk")
      : rds_current_instance_performance_risk)
     : rds_current_instance_performance_risk)
@@ -1566,8 +1543,7 @@ let rdsdb_recommendation_filter_name_of_yojson (tree : t) path =
     | `String "StorageFinding" -> STORAGE_FINDING
     | `String "InstanceFindingReasonCode" -> INSTANCE_FINDING_REASON_CODE
     | `String "InstanceFinding" -> INSTANCE_FINDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "RDSDBRecommendationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "RDSDBRecommendationFilterName")
      : rdsdb_recommendation_filter_name)
     : rdsdb_recommendation_filter_name)
@@ -1636,7 +1612,10 @@ let put_recommendation_preferences_request_of_yojson tree path =
          (value_for_key enhanced_infrastructure_metrics_of_yojson "enhancedInfrastructureMetrics")
          _list path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "resourceType" _list path;
    }
     : put_recommendation_preferences_request)
 
@@ -1651,7 +1630,7 @@ let dimension_of_yojson (tree : t) path =
   ((match tree with
     | `String "SavingsValueAfterDiscount" -> SAVINGS_VALUE_AFTER_DISCOUNT
     | `String "SavingsValue" -> SAVINGS_VALUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Dimension" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Dimension")
      : dimension)
     : dimension)
@@ -1660,7 +1639,7 @@ let order_of_yojson (tree : t) path =
   ((match tree with
     | `String "Desc" -> DESC
     | `String "Asc" -> ASC
-    | `String value -> raise (deserialize_unknown_enum_value_error path "Order" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "Order")
      : order)
     : order)
@@ -1690,8 +1669,7 @@ let min_size_of_yojson = int_of_yojson
 let metric_source_provider_of_yojson (tree : t) path =
   ((match tree with
     | `String "CloudWatchApplicationInsights" -> CloudWatchAppInsights
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "MetricSourceProvider" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "MetricSourceProvider")
      : metric_source_provider)
     : metric_source_provider)
@@ -1729,7 +1707,7 @@ let license_edition_of_yojson (tree : t) path =
     | `String "Free" -> FREE
     | `String "Standard" -> STANDARD
     | `String "Enterprise" -> ENTERPRISE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseEdition" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseEdition")
      : license_edition)
     : license_edition)
@@ -1737,7 +1715,7 @@ let license_edition_of_yojson (tree : t) path =
 let license_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "SQLServer" -> SQLSERVER
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseName")
      : license_name)
     : license_name)
@@ -1746,7 +1724,7 @@ let license_model_of_yojson (tree : t) path =
   ((match tree with
     | `String "BringYourOwnLicense" -> BRING_YOUR_OWN_LICENSE
     | `String "LicenseIncluded" -> LICENSE_INCLUDED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseModel" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseModel")
      : license_model)
     : license_model)
@@ -1777,7 +1755,7 @@ let license_finding_of_yojson (tree : t) path =
     | `String "NotOptimized" -> NOT_OPTIMIZED
     | `String "Optimized" -> OPTIMIZED
     | `String "InsufficientMetrics" -> INSUFFICIENT_METRICS
-    | `String value -> raise (deserialize_unknown_enum_value_error path "LicenseFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseFinding")
      : license_finding)
     : license_finding)
@@ -1788,8 +1766,7 @@ let license_finding_reason_code_of_yojson (tree : t) path =
     | `String "LicenseOverprovisioned" -> LICENSE_OVER_PROVISIONED
     | `String "CloudWatchApplicationInsightsError" -> CW_APP_INSIGHTS_ERROR
     | `String "InvalidCloudWatchApplicationInsightsSetup" -> CW_APP_INSIGHTS_DISABLED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseFindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseFindingReasonCode")
      : license_finding_reason_code)
     : license_finding_reason_code)
@@ -1855,8 +1832,7 @@ let license_recommendation_filter_name_of_yojson (tree : t) path =
     | `String "LicenseName" -> LICENSE_NAME
     | `String "FindingReasonCode" -> LICENSE_FINDING_REASON_CODE
     | `String "Finding" -> LICENSE_FINDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LicenseRecommendationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LicenseRecommendationFilterName")
      : license_recommendation_filter_name)
     : license_recommendation_filter_name)
@@ -1902,8 +1878,7 @@ let lambda_savings_estimation_mode_source_of_yojson (tree : t) path =
     | `String "CostOptimizationHub" -> COST_OPTIMIZATION_HUB
     | `String "CostExplorerRightsizing" -> COST_EXPLORER_RIGHTSIZING
     | `String "PublicPricing" -> PUBLIC_PRICING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaSavingsEstimationModeSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaSavingsEstimationModeSource")
      : lambda_savings_estimation_mode_source)
     : lambda_savings_estimation_mode_source)
@@ -1922,8 +1897,7 @@ let lambda_function_metric_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Memory" -> MEMORY
     | `String "Duration" -> DURATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaFunctionMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionMetricName")
      : lambda_function_metric_name)
     : lambda_function_metric_name)
@@ -1932,8 +1906,7 @@ let lambda_function_metric_statistic_of_yojson (tree : t) path =
   ((match tree with
     | `String "Average" -> AVERAGE
     | `String "Maximum" -> MAXIMUM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaFunctionMetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionMetricStatistic")
      : lambda_function_metric_statistic)
     : lambda_function_metric_statistic)
@@ -1961,9 +1934,7 @@ let lambda_function_recommendation_finding_of_yojson (tree : t) path =
     | `String "Unavailable" -> UNAVAILABLE
     | `String "NotOptimized" -> NOT_OPTIMIZED
     | `String "Optimized" -> OPTIMIZED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "LambdaFunctionRecommendationFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionRecommendationFinding")
      : lambda_function_recommendation_finding)
     : lambda_function_recommendation_finding)
@@ -1974,10 +1945,7 @@ let lambda_function_recommendation_finding_reason_code_of_yojson (tree : t) path
     | `String "InsufficientData" -> INSUFFICIENT_DATA
     | `String "MemoryUnderprovisioned" -> MEMORY_UNDER_PROVISIONED
     | `String "MemoryOverprovisioned" -> MEMORY_OVER_PROVISIONED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "LambdaFunctionRecommendationFindingReasonCode"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionRecommendationFindingReasonCode")
      : lambda_function_recommendation_finding_reason_code)
     : lambda_function_recommendation_finding_reason_code)
@@ -1988,8 +1956,7 @@ let lambda_function_recommendation_finding_reason_codes_of_yojson tree path =
 let lambda_function_memory_metric_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Duration" -> DURATION
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "LambdaFunctionMemoryMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionMemoryMetricName")
      : lambda_function_memory_metric_name)
     : lambda_function_memory_metric_name)
@@ -1999,9 +1966,7 @@ let lambda_function_memory_metric_statistic_of_yojson (tree : t) path =
     | `String "Expected" -> EXPECTED
     | `String "UpperBound" -> UPPER_BOUND
     | `String "LowerBound" -> LOWER_BOUND
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "LambdaFunctionMemoryMetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionMemoryMetricStatistic")
      : lambda_function_memory_metric_statistic)
     : lambda_function_memory_metric_statistic)
@@ -2118,9 +2083,7 @@ let lambda_function_recommendation_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "FindingReasonCode" -> FINDING_REASON_CODE
     | `String "Finding" -> FINDING
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "LambdaFunctionRecommendationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionRecommendationFilterName")
      : lambda_function_recommendation_filter_name)
     : lambda_function_recommendation_filter_name)
@@ -2145,7 +2108,7 @@ let job_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "JobStatus" -> JOB_STATUS
     | `String "ResourceType" -> RESOURCE_TYPE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "JobFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "JobFilterName")
      : job_filter_name)
     : job_filter_name)
@@ -2168,7 +2131,7 @@ let instance_state_of_yojson (tree : t) path =
     | `String "shutting-down" -> SHUTTING_DOWN
     | `String "running" -> RUNNING
     | `String "pending" -> PENDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceState" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceState")
      : instance_state)
     : instance_state)
@@ -2178,9 +2141,7 @@ let instance_savings_estimation_mode_source_of_yojson (tree : t) path =
     | `String "CostOptimizationHub" -> COST_OPTIMIZATION_HUB
     | `String "CostExplorerRightsizing" -> COST_EXPLORER_RIGHTSIZING
     | `String "PublicPricing" -> PUBLIC_PRICING
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "InstanceSavingsEstimationModeSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceSavingsEstimationModeSource")
      : instance_savings_estimation_mode_source)
     : instance_savings_estimation_mode_source)
@@ -2221,9 +2182,7 @@ let instance_recommendation_finding_reason_code_of_yojson (tree : t) path =
     | `String "MemoryOverprovisioned" -> MEMORY_OVER_PROVISIONED
     | `String "CPUUnderprovisioned" -> CPU_UNDER_PROVISIONED
     | `String "CPUOverprovisioned" -> CPU_OVER_PROVISIONED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "InstanceRecommendationFindingReasonCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceRecommendationFindingReasonCode")
      : instance_recommendation_finding_reason_code)
     : instance_recommendation_finding_reason_code)
@@ -2281,8 +2240,7 @@ let external_metric_status_code_of_yojson (tree : t) path =
     | `String "DATADOG_INTEGRATION_ERROR" -> DATADOG_INTEGRATION_ERROR
     | `String "INTEGRATION_SUCCESS" -> INTEGRATION_SUCCESS
     | `String "NO_EXTERNAL_METRIC_SET" -> NO_EXTERNAL_METRIC_SET
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExternalMetricStatusCode" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExternalMetricStatusCode")
      : external_metric_status_code)
     : external_metric_status_code)
@@ -2307,7 +2265,7 @@ let instance_idle_of_yojson (tree : t) path =
   ((match tree with
     | `String "False" -> FALSE
     | `String "True" -> TRUE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "InstanceIdle" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "InstanceIdle")
      : instance_idle)
     : instance_idle)
@@ -2409,7 +2367,7 @@ let idle_metric_name_of_yojson (tree : t) path =
     | `String "NetworkOutBytesPerSecond" -> NETWORK_OUT_BYTES_PER_SECOND
     | `String "Memory" -> MEMORY
     | `String "CPU" -> CPU
-    | `String value -> raise (deserialize_unknown_enum_value_error path "IdleMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdleMetricName")
      : idle_metric_name)
     : idle_metric_name)
@@ -2493,8 +2451,7 @@ let idle_recommendation_resource_type_of_yojson (tree : t) path =
     | `String "EBSVolume" -> EBS_VOLUME
     | `String "AutoScalingGroup" -> AUTO_SCALING_GROUP
     | `String "EC2Instance" -> EC2_INSTANCE
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IdleRecommendationResourceType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdleRecommendationResourceType")
      : idle_recommendation_resource_type)
     : idle_recommendation_resource_type)
@@ -2548,8 +2505,7 @@ let idle_recommendation_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "ResourceType" -> RESOURCE_TYPE
     | `String "Finding" -> FINDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "IdleRecommendationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "IdleRecommendationFilterName")
      : idle_recommendation_filter_name)
     : idle_recommendation_filter_name)
@@ -2627,7 +2583,10 @@ let get_recommendation_preferences_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "resourceType" _list path;
    }
     : get_recommendation_preferences_request)
 
@@ -2700,7 +2659,10 @@ let get_rds_database_recommendation_projected_metrics_request_of_yojson tree pat
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat = value_for_key metric_statistic_of_yojson "stat" _list path;
+     stat =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_statistic)
+         metric_statistic_of_yojson "stat" _list path;
      resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : get_rds_database_recommendation_projected_metrics_request)
@@ -2820,8 +2782,7 @@ let get_enrollment_statuses_for_organization_response_of_yojson tree path =
 let enrollment_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Status" -> STATUS
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "EnrollmentFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EnrollmentFilterName")
      : enrollment_filter_name)
     : enrollment_filter_name)
@@ -2905,8 +2866,7 @@ let ecs_service_metric_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Memory" -> MEMORY
     | `String "Cpu" -> CPU
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSServiceMetricName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceMetricName")
      : ecs_service_metric_name)
     : ecs_service_metric_name)
@@ -2915,8 +2875,7 @@ let ecs_service_metric_statistic_of_yojson (tree : t) path =
   ((match tree with
     | `String "Average" -> AVERAGE
     | `String "Maximum" -> MAXIMUM
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSServiceMetricStatistic" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceMetricStatistic")
      : ecs_service_metric_statistic)
     : ecs_service_metric_statistic)
@@ -2940,8 +2899,7 @@ let ecs_service_launch_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Fargate" -> FARGATE
     | `String "EC2" -> EC2
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSServiceLaunchType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceLaunchType")
      : ecs_service_launch_type)
     : ecs_service_launch_type)
@@ -2951,8 +2909,7 @@ let ecs_service_recommendation_finding_of_yojson (tree : t) path =
     | `String "Overprovisioned" -> OVER_PROVISIONED
     | `String "Underprovisioned" -> UNDER_PROVISIONED
     | `String "Optimized" -> OPTIMIZED
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSServiceRecommendationFinding" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceRecommendationFinding")
      : ecs_service_recommendation_finding)
     : ecs_service_recommendation_finding)
@@ -2963,10 +2920,7 @@ let ecs_service_recommendation_finding_reason_code_of_yojson (tree : t) path =
     | `String "CPUOverprovisioned" -> CPU_OVER_PROVISIONED
     | `String "MemoryUnderprovisioned" -> MEMORY_UNDER_PROVISIONED
     | `String "MemoryOverprovisioned" -> MEMORY_OVER_PROVISIONED
-    | `String value ->
-        raise
-          (deserialize_unknown_enum_value_error path "ECSServiceRecommendationFindingReasonCode"
-             value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceRecommendationFindingReasonCode")
      : ecs_service_recommendation_finding_reason_code)
     : ecs_service_recommendation_finding_reason_code)
@@ -3064,8 +3018,7 @@ let ecs_savings_estimation_mode_source_of_yojson (tree : t) path =
     | `String "CostOptimizationHub" -> COST_OPTIMIZATION_HUB
     | `String "CostExplorerRightsizing" -> COST_EXPLORER_RIGHTSIZING
     | `String "PublicPricing" -> PUBLIC_PRICING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSSavingsEstimationModeSource" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSSavingsEstimationModeSource")
      : ecs_savings_estimation_mode_source)
     : ecs_savings_estimation_mode_source)
@@ -3163,8 +3116,7 @@ let ecs_service_recommendation_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "FindingReasonCode" -> FINDING_REASON_CODE
     | `String "Finding" -> FINDING
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ECSServiceRecommendationFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ECSServiceRecommendationFilterName")
      : ecs_service_recommendation_filter_name)
     : ecs_service_recommendation_filter_name)
@@ -3254,7 +3206,10 @@ let get_ecs_service_recommendation_projected_metrics_request_of_yojson tree path
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat = value_for_key metric_statistic_of_yojson "stat" _list path;
+     stat =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_statistic)
+         metric_statistic_of_yojson "stat" _list path;
      service_arn = value_for_key_or ~default:"" service_arn_of_yojson "serviceArn" _list path;
    }
     : get_ecs_service_recommendation_projected_metrics_request)
@@ -3286,7 +3241,10 @@ let get_ec2_recommendation_projected_metrics_request_of_yojson tree path =
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat = value_for_key metric_statistic_of_yojson "stat" _list path;
+     stat =
+       value_for_key_or
+         ~default:(Unknown_value "" : metric_statistic)
+         metric_statistic_of_yojson "stat" _list path;
      instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "instanceArn" _list path;
    }
     : get_ec2_recommendation_projected_metrics_request)
@@ -3310,7 +3268,7 @@ let filter_name_of_yojson (tree : t) path =
     | `String "RecommendationSourceType" -> RECOMMENDATION_SOURCE_TYPE
     | `String "FindingReasonCodes" -> FINDING_REASON_CODES
     | `String "Finding" -> FINDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FilterName")
      : filter_name)
     : filter_name)
@@ -3357,7 +3315,7 @@ let get_ebs_volume_recommendations_response_of_yojson tree path =
 let ebs_filter_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "Finding" -> FINDING
-    | `String value -> raise (deserialize_unknown_enum_value_error path "EBSFilterName" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "EBSFilterName")
      : ebs_filter_name)
     : ebs_filter_name)
@@ -3391,7 +3349,7 @@ let allocation_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "LowestPrice" -> LOWEST_PRICE
     | `String "Prioritized" -> PRIORITIZED
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AllocationStrategy" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AllocationStrategy")
      : allocation_strategy)
     : allocation_strategy)
@@ -3400,7 +3358,7 @@ let asg_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "MixedInstanceTypes" -> MIXED_INSTANCE_TYPE
     | `String "SingleInstanceType" -> SINGLE_INSTANCE_TYPE
-    | `String value -> raise (deserialize_unknown_enum_value_error path "AsgType" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "AsgType")
      : asg_type)
     : asg_type)
@@ -3579,7 +3537,7 @@ let get_auto_scaling_group_recommendations_request_of_yojson tree path =
 let file_format_of_yojson (tree : t) path =
   ((match tree with
     | `String "Csv" -> CSV
-    | `String value -> raise (deserialize_unknown_enum_value_error path "FileFormat" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "FileFormat")
      : file_format)
     : file_format)
@@ -3646,8 +3604,7 @@ let exportable_volume_field_of_yojson (tree : t) path =
     | `String "Finding" -> FINDING
     | `String "VolumeArn" -> VOLUME_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableVolumeField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableVolumeField")
      : exportable_volume_field)
     : exportable_volume_field)
@@ -3794,8 +3751,7 @@ let exportable_rdsdb_field_of_yojson (tree : t) path =
     | `String "Engine" -> ENGINE
     | `String "AccountId" -> ACCOUNT_ID
     | `String "ResourceArn" -> RESOURCE_ARN
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableRDSDBField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableRDSDBField")
      : exportable_rdsdb_field)
     : exportable_rdsdb_field)
@@ -3836,8 +3792,7 @@ let exportable_license_field_of_yojson (tree : t) path =
     | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
     | `String "ResourceArn" -> RESOURCE_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableLicenseField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableLicenseField")
      : exportable_license_field)
     : exportable_license_field)
@@ -3889,8 +3844,7 @@ let exportable_lambda_function_field_of_yojson (tree : t) path =
     | `String "FunctionVersion" -> FUNCTION_VERSION
     | `String "FunctionArn" -> FUNCTION_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableLambdaFunctionField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableLambdaFunctionField")
      : exportable_lambda_function_field)
     : exportable_lambda_function_field)
@@ -4009,8 +3963,7 @@ let exportable_instance_field_of_yojson (tree : t) path =
     | `String "InstanceName" -> INSTANCE_NAME
     | `String "InstanceArn" -> INSTANCE_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableInstanceField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableInstanceField")
      : exportable_instance_field)
     : exportable_instance_field)
@@ -4074,7 +4027,7 @@ let exportable_idle_field_of_yojson (tree : t) path =
     | `String "ResourceId" -> RESOURCE_ID
     | `String "ResourceArn" -> RESOURCE_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> raise (deserialize_unknown_enum_value_error path "ExportableIdleField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableIdleField")
      : exportable_idle_field)
     : exportable_idle_field)
@@ -4126,8 +4079,7 @@ let exportable_ecs_service_field_of_yojson (tree : t) path =
     | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
     | `String "ServiceArn" -> SERVICE_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableECSServiceField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableECSServiceField")
      : exportable_ecs_service_field)
     : exportable_ecs_service_field)
@@ -4250,8 +4202,7 @@ let exportable_auto_scaling_group_field_of_yojson (tree : t) path =
     | `String "AutoScalingGroupName" -> AUTO_SCALING_GROUP_NAME
     | `String "AutoScalingGroupArn" -> AUTO_SCALING_GROUP_ARN
     | `String "AccountId" -> ACCOUNT_ID
-    | `String value ->
-        raise (deserialize_unknown_enum_value_error path "ExportableAutoScalingGroupField" value)
+    | `String value -> Unknown_value value
     | _ -> raise (deserialize_wrong_type_error path "ExportableAutoScalingGroupField")
      : exportable_auto_scaling_group_field)
     : exportable_auto_scaling_group_field)
@@ -4552,6 +4503,9 @@ let delete_recommendation_preferences_request_of_yojson tree path =
        value_for_key_or ~default:[] recommendation_preference_names_of_yojson
          "recommendationPreferenceNames" _list path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "resourceType" _list path;
    }
     : delete_recommendation_preferences_request)
