@@ -13,216 +13,23 @@
  reference.\n\n\
  MigrationHub Config client library built on EIO."]
 
-open Types
-
 (** {1:types Types} *)
 
 module Types = Types
 
 (** {1:builders Builders} *)
 
-val make_target : ?id:target_id -> type_:target_type -> unit -> target
+include module type of struct
+  include Builders
+end
 
-val make_home_region_control :
-  ?requested_time:requested_time ->
-  ?target:target ->
-  ?home_region:home_region ->
-  ?control_id:control_id ->
-  unit ->
-  home_region_control
-
-val make_get_home_region_request : unit -> unit
-
-val make_describe_home_region_controls_request :
-  ?next_token:token ->
-  ?max_results:describe_home_region_controls_max_results ->
-  ?target:target ->
-  ?home_region:home_region ->
-  ?control_id:control_id ->
-  unit ->
-  describe_home_region_controls_request
-
-val make_delete_home_region_control_request :
-  control_id:control_id -> unit -> delete_home_region_control_request
-
-val make_create_home_region_control_request :
-  ?dry_run:dry_run ->
-  target:target ->
-  home_region:home_region ->
-  unit ->
-  create_home_region_control_request
 (** {1:operations Operations} *)
 
-module Errors : sig
-  type t =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `DryRunOperation of dry_run_operation
-    | `InternalServerError of internal_server_error
-    | `InvalidInputException of invalid_input_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  val error_to_string : t -> string
+include module type of struct
+  include Operations
 end
-[@@ocaml.doc
-  "The errors of the service's operations: the protocol's errors and every error that an operation \
-   declares. Each operation narrows it to its own [errors]."]
-
-module CreateHomeRegionControl : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `DryRunOperation of dry_run_operation
-    | `InternalServerError of internal_server_error
-    | `InvalidInputException of invalid_input_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( create_home_region_control_request,
-      create_home_region_control_result,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_home_region_control_request ->
-    (create_home_region_control_result, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_home_region_control_request ->
-    ( create_home_region_control_result Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "This API sets up the home region for the calling account only."]
-
-module DeleteHomeRegionControl : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerError of internal_server_error
-    | `InvalidInputException of invalid_input_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_home_region_control_request,
-      delete_home_region_control_result,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_home_region_control_request ->
-    (delete_home_region_control_result, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_home_region_control_request ->
-    ( delete_home_region_control_result Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "This operation deletes the home region configuration for the calling account. The operation \
-   does not delete discovery or migration tracking data in the home region."]
-
-module DescribeHomeRegionControls : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerError of internal_server_error
-    | `InvalidInputException of invalid_input_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( describe_home_region_controls_request,
-      describe_home_region_controls_result,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_home_region_controls_request ->
-    (describe_home_region_controls_result, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_home_region_controls_request ->
-    ( describe_home_region_controls_result Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    ( describe_home_region_controls_request,
-      describe_home_region_controls_result,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    describe_home_region_controls_request ->
-    (describe_home_region_controls_result, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-end
-[@@ocaml.doc
-  "This API permits filtering on the \
-   {!Types.type-describe_home_region_controls_request.control_id} and \
-   {!Types.type-describe_home_region_controls_request.home_region} fields."]
 
 (** {1:service Service metadata and endpoint resolution} *)
-module GetHomeRegion : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerError of internal_server_error
-    | `InvalidInputException of invalid_input_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_home_region_request, get_home_region_result, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_home_region_request ->
-    (get_home_region_result, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_home_region_request ->
-    (get_home_region_result Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Returns the calling account\226\128\153s home region, if configured. This API is used by other \
-   AWS services to determine the regional endpoint for calling AWS Application Discovery Service \
-   and Migration Hub. You must call {!module-GetHomeRegion} at least once before you call any \
-   other AWS Application Discovery Service and AWS Migration Hub APIs, to obtain the account's \
-   Migration Hub home region."]
 
 module Service_metadata = Service_metadata
 

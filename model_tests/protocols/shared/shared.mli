@@ -1,12 +1,13 @@
-open Types
-
 (** {1:types Types} *)
 
 module Types = Types
 
 (** {1:builders Builders} *)
 
-val make_greeting_struct : ?hi:Smaws_Lib.Smithy_api.Types.string_ -> unit -> greeting_struct
+include module type of struct
+  include Builders
+end
+
 (** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
