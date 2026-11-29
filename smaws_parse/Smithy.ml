@@ -236,6 +236,33 @@ let parseTestHttpResponseTests value =
   in
   Ok (Trait.TestHttpResponseTests tests)
 
+(* smithy.test#smokeTests, with the AWS vendor parameters (region, useDualstack, useFips, uri). *)
+let parseSmokeTests (json : Yojson.Safe.t) =
+  let open Yojson.Safe.Util in
+  try
+    Ok
+      (Trait.TestSmokeTests
+         (json |> to_list
+         |> List.map ~f:(fun case ->
+             let vendor = match case |> member "vendorParams" with `Null -> `Assoc [] | v -> v in
+             let flag name = match vendor |> member name with `Bool b -> b | _ -> false in
+             let expect = case |> member "expect" in
+             {
+               Trait.smokeId = case |> member "id" |> to_string;
+               smokeParams = (match case |> member "params" with `Null -> `Assoc [] | p -> p);
+               smokeRegion = vendor |> member "region" |> to_string_option;
+               smokeUseDualstack = flag "useDualstack";
+               smokeUseFips = flag "useFips";
+               smokeUri = vendor |> member "uri" |> to_string_option;
+               smokeExpect =
+                 (match expect |> member "failure" with
+                 | `Null -> Trait.SmokeSuccess
+                 | `Assoc _ as failure ->
+                     Trait.SmokeFailure (failure |> member "errorId" |> to_string_option)
+                 | _ -> Trait.SmokeFailure None);
+             })))
+  with Type_error (message, _) -> Error (CustomError ("smokeTests: " ^ message))
+
 let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
   let open Result in
   let traitValue =
@@ -384,7 +411,7 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
     | "smithy.api#addedDefault" -> Ok Trait.AddedDefaultTrait
     | "smithy.api#clientOptional" -> Ok Trait.ClientOptionalTrait
     | "smithy.api#enumValue" -> value |> parseEnumValue
-    | "smithy.test#smokeTests" -> Ok Trait.TestSmokeTests
+    | "smithy.test#smokeTests" -> value |> raw >>= parseSmokeTests
     | "smithy.api#private" -> Ok Trait.PrivateTrait
     | "smithy.api#idRef" -> value |> parseIdRef
     | "smithy.test#httpRequestTests" -> value |> parseTestHttpRequestTests

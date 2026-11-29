@@ -102,5 +102,6 @@ What the generated SDKs already have:
   CI must only rebuild what changed.
 - **Forward compatibility:** unknown variants for enums and unions. This is API-breaking, so it
   must land before 1.0.
-- **Testing:** an opt-in live integration suite (`sdks_examples/live_smoke_test.ml` is the
-  start), and every conformance suite green with justified skips only.
+- **Testing:** an opt-in live suite generated from the models' `smithy.test#smokeTests` (done:
+  108 cases in 70 services, runnable with Eio or Lwt via `smoke_tests/run_smoke.exe`), and every
+  conformance suite green with justified skips only.

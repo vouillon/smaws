@@ -1,0 +1,41 @@
+; Live smoke tests generated from the models' smithy.test#smokeTests traits. They call real AWS
+; with the default credential chain, so they are not part of `dune runtest`; build them with
+; `dune build` (which type-checks every case) and run them explicitly:
+;
+;   dune exec smoke_tests/run_smoke.exe -- [--backend eio|lwt] [--service NAME] [--list]
+
+(rule
+ (target smoke_cases.ml)
+ (deps
+  (glob_files_rec ../sdks/dune)
+  (alias ../endpoint_tests/endpoint_models))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:gen/gen_smoke.exe} %{deps}))))
+
+(library
+ (name smoke_cases)
+ (modules smoke_cases)
+ (libraries smoke smaws-lib smaws-clients))
+
+(executable
+ (name run_smoke)
+ (modules run_smoke)
+ (libraries
+  smoke
+  smoke_cases
+  smaws-lib
+  smaws-eio
+  smaws-lwt
+  eio_main
+  lwt
+  lwt.unix
+  fmt
+  str
+  uri))
+
+(test
+ (name smoke_offline_test)
+ (modules smoke_offline_test)
+ (libraries smoke smoke_cases smaws-lib alcotest))

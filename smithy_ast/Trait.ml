@@ -85,6 +85,22 @@ type httpResponseTest = {
 }
 [@@deriving show, equal]
 
+type smokeTestExpectation =
+  | SmokeSuccess
+  | SmokeFailure of string option  (** expected error shape *)
+[@@deriving show, equal]
+
+type smokeTest = {
+  smokeId : string;
+  smokeParams : Yojson.Safe.t;  (** the operation input, as JSON *)
+  smokeRegion : string option;
+  smokeUseDualstack : bool;
+  smokeUseFips : bool;
+  smokeUri : string option;
+  smokeExpect : smokeTestExpectation;
+}
+[@@deriving show, equal]
+
 type t =
   | ApiTitleTrait of string
   | ApiXmlNamespaceTrait of string
@@ -168,7 +184,7 @@ type t =
   | SuppressTrait
   | TagsTrait of string list
   | TimestampFormatTrait of timestampFormat
-  | TestSmokeTests
+  | TestSmokeTests of smokeTest list
   | TestHttpResponseTests of httpResponseTest list
   | WaitableTrait
   | XmlAttributeTrait

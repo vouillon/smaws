@@ -10,6 +10,7 @@
   gen_serialisers
   gen_service_metadata
   gen_protocol_tests
+  gen_smoke_tests
   gen_types
   sdkgen
   SmithyHelpers)

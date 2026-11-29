@@ -1,0 +1,5 @@
+(executable
+ (name gen_smoke)
+ (libraries base stdio yojson str sdkgen codegen ppxlib)
+ (preprocess
+  (pps ppxlib.metaquot)))

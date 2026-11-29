@@ -358,6 +358,11 @@ let write_protocol_tests ~output_dir t =
       Gen_protocol_tests.generate_ml ~shape_resolver ~structure_shapes ~operation_shapes
         ~alias_context ~service ~namespace_resolver output_fmt)
 
+(** The service's [smithy.test#smokeTests] cases, as [Smoke.case] record expressions, and the ids of
+    the cases that can't be generated, with the reason (see [smoke_tests/]). *)
+let smoke_cases ~service_name { shape_resolver; operation_shapes; _ } =
+  Gen_smoke_tests.cases ~service_name ~shape_resolver ~operation_shapes
+
 let write_module ~output_dir ~filename t =
   let {
     namespace;
