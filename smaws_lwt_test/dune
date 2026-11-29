@@ -1,0 +1,12 @@
+(test
+ (name smaws_lwt_test)
+ (package smaws-lwt)
+ (libraries
+  smaws-lwt
+  smaws-lib
+  smaws-clients.dynamodb
+  lwt
+  lwt.unix
+  str
+  alcotest
+  uri))

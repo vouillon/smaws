@@ -38,3 +38,8 @@
  (name live_smoke_test)
  (modules live_smoke_test)
  (libraries smaws-lib eio_main logs fmt str uri smaws-clients))
+
+(executable
+ (name live_smoke_test_lwt)
+ (modules live_smoke_test_lwt)
+ (libraries smaws-lib smaws-lwt smaws-clients lwt lwt.unix fmt str uri))

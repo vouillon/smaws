@@ -1,0 +1,4 @@
+(library
+ (name smaws_lwt)
+ (public_name smaws-lwt)
+ (libraries smaws-lib lwt lwt.unix cohttp cohttp-lwt cohttp-lwt-unix uri))

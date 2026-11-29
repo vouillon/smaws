@@ -1,0 +1,162 @@
+open Smaws_Lib
+open Lwt.Syntax
+
+(* A raw TCP server on a random local port: it records the bytes of one request, then answers
+   with [response] (or never answers, when [response] is [None]). *)
+let serve ?response () =
+  let socket = Lwt_unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Lwt_unix.setsockopt socket Unix.SO_REUSEADDR true;
+  let* () = Lwt_unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0)) in
+  Lwt_unix.listen socket 1;
+  let port = match Lwt_unix.getsockname socket with Unix.ADDR_INET (_, p) -> p | _ -> 0 in
+  let received, resolve = Lwt.wait () in
+  Lwt.async (fun () ->
+      let* client, _ = Lwt_unix.accept socket in
+      let buffer = Buffer.create 1024 and chunk = Bytes.create 1024 in
+      let complete () =
+        let s = Buffer.contents buffer in
+        match Str.search_forward (Str.regexp_string "\r\n\r\n") s 0 with
+        | header_end ->
+            let length =
+              match
+                Str.search_forward (Str.regexp_case_fold "content-length: *\\([0-9]+\\)") s 0
+              with
+              | _ -> int_of_string (Str.matched_group 1 s)
+              | exception Not_found -> 0
+            in
+            String.length s >= header_end + 4 + length
+        | exception Not_found -> false
+      in
+      let rec read () =
+        let* n = Lwt_unix.read client chunk 0 (Bytes.length chunk) in
+        Buffer.add_subbytes buffer chunk 0 n;
+        if n = 0 || complete () then Lwt.return_unit else read ()
+      in
+      let* () = read () in
+      Lwt.wakeup resolve (Buffer.contents buffer);
+      match response with
+      | None -> fst (Lwt.wait ())
+      | Some response ->
+          let* _ = Lwt_unix.write_string client response 0 (String.length response) in
+          Lwt_unix.close client);
+  Lwt.return (port, received)
+
+let reply body =
+  Printf.sprintf
+    "HTTP/1.1 200 OK\r\n\
+     Content-Length: %d\r\n\
+     x-amzn-requestid: req-7\r\n\
+     Connection: close\r\n\
+     \r\n\
+     %s"
+    (String.length body) body
+
+let config port =
+  Config.make
+    ~endpoint:
+      { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
+    ~resolveRegion:(fun () -> "eu-west-1")
+    ~resolveAuth:(fun () -> failwith "the Lwt backend must not use config.resolveAuth")
+    ()
+
+let credentials () =
+  Lwt.return (Ok (Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ()))
+
+let lines request = String.split_on_char '\n' request |> List.map String.trim
+
+let header_values name request =
+  let prefix = String.lowercase_ascii name ^ ":" in
+  lines request
+  |> List.filter_map (fun line ->
+      let lower = String.lowercase_ascii line in
+      if String.starts_with ~prefix lower then
+        Some
+          (String.trim
+             (String.sub line (String.length prefix) (String.length line - String.length prefix)))
+      else None)
+
+let body_of request =
+  let i = Str.search_forward (Str.regexp_string "\r\n\r\n") request 0 in
+  String.sub request (i + 4) (String.length request - i - 4)
+
+let generated_operation_wire_form () =
+  let* port, received = serve ~response:(reply {|{"Item":{"id":{"S":"42"}}}|}) () in
+  let ctx = Smaws_lwt.make ~config:(config port) ~credentials ~timeout:5. () in
+  let module DynamoDB = Smaws_Client_DynamoDB in
+  let input = DynamoDB.make_get_item_input ~table_name:"Things" ~key:[ ("id", S "42") ] () in
+  let* result = Smaws_lwt.call ctx DynamoDB.GetItem.operation input in
+  (match result with
+  | Ok { response; metadata } ->
+      Alcotest.(check bool)
+        "item parsed" true
+        (match response.item with Some [ ("id", S "42") ] -> true | _ -> false);
+      Alcotest.(check (option string)) "request id" (Some "req-7") metadata.request_id
+  | Error (e, _) -> Alcotest.failf "call failed: %s" (DynamoDB.GetItem.error_to_string e));
+  let* request = received in
+  Alcotest.(check string) "request line" "POST / HTTP/1.1" (List.hd (lines request));
+  Alcotest.(check (list string))
+    "one Host header, with the port"
+    [ Printf.sprintf "127.0.0.1:%d" port ]
+    (header_values "host" request);
+  Alcotest.(check (list string))
+    "no chunked encoding" []
+    (header_values "transfer-encoding" request);
+  let body = body_of request in
+  Alcotest.(check (list string))
+    "content-length"
+    [ string_of_int (String.length body) ]
+    (header_values "content-length" request);
+  Alcotest.(check bool) "body" true (String.length body > 0 && body.[0] = '{');
+  List.iter
+    (fun name ->
+      Alcotest.(check int) (name ^ " sent once") 1 (List.length (header_values name request)))
+    [ "authorization"; "x-amz-date"; "x-amz-target"; "content-type" ];
+  Alcotest.(check (list string))
+    "target" [ "DynamoDB_20120810.GetItem" ]
+    (header_values "x-amz-target" request);
+  Lwt.return_unit
+
+let timeout () =
+  let* port, _ = serve () in
+  let ctx = Smaws_lwt.make ~config:(config port) ~credentials ~timeout:0.5 () in
+  let started = Unix.gettimeofday () in
+  let* result =
+    Smaws_lwt.request ctx Smaws_Client_DynamoDB.ListTables.operation
+      (Smaws_Client_DynamoDB.make_list_tables_input ())
+  in
+  let elapsed = Unix.gettimeofday () -. started in
+  (match result with
+  | Error (`HttpError (Http.HttpException Lwt_unix.Timeout)) -> ()
+  | Error _ -> Alcotest.fail "expected a timeout error"
+  | Ok _ -> Alcotest.fail "expected an error");
+  Alcotest.(check bool) "bounded by the timeout" true (elapsed < 2.);
+  Lwt.return_unit
+
+let refused () =
+  (* Bind then close a socket, so nothing listens on its port. *)
+  let socket = Unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
+  let port = match Unix.getsockname socket with Unix.ADDR_INET (_, p) -> p | _ -> 0 in
+  Unix.close socket;
+  let ctx = Smaws_lwt.make ~config:(config port) ~credentials ~timeout:5. () in
+  let* result =
+    Smaws_lwt.request ctx Smaws_Client_DynamoDB.ListTables.operation
+      (Smaws_Client_DynamoDB.make_list_tables_input ())
+  in
+  (match result with
+  | Error (`HttpError (Http.HttpException _)) -> ()
+  | _ -> Alcotest.fail "expected an HttpError");
+  Lwt.return_unit
+
+let () =
+  let lwt f () = Lwt_main.run (f ()) in
+  Alcotest.run "smaws-lwt"
+    [
+      ( "transport",
+        [
+          Alcotest.test_case "generated operation, wire form" `Quick
+            (lwt generated_operation_wire_form);
+          Alcotest.test_case "timeout" `Quick (lwt timeout);
+          Alcotest.test_case "connection refused" `Quick (lwt refused);
+        ] );
+    ]

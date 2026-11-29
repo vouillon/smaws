@@ -124,3 +124,27 @@
   (ocamlformat (and (= "0.29.0") :with-dev-setup))
   (alcotest :with-test)
   (odoc :with-doc)))
+
+(package
+ (name smaws-lwt)
+ (allow_empty)
+ (synopsis "Run smaws AWS SDK operations with Lwt (cohttp-lwt-unix)")
+ (description
+  "An Lwt backend for the smaws AWS SDK: HTTP over cohttp-lwt-unix, credential providers and the operation runner.")
+ (authors "Chris Armstrong")
+ (maintainers "Chris Armstrong <oss@chrisarmstrong.dev>")
+ (homepage https://github.com/chris-armstrong/smaws)
+ (bug_reports https://github.com/chris-armstrong/smaws/issues)
+ (source
+  (github chris-armstrong/smaws))
+ (license MIT)
+ (depends
+  (ocaml
+   (>= "5.0"))
+  smaws-lib
+  (lwt
+   (>= "5.6"))
+  (cohttp-lwt-unix
+   (>= "6.0"))
+  (alcotest :with-test)
+  (odoc :with-doc)))

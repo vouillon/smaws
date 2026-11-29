@@ -1,0 +1,77 @@
+open Smaws_Lib
+
+module IO = struct
+  type 'a t = 'a Lwt.t
+
+  let return = Lwt.return
+  let bind = Lwt.bind
+end
+
+module Transport = struct
+  type t = { timeout : float }
+
+  let meth : Http.method_ -> Cohttp.Code.meth = function
+    | `GET -> `GET
+    | `POST -> `POST
+    | `PUT -> `PUT
+    | `DELETE -> `DELETE
+    | `HEAD -> `HEAD
+    | `OPTIONS -> `OPTIONS
+    | `CONNECT -> `CONNECT
+    | `TRACE -> `TRACE
+    | `Other m -> `Other m
+
+  let send { timeout } (request : Operation.request) =
+    let headers = Cohttp.Header.of_list request.headers in
+    let body = Operation.payload request.body in
+    let call () =
+      let open Lwt.Syntax in
+      (* An explicit length rather than chunked transfer encoding: AWS signs the payload, and
+         some endpoints reject chunked bodies. *)
+      let* response, body =
+        Cohttp_lwt_unix.Client.call ~headers ~body:(Cohttp_lwt.Body.of_string body) ~chunked:false
+          (meth request.method_) request.uri
+      in
+      let* body = Cohttp_lwt.Body.to_string body in
+      Lwt.return
+        (Ok
+           Operation.
+             {
+               status = Cohttp.Code.code_of_status (Cohttp.Response.status response);
+               headers = Cohttp.Header.to_list (Cohttp.Response.headers response);
+               body;
+             })
+    in
+    Lwt.catch
+      (fun () -> Lwt_unix.with_timeout timeout call)
+      (fun exn -> Lwt.return (Error (Http.HttpException exn)))
+end
+
+module Runner_lwt = Runner.Make (IO) (Transport)
+
+module Run = struct
+  type provider = Runner_lwt.provider
+
+  let default ?getenv () =
+    Runner_lwt.default ?getenv ~now:Unix.gettimeofday { Transport.timeout = 1.0 }
+end
+
+type t = { config : Config.t; transport : Transport.t; credentials : Run.provider }
+
+let make ?(config = Config.defaultConfig ()) ?credentials ?(timeout = 30.) () =
+  let credentials = match credentials with Some c -> c | None -> Run.default () in
+  { config; transport = { timeout }; credentials }
+
+let call t operation input =
+  Runner_lwt.call t.transport ~config:t.config ~credentials:t.credentials ~now:Unix.gettimeofday
+    operation input
+
+let request t operation input =
+  Lwt.map
+    (fun result ->
+      result
+      |> Result.map (fun (response : _ Response.t) -> response.response)
+      |> Result.map_error fst)
+    (call t operation input)
+
+let send t request = Transport.send t.transport request
