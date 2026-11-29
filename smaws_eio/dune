@@ -1,0 +1,15 @@
+(library
+ (name smaws_eio)
+ (public_name smaws-eio)
+ (libraries
+  smaws-lib
+  eio
+  httpun
+  httpun-eio
+  eio-ssl
+  ssl
+  bigstringaf
+  mtime
+  logs
+  fmt
+  uri))

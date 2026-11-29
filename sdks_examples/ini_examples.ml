@@ -1,5 +1,3 @@
-open Smaws_Lib
-
 module List = struct
   include List
 
@@ -11,7 +9,7 @@ let () =
       let cwd = Eio.Stdenv.cwd in
       let filename = Array.get Sys.argv 1 in
       try
-        let contents = Ini.load_ini Eio.Path.(Eio.Stdenv.fs env / filename) in
+        let contents = Smaws_eio.load_ini Eio.Path.(Eio.Stdenv.fs env / filename) in
         Fmt.pr "loaded %d sections@." (List.length contents);
         List.iter
           (fun (k, values) ->

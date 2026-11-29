@@ -80,16 +80,10 @@
    (>= "2.4.0"))
   zarith
   uuidm
-  (eio-ssl
-   (>= "0.3.0"))
   (uri
    (>= "4.2.0"))
   (logs
    (>= "0.7.0"))
-  (httpun
-   (>= "0.2.0"))
-  (httpun-eio
-   (>= "0.2.0"))
   (ptime
    (>= "1.2.0"))
   (ppx_deriving
@@ -103,9 +97,9 @@
 (package
  (name smaws-clients)
  (allow_empty)
- (synopsis "Amazon Web Services SDK clients using EIO")
+ (synopsis "Amazon Web Services SDK clients")
  (description
-  "This is a generated set of AWS SDK clients. It uses EIO for asynchronous requests.")
+  "This is a generated set of AWS SDK clients. They perform no I/O themselves: run them with a backend such as smaws-eio or smaws-lwt.")
  (authors "Chris Armstrong")
  (maintainers "Chris Armstrong <oss@chrisarmstrong.dev>")
  (homepage https://github.com/chris-armstrong/smaws)
@@ -147,4 +141,32 @@
   (cohttp-lwt-unix
    (>= "6.0"))
   (alcotest :with-test)
+  (odoc :with-doc)))
+
+(package
+ (name smaws-eio)
+ (allow_empty)
+ (synopsis "Run smaws AWS SDK operations with Eio")
+ (description
+  "The Eio backend for the smaws AWS SDK: an HTTP/1.1 client over httpun-eio with TLS and connection pooling.")
+ (authors "Chris Armstrong")
+ (maintainers "Chris Armstrong <oss@chrisarmstrong.dev>")
+ (homepage https://github.com/chris-armstrong/smaws)
+ (bug_reports https://github.com/chris-armstrong/smaws/issues)
+ (source
+  (github chris-armstrong/smaws))
+ (license MIT)
+ (depends
+  (ocaml
+   (>= "5.0"))
+  smaws-lib
+  eio
+  (eio-ssl
+   (>= "0.3.0"))
+  (httpun
+   (>= "0.2.0"))
+  (httpun-eio
+   (>= "0.2.0"))
+  (alcotest :with-test)
+  (eio_main :with-test)
   (odoc :with-doc)))

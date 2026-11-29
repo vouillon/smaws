@@ -23,7 +23,9 @@ Pipeline: Smithy JSON → parse → typed AST → code generation → OCaml sour
 | `sdkgen/` | Orchestrates generation for one service | `sdkgen.ml` (context type `t`, entry points), `gen_types.ml`, `gen_operations.ml`, `gen_builders.ml`, `gen_serialisers.ml`, `gen_deserialisers.ml`, `gen_module.ml` |
 | `bin/` | Generator executable | `AwsGenerator.ml` → `AwsGenerator.exe` |
 | `smaws_lib/` | Runtime support library used by all SDKs | `Protocols.ml`, `Sign.ml`, `Auth.ml`, `Config.ml`, `CoreTypes.ml`, `Service.ml` (endpoint selection), `Endpoints.ml` (rule functions), `partitions.json` (vendored), `Operation.ml` (operations as pure serialise/prepare/parse), `Runner.ml` (runner over an I/O signature; credential providers), `Direct.ml` (direct-style instance), `Credentials.ml` (environment and shared-file sources) |
-| `smaws_lib/http/` | HTTP client stack (eio + httpun) | `http.ml`, `http_eio_client.ml`, `connection_pool.ml` |
+| `smaws_lib/http/` | HTTP types and the direct-style `Http.Client` module type (no I/O) | `http.ml`, `http_types.ml` |
+| `smaws_eio/` | Eio backend (package `smaws-eio`): httpun-eio client with TLS and connection pool, `Smaws_eio.context`, Eio profile loader | `smaws_eio.ml`, `http_eio_client.ml`, `http_eio_connection.ml`, `connection_pool.ml` |
+| `smaws_lwt/` | Lwt backend (package `smaws-lwt`, prototype): cohttp-lwt-unix transport, `Smaws_lwt.make` / `call` / `request` | `smaws_lwt.ml` |
 | `smaws_lib/protocols_impl/` | Protocol wire implementations | `AwsJson.ml`, `AwsQuery.ml` |
 | `sdks/` | Generated SDK libraries (one dir per service) | `Smaws_Clients.ml` (aggregates all), `<svc>/types.ml`, `operations.ml`, `builders.ml`, `serializers.ml`, `deserializers.ml` |
 | `codegen_test/` | Codegen unit tests | `SafeNames_test.ml`, `docs_test.ml`, `parselib_tests.ml` |

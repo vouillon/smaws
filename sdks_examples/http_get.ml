@@ -3,7 +3,7 @@ Logs.set_level (Some Logs.Debug);
 
 Eio_main.run (fun env ->
     Eio.Switch.run (fun sw ->
-        let module Http = Smaws_Lib.Http.Http_Client_Eio in
+        let module Http = Smaws_eio.Client in
         let ( let@ ) res map = Result.iter map res in
         let http = Http.make_eio_client ~sw env in
         Format.printf "Making request@.";

@@ -1,3 +1,3 @@
-open Auth_common
+open Smaws_Lib.Auth
 
 val resolve : < fs : [> Eio.Fs.dir_ty ] Eio.Path.t ; .. > -> ?profile_name:string -> unit -> t

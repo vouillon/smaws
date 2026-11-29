@@ -67,9 +67,7 @@ let () =
     | Some profile, "AWS_PROFILE" -> Some profile
     | _ -> Sys.getenv_opt name
   in
-  let context =
-    Context.make_with_eio_http ~sw ~config env |> Direct.use_default_credentials ~getenv
-  in
+  let context = Smaws_eio.context ~sw ~config env |> Direct.use_default_credentials ~getenv in
   let config = Context.config context in
   Fmt.pr "Region %s, FIPS %b, dual-stack %b@.@." region config.use_fips config.use_dual_stack;
   let results =

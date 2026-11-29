@@ -7,7 +7,3 @@ module type Client = sig
 
   val make : unit -> t
 end
-
-module type Eio_client_intf = Http_eio_client.S
-
-module Http_Client_Eio = Http_eio_client.Make (Http_eio_connection.M)

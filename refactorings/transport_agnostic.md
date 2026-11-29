@@ -174,6 +174,19 @@ once, with a non-identity test monad, to show it doesn't secretly rely on direct
 6. **Lwt backend** (then Async), with the live smoke test ported to it.
 7. **Runtime features:** retries and timeouts, then paginators and waiters, in the runner.
 
+- **Steps 5–6 (prototype, branch `prototype/backends`):**
+  - *Package split:* `smaws-lib` is Eio-free. The Eio HTTP client, `Smaws_eio.context`
+    (formerly `Context.make_with_eio_http`), `Smaws_eio.Profile` (formerly `Auth.Profile`) and
+    `Smaws_eio.load_ini` moved to `smaws-eio`.
+  - *Direct style stays in the core:* the direct-style path (`Context`, `Direct`, the
+    `Http.Client` module type) was not Eio-specific, so it stayed. The generated SDKs and their
+    `request` functions did not change.
+  - *Lwt backend:* `smaws-lwt` runs any `operation` over cohttp-lwt-unix with `tls-lwt`. An
+    executable using smaws-lwt and an SDK links no Eio library.
+  - *Choices made for the prototype (open questions 1–2):* the SDKs keep
+    `request ctx input` for direct-style users, and every backend accepts `Op.operation`. The
+    packages are `smaws-lib` (core), `smaws-eio` and `smaws-lwt`.
+
 ## Known remaining coupling
 
 - **`Config.t.resolveAuth : unit -> Auth.t` is synchronous.** The runner itself takes a

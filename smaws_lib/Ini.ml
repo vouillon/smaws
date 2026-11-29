@@ -37,8 +37,6 @@ let parse_lines (lines : string Seq.t) =
   push_section ();
   !sections |> List.rev
 
-let load_ini path = Eio.Path.with_lines path parse_lines
-
 (** Read and parse an INI file with the stdlib, without Eio. *)
 let load_file path =
   In_channel.with_open_text path (fun channel ->

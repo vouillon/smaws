@@ -1,43 +1,43 @@
 (executable
  (name http_get)
  (modules http_get)
- (libraries smaws-lib eio_main logs fmt))
+ (libraries smaws-lib smaws-eio eio_main logs fmt))
 
 (executable
  (name ini_examples)
  (modules ini_examples)
- (libraries smaws-lib eio_main logs fmt))
+ (libraries smaws-lib smaws-eio eio_main logs fmt))
 
 (executable
  (name sqs_ListQueues)
  (modules sqs_ListQueues)
- (libraries smaws-lib eio_main logs fmt smaws-clients))
+ (libraries smaws-lib smaws-eio eio_main logs fmt smaws-clients))
 
 (executable
  (name signed)
  (modules signed)
  (modes byte exe)
- (libraries smaws-lib eio_main logs fmt))
+ (libraries smaws-lib smaws-eio eio_main logs fmt))
 
 (executable
  (name dynamodb_createTableAndWriteData)
  (modules dynamodb_createTableAndWriteData)
- (libraries smaws-lib eio_main logs fmt smaws-clients))
+ (libraries smaws-lib smaws-eio eio_main logs fmt smaws-clients))
 
 (executable
  (name sts_GetCallerIdentity)
  (modules sts_GetCallerIdentity)
- (libraries smaws-lib eio_main logs fmt smaws-clients))
+ (libraries smaws-lib smaws-eio eio_main logs fmt smaws-clients))
 
 (executable
  (name sts_GetCallerIdentityError)
  (modules sts_GetCallerIdentityError)
- (libraries smaws-lib eio_main logs fmt smaws-clients))
+ (libraries smaws-lib smaws-eio eio_main logs fmt smaws-clients))
 
 (executable
  (name live_smoke_test)
  (modules live_smoke_test)
- (libraries smaws-lib eio_main logs fmt str uri smaws-clients))
+ (libraries smaws-lib smaws-eio eio_main logs fmt str uri smaws-clients))
 
 (executable
  (name live_smoke_test_lwt)

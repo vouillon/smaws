@@ -19,11 +19,8 @@ depends: [
   "mirage-crypto-ec" {>= "2.4.0"}
   "zarith"
   "uuidm"
-  "eio-ssl" {>= "0.3.0"}
   "uri" {>= "4.2.0"}
   "logs" {>= "0.7.0"}
-  "httpun" {>= "0.2.0"}
-  "httpun-eio" {>= "0.2.0"}
   "ptime" {>= "1.2.0"}
   "ppx_deriving" {>= "5.0" & build}
   "alcotest" {with-test}

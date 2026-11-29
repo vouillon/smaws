@@ -23,7 +23,7 @@ let () =
               ~resolveAuth:(fun () -> Auth.Dummy.resolve ())
               ()
           in
-          let context = Context.make_with_eio_http ~sw ~config env in
+          let context = Smaws_eio.context ~sw ~config env in
 
           match
             Smaws_Clients.STS.GetCallerIdentity.request_with_metadata context

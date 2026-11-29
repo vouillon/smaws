@@ -79,7 +79,7 @@ the AWS credentials used to sign requests. It is called for every request, so it
 
 {[
 let context =
-  Context.make_with_eio_http ~sw ~config env |> Direct.use_default_credentials
+  Smaws_eio.context ~sw ~config env |> Direct.use_default_credentials
 ]}
 
 {!Smaws_Lib.Direct.use_default_credentials} replaces the context's resolver with the standard
@@ -102,7 +102,7 @@ briefly unavailable, the current credentials keep being used until they actually
 
 {4 Individual sources}
 
-[Auth.Environment.resolve] and [Auth.Profile.resolve env ()] read a single source, and
+[Auth.Environment.resolve] and [Smaws_eio.Profile.resolve env ()] read a single source, and
 [Credentials.environment] / [Credentials.shared_files] do the same without raising. Any
 [unit -> Auth.t] function can be used as the resolver.
 
@@ -115,26 +115,43 @@ ignored. See [ROADMAP.md].
 
 {2 Context Initialisation}
 
-Calling a service operation first requires you to create a context object. The context ties together a {{!section-configuration}configuration} and an {{:https://github.com/ocaml-multicore/eio?tab=readme-ov-file#switches} eio switch} for calling service operations. 
+The generated SDKs perform no I/O themselves. Each operation module exposes an [operation] value
+(its serialisers, endpoint parameters and parsers), and a {i backend} sends it. Two backends exist,
+in separate packages, so programs only link the concurrency library they use.
 
-{i NOTE: it isn't possible to use this library with other effect-based concurrency frameworks like miou or riot, or older concurrency frameorks like lwt or async, without an eio compatibility shim (these are untested).}
+{3 Eio ([smaws-eio])}
 
-The HTTP client bound to the context creates a shared connection pool for each service endpoint. That connection pool is bound to the lifetime of the switch.
-
-You can share the context object between services or create separate ones (as required).
+[Smaws_eio.context] builds a context whose HTTP client (with a connection pool per endpoint)
+lives on an {{:https://github.com/ocaml-multicore/eio?tab=readme-ov-file#switches} Eio switch}. The
+generated [request] functions run on it in direct style:
 
 {@ocaml[
-open Smaws_Lib
-
-let _ 
-  Eio_main.run (fun env ->
-    Eio.Switch.run (fun sw ->
-      let config = Config.defaultConfig () in
-      let ctx = Context.make ~config ~sw in
-      ...
+let () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let ctx = Smaws_eio.context ~sw env |> Smaws_Lib.Direct.use_default_credentials in
+  match Smaws_Clients.STS.GetCallerIdentity.request ctx () with
+  | Ok identity -> ...
+  | Error e -> ...
 ]}
 
-{i The above example is typical of a command line utility, where you initialise the switch as part of your main programme. Long running servers or frameworks may already provide you with an eio switch.}
+{3 Lwt ([smaws-lwt])}
+
+[Smaws_lwt.make] builds a context over cohttp-lwt-unix, with the default credential chain unless
+[~credentials] is given. Any operation's [operation] value runs on it:
+
+{@ocaml[
+let () =
+  Lwt_main.run
+    (let ctx = Smaws_lwt.make () in
+     let open Lwt.Syntax in
+     let+ result =
+       Smaws_lwt.request ctx Smaws_Clients.STS.GetCallerIdentity.operation ()
+     in
+     ...)
+]}
+
+{i The Lwt backend is a prototype. An Async backend would follow the same pattern.}
 
 {2 Opening and using service modules}
 

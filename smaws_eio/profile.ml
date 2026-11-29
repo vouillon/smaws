@@ -1,4 +1,4 @@
-open Auth_common
+open Smaws_Lib.Auth
 
 let load_ini_file_res file_path =
   try Ok (Ini.load_ini file_path)
@@ -85,12 +85,7 @@ let resolve env ?profile_name () =
     let { aws_access_key_id; aws_secret_access_key; aws_session_token; aws_account_id } =
       read_profile profile_name profiles
     in
-    {
-      access_key_id = aws_access_key_id;
-      secret_access_key = aws_secret_access_key;
-      session_token = aws_session_token;
-      account_id = aws_account_id;
-      expiration = None;
-    }
+    make ?session_token:aws_session_token ?account_id:aws_account_id
+      ~access_key_id:aws_access_key_id ~secret_access_key:aws_secret_access_key ()
   with Not_found ->
     raise (AuthError "Unable to find $HOME in environment for loading AWS profile")

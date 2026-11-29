@@ -2,7 +2,16 @@ type method_ =
   [ `GET | `POST | `CONNECT | `DELETE | `HEAD | `OPTIONS | `Other of string | `PUT | `TRACE ]
 [@@deriving show, eq]
 
-let string_of_method = Httpun_types.Method.to_string
+let string_of_method : method_ -> string = function
+  | `GET -> "GET"
+  | `POST -> "POST"
+  | `PUT -> "PUT"
+  | `DELETE -> "DELETE"
+  | `HEAD -> "HEAD"
+  | `OPTIONS -> "OPTIONS"
+  | `CONNECT -> "CONNECT"
+  | `TRACE -> "TRACE"
+  | `Other m -> m
 
 type headers = (string * string) list [@@deriving show, eq]
 type body_encoding = Deflate [@@deriving show, eq]

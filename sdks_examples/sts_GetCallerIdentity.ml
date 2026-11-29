@@ -19,10 +19,10 @@ let _ =
           let config =
             Config.make
               ~resolveRegion:(fun () -> region)
-              ~resolveAuth:(fun () -> Auth.Profile.resolve env ())
+              ~resolveAuth:(fun () -> Smaws_eio.Profile.resolve env ())
               ()
           in
-          let context = Context.make_with_eio_http ~sw ~config env in
+          let context = Smaws_eio.context ~sw ~config env in
           let ( let+ ) res map = Result.map map res in
 
           match

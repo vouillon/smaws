@@ -33,18 +33,14 @@ let plain_http () =
       Eio.Net.accept_fork ~sw socket ~on_error:raise (fun flow _ ->
           Eio.Promise.resolve resolve_received (read_request flow);
           Eio.Flow.copy_string response flow));
-  let context = Smaws_Lib.Context.make_with_eio_http ~sw env in
+  let context = Smaws_eio.context ~sw env in
   let http = Smaws_Lib.Context.http context in
   let uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/v2/credentials?x=1" port) in
   (match
-     Smaws_Lib.Http.Http_Client_Eio.request ~method_:`GET ~uri
-       ~headers:[ ("Authorization", "token") ]
-       http
+     Smaws_eio.Client.request ~method_:`GET ~uri ~headers:[ ("Authorization", "token") ] http
    with
   | Ok (_, body) ->
-      Alcotest.(check (option string))
-        "body" (Some "ok")
-        (Smaws_Lib.Http.Http_Client_Eio.Body.to_string body)
+      Alcotest.(check (option string)) "body" (Some "ok") (Smaws_eio.Client.Body.to_string body)
   | Error e -> Alcotest.failf "request failed: %a" Smaws_Lib.Http.pp_http_failure e);
   let request = Eio.Promise.await received in
   let request_line = List.hd (String.split_on_char '\r' request) in
@@ -82,9 +78,9 @@ let failure_is_contained () =
       Eio.Net.accept_fork ~sw listening ~on_error:raise (fun flow _ ->
           ignore (read_request flow);
           Eio.Flow.copy_string response flow));
-  let http = Smaws_Lib.Context.http (Smaws_Lib.Context.make_with_eio_http ~sw env) in
+  let http = Smaws_Lib.Context.http (Smaws_eio.context ~sw env) in
   let get port =
-    Smaws_Lib.Http.Http_Client_Eio.request ~method_:`GET
+    Smaws_eio.Client.request ~method_:`GET
       ~uri:(Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port))
       http
   in
@@ -95,7 +91,7 @@ let failure_is_contained () =
   | Ok (_, body) ->
       Alcotest.(check (option string))
         "next request still works" (Some "ok")
-        (Smaws_Lib.Http.Http_Client_Eio.Body.to_string body)
+        (Smaws_eio.Client.Body.to_string body)
   | Error e ->
       Alcotest.failf "client broken by the earlier failure: %a" Smaws_Lib.Http.pp_http_failure e
 

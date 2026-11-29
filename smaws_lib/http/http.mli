@@ -63,36 +63,3 @@ module type Client = sig
 
   val make : unit -> t
 end
-
-module Http_Client_Eio : sig
-  type t
-
-  module Response : sig
-    type t
-
-    val status : t -> int
-    val headers : t -> headers
-  end
-
-  module Body : sig
-    type t
-
-    val to_string : t -> string option
-    val drain : t -> unit
-  end
-
-  val request :
-    method_:method_ ->
-    uri:Uri.t ->
-    ?headers:headers ->
-    ?body:input_body ->
-    t ->
-    (Response.t * Body.t, http_failure) result
-
-  val make_eio_client :
-    sw:Eio.Switch.t ->
-    < mono_clock : [> `Clock of Mtime.t ] Eio.Resource.t
-    ; net : [> `Network | `Platform of [> `Generic | `Unix ] ] Eio.Resource.t
-    ; .. > ->
-    t
-end
